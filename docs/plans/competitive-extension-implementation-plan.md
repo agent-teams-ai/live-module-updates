@@ -92,15 +92,28 @@ measured reliability. Options in a row are alternatives, not additions.
 | D7-3 — untrusted deployment promise (Q1) | Dedicated isolated Linux worker, closed verified Node payload, no guest network, one mediated capability; I including its shared transfer 8/5/8, 900–2,000 P, 1,400–3,000 T, 10–20 days; G shares transfer. Explicit trusted-kernel boundary. | Shared-host stronger OCI isolation where native owner supports it, e.g. gVisor: 8/5/8, +300–800 P, +500–1,200 T and initial +4–10 days conditional; native platform/qualification prerequisite excluded. Constrained Wasm ABI alternative: 8/5/8, 700–1,600 P, 1,000–2,500 T, initial 8–18 days if runtime exists; not arbitrary Node compatibility. Do not run untrusted code in the control plane. |
 | D7-4 — product and client scope (Q3/Q4/Q6/Q7) | Reference first, then one real selected product capability (leading candidate: Orchestrator's proposed read-only Agent Context inspection contribution, not a new product built inside LMU). J native management UI 8/7/4, 350–800 P, 500–1,000 T, 4–8 days. Select one actual Desktop receiver profile via E3, bounded supported client/asset horizon and compatible Host-owned state; older unsupported clients refuse/upgrade or reconcile. | CLI only 8/9/2, 100–250 P, 200–450 T, 2–5 days as initial fixture interface, not final J. Broader cross-OS, long-lived offline/old-client and incompatible state migration support depends on the actual product contracts; no responsible full estimate before selecting those semantics. Keep all confirmed strategic targets, do not promise universal profiles. |
 
-Recommendation for authorization: D7-1–4 first options, with H2/I and the
-actual Desktop profile still required as selected bounded follow-ups.
-Select exact product authority, trust profile and supported retention
-windows in their existing owner decisions before the dependent contract.
-No need for a decision about programming patterns or one more shared
-framework. If a proposed native/provider dependency is unavailable, do
-independent work and present a specific alternative; do not silently
-substitute a weaker profile. The full implementation ranges and explicitly
-excluded prerequisites are in §10.
+**Selected implementation defaults (2026-11-28):** the owner's subsequent
+instruction to continue the full goal authorizes proceeding with the
+recommended bounded options D7-1 through D7-4 as the initial delivery
+profile: one exclusively fenced coherent domain; compatible pin/drain with
+quiescent restart for exclusive resources; H1 on one qualified ordinary
+provider and H2 on an application-owned model-step boundary; isolated Linux
+worker with no guest network and one mediated capability; one selected
+native product/management surface. H2's missing-loop contingency and the
+actual native executor/custody are prerequisites, not permission to
+substitute weaker behavior. Browser/Desktop and untrusted extension targets
+remain in the overall required programme, with each target separately
+qualified. The first implementation tranche may not claim their general
+support from the initial Linux/Node profile.
+
+Record these defaults and any required changes in the existing owning ADRs
+before their dependent public contracts or durable schema. If the actual
+provider/native/Host prerequisites cannot satisfy the recommended profile,
+continue independent work and bring back the specific scope-changing
+alternative; never silently downgrade a security or continuity promise.
+No new programming-pattern vote, generic framework or second lifecycle
+engine is required. The full implementation ranges and excluded
+prerequisites are in §10.
 
 ## 1. Outcome, scope and stop rule
 
@@ -1913,11 +1926,12 @@ Proposed review lenses (not completed work and not a fixed artificial checklist)
 ### Implementation continuation and completion ledger
 
 The integrated [owner decision brief](#owner-decision-brief--round-7)
-is ready at v7. Review D7-1–4 and the conditional budget before starting
-new implementation; approval is still pending. Record approved policies
-through their actual owners. Do not treat a merged planning document,
-a CI pass on existing source or the user's earlier instruction to proceed
-after seven rounds as authorization overriding this later owner review.
+was presented before implementation. The owner's subsequent instruction
+on 2026-11-28 to continue the full goal authorizes the recommended bounded
+D7-1–4 defaults recorded above. Convert each applicable choice into its
+existing owner ADR/profile and actual delivery work before changing public
+contracts. The planning merge or passing CI does not qualify product/native
+profiles or replace their admission, review and release gates.
 
 After owner review/authorization, continue actual authorized work rather
 than stop at a merged document. Re-read selected owner decisions and live
