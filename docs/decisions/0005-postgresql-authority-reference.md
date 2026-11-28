@@ -168,9 +168,10 @@ Host against that installed artifact. No qualified Host runs repository `src`.
 All new development sources receive an explicit mandatory stock typed lint
 gate in addition to their strict TypeScript and Foundation boundary coverage.
 
-The process campaign has 12 positive rows, one of which executes all eight
-existing public authority laws, and two gate-bypass defect controls that must
-be rejected by an independent native-head/invocation witness. Evidence under
+The current process campaign requires 17 positive rows, one of which executes
+all eight existing public authority laws, and three defect controls: two
+gate-bypass controls and one premature exclusive-resource release. Each must
+fail its independent native witness after useful setup. Evidence under
 `.qualification/evidence/postgres-authority/` records the exact archive,
 emitted consumer, executed SQL and scenario source digests; actual server,
 client and kernel-tool versions; row outcomes; and server diagnostics.
@@ -185,6 +186,55 @@ they do not qualify the concurrent database Host. The full unchanged socket
 campaign must pass in the required native CI environment. None of these rows
 claims full B installed lifecycle, EF signed-artifact/grant admission, arbitrary
 effect recovery, or complete F / whole-plan qualification.
+
+## Quiescent same-head renewal
+
+The owner-authorized E.2 continuation adds one dedicated document ingress to
+this existing Host. A fixed local Unix socket is distinct from the stable flock
+inode and per-generation file descriptors. Actual document calls use that
+socket and read a separate canonical document file; neither code retirement
+nor process renewal owns or deletes those user bytes. A single connection
+accepts one bounded request, with four simultaneous connections, a 256-byte
+request frame and an 8,192-byte response ceiling. This is a purpose-specific
+trusted local reference, not a reusable RPC service or hostile-code boundary.
+
+The same-head renewal test configures two local LMU attempts, then observes
+refusal before another generation's physical acquisition. The durable
+PostgreSQL intent cap remains 32. Close seals fresh invocation and management
+mutations synchronously; it does not release a held invocation barrier.
+Draining still allows bounded inspect, original lookup/reconcile, caller
+release and explicit cleanup retry. Unknown original publication continues
+to hold the original close. A settled incomplete native report keeps the
+closed Host and actual descriptor available for its explicit native retry.
+
+Finalizing seals new recovery SQL before joining existing recovery commands,
+original update completions and actual authority clients. The ingress retains
+its original admitted responses and waits for their actual native socket
+closure. This join precedes `server.close`, because Node can unlink its Unix
+socket name at the start of that call. Only after original LMU/authority
+settlement, actual ingress close and normal Node exit may the successor acquire
+the same flock and socket address, take a fresh PostgreSQL epoch, and reconstruct
+the current canonical head with a fresh LMU coordinator. Original receipts,
+interrupted intent dispositions and generation identities remain intact.
+
+No positive path manually unlinks a socket, chooses a fallback port or force-kills the
+old owner to manufacture renewal. A foreign bound endpoint causes failed
+construction, and that endpoint survives the failure. Emergency campaign
+cleanup remains a separate harness responsibility and cannot count as a
+successful renewal. An explicit early-unlink defect control must allow an
+independent conflicting bind while held old work remains; the native exclusivity
+oracle then rejects it. A paused publication and an actual blocked historical
+SQL read separately verify original joins and the final recovery cutoff.
+
+This contract renews the coordinator at the same canonical head after
+quiescence. It does not implement exclusive-resource A-to-B generation transfer,
+enable/remove installation, continuous admission during renewal, a native
+keeper or a general process supervisor. The selected incremental estimate is
+180–300 Host LOC and 250–400 test LOC, R/U/C 9/9/4. The full mandatory native
+campaign must pass for the exact source before this extension is qualified.
+An ingress socket left behind by a crashed process is not repaired by this
+profile. Existing B.1 SIGKILL recovery cases do not enable this new ingress;
+their success cannot qualify stale-path recovery for E.2.
 
 ## Alternatives and size
 

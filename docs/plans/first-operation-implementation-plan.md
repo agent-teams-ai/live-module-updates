@@ -582,6 +582,17 @@ Node can retain each data-URL module in its ESM cache until process exit;
 bounded attempts and disposable fixture process custody do not promise module
 unloading or hostile-code containment.
 
+The owner-authorized E.1 continuation applies a cumulative finite loader account
+in this same Host over the unchanged retained EF public artifact. It separately
+bounds evaluation count, verified source bytes, encoded payload bytes, asset
+bytes and asset-copy count/bytes. Import and export-check failure retain their
+debits; original attempt replay does not create another evaluation. The retained
+producer has one pre-import authorization callback, so the Host additionally
+rechecks current authority after evaluation. See the
+[selected E contract](competitive-extension-implementation-plan.md#e--finite-loader-artifact-retention-and-coordinator-renewal)
+for the current implementation boundary and required native controls. Actual
+signed execution remains part of the existing mandatory B7 campaign.
+
 Keep the implementation in tests/module/ef-* plus a small native fixture helper
 only where needed. Reuse the existing native authority and GM construction
 mechanisms; add no second update coordinator, receipt store, resolver or cleanup

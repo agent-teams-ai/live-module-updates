@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { openSqlSession } from "./infrastructure.ts";
 import { nativeDescriptors } from "./process-fixture.ts";
 import { record, requestFor, string } from "./protocol.ts";
+import { disabledIngressRestart, foreignEndpoint, historyRenewal, incompleteCloseRecovery, pendingPublicationRenewal, prematureIngressRelease } from "./renewal-scenarios.ts";
 import { backend, closed, eventually, launch, number, originalIntent, processState, state, update, useful,
   type Campaign, type HostClient } from "./scenario-support.ts";
 
@@ -253,11 +254,18 @@ export async function runCampaign(campaign: Campaign, report: (rows: readonly Ev
     ["disable-after-preparation-claim-before-acquisition", () => preparationControl(campaign)],
     ["publication-visibility-admission-gate", () => visibilityWitness(campaign, "mutation", false)],
     ["reconciliation-visibility-admission-gate", () => visibilityWitness(campaign, "reconciliation", false)],
+    ["quiescent-renewal-preserves-canonical-head-and-history", () => historyRenewal(campaign)],
+    ["quiescent-renewal-joins-original-pending-publication", () => pendingPublicationRenewal(campaign)],
+    ["incomplete-close-retains-ingress-until-bounded-recovery", () => incompleteCloseRecovery(campaign)],
+    ["foreign-exclusive-endpoint-is-preserved-on-bind-failure", () => foreignEndpoint(campaign)],
+    ["disabled-restart-preserves-user-data-without-ingress", () => disabledIngressRestart(campaign)],
   ];
   for (const [name, run] of cases) { rows.push({ name, outcome: "passed", evidence: await run() }); await report(rows); }
   for (const kind of ["mutation", "reconciliation"] as const) {
     rows.push({ name: "gate-bypass-rejected-at-" + kind, outcome: "rejected", evidence: await visibilityWitness(campaign, kind, true) });
     await report(rows);
   }
+  rows.push({ name: "premature-exclusive-ingress-release-rejected", outcome: "rejected", evidence: await prematureIngressRelease(campaign) });
+  await report(rows);
   return rows;
 }

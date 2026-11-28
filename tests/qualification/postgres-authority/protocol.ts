@@ -14,7 +14,12 @@ export interface HostConfig {
   readonly mode: "runtime" | "laws";
   readonly law?: string;
   readonly unsafeGate?: boolean;
+  readonly maxAttempts?: number;
+  readonly ingress?: { readonly path: string; readonly document: string };
+  readonly unsafeEarlyIngressRelease?: boolean;
+  readonly incompleteInitialRelease?: boolean;
 }
+export type DocumentCall = ({ readonly kind: "text"; readonly text: string } | { readonly kind: "document" }) & { readonly hold?: string };
 export type BarrierPhase = "after-commit" | "after-readback" | "after-lookup";
 export type MutationKind = "intent" | "preparation" | "publication" | "control";
 export interface NativeBarrier { readonly phase: "before-row" | "after-row"; readonly key: string }
@@ -69,8 +74,14 @@ export function parseConfig(value: unknown): HostConfig {
   const r = record(value); const p = record(r["connection"]); const mode = r["mode"];
   assert.ok(mode === "runtime" || mode === "laws");
   const connection: PgConnection = { bin: string(p["bin"]), socket: string(p["socket"]), database: string(p["database"]), user: string(p["user"]) };
+  const maxAttempts = r["maxAttempts"]; assert.ok(maxAttempts === undefined || (typeof maxAttempts === "number" && Number.isSafeInteger(maxAttempts) && maxAttempts >= 1 && maxAttempts <= 32));
+  const ingress = r["ingress"] === undefined ? undefined : record(r["ingress"]);
   return { connection, domain: identifier(r["domain"]), directory: string(r["directory"]), mode,
     ...(mode === "laws" ? { law: identifier(r["law"]) } : {}),
+    ...(maxAttempts === undefined ? {} : { maxAttempts }),
+    ...(ingress === undefined ? {} : { ingress: { path: string(ingress["path"]), document: string(ingress["document"]) } }),
+    ...(r["unsafeEarlyIngressRelease"] === true ? { unsafeEarlyIngressRelease: true } : {}),
+    ...(r["incompleteInitialRelease"] === true ? { incompleteInitialRelease: true } : {}),
     ...(r["unsafeGate"] === true ? { unsafeGate: true } : {}) };
 }
 

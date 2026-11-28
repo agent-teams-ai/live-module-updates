@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 import { closeSync, openSync, readFileSync, readSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
-import { createUpdateRuntime, type CleanupReport, type PublicationRequest, type UpdateHandle, type UpdateRuntime, type UpdateSnapshot } from "../../../src/index.ts";
+import { createUpdateRuntime, type CleanupReport, type CloseSnapshot, type PublicationRequest, type UpdateHandle, type UpdateRuntime, type UpdateSnapshot } from "../../../src/index.ts";
 import { PostgresAuthority } from "./authority.ts";
+import { ExclusiveDocumentIngress } from "./exclusive-ingress.ts";
 import { runLaws } from "./laws.ts";
-import { candidate, identifier, parseConfig, parseRequest, record, requestFor, string, type Emit, type HostConfig } from "./protocol.ts";
+import { candidate, identifier, parseConfig, parseRequest, record, requestFor, string, type DocumentCall, type Emit, type HostConfig } from "./protocol.ts";
 
-interface Call { readonly text: string; readonly hold?: string }
 interface Descriptor { readonly generation: string; readonly path: string; opened: number; closed: number }
 interface DocumentOwners {
   readonly config: HostConfig; readonly epoch: string; readonly emit: Emit;
@@ -21,9 +21,13 @@ class DocumentGeneration {
   readonly #descriptor: Descriptor;
   readonly #emit: Emit;
   readonly #gates: Map<string, PromiseWithResolvers<void>>;
+  readonly #document: string | undefined;
   #fd: number | undefined;
-  constructor(generation: string, { config, epoch, emit, descriptors, gates }: DocumentOwners) {
+  #incompleteRelease: boolean;
+  constructor(generation: string, { config, epoch, emit, descriptors, gates }: DocumentOwners, incompleteRelease = false) {
     this.#generation = generation; this.#emit = emit; this.#gates = gates;
+    this.#document = config.ingress?.document;
+    this.#incompleteRelease = incompleteRelease;
     this.#descriptor = { generation, path: join(config.directory, generation + "-" + epoch + "-" + process.pid + ".document"), opened: 0, closed: 0 };
     descriptors.push(this.#descriptor);
   }
@@ -34,7 +38,7 @@ class DocumentGeneration {
     writeFileSync(this.#fd, "document/" + this.#generation);
     this.#emit({ type: "descriptor-open", ...this.#descriptor, fd: this.#fd });
   }
-  invoke = async (_context: unknown, call: Call): Promise<string> => {
+  invoke = async (_context: unknown, call: DocumentCall): Promise<string> => {
     if (call.hold !== undefined) {
       assert.equal(this.#gates.has(call.hold), false);
       const gate = Promise.withResolvers<void>(); this.#gates.set(call.hold, gate);
@@ -45,15 +49,80 @@ class DocumentGeneration {
     const content = Buffer.alloc(64);
     const bytes = readSync(this.#fd, content, 0, content.length, 0);
     assert.equal(content.subarray(0, bytes).toString("utf8"), "document/" + this.#generation);
-    return this.#generation + ":" + call.text.trim();
+    let text: string;
+    if (call.kind === "document") {
+      assert.ok(this.#document !== undefined);
+      const fd = openSync(this.#document, "r");
+      try {
+        const document = Buffer.alloc(1025); const length = readSync(fd, document, 0, document.length, 0);
+        assert.ok(length <= 1024, "reference document exceeds its fixed byte budget");
+        text = document.subarray(0, length).toString("utf8");
+      } finally { closeSync(fd); }
+    } else { text = call.text; }
+    return this.#generation + ":" + text.trim();
   };
   release = async (): Promise<CleanupReport> => {
+    if (this.#incompleteRelease && this.#fd !== undefined) {
+      this.#incompleteRelease = false;
+      // Explicit fault profile: this original attempt really retains its FD.
+      // A later library-owned retry performs the actual close; it cannot
+      // rewrite this settled incomplete report into successful original release.
+      this.#emit({ type: "descriptor-retained", ...this.#descriptor, fd: this.#fd });
+      return { complete: false, settled: true, debts: [{ reason: "explicitly-retained-native-descriptor", path: this.#descriptor.path }] };
+    }
     if (this.#fd !== undefined) {
       closeSync(this.#fd); this.#fd = undefined; this.#descriptor.closed += 1;
       this.#emit({ type: "descriptor-closed", ...this.#descriptor });
     }
     return complete;
   };
+}
+
+async function createCallableHost(owners: DocumentOwners, authority: PostgresAuthority,
+  requests: ReadonlyMap<string, PublicationRequest>, accepting: () => boolean) {
+  const { config, emit } = owners;
+  let runtime: UpdateRuntime<readonly [DocumentCall], string> | undefined;
+  let ingress: ExclusiveDocumentIngress | undefined;
+  const initial = authority.inspect();
+  if (initial.enabled) {
+    const owner = new DocumentGeneration(initial.head.generationId, owners, config.incompleteInitialRelease);
+    try {
+      owner.open();
+      runtime = createUpdateRuntime<readonly [DocumentCall], string>({
+        domainId: config.domain, authority,
+        initial: { candidate: candidate(initial.head.generationId), invoke: owner.invoke, release: owner.release },
+        compatibility: { check: () => ({ status: "compatible" }) },
+        limits: { maxAttempts: config.maxAttempts ?? 32, maxCandidates: 2, maxRetainedPredecessors: 2, maxActiveWork: 8 },
+        adoption: { args: [{ kind: "text", text: "adoption" }], accept: value => value.endsWith(":adoption") },
+        preparation: { open: context => {
+          const original = requests.get(context.request.attemptId);
+          assert.ok(original); assert.deepEqual(context.baseline, { domainId: original.domainId, head: original.expectedHead, basis: original.basis });
+          const prepared = new DocumentGeneration(context.request.candidate.generationId, owners);
+          return { prepare: async () => {
+            await authority.prepare(original);
+            // No await or external callback between this owner check and the
+            // physical acquisition. Disable/other mutations keep read closed.
+            assert.deepEqual(authority.read(), { domainId: original.domainId, head: original.expectedHead, basis: original.basis });
+            assert.equal(accepting(), true, "Host closed during durable preparation");
+            prepared.open(); return { invoke: prepared.invoke };
+          }, close: prepared.release };
+        } },
+      });
+      if (config.ingress !== undefined) {
+        const current = runtime;
+        ingress = new ExclusiveDocumentIngress(config.ingress.path, call => current.invoke(call), emit);
+        await ingress.open();
+      }
+    } catch (cause) {
+      const failures: unknown[] = [cause];
+      for (const outcome of await Promise.allSettled([runtime === undefined ? owner.release() : runtime.close(), ingress?.close(), authority.close()])) {
+        if (outcome.status === "rejected") { failures.push(outcome.reason); }
+      }
+      if (failures.length === 1) { throw cause; }
+      throw new AggregateError(failures, "initial Host construction and/or original custody cleanup failed", { cause });
+    }
+  }
+  return { runtime, ingress };
 }
 
 async function runtimeHost(config: HostConfig, emit: Emit): Promise<void> {
@@ -63,52 +132,57 @@ async function runtimeHost(config: HostConfig, emit: Emit): Promise<void> {
   const requests = new Map<string, PublicationRequest>();
   const handles = new Map<string, UpdateHandle>();
   const completions = new Map<string, Promise<UpdateSnapshot>>();
-  let runtime: UpdateRuntime<readonly [Call], string> | undefined;
-  let closing = false;
+  let phase: "open" | "draining" | "finalizing" | "closed" = "open";
   const originalCommands = new Set<Promise<unknown>>();
   const initial = authority.inspect();
-  if (initial.enabled) {
-    const owner = new DocumentGeneration(initial.head.generationId, { config, epoch: initial.ownerEpoch, emit, descriptors, gates });
-    try {
-      owner.open();
-      runtime = createUpdateRuntime<readonly [Call], string>({
-        domainId: config.domain, authority,
-        initial: { candidate: candidate(initial.head.generationId), invoke: owner.invoke, release: owner.release },
-        compatibility: { check: () => ({ status: "compatible" }) },
-        limits: { maxAttempts: 32, maxCandidates: 2, maxRetainedPredecessors: 2, maxActiveWork: 8 },
-        adoption: { args: [{ text: "adoption" }], accept: value => value.endsWith(":adoption") },
-        preparation: { open: context => {
-          const original = requests.get(context.request.attemptId);
-          assert.ok(original); assert.deepEqual(context.baseline, { domainId: original.domainId, head: original.expectedHead, basis: original.basis });
-          const prepared = new DocumentGeneration(context.request.candidate.generationId, { config, epoch: initial.ownerEpoch, emit, descriptors, gates });
-          return { prepare: async () => {
-            await authority.prepare(original);
-            // No await or external callback between this owner check and the
-            // physical acquisition. Disable/other mutations keep read closed.
-            assert.deepEqual(authority.read(), { domainId: original.domainId, head: original.expectedHead, basis: original.basis });
-            assert.equal(closing, false, "Host closed during durable preparation");
-            prepared.open(); return { invoke: prepared.invoke };
-          }, close: prepared.release };
-        } },
-      });
-    } catch (cause) {
-      const failures: unknown[] = [cause];
-      for (const outcome of await Promise.allSettled([owner.release(), authority.close()])) {
-        if (outcome.status === "rejected") { failures.push(outcome.reason); }
-      }
-      if (failures.length === 1) { throw cause; }
-      throw new AggregateError(failures, "initial Host construction and/or original custody cleanup failed", { cause });
-    }
-  }
+  const { runtime, ingress } = await createCallableHost({ config, epoch: initial.ownerEpoch, emit, descriptors, gates }, authority, requests, () => phase === "open");
   // A disabled reboot retains only management/history; no callable runtime or
   // descriptor is constructed merely to satisfy LMU's initial read contract.
   emit({ type: "ready", pid: process.pid, state: initial, runtime: runtime !== undefined });
+
+  let originalRuntimeClose: Promise<CloseSnapshot> | undefined;
+  let originalClose: Promise<Record<string, unknown>> | undefined;
+  let finalization: Promise<Record<string, unknown>> | undefined;
+  async function finishClosing(): Promise<Record<string, unknown>> {
+    const original = await originalRuntimeClose ?? null;
+    if (runtime !== undefined && !runtime.inspect().ownershipReleased) {
+      return { complete: false, runtime: original, currentRuntime: runtime.inspect(), native: { complete: false, joined: false }, issues: [], phase };
+    }
+    // This synchronous boundary forbids later history/recovery SQL from
+    // starting after the last retained command/authority join.
+    phase = "finalizing"; emit({ type: "close-finalizing" });
+    const commands = await Promise.allSettled(originalCommands);
+    const updates = await Promise.allSettled(completions.values());
+    const native = await authority.close();
+    const issues = [...commands, ...updates].flatMap(outcome => outcome.status === "rejected"
+      ? [outcome.reason instanceof Error ? outcome.reason.message : String(outcome.reason)] : []);
+    if (!native.complete || issues.length > 0) { phase = "draining"; return { complete: false, runtime: original, native, issues, phase }; }
+    try { await ingress?.close(); }
+    catch (cause) { phase = "draining"; return { complete: false, runtime: original, native, issues: [cause instanceof Error ? cause.message : String(cause)], phase }; }
+    phase = "closed";
+    return { complete: true, runtime: original, currentRuntime: runtime?.inspect() ?? null, native, descriptors, issues, ingress: ingress?.inspect() ?? null, phase };
+  }
+  function closeHost(recover: boolean): Promise<Record<string, unknown>> {
+    if (!recover && originalClose !== undefined) { return originalClose; }
+    if (finalization !== undefined) { return finalization; }
+    assert.ok(phase === "open" || phase === "draining");
+    if (phase === "open") {
+      phase = "draining"; ingress?.seal(); originalRuntimeClose = runtime?.close();
+      if (config.unsafeEarlyIngressRelease === true) { ingress?.deliberatelyReleasePath(); }
+      emit({ type: "close-draining" });
+    }
+    // Held admitted work is released only by its actual caller/control, never
+    // by shutdown convenience. Incomplete close keeps the endpoint and owner.
+    const current = finishClosing(); finalization = current; originalClose ??= current;
+    void current.then(() => { finalization = undefined; return null; }, () => { finalization = undefined; return null; });
+    return current;
+  }
 
   const handlers: Readonly<Record<string, (message: Record<string, unknown>) => unknown>> = {
     invoke: async message => {
       const text = string(message["text"]); assert.ok(text.length <= 512);
       const hold = message["hold"];
-      return runtime ? await runtime.invoke({ text, ...(hold === undefined ? {} : { hold: identifier(hold) }) })
+      return runtime ? await runtime.invoke({ kind: "text", text, ...(hold === undefined ? {} : { hold: identifier(hold) }) })
         : { status: "refused", reason: "disabled" };
     },
     start: async message => {
@@ -146,7 +220,7 @@ async function runtimeHost(config: HostConfig, emit: Emit): Promise<void> {
     completion: message => { const completion = completions.get(identifier(message["attempt"])); assert.ok(completion); return completion; },
     lookup: message => authority.lookup(parseRequest(message["request"])),
     intent: async message => await authority.intent(parseRequest(message["request"])) ?? null,
-    inspect: () => ({ state: authority.inspect(), runtime: runtime?.inspect() ?? null, descriptors }),
+    inspect: () => ({ phase, state: authority.inspect(), runtime: runtime?.inspect() ?? null, descriptors, ingress: ingress?.inspect() ?? null }),
     disable: async () => { await authority.disable(); return authority.inspect(); },
     reconcile: async message => {
       await authority.reconcileVisibility();
@@ -155,37 +229,28 @@ async function runtimeHost(config: HostConfig, emit: Emit): Promise<void> {
       return authority.inspect();
     },
     "fail-readback": () => { authority.failReadback(); return { armed: true }; },
+    "retry-cleanup": async () => { assert.ok(runtime); return await runtime.retryCleanup(); },
     pause: message => {
-      const kind = message["kind"]; const phase = message["phase"]; const name = identifier(message["name"]);
+      const kind = message["kind"]; const pausePhase = message["phase"]; const name = identifier(message["name"]);
       assert.ok(kind === "intent" || kind === "preparation" || kind === "publication" || kind === "control");
-      assert.ok(phase === "after-commit" || phase === "after-readback" || phase === "after-lookup"); assert.equal(gates.has(name), false);
-      const gate = Promise.withResolvers<void>(); gates.set(name, gate); authority.pauseNext(kind, phase, gate.promise); return { armed: true };
+      assert.ok(pausePhase === "after-commit" || pausePhase === "after-readback" || pausePhase === "after-lookup"); assert.equal(gates.has(name), false);
+      const gate = Promise.withResolvers<void>(); gates.set(name, gate); authority.pauseNext(kind, pausePhase, gate.promise); return { armed: true };
     },
     "native-barrier": message => {
-      const phase = message["phase"]; assert.ok(phase === "before-row" || phase === "after-row");
+      const barrierPhase = message["phase"]; assert.ok(barrierPhase === "before-row" || barrierPhase === "after-row");
       const key = string(message["key"]); assert.match(key, /^[1-9][0-9]{0,8}$/u);
-      authority.nextNativeBarrier({ phase, key }); return { armed: true };
+      authority.nextNativeBarrier({ phase: barrierPhase, key }); return { armed: true };
     },
     release: message => { const name = identifier(message["name"]); const gate = gates.get(name); assert.ok(gate); gate.resolve(); gates.delete(name); return { released: true }; },
-    close: async () => {
-      closing = true;
-      // Test barriers are our owned cooperative controls. Native DB barriers
-      // belong to the parent oracle and must be released by that owner.
-      for (const gate of gates.values()) { gate.resolve(); } gates.clear();
-      const originalClose = runtime?.close();
-      const commands = await Promise.allSettled(originalCommands);
-      const updates = await Promise.allSettled(completions.values());
-      const runtimeClose = await Promise.allSettled([originalClose]);
-      const native = await authority.close();
-      const issues = [...commands, ...updates, ...runtimeClose].flatMap(outcome => outcome.status === "rejected"
-        ? [outcome.reason instanceof Error ? outcome.reason.message : String(outcome.reason)] : []);
-      const observedClose = runtimeClose[0];
-      return { runtime: observedClose.status === "fulfilled" ? observedClose.value ?? null : null, native, descriptors, issues };
-    },
+    close: () => closeHost(false),
+    "finalize-close": () => closeHost(true),
   };
+  const recovery = new Set(["release", "inspect", "lookup", "intent", "reconcile", "retry-cleanup", "close", "finalize-close"]);
+  const closingCommands = new Set(["close", "finalize-close"]);
   async function handle(message: Record<string, unknown>): Promise<unknown> {
     const command = string(message["command"]);
-    if (closing && command !== "release") { throw new Error("host-closing"); }
+    if (phase === "draining" && !recovery.has(command)) { throw new Error("host-draining"); }
+    if ((phase === "finalizing" || phase === "closed") && command !== "inspect" && !closingCommands.has(command)) { throw new Error("host-finalizing"); }
     const handler = handlers[command]; assert.ok(handler, "unknown bounded Host command: " + command);
     return await handler(message);
   }
@@ -193,10 +258,10 @@ async function runtimeHost(config: HostConfig, emit: Emit): Promise<void> {
   for await (const line of lines) {
     const message = record(JSON.parse(line)); const id = identifier(message["id"]);
     const operation = handle(message);
-    if (message["command"] !== "close") { originalCommands.add(operation); }
+    if (!closingCommands.has(string(message["command"]))) { originalCommands.add(operation); }
     void operation.then(value => {
       originalCommands.delete(operation); emit({ type: "reply", id, ok: true, value });
-      if (message["command"] === "close") { lines.close(); process.stdin.destroy(); }
+      if (closingCommands.has(string(message["command"])) && phase === "closed") { lines.close(); process.stdin.destroy(); }
       return null;
     }, (cause: unknown) => {
       originalCommands.delete(operation); emit({ type: "reply", id, ok: false, error: cause instanceof Error ? cause.message : String(cause) });

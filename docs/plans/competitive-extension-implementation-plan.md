@@ -668,6 +668,18 @@ to verify against actual code; the row partitions estimates, not mandatory
 new packages or file sizes. If the chosen initial profile uses one fixed
 domain with no dynamic impact surface, reduce C to the needed subset.
 
+**Selected bounded implementation, 2026-11-28 continuation:** use the existing
+composed-document Host, installed GM plans and ordinary LMU operation. The
+[ownership decision](../decisions/0003-composed-runtime-ownership.md#bounded-impact-preview-in-the-existing-host)
+selects 16 occurrences / 128 nodes / 512 binding edges per side, exact measured
+package and Host-source identities, whole-generation owner expansion, complete
+active/retained borrowed census and synchronous current-state revalidation.
+No public LMU API, GM modification or product dependency pin changes. Estimated
+increment is 300–450 Host LOC and 180–300 native scenario/control LOC, R/U/C
+9/8/4. These are selected scope/size estimates; actual installed Node and
+Chromium campaigns, the omitted-dependent control and independent review must
+pass before the implementation is promoted as qualified.
+
 **Minimal distinct tests (extend the existing composed reference):**
 - A compact deterministic plan-fact table: changed artifact with equal GM
   digest, changed ordered-many binding, removed provider and scope separation
@@ -928,6 +940,43 @@ durable identity/receipt reconstruction already assigned to B. Do not
 count G's process adapter here. Continuous no-interruption coordinator
 renewal is not included or selected; if required, size it only after
 actual owner inventory and a failing native discriminator.
+
+**Selected E.1 implementation, 2026-11-28 continuation:** the actual Node realm
+owner wraps the retained EF archive's public `evaluate()` call. Its existing
+pre-import authorization callback rechecks current authority and reserves one
+evaluation, verified UTF-8 source bytes, the measured base64 payload and companion
+asset bytes. Fixed URI/UUID overhead is bounded separately by evaluation count.
+One request-local latch handles a
+possible repeated callback without a second debit or a false capacity refusal;
+it still rechecks authority. The retained producer invokes its callback only
+before import, so the Host itself performs the additional current-authority
+check after the await. No claim is made that the retained EF producer already
+implements that second check. Asset reads have separate cumulative copy-count
+and copied-byte limits. Import/export-validation failure retains the debit;
+logical retirement and deleting a route do not refund it. The supported reset
+boundary is actual termination of that evaluation realm. These counters do
+not measure RSS or bound verifier allocation. Required signed native cases
+exercise each independent limit and a top-level execution witness; bypass and
+late-debit controls must fail their original semantic oracle after useful setup.
+This is a private Host policy over public EF, not a new evaluator or SDK.
+
+**Selected E.2 implementation:** extend the existing PostgreSQL Host with a
+fixed, exclusive Unix document ingress and quiescent same-head process renewal.
+After two local LMU update attempts, refuse before preparation, close fresh
+admission, preserve held original work, and await native LMU/authority cleanup.
+Only after actual ingress close and normal original Node exit may a fresh owner
+reconstruct the exact canonical head. Preserve all durable intents/receipts and
+the separate cap of 32; do not reset history or reuse generation identities.
+Incomplete or unknown closure retains the closed original owner. Recovery joins
+remain available during draining; finalizing seals new recovery calls before
+the final joins. No force-kill renewal fallback, socket-path deletion, alternate
+port, copied coordinator or SQL/schema/API change. One sibling domain and
+canonical user document bytes survive. See
+[ADR-0005](../decisions/0005-postgresql-authority-reference.md#quiescent-same-head-renewal)
+for actual resource ownership and the required native counterexamples.
+The selected incremental E.2 estimate is 180–300 Host / 250–400 test LOC,
+R/U/C 9/9/4. This is whole-domain quiescent renewal; continuous admission and
+exclusive-resource A-to-B generation transfer remain different contracts.
 
 ### F — one integrated reference and adoption handoff
 

@@ -85,3 +85,60 @@ pending preparation, admitted descendants and unchanged refusal after cutoff.
 Existing installed-root, optional Resources, Node/Chromium complete-operation
 and signed-EF scenarios continue through their native routes. No upstream GM/EF
 change, product admission or public release is authorized by this decision.
+
+## Bounded impact preview in the existing Host
+
+The owner-authorized 2026-11-28 continuation selects C.1's whole-domain
+profile. Its private Host helper reads actual admitted GM plans, including
+module-keyed roots and ordered provider bindings. A logical node is identified
+by composition occurrence and module ID. Exact installed artifact/factory
+revision, original state compatibility and the existing ownership unit remain
+separate facts; equal plan digests do not establish equal executable behavior.
+
+The Host retains the actual plan from preparation. Candidate description runs
+the public immutable Assembly preparation without running a factory, acquiring
+a scope, reserving a generation or issuing publication. Canonical document state
+is borrowed from the Host. Delivery's actual descriptor/listener belongs to its
+generation's Resources scope, even though the Host supplies its setup function.
+Active and retained deliveries therefore have distinct physical owner units.
+The source inventory measures the Host implementation identity separately from
+the installed package archives. This selected Host has no borrowers outside its
+admitted active and retained generation census; extending that scope requires
+the actual external owner census before qualification.
+
+The projection allows at most 16 occurrences, 128 selected nodes and 512
+bindings/provider edges per old or proposed side; owner identifiers and revision
+facts are bounded. It compares old/new facts and follows reverse binding edges
+over their union. A second bounded worklist includes the actual unsplittable
+ownership units. Each node, edge and unit membership is visited only a constant
+number of times. The result retains exact plan/root/artifact facts and separates
+dependency impact, whole-owner scope, retained holds and borrowed inputs.
+Logical ownership-unit coordinates identify the unsplittable projected scope;
+the Host's separate domain/generation owner identity stays stable when the
+actual original generation moves from active to retained. Preview explicitly
+reports the current retained census and the proposed predecessor retirement,
+including that predecessor's current work and native owner observation. It
+does not predict whether that work will still be pending at publication.
+Reverse edges never become a cleanup instruction. Incomplete borrowers,
+inconsistent owner facts and a promised atomic change across independent domains
+refuse. A new unadmitted borrowed owner is outside this first profile.
+
+Apply accepts only the original Host-issued preview object. In the same
+synchronous turn as LMU reservation it compares the current authority head and
+basis, selected candidate/contract, admitted plans, actual native owner census,
+pending work, retirement reservations and current update/cleanup observations.
+A changed grant, schema, head, late work admission or original settlement makes
+the preview stale. It then starts one ordinary LMU update and constructs the
+complete immutable assembly. It does not reserve unrelated domains or replace
+retained owners. A preview is neither permission nor a durable operation receipt.
+An unchanged implementation/artifact/owner projection refuses with
+`no-material-change`; it cannot silently become a native-owner replacement.
+Explicit same-head coordinator renewal remains the separate E.2 contract.
+
+Required evidence uses the same installed Node and Chromium consumers: changed
+bytes at equal GM digest; ordered-many reversal; removed provider; scoped duplicate
+module names; incomplete selected facts/borrowers; cross-domain refusal;
+held original A plus useful B and an independently useful sibling. An emitted
+reverse-edge omission must pass ordinary construction first and fail the exact
+dependent-closure oracle. Current execution evidence remains in the native
+campaign; this decision itself does not claim a passing run.

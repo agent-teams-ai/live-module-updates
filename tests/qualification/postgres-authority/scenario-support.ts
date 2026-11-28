@@ -73,8 +73,9 @@ export class HostClient {
     const ready = await this.event("ready"); assert.equal(ready["pid"], this.native.pid);
     return parseState(ready["state"]);
   }
-  async finish(): Promise<Message> {
-    const result = record(await this.call("close"));
+  async finish(original?: Promise<unknown>): Promise<Message> {
+    const result = record(await (original ?? this.call("close")));
+    assert.equal(result["complete"], true, "Host retained native ownership");
     assert.deepEqual(result["issues"], [], "normal Host close retained original operation failures");
     assert.equal(record(result["native"])["complete"], true, "normal close retained uncertain original calls");
     const runtime = result["runtime"];
@@ -116,9 +117,13 @@ export interface Campaign {
   readonly owners: HostClient[];
   readonly orphanClients: Set<number>;
 }
-export async function launch(campaign: Campaign, domain: string, options: { readonly unsafeGate?: boolean; readonly mode?: "runtime" | "laws"; readonly law?: string } = {}): Promise<HostClient> {
+export async function launch(campaign: Campaign, domain: string, options: Partial<Pick<HostConfig, "unsafeGate" | "mode" | "law" | "maxAttempts" | "ingress" | "unsafeEarlyIngressRelease" | "incompleteInitialRelease">> = {}): Promise<HostClient> {
   const directory = join(campaign.directory, domain); await mkdir(directory, { recursive: true, mode: 0o700 });
   const config: HostConfig = { connection: campaign.connection, domain, directory, mode: options.mode ?? "runtime",
+    ...(options.maxAttempts === undefined ? {} : { maxAttempts: options.maxAttempts }),
+    ...(options.ingress === undefined ? {} : { ingress: options.ingress }),
+    ...(options.unsafeEarlyIngressRelease === true ? { unsafeEarlyIngressRelease: true } : {}),
+    ...(options.incompleteInitialRelease === true ? { incompleteInitialRelease: true } : {}),
     ...(options.law === undefined ? {} : { law: options.law }),
     ...(options.unsafeGate === true ? { unsafeGate: true } : {}) };
   const path = join(directory, "config-" + campaign.owners.length + ".json"); await writeFile(path, JSON.stringify(config));

@@ -222,7 +222,9 @@ export async function prepareComposedFixture() {
     const author = consumers.sources.find(item => item.source === oldFixture + "/consumer/author-format.ts");
     assert.ok(author);
     const artifactInputs = { coreArchive: observedArchive("@fixture/portable-document"), adapterArchive: observedArchive("@fixture/portable-document-gm"),
-      referenceArchive: observedArchive("@fixture/composed-document"), authorSource: author.sha256 };
+      referenceArchive: observedArchive("@fixture/composed-document"), authorSource: author.sha256,
+      hostSource: digest(JSON.stringify(consumers.sources.map(item => ({ source: item.source, sha256: item.sha256,
+        stagedSha256: item.stagedSha256 })))) };
     for (const item of archives) { await cp(item.path, join(destination, basename(item.path))); }
     await cp(join(consumer, "package-lock.json"), join(destination, "consumer-lock.json"));
     const identities = { source: process.env["QUALIFICATION_SOURCE_SHA"] ?? "local-unpublished", node: process.version,
