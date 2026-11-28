@@ -4,7 +4,7 @@ workspace:
   manifest: pnpm-workspace.yaml
 rootPackage: true
 packageRoots: []
-governedRoots: [src, scripts, tests/features, tests/module]
+governedRoots: [src, scripts, tests/features, tests/module, tests/qualification/postgres-authority]
 boundaries:
   - id: update-application
     roots: [src/features/update-operation/application]
@@ -100,7 +100,20 @@ boundaries:
     roots: [tests/module]
     entrypoints: []
     allow:
-      boundaries: [module-public, module-resources, module-testing, quality-tooling]
+      boundaries: [module-public, module-resources, module-testing, quality-tooling, postgres-authority-reference]
       packages: ["@get-modular/resources", "@get-modular/core", "@get-modular/assembly", "@get-modular/conformance", "@extension-foundation/node-artifact", "playwright"]
       builtins: ["node:assert/strict", "node:child_process", "node:crypto", "node:fs", "node:fs/promises", "node:module", "node:net", "node:os", "node:path", "node:test", "node:timers/promises", "node:url", "node:util"]
+      runtimeReferences: []
+  - id: postgres-authority-reference
+    dependencyMode: development
+    roots: [tests/qualification/postgres-authority]
+    entrypoints:
+      - tests/qualification/postgres-authority/infrastructure.ts
+      - tests/qualification/postgres-authority/process-fixture.ts
+      - tests/qualification/postgres-authority/scenarios.ts
+      - tests/qualification/postgres-authority/scenario-support.ts
+    allow:
+      boundaries: [module-public, module-testing]
+      packages: []
+      builtins: ["node:assert/strict", "node:child_process", "node:crypto", "node:fs", "node:fs/promises", "node:os", "node:path", "node:readline", "node:timers/promises", "node:url"]
       runtimeReferences: []

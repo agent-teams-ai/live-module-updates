@@ -1,0 +1,216 @@
+import assert from "node:assert/strict";
+import { closeSync, openSync, readFileSync, readSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { createInterface } from "node:readline";
+import { createUpdateRuntime, type CleanupReport, type PublicationRequest, type UpdateHandle, type UpdateRuntime, type UpdateSnapshot } from "../../../src/index.ts";
+import { PostgresAuthority } from "./authority.ts";
+import { runLaws } from "./laws.ts";
+import { candidate, identifier, parseConfig, parseRequest, record, requestFor, string, type Emit, type HostConfig } from "./protocol.ts";
+
+interface Call { readonly text: string; readonly hold?: string }
+interface Descriptor { readonly generation: string; readonly path: string; opened: number; closed: number }
+interface DocumentOwners {
+  readonly config: HostConfig; readonly epoch: string; readonly emit: Emit;
+  readonly descriptors: Descriptor[]; readonly gates: Map<string, PromiseWithResolvers<void>>;
+}
+const complete: CleanupReport = { complete: true, settled: true, debts: [] };
+
+/** A restart-safe pure document resource; arbitrary plugin effects are excluded. */
+class DocumentGeneration {
+  readonly #generation: string;
+  readonly #descriptor: Descriptor;
+  readonly #emit: Emit;
+  readonly #gates: Map<string, PromiseWithResolvers<void>>;
+  #fd: number | undefined;
+  constructor(generation: string, { config, epoch, emit, descriptors, gates }: DocumentOwners) {
+    this.#generation = generation; this.#emit = emit; this.#gates = gates;
+    this.#descriptor = { generation, path: join(config.directory, generation + "-" + epoch + "-" + process.pid + ".document"), opened: 0, closed: 0 };
+    descriptors.push(this.#descriptor);
+  }
+  open(): void {
+    assert.equal(this.#fd, undefined); assert.equal(this.#descriptor.opened, 0);
+    this.#fd = openSync(this.#descriptor.path, "wx+", 0o600);
+    this.#descriptor.opened += 1;
+    writeFileSync(this.#fd, "document/" + this.#generation);
+    this.#emit({ type: "descriptor-open", ...this.#descriptor, fd: this.#fd });
+  }
+  invoke = async (_context: unknown, call: Call): Promise<string> => {
+    if (call.hold !== undefined) {
+      assert.equal(this.#gates.has(call.hold), false);
+      const gate = Promise.withResolvers<void>(); this.#gates.set(call.hold, gate);
+      this.#emit({ type: "invoke-held", name: call.hold, generation: this.#generation });
+      await gate.promise; this.#gates.delete(call.hold);
+    }
+    assert.ok(this.#fd !== undefined);
+    const content = Buffer.alloc(64);
+    const bytes = readSync(this.#fd, content, 0, content.length, 0);
+    assert.equal(content.subarray(0, bytes).toString("utf8"), "document/" + this.#generation);
+    return this.#generation + ":" + call.text.trim();
+  };
+  release = async (): Promise<CleanupReport> => {
+    if (this.#fd !== undefined) {
+      closeSync(this.#fd); this.#fd = undefined; this.#descriptor.closed += 1;
+      this.#emit({ type: "descriptor-closed", ...this.#descriptor });
+    }
+    return complete;
+  };
+}
+
+async function runtimeHost(config: HostConfig, emit: Emit): Promise<void> {
+  const authority = await PostgresAuthority.acquire(config.connection, config.domain, emit, config.unsafeGate);
+  const descriptors: Descriptor[] = [];
+  const gates = new Map<string, PromiseWithResolvers<void>>();
+  const requests = new Map<string, PublicationRequest>();
+  const handles = new Map<string, UpdateHandle>();
+  const completions = new Map<string, Promise<UpdateSnapshot>>();
+  let runtime: UpdateRuntime<readonly [Call], string> | undefined;
+  let closing = false;
+  const originalCommands = new Set<Promise<unknown>>();
+  const initial = authority.inspect();
+  if (initial.enabled) {
+    const owner = new DocumentGeneration(initial.head.generationId, { config, epoch: initial.ownerEpoch, emit, descriptors, gates });
+    try {
+      owner.open();
+      runtime = createUpdateRuntime<readonly [Call], string>({
+        domainId: config.domain, authority,
+        initial: { candidate: candidate(initial.head.generationId), invoke: owner.invoke, release: owner.release },
+        compatibility: { check: () => ({ status: "compatible" }) },
+        limits: { maxAttempts: 32, maxCandidates: 2, maxRetainedPredecessors: 2, maxActiveWork: 8 },
+        adoption: { args: [{ text: "adoption" }], accept: value => value.endsWith(":adoption") },
+        preparation: { open: context => {
+          const original = requests.get(context.request.attemptId);
+          assert.ok(original); assert.deepEqual(context.baseline, { domainId: original.domainId, head: original.expectedHead, basis: original.basis });
+          const prepared = new DocumentGeneration(context.request.candidate.generationId, { config, epoch: initial.ownerEpoch, emit, descriptors, gates });
+          return { prepare: async () => {
+            await authority.prepare(original);
+            // No await or external callback between this owner check and the
+            // physical acquisition. Disable/other mutations keep read closed.
+            assert.deepEqual(authority.read(), { domainId: original.domainId, head: original.expectedHead, basis: original.basis });
+            assert.equal(closing, false, "Host closed during durable preparation");
+            prepared.open(); return { invoke: prepared.invoke };
+          }, close: prepared.release };
+        } },
+      });
+    } catch (cause) {
+      const failures: unknown[] = [cause];
+      for (const outcome of await Promise.allSettled([owner.release(), authority.close()])) {
+        if (outcome.status === "rejected") { failures.push(outcome.reason); }
+      }
+      if (failures.length === 1) { throw cause; }
+      throw new AggregateError(failures, "initial Host construction and/or original custody cleanup failed", { cause });
+    }
+  }
+  // A disabled reboot retains only management/history; no callable runtime or
+  // descriptor is constructed merely to satisfy LMU's initial read contract.
+  emit({ type: "ready", pid: process.pid, state: initial, runtime: runtime !== undefined });
+
+  const handlers: Readonly<Record<string, (message: Record<string, unknown>) => unknown>> = {
+    invoke: async message => {
+      const text = string(message["text"]); assert.ok(text.length <= 512);
+      const hold = message["hold"];
+      return runtime ? await runtime.invoke({ text, ...(hold === undefined ? {} : { hold: identifier(hold) }) })
+        : { status: "refused", reason: "disabled" };
+    },
+    start: async message => {
+      const attempt = identifier(message["attempt"]); const generation = string(message["generation"]);
+      const selected = candidate(generation); const prior = await authority.findIntent(attempt);
+      if (prior) {
+        const original = parseRequest(prior["request"]);
+        if (original.candidate.generationId !== selected.generationId) { return { status: "refused", reason: "attempt-payload-mismatch" }; }
+        return { status: "replayed", ...prior };
+      }
+      if (!runtime) { return { status: "refused", reason: "disabled" }; }
+      const original = requestFor(authority.read(), attempt, generation);
+      const admitted = await authority.accept(original);
+      if (admitted["status"] !== "accepted") { return admitted; }
+      requests.set(attempt, original);
+      try {
+        assert.deepEqual(authority.read(), { domainId: original.domainId, head: original.expectedHead, basis: original.basis });
+        // The durable intent's baseline is checked immediately before the
+        // unchanged library starts; there is no asynchronous admission gap.
+        const started = runtime.startUpdate({ attemptId: attempt, candidate: original.candidate });
+        if (started.status === "refused") { await authority.interruptIntent(original); return started; }
+        handles.set(attempt, started.handle);
+        const completion = started.handle.completion.then(async result => {
+          if (result.publication.status === "not-requested") { await authority.interruptIntent(original); }
+          return result;
+        });
+        completions.set(attempt, completion); void completion.catch(() => null);
+        return { status: started.status, request: original };
+      } catch (cause) {
+        try { await authority.interruptIntent(original); }
+        catch (cleanup) { throw new AggregateError([cause, cleanup], "Host start and original intent disposition failed", { cause: cleanup }); }
+        throw cause;
+      }
+    },
+    completion: message => { const completion = completions.get(identifier(message["attempt"])); assert.ok(completion); return completion; },
+    lookup: message => authority.lookup(parseRequest(message["request"])),
+    intent: async message => await authority.intent(parseRequest(message["request"])) ?? null,
+    inspect: () => ({ state: authority.inspect(), runtime: runtime?.inspect() ?? null, descriptors }),
+    disable: async () => { await authority.disable(); return authority.inspect(); },
+    reconcile: async message => {
+      await authority.reconcileVisibility();
+      const attempt = message["attempt"];
+      if (attempt !== undefined) { const update = handles.get(identifier(attempt)); assert.ok(update); return await update.reconcile(); }
+      return authority.inspect();
+    },
+    "fail-readback": () => { authority.failReadback(); return { armed: true }; },
+    pause: message => {
+      const kind = message["kind"]; const phase = message["phase"]; const name = identifier(message["name"]);
+      assert.ok(kind === "intent" || kind === "preparation" || kind === "publication" || kind === "control");
+      assert.ok(phase === "after-commit" || phase === "after-readback" || phase === "after-lookup"); assert.equal(gates.has(name), false);
+      const gate = Promise.withResolvers<void>(); gates.set(name, gate); authority.pauseNext(kind, phase, gate.promise); return { armed: true };
+    },
+    "native-barrier": message => {
+      const phase = message["phase"]; assert.ok(phase === "before-row" || phase === "after-row");
+      const key = string(message["key"]); assert.match(key, /^[1-9][0-9]{0,8}$/u);
+      authority.nextNativeBarrier({ phase, key }); return { armed: true };
+    },
+    release: message => { const name = identifier(message["name"]); const gate = gates.get(name); assert.ok(gate); gate.resolve(); gates.delete(name); return { released: true }; },
+    close: async () => {
+      closing = true;
+      // Test barriers are our owned cooperative controls. Native DB barriers
+      // belong to the parent oracle and must be released by that owner.
+      for (const gate of gates.values()) { gate.resolve(); } gates.clear();
+      const originalClose = runtime?.close();
+      const commands = await Promise.allSettled(originalCommands);
+      const updates = await Promise.allSettled(completions.values());
+      const runtimeClose = await Promise.allSettled([originalClose]);
+      const native = await authority.close();
+      const issues = [...commands, ...updates, ...runtimeClose].flatMap(outcome => outcome.status === "rejected"
+        ? [outcome.reason instanceof Error ? outcome.reason.message : String(outcome.reason)] : []);
+      const observedClose = runtimeClose[0];
+      return { runtime: observedClose.status === "fulfilled" ? observedClose.value ?? null : null, native, descriptors, issues };
+    },
+  };
+  async function handle(message: Record<string, unknown>): Promise<unknown> {
+    const command = string(message["command"]);
+    if (closing && command !== "release") { throw new Error("host-closing"); }
+    const handler = handlers[command]; assert.ok(handler, "unknown bounded Host command: " + command);
+    return await handler(message);
+  }
+  const lines = createInterface({ input: process.stdin, crlfDelay: Infinity });
+  for await (const line of lines) {
+    const message = record(JSON.parse(line)); const id = identifier(message["id"]);
+    const operation = handle(message);
+    if (message["command"] !== "close") { originalCommands.add(operation); }
+    void operation.then(value => {
+      originalCommands.delete(operation); emit({ type: "reply", id, ok: true, value });
+      if (message["command"] === "close") { lines.close(); process.stdin.destroy(); }
+      return null;
+    }, (cause: unknown) => {
+      originalCommands.delete(operation); emit({ type: "reply", id, ok: false, error: cause instanceof Error ? cause.message : String(cause) });
+      return null;
+    });
+  }
+}
+
+const configPath = process.argv[2]; assert.ok(configPath !== undefined && configPath.length > 0);
+const config = parseConfig(JSON.parse(readFileSync(configPath, "utf8")));
+const emit: Emit = message => { process.stdout.write(JSON.stringify(message) + "\n"); };
+try {
+  if (config.mode === "laws") { await runLaws(config, emit); }
+  else { await runtimeHost(config, emit); }
+} catch (cause) {
+  process.stderr.write((cause instanceof Error ? cause.stack : String(cause)) + "\n"); process.exitCode = 1;
+}
