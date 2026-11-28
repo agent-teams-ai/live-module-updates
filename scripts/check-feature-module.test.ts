@@ -146,6 +146,8 @@ await test("Foundation enforces the ordinary runtime, optional testing and exter
     Reflect.set(manifest.exports, "./resources", { types: "./dist/resources.d.ts", import: "./dist/resources.js" });
     await put(root, "package.json", JSON.stringify(manifest));
     await cp(join(repositoryRoot, "scripts"), join(root, "scripts"), { recursive: true });
+    await cp(join(repositoryRoot, "tests/qualification/postgres-authority"),
+      join(root, "tests/qualification/postgres-authority"), { recursive: true });
     await mkdir(join(root, "tests/module"));
     await put(root, "tests/module/testing-consumer.ts",
       'import { cases } from "../../src/testing.js";\nexport const observed = cases({ revision: 1 });\n');

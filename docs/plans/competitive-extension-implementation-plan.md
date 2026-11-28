@@ -529,10 +529,12 @@ durable management owner or restart-safe acquisition is missing, identify
 that owning prerequisite and re-estimate; do not implement an imitation
 inside LMU. R/U/C and LOC are conditional estimates, not achieved guarantees.
 
-#### B.2 — selected PostgreSQL authority discriminator, 2026-11-28
+#### B.2 — PostgreSQL authority reference implementation, 2026-11-28
 
-[ADR-0005](../decisions/0005-postgresql-authority-reference.md) selects the
-next bounded B.1 implementation: one disposable PostgreSQL authority and one
+[ADR-0005](../decisions/0005-postgresql-authority-reference.md) records the
+bounded B.1 profile implemented in
+[PR #18](https://github.com/agent-teams-ai/live-module-updates/pull/18):
+one disposable PostgreSQL authority and one
 cooperating Node serving process per domain on one Linux host. Kernel
 `flock --no-fork` ownership of a stable inode excludes another live or paused
 serving process; a PostgreSQL owner epoch and conditional transaction fence
@@ -2026,7 +2028,7 @@ The plan is not a release gate or permission to weaken existing protections.
 | --- | --- | --- |
 | Planning review v1–v7 | 7/7 | Integrated critique, competitor/estimate decision brief and review record delivered; planning PR review/CI separate |
 | Owner preimplementation review | Completed; bounded D7-1–4 defaults authorized on 2026-11-28 | Record each applicable selected profile in its owning decision before dependent implementation; escalate only a material change to the accepted promise |
-| Shared foundation A–F | Partial: D scoped-stream reference delivered in #17; B.1 PostgreSQL authority discriminator selected in ADR-0005 | Complete the actual selected installed journey and remaining lifetime/durable/native owner joins; partial reference qualification is not full B/F delivery |
+| Shared foundation A–F | Partial: D scoped-stream reference delivered in #17; bounded B.1 PostgreSQL authority reference implemented in #18 under ADR-0005 | Complete the actual selected installed journey and remaining lifetime/durable/native owner joins; partial reference qualification is not full B/F delivery |
 | Five follow-ups G, H1, H2, I, J | Not delivered by this planning PR | Each selected profile implemented and exercised through its actual owner/native/product E2E, including supported failures |
 | Runtime C0–C3 and applicable product adoption | Not delivered by this planning PR | Actual scoped capacity, control, recovery and relevant integration proof; no automatic larger fleet claim |
 | Overall goal | In progress | All selected implementation scopes complete with actual evidence and existing delivery gates; planning completion alone is insufficient |
