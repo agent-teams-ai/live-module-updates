@@ -1,8 +1,8 @@
 # Competitive extension and live-evolution implementation plan
 
 **Priority: IMPORTANT — owner-requested implementation TODO.**
-Version 3, 2026-11-28. Detailed proposal; completed substantive,
-owner-triggered review rounds: **3/7** (see section 12). The owner now
+Version 4, 2026-11-28. Detailed proposal; completed substantive,
+owner-triggered review rounds: **4/7** (see section 12). The owner now
 requires actual implementation and end-to-end delivery after the seven
 planning rounds; publishing this plan alone does not complete that goal.
 This is the single coordination plan for the competitive extension journey.
@@ -889,104 +889,350 @@ contract suite for every plugin/agent/provider.
 ## 7. H1 — agent requests its own plugin update and resumes the conversation
 
 **IMPORTANT implementation TODO — before exposing self-update to an agent.**
-Owner: Run/Agent Context and Runtime through their existing product
-continuation/management mechanisms; LMU supplies the update operation.
-A management intent is not a tool permission or an agent's self-granted
-authority. Start with one authorized trusted plugin and one real selected
-agent integration.
+Owner: Run Orchestration and the actual management/Host owner; Agent Context
+provides semantic input/validity, Runtime owns technical provider execution,
+and LMU supplies replacement. A management intent is not an effect grant
+or a generic agent self-modification API. Start with one authorized installed
+trusted plugin and one real selected agent integration.
 
-### State, identity and execution
+### H1.1 — provider evidence and first supported target (round 4)
 
-1. Offer a narrowly scoped management operation for an exact installed
-   capability/target, not arbitrary repository write or code execution.
-   Derive principal, tenant, product scope and current grants from the
-   actual receiver. Bind expected head, candidate digest/compatibility,
-   update attempt and original request fingerprint. If permission changes
-   require approval, use the product's existing approval authority.
-2. Persist the accepted intent in the existing durable Run/continuation
-   owner before ending its originating invocation. The tool returns
-   acceptance/refusal, not completion of its own retirement. The operation
-   belongs to a separately owned executor that outlives the old turn.
-   If that durable owner is missing, use a clearly limited fixture and do
-   not claim product crash recovery.
-3. End/settle the holding turn and its actual dependent work without waiting
-   inside its callback for its own disposal. Current cancellation/approval
-   policies remain authoritative. An unresolved irreversible effect is not
-   retried to make the update appear smooth; record/reconcile or refuse the
-   transition under the selected policy.
-4. Executor rechecks current authority and expected revision and invokes
-   the existing LMU operation once by original identity. Persist actual
-   committed/refused/unknown receipt; recover via original lookup. If a
-   commit is unknown, a resumed conversation can report uncertainty but
-   cannot assume B or repeat the mutation.
-5. Resume the **same conversation** via the existing continuation owner,
-   with exact result/receipt and fresh receiver authority. New turn identity
-   is distinct; preserve original Run/effect provenance. Deduplicate
-   resume/wake and reject late old callbacks; user stop/revocation wins.
-   Do not invent a durable workflow engine in LMU.
-6. At fresh tool offer, resolve the supported new contract normally. Pending
-   old invocations retain the exact offered contract/revision and selected
-   implementation or explicitly refuse, never reinterpret under a reused
-   display name.
+The existing Runtime evidence must determine the supported guarantee, not a
+provider's marketing term "resume". At the inspected Runtime source
+`e8c12c5b3d659f6530d6e17c9242c180f3410ffe`:
 
-**Smallest acceptance:** one actual agent requests an update, old turn settles,
-authorized B becomes useful, conversation resumes with the actual receipt and
-an independent agent continues. Kill/restart at accepted-intent versus
-settlement and applied-receipt versus resume boundaries; duplicate resume,
-permission revoke, failed/unknown update and user stop must not repeat an
-effect or create a new unauthorized turn. A no-op test of a chat message is
-not sufficient. If the selected provider cannot expose an honest turn end,
-keep normal external management and report the unsupported capability.
+| Exact evidence and limitation | Consequence for the implementation |
+| --- | --- |
+| [Claude Agent SDK 0.3.220 native conformance](https://github.com/agent-teams-ai/agent-runtime/blob/e8c12c5b3d659f6530d6e17c9242c180f3410ffe/docs/spikes/macos-claude-agent-sdk-conformance-results.md): actual persisted session resume succeeded at the same logical cwd; a different cwd failed. Interrupting the active turn did not cancel the queued next message. Abort cleaned up a scoped local sample, not remote/billing obligations. | **Leading H1 candidate for a real native integration.** The owner can use tested tool/turn/session primitives, but must separately qualify their combination with management intent, actual settlement and successor tool binding. Explicitly distinguish stop-current, cancel-queued, stop-all and internal management yield. |
+| [Claude SDK tool/hook observations](https://github.com/agent-teams-ai/agent-runtime/blob/e8c12c5b3d659f6530d6e17c9242c180f3410ffe/docs/spikes/macos-claude-tools-hooks-conformance-results.md) and [MCP ambiguity results](https://github.com/agent-teams-ai/agent-runtime/blob/e8c12c5b3d659f6530d6e17c9242c180f3410ffe/docs/spikes/macos-claude-mcp-failure-conformance-results.md): auto-approval can bypass canUseTool, an in-process MCP handler could access outside the subprocess sandbox, and a retry had another provider tool-use ID. | The actual receiver and separately authorized tool owner enforce scope and current grants, not allowedTools, a permission prompt or hook order alone. Map accepted semantic effect IDs before dispatch; a new provider tool-use ID is not a new permission or proof the prior effect did not happen. |
+| [Codex App Server 0.145.0 conformance](https://github.com/agent-teams-ai/agent-runtime/blob/e8c12c5b3d659f6530d6e17c9242c180f3410ffe/docs/spikes/macos-codex-app-server-conformance-results.md), [effect and replay results](https://github.com/agent-teams-ai/agent-runtime/blob/e8c12c5b3d659f6530d6e17c9242c180f3410ffe/docs/spikes/macos-codex-app-server-effects-results.md): repeated clientUserMessageId produced another effect; a crash could leave an effect missing from the provider transcript; same-thread overlap is not a reliable admission protocol. | Alternative H1 after native terminal/output drain, one admitted lane, original-operation reconciliation and qualified same-session continuation. Never rely on clientUserMessageId, turn/start response, transcript or process exit for business idempotency. |
+| [Current ordinary Codex adapter](https://github.com/agent-teams-ai/agent-runtime/blob/e8c12c5b3d659f6530d6e17c9242c180f3410ffe/packages/contexts/agent-execution/src/features/contained-agent-turn/adapters/outbound/ordinary-codex/ordinary-codex-provider.ts) validates an ephemeral thread and makes one turn/start write; [Claude contained turn execution](https://github.com/agent-teams-ai/agent-runtime/blob/e8c12c5b3d659f6530d6e17c9242c180f3410ffe/packages/contexts/agent-execution/src/features/contained-agent-turn/adapters/outbound/claude-agent-sdk/claude-agent-sdk-turn-execution.ts) drains its query and distinguishes cancellation and native settlement. | These exact sources do not supply a product durable plugin handoff or an in-turn tool-catalog checkpoint. Do not retrofit the permanently frozen contained profile to force a new promise. Adopt the actual qualified ordinary/selected successor adapter through Runtime's existing S4/S5 owners. |
+| [OpenCode ACP integration](https://github.com/agent-teams-ai/agent-runtime/blob/e8c12c5b3d659f6530d6e17c9242c180f3410ffe/docs/architecture/opencode-integration.md) and [exact ACP characterization](https://github.com/agent-teams-ai/agent-runtime/blob/e8c12c5b3d659f6530d6e17c9242c180f3410ffe/docs/spikes/opencode-acp-1-18-25-contract-validation.md): prompt/cancel/update and conditional session loading; live updates are not durable replay and ambiguous dispatch needs reconciliation. | Alternative H1 for a compatible negotiated profile, after actual MCP readiness, turn termination and provider continuity proof. Neither a notification nor session/load is an H2 safe step. |
 
-Alternatives: external operator update only (8/9/2; existing C/J, no H1
-additional code); detached terminal management intent (recommended H1,
-8/7/6; 600–1,300 P, 1,000–2,000 T); synchronous self-wait or blind turn
-replay (reject, 3/9/5; cannot satisfy the liveness/effect contract).
+The historical tested versions/OSes are evidence pins, not instructions to
+downgrade the current packages. H1 first investigates one admitted Claude
+Agent SDK ordinary/native integration with a narrow trusted management tool,
+real terminal drain and supported transcript placement. A disposable
+qualification Host can prove the missing join; it must not be relabelled
+production adoption. If the actual adapter cannot preserve this contract,
+compare the Codex and ACP candidates at the same useful workload rather than
+invent three parallel provider implementations. Do not require every provider
+to support H1 before offering H1 on one qualified profile.
+
+### H1.2 — durable handoff through existing product owners
+
+Reuse [OD-033 resume and causal continuation](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/5eab6575ff11e981c63ea5061f1a82306c4cffbd/docs/open-decisions/OD-033-ooda-convergence-and-context-activation.md#wake-after-orient-and-resume-gate),
+[OD-028 checkpoint/activation boundaries](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/5eab6575ff11e981c63ea5061f1a82306c4cffbd/docs/open-decisions/OD-028-agent-context-lifecycle.md#checkpoint-and-provider-switch-draft)
+and [Runtime generation authority](https://github.com/agent-teams-ai/agent-runtime/blob/e8c12c5b3d659f6530d6e17c9242c180f3410ffe/docs/architecture/execution-generation-model.md).
+Those open product contracts still need the owning selected successor;
+they are not completed implementation. [ADR-0116](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/5eab6575ff11e981c63ea5061f1a82306c4cffbd/docs/decisions/0116-native-temporal-for-fully-local-durable-workflows.md)
+already selects Temporal behind owned workflow ports. Use the existing
+Run continuation process and admitted engine, not LMU as a workflow engine.
+
+Map the following minimal facts to existing owner records (not a mandatory
+new table per fact):
+
+| Owner fact | Binding and purpose |
+| --- | --- |
+| Run continuation | Original Run, conversation, Run authority generation, initiating turn/operation, causal reason, current wait predicate, remaining continuation/retry/fanout/usage budget, deadline, stop/revocation state and original accepted request identity. |
+| Management intent | Exact installed capability and target, scope/principal, expected head/basis, candidate digest and profile, fingerprint, approval reference where applicable, original durable attempt/receipt. B owns publication; Run references it rather than copying the journal. |
+| Provider settlement | RuntimeSession, provider binding and actual native incarnation/execution generation, turn/operation and typed terminal/output-drain, queued-work/custody and uncertain effect references. Private Runtime fences remain inside Runtime. |
+| Resume claim | Same semantic continuation identity under current Run authority, exact management outcome/receipt reference, current accepted activation/context validity and technical dispatch reference. A second delivery cannot create a second logical continuation. |
+
+Recommended sequence:
+
+1. The management tool accepts only an exact already authorized installation
+   target and proposed verified update, not arbitrary file write, package
+   download, grant expansion or execution. Receiver derives tenant/principal
+   and scope from actual authenticated context. Use existing approval policy
+   for newly required capability. An awaiting-approval response is not
+   authority to apply the change. A model cannot supply its own grant, fence
+   or semantic operation key.
+2. Durably accept the management intent before returning its acceptance or
+   ending the originating invocation. Bind the accepted request, original
+   tool occurrence, Run and expected head to B's immutable attempt; recover
+   the same identity after a lost reply. Do not equate duplicate provider
+   call IDs with a new semantic management request, and do not deduplicate
+   unrelated legitimate operations solely by identical tool name/arguments.
+   If the intent commit is unknown, do not start an update or new turn.
+3. Return bounded accepted/pending/refused status, not a Promise that waits
+   for the holding invocation's own retirement. The existing detached
+   management/Run owner drives the rest. Record a typed internal
+   management-yield reason (not a fabricated user Stop or completed
+   successful work). Close affected new action admission under the selected
+   Run/Runtime contract before requesting turn completion. An in-flight
+   parallel or queued action needs its original settlement/cancellation
+   policy; a model may issue more calls even after the tool's response.
+   Do not silently discard later independent user input, conflate
+   interrupt with CancelQueued, or auto-resume a provider queue.
+4. Await the actual supported terminal/output-drain and dependent custody
+   disposition, not just a provider result flag or LMU root promise.
+   Reconcile pending tool/approval/effect obligations through their actual
+   owners. The selected first H1 does not transfer a still-active provider
+   turn. If safe completion is unprovable, hold/refuse the handoff; an
+   observer deadline does not grant permission to force or replay it.
+5. The separate management executor rechecks current management authority,
+   expected head, required approval and the selected causal/stop policy.
+   Invoke B/C/LMU under the original accepted intent once by its durable
+   identity, reconciling uncertain dispatch/publication through its
+   original receipt. A user stop or revoke before this admission closes the
+   affected pending management path by default; after actual dispatch it
+   triggers owner-defined cancellation/reconciliation, not imaginary
+   rollback. An independently authorized management action that must
+   continue after user stop is a distinct explicit policy/operation, not
+   an implicit privilege of H1.
+6. Record the actual committed/rejected/uncertain result. Publication and
+   useful successor activation remain separate. Wake is only a delivery
+   hint; Run's durable continuation claim checks the actual old-turn
+   disposition, original receipt, current stop/authority, causal progress
+   witness and budget. Refresh Agent Context through the existing
+   activation/ResumeGate proposal before action-capable continuation.
+   Claim one semantic resume; check current authorization again at the
+   actual technical dispatch receiver. If receipt or effect remains
+   unknown, hold or report uncertainty through an explicitly non-action
+   path; do not dispatch a new action-capable turn on an assumed B.
+7. Start a new turn in the same logical conversation using the supported
+   native provider session binding. Do not promise native resume across
+   a changed cwd, credentials, binary or provider placement without
+   qualification. A deliberately new native session uses the existing
+   semantic checkpoint/continuity-loss route; it is not native continuation.
+   Reconcile unknown provider acceptance by the original technical identity.
+   One durable resume claim is not proof of exactly-once external turn
+   execution. If provider acceptance cannot be reconciled, do not resend
+   under a fresh ID; keep the actual uncertainty.
+8. At fresh tool offer, resolve current compatible contracts normally.
+   The offered-tool binding rule in H2.1 also applies to pending old
+   calls here. Never give an old callback new Run or provider authority.
+   Late completion/approval, duplicate wake and historical workflow replay
+   do not reopen a stopped Run.
+
+Use the existing engine for durable wait/wake rather than polling or creating
+a scheduler inside LMU. Temporal's [message semantics](https://docs.temporal.io/encyclopedia/workflow-message-passing)
+and [Activity idempotency](https://docs.temporal.io/activity-definition)
+support this separation: an asynchronous wake or acknowledged workflow
+message is not an actual provider/effect receipt, and Activity retries
+still require owner idempotency or reconciliation. Keep engine-specific
+history/IDs behind the existing ports. Do not introduce new Temporal Nexus
+features, new workflow engine, universal continuation state machine or
+separate agent scheduler just for this slice.
+
+### H1.3 — minimum useful E2E and cost
+
+Use one actual admitted provider tool, one durable accepted intent and
+one real signed plugin replacement. Observe old turn and output drain,
+native tool host effects/custody, useful B, exact durable result and one
+successor turn in the same conversation. Independent agent work continues.
+At owner boundaries inject lost intent reply, lost update/dispatch reply,
+duplicate delivery, actual process loss and user stop/revoke after wake
+but before dispatch. Reuse B/F's existing publication and receipt tests;
+the new distinct oracle is no re-executed management/effect or
+unauthorized/duplicate resume, including old queued work. Test the
+qualified provider's actual terminal, placement and cancellation behavior,
+not a stub that calls a continuation callback. A newly approved provider
+tuple and production adoption have their own gates. Synthetic and
+disposable fixtures use no user project or production plugin.
+
+Round 4 executed an abstract scheduling discriminator with seven events:
+old turn settled, original result observed, user stop, and two wake/dispatch
+pairs of the same continuation. Enumerate all 1,260 orders preserving each
+wake-before-its-dispatch. Both variants check readiness at wake. A variant
+that trusts that cached decision and allows each delivery to dispatch has
+88 unsafe schedules (32 duplicate-dispatch, 76 dispatch-after-stop;
+categories overlap). Rechecking current stop/readiness and reserving one
+semantic claim at dispatch has 0 violations in this model. A real
+counterexample is settled -> receipt -> wake1 -> stop -> wake2 ->
+dispatch1 -> dispatch2: a cached claim still starts after Stop. The
+guarded model is only a design discriminator; it assumes one atomic owner
+claim/current authorization and contains no actual DB, provider,
+dispatch acknowledgement or progress/fairness proof. It is not native
+E2E, an achieved exactly-once guarantee or a reason to build a toy test
+framework. Test the actual stop/claim/receiver interleaving above.
+
+Alternatives (incremental estimates; R/U/C, P/T LOC):
+
+| Option | R/U/C | P / T | Disposition |
+| --- | --- | --- | --- |
+| External operator update between completed turns | 8/9/2 | 0 additional H1; existing C/J | Useful fallback, not agent self-update/resume. |
+| Detached terminal management intent, one selected ordinary native adapter | 8/7/6 | 600–1,300 / 1,000–2,000 | Recommended H1. Claude first candidate; Codex/ACP alternatives need their own actual adapter review, not a full duplicate implementation. |
+| Synchronous self-wait or automatic blind turn replay | 3/9/5 | 100–300 / 200–500 for inadequate plumbing | Reject for liveness and unknown-effect safety. |
+
+H1 allocation stays within 600–1,300 P: 150–300 for narrow management
+tool/intent mapping, 200–450 for actual owner continuation and
+settlement join, 150–350 for one native provider's admission/receipt
+adapter, 100–200 for recovery/status integration. Reuse existing owner
+implementations first. The 6–12 engineer-day estimate assumes the
+ordinary provider, Run/activation and durable operation ports actually
+exist and can support the chosen scope. Any missing general-purpose
+product/Runtime foundation is separately owned; do not hide its
+implementation inside this small adapter or call a test Host production.
 
 ## 8. H2 — safe handover of a continuing turn, and I/J
 
 ### H2 — transfer only at a provider-supported safe boundary
 
 **IMPORTANT implementation TODO — before promising live continuation of the
-same turn.** H1 deliberately finishes a turn; H2 does not. Runtime owns
-provider execution/continuation facts, Orchestrator owns product continuation,
-and LMU owns the selected module replacement. Do not require every provider
-or CLI to expose a checkpoint they do not have.
+same turn.** H1 deliberately finishes a turn; H2 preserves the same logical
+product turn while progressing through an explicitly supported step
+boundary. It need not, and must not claim to, migrate a provider's internal
+execution stack. Runtime owns native provider and execution facts; Run owns
+continuation; Agent Context owns semantic fit; LMU owns module replacement.
 
-1. Inventory one native provider/harness supporting a real known boundary
-   (e.g. after a completed model step with settled tool/approval obligations).
-   Describe what the provider can safely resume, its actual compatibility
-   contract and unresolved effects. A returned Promise or output chunk is
-   not sufficient evidence.
-2. Bind the exact offered tool catalog revision, tool contract/implementation,
-   original invocation and generation to pending tool calls. Before handover
-   stop new old admissions at the chosen boundary; drain or reconcile pending
-   effects/approvals. Use a narrow versioned checkpoint of owner state,
-   original Run/operation and receipt identities, not JS closures, stack
-   snapshots or opaque foreign session internals.
-3. Prepare compatible B, validate checkpoint/state/grants and transfer only
-   the selected authority under the actual owner CAS/fence. Re-resolve
-   compatible tools for the next step under fresh current grants; a pending
-   old call does not acquire new authority. Preserve original provider and
-   output identities according to the supported contract.
-4. Recover a lost acknowledgement by original identity, and resume once.
-   If checkpoint or state is incompatible, effect remains unknown, provider
-   fails, or custody cannot be proved, retain/pin A or report the explicit
-   allowed interruption. No automatic arbitrary replay or cross-provider
-   migration.
+#### H2.1 — offered-tool contract and actual admission boundary
 
-**Smallest acceptance:** real selected provider checkpoint, one useful old
-model step and one successor step in the same supported continuing turn,
-independent output/effect log, no duplicate tool or input, denied stale
-writer. Deliberately change a same-name tool contract while an old request
-is pending; reject reinterpretation. Inject unknown effect and competing
-handover/crash around authority transfer; fail closed or reconcile exactly.
-If provider cannot expose the real boundary, stop H2 for that profile.
+A new plugin can expose the same display name with a different schema,
+semantics or permissions. A model may already hold the old tool declaration
+or an outstanding tool call. A registry lookup by name at dispatch is
+therefore insufficient even when the candidate passed compatibility.
+Before sending an action-capable request, bind a closed offered-tool
+snapshot in the existing Runtime/Agent Context materialization contract:
 
-Alternatives: pin and drain (9/8/5; D already counted), H2 safe-step handover
-(8/6/7; 500–1,100 P, 900–1,700 T incremental to H1's identity contracts),
-automatic cancellation/restart where explicitly safe (5/8/4;
-200–450 P, 400–800 T; not an equivalent continuation guarantee).
+- Actual product Run/authority generation and technical runtime binding;
+  logical step/operation identity and exact provider request correlation.
+- For each offered name/alias: unambiguous semantic capability/contract
+  revision, exact argument/result schema or immutable schema reference,
+  selected implementation/closure and generation, relevant artifact and
+  current owner scope. Retain immutable offer facts while any old call can
+  arrive or settle; use existing state/asset retention.
+- For each actual returned tool occurrence: provider call correlation
+  **scoped to that request**, original owner-issued command/operation ID,
+  accepted payload fingerprint, exact offered binding and receipt
+  reference. Provider IDs and model arguments are not global idempotency
+  keys or authority. Bind approved effect payload and scope to its actual
+  receiver; prevent old-call replay or same-ID changed meaning.
+
+At receiver admission, resolve the exact offer (not the newest catalog),
+validate the original schema and current grants/fences, and reserve the
+selected generation atomically through its actual owner. If the binding
+or evidence is absent/stale, refuse or follow the existing explicit
+compatibility protocol. Do not silently reinterpret an old payload, route
+it to B under a reused name, or treat a schema digest as permission.
+A newly offered compatible B can use the same display name only in a new
+properly bound request. Keep the snapshot narrow and bounded: no duplicate
+global capability catalog, manifest engine or durable store of arbitrary
+provider internals. Use the actual owner references/digests, not a second
+business data aggregate. Retain old offer facts, not blanket executable
+authority, over the selected replay horizon.
+
+#### H2.2 — concrete first candidate, not generic live migration
+
+The inspected Codex, Claude and OpenCode sources/qualification reports in
+H1.1 do not establish a safe in-turn replacement checkpoint. Provider
+terminal/restart, output notifications, hooks, MCP discovery, interrupt
+or dynamic tool listing alone do not establish that the provider has no
+pending tool calls or can continue with a different exact offer.
+Do not silently interpret H1 as H2.
+
+**Recommend a first native experiment using an application-controlled
+request/response step loop through one existing qualified model-provider
+adapter.** The documented [OpenAI Responses function-calling flow](https://developers.openai.com/api/docs/guides/function-calling)
+is a concrete candidate: the application offers function definitions,
+receives correlated calls, executes its own tools, and submits their
+results in a subsequent model request. The step boundary is owned by the
+Host, not an unsupported suspension inside Codex CLI/Claude Code. This is
+a documented mechanism, not evidence that our Runtime already implements
+that loop or that a chosen model/credential/provider profile has passed.
+Inventory the existing owner adapter first. Select a real compatible
+Responses tuple or equivalent explicit function-call provider boundary
+through the existing Provider Access/Agent Execution selection. Do not
+add direct API usage, new credentials/cost, provider SDK or a new agent
+harness as an incidental dependency of H2; if the selected product lacks
+an admitted step-loop capability, present the separate prerequisite and
+its cost for owner decision before dependent production work.
+
+For the first bounded H2 select external/authorized management between
+completed steps, one logical continuing product turn and at most one
+outstanding model request and app-executed tool call. Request a single
+tool-call mode where supported and validate the actual complete response;
+unexpected multiple calls or unsupported built-in/background actions
+must not reach an unqualified path. Do not rely on model compliance with
+a prompt to establish quiescence. No general parallel-tool checkpoint,
+open provider stream handoff, native session conversion, arbitrary
+cross-provider migration or captured stack continuation in this slice.
+
+1. Offer A's exact tool snapshot using H2.1. The real model request returns
+   a completed, correlated tool call (not partial streamed arguments).
+   Execute one useful A capability through the actual effect owner.
+   Observe its exact terminal result and original effect receipt. Retain
+   any necessary provider continuation items through the existing native
+   binding contract and a bounded artifact/history policy.
+2. Stop admission of the next step at the **Host-controlled** boundary:
+   model request and output accounting resolved, all offered/accepted
+   tool calls in that step terminal or authoritatively reconciled,
+   required approvals/side effects settled, and no already-dispatched
+   next provider request. Capture a versioned checkpoint reference with
+   the same logical turn/operation identity, completed step and original
+   result/receipt correlation, current context basis and remaining causal
+   and usage budgets. Preserve exact required provider continuation data;
+   do not invent a public checkpoint schema or serialize private provider
+   reasoning, credentials, fences or JS closures into a portable format.
+   An idle-looking transport or returned Promise cannot witness this
+   boundary by itself.
+3. Apply B/C replacement through the actual authorized management owner
+   with the expected head/basis and valid current Run/Runtime authority.
+   Before resuming, validate the exact checkpoint, compatible new offer,
+   current grants and activation/ResumeGate. If an actual provider/native
+   successor is required, use Runtime's accepted generation/fencing
+   contract; plugin generation changes alone do not restart a provider.
+   Never have two action-capable runtime generations for the same Run
+   authority generation. Preserve permitted unrelated work without minting
+   extra quota.
+4. Issue the next model request with the exact prior required tool result
+   correlation and newly admitted B offer. The same logical product turn
+   progresses without resubmitting the original user input or executing
+   A again. The native API response/request IDs may change; this does not
+   mean the same opaque provider-internal turn was migrated. The owner
+   records actual next-step acceptance/receipt and reconciles ambiguity
+   before any retry. Duplicate wake, stale tool result, incompatible
+   checkpoint, user stop or lost ACK cannot create a second action step.
+5. If original tool/provider acceptance is unknown or a required
+   continuation cannot be represented at the actual boundary, retain A or
+   the explicitly held operation under existing authority; do not offer
+   a false successful H2. A separately authorized H1/new-turn or
+   interruption fallback has a different continuity guarantee and is
+   reported as such. No automatic provider migration to make a demo pass.
+
+**Smallest useful H2 E2E:** use one real selected model/API and actual
+application-owned tool loop with disposable data and explicit spend
+authorization/budget for live calls. Force or constrain the selected
+function call in the qualification to make the tool path reproducible,
+but independently observe actual output and receipts. First model step
+requests A's useful capability; its effect/result settles; update to B
+at the proven Host boundary; second model step receives A's original
+result and B's newly offered contract, obtains a distinct useful B
+result and completes the same logical turn. No repeated user input or
+duplicate effect. Inject a same-name changed argument schema while an
+old call is pending (refuse reinterpretation), unknown prior effect,
+late old response/stop, and duplicate resume. Observe actual receiver
+effects, native model/request/step correlations and independent sibling
+continuity. Reuse H1/B/C's durable race/original-receipt tests; add only
+the missing offer-binding and actual completed-step/next-request joins.
+A fake provider loop can test the rejecting contract but cannot qualify
+the real API. No requirement to run the entire model-provider matrix or
+duplicate every provider's ordinary turn tests.
+
+| H2 path | R/U/C | Incremental P / T | Decision |
+| --- | --- | --- | --- |
+| Pin already admitted turn to A, use B for new turns | 9/8/5 | D already counted; no additional H2 implementation | Baseline/fallback, not H2 completion. |
+| Existing admitted application-owned model-step loop and explicit function-call boundary | 8/6/7 | 500–1,100 / 900–1,700 beyond H1 | Preferred first H2; Responses or equivalent actual selected provider. |
+| Native opaque-agent safe-point API | 8/4/7 | 400–1,000 / 800–1,800 **if** actual checkpoint exists | Alternative, not presently proved by inspected Codex/Claude/OpenCode reports. No implementation estimate for inventing unsupported provider behavior. |
+| Replay/interrupt and new provider turn as if continuing | 5/8/4 | 200–450 / 400–800 | Only separately authorized safe restart; not H2. |
+
+H2's conditional 500–1,100 P allocation: 150–300 offer identity/receiver
+binding (reuse H1's intent/receipt contracts), 150–350 selected
+checkpoint/step barrier, 100–250 existing model-loop adaptation,
+100–200 continuation/status join. Keep its original 5–10 engineer-day
+range if an admitted step loop exists. The source inspection has **not**
+established such a production loop in Runtime; if absent, a minimal
+separate one-provider application-controlled function-call loop and
+actual Provider Access/operation integration is a prerequisite to
+estimate independently (initial contingency 900–1,800 P,
+1,200–2,400 T, 10–18 engineer-days; R/U/C 7/5/7, very conditional).
+Do not include this contingency in H2's base estimate, the interactive
+A–F+G+H1+J total or any implementation commitment without actual
+owner inventory and profile selection. Reuse an existing admitted
+implementation whenever possible; if none exists, the owner chooses
+the minimal actual target versus alternative native checkpoint. No
+full agent-loop rewrite merely to claim competitive parity.
 
 ### I — actual isolation for untrusted code
 
@@ -1243,7 +1489,7 @@ Proposed review lenses (not completed work and not a fixed artificial checklist)
 1. Source/owner reuse and precise dependency/placement (completed in v1).
 2. Durable state, authority, crash boundaries and idempotency (completed in v2).
 3. Lifetime, streams, recycling, concurrent ownership and old/new bindings (completed in v3).
-4. Agent handoff, offered-tool contracts and real provider limitations.
+4. Agent handoff, offered-tool contracts and real provider limitations (completed in v4).
 5. Trust, artifact/receiver boundaries, native containment and revocation.
 6. Authoring/UX, proportional tests and comparative benchmarks.
 7. Integrated scope/estimate/schedule, counterexamples, owner routes and
@@ -1255,7 +1501,8 @@ Proposed review lenses (not completed work and not a fixed artificial checklist)
 | v1 | Completed, 1/7 | First new owner continuation. Reviewed exact GM public plan/emitter/Assembly run and LMU single-domain invocation/authority source. Fixed false assumptions about equal graph digests, partial live assembly, unscoped identities, borrowed owner disposal and cross-domain atomic update; added bounded implementation sequence, refusal/stop criteria, C estimate breakdown and three nonduplicated test groups. No new production code or owner API adopted. |
 | v2 | Completed, 2/7 | Reviewed actual LMU synchronous admission, preparation and original authority receipt laws, EF ADR-0011, Orchestrator ADR-0095 and Runtime S2. Fixed intent ordering before startUpdate, specified owner-scoped durable facts, visibility barrier, recovery/revocation and exact attempt/physical custody, compared durable alternatives and executed the bounded abstract visibility discriminator. B estimate retained; no native E2E or new public contract claimed. Owner extended the overall goal to actual end-to-end implementation after round 7. |
 | v3 | Completed, 3/7 | Reviewed actual LMU GenerationOwner, invocation/cleanup contracts, GM Resources, EF data-URL evaluation and Runtime native-custody boundaries. Selected scoped stream consumption reusing the admitted Promise before any escaped-handle API; specified blocked-pull cancellation, exact finalization/debt, separate evaluation/asset/work/history budgets, bounded coordinator renewal, realm overlap and transport/stop ownership. Executed two exploratory Node 22 language/loader probes. D/E/G estimates retained; no supported-target runtime/production qualification or API adoption claimed. |
-| v4–v7 | Await actual new owner turns | Record real changes and dispositions only after each respective round. |
+| v4 | Completed, 4/7 | Audited exact native Codex/Claude/OpenCode evidence and current Runtime provider source, Run/Context OD-033/028 and ADR-0116; compared documented explicit Responses model-step tool calls and Temporal message/activity semantics. Separated management yield from user Stop, durable claim from actual provider acceptance, exact offered-tool binding from latest-name lookup, and same logical turn from opaque native-session migration. Recommended a concrete H1 candidate and a qualified Host-controlled H2 experiment, exposed missing-loop contingency instead of hiding it in adapter LOC, and ran an abstract 1,260-order stop/duplicate-wake discriminator. No new provider or production runtime qualification claimed. |
+| v5–v7 | Await actual new owner turns | Record real changes and dispositions only after each respective round. |
 
 ### Implementation continuation and completion ledger
 
@@ -1280,7 +1527,7 @@ The plan is not a release gate or permission to weaken existing protections.
 
 | Completion phase | Current state | Required result |
 | --- | --- | --- |
-| Planning review v1–v7 | 3/7 | Seven substantive owner-message rounds, accepted applicable design choices, reviewed plan and published navigation |
+| Planning review v1–v7 | 4/7 | Seven substantive owner-message rounds, accepted applicable design choices, reviewed plan and published navigation |
 | Shared foundation A–F | Not delivered by this planning PR | Actual selected installed journey and qualified lifetime/durable/native owner contracts |
 | Five follow-ups G, H1, H2, I, J | Not delivered by this planning PR | Each selected profile implemented and exercised through its actual owner/native/product E2E, including supported failures |
 | Runtime C0–C3 and applicable product adoption | Not delivered by this planning PR | Actual scoped capacity, control, recovery and relevant integration proof; no automatic larger fleet claim |
