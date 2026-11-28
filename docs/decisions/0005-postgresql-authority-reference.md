@@ -297,6 +297,11 @@ the real acquisition transaction after COMMIT, proves the original acknowledgeme
 and physical preparation are still joined, then releases that same operation.
 The same-head case also requires recovery after an actual failed PostgreSQL
 readback, without replacing the original resource owner.
+The cold case also pauses an original management COMMIT acknowledgement while
+close seals new history and management commands. Only release of an existing
+gate remains admitted during finalization; the original command must settle
+before the same SQL owner closes. The unchanged pure-history renewal case
+independently checks that this admission cutoff precedes the original SQL join.
 
 The existing Resources scope owns pending verification, evaluation and native
 cleanup. The durable publication intent supplies its immutable source/acquisition
@@ -314,8 +319,8 @@ are useful prerequisites; they do not qualify multi-process Host behavior,
 registry transport, crash recovery or the actual Chromium campaign.
 
 The implemented review candidate exceeds the initial size estimate: relative
-to the Core-retention baseline it adds 898 and removes 62 mechanism TS lines,
-adds 405 and removes 16 SQL lines, and adds 737 and removes 42 scenario,
+to the Core-retention baseline it adds 892 and removes 61 mechanism TS lines,
+adds 405 and removes 16 SQL lines, and adds 749 and removes 42 scenario,
 staging and portable-author TS lines. The existing 77-line finite loader moves
 unchanged and is excluded from those totals. Closed persisted-value parsers,
 transactional replay/cleanup guards and joining original pending acquisitions

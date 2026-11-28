@@ -222,7 +222,19 @@ async function coldBoundaries(campaign: Campaign, input: InstalledCaseInputs, do
   const immutableParent = await management(owner, reparent, "rejected");
   assert.deepEqual(await inventory(owner), after, "an admitted source changed its immutable artifact parent or acquired again");
   for (const item of after.acquisitions) { disposed(item); await assert.rejects(lstat(string(item["path"])), cause => cause instanceof Error && "code" in cause && cause.code === "ENOENT"); }
-  await owner.finish(); await userBytes(setup); return { optional: accepted["description"], outcomes, immutableParent, evaluations: 0, applicationAssets: 0 };
+  const enable = await request(owner, "enable-before-close", { action: "enable", sourceId: "source/A" });
+  await owner.call("pause", { kind: "control", phase: "after-commit", name: "original-cold-control" });
+  const pending = owner.call("manage", { request: enable }); await owner.event("barrier", { name: "control/after-commit" });
+  const closing = owner.call("close"); let closed = false;
+  void closing.then(() => { closed = true; return null; }, () => { closed = true; return null; });
+  await owner.event("close-finalizing"); assert.equal(record(await owner.call("inspect"))["phase"], "finalizing");
+  assert.equal(closed, false, "final close must join the original management acknowledgement");
+  await assert.rejects(owner.call("manage", { request: enable }), /host-finalizing/u);
+  await assert.rejects(owner.call("management-lookup", { request: enable }), /host-finalizing/u);
+  await owner.call("release", { name: "original-cold-control" });
+  const enabled = record(await pending); assert.equal(enabled["status"], "applied"); assert.deepEqual(enabled["request"], enable);
+  await owner.finish(closing); await userBytes(setup);
+  return { optional: accepted["description"], outcomes, immutableParent, evaluations: 0, applicationAssets: 0, originalControlJoinedAfterAdmissionSealed: true };
 }
 
 async function lostManagementAcknowledgement(campaign: Campaign, input: InstalledCaseInputs): Promise<unknown> {

@@ -199,24 +199,18 @@ async function runtimeHost(config: HostConfig, emit: Emit): Promise<void> {
   let finalization: Promise<Record<string, unknown>> | undefined;
   async function finishClosing(): Promise<Record<string, unknown>> {
     const original = await originalRuntimeClose ?? null;
-    // Keep original release controls usable while the actual commands join.
-    // No new management or acquisition command is admitted while draining.
+    if (runtime !== undefined && !runtime.inspect().ownershipReleased) {
+      return { complete: false, runtime: original, currentRuntime: runtime.inspect(), native: { complete: false, joined: false }, issues: [], phase };
+    }
+    // Seal new history/recovery SQL before joining the original commands.
+    // Existing release gates remain usable; they admit no new operation.
+    phase = "finalizing"; emit({ type: "close-finalizing" });
     const commands = await Promise.allSettled(originalCommands);
     const updates = await Promise.allSettled(completions.values());
     const cold = await installed?.closeCold() ?? complete;
     const issues = [...commands, ...updates].flatMap(outcome => outcome.status === "rejected"
       ? [outcome.reason instanceof Error ? outcome.reason.message : String(outcome.reason)] : []);
-    if (runtime !== undefined && !runtime.inspect().ownershipReleased) {
-      return { complete: false, runtime: original, currentRuntime: runtime.inspect(), cold, native: { complete: false, joined: false }, issues, phase };
-    }
-    if (!cold.complete || issues.length > 0) { return { complete: false, runtime: original, cold, native: { complete: false, joined: false }, issues, phase }; }
-    // This synchronous boundary forbids later history/recovery SQL from
-    // starting after the last retained command/authority join.
-    phase = "finalizing"; emit({ type: "close-finalizing" });
-    const finalCommands = await Promise.allSettled(originalCommands);
-    issues.push(...finalCommands.flatMap(outcome => outcome.status === "rejected"
-      ? [outcome.reason instanceof Error ? outcome.reason.message : String(outcome.reason)] : []));
-    if (issues.length > 0) { phase = "draining"; return { complete: false, runtime: original, cold, native: { complete: false, joined: false }, issues, phase }; }
+    if (!cold.complete || issues.length > 0) { phase = "draining"; return { complete: false, runtime: original, cold, native: { complete: false, joined: false }, issues, phase }; }
     const native = await authority.close();
     if (!native.complete || issues.length > 0) { phase = "draining"; return { complete: false, runtime: original, native, issues, phase }; }
     try { await ingress?.close(); }
@@ -309,7 +303,8 @@ async function runtimeHost(config: HostConfig, emit: Emit): Promise<void> {
   async function handle(message: Record<string, unknown>): Promise<unknown> {
     const command = string(message["command"]);
     if (phase === "draining" && !recovery.has(command)) { throw new Error("host-draining"); }
-    if ((phase === "finalizing" || phase === "closed") && command !== "inspect" && !closingCommands.has(command)) { throw new Error("host-finalizing"); }
+    if ((phase === "finalizing" || phase === "closed") && command !== "inspect" && !closingCommands.has(command)
+      && !(phase === "finalizing" && command === "release")) { throw new Error("host-finalizing"); }
     const handler = handlers[command]; assert.ok(handler, "unknown bounded Host command: " + command);
     return await handler(message);
   }
