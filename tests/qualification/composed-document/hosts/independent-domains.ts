@@ -1,6 +1,7 @@
 import { baseline, invoke, published, summary } from "./live-cases.js";
 import { createComposedRuntime } from "./runtime-host.js";
 import { requireFact, throwFailures, type ArtifactInputs, type EnvironmentFactory, type NativeEnvironment } from "./environment.js";
+import { createStreamRequest, runStream } from "./stream-fixture.js";
 
 export async function qualifyIndependentDomains(create: EnvironmentFactory, artifacts: ArtifactInputs) {
   for (const order of [0, 1]) {
@@ -16,13 +17,16 @@ export async function qualifyIndependentDomains(create: EnvironmentFactory, arti
     const failures: unknown[] = [];
     try {
       await left.construct(); await right.construct(); await baseline(left); await baseline(right);
-      const pending = invoke(held, { kind: "held-view", barrier: "independent" });
+      held.generations.streams.configure("A", { holdPull: { index: 0, barrier: "independent" } });
+      const input = createStreamRequest();
+      const pending = order === 0 ? runStream(held, input) : invoke(held, { kind: "held-view", barrier: "independent" });
       await held.environment.entered("independent");
       const retained = await published(held, "B");
       await (await published(free, "B")).completion; await (await published(free, "C")).completion;
       await summary(free, "C", "Author revision 0\nBy author: seed");
       requireFact(held.environment.alive("A") && !free.environment.alive("A"), "c.independent-native-custody");
       held.environment.resume("independent"); await pending; await retained.completion;
+      if (order === 0) { requireFact(input.chunks.join("") === "seed", "d.independent-domain-stream"); }
       requireFact((await held.closeParent()).complete, "c.independent-first-close");
       await summary(free, "C", "Author revision 0\nBy author: seed");
       requireFact(free.environment.alive("C") && free.environment.foreignIntact(), "c.independent-owner-survival");
@@ -33,5 +37,5 @@ export async function qualifyIndependentDomains(create: EnvironmentFactory, arti
     for (const environment of [first, second]) { try { environment.dispose(); } catch (cause) { failures.push(cause); } }
     throwFailures(failures, "independent domains and/or native disposal failed");
   }
-  return { orders: 2, independentHeads: true, exactNativeOwners: true };
+  return { orders: 2, streamAndFiniteWork: true, independentHeads: true, exactNativeOwners: true };
 }

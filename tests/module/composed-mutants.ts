@@ -19,7 +19,7 @@ interface ByteDefect {
   readonly edits: readonly { readonly marker: string; readonly replacement: string }[];
   readonly caseName: string;
   readonly oracle: string;
-  readonly baselineCase: "construction-plain";
+  readonly baselineCase: "construction-plain" | "stream-document";
 }
 
 export const composedByteDefects = Object.freeze([
@@ -46,6 +46,21 @@ export const composedByteDefects = Object.freeze([
     file: "out/<target>/generation-owner.js", browserPath: "/out/generation-owner.js",
     edits: [{ marker: "const port = binding.provider.create();", replacement: "const port = bindings[0].provider.create();" }],
     caseName: "same-plan-distinct-factories", oracle: "c.original-factory-binding", baselineCase: "construction-plain",
+  }),
+  Object.freeze({
+    id: "stream-finalizer-detached", target: "packed-reference-package",
+    file: "node_modules/@fixture/composed-document/dist/features/document-runtime/application/use-cases/consume-document-stream.js",
+    browserPath: "/packages/@fixture/composed-document/features/document-runtime/application/use-cases/consume-document-stream.js",
+    edits: [{ marker: "finalization = await finalize(finish, settled);",
+      replacement: 'void finalize(finish, settled).catch(() => {}); finalization = { status: "completed" };' }],
+    caseName: "stream-held-finalizer", oracle: "d.finalizer-retains-native", baselineCase: "stream-document",
+  }),
+  Object.freeze({
+    id: "stream-oversized-delivery", target: "packed-reference-package",
+    file: "node_modules/@fixture/composed-document/dist/features/document-runtime/application/use-cases/consume-document-stream.js",
+    browserPath: "/packages/@fixture/composed-document/features/document-runtime/application/use-cases/consume-document-stream.js",
+    edits: [{ marker: "size > port.limits.chunkBytes", replacement: "false" }],
+    caseName: "stream-bounded-delivery", oracle: "d.chunk-byte-bound", baselineCase: "stream-document",
   }),
 ] satisfies readonly ByteDefect[]);
 

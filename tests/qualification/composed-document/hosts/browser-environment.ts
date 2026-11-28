@@ -108,6 +108,18 @@ export function createBrowserEnvironment(options: EnvironmentOptions): NativeEnv
       const lease = leases.find(value => value.generation === generation);
       return lease !== undefined && listenerPresent(lease);
     },
+    probeAlive: async generation => {
+      const channel = new MessageChannel();
+      try {
+        const message = new Promise<void>(resolve => {
+          channel.port1.addEventListener("message", () => { resolve(); }, { once: true });
+          channel.port1.start();
+        });
+        channel.port2.postMessage("observe-owned-listener"); await message;
+        const lease = leases.find(value => value.generation === generation);
+        return lease !== undefined && listenerPresent(lease);
+      } finally { channel.port1.close(); channel.port2.close(); }
+    },
     releases: generation => leases.find(value => value.generation === generation)?.releases ?? 0,
     aborted: generation => leases.find(value => value.generation === generation)?.signal.aborted ?? false,
     acquired: () => leases.map(value => value.generation),
