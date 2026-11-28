@@ -1,8 +1,8 @@
 # Competitive extension and live-evolution implementation plan
 
 **Priority: IMPORTANT — owner-requested implementation TODO.**
-Version 2, 2026-11-28. Detailed proposal; completed substantive,
-owner-triggered review rounds: **2/7** (see section 12). The owner now
+Version 3, 2026-11-28. Detailed proposal; completed substantive,
+owner-triggered review rounds: **3/7** (see section 12). The owner now
 requires actual implementation and end-to-end delivery after the seven
 planning rounds; publishing this plan alone does not complete that goal.
 This is the single coordination plan for the competitive extension journey.
@@ -531,31 +531,213 @@ domain with no dynamic impact surface, reduce C to the needed subset.
   If a cross-domain compatible migration is later selected, it needs its
   own partial-apply and recovery evidence, not this single-domain proof.
 
-### D — explicit stream lifetime
+### D — explicit stream lifetime: reuse the existing admitted invocation
 
-Start with one consumer, one outstanding pull, finite bounds and explicit
-close in the existing composed-document or execution-session reference.
-Reserve before exposing the stream; retain exact generation, nested calls,
-pending pulls and original finalizer through real settlement. Demand controls
-buffer count/bytes; choose bounded refusal/wait instead of silent loss.
-Abort, consumer return and deadline are requests/observations, not physical
-completion. Keep never-started acquisition absent; an opened abandoned
-stream remains owned until actual disposition. A stream that cannot establish
-the guarantee refuses stronger update mode. Do not put escaped iterators
-inside the existing finite Promise contract. Use LMU's E1 proposal and
-qualified native Resources/Effect only where its real semantics match.
+**IMPORTANT before promising streaming continuity.** The first selected
+profile is a trusted, bounded, transient response stream with one consumer,
+one outstanding pull and acknowledged delivery. It is not Runtime's
+canonical output feed, a durable event log, reconnect/replay, arbitrary
+detached work or an infinitely open provider session. Those keep their
+actual owner contracts. Qualify the smallest useful streaming semantics
+in the existing composed-document or execution-session reference.
 
-### E — finite loader/retention budget
+#### D.1 — source-checked minimum extension (round 3)
 
-Count actual cumulative evaluations and retained bytes before execution,
-including failed export validation after top-level code may run. Keep
-generation, source and companion asset holds with their real owner; never
-delete held bytes or decrement residency just because logical retirement
-finished. Bound attempts, active work, predecessors, admitted assets, cleanup
-debt and actual realm lifetime. Refuse or perform a qualified controlled
-restart at exhaustion. Measure heap/RSS, handles/listeners, live owners and
-actual native stop as applicable; do not claim ESM unloading or unbounded
-cache-busting. Move to G only if continuous use needs realm recycling.
+At [LMU da34ba61, GenerationOwner](https://github.com/agent-teams-ai/live-module-updates/blob/da34ba61c0998acf526465ba047b4f5eab44d85b/src/features/update-operation/application/generation.ts),
+start() reserves the selected generation before invoking the provider.
+The work record remains active until the returned Promise and registered
+descendant calls settle; #finish closes new child admission and waits for
+existing children. The [current public invocation contract](https://github.com/agent-teams-ai/live-module-updates/blob/da34ba61c0998acf526465ba047b4f5eab44d85b/src/features/update-operation/application/ports/invocation.ts)
+does not lease an escaped iterator, resource or returned function. Closing a
+generation seals new roots and waits for its work before native release.
+Its continuation is generation affinity, not an effect permission.
+
+**Prefer a scoped consumption adapter first:** keep producer iteration,
+acknowledged consumption and native finalization inside one existing
+admitted Promise invocation. For trusted in-process use, a product-owned
+typed operation accepts a narrow consumer/sink callback and cancellation
+input, not an arbitrary service context; the provider and Host own their
+actual semantics. The callback/signal is local invocation input, never an
+inert plugin manifest, cross-process serialized function or durable state.
+For G, the Host-owned transport maps the same long-lived operation to
+bounded message/credit and cancellation frames. Do not change the ordinary
+LMU invoke() or introduce a public generic lease registry to wrap a Promise.
+
+| Proposed internal phase | Ownership rule |
+| --- | --- |
+| Admitted/opening | Reserve exact generation/work slot before creating producer or exposing any continuation. Inert request creation acquires nothing. Register actual native stream/resource custody before work. |
+| Pulling/delivering | One outstanding pull; wait for actual next result and acknowledged consumer delivery before issuing another pull. Nested invocation uses the same bound generation and existing shared work budget; current receiver authority still applies. |
+| Cancel requested | Set a one-way admission latch before signaling; no new pull or delivery after cancellation except explicitly permitted owner settlement. Signal the actual producer/sink once; preserve in-flight work and exact ownership. |
+| Settling/finalizing | Observe the original in-flight pull, sink and native close/finalizer. Issue iterator return/close according to that producer contract; join one original finalization flight. Never start duplicate disposal in a competing callback. |
+| Settled or retained debt | Resolve the admitted Promise only after its work settles, or transfer a specifically identified unresolved physical-cleanup obligation to an existing native owner that retains it and prevents unsafe forgetting/reclaim. No owner gap, fabricated successful close or implicit retry. |
+
+Implementation details:
+
+1. Reuse current root/child accounting, rather than independently counting
+   each next() as a fresh invocation against the latest generation. One
+   admitted root owns the producer/sink sequence. If the child-work limit
+   is exhausted, propagate the existing typed refusal; don't wait for a
+   permit the holding root itself prevents from becoming available.
+   Define finite maximum open streams and native work per selected domain.
+2. Check cancellation at admission, before issuing a pull, before
+   delivery and after awaited operations. Capture original producer,
+   cancellation and finalizer callables under their actual owner; do not
+   expose raw escaped access. Normal exhaustion, producer failure,
+   consumer failure and cancellation share the same exact finalization
+   path with their distinct outcomes. An observer abandoning its wait
+   does not end the invocation.
+3. A pending next() may prevent AsyncGenerator.return() from executing.
+   Cancellation therefore must use the actual supported out-of-band
+   producer cancellation/interrupt channel, not enqueue return behind a
+   blocked pull and claim progress. No universal forced interruption of
+   trusted JS. If the producer ignores cancellation, retain the generation
+   and charged work; report pending/debt and refuse excess admission.
+   A separate qualified native stop (G/I) may reconcile physical custody.
+   Do not try concurrent iterator operations unless that provider
+   explicitly supports them.
+4. Finalize the invocation's own resource scope before releasing its
+   admitted work, not by waiting inside it for generation.close(), which
+   waits for that very work to drain. A sink/finalizer cannot synchronously
+   await its own turn or retirement; use the existing detached management
+   owner for such actions. Do not await a child while holding the only
+   control resource it needs to settle. Keep cancel/stop available outside
+   exhausted data admission.
+5. Enforce size/count limits at actual producer and transport admission,
+   including chunk encoding and pending delivery. One outstanding pull is
+   not a memory bound if arbitrary code can allocate an oversized chunk.
+   Measure supported cooperative producer limits; reject oversized
+   payloads before accepting more or buffering on the receiving side.
+   Account for any upstream producer queue. Cancellation may end this
+   transient stream with a typed partial outcome; never silently discard
+   required canonical provider output or replay it as a new effect.
+6. Use [GM Resources actual public scope types](https://github.com/agent-teams-ai/get-modular/blob/e5bed69b096949346b9c2ffeed24850f86abd406/packages/resources/src/features/scope/types.ts)
+   and [native implementation](https://github.com/agent-teams-ai/get-modular/blob/e5bed69b096949346b9c2ffeed24850f86abd406/packages/resources/src/features/scope/scope.ts)
+   where the selected owner uses Resources. Escalate asks for faster
+   release; abandon ends only the caller's observation and may return
+   settled:false. Neither releases a resource. The [LMU Resources adapter](https://github.com/agent-teams-ai/live-module-updates/blob/da34ba61c0998acf526465ba047b4f5eab44d85b/src/features/update-operation/adapters/resources.ts)
+   already returns the actual scope close flight. The [cleanup capture](https://github.com/agent-teams-ai/live-module-updates/blob/da34ba61c0998acf526465ba047b4f5eab44d85b/src/features/update-operation/application/cleanup-report.ts)
+   rejects unsettled/malformed observations. Do not map abandon-only
+   results to successful LMU cleanup or new retry authority. If cleanup
+   physically failed, retain the original obligation and retry only
+   through the existing owner after actual settlement permits it.
+   An ordinary throw must not be used to disguise a still-live native
+   flight as a safely retryable cleanup. Use native Effect lifetime only
+   where its actual carrier and finalization semantics are selected.
+
+Alternatives for the actual consumer (R/U/C, incremental P/T LOC):
+
+| Option | R/U/C | P / T | Disposition |
+| --- | --- | --- | --- |
+| Materialized bounded finite result | 9/9/2 | 0–100 / 100–250 | Reuse ordinary invocation if streaming is unnecessary; not live-stream parity. |
+| Scoped consumption inside the admitted Promise, one consumer | 9/8/5 | 350–750 / 600–1,200 | Recommended first D; uses the current generation owner without changing its public API. |
+| Independently returned pullable handle with explicit transferable custody | 8/6/7 | 650–1,300 / 1,000–2,000 | Alternative if a real API requires escaped open/next/close. Prove transfer before root settlement, exact lease ownership, abandoned-open recovery and native finalizer. Review a narrow successor only then; not additive to the selected D estimate. |
+| Bare returned iterator, implicit lifetime or timeout-based release | 3/9/2 | 0–100 / 100–200 for plumbing, not a correct stronger profile | Reject. Returning an object does not extend its generation. |
+
+#### D.2 — distinct evidence, not redundant tests
+
+Extend the existing composed reference with one useful scenario: consume A
+across a delayed pull and a nested call, publish B, serve useful fresh B
+and independent sibling work, then settle A and observe the original
+resource release. In the same fixture, vary the terminal condition for
+early consumer break, ignored cancellation while a pull is blocked,
+producer/sink failure and original finalizer debt; observe actual pull and
+delivery counts, original close flight, work occupancy and physical holder.
+Add the intentional early-release/oversize negative control to that
+scenario. Exercise capacity and control progress without copying the
+existing finite invocation/replay/cleanup suites. Independently wired
+Node and Chromium targets qualify the same selected contract, not a claim
+that every native provider supports interruption.
+
+Exploratory local probe on Node 22.16.0: one async generator's next() was
+held on a controlled unresolved Promise, return() was issued, and neither
+settled nor entered finally before releasing the barrier; after release
+finally executed once. This is actual language/runtime behavior in that
+local probe, not LMU native E2E or a supported Node 24/26 qualification.
+Do not add a separate test harness for this probe; use it to design the
+actual discriminating blocked-pull scenario.
+
+D's 350–750 P estimate remains conditional: 120–250 scoped consumption
+and close sequencing, 100–220 cancellation/bounded delivery adapter,
+80–180 native custody/error join, 50–100 selected Host wiring. No new
+generation/lease manager budget; reduce if existing consumer-owned code
+already implements the contract. If a public escaped-handle requirement
+is demonstrated, replace/re-estimate this row rather than counting both.
+
+### E — finite loader, artifact retention and coordinator renewal
+
+#### E.1 — distinguish four independent budgets and lifetimes
+
+[EF candidate evaluate() at de323977](https://github.com/agent-teams-ai/extension-foundation/blob/de323977f1320280496d2d7f4d894b4a7beaef20/packages/node-artifact/src/features/verified-artifact/evaluate.ts)
+authorizes the captured exact verified bytes, creates a fresh evaluation
+identity and imports a data URL with that identity; export validation runs
+**after** import. Even a validation failure may leave executed code and
+native obligations. readAsset returns a copied Uint8Array, not a durable
+custody reference. This first candidate does not supply general Node
+dependency loading or unloading.
+
+| Resource/history | Actual owner and required bound |
+| --- | --- |
+| Cumulative evaluation and code residency | EF loader/actual realm owner. Reserve cumulative evaluation and encoded source/asset budget before import, after admission. Charge attempted evaluation conservatively when execution/loader retention is possible, including import or export validation failure. Rejected pre-evaluation input is not a successful evaluation. |
+| Artifact and companion asset custody | Existing installation/retirement owner. Track exact staged/active/retained/cleanup holds from actual admitted records; copy size and retained bytes separately when relevant. No deletion solely because logical routing or a local map entry disappeared. |
+| Live work, native owners and retained predecessors | LMU current finite budgets, Resources/actual custodian. Bound active work, candidates, retained predecessors, native handles and outstanding debt. Refuse at capacity; don't free a slot due to cancellation request or timeout. |
+| Update attempts, generation identities and recovery receipts | LMU finite runtime history and actual durable Host. Existing maxAttempts and maxGenerationIdentities refuse reuse/exhaustion, including after a candidate is forgotten. Durable original receipts, tombstones and unresolved effects remain with the canonical owner. |
+
+At [LMU invocation.ts](https://github.com/agent-teams-ai/live-module-updates/blob/da34ba61c0998acf526465ba047b4f5eab44d85b/src/features/update-operation/application/invocation.ts)
+usedIdentities grows across accepted generation reservations; forgetting
+an entry does not permit identity reuse. [update-operation.ts](https://github.com/agent-teams-ai/live-module-updates/blob/da34ba61c0998acf526465ba047b4f5eab44d85b/src/features/update-operation/application/update-operation.ts)
+retains accepted attempts and refuses at maxAttempts. Recycling only a plugin
+process does **not** reset the long-lived Host coordinator's finite attempt
+ledger. Do not erase receipts, clear identity sets or silently increase limits
+to simulate endless operation.
+
+#### E.2 — bounded renewal protocol and measurements
+
+- Start with finite budgets and explicit exhaustion/refusal. Select a
+  supported renewal boundary for each domain: close fresh admissions, resolve
+  in-flight authority/publication and actual cleanup, retain durable operation
+  identities and reconstruct the exact admitted canonical head and current
+  owner. A cold restart or replacement of the coordinator is a Host-owned
+  transition under B, not an LMU internal garbage-collection trick.
+- The current LMU close() seals the entire invocation boundary and retires
+  its native owners. Do not reuse a closed facade, transfer an active resource
+  owner by copying its pointer or promise, or create a second independently
+  authoritative coordinator. First qualify quiescent whole-domain renewal
+  after original settlement; retain unrelated domains. If the selected
+  product requires fresh admission during coordinator renewal, an explicit
+  qualified successor/outer Host routing boundary and retained custody proof
+  are required. G alone does not qualify that guarantee.
+- For durable history, keep the real supported retry/replay/restore horizon
+  and a terminal non-resurrection mechanism in B. Unknown obligations or
+  unexpired holds cannot be compacted by age. Define finite storage and
+  admission refusal/recovery at exhaustion; do not introduce a universal
+  journal or retain arbitrary full error graphs indefinitely.
+- Set budget values from the selected fixture and workload. Evaluation/source
+  bytes are proxy bounds, not proof of heap size. Observe process RSS, heap,
+  external/ArrayBuffers, native handles/listeners, live owners and exact exit
+  or recovery. Separate process baseline/measurement variance and retained
+  business data from code/asset growth. Do not rely on forced GC, heap
+  snapshots or a logical cleanup count as an unloading guarantee.
+- Compare the existing in-process finite profile and G using the same verified
+  useful code and repeated successful/refused/failed-evaluation updates,
+  matched work and bounded retention. Record actual code execution and
+  predecessor/asset holds; reject excess evaluation before the import.
+  No arbitrary numeric production memory/availability promise before
+  measurements. Choose G only when the product needs a recyclable realm.
+
+Exploratory local Node 22.16.0 probe: 16 unique fragment identities for one
+identical data-URL source caused 16 top-level evaluations and 16 subsequent
+deliberately failed export checks; repeating the identical first specifier
+added zero evaluations. This distinguishes digest/validation and loader
+identity. It neither measures heap retention nor certifies EF, LMU or the
+supported Node 24/26 loader. The actual E/G test must exercise verified
+artifacts and real native disposal in the supported runtimes.
+
+E remains 180–400 P / 300–650 T for **finite** loader budget, exact hold
+integration and supported controlled-restart/exhaustion evidence, with
+durable identity/receipt reconstruction already assigned to B. Do not
+count G's process adapter here. Continuous no-interruption coordinator
+renewal is not included or selected; if required, size it only after
+actual owner inventory and a failing native discriminator.
 
 ### F — one integrated reference and adoption handoff
 
@@ -576,8 +758,9 @@ untrusted containment follows from fixture success alone.
 
 ## 6. G — replace a coherent group in a recyclable process
 
-**IMPORTANT implementation TODO — required before claiming indefinite
-continuous updates without whole-Host restart.** Owner: LMU plus the actual
+**IMPORTANT implementation TODO — required before claiming recyclable
+plugin execution without whole-Host restart within a declared renewal and
+retention horizon.** Owner: LMU plus the actual
 native executor/Host. Reuse G's F4/F5/E2b owner contracts; do not create a
 second supervisor. First discriminator: one trusted compatible Node cohort
 behind a narrow typed local transport, with independently owned sibling work.
@@ -619,11 +802,89 @@ and retained external receipt. Repeated updates expose real memory/handle
 behavior. No hostile-code isolation, process reattachment, transparent remote
 migration or indefinite soak promise from this first G.
 
-Alternatives: finite trusted in-process budget and controlled restart
-(R/U/C 8/9/3; 180–400 P, 300–650 T, already E); recyclable cohort
-(8/7/7; 700–1,500 P, 1,000–2,000 T); process per helper/module
-(reject as default, 5/6/8; no sizing without a selected actual boundary).
-Reliability refers to the bounded profile, not availability measurements.
+### G.1 — bounded transport, overlap capacity and actual native disposition
+
+Use the existing executor's real owner and ports where applicable. The
+[Runtime execution-generation model](https://github.com/agent-teams-ai/agent-runtime/blob/e8c12c5b3d659f6530d6e17c9242c180f3410ffe/docs/architecture/execution-generation-model.md)
+separates provider-host incarnation from logical execution, custody and
+effect fences. [S2 storage/native ownership](https://github.com/agent-teams-ai/agent-runtime/blob/e8c12c5b3d659f6530d6e17c9242c180f3410ffe/docs/architecture/agent-runtime-architecture-program-s2-operations-storage.md)
+requires an acknowledged native correlation identity before launch and
+keeps native inventory with its actual owner. These are source-backed
+ownership constraints, not evidence that a suitable plugin executor is
+already published. The test Host may use the existing narrow native
+process owner; product reuse follows actual admitted contracts.
+
+- **Placement:** first one compatible trusted cohort per process with a
+  small bounded native local transport. No generic remote RPC library,
+  process per agent, new universal supervisor or automatic reattach.
+  A new realm has a fresh physical incarnation even for identical code.
+  Preserve stable logical operation/effect identities and current
+  module-generation/owner binding. PID, channel ID or a claimed message
+  field alone is not native identity.
+- **Prepare and budget:** reserve candidate count, overlap memory/process
+  allocation, retained predecessor and transport/custody resources before
+  launching B; charge actual A and B concurrently until settlement.
+  For exclusive resources, prepare only inert metadata while A owns the
+  resource; actual B acquisition follows A's authoritative release or
+  supported atomic transfer. If B then fails, report unavailable/degraded
+  and recover with fresh authorization; don't resurrect stale A or
+  pretend both owners could safely have overlapped.
+- **Transport:** reuse existing bounded framing and typed capability
+  boundaries. Bind request/reply to the admitted connection/incarnation,
+  generation, original correlation ID and actual receiver. A finite
+  allowlisted operation vocabulary and limits on encoded bytes, pending
+  frames, buffered chunks and outstanding requests are enough. No
+  arbitrary host-service lookup or transport-invented permission. Map D
+  demand/acknowledgement and cancellation to the same operation identity;
+  reserve actual control/stop capacity separately from data. A disconnected
+  channel is an observation, not effect rejection, process exit or
+  terminal cleanup. Late old replies cannot settle B's request.
+- **Stop/recovery:** join the exact original native stop/disposition
+  operation and observe actual process/descendant/resource state within
+  the supported native profile. Do not equate requested signal, exit of
+  one PID, pipe EOF or clean JS close with all descendants, remote effects
+  or exclusive custody released. B's durable owner holds unresolved
+  cleanup/effect records after Host loss; preserve stable native lookup
+  keys and do not duplicate launch/stop to bypass a missing acknowledgement.
+  If actual ownership or disposition is unproved, quarantine/retain and
+  do not reuse the charged slot. Cleanup may continue under its actual
+  private authority without regranting plugin effects.
+- **Renewal:** repeat exact trusted-cohort A/B updates within declared
+  budget. E's finite coordinator ledger remains finite after process
+  replacement. Qualify quiescent coordinator renewal separately where
+  selected; do not silently extend the claim to forever-running
+  coordinators, cross-host leases, hostile-code containment or provider
+  migration.
+
+Compare alternatives (incremental relative to the chosen first profile):
+
+| Realm strategy | R/U/C | P / T LOC | Decision |
+| --- | --- | --- | --- |
+| Finite in-process evaluation plus controlled renewal/restart | 8/9/3 | 180–400 / 300–650 (already E) | Baseline when allowed downtime/retention suffices. |
+| Trusted Worker with typed narrow transport and observed termination | 8/7/6 | 450–1,000 / 700–1,500 | Consider for a consumer whose native resources and libraries actually support this placement. Shared process failure/RSS and host capabilities differ; not hostile isolation. |
+| Trusted recyclable Node subprocess cohort | 8/7/7 | 700–1,500 / 1,000–2,000 | Recommended first G if existing executor/transport can be reused; actual process boundary and native disposition. |
+| Every private helper gets a process | 5/8/8 | Not responsibly sized without a real distinct owner boundary | Reject as default; increases IPC, memory and lifecycle overhead without a useful guarantee. |
+
+Keep G's selected estimate, not the alternatives' sum: about 150–300 P
+for the actual owner/launch/handshake adapter, 250–550 P for bounded
+typed request/stream/cancel integration, 150–350 P for exact disposition/
+recovery integration, 150–300 P for Host cohort/limits wiring. If actual
+native supervision or stop/cleanup owner is missing, report that
+prerequisite and re-size rather than implementing a generic supervisor
+inside LMU. I's security enforcement is separate; shared transport and
+lifetime code count once.
+
+Extend one joined native scenario from F/D: A has an admitted held stream
+and a real native resource, B becomes useful in a second realm, another
+cohort continues useful work, late A response is rejected for B, original
+A disposition is observed after actual settlement. Inject failed
+preparation, lost stop acknowledgement, a still-live holder and bounded
+control under data saturation at the relevant native owner. Use existing
+authority/effect recovery cases for lost publication ACK; add only the
+physical process/transport join. Demonstrate that exhausting the cumulative
+loader or LMU attempt budget gives the defined refusal/renewal result, not
+an implicit restart or double allocation. No arbitrary soak or duplicated
+contract suite for every plugin/agent/provider.
 
 ## 7. H1 — agent requests its own plugin update and resumes the conversation
 
@@ -981,7 +1242,7 @@ Do not mark the overall goal complete at the end of the seven planning rounds.
 Proposed review lenses (not completed work and not a fixed artificial checklist):
 1. Source/owner reuse and precise dependency/placement (completed in v1).
 2. Durable state, authority, crash boundaries and idempotency (completed in v2).
-3. Lifetime, streams, recycling, concurrent ownership and old/new bindings.
+3. Lifetime, streams, recycling, concurrent ownership and old/new bindings (completed in v3).
 4. Agent handoff, offered-tool contracts and real provider limitations.
 5. Trust, artifact/receiver boundaries, native containment and revocation.
 6. Authoring/UX, proportional tests and comparative benchmarks.
@@ -993,7 +1254,8 @@ Proposed review lenses (not completed work and not a fixed artificial checklist)
 | v0 | Initial proposal, 0/7 | Existing owner sources, five follow-up slices, early architecture TODOs, estimates and scope-limited acceptance. No runtime code or new test execution claimed. |
 | v1 | Completed, 1/7 | First new owner continuation. Reviewed exact GM public plan/emitter/Assembly run and LMU single-domain invocation/authority source. Fixed false assumptions about equal graph digests, partial live assembly, unscoped identities, borrowed owner disposal and cross-domain atomic update; added bounded implementation sequence, refusal/stop criteria, C estimate breakdown and three nonduplicated test groups. No new production code or owner API adopted. |
 | v2 | Completed, 2/7 | Reviewed actual LMU synchronous admission, preparation and original authority receipt laws, EF ADR-0011, Orchestrator ADR-0095 and Runtime S2. Fixed intent ordering before startUpdate, specified owner-scoped durable facts, visibility barrier, recovery/revocation and exact attempt/physical custody, compared durable alternatives and executed the bounded abstract visibility discriminator. B estimate retained; no native E2E or new public contract claimed. Owner extended the overall goal to actual end-to-end implementation after round 7. |
-| v3–v7 | Await actual new owner turns | Record real changes and dispositions only after each respective round. |
+| v3 | Completed, 3/7 | Reviewed actual LMU GenerationOwner, invocation/cleanup contracts, GM Resources, EF data-URL evaluation and Runtime native-custody boundaries. Selected scoped stream consumption reusing the admitted Promise before any escaped-handle API; specified blocked-pull cancellation, exact finalization/debt, separate evaluation/asset/work/history budgets, bounded coordinator renewal, realm overlap and transport/stop ownership. Executed two exploratory Node 22 language/loader probes. D/E/G estimates retained; no supported-target runtime/production qualification or API adoption claimed. |
+| v4–v7 | Await actual new owner turns | Record real changes and dispositions only after each respective round. |
 
 ### Implementation continuation and completion ledger
 
@@ -1018,7 +1280,7 @@ The plan is not a release gate or permission to weaken existing protections.
 
 | Completion phase | Current state | Required result |
 | --- | --- | --- |
-| Planning review v1–v7 | 2/7 | Seven substantive owner-message rounds, accepted applicable design choices, reviewed plan and published navigation |
+| Planning review v1–v7 | 3/7 | Seven substantive owner-message rounds, accepted applicable design choices, reviewed plan and published navigation |
 | Shared foundation A–F | Not delivered by this planning PR | Actual selected installed journey and qualified lifetime/durable/native owner contracts |
 | Five follow-ups G, H1, H2, I, J | Not delivered by this planning PR | Each selected profile implemented and exercised through its actual owner/native/product E2E, including supported failures |
 | Runtime C0–C3 and applicable product adoption | Not delivered by this planning PR | Actual scoped capacity, control, recovery and relevant integration proof; no automatic larger fleet claim |
