@@ -1,5 +1,6 @@
 import type { ModuleEntry } from "live-module-updates";
 import type { DocumentCommand, DocumentOperationPorts, DocumentReply } from "../application/ports/document-operation.js";
+import { consumeDocumentStream } from "../application/use-cases/consume-document-stream.js";
 
 /** Maps one already constructed closure to one admitted finite application operation. */
 export function createDocumentEntry(ports: DocumentOperationPorts): ModuleEntry<readonly [DocumentCommand], DocumentReply> {
@@ -10,6 +11,7 @@ export function createDocumentEntry(ports: DocumentOperationPorts): ModuleEntry<
       case "edit": return { kind: "edit", result: ports.document.edit(command.expected, command.text) };
       case "export": return { kind: "export", result: await ports.publication.publish() };
       case "summary": return { kind: "summary", result: await ports.summary.publishSummary() };
+      case "stream": return { kind: "stream", result: await consumeDocumentStream(ports.stream, command, context) };
       case "held-view": {
         await ports.wait(command.barrier);
         ports.use();

@@ -20,6 +20,7 @@ export interface NativeEnvironment {
   readonly delivery: (generation: string) => SetupSpec<ExportDeliveryPort>;
   readonly use: (generation: string) => void;
   readonly alive: (generation: string) => boolean;
+  readonly probeAlive: (generation: string) => Promise<boolean>;
   readonly aborted: (generation: string) => boolean;
   readonly acquired: () => readonly string[];
   readonly releases: (generation: string) => number;

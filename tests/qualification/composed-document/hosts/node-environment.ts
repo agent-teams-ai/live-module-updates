@@ -1,4 +1,4 @@
-import { appendFileSync, closeSync, fstatSync, mkdtempSync, openSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, closeSync, fstat, fstatSync, mkdtempSync, openSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { ExportDeliveryPort } from "@fixture/portable-document";
@@ -142,6 +142,15 @@ export function createNodeEnvironment(options: EnvironmentOptions): NativeEnviro
         cleanup: port => { requireFact(lease !== undefined && port === lease.port, "c.exact-native-owner"); release(lease); } };
     },
     alive: generation => { const lease = leases.get(generation); return lease !== undefined && ownsDescriptor(lease.descriptor, lease.device, lease.inode); },
+    probeAlive: generation => new Promise<boolean>((resolve, reject) => {
+      const lease = leases.get(generation);
+      if (lease === undefined) { resolve(false); return; }
+      fstat(lease.descriptor, { bigint: true }, (failure, actual) => {
+        if (failure?.code === "EBADF") { resolve(false); }
+        else if (failure !== null) { reject(failure); }
+        else { resolve(actual.dev === lease.device && actual.ino === lease.inode); }
+      });
+    }),
     aborted: generation => leases.get(generation)?.signal.aborted ?? false,
     acquired: () => [...leases.keys()],
     releases: generation => leases.get(generation)?.releases ?? 0,

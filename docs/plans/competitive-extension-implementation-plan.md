@@ -2,11 +2,11 @@
 
 **Priority: IMPORTANT — owner-requested implementation TODO.**
 Version 7, 2026-11-28. Completed substantive, owner-triggered planning
-reviews: **7/7** (see section 12). **Owner review packet — implementation
-not authorized by this document.** Present the following integrated proposal,
-comparison, estimates and material decisions before new implementation.
-Continue actual implementation and E2E after owner scope authorization;
-publishing the plan alone does not complete the goal.
+reviews: **7/7** (see section 12). **Owner review completed; bounded D7-1–4
+implementation authorized on 2026-11-28.** The integrated proposal,
+comparison, estimates and material decisions were presented before that
+authorization. Continue the selected implementation and E2E through the
+actual owning contracts; publishing the plan alone does not complete the goal.
 This is the single coordination plan for the competitive extension journey.
 It is not an accepted ADR, package admission, product rollout, stable SPI,
 completed E2E or authorization to implement every optional profile.
@@ -781,6 +781,36 @@ and close sequencing, 100–220 cancellation/bounded delivery adapter,
 generation/lease manager budget; reduce if existing consumer-owned code
 already implements the contract. If a public escaped-handle requirement
 is demonstrated, replace/re-estimate this row rather than counting both.
+
+#### D.3 — selected implementation increment, 2026-11-28
+
+[ADR-0004](../decisions/0004-scoped-document-stream-reference.md) records the
+bounded reference successor before its dependent code. It keeps the existing
+public LMU invocation and generation owners unchanged. The composed-document
+application owns one local stream command, a private sequential consumer and
+its cancellation/terminal-result contract. The independently wired Node and
+Chromium Hosts retain their actual generation file descriptor/listener.
+
+The selected limits are 32 encoded bytes per chunk, 64 delivered bytes and
+four delivered chunks. Streams use the existing domain work budget. Useful
+old-generation output, fresh-generation output, backpressure, cancellation,
+failure/finalization, physical cleanup and unrelated-domain continuity have
+separate observations in the existing packed campaign. Installed-byte
+early-settlement and oversized-delivery defects must fail their named first
+oracle after a useful setup. No new dependency, workflow, generic lease
+registry or public LMU surface is required.
+
+The initial source review estimated 0 public LMU production/API LOC,
+250–450 reference/Host integration LOC and 350–650 scenario/control LOC,
+with reliability/confidence/complexity 9/8/5 for this declared cooperative
+profile. Reconcile these estimates with the actual reviewed diff and native
+results. The maintained reference README owns its execution commands and
+scoped evidence; this paragraph does not assert an unexecuted target passed.
+
+This increment progresses D independently of EF #70 and LMU #12 admission.
+It does not implement B's PostgreSQL installation authority, E's EF loader
+budget, G's native custody, H1/H2 continuation, I isolation or J product UI.
+Those remain with their existing owners and the overall completion ledger.
 
 ### E — finite loader, artifact retention and coordinator renewal
 
@@ -1910,7 +1940,7 @@ Proposed review lenses (not completed work and not a fixed artificial checklist)
 5. Trust, artifact/receiver boundaries, native containment and revocation (completed in v5).
 6. Authoring/UX, proportional tests and comparative benchmarks (completed in v6).
 7. Integrated scope/estimate/schedule, counterexamples, owner routes and
-   release readiness (completed in v7; owner review pending).
+   release readiness (completed in v7; subsequent owner authorization recorded).
 
 | Revision | Status | Meaningful evidence and change |
 | --- | --- | --- |
@@ -1956,7 +1986,7 @@ The plan is not a release gate or permission to weaken existing protections.
 | Completion phase | Current state | Required result |
 | --- | --- | --- |
 | Planning review v1–v7 | 7/7 | Integrated critique, competitor/estimate decision brief and review record delivered; planning PR review/CI separate |
-| Owner preimplementation review | Decision brief ready; authorization pending | Select scope/continuity/trust and material profile choices before new implementation |
+| Owner preimplementation review | Completed; bounded D7-1–4 defaults authorized on 2026-11-28 | Record each applicable selected profile in its owning decision before dependent implementation; escalate only a material change to the accepted promise |
 | Shared foundation A–F | Not delivered by this planning PR | Actual selected installed journey and qualified lifetime/durable/native owner contracts |
 | Five follow-ups G, H1, H2, I, J | Not delivered by this planning PR | Each selected profile implemented and exercised through its actual owner/native/product E2E, including supported failures |
 | Runtime C0–C3 and applicable product adoption | Not delivered by this planning PR | Actual scoped capacity, control, recovery and relevant integration proof; no automatic larger fleet claim |
