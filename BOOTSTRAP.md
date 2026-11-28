@@ -16,12 +16,17 @@ preserves source/input/output identities. Preparation is not frozen final-source
 qualification. Native checks and normal admission are tracked by the same PR
 and [review record](docs/reviews/tooling-and-module-reuse-2026-11-27.md).
 
-The pinned Central caller remains unchanged. Its existing schema/Stack inspector
-does not yet accept this newer graph; its owning
-[PR #447](https://github.com/agent-teams-ai/.github/pull/447) is still a separate
-unmerged proposal at the recorded inspection. Re-read the actual accepted source
-before delivery. No required check, protection, central identity, registration
-or managed Docs claim is changed by this migration.
+The [repository-admission caller](.github/workflows/repository-admission.yml)
+uses the accepted immutable Central revision
+[`57e3f5b91a9a0699b50d3553009b13112e0b1823`](https://github.com/agent-teams-ai/.github/commit/57e3f5b91a9a0699b50d3553009b13112e0b1823)
+delivered through [PR #447](https://github.com/agent-teams-ai/.github/pull/447).
+Its schema-5 inspector recognizes the selected 4.0.3 / 0.4.4 / 0.4.0 graph.
+The accepted FMS v1.1 content pin and adoption digest remain unchanged. The
+[delivery review](docs/reviews/tooling-and-module-reuse-2026-11-27.md#delivery-reconciliation-2026-11-28)
+records the earlier hosted results, local reconciliation evidence and remaining
+final-source gates. A successful source-admission result is
+`configured_not_qualified`; managed Docs, central registration and remote
+required-check enforcement remain separate observations.
 
 ## Accepted production-source checkpoint, 2026-11-26
 

@@ -44,7 +44,7 @@ the immutable accepted FMS v1.1 profile, and GM CMS/practices before edits.
 | Accepted FMS content/adoption | profile at 89b5d7c512d9c4b5ae63709857a0d71cb2e6d178; unchanged v1.1 digest |
 | Get Modular CMS and packages | 27dfb4ddf67cead198fee6e781ab355c37782928 |
 | Engineering Foundation current source | 7438b7ee4429dc7798cf2b18c81e6bc7788f0f5b |
-| Existing Central v5 adapter proposal | Initial inspection: 050d47ec66717f0f177b586c36520eb09f3ab4e0; follow-up: 404939142f6e4bbd03fe53a1f710feed310971a3 in #447, still unmerged |
+| Existing Central v5 adapter proposal | Initial inspection: 050d47ec66717f0f177b586c36520eb09f3ab4e0; follow-up: 404939142f6e4bbd03fe53a1f710feed310971a3 in #447, unmerged at those inspections |
 
 Official npm metadata observed on 2026-11-27:
 
@@ -111,22 +111,31 @@ already exercise the same authoritative boundary.
 
 ### Actual upstream prerequisite
 
-The pinned Central bootstrap requires old `featureProfilePath`, `compilerProjects`
-and Stack 0.1.1. Foundation 4 accepts coverage schema 5 only and rejects those
-obsolete fields. At initial inspection, Central
-[#447](https://github.com/agent-teams-ai/.github/pull/447) recognized only
+At the initial inspection, the pinned Central bootstrap required old
+`featureProfilePath`, `compilerProjects` and Stack 0.1.1. Foundation 4 accepts
+coverage schema 5 only and rejects those obsolete fields. Central
+[#447](https://github.com/agent-teams-ai/.github/pull/447) then recognized only
 Foundation 4.0.2 / FMS 0.4.3 / Stack 0.3.1. Follow-up source
 [4049391](https://github.com/agent-teams-ai/.github/commit/404939142f6e4bbd03fe53a1f710feed310971a3)
-also recognizes LMU's exact 4.0.3 / 0.4.4 / 0.4.0 tuple while retaining the older
-tuple. That proposal remains unmerged and its protected-source acceptance is
-pending; recognition in its source is not accepted workflow authority.
+also recognized LMU's exact 4.0.3 / 0.4.4 / 0.4.0 tuple while retaining the older
+tuple. It was unmerged at that inspection; recognition in a proposal was not
+accepted workflow authority. The original rejected admission results remain
+bound to their recorded sources.
 
-LMU's new graph passed the native and packed routes on 014815f5, as recorded
-below. Final ordinary admission requires the owning lane to publish an accepted
-immutable workflow revision. Never copy the checker, pin an unaccepted proposal,
-add contradictory fields or claim configured state as positive qualification.
-Retain any real rejected admission result. Re-read this dependency before the
-final delivery decision; do not assume an old blocker remains current.
+The native and packed successes on 014815f5 remain the historical checkpoint
+recorded below.
+
+The [single existing caller](../../.github/workflows/repository-admission.yml)
+now selects Central's accepted revision
+[`57e3f5b91a9a0699b50d3553009b13112e0b1823`](https://github.com/agent-teams-ai/.github/commit/57e3f5b91a9a0699b50d3553009b13112e0b1823)
+from #447. This caller-only transition needs no compatibility fields or changes
+to the selected tool graph, immutable FMS content/adoption, compiler coverage,
+identity caller or managed Docs state. Successful source admission remains
+`configured_not_qualified` with no reported issues. The
+[delivery checkpoint](../reviews/tooling-and-module-reuse-2026-11-27.md#delivery-reconciliation-2026-11-28)
+separates the prior hosted results and focused local reconciliation from checks
+on the combined published HEAD. Complete those normal checks before ordinary
+merge, then verify the actual resulting main and attribution.
 
 ## D2 — actual GM usage and feature boundaries
 
@@ -297,3 +306,14 @@ stronger profiles and protected upstream procedures are excluded. Confidence
   [admission refusal 46063627535](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46063627535)
   remains retained. Accepted upstream publication, the legitimate immutable
   caller update, ordinary merge and actual-main verification are still pending.
+
+- 2026-11-28 delivery reconciliation: published
+  [855d3cda1587d25b44a80248f801c9683a77ae82](https://github.com/agent-teams-ai/live-module-updates/commit/855d3cda1587d25b44a80248f801c9683a77ae82)
+  retains the actual #19 implementation, #20 Core archive and #21 installed
+  document lifecycle alongside #12's tooling and signed close/drain case.
+  The [delivery review](../reviews/tooling-and-module-reuse-2026-11-27.md#delivery-reconciliation-2026-11-28)
+  records the exact historical hosted checkpoint, local source identities and
+  bounded verification. Deliver the two test-only signed-fixture lint corrections,
+  accepted Central #447 caller and these documentation updates together as one
+  follow-up in the existing #12. Earlier check results do not replace checks on
+  that combined HEAD or the merged main.

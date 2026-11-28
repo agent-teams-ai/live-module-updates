@@ -95,7 +95,7 @@ async function closeSignedGeneration(host: EfHost, input: EfFixtureInput): Promi
   })]);
   const closing = host.runtime.close();
   let settled = false;
-  void closing.then(() => { settled = true; }, () => { settled = true; });
+  void closing.then(() => { settled = true; return null; }, () => { settled = true; return null; });
   let fresh: InvocationOutcome<Reply> | undefined;
   try {
     assert.equal(host.runtime.inspect().closed, true, "b7.close-synchronous-admission-seal");
@@ -110,7 +110,7 @@ async function closeSignedGeneration(host: EfHost, input: EfFixtureInput): Promi
     assert.equal(host.registered(), "B"); assert.ok(host.foreignIntact());
   } finally { host.resume("signed-close-held-B"); }
   returned(await held, "signed:B:USER DOCUMENT RETAINED");
-  assert.ok(fresh);
+  assert.notEqual(fresh, undefined);
   assert.equal(host.formatCalls(), calls + 1, "b7.close-original-signed-call-finished");
   const closed = await closing;
   assert.equal(closed.complete, true, "b7.close-actual-custody-completed");

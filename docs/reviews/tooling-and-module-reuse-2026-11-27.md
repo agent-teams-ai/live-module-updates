@@ -14,7 +14,7 @@ from native execution; source inspection is not an executed experiment.
 
 | Finding | Correction or decision | Qualification |
 | --- | --- | --- |
-| Foundation 3.0.0 is older than the current published release | Implement the genuine Foundation 4.0.3/FMS 0.4.4/Stack 0.4.0 migration, including topology and compiler authorities | Native route passed on 014815f5; legitimate Central acceptance remains pending |
+| Foundation 3.0.0 is older than the current published release | Implement the genuine Foundation 4.0.3/FMS 0.4.4/Stack 0.4.0 migration, including topology and compiler authorities | Native route passed on 014815f5; legitimate Central acceptance was pending at that checkpoint |
 | Root and maintained static reference use separate development graphs | Upgrade both explicitly; keep their different adopted check scopes | Both frozen installations and complete routes passed on 014815f5; see the current checkpoint below |
 | New GM runtime module manually names its Resources scope | Use Assembly's third-argument scoped adapter, which uses the exact implementation identity | Local installed Node positive case plus rejecting old-wrapper mutation passed |
 | Group order and root filenames diverge from adopted CMS | Sort group members and use .root.ts; update source/mutation/hash references | Strict compilation and local installed Node campaign passed |
@@ -85,8 +85,9 @@ The existing Central [PR #447](https://github.com/agent-teams-ai/.github/pull/44
 owns schema-v5 bootstrap recognition. Initial inspection of 050d47e found only
 the older exact 4.0.2/0.4.3/0.3.1 graph. Follow-up source
 [4049391](https://github.com/agent-teams-ai/.github/commit/404939142f6e4bbd03fe53a1f710feed310971a3)
-retains that graph and recognizes LMU's 4.0.3/0.4.4/0.4.0 graph. It remains
-unmerged and unaccepted as an immutable workflow source. LMU must not copy the
+retains that graph and recognizes LMU's 4.0.3/0.4.4/0.4.0 graph. At that
+follow-up inspection it remained unmerged and unaccepted as an immutable
+workflow source. LMU must not copy the
 checker, introduce contradictory old/new fields, pin the unaccepted proposal
 or treat the native source result as managed Docs acceptance. Re-read the
 accepted upstream authority before delivery.
@@ -189,3 +190,89 @@ source-based self-review passes (not independent reviewers):
 
 These corrections do not qualify the future profiles or replace independent
 final-head review of the tooling delivery.
+
+## Delivery reconciliation, 2026-11-28
+
+This checkpoint supersedes the earlier pending-delivery descriptions while
+preserving their exact sources and original failures. The pre-reconciliation
+published HEAD was
+[ca6f97401266c75e21288dba763b60f12bc06838](https://github.com/agent-teams-ai/live-module-updates/commit/ca6f97401266c75e21288dba763b60f12bc06838):
+
+| Hosted check on ca6f974 | Observed result |
+| --- | --- |
+| [Native library 46184821675](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46184821675) | 117/117 passed |
+| [Packed reference 46184821587](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46184821587) | 46/46 passed |
+| [Repository admission 46184821884](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46184821884) | Failed under the unchanged legacy caller at 89b5d7c512d9c4b5ae63709857a0d71cb2e6d178 |
+
+The isolated reconciliation with
+[#19 at 0c09757f81c299d6af9d1194d331aa07d92c39b9](https://github.com/agent-teams-ai/live-module-updates/commit/0c09757f81c299d6af9d1194d331aa07d92c39b9)
+preserved both source branches. Local unpublished tree
+`a713cfaec2a8c5cef04b2f6516a538d599c4af27` passed the strict owning tests project
+with TypeScript 7.0.2 and the actual signed-artifact route on Node 24.22.3:
+15 cases and two intended loader defect controls passed (18/18 TAP including
+the parent). The signed close/drain case rejects fresh admission synchronously,
+keeps B's original native file descriptor alive through its held invocation,
+then joins cleanup once and preserves foreign ownership and the user document.
+The final native receipt SHA-256 is
+`9571daa8ff29e8461abc4a8fe57e691aab254cbb8e095315168e7b7db733d2a9`.
+
+The composed Node run passed 52 positive cases and 11 negative controls on
+local unpublished tree `1eafac4f7efc361cf9ecdc62673cc4c09b6c5d2d`.
+Its receipt SHA-256 is
+`d7e003ba8a6b56aa0856c2f82ef70fc800feb698a74be9282a9229f82f72754e`.
+The subsequent two-line signed-consumer lint correction is outside the composed
+inputs; all 75 recorded composed source hashes matched the final local tree.
+Chromium was not selected in these local focused commands.
+
+Later main
+[#20 at 736f6aa2124f824e411f5a412bef214ce579eff9](https://github.com/agent-teams-ai/live-module-updates/commit/736f6aa2124f824e411f5a412bef214ce579eff9)
+adds only the retained Core TEST archive and its two provenance documents.
+The separate additive candidate tree
+`ed073b20642432fa4d0df1090f0d2e0e6e1b25f9` preserves those three main blobs
+exactly. Archive SHA/SRI and public manifest checks passed; the 75 composed
+source hashes, 12 signed source-quality hashes, root lock and original EF
+producer-input receipt still match. This comparison does not relabel either
+local run as execution of the newer tree or establish Core consumer adoption.
+
+Accepted main then advanced through
+[#21 at fcb19f60a239cb86c9ae537047fea5763124764c](https://github.com/agent-teams-ai/live-module-updates/commit/fcb19f60a239cb86c9ae537047fea5763124764c).
+Its installed PostgreSQL document lifecycle and shared artifact-loader move are
+preserved alongside the signed close/drain case in local unpublished source tree
+`2a4467dc67548beddbb9dc8ce3000668e5cc3c77`. The reconciliation retains #21's Core
+archive, added development dependency, source-policy entries and producer-input
+extension, while retaining #12's 4.0.3 / 0.4.4 / 0.4.0 tooling graph. The accepted
+ADR-0005 bytes are taken exactly from that main. The added Core manifest and
+three lock entries equal main; all other manifest and lock values equal the
+previous #12 reconciliation. The strict owning tests project passed on this
+new source with Node 24.22.3 and TypeScript 7.0.2.
+
+The existing PR independently published the main reconciliation as
+[855d3cda1587d25b44a80248f801c9683a77ae82](https://github.com/agent-teams-ai/live-module-updates/commit/855d3cda1587d25b44a80248f801c9683a77ae82),
+with ordered parents ca6f974 and fcb19f6. Its source matches the local candidate
+except for the two earlier signed-consumer lint corrections. The unchanged
+stock typed lint reported those two errors on the exact published source; the
+corrected 31-file signed/PostgreSQL fixture census passed with no diagnostics.
+The correction preserves the original admission, retained-file-descriptor,
+cleanup and document assertions. This delivery follows that published commit;
+it does not create a second main merge.
+
+The earlier 15-case signed run, two loader controls and 52/11 composed run remain
+bound to their original trees and receipts above. #21 changes the root lock,
+producer-input inventory and signed fixture staging; those previous executions
+are not qualification of this combined tree. No new native signed, PostgreSQL
+or composed result is claimed by this source-preparation checkpoint.
+
+The existing repository-admission caller now selects the accepted Central
+[#447 revision 57e3f5b91a9a0699b50d3553009b13112e0b1823](https://github.com/agent-teams-ai/.github/commit/57e3f5b91a9a0699b50d3553009b13112e0b1823).
+This is the sole executable checker-pin change. This caller transition retains
+the accepted FMS v1.1 content pin and digest, selected tooling versions, compiler
+coverage and identity caller; the separate #21 fixture changes are described above.
+The expected successful source-admission state is `configured_not_qualified`;
+managed Docs acceptance and remote enforcement are separate.
+
+The combined published HEAD still requires its complete native route, packed
+reference, repository admission and commit-identity results before ordinary
+merge. Verify the resulting main's native, packed and admission results and
+commit attribution afterward. Prior hosted results, local focused evidence and
+source comparisons do not satisfy those new-source delivery gates. No final
+HEAD, merge or actual-main pass is asserted by this preparation checkpoint.
