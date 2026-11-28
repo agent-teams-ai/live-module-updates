@@ -14,7 +14,6 @@ jobs:
     env:
       QUALIFICATION_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       DISPLAY: :99
-      XAUTHORITY: ${{ runner.temp }}/lmu-desktop-xauthority
       LMU_DISPLAY_UNIT: lmu-desktop-${{ github.run_id }}-${{ github.run_attempt }}.service
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -90,6 +89,8 @@ jobs:
         id: desktop_display
         shell: bash
         run: |
+          export XAUTHORITY="$RUNNER_TEMP/lmu-desktop-xauthority"
+          printf 'XAUTHORITY=%s\n' "$XAUTHORITY" >> "$GITHUB_ENV"
           test ! -e /tmp/.X11-unix/X99 && test ! -L /tmp/.X11-unix/X99
           test ! -e /tmp/.X99-lock && test ! -L /tmp/.X99-lock
           umask 077
