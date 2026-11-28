@@ -156,6 +156,9 @@ export async function createEfHost(input: EfFixtureInput, pauseBeforeEvaluation:
       evaluations: () => witness.evaluations, formatCalls: () => witness.calls, authorizationCalls: () => authorizationCalls,
       revokeEvaluation: () => { evaluationGranted = false; }, candidateAborted: () => candidateSignal?.aborted,
       evaluated: () => evaluated, alive: (id: string) => leases.get(id)?.active ?? false,
+      nativeDescriptor: (id: string): number => {
+        const lease = leases.get(id); assert.ok(lease, "b7.native-descriptor-owner"); return lease.descriptor;
+      },
       releases: (id: string) => leases.get(id)?.releases ?? 0, registered: () => registration?.generation,
       foreignIntact: () => { assert.notEqual(foreign, undefined); if (foreign === undefined) { throw new Error("missing foreign native owner"); } fstatSync(foreign); return true; },
       dispose: async () => {

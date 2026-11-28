@@ -41,7 +41,7 @@ await test("qualified EF bytes become one useful installed LMU generation in a n
   const good = await ownedRegistry.publish("signed-document", source);
   const nativeTools = { oras: tools.oras, cosign: tools.cosign };
   const rows: Record<string, unknown>[] = [];
-  for (const name of ["signed-overlap", "tampered-signature", "revoked-evaluation", "closed-before-evaluation"] as const) {
+  for (const name of ["signed-overlap", "signed-close-drain", "tampered-signature", "revoked-evaluation", "closed-before-evaluation"] as const) {
     await context.test(name, async () => {
       rows.push(await runCase(fixture.consumer, { tools: nativeTools, artifact: name === "tampered-signature" ? changeSignature(good) : good }, name));
     });
@@ -57,7 +57,8 @@ await test("qualified EF bytes become one useful installed LMU generation in a n
       rows.push(await runCase(fixture.consumer, { tools: nativeTools, artifact: good }, "tampered-bytes"));
     } finally { await writeFile(path, original); }
   });
-  assert.equal(rows.length, 5, "every signed/refusal case must finish after actual native setup");
+  assert.deepEqual(rows.map(row => row["name"]).toSorted(), ["signed-overlap", "signed-close-drain", "tampered-signature",
+    "revoked-evaluation", "closed-before-evaluation", "tampered-bytes"].toSorted(), "every exact signed/refusal case must finish after actual native setup");
   await ownedRegistry.close();
   await writeFile(join(fixture.destination, "node.json"), JSON.stringify({ ...fixture.identities,
     profile: "trusted-self-contained-esm/cooperative-operation-v1/linux-x64", tools: nativeReleases,
@@ -66,5 +67,5 @@ await test("qualified EF bytes become one useful installed LMU generation in a n
       publisherKeyDigest: good.trustedPublisher.keyDigest, expected: good.expected }, rows,
     lifetime: "Fresh process per case; Node ESM cache remains process-owned until exit; no module unload claim",
   }, null, 2) + "\n");
-  context.diagnostic("Actual signed EF archive join: five native cases passed on " + process.version + "; no producer admission claim issued by this fixture");
+  context.diagnostic("Actual signed EF archive join: six native cases passed on " + process.version + "; no producer admission claim issued by this fixture");
 });

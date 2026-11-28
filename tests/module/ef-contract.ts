@@ -13,7 +13,7 @@ export interface RegistryTools extends NodeArtifactTools { readonly registry: Na
 /** This export contract belongs to the document Host, not to EF or LMU. */
 export interface DocumentFormatter { readonly format: (text: string) => string }
 
-export type EfCaseName = "signed-overlap" | "tampered-signature" | "tampered-bytes" | "revoked-evaluation" | "closed-before-evaluation";
+export type EfCaseName = "signed-overlap" | "signed-close-drain" | "tampered-signature" | "tampered-bytes" | "revoked-evaluation" | "closed-before-evaluation";
 
 export function artifactRequest(value: SignedArtifact): ArtifactRequest {
   const { signatureBytes, ...request } = value;
