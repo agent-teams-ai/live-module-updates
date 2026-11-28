@@ -72,8 +72,19 @@ jobs:
           /usr/lib/postgresql/19/bin/initdb --version
           /usr/lib/postgresql/19/bin/pg_ctl --version
           flock --version | tee .qualification/evidence/flock-version.txt
+      - name: Install and verify the selected native Electron distribution
+        shell: bash
+        run: |
+          sudo apt-get install --yes --no-install-recommends xvfb xauth
+          node tests/module/desktop-inputs.ts install "$RUNNER_TEMP/lmu-electron"
+          # Configure the shipped Chromium helper; keep sandbox enforcement enabled.
+          sudo chown root:root "$RUNNER_TEMP/lmu-electron/distribution/chrome-sandbox"
+          sudo chmod 4755 "$RUNNER_TEMP/lmu-electron/distribution/chrome-sandbox"
+          node tests/module/desktop-inputs.ts verify "$RUNNER_TEMP/lmu-electron/distribution" > .qualification/evidence/electron-inputs.json
+          dpkg-query -W -f='${Package}\t${Version}\n' xvfb xauth > .qualification/evidence/desktop-display-packages.txt
+          printf 'LMU_ELECTRON_DIR=%s/lmu-electron/distribution\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - name: Execute every native library gate
-        run: pnpm check
+        run: xvfb-run --auto-servernum --server-args="-screen 0 1280x900x24 -nolisten tcp" pnpm check
       - name: Retain actual qualification evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

@@ -148,6 +148,8 @@ await test("Foundation enforces the ordinary runtime, optional testing and exter
     await cp(join(repositoryRoot, "scripts"), join(root, "scripts"), { recursive: true });
     await cp(join(repositoryRoot, "tests/qualification/postgres-authority"),
       join(root, "tests/qualification/postgres-authority"), { recursive: true });
+    await cp(join(repositoryRoot, "tests/qualification/desktop-document"),
+      join(root, "tests/qualification/desktop-document"), { recursive: true });
     await mkdir(join(root, "tests/module"));
     await put(root, "tests/module/testing-consumer.ts",
       'import { cases } from "../../src/testing.js";\nexport const observed = cases({ revision: 1 });\n');

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import type { ArtifactRequest, NodeArtifactTools, Sha256 } from "@extension-foundation/node-artifact";
 import type { AuthoritySnapshot, CandidateDescription, PublicationReceipt, PublicationRequest } from "../../../src/index.ts";
 import type { PgConnection } from "./infrastructure.ts";
+import type { ManagementEndpoint } from "./management-wire.ts";
 
 export interface State extends AuthoritySnapshot {
   readonly stateRevision: string;
@@ -19,6 +20,7 @@ export interface HostConfig {
   readonly unsafeGate?: boolean;
   readonly maxAttempts?: number;
   readonly ingress?: { readonly path: string; readonly document: string };
+  readonly management?: ManagementEndpoint;
   readonly unsafeEarlyIngressRelease?: boolean;
   readonly incompleteInitialRelease?: boolean;
   readonly installed?: InstalledHostConfig;
@@ -92,10 +94,12 @@ export function parseConfig(value: unknown): HostConfig {
   const connection: PgConnection = { bin: string(p["bin"]), socket: string(p["socket"]), database: string(p["database"]), user: string(p["user"]) };
   const maxAttempts = r["maxAttempts"]; assert.ok(maxAttempts === undefined || (typeof maxAttempts === "number" && Number.isSafeInteger(maxAttempts) && maxAttempts >= 1 && maxAttempts <= 32));
   const ingress = r["ingress"] === undefined ? undefined : record(r["ingress"]);
+  const management = r["management"] === undefined ? undefined : record(r["management"]);
   return { connection, domain: identifier(r["domain"]), directory: string(r["directory"]), mode,
     ...(mode === "laws" ? { law: identifier(r["law"]) } : {}),
     ...(maxAttempts === undefined ? {} : { maxAttempts }),
     ...(ingress === undefined ? {} : { ingress: { path: string(ingress["path"]), document: string(ingress["document"]) } }),
+    ...(management === undefined ? {} : { management: { path: string(management["path"]), credential: string(management["credential"]) } }),
     ...(r["unsafeEarlyIngressRelease"] === true ? { unsafeEarlyIngressRelease: true } : {}),
     ...(r["incompleteInitialRelease"] === true ? { incompleteInitialRelease: true } : {}),
     ...(r["installed"] === undefined ? {} : { installed: parseInstalledConfig(r["installed"]) }),

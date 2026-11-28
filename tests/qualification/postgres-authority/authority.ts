@@ -8,6 +8,7 @@ import { parseAcquisition, parseAcquisitionResult, parseCleanup, parseDescriptio
   type AcquisitionCleanup, type AcquisitionResult, type AcquisitionSelection, type InstalledProfile, type InstalledState,
   type InstallOutcome, type ManagementLookup, type ManagementRequest, type ManagementResult, type PublicationInstallation } from "./installed-contract.ts";
 import { identifier, parseReceipt, parseRequest, parseState, record, string, transaction, type BarrierPhase, type Emit, type MutationKind, type NativeBarrier, type State } from "./protocol.ts";
+import { managementSnapshotSql, parseCanonicalManagement, type CanonicalManagement } from "./management.ts";
 
 type NativePayload = PublicationRequest | ManagementRequest
   | { readonly operation: "accept"; readonly request: PublicationRequest; readonly binding: PublicationInstallation | null }
@@ -210,6 +211,10 @@ export class PostgresAuthority implements UpdateAuthority {
   installedState(): Promise<InstalledState> {
     return this.#track(sql(this.#connection, "SELECT test_lmu_authority.installed_state(:'domain');", { domain: this.#domain })
       .then(value => parseInstalledState(JSON.parse(value))));
+  }
+  managementSnapshot(): Promise<CanonicalManagement> {
+    return this.#track(sql(this.#connection, managementSnapshotSql, { domain: this.#domain })
+      .then(value => parseCanonicalManagement(JSON.parse(value))));
   }
   async beginAcquisition(input: AcquisitionSelection): Promise<AcquisitionResult> {
     const selection = parseAcquisition(input);
