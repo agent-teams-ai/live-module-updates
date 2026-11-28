@@ -1,10 +1,12 @@
 # Competitive extension and live-evolution implementation plan
 
 **Priority: IMPORTANT — owner-requested implementation TODO.**
-Version 5, 2026-11-28. Detailed proposal; completed substantive,
-owner-triggered review rounds: **5/7** (see section 12). The owner now
-requires actual implementation and end-to-end delivery after the seven
-planning rounds; publishing this plan alone does not complete that goal.
+Version 6, 2026-11-28. Detailed proposal; completed substantive,
+owner-triggered review rounds: **6/7** (see section 12). After round 7,
+present the integrated architecture, industry comparison, estimates, risks
+and disputed choices to the owner **before new implementation**. Continue
+actual implementation and E2E after that owner review/authorization;
+publishing the plan alone does not complete the goal.
 This is the single coordination plan for the competitive extension journey.
 It is not an accepted ADR, package admission, product rollout, stable SPI,
 completed E2E or authorization to implement every optional profile.
@@ -160,6 +162,65 @@ without inventing a consumer release or weakening a dependency.
    author steps, hand-written adapter glue, cold discovery and first useful
    call. Avoid generator infrastructure or another SDK unless this exact
    author task demonstrates a repeated contract gap.
+
+#### A.1 — external author journey with a measured deletion rule (round 6)
+
+Source evidence: the existing [portable-document author reference](https://github.com/agent-teams-ai/live-module-updates/blob/da34ba61c0998acf526465ba047b4f5eab44d85b/tests/qualification/portable-document/README.md)
+already demonstrates independent authored dependencies, public contracts,
+packed consumers and native Node/browser resource ownership.
+[GM Assembly](https://github.com/agent-teams-ai/get-modular/blob/e5bed69b096949346b9c2ffeed24850f86abd406/packages/assembly/README.md)
+derives exact capability types/tokens and provides preparation diagnostics.
+[EF artifact candidate](https://github.com/agent-teams-ai/extension-foundation/blob/5c35e84c687696a3ea4bfdaec61807350c7cb9c9/packages/node-artifact/README.md)
+documents the exact Linux x64 self-contained ESM artifact grammar;
+its [registry fixture](https://github.com/agent-teams-ai/extension-foundation/blob/5c35e84c687696a3ea4bfdaec61807350c7cb9c9/tests/qualification/artifact/registry-fixture.ts)
+exercises disposable signing and publication, not a supported developer CLI.
+
+Preserve the [historical EF authoring measurement NO-GO](https://github.com/agent-teams-ai/extension-foundation/blob/5c35e84c687696a3ea4bfdaec61807350c7cb9c9/docs/qualification/module-system-v1-productization/module-authoring-measurement-proof.md):
+48 synthetic scenarios passed, but 23 non-empty baseline wiring lines
+became 165 product-shaped candidate lines plus 752 generic proof lines
+(917 combined); it did not establish a real product authoring need.
+Those are historical synthetic, non-production measurements, not current
+GM cost or a reason to reverse accepted GM adoption. The lesson is to
+reject additional authoring layers unless the actual task becomes simpler.
+
+Choose one author task: extend the existing Document/Format/Export
+reference with an independently authored headless useful formatting or
+export capability, with one required narrow Host port and one optional
+contribution. Author A and a compatible B; later exercise a deliberately
+incompatible revision. Reuse its actual semantic implementation in an
+ordinary package and the closed signed plugin envelope. Do not publish a
+new domain example, general-purpose plugin SDK or production product
+solely to qualify this task.
+
+| Author step | Reuse and output |
+| --- | --- |
+| Obtain supported contract and example | Published GM surface and selected EF artifact/Host contract; one minimal maintained copyable example, exact supported versions and commands. No source-checkout/private imports required. |
+| Implement and compose | Ordinary typed factory with explicit dependencies; GM only at the chosen composition seam. Headless behavior imports neither Host UI nor lifecycle/registry. |
+| Describe/install | One admitted inert declaration for each semantic fact; derive package views/metadata where safe at build time. Do not evaluate arbitrary author code during discovery. Preserve independently owned contract, permission and artifact identities rather than collapsing them into one ID. |
+| Check and build | Existing strict compiler, GM plan/conformance, EF compatibility and existing bundler/tooling for the selected closed ESM profile. Actionable errors identify owner contract, field/revision and concrete remediation; no new checker or mandatory generator. |
+| Package, verify, invoke | Existing ORAS/Cosign path or a documented thin author command over it; disposable keys/registry for local qualification, production provenance remains separately authorized. Install exact closed artifact and get actual useful result in independent Host. |
+| Change and retire | Apply one compatible change, reject an incompatible or newly unauthorized one, update and uninstall under B–F. Author need not manually rewire unrelated modules or ship UI. |
+
+Measure actual elapsed hands-on author time and steps (excluding CI/registry
+queue separately), authored semantic lines, additional integration glue,
+required files/dependencies, repeated declarations, useful first result,
+diagnostic correction effort and cold discovery/evaluation count. Include
+failed first attempts; report absolute counts and environment. Human and
+agent authoring use the same public contracts, instructions and verifier;
+agent-generated code receives no special trust. For an agent-assisted
+comparison pin the model/provider and budgets and distinguish model effort
+from tool/build latency; do not assert agent superiority from one completion.
+
+Start with a maintained example and existing commands (8/9/3; 100–250 P,
+200–450 T within A). Add one thin reproducible pack/validate convenience
+command only if a real repetitive error or authoring cost survives the
+example (8/8/4; total A 200–450 P / 350–700 T). A new declaration DSL,
+code generator, template engine or universal scaffold is not selected:
+6/4/7, no credible scope estimate until a real gap is shown. Do not add
+these alternatives together. The first useful author path must not require
+starting a fleet, production credentials or a UI renderer. If the wrapper
+adds no useful reduction in friction, remove it. The existing ordinary
+module path remains zero additional dynamic runtime dependency.
 
 ### B — durable installation and Host authority
 
@@ -1485,12 +1546,60 @@ interaction than a production Desktop or web client.
    privileged IPC must independently validate sender and current authority;
    a browser fixture alone cannot qualify Electron.
 
+#### J.1 — truthful small management UX (round 6)
+
+Do not introduce a universal lifecycle enum or a client-side mirror of the
+owner state machine. Project the existing owner facts independently into
+one compact installed-plugin row and detail view. A saved installation can
+be active-but-degraded; a new revision can be useful while the old revision
+still holds work; an unknown apply outcome can coexist with a known active
+revision. None implies successful physical retirement.
+
+| Surface | Minimum useful information / action |
+| --- | --- |
+| Installed list | Logical installation identity and scope, selected immutable revision, installed/enabled and actual useful status, update availability where known; bounded search/page. Included/built-in, installed and available artifacts are distinct. |
+| Detail and impact | Active and retiring generations, affected capabilities/owners, changed grants and consent, compatibility/restart mode, observed held work or uncertainty. Include stale/evidence freshness and unsupported guarantees. Explain what user can safely do now; do not require users to inspect native logs. |
+| Review and apply | One preview with expected revision, immutable candidate and relevant basis; explicit approval for changed permissions; fresh receiver check on apply. Never silently expand affected scope. Duplicate click or reconnect resolves original operation; disable and remove have distinct meaning. |
+| Operation status | Requested, committed/rejected/unknown publication, useful observation, pending retirement and exact reason/action for debt. Reconnect retrieves current authorized snapshot and original receipt; later updates must not overwrite historical outcomes. Do not infer success from elapsed time or acknowledge-only UI. |
+| Recovery / settings | Only existing authorized retry, reconcile, stop, restart or remove operations. Preserve canonical user data and unrelated draft/view state. Confirm destructive actions; revoked/stale client cannot submit them. |
+
+Use product-native presentation and the owner projections already required
+by B/C. If a projection uses a cursor/subscription, read a consistent initial
+snapshot and reject stale/out-of-order observations or recover a gap using
+the existing owner protocol. A disconnected client is stale/unknown,
+not an implicitly offline management authority. Keep command identity
+with the owning caller/receipt across ordinary reconnect. Do not implement
+a second durable event bus or arbitrary optimistic updates for plugin
+authority. Never expose secret material, private fences or unbounded
+native error graphs in diagnostics. Scope read queries as well as writes.
+Reserve safety actions through existing owner control paths, not a UI timer.
+
+Use one Host-native view first, with existing design-system controls and
+semantic accessible names, keyboard/focus, progress/error announcement and
+non-color status information. Ordinary CLI/test Host can exercise the same
+narrow management operations independently. Custom UI contribution and
+declarative headless presentation remain in [OD-042](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/open-decisions/OD-042-frontend-extension-contribution-model.md)
+and the existing headless/UI guide. They are not prerequisites for authoring
+or the first management screen. Untrusted same-origin UI is not a sandbox.
+
 **Smallest acceptance:** one real native management journey, actual preview
 and consent/refusal, useful B, independent sibling continuity, visible
 unknown/cleanup debt after failure, reconnect and retained user data on
 uninstall. Verify accessible controls and stale preview/unauthorized API
 refusal at the real receiver. Keep existing headless consumer tests; don't
-retest all owner transition combinations through the UI.
+retest all owner transition combinations through the UI. Extend one
+existing product UI E2E with this journey when the product route is ready.
+A focused projection test is justified only for independent stale/gap/order
+or contradictory-status behavior not exercised by the real owner journey.
+Use existing actual product runners, not a new UI testing platform.
+
+J's conditional 350–800 P allocation: 100–250 for one native list/detail
+and action surface, 100–200 for preview/consent and receipt action
+integration, 100–250 for status/reconnect/accessibility, 50–100 for existing
+Host wiring. T remains 500–1,000; reuse B/C's projection facts rather than
+duplicating a backend state machine or counting it twice. If the product has
+no actual management contract or UI shell yet, qualify the small fixture
+and separately inventory that prerequisite before claiming production UX.
 
 Alternatives: CLI only (8/9/2; 100–250 P, 200–450 T for narrow additional
 management commands; acceptable first independent Host); native minimal
@@ -1611,28 +1720,91 @@ required CI remains authoritative.
 
 ### Competitive measurement protocol
 
-Select the same real useful scenario, trust class, runtime/OS, workload and
-supported behavior for comparison. Include cold install/discovery, first
-effective call, author steps and handwritten glue, normal/failed update,
-unrelated workload during replacement, old work and stream continuation,
-grant refusal, restart/recovery, cleanup and operational cost. OpenClaw and
-other relevant implementations may provide inspected/documented or actually
-executed baselines; record version, evidence class and unsupported comparison
-cells. Never equate a smaller feature set or weaker security promise with
-better performance.
+Round 6 rechecked direct and adjacent industry references. Preserve the
+[source and evidence classification in §3](#3-exact-baseline-and-industry-evidence).
+OpenClaw already has substantive management and authoring mechanisms:
+[building plugins at de4d1cc8](https://github.com/openclaw/openclaw/blob/de4d1cc8c1d9361da01eae3f29ef347e3631fe4c/docs/plugins/building-plugins.md)
+documents external packages, scoped SDKs and actual npm-pack installs;
+[management at the same revision](https://github.com/openclaw/openclaw/blob/de4d1cc8c1d9361da01eae3f29ef347e3631fe4c/docs/plugins/manage-plugins.md)
+documents installed-but-failed state, effective access, capability review,
+reload, source restrictions and agent conversation controls. Those are
+baselines to match, not novel differentiators. The pinned
+[Paperclip specification](https://github.com/paperclipai/paperclip/blob/c72c4687083db82348baa03a7d57cb6963245f44/doc/plugins/PLUGIN_SPEC.md)
+explicitly separates worker RPC and trusted same-origin UI and notes
+runtime install distribution constraints; its managed image-package route
+is not proof of coordinated dynamic multi-node rollout. These are precise
+inspected-source claims, not assertions about every current competitor
+release or independently executed behavior.
 
-Measure affected vs unrelated work completions/refusals, interruption and
-p50/p95/p99 latency, useful adoption, outstanding/duplicate effects,
-reconciliation debt, heap/RSS/FD/listeners, retained assets, and author
-time/steps. For fleet use accepted/active/waiting units, oldest eligible wait,
-control lag, fairness, pending bytes, provider and DB pressure. Set concrete
-fixture budgets and comparison thresholds before running, based on the real
-selected workload and baseline. Unrelated work must keep its promised
-admission and authority; no double effect, unauthorized effect, or false
-cleanup/activation success is acceptable. Do not invent numerical SLA or
-global superiority from source reading or small CI timings. If a proposed
-mechanism is slower, heavier or less reliable without user benefit, retain
-the simpler qualified baseline or narrow the stronger profile.
+| Comparison area | Established reference | Target for our selected profile | Evidence required for a win |
+| --- | --- | --- | --- |
+| Authoring / cold discovery | [VS Code activation](https://code.visualstudio.com/api/references/activation-events), [Grafana tools](https://grafana.com/developers/plugin-tools/), [Backstage frontend plugin authoring](https://backstage.io/docs/frontend-system/building-plugins/index/), OpenClaw packaged quickstart | Ordinary external library + inert plugin metadata; no global loader/runtime overhead for static helpers; simple actual install/first invocation | Matched author task, useful result, measured authored glue/steps/time, cold metadata scan without evaluation. Separate first-party monorepo and external author experience. |
+| Compatibility / clear recovery | [JetBrains Plugin Verifier](https://plugins.jetbrains.com/docs/intellij/verifying-plugin-compatibility.html) and [dynamic-plugin eligibility](https://plugins.jetbrains.com/docs/intellij/dynamic-plugins.html), OpenClaw reload/consent | Exact binding/closure and current grant checks, actionable refusal, retained compatible prior work when possible | Same deliberately incompatible or denied update; no guest evaluation/effect for refused path, correct existing head, measured explanation/correction effort. |
+| Continuity / blast radius | OpenClaw overlap and handover; OSGi old-revision wiring; process-oriented plugins | Smallest coherent update domain, independent sibling work and truthful physical custody, H1/H2 selected boundaries | Actual held A, useful B and independent C; compare interruption, completion and refusal counts and p95/p99, equivalent compatibility/trust. Do not compare a global restart with a competitor's supported selective mode. |
+| Trust and remote recovery | Paperclip worker capabilities, industry native isolation/OCI/Wasm; actual supported trust profile | Admission before execution, current receiver authority and no false release; no raw privileged Host handles | Same supported attacker/trust assumptions, real allowed/denied effects and stop/reclaim; restricted ABI cannot win arbitrary Node compatibility by omission. |
+| Operations / scale | Temporal durable execution, Kubernetes admission/fairness and agent sandbox pools | Bounded actual useful work, separate control/reclaim capacity, independent local deployment, durable recovery | Existing C0–C3 and measured matching deployment envelope; no extrapolation from fixture or library to fleet capacity. |
+| User management | OpenClaw control UI and CLI; Grafana lifecycle; IntelliJ restart eligibility | Exact live impact, stale refusal, permission diff, true active/useful/retirement status, reconnection/recovery | Same end-to-end management task, measured user steps and successful useful result; compare current supported options and note unavailable cases. |
+
+Do not assign a percentage of overall superiority now. First record a
+per-dimension evidence label: **executed matched comparison**, **executed
+own-only**, **source/documented**, or **unproved/not comparable**. A planned
+contract is a target, not an achieved result. The final owner brief before
+implementation must explicitly report existing advantages competitors
+already deliver, where we merely reach parity, plausible differentiation
+and gaps/risks in our own plan. Include conditional engineering ratings,
+not fabricated comparative benchmark scores.
+
+Use three compact matched campaigns instead of separate benchmark projects:
+
+1. Author/install/change: cold discovery, first useful call, authoring
+   steps/glue, exact incompatibility and consent failure. Same useful
+   headless task and supported package profile; record installation,
+   verification and developer-environment cost separately.
+2. Live operation/update: held useful A, admitted B, independent C,
+   failed/stale/denied update, stop, restart/reconcile. Reuse B–J real
+   fixtures and actual owner oracles. Report successful/refused independent
+   operations, time without useful service, p50/p95/p99 when sample size
+   permits, duplicated/unknown effects, cleanup/retention debt, RSS/heap,
+   native handles and process overhead. Record repetitions, warm/cold
+   conditions, workload and uncertainty; don't average away failure.
+3. Capacity/control: existing Runtime C0–C3 campaign, matched offered
+   workload, actual useful throughput and independent cancel/renew/reclaim
+   lag under saturation; pending bytes, fairness, provider/DB pressure.
+   Do not add another scheduler benchmark harness or imply 300k agents
+   from 1k logical objects.
+
+Before native qualification define concrete finite budgets and thresholds
+from the actual selected scenario and baseline; mark absolute correctness
+invariants separately (no duplicate or unauthorized effects, no false
+activation/cleanup success, no stale authority). Use comparable trust,
+hardware, OS, versions, workload, supported features and resource limits.
+If a competitor cannot support the exact scenario, mark unsupported with
+evidence, not a fabricated zero latency or failure percentage. Execute
+safe disposable competitor baselines only when they answer a material
+decision; official docs/source are sufficient to identify design gaps,
+not prove relative performance. Prefer measured improvement on a named
+dimension without material regression in cost, reliability or local
+simplicity. If a mechanism adds cost and no useful guarantee, keep the
+simpler profile and remove unnecessary glue.
+
+### Test ownership and reuse rule
+
+The test matrix above is a list of distinct failure boundaries, not a
+requirement to create new test files for each row. When implementation
+starts, identify existing test names, native fixture and exact assertion
+that already rejects the proposed failure; if it applies, reuse it and
+add zero new tests. B/F own the joined install/update/crash journey; D/G
+extend the actual held-work/physical-resource case; H1/H2 add provider
+continuation and offered-contract evidence; I adds actual hostile-profile
+enforcement; J adds the real UX join. The shared invariants are not
+duplicated at each layer. Add deterministic unit/property checks only
+when a meaningful pure invariant cannot be observed reliably or cheaply
+in the existing E2E. Preserve existing required quality/admission gates
+and native target coverage; proportional tests are not permission to
+skip required verification. Record why each added test can fail on a
+real incorrect implementation, and delete new redundant tests before
+review. The exploratory schedule models are design notes, not mandatory
+production harnesses or substitutes for independent native assertions.
 
 ## 12. Open decisions and seven-round improvement record
 
@@ -1645,8 +1817,10 @@ status check or cosmetic edit does not count. If a choice requires product
 policy, present alternatives with R/U/C, P/T, effort and rejecting evidence;
 continue independent plan improvements. Do not silently select untrusted
 support, downtime or old-client windows. After the seven actual owner-triggered
-revisions, review and publish the consolidated plan through its normal gates.
-**The user's updated goal then continues into implementation and E2E delivery.**
+revisions, perform the integrated review and present the consolidated plan
+and decision brief to the owner before new implementation. Publish the
+agreed planning result through its normal gates. **The goal then continues
+into actual implementation and E2E delivery after owner review/authorization.**
 Do not mark the overall goal complete at the end of the seven planning rounds.
 
 Proposed review lenses (not completed work and not a fixed artificial checklist):
@@ -1655,7 +1829,7 @@ Proposed review lenses (not completed work and not a fixed artificial checklist)
 3. Lifetime, streams, recycling, concurrent ownership and old/new bindings (completed in v3).
 4. Agent handoff, offered-tool contracts and real provider limitations (completed in v4).
 5. Trust, artifact/receiver boundaries, native containment and revocation (completed in v5).
-6. Authoring/UX, proportional tests and comparative benchmarks.
+6. Authoring/UX, proportional tests and comparative benchmarks (completed in v6).
 7. Integrated scope/estimate/schedule, counterexamples, owner routes and
    release readiness; reconcile all prior decisions and remove duplication.
 
@@ -1667,12 +1841,40 @@ Proposed review lenses (not completed work and not a fixed artificial checklist)
 | v3 | Completed, 3/7 | Reviewed actual LMU GenerationOwner, invocation/cleanup contracts, GM Resources, EF data-URL evaluation and Runtime native-custody boundaries. Selected scoped stream consumption reusing the admitted Promise before any escaped-handle API; specified blocked-pull cancellation, exact finalization/debt, separate evaluation/asset/work/history budgets, bounded coordinator renewal, realm overlap and transport/stop ownership. Executed two exploratory Node 22 language/loader probes. D/E/G estimates retained; no supported-target runtime/production qualification or API adoption claimed. |
 | v4 | Completed, 4/7 | Audited exact native Codex/Claude/OpenCode evidence and current Runtime provider source, Run/Context OD-033/028 and ADR-0116; compared documented explicit Responses model-step tool calls and Temporal message/activity semantics. Separated management yield from user Stop, durable claim from actual provider acceptance, exact offered-tool binding from latest-name lookup, and same logical turn from opaque native-session migration. Recommended a concrete H1 candidate and a qualified Host-controlled H2 experiment, exposed missing-loop contingency instead of hiding it in adapter LOC, and ran an abstract 1,260-order stop/duplicate-wake discriminator. No new provider or production runtime qualification claimed. |
 | v5 | Completed, 5/7 | Audited current EF #70 verified artifact/evaluate source, accepted ADR-0011, Runtime's scoped Linux/container/gateway and native keeper ownership, and official Node/Docker/gVisor/Wasmtime/Extism references. Found the actual cross-realm verified-byte handoff gap and distinguished trusted G from I, closed initial no-network capability scope, current receiver enforcement and physical/effect reclaim, stronger shared-host alternatives and native prerequisite. Executed a 40-order abstract revoke/accept/reclaim discriminator. I estimate retained conditionally; no new native release, security certification, public API or production E2E claimed. |
-| v6–v7 | Await actual new owner turns | Record real changes and dispositions only after each respective round. |
+| v6 | Completed, 6/7 | Rechecked GM/EF and portable-document authoring, historical 23-versus-917 LOC rejected experiment, OpenClaw/Paperclip source and mature VS Code/Grafana/Backstage/JetBrains references. Selected a bounded external author journey, evidence-based deletion rule, truthful native management projection, comparable campaigns and nonduplicated test ownership. Added the owner's explicit preimplementation presentation/review checkpoint after v7. A/J estimates retained; no new runtime code or matched competitor benchmark claimed. |
+| v7 | Await actual new owner turn | Integrated critical review, final decision brief and owner review before implementation. |
 
 ### Implementation continuation and completion ledger
 
-After v7, continue the actual authorized work rather than stop at a merged
-document. Re-read selected owner decisions and live source/PR state.
+After v7, first deliver a concise but comprehensive owner decision brief
+linked to this single detailed plan and its exact revision. Do not start
+new implementation before presenting it and allowing the owner to approve
+or choose the remaining product-policy forks. The brief must include:
+
+- Actual current baseline/remaining gaps and the smallest coherent delivery
+  graph across A–F, G/H1/H2/I/J and applicable C0–C3/product seams.
+- Exact competitor version/source evidence by dimension: direct OpenClaw
+  and Paperclip and relevant industry patterns; parity, credible advantages,
+  own shortcomings, unsupported comparisons and required proof. Do not
+  confuse intended superiority with measured achieved superiority.
+- Cross-cutting critique from architecture/ownership, security, reliability
+  and failure recovery, author and operator UX, performance/scale,
+  maintainability, dependency/release and cost perspectives. Explicit
+  negative review of overengineering, hidden prerequisites, duplicate
+  mechanisms, incompatible promises and redundant tests.
+- Recomputed incremental production/test LOC and engineer-day ranges,
+  dependency/parallelization order, confidence and conditional contingencies
+  for missing actual native executor/step-loop/continuation/Host seams.
+  Distinguish estimate from measured existing source and implementation.
+- Only material unresolved choices: recommended default and realistic
+  alternatives, R/U/C out of 10, P/T LOC, effort, tradeoffs, rejecting
+  evidence and consequence of deferral. Separate technical implementation
+  decisions from policy choices requiring owner selection. Do not force
+  an owner vote on routine details or hide a real architectural dead end.
+
+After owner review/authorization, continue actual authorized work rather
+than stop at a merged document. Re-read selected owner decisions and live
+source/PR state.
 Coordinate with ongoing EF #70, LMU #12 and required admission/toolchain
 owners; reuse their completed work without expanding unrelated scope or
 starting parallel competing implementations. Deliver A–F and each of the
@@ -1692,7 +1894,8 @@ The plan is not a release gate or permission to weaken existing protections.
 
 | Completion phase | Current state | Required result |
 | --- | --- | --- |
-| Planning review v1–v7 | 5/7 | Seven substantive owner-message rounds, accepted applicable design choices, reviewed plan and published navigation |
+| Planning review v1–v7 | 6/7 | Seven substantive owner-message rounds, integrated critique and competitor/estimate decision brief |
+| Owner preimplementation review | Pending v7 | Present the plan and material choices to the owner; obtain authorization of the selected scope before new implementation |
 | Shared foundation A–F | Not delivered by this planning PR | Actual selected installed journey and qualified lifetime/durable/native owner contracts |
 | Five follow-ups G, H1, H2, I, J | Not delivered by this planning PR | Each selected profile implemented and exercised through its actual owner/native/product E2E, including supported failures |
 | Runtime C0–C3 and applicable product adoption | Not delivered by this planning PR | Actual scoped capacity, control, recovery and relevant integration proof; no automatic larger fleet claim |
