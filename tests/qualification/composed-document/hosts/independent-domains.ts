@@ -21,7 +21,18 @@ export async function qualifyIndependentDomains(create: EnvironmentFactory, arti
       const input = createStreamRequest();
       const pending = order === 0 ? runStream(held, input) : invoke(held, { kind: "held-view", barrier: "independent" });
       await held.environment.entered("independent");
-      const retained = await published(held, "B");
+      const preview = await held.preview("B");
+      requireFact(preview.status === "ready" && preview.domains.length === 1
+        && preview.domains[0] === held.environment.authority.read().domainId, "c.preview-independent-scope");
+      requireFact(free.environment.authority.observeHead().generationId === "A"
+        && free.environment.alive("A") && free.environment.releases("A") === 0, "c.preview-unrelated-owner");
+      const observed = Promise.withResolvers<void>();
+      held.environment.authority.beforeMutation(() => { observed.resolve(); });
+      const applied = held.applyPreview(preview);
+      requireFact(applied.status === "started", "c.preview-independent-apply");
+      const retained = applied.handle;
+      await Promise.race([observed.promise, retained.completion]);
+      requireFact(held.environment.authority.observeHead().generationId === "B", "c.preview-independent-publication");
       await (await published(free, "B")).completion; await (await published(free, "C")).completion;
       await summary(free, "C", "Author revision 0\nBy author: seed");
       requireFact(held.environment.alive("A") && !free.environment.alive("A"), "c.independent-native-custody");
@@ -37,5 +48,5 @@ export async function qualifyIndependentDomains(create: EnvironmentFactory, arti
     for (const environment of [first, second]) { try { environment.dispose(); } catch (cause) { failures.push(cause); } }
     throwFailures(failures, "independent domains and/or native disposal failed");
   }
-  return { orders: 2, streamAndFiniteWork: true, independentHeads: true, exactNativeOwners: true };
+  return { orders: 2, streamAndFiniteWork: true, independentHeads: true, exactNativeOwners: true, actualPreviewAndApply: true };
 }

@@ -24,6 +24,7 @@ const expectedCases = [
   "failed-root-retains-recovery", "initial-schema-before-acquisition", "initial-schema-during-preparation",
   "unknown-original-factory", "bounded-work", "bounded-candidates", "bounded-retention",
   "finite-session-history", "independent-domains",
+  "preview-plan-facts", "preview-same-plan", "preview-current-census",
   "stream-document", "stream-unicode-document", "stream-backpressure-update", "stream-cancel-before-producer",
   "stream-ignored-cancel-held-pull", "stream-cancel-held-delivery", "stream-cancel-before-next-pull",
   "stream-held-finalizer", "stream-held-shutdown", "stream-capacity-control", "stream-bounded-delivery",
@@ -135,7 +136,7 @@ async function campaign(fixture: Fixture, target: "node" | "chromium", execute: 
       assert.deepEqual(await composedInventory(fixture.consumer), original, "native faulty profile changed installed or emitted code");
       negative.push({ ...profile, inputInventorySha256: digest(JSON.stringify(original)), observed });
     }
-    assert.equal(negative.length, 9);
+    assert.equal(negative.length, 10);
     assert.deepEqual(await composedInventory(fixture.consumer), original);
     await verifyArchives(fixture);
     complete = true;
@@ -149,10 +150,10 @@ async function campaign(fixture: Fixture, target: "node" | "chromium", execute: 
 await test("one installed composed module closure qualifies in Node and Chromium", { timeout: 300_000 }, async context => {
   const fixture = await prepareComposedFixture();
   context.after(() => fixture.dispose());
-  await context.test("native Node qualifies the whole closure and all nine independent controls", { timeout: 120_000 }, async () => {
+  await context.test("native Node qualifies the whole closure and all ten independent controls", { timeout: 120_000 }, async () => {
     await campaign(fixture, "node", (consumer, options) => runNode(consumer, fixture.artifactInputs, options));
   });
-  await context.test("native Chromium loads the same archives and rejects all nine controls", { timeout: 120_000 }, async () => {
+  await context.test("native Chromium loads the same archives and rejects all ten controls", { timeout: 120_000 }, async () => {
     const pin = await composedBrowserPin();
     const browser = await chromium.launch({ headless: true });
     try {

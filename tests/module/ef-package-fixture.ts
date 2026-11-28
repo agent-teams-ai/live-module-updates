@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cp, lstat, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
+import { cp, lstat, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, isAbsolute, join, normalize, sep } from "node:path";
+import { basename, isAbsolute, join, normalize, relative, sep } from "node:path";
 import { cohort, javascriptInventory } from "./operation-fixture.ts";
 import { compiler, compilerVersion, digest, evidence, object, pack, root, run } from "./pack-operation.ts";
 
@@ -23,6 +24,25 @@ export interface EfPackageFixture {
   readonly dispose: () => Promise<void>;
 }
 
+/** The development Host/runner census is outside Foundation's production scope. */
+async function checkEfSource(consumers: readonly string[]) {
+  const directory = join(root, "tests/module");
+  const maintained = (await readdir(directory, { withFileTypes: true }))
+    .filter(entry => entry.isFile() && /^ef-.*\.ts$/u.test(entry.name)).map(entry => join(directory, entry.name));
+  assert.ok(maintained.length > 0 && consumers.length > 0, "EF typed quality requires actual maintained and staged inputs");
+  const files = [...new Set([...maintained, ...consumers.map(file => join(directory, file))])].toSorted();
+  const args = ["--type-aware", "--no-ignore", "--disable-nested-config", "--format=json",
+    "--config", join(root, ".oxlintrc.json"), ...files];
+  const report = object(JSON.parse(execFileSync(join(root, "node_modules/.bin/oxlint"), args, {
+    cwd: root, encoding: "utf8", timeout: 60_000, maxBuffer: 8 * 1024 * 1024,
+    env: { ...process.env, OXLINT_TSGOLINT_PATH: join(root, "node_modules/.bin/tsgolint") },
+  })));
+  assert.equal(report["number_of_files"], files.length, "EF typed lint must inspect every actual fixture input");
+  assert.deepEqual(report["diagnostics"], [], "complete EF fixture source must pass unchanged stock typed lint");
+  const inputs = Object.fromEntries(await Promise.all(files.map(async file => [relative(root, file), digest(await readFile(file))] as const)));
+  return { inputs, report, configSha256: digest(await readFile(join(root, ".oxlintrc.json"))) };
+}
+
 function text(record: Record<string, unknown>, key: string): string {
   const value = record[key]; assert.equal(typeof value, "string", "missing string: " + key);
   assert.ok(typeof value === "string"); return value;
@@ -41,9 +61,9 @@ async function retainedArchive(value: unknown, directory: string): Promise<Archi
   const input = object(value);
   const name = text(input, "name"); const version = text(input, "version");
   assert.ok(Object.hasOwn(retainedVersions, name)); assert.equal(version, retainedVersions[name]);
-  const relative = text(input, "file");
-  assert.ok(!isAbsolute(relative) && relative === normalize(relative) && !relative.split(sep).includes("..") && relative.endsWith(".tgz"));
-  const path = join(directory, relative);
+  const archivePath = text(input, "file");
+  assert.ok(!isAbsolute(archivePath) && archivePath === normalize(archivePath) && !archivePath.split(sep).includes("..") && archivePath.endsWith(".tgz"));
+  const path = join(directory, archivePath);
   assert.equal(await realpath(path), path, "retained archive must be an ordinary file inside the receipt directory");
   assert.ok((await lstat(path)).isFile());
   const bytes = await readFile(path);
@@ -118,6 +138,7 @@ async function compileConsumer(consumer: string, filenames: readonly string[]): 
 
 /** Uses the unchanged qualified EF archive; compilation never evaluates the signed fixture payload. */
 export async function prepareEfPackageFixture(options: { readonly consumerFiles: readonly string[] }): Promise<EfPackageFixture> {
+  const quality = await checkEfSource(options.consumerFiles);
   const inputs = await readInputs();
   assert.equal(process.version, "v24.22.3");
   const actualCompiler = compilerVersion();
@@ -125,6 +146,7 @@ export async function prepareEfPackageFixture(options: { readonly consumerFiles:
   const destination = join(evidence, "ef-operation");
   try {
     await mkdir(destination, { recursive: true });
+    await writeFile(join(destination, "source-quality.json"), JSON.stringify(quality, null, 2) + "\n");
     const library = await pack(root, temporary); assert.ok(typeof library.integrity === "string");
     const manifest = object(JSON.parse(await readFile(join(root, "package.json"), "utf8")));
     const archives: Archive[] = [{ name: "live-module-updates", version: text(manifest, "version"), ...library, integrity: library.integrity }, ...inputs.archives];

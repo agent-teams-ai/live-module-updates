@@ -8,6 +8,7 @@ import { Invocation, prepareRuntime, runtimeComposition, type DocumentCommand, t
   type DocumentReply, type DocumentRuntimeRecovery, type RuntimeCapabilities } from "@fixture/composed-document";
 import { createGenerationOwner } from "./generation-owner.js";
 import { requireFact, type ArtifactInputs, type NativeEnvironment } from "./environment.js";
+import { previewCohort, scopedModule, type BorrowedCensus, type CohortImpact, type ImpactResult, type PlanOccurrence } from "./cohort-preview.js";
 
 export interface RuntimeOptions {
   readonly artifacts: ArtifactInputs;
@@ -17,6 +18,19 @@ export interface RuntimeOptions {
   readonly receiverCustody?: boolean;
   readonly failDependent?: boolean;
 }
+
+interface NativeOwnerFact {
+  readonly ownerId: string;
+  readonly generation: string;
+  readonly pendingWork: number;
+  readonly nativeAlive: boolean;
+}
+export interface HostImpact extends CohortImpact {
+  readonly currentOwners: readonly NativeOwnerFact[];
+  /** Proposed predecessor disposition, not a prediction that its work will stay pending. */
+  readonly plannedRetirement: NativeOwnerFact;
+}
+export type HostImpactResult = HostImpact | Extract<ImpactResult, { readonly status: "refused" }>;
 
 /** A TEST owner whose original callable needs its receiver and changes during evaluation. */
 function receiverSensitive(original: PreparationPort<readonly [DocumentCommand], DocumentReply>): PreparationPort<readonly [DocumentCommand], DocumentReply> {
@@ -66,6 +80,7 @@ export function createComposedRuntime(environment: NativeEnvironment, options: R
   let recovery: DocumentRuntimeRecovery | undefined;
   let originalClose: Promise<CloseSnapshot> | undefined;
   const attempts: UpdateHandle[] = [];
+  const previews = new WeakMap<CohortImpact, { readonly generation: string; readonly stamp: string; readonly candidate: string }>();
   const abortInvocation = Promise.withResolvers<InvocationOutcome<DocumentReply> | undefined>();
   parent.resources.signal.addEventListener("abort", () => { abortInvocation.resolve(document?.invoke({ kind: "view" })); }, { once: true });
   async function construct(): Promise<void> {
@@ -102,8 +117,74 @@ export function createComposedRuntime(environment: NativeEnvironment, options: R
     if (options.unsafeParentFirst === true && recovery !== undefined) { originalClose ??= recovery.close(); }
     return closing;
   }
+  function impactBasis(): string {
+    requireFact(runtime !== undefined, "c.runtime-root-not-published");
+    const snapshot = runtime.inspect();
+    return JSON.stringify({ authority: environment.authority.read(), plans: generations.plans(), closed: snapshot.closed,
+      candidates: snapshot.candidates, retainedPredecessors: snapshot.retainedPredecessors,
+      reservations: snapshot.reservedPredecessors, registered: environment.registered(),
+      generations: snapshot.generations.map(value => ({ generation: value.generationId, installed: value.installed,
+        sealed: value.sealed, retained: value.retained, work: value.pendingWork,
+        nativeAlive: environment.alive(value.generationId), cleanup: [value.cleanup.requested,
+          value.cleanup.original.status, value.cleanup.latest.status, value.cleanup.retryCount] })),
+      attempts: snapshot.attempts.map(value => [value.attemptId, value.candidate.closureId, value.planning.status,
+        value.preparation.status, value.publication.status, value.adoption.status, value.holds]),
+    });
+  }
+  async function preview(generation: string): Promise<HostImpactResult> {
+    requireFact(runtime !== undefined, "c.runtime-root-not-published");
+    const stamp = impactBasis();
+    const authority = environment.authority.read();
+    const snapshot = runtime.inspect();
+    if (snapshot.closed || snapshot.candidates > 0
+      || snapshot.attempts.some(value => value.holds.includes("authority") || value.holds.includes("publication"))) {
+      return { status: "refused", reason: "unsettled-current-owner" };
+    }
+    const occurrence = authority.domainId + "/active";
+    const current = generations.admitted(authority.head.generationId, occurrence, "active");
+    const retained = snapshot.generations.filter(value => value.retained && value.generationId !== authority.head.generationId)
+      .map(value => generations.admitted(value.generationId, authority.domainId + "/retained/" + value.generationId, "retained"));
+    const next = await generations.describe(generation, occurrence);
+    const old: readonly PlanOccurrence[] = [current, ...retained];
+    // This selected Host has no borrowers outside its admitted active/retained owners.
+    const borrowed = new Map<string, string[]>();
+    for (const owner of old) {
+      for (const fact of owner.facts) {
+        if (!fact.borrowed) { continue; }
+        const borrowers = borrowed.get(fact.ownerUnit) ?? [];
+        borrowers.push(scopedModule(owner.occurrence, fact.moduleId)); borrowed.set(fact.ownerUnit, borrowers);
+      }
+    }
+    const census: readonly BorrowedCensus[] = [...borrowed].map(([ownerUnit, borrowers]) => ({ ownerUnit, borrowers }));
+    const impact = previewCohort({ old, next: [next, ...retained], borrowedCensus: census });
+    if (impactBasis() !== stamp) { return { status: "refused", reason: "stale-preview" }; }
+    if (impact.status === "refused") { return impact; }
+    if (impact.domains.length === 0) { return { status: "refused", reason: "no-material-change" }; }
+    const currentOwners = snapshot.generations.filter(value => value.retained).map(value => Object.freeze({
+      ownerId: JSON.stringify([authority.domainId, "generation", value.generationId]), generation: value.generationId,
+      pendingWork: value.pendingWork, nativeAlive: environment.alive(value.generationId),
+    }));
+    const predecessor = currentOwners.find(value => value.generation === authority.head.generationId);
+    requireFact(predecessor !== undefined, "c.preview-original-native-owner");
+    const result: HostImpact = Object.freeze({ ...impact, currentOwners: Object.freeze(currentOwners), plannedRetirement: predecessor });
+    previews.set(result, { generation, stamp, candidate: JSON.stringify(generations.candidate(generation)) });
+    return result;
+  }
+  function applyPreview(impact: CohortImpact) {
+    requireFact(runtime !== undefined, "c.runtime-root-not-published");
+    const original = previews.get(impact);
+    if (original === undefined) { return { status: "refused", reason: "unknown-preview" } as const; }
+    if (original.stamp !== impactBasis() || original.candidate !== JSON.stringify(generations.candidate(original.generation))) {
+      return { status: "refused", reason: "stale-preview" } as const;
+    }
+    // Same synchronous turn: no new admission can race between revalidation and LMU reservation.
+    previews.delete(impact);
+    const started = runtime.startUpdate({ attemptId: "replace/" + original.generation, candidate: generations.candidate(original.generation) });
+    if (started.status !== "refused") { attempts.push(started.handle); }
+    return started;
+  }
   return {
-    environment, generations, abortInvocation: abortInvocation.promise,
+    environment, generations, abortInvocation: abortInvocation.promise, preview, applyPreview,
     construct: () => { construction ??= construct(); return construction; },
     get runtime() { requireFact(runtime !== undefined, "c.runtime-root-not-published"); return runtime; },
     get document() { requireFact(document !== undefined, "c.invocation-root-not-published"); return document; },

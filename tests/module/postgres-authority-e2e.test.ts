@@ -53,7 +53,7 @@ await test("installed LMU with actual PostgreSQL authority, native exclusion and
     const schema = await readFile(join(root, "tests/qualification/postgres-authority/schema.sql"), "utf8");
     await sql(cluster.connection, schema);
     const sources: Record<string, string> = { "schema.sql": digest(schema) };
-    for (const path of ["tests/qualification/postgres-authority/scenarios.ts", "tests/qualification/postgres-authority/scenario-support.ts", "tests/module/postgres-authority-e2e.test.ts", "tests/module/postgres-package-fixture.ts"]) {
+    for (const path of ["tests/qualification/postgres-authority/scenarios.ts", "tests/qualification/postgres-authority/renewal-scenarios.ts", "tests/qualification/postgres-authority/scenario-support.ts", "tests/module/postgres-authority-e2e.test.ts", "tests/module/postgres-package-fixture.ts"]) {
       sources[path] = digest(await readFile(join(root, path)));
     }
     await writeFile(join(fixture.destination, "native-identities.json"), JSON.stringify({ ...fixture.identities,
@@ -64,8 +64,8 @@ await test("installed LMU with actual PostgreSQL authority, native exclusion and
       context.diagnostic(progress.at(-1)?.name ?? "native campaign");
       await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows: progress }, null, 2) + "\n");
     });
-    assert.equal(rows.filter(row => row.outcome === "passed").length, 12);
-    assert.equal(rows.filter(row => row.outcome === "rejected").length, 2);
+    assert.equal(rows.filter(row => row.outcome === "passed").length, 17);
+    assert.equal(rows.filter(row => row.outcome === "rejected").length, 3);
     assert.equal(campaign.orphanClients.size, 0, "a deliberately orphaned native SQL client is still unsettled");
     await writeFile(join(fixture.destination, "postgres-server.log"), await cluster.log());
   } catch (cause) {

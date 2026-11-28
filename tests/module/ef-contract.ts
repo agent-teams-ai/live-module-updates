@@ -1,4 +1,5 @@
 import type { ArtifactRequest, NativeExecutable, NodeArtifactTools } from "@extension-foundation/node-artifact";
+import type { LoaderLimits } from "./ef-loader.ts";
 
 /** Test transport only; the public verifier receives its real Uint8Array request. */
 export type SignedArtifact = Omit<ArtifactRequest, "signatureBundle"> & { readonly signatureBytes: readonly number[] };
@@ -6,6 +7,8 @@ export type SignedArtifact = Omit<ArtifactRequest, "signatureBundle"> & { readon
 export interface EfFixtureInput {
   readonly tools: NodeArtifactTools;
   readonly artifact: SignedArtifact;
+  readonly limits?: LoaderLimits;
+  readonly revokeDuringValidation?: boolean;
 }
 
 export interface RegistryTools extends NodeArtifactTools { readonly registry: NativeExecutable }
@@ -14,6 +17,8 @@ export interface RegistryTools extends NodeArtifactTools { readonly registry: Na
 export interface DocumentFormatter { readonly format: (text: string) => string }
 
 export type EfCaseName = "signed-overlap" | "tampered-signature" | "tampered-bytes" | "revoked-evaluation" | "closed-before-evaluation";
+export type EfLoaderCase = "evaluation-budget" | "source-byte-budget" | "encoded-byte-budget" | "failed-import-budget"
+  | "failed-exports-budget" | "asset-byte-budget" | "asset-copy-budget" | "asset-count-budget" | "revoked-after-import";
 
 export function artifactRequest(value: SignedArtifact): ArtifactRequest {
   const { signatureBytes, ...request } = value;

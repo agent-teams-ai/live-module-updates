@@ -115,5 +115,5 @@ boundaries:
     allow:
       boundaries: [module-public, module-testing]
       packages: []
-      builtins: ["node:assert/strict", "node:child_process", "node:crypto", "node:fs", "node:fs/promises", "node:os", "node:path", "node:readline", "node:timers/promises", "node:url"]
+      builtins: ["node:assert/strict", "node:child_process", "node:crypto", "node:fs", "node:fs/promises", "node:net", "node:os", "node:path", "node:readline", "node:timers/promises", "node:url"]
       runtimeReferences: []

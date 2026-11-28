@@ -113,16 +113,18 @@ export async function createEfRegistry(directory: string, tools: RegistryTools) 
       const hex = digest.slice(7);
       return join(registry.storage, "docker/registry/v2/blobs/sha256", hex.slice(0, 2), hex, "data");
     };
-    const publish = async (name: string, source: string): Promise<SignedArtifact> => {
+    const publish = async (name: string, source: string, asset?: string): Promise<SignedArtifact> => {
       assert.match(name, /^[a-z][a-z0-9-]*$/u);
       const candidate = join(directory, name);
       await mkdir(candidate);
       await writeFile(join(candidate, "entry.mjs"), source);
+      if (asset !== undefined) { await writeFile(join(candidate, "note.txt"), asset); }
       const annotations = { ...artifactContract, revision: String(artifactContract.revision),
         publisher: publisher.trustedPublisher.id, entry: "entry.mjs" };
       await runNative(tools.oras.path, ["push", ...flags, "--artifact-type", "application/vnd.extension-foundation.esm-bundle.v1",
         ...Object.entries(annotations).flatMap(([key, value]) => ["--annotation", "dev.extension-foundation." + key + "=" + value]),
-        registry.repository + ":" + name, "entry.mjs:text/javascript"], { cwd: candidate, timeout: 30_000, maxBuffer: 1024 * 1024 });
+        registry.repository + ":" + name, "entry.mjs:text/javascript", ...(asset === undefined ? [] : ["note.txt:application/octet-stream"])],
+      { cwd: candidate, timeout: 30_000, maxBuffer: 1024 * 1024 });
       const resolved = await runNative(tools.oras.path, ["resolve", ...flags, registry.repository + ":" + name], { timeout: 30_000 });
       const identity = resolved.stdout.trim(); assert.match(identity, /^sha256:[a-f0-9]{64}$/u);
       const fetched = await runNative(tools.oras.path, ["manifest", "fetch", ...flags, registry.repository + "@" + identity],

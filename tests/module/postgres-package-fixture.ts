@@ -7,7 +7,7 @@ import { javascriptInventory } from "./operation-fixture.ts";
 import { compiler, compilerVersion, digest, evidence, object, root, run } from "./pack-operation.ts";
 
 const retained = "25679d10ddc6d24f5ba31aefc93fe61875f72060";
-const sources = ["authority.ts", "protocol.ts", "infrastructure.ts", "process-fixture.ts", "host.ts", "laws.ts"] as const;
+const sources = ["authority.ts", "protocol.ts", "infrastructure.ts", "process-fixture.ts", "host.ts", "laws.ts", "exclusive-ingress.ts"] as const;
 
 /** Foundation's production census deliberately leaves development fixtures to their owner. */
 async function checkPostgresSource() {
