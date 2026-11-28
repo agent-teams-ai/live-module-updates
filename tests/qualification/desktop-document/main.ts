@@ -64,7 +64,10 @@ app.on("before-quit", event => {
   closing = true; ipcMain.removeHandler(channel); app.removeListener("activate", activate);
   void closeClient().catch(() => { app.exit(1); });
 });
-await app.whenReady();
-process.stdout.write(JSON.stringify({ type: "desktop-ready", pid: process.pid, electron: process.versions.electron,
-  chromium: process.versions.chrome, node: process.versions.node, sandboxBypass: false }) + "\n");
-await openWindow();
+// Electron waits for the ESM entry to settle before emitting ready. Register
+// readiness without awaiting it at module scope; all pre-ready hooks above stay synchronous.
+void app.whenReady().then(() => {
+  process.stdout.write(JSON.stringify({ type: "desktop-ready", pid: process.pid, electron: process.versions.electron,
+    chromium: process.versions.chrome, node: process.versions.node, sandboxBypass: false }) + "\n");
+  return openWindow();
+}).catch((cause: unknown) => { process.stderr.write(String(cause) + "\n"); app.exit(1); });

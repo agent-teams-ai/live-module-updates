@@ -68,12 +68,21 @@ source and emitted JS/CJS/HTML/CSS identities are retained independently.
 Use the exact Node and pnpm versions declared in the root package and the frozen
 dependency graph. The existing native CI workflow installs the selected
 PostgreSQL 19.0 tools, exact verified OCI/signing/registry tools, browser inputs,
-Electron distribution and Xvfb. It then runs every existing gate:
+Electron distribution and Xvfb. A private Xauth-protected Xvfb service runs as the
+runner user with TCP disabled; actual `xdpyinfo` verifies readiness. The separate
+gate step keeps the ordinary supported shell and executes the complete route:
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts --engine-strict --strict-peer-dependencies
-xvfb-run --auto-servernum --server-args="-screen 0 1280x900x24 -nolisten tcp" pnpm check
+pnpm check
 ```
+
+CI always joins its original display service and retains its journal. A successful
+synchronous stop may leave either an inactive loaded unit or an already unloaded
+transient unit; missing unit state alone never proves cleanup. An occupied display
+refuses setup without unlinking or connecting to a foreign server. Local callers
+may use the ordinary `xvfb-run` wrapper shown below; it is not a supported shell
+adapter for the repository's bounded inert admission checker.
 
 For a focused native run after the same prerequisites are installed, set
 `EF_ARTIFACT_TOOLS_DIR` and `LMU_ELECTRON_DIR` to the verified tool and extracted
@@ -89,6 +98,15 @@ PostgreSQL uses a private Unix socket and normal durable settings. Missing
 native tools or a forbidden socket fail the gate; they do not produce skips.
 The earlier local workspace rejected PostgreSQL Unix socket creation with EPERM,
 so source/type/staging checks must remain distinct from required CI-native proof.
+
+The first [PR #22 native run](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46196009304)
+on `5938c1dd34907306ef2f661a8aee7d3cab24dfb9` genuinely failed before its first
+Electron window: the ESM entry awaited `app.whenReady()` at module scope while
+Electron awaited entry settlement before announcing readiness. The original
+failed artifact preserves all prior rows and actual cleanup. The corrected entry
+registers a readiness continuation after its synchronous security/configuration
+hooks. The existing first-window timeout, actual sandbox and useful UI oracles
+remain unchanged; only a new complete native run can qualify that correction.
 
 ## Required useful evidence
 

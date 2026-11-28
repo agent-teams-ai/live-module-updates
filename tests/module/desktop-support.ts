@@ -95,13 +95,14 @@ export async function startDesktop(native: DesktopCampaign, setup: DesktopSetup)
   const session: DesktopSession = { application, pid, exited: ended.promise, output: () => stdout.toString("utf8"),
     observation: () => ({ pid, runtime, sandboxed, originalExit, stdout: stdout.toString("utf8"), stderr: stderr.toString("utf8"), truncated }) };
   native.sessions.push(session); native.unresolvedLaunches -= 1;
-  const page = await application.firstWindow(); await page.getByText("Canonical facts refreshed", { exact: true }).waitFor();
-  const actual = await application.evaluate(() => ({ argv: process.argv, electron: process.versions.electron,
-    node: process.versions.node, chromium: process.versions.chrome, pid: process.pid }));
+  const actual = await application.evaluate(({ app, BrowserWindow }) => ({ argv: process.argv, electron: process.versions.electron,
+    node: process.versions.node, chromium: process.versions.chrome, pid: process.pid,
+    initialAppReady: app.isReady(), initialWindowCount: BrowserWindow.getAllWindows().length }));
   runtime = actual;
   assert.equal(actual.pid, pid); assert.equal(actual.electron, native.fixture.native.evidence.version);
   assert.equal(actual.node, native.fixture.native.evidence.expectedNode); assert.equal(actual.chromium, native.fixture.native.evidence.expectedChromium);
   assert.equal(actual.argv.some(value => value === "--no-sandbox" || value === "--disable-setuid-sandbox"), false);
+  const page = await application.firstWindow(); await page.getByText("Canonical facts refreshed", { exact: true }).waitFor();
   sandboxed = await page.evaluate(() => window.documentManagement.sandboxed); assert.equal(sandboxed, true);
   return { session, page };
 }
