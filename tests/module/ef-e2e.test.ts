@@ -104,7 +104,7 @@ await test("qualified EF bytes become one useful installed LMU generation in a n
   const good = await ownedRegistry.publish("signed-document", source);
   const nativeTools = { oras: tools.oras, cosign: tools.cosign };
   const rows: CaseEvidence[] = [];
-  for (const name of ["signed-overlap", "tampered-signature", "revoked-evaluation", "closed-before-evaluation"] as const) {
+  for (const name of ["signed-overlap", "signed-close-drain", "tampered-signature", "revoked-evaluation", "closed-before-evaluation"] as const) {
     await context.test(name, async () => {
       rows.push(await runCase(fixture.consumer, { tools: nativeTools, artifact: name === "tampered-signature" ? changeSignature(good) : good }, name));
     });
@@ -124,7 +124,7 @@ await test("qualified EF bytes become one useful installed LMU generation in a n
   for (const name of loaderNames) {
     await context.test(name, async () => { rows.push(await runCase(fixture.consumer, inputs[name], name)); });
   }
-  assert.deepEqual(rows.map(row => row["name"]).toSorted(), ["signed-overlap", "tampered-signature", "revoked-evaluation",
+  assert.deepEqual(rows.map(row => row["name"]).toSorted(), ["signed-overlap", "signed-close-drain", "tampered-signature", "revoked-evaluation",
     "closed-before-evaluation", "tampered-bytes", ...loaderNames].toSorted(), "exact signed native positive/refusal census");
   const controls: Awaited<ReturnType<typeof rejectLoaderControl>>[] = [];
   for (const control of loaderControls) {
@@ -139,5 +139,5 @@ await test("qualified EF bytes become one useful installed LMU generation in a n
       publisherKeyDigest: good.trustedPublisher.keyDigest, expected: good.expected }, rows, controls,
     lifetime: "Fresh process per case; Node ESM cache remains process-owned until exit; no module unload claim",
   }, null, 2) + "\n");
-  context.diagnostic("Actual signed EF archive join: 14 native cases and two intended loader rejections passed on " + process.version + "; no producer admission claim issued by this fixture");
+  context.diagnostic("Actual signed EF archive join: 15 native cases and two intended loader rejections passed on " + process.version + "; no producer admission claim issued by this fixture");
 });

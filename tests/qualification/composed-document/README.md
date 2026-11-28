@@ -191,11 +191,14 @@ ordered-many and removal facts, scoped identities, incomplete census, exact
 artifact identity despite equal plans, whole-owner expansion, native retention
 and current-state revalidation.
 
-Ten negative controls change actual installed or emitted bytes, or select one
+Eleven negative controls change actual installed or emitted bytes, or select one
 deliberately faulty native owner: wrong wiring, mixed closure, plan-only factory
 reuse, effect guard omission, parent-before-admission shutdown, wrong-instance
 removal and omitted physical disposal despite retired bookkeeping, plus detached
-stream finalization, oversized delivery and omitted reverse dependencies. Each stream mutation first passes
+stream finalization, oversized delivery, omitted reverse dependencies and a manually named runtime scope.
+The scope-identity control first passes the whole-closure transition baseline,
+then requires the original native cleanup debt to identify the declared GM
+implementation. Each stream mutation first passes
 the useful document-stream baseline and then fails its physical-custody or
 actual-byte-delivery oracle. A useful
 baseline and the exact first intended error are required; an import, compilation

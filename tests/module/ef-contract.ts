@@ -16,7 +16,7 @@ export interface RegistryTools extends NodeArtifactTools { readonly registry: Na
 /** This export contract belongs to the document Host, not to EF or LMU. */
 export interface DocumentFormatter { readonly format: (text: string) => string }
 
-export type EfCaseName = "signed-overlap" | "tampered-signature" | "tampered-bytes" | "revoked-evaluation" | "closed-before-evaluation";
+export type EfCaseName = "signed-overlap" | "signed-close-drain" | "tampered-signature" | "tampered-bytes" | "revoked-evaluation" | "closed-before-evaluation";
 export type EfLoaderCase = "evaluation-budget" | "source-byte-budget" | "encoded-byte-budget" | "failed-import-budget"
   | "failed-exports-budget" | "asset-byte-budget" | "asset-copy-budget" | "asset-count-budget" | "revoked-after-import";
 

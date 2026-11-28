@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "censusRoots": [
+    "src"
+  ],
+  "packageRoots": [
+    "."
+  ],
+  "sourceRoots": [
+    "src"
+  ],
+  "testRoots": [
+    "tests/features",
+    "tests/module"
+  ],
+  "excludedRoots": [
+    "architecture",
+    "dist",
+    "docs",
+    "research",
+    "scripts",
+    "tests/qualification"
+  ],
+  "toolingFiles": [],
+  "derivedFrom": [
+    {
+      "path": "architecture/feature-module-profile.json",
+      "sha256": "f086451a934abbd484d7bc44ab87b632ccb28d34736ef64442debc75fb610b97"
+    },
+    {
+      "path": "architecture/foundation/source-coverage.yaml",
+      "sha256": "48e88446497fd32373c77dca0e945f85a5b695e05386689a89362734f0827934"
+    }
+  ]
+}

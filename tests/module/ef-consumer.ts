@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { fstatSync } from "node:fs";
 import { ArtifactError } from "@extension-foundation/node-artifact";
 import type { InvocationOutcome, UpdateHandle, UpdateSnapshot } from "../../src/index.ts";
 import type { Reply } from "./host-contract.ts";
@@ -71,6 +72,61 @@ async function rejectSignedCandidate(host: EfHost, code: string): Promise<Record
   return { refusal: code, evaluations: host.evaluations(), formatCalls: host.formatCalls(), releasedB: host.releases("B") };
 }
 
+/** Close seals new admission; the original signed call retains its actual native owner. */
+async function closeSignedGeneration(host: EfHost, input: EfFixtureInput): Promise<Record<string, unknown>> {
+  const completed = await host.start().completion;
+  assert.equal(completed.publication.status, "committed"); assert.equal(completed.adoption.status, "observed");
+  returned(await host.runtime.invoke({ kind: "view" }), "signed:B:SEED");
+  const evaluated = host.evaluated(); assert.ok(evaluated, "b7.close-verified-evaluation");
+  assert.equal(evaluated.facts.digest, input.artifact.digest); assert.equal(host.evaluations(), 1);
+  const edit = await host.runtime.invoke({ kind: "edit", expected: 0, text: "user document retained" });
+  assert.equal(edit.status, "returned");
+  assert.deepEqual(edit.value, { kind: "effect", effect: { status: "written", revision: 1 } });
+  const expectedState = { revision: 1, text: "user document retained" };
+  assert.deepEqual(host.authority.document(), expectedState);
+  returned(await host.runtime.invoke({ kind: "view" }), "signed:B:USER DOCUMENT RETAINED");
+  const descriptor = host.nativeDescriptor("B"); const original = fstatSync(descriptor);
+  assert.ok(original.isFile(), "b7.close-original-native-file");
+  const nativeIdentity = { dev: original.dev, ino: original.ino };
+  const calls = host.formatCalls();
+  const held = host.runtime.invoke({ kind: "held-view", barrier: "signed-close-held-B" });
+  await Promise.race([host.entered("signed-close-held-B"), held.then(result => {
+    throw new Error("b7.close-call-finished-before-native-barrier", { cause: result });
+  })]);
+  const closing = host.runtime.close();
+  let settled = false;
+  void closing.then(() => { settled = true; return null; }, () => { settled = true; return null; });
+  let fresh: InvocationOutcome<Reply> | undefined;
+  try {
+    assert.equal(host.runtime.inspect().closed, true, "b7.close-synchronous-admission-seal");
+    assert.equal(host.runtime.close(), closing, "b7.close-original-join");
+    fresh = await host.runtime.invoke({ kind: "view" });
+    assert.deepEqual(fresh, { status: "refused", reason: "boundary-closed" }, "b7.close-fresh-admission-refused");
+    await new Promise<void>(resolve => { setImmediate(resolve); });
+    const retained = fstatSync(descriptor);
+    assert.deepEqual({ dev: retained.dev, ino: retained.ino }, nativeIdentity, "b7.close-original-fd-retained");
+    assert.equal(settled, false, "b7.close-awaits-original-signed-call");
+    assert.equal(host.releases("B"), 0); assert.equal(host.formatCalls(), calls, "b7.close-no-new-formatter-call");
+    assert.equal(host.registered(), "B"); assert.ok(host.foreignIntact());
+  } finally { host.resume("signed-close-held-B"); }
+  returned(await held, "signed:B:USER DOCUMENT RETAINED");
+  assert.notEqual(fresh, undefined);
+  assert.equal(host.formatCalls(), calls + 1, "b7.close-original-signed-call-finished");
+  const closed = await closing;
+  assert.equal(closed.complete, true, "b7.close-actual-custody-completed");
+  assert.equal(await host.runtime.close(), closed, "b7.close-original-result-preserved");
+  assert.throws(() => fstatSync(descriptor), (cause: unknown) => cause instanceof Error
+    && "code" in cause && cause.code === "EBADF", "b7.close-original-fd-released");
+  assert.equal(host.releases("B"), 1, "b7.close-exactly-one-native-release");
+  assert.equal(host.releases("A"), 1); assert.equal(host.registered(), undefined);
+  assert.ok(host.foreignIntact(), "b7.close-foreign-owner-preserved");
+  assert.deepEqual(host.authority.document(), expectedState, "b7.close-user-document-preserved");
+  assert.equal(host.evaluations(), 1); assert.equal(host.evaluated()?.evaluationId, evaluated.evaluationId);
+  return { digest: evaluated.facts.digest, evaluationId: evaluated.evaluationId, nativeIdentity,
+    freshAdmission: fresh, originalCloseComplete: closed.complete, releasedB: host.releases("B"),
+    originalSignedCallCompleted: true, foreignSurvived: true, preservedDocument: host.authority.document() };
+}
+
 async function refuseAfterVerify(host: EfHost, closeRuntime: boolean): Promise<Record<string, unknown>> {
   const update = host.start();
   await requiredWitness(host.entered("verified-before-evaluation"), update, "b7.update-completed-before-real-verification");
@@ -96,6 +152,7 @@ export async function runEfConsumer(input: EfFixtureInput, name: EfCaseName): Pr
   try {
     returned(await host.runtime.invoke({ kind: "view" }), "A:seed");
     if (name === "signed-overlap") { evidence = await overlap(host, input); }
+    else if (name === "signed-close-drain") { evidence = await closeSignedGeneration(host, input); }
     else if (name === "tampered-signature") { evidence = await rejectSignedCandidate(host, "artifact.signature"); }
     else if (name === "tampered-bytes") { evidence = await rejectSignedCandidate(host, "artifact.transport"); }
     else { evidence = await refuseAfterVerify(host, name === "closed-before-evaluation"); }
