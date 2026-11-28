@@ -3,7 +3,7 @@
 The [single FMS profile](../../architecture/feature-module-profile.json) maps
 immutable FMS v1.1 to the production LMU library. Its adoption decision is
 [ADR-0002](../decisions/0002-production-source-adoption.md); its current tooling
-successor is [ADR-0004](../decisions/0004-current-tooling-adoption.md). The
+successor is [ADR-0006](../decisions/0006-current-tooling-adoption.md). The
 [cooperative profile](../decisions/0001-cooperative-update-profile.md) owns the
 qualified operation's semantic limits.
 

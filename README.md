@@ -40,7 +40,7 @@ The current [Programme D](docs/plans/tooling-and-module-reuse-plan.md) in
 upgrades the maintained tooling graph and audits concrete GM reuse. The
 [review record](docs/reviews/tooling-and-module-reuse-2026-11-27.md) binds the
 additional scope-identity control and actual Node/Chromium results to their
-source. [ADR-0004](docs/decisions/0004-current-tooling-adoption.md) separates
+source. [ADR-0006](docs/decisions/0006-current-tooling-adoption.md) separates
 Foundation 4 migration, native qualification and ordinary Central admission.
 The next native Effect experiment has an explicit
 [owner and ten-case packet](docs/plans/first-operation-implementation-plan.md#10-native-effect-and-observation-adoption-packet-2026-11-27);

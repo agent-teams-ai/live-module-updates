@@ -24,6 +24,11 @@ const expectedCases = [
   "failed-root-retains-recovery", "initial-schema-before-acquisition", "initial-schema-during-preparation",
   "unknown-original-factory", "bounded-work", "bounded-candidates", "bounded-retention",
   "finite-session-history", "independent-domains",
+  "stream-document", "stream-unicode-document", "stream-backpressure-update", "stream-cancel-before-producer",
+  "stream-ignored-cancel-held-pull", "stream-cancel-held-delivery", "stream-cancel-before-next-pull",
+  "stream-held-finalizer", "stream-held-shutdown", "stream-capacity-control", "stream-bounded-delivery",
+  "stream-producer-consumer-failure", "stream-finalizer-and-native-debt", "stream-child-capacity-refusal",
+  "stream-failed-unsubscribe-closes-callback",
   "authority-detached-read", "authority-canonical-publication", "authority-original-payload",
   "authority-stale-head", "authority-stale-basis", "authority-pending-original",
   "authority-lost-acknowledgement", "authority-immutable-receipt",
@@ -74,7 +79,9 @@ function requireMutatedBytes(target: "node" | "chromium", observed: Record<strin
     assert.equal(object(observed["served"])[receipt.browserPath], receipt.mutatedFileSha256);
     assert.equal(object(observed["received"])[receipt.browserPath], receipt.mutatedFileSha256);
   } else if (receipt.target === "emitted-test-consumer") {
-    assert.equal(object(observed["emittedInventory"])["generation-owner.js"], receipt.mutatedFileSha256);
+    const prefix = "out/node/";
+    assert.ok(receipt.file.startsWith(prefix));
+    assert.equal(object(observed["emittedInventory"])[receipt.file.slice(prefix.length)], receipt.mutatedFileSha256);
   } else {
     const reference = object(object(observed["packageJavascript"])["@fixture/composed-document"]);
     const prefix = "node_modules/@fixture/composed-document/dist/";
@@ -128,7 +135,7 @@ async function campaign(fixture: Fixture, target: "node" | "chromium", execute: 
       assert.deepEqual(await composedInventory(fixture.consumer), original, "native faulty profile changed installed or emitted code");
       negative.push({ ...profile, inputInventorySha256: digest(JSON.stringify(original)), observed });
     }
-    assert.equal(negative.length, 8);
+    assert.equal(negative.length, 10);
     assert.deepEqual(await composedInventory(fixture.consumer), original);
     await verifyArchives(fixture);
     complete = true;
@@ -142,10 +149,10 @@ async function campaign(fixture: Fixture, target: "node" | "chromium", execute: 
 await test("one installed composed module closure qualifies in Node and Chromium", { timeout: 300_000 }, async context => {
   const fixture = await prepareComposedFixture();
   context.after(() => fixture.dispose());
-  await context.test("native Node qualifies the whole closure and all eight independent controls", { timeout: 120_000 }, async () => {
+  await context.test("native Node qualifies the whole closure and all ten independent controls", { timeout: 120_000 }, async () => {
     await campaign(fixture, "node", (consumer, options) => runNode(consumer, fixture.artifactInputs, options));
   });
-  await context.test("native Chromium loads the same archives and rejects all eight controls", { timeout: 120_000 }, async () => {
+  await context.test("native Chromium loads the same archives and rejects all ten controls", { timeout: 120_000 }, async () => {
     const pin = await composedBrowserPin();
     const browser = await chromium.launch({ headless: true });
     try {

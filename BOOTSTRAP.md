@@ -4,7 +4,7 @@
 
 The owner requested the latest compatible development graph in the single
 [PR #12](https://github.com/agent-teams-ai/live-module-updates/pull/12).
-[ADR-0004](docs/decisions/0004-current-tooling-adoption.md) records the genuine
+[ADR-0006](docs/decisions/0006-current-tooling-adoption.md) records the genuine
 Foundation 4.0.3/FMS 0.4.4/Stack 0.4.0 migration, schema-5 coverage, public
 FMS projection and Stack-owned compiler projects. The maintained static reference
 has its own upgraded Foundation/FMS lock and separate native route.

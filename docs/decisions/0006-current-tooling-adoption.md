@@ -1,4 +1,4 @@
-# ADR-0004: current tooling and concrete module reuse
+# ADR-0006: current tooling and concrete module reuse
 
 Status: owner-authorized implementation, 2026-11-27. Native qualification and
 normal bootstrap admission are tracked by [Programme D](../plans/tooling-and-module-reuse-plan.md)

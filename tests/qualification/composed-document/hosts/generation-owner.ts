@@ -4,6 +4,7 @@ import { createDocumentEntry, prepareClosure, type DocumentCommand, type Documen
 import { plainFormatProvider, markedFormatProvider, type FormatProvider } from "@fixture/portable-document-gm";
 import { authorFormatProvider } from "./author-format.js";
 import { requireFact, type ArtifactInputs, type FormatObservation, type NativeEnvironment } from "./environment.js";
+import { createDocumentStreams } from "./document-stream-source.js";
 
 interface FactoryBinding {
   readonly candidate: CandidateDescription;
@@ -33,6 +34,7 @@ function catalog(artifacts: ArtifactInputs, samePlan: boolean): readonly Factory
 /** The catalog binds actual imported factories; no prepared-plan cache or second resolver exists. */
 export function createGenerationOwner(environment: NativeEnvironment, artifacts: ArtifactInputs, samePlan = false) {
   const bindings = catalog(artifacts, samePlan);
+  const streams = createDocumentStreams(environment);
   const traces: FormatObservation[] = [];
   const plans = new Map<string, string>();
   const gates = new Map<string, string>();
@@ -75,10 +77,10 @@ export function createGenerationOwner(environment: NativeEnvironment, artifacts:
     if (gate !== undefined) { await environment.wait(gate); }
     if (failures.has(generation)) { throw new Error("deliberate failure after actual GM native acquisition"); }
     return { invoke: createDocumentEntry({ document: built.roots.document, publication: built.roots.publication,
-      summary: built.roots.summary, wait: environment.wait, use: () => { environment.use(generation); } }) };
+      summary: built.roots.summary, wait: environment.wait, use: () => { environment.use(generation); }, stream: streams.port(generation) }) };
   });
   return {
-    compatibility, preparation,
+    compatibility, preparation, streams,
     candidate: (generation: string): CandidateDescription => {
       const binding = bindings.find(value => value.candidate.generationId === generation);
       requireFact(binding !== undefined, "c.catalog-generation"); return binding.candidate;

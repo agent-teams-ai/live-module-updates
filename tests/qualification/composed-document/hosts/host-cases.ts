@@ -2,6 +2,7 @@ import { constructionProfiles, qualifyClosureConstruction } from "./closure-conf
 import { requireFact, throwFailures, type ArtifactInputs, type EnvironmentFactory } from "./environment.js";
 import { createComposedRuntime } from "./runtime-host.js";
 import { liveCases } from "./live-cases.js";
+import { streamCases } from "./stream-cases.js";
 import { nativeAuthorityCases } from "./authority-laws.js";
 import { qualifyConstructionRefusal, refusalNames } from "./construction-refusals.js";
 import { qualifyIndependentDomains } from "./independent-domains.js";
@@ -50,7 +51,7 @@ export async function runHostCases(create: EnvironmentFactory, artifacts: Artifa
 
 async function runLiveCases(create: EnvironmentFactory, artifacts: ArtifactInputs, options: CampaignOptions): Promise<readonly object[]> {
   const rows: object[] = [];
-  for (const scenario of liveCases) {
+  for (const scenario of [...liveCases, ...streamCases]) {
     if (options.caseName !== undefined && options.caseName !== scenario.name) { continue; }
     const environment = create({ domain: "composed/" + scenario.name,
       ...(options.unsafeEffects === undefined ? {} : { unsafeEffects: options.unsafeEffects }),

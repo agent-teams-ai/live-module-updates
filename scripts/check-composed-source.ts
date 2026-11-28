@@ -48,7 +48,8 @@ async function dependencyCheck(directory: string, execute: Execute) {
     workspace: { kind: "pnpm", manifest: "pnpm-workspace.yaml" }, rootPackage: true, packageRoots: [], governedRoots: ["src"],
     boundaries: [
       { id: "reference-application", roots: application, entrypoints: [...publicPorts,
-        "src/features/export-summary/application/use-cases/create-export-summary.ts"],
+        "src/features/export-summary/application/use-cases/create-export-summary.ts",
+        "src/features/document-runtime/application/use-cases/consume-document-stream.ts"],
         allow: allow([], ["@fixture/portable-document", "live-module-updates"]) },
       { id: "reference-composition", roots: [...composition, ...moduleComposition], entrypoints: [...compositionSurface, ...moduleComposition],
         allow: allow(["reference-application"], ["@fixture/portable-document", "@fixture/portable-document-gm", "live-module-updates",

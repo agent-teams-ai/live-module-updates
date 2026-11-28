@@ -101,7 +101,7 @@
   "decisionRecords": [
     "docs/decisions/0002-production-source-adoption.md",
     "docs/decisions/0003-composed-runtime-ownership.md",
-    "docs/decisions/0004-current-tooling-adoption.md"
+    "docs/decisions/0006-current-tooling-adoption.md"
   ],
   "enforcementCommands": [
     "pnpm run quality:fms",

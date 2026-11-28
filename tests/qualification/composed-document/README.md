@@ -21,6 +21,8 @@ separate observations; this README does not promote a pending run to success.
 | `src/features/document-runtime/composition/` | Complete descriptor union and capability map, one declaration per implementation, four single-capability Host input entries, the runtime owner and its downstream client. |
 | `src/composition/` | Actual whole-closure and runtime compositions. The coordinator remains a Host-owned instance; only invocation is published to the dependent module. |
 | `hosts/generation-owner.ts` | Trusted TEST catalogue binding each candidate identity to its actual original provider and complete composition. It uses the existing optional Resources preparation adapter. |
+| `application/use-cases/consume-document-stream.ts` within the runtime feature | Scoped local consumption, captured callbacks, byte/item bounds, cancellation latch and one original finalization join. No public LMU API or new generation owner. |
+| `hosts/document-stream-source.ts` and stream cases | Actual async generators over document content, independent native probes, controlled pull/acknowledgement/finalizer barriers and handwritten stream expectations. |
 | `hosts/node-environment.ts` | Independent file descriptors, file delivery and the existing native Map authority. |
 | `hosts/browser-environment.ts` | Independent DOM listeners, DOM delivery and the existing native Storage authority. |
 | Other `hosts/` files | Handwritten behavior expectations, explicit lifecycle and capacity scenarios, and the same installed `live-module-updates/testing` authority laws in both native environments. |
@@ -81,6 +83,37 @@ A's original formatter after B becomes current, while A's final delivery is
 refused by the selected current-generation effect policy. Closure consistency
 does not imply a snapshot of all application data.
 
+## Bounded scoped document streams
+
+[ADR-0004](../../../docs/decisions/0004-scoped-document-stream-reference.md)
+selects one local reference successor while retaining ADR-0001's original
+finite-operation baseline. The stream command accepts a narrow consumer and
+cancellation port; its producer is never returned to the caller. An ordinary
+LMU admitted Promise owns actual generator pulls, acknowledged delivery and
+the original finalization. Nested document reads keep the same admitted
+generation after publication; current effect receivers remain authoritative.
+
+The Host encodes useful document data to `Uint8Array` in lazy groups of three
+Unicode code points. Inner application code uses actual `byteLength` and has no
+Node/DOM/encoder dependency. Its selected limits are 32 bytes per chunk, 64
+delivered bytes and four delivered chunks, with one pending pull/delivery.
+The stream shares the existing domain work budget; cancellation does not
+require another work admission. A refused nested call retains its typed reason.
+
+Cancellation closes admission before notifying the captured producer. A blocked
+pull or consumer acknowledgement still owns its work; ignored cancellation does
+not free it. Iterator return is sequenced after the original pull and joined
+with the producer's original finalization Promise. Failed finalization and
+generation Resources cleanup debt remain separate observations. Original
+failures survive later errors, and a failed unsubscribe leaves its callback
+inert before the original generation can retire.
+
+The stream owns no additional native holder: it borrows the generation's actual
+FD/listener. Native asynchronous FD/DOM probes verify that a held finalizer
+really retains that owner, and that actual settlement precedes release. This
+remains trusted, finite, single-consumer local streaming, with no reconnect,
+canonical event replay, forced stop or cross-process callback promise.
+
 ## Isolated build and execution
 
 From the repository root, with the frozen root dependency cohort installed:
@@ -122,17 +155,28 @@ integrations.
 
 ## Evidence and limits
 
-The 34 positive scenarios cover useful A/B/external-provider behavior, complete
+The campaign contains 49 positive scenarios covering useful A/B/external-provider behavior, complete
 held closures, retained nested work, final edit/grant/schema guards, exact factory
 identity despite equal plans, missing and incompatible dependencies, initial and
 candidate preparation failures, original lost acknowledgement recovery, external
 parent shutdown and cleanup debt, finite work/candidate/retention/history limits,
-independent domains and the eight installed authority laws.
+independent domains and the eight installed authority laws. Fifteen scoped-stream
+scenarios add useful Unicode round trips, actual A/B binding across acknowledged
+delivery, cancellation before producer work and after a queued acknowledgement,
+ignored cancellation, blocked finalization, simultaneous failure evidence,
+bounded bytes/items, native cleanup debt, shutdown and control at capacity.
+The existing independent-domain case includes both streaming and finite work.
 
-Seven negative controls change actual installed or emitted bytes, or select one
+Ten negative controls change actual installed or emitted bytes, or select one
 deliberately faulty native owner: wrong wiring, mixed closure, plan-only factory
 reuse, effect guard omission, parent-before-admission shutdown, wrong-instance
-removal and omitted physical disposal despite retired bookkeeping. A useful
+removal and omitted physical disposal despite retired bookkeeping, plus detached
+stream finalization, oversized delivery and a manually named runtime scope.
+The scope-identity control first passes the whole-closure transition baseline,
+then requires the original native cleanup debt to identify the declared GM
+implementation. Each stream mutation first passes
+the useful document-stream baseline and then fails its physical-custody or
+actual-byte-delivery oracle. A useful
 baseline and the exact first intended error are required; an import, compilation
 or unrelated teardown failure is not a successful negative control.
 
@@ -153,5 +197,5 @@ The campaign qualifies only the selected cooperative private library and trusted
 reference profile when its source-bound native evidence passes. It does not
 establish npm publication, managed product admission,
 untrusted plugin isolation, Desktop execution, durable cross-process recovery,
-transparent session renewal, stream supervision or live replacement of the
+transparent session renewal, unrestricted stream supervision or live replacement of the
 coordinator itself. Those stronger profiles retain their existing owner plans.

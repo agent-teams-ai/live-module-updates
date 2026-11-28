@@ -5,7 +5,7 @@ This record and its gates are delivered with that implementation, not as an
 empty production package. Package publication remains a separate decision.
 
 The owner-requested current-tooling successor is
-[ADR-0004](0004-current-tooling-adoption.md). Its new graph and acceptance remain
+[ADR-0006](0006-current-tooling-adoption.md). Its new graph and acceptance remain
 separately qualified; this record preserves the original compatible selection.
 
 ## Decision and source ownership

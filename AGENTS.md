@@ -27,7 +27,7 @@ EF and upstream GM mechanisms.
 
 The owner-requested tooling/reuse successor follows
 [Programme D](docs/plans/tooling-and-module-reuse-plan.md) and
-[ADR-0004](docs/decisions/0004-current-tooling-adoption.md). Read its exact
+[ADR-0006](docs/decisions/0006-current-tooling-adoption.md). Read its exact
 Foundation/Stack migration, GM audit findings and native Effect decision before
 changing those boundaries. Package availability, native source checks and the
 owning Central bootstrap acceptance are separate; keep the existing upstream

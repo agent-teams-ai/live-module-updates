@@ -1,0 +1,64 @@
+import assert from "node:assert/strict";
+import { mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test from "node:test";
+import { setImmediate } from "node:timers/promises";
+import { fileURLToPath } from "node:url";
+import { startOwner, type OwnedProcess } from "../qualification/postgres-authority/process-fixture.ts";
+
+const probe = fileURLToPath(new URL("../qualification/postgres-authority/process-probe.ts", import.meta.url));
+function ready(value: unknown, owner: OwnedProcess): void {
+  assert.ok(typeof value === "object" && value !== null && "pid" in value && "lock" in value
+    && "document" in value && "child" in value && "text" in value, "native owner readiness missing");
+  assert.equal(value.pid, owner.pid, "flock wrapper retained authority outside actual Node owner");
+  assert.ok(Array.isArray(value.lock) && value.lock.length === 1, "Node does not hold exactly one kernel lock descriptor");
+  assert.ok(Array.isArray(value.document) && value.document.length === 1, "Node does not hold its native candidate descriptor");
+  assert.equal(value.text, "Useful PostgreSQL Host document: Мир 🌍");
+  const child = value.child;
+  assert.ok(typeof child === "object" && child !== null && "lock" in child && "document" in child);
+  assert.deepEqual(child.lock, [], "subprocess inherited the owner lock descriptor");
+  assert.deepEqual(child.document, [], "subprocess inherited the candidate resource descriptor");
+}
+async function stopped(owner: OwnedProcess): Promise<void> {
+  owner.signal("SIGSTOP");
+  const deadline = Date.now() + 5_000;
+  while (Date.now() < deadline) {
+    if (/^State:\s+T\b/m.test(await readFile("/proc/" + String(owner.pid) + "/status", "utf8"))) { return; }
+    await setImmediate();
+  }
+  assert.fail("kernel did not report the actual owner stopped");
+}
+
+await test("actual Node PID retains flock while paused, releases on death, and excludes descriptor inheritance", { timeout: 20_000 }, async () => {
+  const directory = await mkdtemp(join(tmpdir(), "lmu-owner-"));
+  const lockFile = join(directory, "domain.lock"); const document = join(directory, "document.txt");
+  const owners: OwnedProcess[] = [];
+  const failures: unknown[] = [];
+  const launch = async (): Promise<OwnedProcess> => {
+    const owner = await startOwner({ lockFile, script: probe, args: ["owner", lockFile, document] });
+    owners.push(owner); return owner;
+  };
+  try {
+    await writeFile(document, "Useful PostgreSQL Host document: Мир 🌍");
+    const first = await launch(); ready(await first.nextMessage(), first);
+    const original = await stat(lockFile, { bigint: true });
+    const liveContender = await launch();
+    assert.deepEqual(await liveContender.exited, { code: 73, signal: null }, "live owner did not exclude contender");
+    await assert.rejects(liveContender.nextMessage(), /native child closed/);
+    await stopped(first);
+    const pausedContender = await launch();
+    assert.deepEqual(await pausedContender.exited, { code: 73, signal: null }, "paused owner lost kernel exclusion");
+    await first.close(); assert.deepEqual(await first.exited, { code: null, signal: "SIGKILL" });
+    const successor = await launch(); ready(await successor.nextMessage(), successor);
+    const retained = await stat(lockFile, { bigint: true });
+    assert.equal(retained.ino, original.ino); assert.equal(retained.dev, original.dev);
+  } catch (cause) { failures.push(cause); }
+  const joined = await Promise.allSettled(owners.map(owner => owner.close()));
+  for (const result of joined) { if (result.status === "rejected") { failures.push(result.reason); } }
+  if (joined.every(result => result.status === "fulfilled")) {
+    try { await rm(directory, { recursive: true, force: true }); } catch (cause) { failures.push(cause); }
+  }
+  if (failures.length === 1) { throw new Error("native owner test failed; custody directory: " + directory, { cause: failures[0] }); }
+  if (failures.length > 1) { throw new AggregateError(failures, "native owner failures; custody directory: " + directory); }
+});

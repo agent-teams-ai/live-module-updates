@@ -87,7 +87,8 @@ async function consumer(run: (root: string) => Promise<void>): Promise<void> {
     const inputs = ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "foundation.config.yaml",
       "toolchain.config.json", ".oxlintrc.json", "architecture", "src", "scripts", "dist",
       "tsconfig.json", "tsconfig.portable.json", "tsconfig.tools.json", "tsconfig.tests.json",
-      "tsconfig.build.json", "tests/tsconfig.json", "tests/features", "tests/module"];
+      "tsconfig.build.json", "tests/tsconfig.json", "tests/features", "tests/module",
+      "tests/qualification/postgres-authority"];
     for (const path of inputs) {
       await mkdir(dirname(join(root, path)), { recursive: true });
       await cp(join(repositoryRoot, path), join(root, path), { recursive: true });
