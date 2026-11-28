@@ -35,6 +35,13 @@
   },
   "archives": [
     {
+      "name": "@extension-foundation/core",
+      "version": "0.0.0",
+      "file": "c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz",
+      "sha256": "69e28e28eb7e134598903cbc09edd637599f69a4681581b2e93d4af388ef6802",
+      "integrity": "sha512-eBkOdLYWdxTHLUZVq+dIgXuhffnD8maMQkx+U/xX6D12Vv+4lpKyULt+PnedwnZgg39T5ZUyB0wsJ23DOtlX9g=="
+    },
+    {
       "name": "@extension-foundation/node-artifact",
       "version": "0.0.0",
       "file": "c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-node-artifact-0.0.0.tgz",
@@ -60,5 +67,31 @@
     "retentionCommit": "f966e204c61e8f4474073449d879501769fc835e",
     "developmentDependencyUrl": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/f966e204c61e8f4474073449d879501769fc835e/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-node-artifact-0.0.0.tgz",
     "history": "Retain this commit in main ancestry by ordinary merge. The mirror preserves producer bytes and is not an npm release or package-admission verdict."
+  },
+  "coreConformance": {
+    "proofStep": "Core conformance proof",
+    "proofStepNumber": 16,
+    "proof": {
+      "schemaVersion": 1,
+      "packageId": "extension.core",
+      "repositoryId": 1333298097,
+      "sourceRevision": "c0a8f2733b54323e2f85322b86167491a169af1d",
+      "runId": 45914561543,
+      "runAttempt": 1,
+      "consumerId": "qualification.headline-and-quota",
+      "implementationId": "extension.core.contributions",
+      "conformanceVersion": "0.1.0",
+      "conformanceSha256": "sha256:18064d33a88ca73973bf58851f6a51b76a602a930128f06b7c2a5b5705bf473b",
+      "sourceInputsSha256": "sha256:bb1f93a57518c316855d640833739b7733ee85e604ff4ee9342a4c76fad38524",
+      "artifactName": "extension-foundation-core-0.0.0.tgz",
+      "artifactSha256": "sha256:69e28e28eb7e134598903cbc09edd637599f69a4681581b2e93d4af388ef6802"
+    }
+  },
+  "coreDelivery": {
+    "kind": "immutable-https-mirror-of-qualified-test-archive",
+    "repository": "agent-teams-ai/live-module-updates",
+    "retentionCommit": "736f6aa2124f824e411f5a412bef214ce579eff9",
+    "developmentDependencyUrl": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz",
+    "history": "The normally merged retention preserves the original producer bytes and proof; it is not an npm release or online package-admission verdict."
   }
 }

@@ -1,10 +1,21 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import type { AuthoritySnapshot, PublicationRequest, PublicationResult, ReceiptLookup, UpdateAuthority } from "../../../src/index.ts";
+import type { ArtifactDescription } from "./artifact-generation.ts";
 import { sql, sqlSync, startSql, type PgConnection } from "./infrastructure.ts";
-import { parseReceipt, parseRequest, parseState, record, string, transaction, type BarrierPhase, type Emit, type MutationKind, type NativeBarrier, type State } from "./protocol.ts";
+import { parseAcquisition, parseAcquisitionResult, parseCleanup, parseDescription, parseInstalledState, parseInstallOutcome,
+  parseManagement, parseManagementReceipt, parseManagementResult, parsePublicationInstallation,
+  type AcquisitionCleanup, type AcquisitionResult, type AcquisitionSelection, type InstalledProfile, type InstalledState,
+  type InstallOutcome, type ManagementLookup, type ManagementRequest, type ManagementResult, type PublicationInstallation } from "./installed-contract.ts";
+import { identifier, parseReceipt, parseRequest, parseState, record, string, transaction, type BarrierPhase, type Emit, type MutationKind, type NativeBarrier, type State } from "./protocol.ts";
 
-interface Flight { readonly kind: MutationKind; readonly request?: PublicationRequest; uncertain: boolean }
+type NativePayload = PublicationRequest | ManagementRequest
+  | { readonly operation: "accept"; readonly request: PublicationRequest; readonly binding: PublicationInstallation | null }
+  | { readonly operation: "finalize"; readonly request: ManagementRequest; readonly acquisitionId: string; readonly outcome: InstallOutcome }
+  | { readonly operation: "acquire"; readonly selection: AcquisitionSelection }
+  | { readonly operation: "ready"; readonly acquisitionId: string; readonly description: ArtifactDescription }
+  | { readonly operation: "cleanup"; readonly acquisitionId: string; readonly cleanup: AcquisitionCleanup };
+interface Flight { readonly kind: MutationKind; readonly payload?: NativePayload; readonly reconciliation?: true; uncertain: boolean; commitConfirmed: boolean }
 interface Pause { readonly entered: () => void; readonly released: Promise<void> }
 
 /** Fixed-domain, same-process serving projection over one canonical PG owner. */
@@ -23,7 +34,7 @@ export class PostgresAuthority implements UpdateAuthority {
   #held: PromiseWithResolvers<void> | undefined;
   #heldPublication: Promise<PublicationResult> | undefined;
   #loseReply = false;
-  #failReadback = false;
+  #failReadback: MutationKind | undefined;
   #barrier: NativeBarrier | undefined;
   #sequence = 0;
 
@@ -31,10 +42,10 @@ export class PostgresAuthority implements UpdateAuthority {
     this.#connection = connection; this.#state = state; this.#domain = state.domainId;
     this.#epoch = state.ownerEpoch; this.#emit = emit; this.#unsafeGate = unsafeGate;
   }
-  static async acquire(connection: PgConnection, domain: string, emit: Emit, unsafeGate = false): Promise<PostgresAuthority> {
+  static async acquire(connection: PgConnection, domain: string, emit: Emit, unsafeGate = false, profile: InstalledProfile = "pure-document"): Promise<PostgresAuthority> {
     const applicationName = "lmu/acquire/" + process.pid + "/" + randomUUID().slice(0, 16);
-    const input = transaction("test_lmu_authority.acquire(:'domain')", applicationName);
-    const original = startSql(connection, input.text, { ...input.variables, domain });
+    const input = transaction("test_lmu_authority.acquire(:'domain', :'profile')", applicationName);
+    const original = startSql(connection, input.text, { ...input.variables, domain, profile });
     emit({ type: "acquire-started", pid: original.pid, applicationName });
     const state = parseState(JSON.parse(await original.completed));
     return new PostgresAuthority(connection, state, emit, unsafeGate);
@@ -66,8 +77,8 @@ export class PostgresAuthority implements UpdateAuthority {
     return { complete: this.#flights.size === 0, unresolved: this.#flights.size };
   }
   async #nativeState(kind?: MutationKind): Promise<State> {
-    if (this.#failReadback && kind === "publication") {
-      this.#failReadback = false;
+    if (kind !== undefined && this.#failReadback === kind) {
+      this.#failReadback = undefined;
       // A genuine PostgreSQL statement failure after COMMIT exercises unknown
       // visibility. It does not manufacture a receipt or replace canonical state.
       await sql(this.#connection, "SELECT 1 / 0;");
@@ -90,17 +101,17 @@ export class PostgresAuthority implements UpdateAuthority {
   nextNativeBarrier(value: NativeBarrier): void { this.#barrier = value; }
   holdPublication(): void { assert.equal(this.#held, undefined); this.#held = Promise.withResolvers<void>(); }
   loseAcknowledgement(): void { this.#loseReply = true; }
-  failReadback(): void { this.#failReadback = true; }
+  failReadback(kind: MutationKind = "publication"): void { this.#failReadback = kind; }
   async releasePublication(): Promise<void> {
     this.#held?.resolve(); this.#held = undefined; await this.#heldPublication;
   }
-  #mutation(kind: MutationKind, expression: string, request?: PublicationRequest,
+  #mutation(kind: MutationKind, expression: string, payload?: NativePayload,
     barrier?: NativeBarrier, wait?: Promise<void>): Promise<unknown> {
-    return this.#track(this.#mutate(kind, expression, request, barrier, wait));
+    return this.#track(this.#mutate(kind, expression, payload, barrier, wait));
   }
-  async #mutate(kind: MutationKind, expression: string, request?: PublicationRequest,
+  async #mutate(kind: MutationKind, expression: string, payload?: NativePayload,
     barrier?: NativeBarrier, wait?: Promise<void>): Promise<unknown> {
-    const token = Symbol(kind); const flight: Flight = { kind, ...(request ? { request } : {}), uncertain: false };
+    const token = Symbol(kind); const flight: Flight = { kind, ...(payload ? { payload } : {}), uncertain: false, commitConfirmed: false };
     this.#flights.set(token, flight);
     this.#sequence += 1;
     const applicationName = "lmu/" + process.pid + "/" + this.#instance + "/" + this.#sequence + "/" + kind;
@@ -109,9 +120,12 @@ export class PostgresAuthority implements UpdateAuthority {
       if (this.#closed) { throw new Error("serving-owner-closed"); }
       const input = transaction(expression, applicationName, barrier);
       const running = startSql(this.#connection, input.text, { ...input.variables, domain: this.#domain,
-        epoch: this.#epoch, ...(request ? { request: JSON.stringify(request) } : {}) });
+        epoch: this.#epoch, ...(payload ? { request: JSON.stringify(payload) } : {}) });
       this.#emit({ type: "sql-started", kind, pid: running.pid, applicationName });
       const value: unknown = JSON.parse(await running.completed);
+      // transaction() emits this original reply only after COMMIT succeeds.
+      // This is visibility knowledge; #calls still owns the original operation.
+      flight.commitConfirmed = true;
       await this.#pause(kind, "after-commit");
       const current = await this.#nativeState(kind);
       await this.#pause(kind, "after-readback");
@@ -126,8 +140,9 @@ export class PostgresAuthority implements UpdateAuthority {
       throw cause;
     }
   }
-  async accept(request: PublicationRequest): Promise<Record<string, unknown>> {
-    try { return record(await this.#mutation("intent", "test_lmu_authority.accept(:'domain', :'epoch'::bigint, :'request'::jsonb)", parseRequest(request))); }
+  async accept(request: PublicationRequest, binding?: PublicationInstallation): Promise<Record<string, unknown>> {
+    try { return record(await this.#mutation("intent", "test_lmu_authority.accept(:'domain', :'epoch'::bigint, :'request'::jsonb->'request', nullif(:'request'::jsonb->'binding','null'::jsonb))",
+      { operation: "accept", request: parseRequest(request), binding: binding === undefined ? null : parsePublicationInstallation(binding) })); }
     catch { return { status: "unknown" }; }
   }
   async prepare(request: PublicationRequest): Promise<void> {
@@ -157,33 +172,97 @@ export class PostgresAuthority implements UpdateAuthority {
   lookup = (request: PublicationRequest): Promise<ReceiptLookup> => this.#track(this.#lookup(request));
   async #lookup(request: PublicationRequest): Promise<ReceiptLookup> {
     const value: unknown = JSON.parse(await sql(this.#connection,
-      "SELECT coalesce((SELECT receipt FROM test_lmu_authority.intents WHERE domain_id=:'domain' AND attempt_id=:'attempt' AND request=:'request'::jsonb),'null'::jsonb);",
+      "SELECT coalesce((SELECT receipt FROM test_lmu_authority.intents WHERE domain_id=:'domain' AND kind='publication' AND attempt_id=:'attempt' AND request=:'request'::jsonb),'null'::jsonb);",
       { domain: this.#domain, attempt: request.attemptId, request: JSON.stringify(request) }));
     return value === null ? { status: "unknown" } : { status: "known", receipt: parseReceipt(value) };
   }
   intent(request: PublicationRequest): Promise<Record<string, unknown> | undefined> { return this.#track(this.#intent(request)); }
   findIntent(attempt: string): Promise<Record<string, unknown> | undefined> {
     return this.#track(sql(this.#connection,
-      "SELECT coalesce((SELECT jsonb_build_object('phase',phase,'receipt',receipt,'request',request) FROM test_lmu_authority.intents WHERE domain_id=:'domain' AND attempt_id=:'attempt'),'null'::jsonb);",
+      "SELECT coalesce((SELECT jsonb_build_object('phase',phase,'receipt',receipt,'request',request,'kind',kind,'binding',binding) FROM test_lmu_authority.intents WHERE domain_id=:'domain' AND attempt_id=:'attempt'),'null'::jsonb);",
       { domain: this.#domain, attempt }).then(text => { const value: unknown = JSON.parse(text); return value === null ? undefined : record(value); }));
   }
-  async #intent(request: PublicationRequest): Promise<Record<string, unknown> | undefined> {
+  async #intent(request: PublicationRequest | ManagementRequest, binding?: PublicationInstallation | null): Promise<Record<string, unknown> | undefined> {
     const value: unknown = JSON.parse(await sql(this.#connection,
-      "SELECT coalesce((SELECT jsonb_build_object('phase',phase,'receipt',receipt,'request',request) FROM test_lmu_authority.intents WHERE domain_id=:'domain' AND attempt_id=:'attempt' AND request=:'request'::jsonb),'null'::jsonb);",
-      { domain: this.#domain, attempt: request.attemptId, request: JSON.stringify(request) }));
+      "SELECT coalesce((SELECT jsonb_build_object('phase',phase,'receipt',receipt,'request',request) FROM test_lmu_authority.intents WHERE domain_id=:'domain' AND attempt_id=:'attempt' AND request=:'request'::jsonb"
+      + (binding === undefined ? "" : " AND binding IS NOT DISTINCT FROM nullif(:'binding'::jsonb,'null'::jsonb)") + "),'null'::jsonb);",
+      { domain: this.#domain, attempt: request.attemptId, request: JSON.stringify(request), ...(binding === undefined ? {} : { binding: JSON.stringify(binding) }) }));
     return value === null ? undefined : record(value);
+  }
+  async manage(input: ManagementRequest): Promise<ManagementResult> {
+    const request = parseManagement(input);
+    try { return parseManagementResult(await this.#mutation(request.action === "install" ? "intent" : "control",
+      "test_lmu_authority.manage(:'domain', :'epoch'::bigint, :'request'::jsonb)", request)); }
+    catch { return { status: "unknown" }; }
+  }
+  async finalizeInstall(input: ManagementRequest, acquisitionId: string, result: InstallOutcome): Promise<ManagementResult> {
+    const payload = { operation: "finalize" as const, request: parseManagement(input), acquisitionId: identifier(acquisitionId), outcome: parseInstallOutcome(result) };
+    try { return parseManagementResult(await this.#mutation("installation",
+      "test_lmu_authority.finalize_install(:'domain', :'epoch'::bigint, :'request'::jsonb->'request', :'request'::jsonb->>'acquisitionId', :'request'::jsonb->'outcome')", payload)); }
+    catch { return { status: "unknown" }; }
+  }
+  lookupManagement(input: ManagementRequest): Promise<ManagementLookup> { return this.#track(this.#lookupManagement(parseManagement(input))); }
+  async #lookupManagement(request: ManagementRequest): Promise<ManagementLookup> {
+    const original = await this.#intent(request);
+    return original === undefined || original["receipt"] === null ? { status: "unknown" }
+      : { status: "known", receipt: parseManagementReceipt(original["receipt"]) };
+  }
+  installedState(): Promise<InstalledState> {
+    return this.#track(sql(this.#connection, "SELECT test_lmu_authority.installed_state(:'domain');", { domain: this.#domain })
+      .then(value => parseInstalledState(JSON.parse(value))));
+  }
+  async beginAcquisition(input: AcquisitionSelection): Promise<AcquisitionResult> {
+    const selection = parseAcquisition(input);
+    try { return parseAcquisitionResult(await this.#mutation("control",
+      "test_lmu_authority.begin_acquisition(:'domain', :'epoch'::bigint, :'request'::jsonb->'selection')", { operation: "acquire", selection })); }
+    catch { return { status: "unknown" }; }
+  }
+  async readyAcquisition(acquisitionId: string, input: ArtifactDescription): Promise<AcquisitionResult> {
+    const description = parseDescription(input);
+    try { return parseAcquisitionResult(await this.#mutation("control",
+      "test_lmu_authority.ready_acquisition(:'domain', :'epoch'::bigint, :'request'::jsonb->>'acquisitionId', :'request'::jsonb->'description')", { operation: "ready", acquisitionId: identifier(acquisitionId), description })); }
+    catch { return { status: "unknown" }; }
+  }
+  async cleanupAcquisition(acquisitionId: string, input: AcquisitionCleanup): Promise<AcquisitionResult> {
+    const cleanup = parseCleanup(input);
+    try { return parseAcquisitionResult(await this.#mutation("control",
+      "test_lmu_authority.cleanup_acquisition(:'domain', :'epoch'::bigint, :'request'::jsonb->>'acquisitionId', :'request'::jsonb->'cleanup')", { operation: "cleanup", acquisitionId: identifier(acquisitionId), cleanup })); }
+    catch { return { status: "unknown" }; }
+  }
+  async #acquisitionWitness(payload: Extract<NativePayload, { readonly operation: "acquire" | "ready" | "cleanup" }>): Promise<boolean> {
+    const selector = payload.operation === "acquire" ? "acquisition_id=:'request'::jsonb#>>'{selection,acquisitionId}' AND selection=:'request'::jsonb->'selection'"
+      : "acquisition_id=:'request'::jsonb->>'acquisitionId' AND " + (payload.operation === "ready"
+        ? "description=:'request'::jsonb->'description'" : "(original_cleanup=:'request'::jsonb->'cleanup' OR current_cleanup=:'request'::jsonb->'cleanup')");
+    const value = await sql(this.#connection, "SELECT EXISTS(SELECT 1 FROM test_lmu_authority.acquisitions WHERE domain_id=:'domain' AND " + selector + ");",
+      { domain: this.#domain, request: JSON.stringify(payload) });
+    assert.ok(value === "t" || value === "f"); return value === "t";
+  }
+  async #witness(flight: Flight): Promise<boolean> {
+    const payload = flight.payload;
+    if (payload === undefined) { return false; }
+    if ("operation" in payload) {
+      if (payload.operation === "accept") { return await this.#intent(payload.request, payload.binding) !== undefined; }
+      if (payload.operation === "finalize") { return (await this.#lookupManagement(payload.request)).status === "known"; }
+      return this.#acquisitionWitness(payload);
+    }
+    const original = await this.#intent(payload);
+    if (original === undefined) { return false; }
+    if (flight.kind === "intent") { return true; }
+    if (flight.kind === "preparation") { return original["phase"] !== "accepted"; }
+    if (flight.kind === "control" && "candidate" in payload) { return original["phase"] === "interrupted" || original["receipt"] !== null; }
+    return original["receipt"] !== null;
   }
   reconcileVisibility(): Promise<void> { return this.#track(this.#reconcileVisibility()); }
   async #reconcileVisibility(): Promise<void> {
-    const recovery = Symbol("recovery"); this.#flights.set(recovery, { kind: "control", uncertain: false });
+    const recovery = Symbol("recovery"); this.#flights.set(recovery, { kind: "control", reconciliation: true, uncertain: false, commitConfirmed: false });
     const settled: symbol[] = [];
     for (const [token, flight] of this.#flights) {
-      if (!flight.uncertain || !flight.request) { continue; }
-      const original = await this.intent(flight.request);
-      if ((flight.kind === "intent" && original) || (flight.kind === "publication" && original !== undefined && original["receipt"] !== null)) { settled.push(token); }
+      if (flight.reconciliation === true && token !== recovery) { settled.push(token); continue; }
+      if (!flight.uncertain) { continue; }
+      if (await this.#witness(flight) || flight.commitConfirmed) { settled.push(token); }
     }
     await this.#pause("control", "after-lookup");
-    this.#install(await this.#nativeState());
+    this.#install(await this.#nativeState("control"));
     for (const token of settled) { this.#flights.delete(token); }
     this.#flights.delete(recovery);
   }
@@ -192,7 +271,7 @@ export class PostgresAuthority implements UpdateAuthority {
   }
   async disable(): Promise<void> { await this.#mutation("control", "test_lmu_authority.control(:'domain', :'epoch'::bigint, 'disable')"); }
   invalidateBasis(): void {
-    const token = Symbol("basis-control"); this.#flights.set(token, { kind: "control", uncertain: false });
+    const token = Symbol("basis-control"); this.#flights.set(token, { kind: "control", uncertain: false, commitConfirmed: false });
     const input = transaction("test_lmu_authority.control(:'domain', :'epoch'::bigint, 'basis')", "lmu/law-basis");
     // Synchronous only because the public law's control is synchronous; this
     // executes the genuine owner transaction, never edits the local basis.

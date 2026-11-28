@@ -11,7 +11,7 @@ import { candidate, createBarriers, type Command, type GenerationEnvironment, ty
 import { createNodeAuthority } from "./native-node-authority.ts";
 import { prepareGeneration } from "./generation-composition.ts";
 import { artifactContract, artifactRequest, isDocumentFormatter, type DocumentFormatter, type EfFixtureInput } from "./ef-contract.ts";
-import { createFiniteArtifactLoader } from "./ef-loader.ts";
+import { createFiniteArtifactLoader } from "../qualification/postgres-authority/artifact-loader.ts";
 
 interface Lease { readonly descriptor: number; readonly generation: string; active: boolean; activated: boolean; releases: number }
 interface Recovery { debt: ArtifactCleanupError | undefined }

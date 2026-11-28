@@ -3,12 +3,12 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
 import type { EfCaseName, EfFixtureInput, EfLoaderCase, SignedArtifact } from "./ef-contract.ts";
-import { defaultLoaderLimits } from "./ef-loader.ts";
+import { defaultLoaderLimits } from "../qualification/postgres-authority/artifact-loader.ts";
 import { prepareEfPackageFixture } from "./ef-package-fixture.ts";
 import { changeSignature, createEfRegistry, nativeReleases, runNative, selectedRegistryTools, sha256 } from "./ef-registry.ts";
 import { object } from "./pack-operation.ts";
 
-const consumerFiles = ["ef-contract.ts", "ef-document.ts", "ef-host.ts", "ef-consumer.ts", "ef-loader.ts", "ef-loader-cases.ts",
+const consumerFiles = ["ef-contract.ts", "ef-document.ts", "ef-host.ts", "ef-consumer.ts", "artifact-loader.ts", "ef-loader-cases.ts",
   "host-contract.ts", "native-node-authority.ts", "generation-composition.ts"];
 type CaseName = EfCaseName | EfLoaderCase;
 const loaderNames: readonly EfLoaderCase[] = ["evaluation-budget", "source-byte-budget", "encoded-byte-budget", "failed-import-budget",
@@ -40,7 +40,7 @@ const loaderControls: readonly LoaderControl[] = [
 ];
 
 async function rejectLoaderControl(consumer: string, input: EfFixtureInput, control: LoaderControl) {
-  const file = join(consumer, "out/ef-loader.js"); const original = await readFile(file, "utf8");
+  const file = join(consumer, "out/artifact-loader.js"); const original = await readFile(file, "utf8");
   assert.equal(original.split(control.before).length, 2, "one exact emitted Host defect site");
   const changed = original.replace(control.before, control.after); assert.notEqual(changed, original);
   try {
@@ -56,7 +56,7 @@ async function rejectLoaderControl(consumer: string, input: EfFixtureInput, cont
       assert.equal(primary["name"], "AssertionError"); assert.equal(primary["code"], "ERR_ASSERTION");
       assert.equal(primary["message"], control.oracle, "only the first original failure can witness this defect");
       assert.deepEqual(failure["cleanup"], [], "unexpected cleanup failures must not qualify as a control pass");
-      return { name: control.name, caseName: control.caseName, oracle: control.oracle, file: "out/ef-loader.js",
+      return { name: control.name, caseName: control.caseName, oracle: control.oracle, file: "out/artifact-loader.js",
         originalSha256: sha256(original), changedSha256: sha256(changed), baseline: "signed-overlap passed", exitCode: cause.code, failure };
     }
     throw new Error("native loader defect was not rejected: " + control.name);

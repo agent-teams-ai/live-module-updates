@@ -1,19 +1,87 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
+import { installedDocumentContract, type ArtifactReference } from "../qualification/postgres-authority/artifact-generation.ts";
 import { startPostgres, sql, type PostgresCluster } from "../qualification/postgres-authority/infrastructure.ts";
+import { runInstalledCases, type InstalledCaseInputs } from "../qualification/postgres-authority/installed-lifecycle-cases.ts";
 import { runCampaign, type EvidenceRow } from "../qualification/postgres-authority/scenarios.ts";
 import { eventually, processState, type Campaign } from "../qualification/postgres-authority/scenario-support.ts";
+import type { RegistryTools, SignedArtifact } from "./ef-contract.ts";
+import { createEfRegistry, nativeReleases, selectedRegistryTools } from "./ef-registry.ts";
 import { digest, root } from "./pack-operation.ts";
 import { preparePostgresFixture } from "./postgres-package-fixture.ts";
 
-async function reportCampaignFailure(fixture: Awaited<ReturnType<typeof preparePostgresFixture>>, failures: unknown[],
-  custody: { readonly released: boolean; readonly removed: boolean; readonly stopped: boolean; readonly clusterDirectory: string | undefined }): Promise<never> {
+type NativeRegistry = Awaited<ReturnType<typeof createEfRegistry>>;
+type Fixture = Awaited<ReturnType<typeof preparePostgresFixture>>;
+interface NativeOwners {
+  readonly cluster: PostgresCluster | undefined;
+  readonly campaign: Campaign | undefined;
+  readonly registry: NativeRegistry | undefined;
+  readonly registryConstructionStarted: boolean;
+}
+const installedNames = [
+  "installed-document-whole-journey-and-independent-domain",
+  "installed-cold-required-revision-grant-and-optional-boundaries",
+  "installed-management-original-receipt-after-lost-ack",
+  "installed-failed-candidate-releases-real-asset",
+  "installed-same-head-reconstruction-has-new-physical-owner",
+  "installed-original-incomplete-cleanup-and-current-recovery",
+  "installed-process-loss-refuses-fabricated-cleanup-and-fallback",
+  "installed-close-joins-pending-physical-acquisition",
+] as const;
+const installedControls = ["installed-drop-required-cold-contribution-rejected", "installed-premature-held-native-asset-release-rejected"] as const;
+
+function reference(artifact: SignedArtifact): ArtifactReference {
+  assert.equal(artifact.transport, "loopback-http");
+  assert.deepEqual(artifact.expected, installedDocumentContract);
+  return { repository: artifact.repository, digest: artifact.digest, transport: "loopback-http", signatureBytes: artifact.signatureBytes,
+    publisherId: artifact.trustedPublisher.id, publisherKeyDigest: artifact.trustedPublisher.keyDigest, expected: artifact.expected };
+}
+
+async function installedInputs(fixture: Fixture, registry: NativeRegistry, tools: RegistryTools): Promise<InstalledCaseInputs> {
+  const notes = { plain: "Plain author note — α🌿", marked: "Marked author note — β🌿" };
+  const required = { id: "document.view", contract: installedDocumentContract.contract, revision: 1, required: true,
+    payload: { capability: "read-document", asset: "note.txt" } };
+  const optional = { id: "document.optional-theme", contract: "author/optional-theme", revision: 1, required: false, payload: { theme: "quiet" } };
+  const source = fixture.authorSource;
+  const plain = await registry.publishDocument("installed-plain", source, { variant: "plain", note: notes.plain });
+  const marked = await registry.publishDocument("installed-marked", source, { variant: "marked", note: notes.marked });
+  const requiredUnknown = await registry.publishDocument("installed-required-unknown", source, { variant: "plain", note: notes.plain,
+    contributions: [required, optional, { id: "document.required-extra", contract: "author/required-extra", revision: 1, required: true, payload: {} }] });
+  const revisionMismatch = await registry.publishDocument("installed-revision-mismatch", source, { variant: "plain", note: notes.plain,
+    contributions: [{ ...required, revision: 2 }, optional] });
+  const grantExpansion = await registry.publishDocument("installed-grant-expansion", source, { variant: "plain", note: notes.plain,
+    contributions: [{ ...required, payload: { capability: "write-document", asset: "note.txt" } }, optional] });
+  const signed = { plain, marked, requiredUnknown, revisionMismatch, grantExpansion };
+  const artifacts = { plain: reference(plain), marked: reference(marked), requiredUnknown: reference(requiredUnknown),
+    revisionMismatch: reference(revisionMismatch), grantExpansion: reference(grantExpansion) };
+  const identities: Record<string, unknown> = {};
+  for (const [name, artifact] of Object.entries(signed)) {
+    assert.deepEqual(artifact.trustedPublisher, plain.trustedPublisher, "every selected artifact must use the same actual trusted publisher");
+    assert.equal(artifact.registryConfig, plain.registryConfig);
+    const executable = await readFile(await registry.moduleBlob(artifact), "utf8");
+    assert.equal(executable.slice(0, source.length), source, "the signed executable must preserve the exact ordinary semantic bytes");
+    assert.ok(executable.length > source.length, "the signed fixture must select its real author factory after the shared implementation");
+    const canonical = reference(artifact);
+    identities[name] = { repository: artifact.repository, digest: artifact.digest, expected: artifact.expected,
+      executableSha256: digest(executable), semanticPrefixSha256: digest(source), signatureSha256: digest(Buffer.from(artifact.signatureBytes)),
+      signatureBytes: artifact.signatureBytes.length, referenceJsonBytes: Buffer.byteLength(JSON.stringify(canonical), "utf8"),
+      publisherId: canonical.publisherId, publisherKeyDigest: canonical.publisherKeyDigest };
+  }
+  await writeFile(join(fixture.destination, "installed-fixtures.json"), JSON.stringify({ author: fixture.identities.author,
+    archives: fixture.identities.archives, tools: nativeReleases, artifacts: identities }, null, 2) + "\n");
+  assert.ok(plain.registryConfig !== undefined);
+  return { config: { tools: { oras: tools.oras, cosign: tools.cosign }, trustedPublisher: plain.trustedPublisher, registryConfig: plain.registryConfig },
+    artifacts, notes, consumer: fixture.consumer, authorSource: source };
+}
+
+async function reportCampaignFailure(fixture: Fixture, failures: unknown[],
+  custody: { readonly released: boolean; readonly removed: boolean; readonly stopped: boolean; readonly registryStopped: boolean; readonly clusterDirectory: string | undefined }): Promise<never> {
   try {
     await writeFile(join(fixture.destination, "cleanup-failures.json"), JSON.stringify({ complete: false, returnedCustodyReleased: custody.released,
-      retainedConsumer: custody.removed ? null : fixture.temporary,
+      retainedConsumer: custody.removed ? null : fixture.temporary, registryStopped: custody.registryStopped,
       retainedPostgres: custody.clusterDirectory === undefined ? "see native startup owner diagnostic" : custody.stopped ? null : custody.clusterDirectory,
       failures: failures.map(cause => cause instanceof Error ? cause.stack ?? cause.message : String(cause)) }, null, 2) + "\n");
   } catch (observation) { failures.push(observation); }
@@ -21,8 +89,8 @@ async function reportCampaignFailure(fixture: Awaited<ReturnType<typeof prepareP
   throw new AggregateError(failures, "native PostgreSQL qualification and/or cleanup failed");
 }
 
-async function settleCampaign(fixture: Awaited<ReturnType<typeof preparePostgresFixture>>, cluster: PostgresCluster | undefined,
-  campaign: Campaign | undefined, failures: unknown[]): Promise<void> {
+async function joinCampaignOwners(native: NativeOwners, failures: unknown[]) {
+  const { cluster, campaign, registry } = native;
   // Every native owner is attempted even after a prior join failure. Preserve
   // the primary error and each cleanup failure; never erase a stable lock inode
   // while any of its real owners or orphan SQL clients may still exist.
@@ -33,18 +101,33 @@ async function settleCampaign(fixture: Awaited<ReturnType<typeof preparePostgres
   const clients = await Promise.allSettled([...(campaign?.orphanClients ?? [])].map(pid =>
     eventually("orphan client exited after actual PostgreSQL stop", () => processState(pid), value => ["gone", "Z", "X"].includes(value))));
   for (const outcome of clients) { if (outcome.status === "rejected") { failures.push(outcome.reason); } }
-  const released = stopped && owners.every(outcome => outcome.status === "fulfilled") && clients.every(outcome => outcome.status === "fulfilled");
-  let removed = false;
-  if (released) { try { await fixture.dispose(); removed = true; } catch (cause) { failures.push(cause); } }
-  else { failures.push(new Error("native custody requires recovery; retained consumer " + fixture.temporary + "; PostgreSQL " + (cluster?.directory ?? "see native startup diagnostic"))); }
-  if (failures.length > 0) { await reportCampaignFailure(fixture, failures, { released, removed, stopped, clusterDirectory: cluster?.directory }); }
-
+  // Constructor failure may retain native cleanup debt without returning its
+  // handle. Preserve its files until that unreturned custody is resolved.
+  let registryStopped = !native.registryConstructionStarted;
+  try { if (registry !== undefined) { await registry.close(); registryStopped = true; } }
+  catch (cause) { failures.push(cause); }
+  const released = stopped && registryStopped && owners.every(outcome => outcome.status === "fulfilled") && clients.every(outcome => outcome.status === "fulfilled");
+  return { released, stopped, registryStopped, clusterDirectory: cluster?.directory };
 }
 
-await test("installed LMU with actual PostgreSQL authority, native exclusion and crash reconstruction", { timeout: 180_000 }, async context => {
+async function settleCampaign(fixture: Fixture, native: NativeOwners, failures: unknown[]): Promise<void> {
+  const custody = await joinCampaignOwners(native, failures);
+  let removed = false;
+  if (custody.released) { try { await fixture.dispose(); removed = true; } catch (cause) { failures.push(cause); } }
+  else { failures.push(new Error("native custody requires recovery; retained consumer " + fixture.temporary + "; PostgreSQL " + (custody.clusterDirectory ?? "see native startup diagnostic"))); }
+  if (failures.length > 0) { await reportCampaignFailure(fixture, failures, { ...custody, removed }); }
+}
+
+await test("installed LMU with actual PostgreSQL authority, signed document lifecycle and crash reconstruction", { timeout: 360_000 }, async context => {
+  assert.equal(process.platform, "linux"); assert.equal(process.arch, "x64");
+  const directory = process.env["EF_ARTIFACT_TOOLS_DIR"];
+  assert.ok(directory !== undefined && directory.length > 0, "the selected real native artifact tools must be installed; no skip or substitute");
+  const tools = await selectedRegistryTools(directory);
   const fixture = await preparePostgresFixture();
   let cluster: PostgresCluster | undefined;
   let campaign: Campaign | undefined;
+  let registry: NativeRegistry | undefined;
+  let registryConstructionStarted = false;
   let rows: readonly EvidenceRow[] = [];
   const failures: unknown[] = [];
   try {
@@ -53,12 +136,18 @@ await test("installed LMU with actual PostgreSQL authority, native exclusion and
     const schema = await readFile(join(root, "tests/qualification/postgres-authority/schema.sql"), "utf8");
     await sql(cluster.connection, schema);
     const sources: Record<string, string> = { "schema.sql": digest(schema) };
-    for (const path of ["tests/qualification/postgres-authority/scenarios.ts", "tests/qualification/postgres-authority/renewal-scenarios.ts", "tests/qualification/postgres-authority/scenario-support.ts", "tests/module/postgres-authority-e2e.test.ts", "tests/module/postgres-package-fixture.ts"]) {
+    for (const path of ["tests/qualification/postgres-authority/scenarios.ts", "tests/qualification/postgres-authority/renewal-scenarios.ts",
+      "tests/qualification/postgres-authority/scenario-support.ts", "tests/qualification/postgres-authority/installed-lifecycle-cases.ts",
+      "tests/qualification/postgres-authority/installed-owner.ts", "tests/qualification/postgres-authority/installed-contract.ts",
+      "tests/qualification/postgres-authority/artifact-generation.ts", "tests/qualification/postgres-authority/artifact-loader.ts",
+      "tests/module/postgres-authority-e2e.test.ts", "tests/module/postgres-package-fixture.ts", "tests/module/ef-registry.ts",
+      "tests/module/ef-package-fixture.ts", "tests/qualification/portable-document/consumer/author-document.ts"]) {
       sources[path] = digest(await readFile(join(root, path)));
     }
     await writeFile(join(fixture.destination, "native-identities.json"), JSON.stringify({ ...fixture.identities,
       postgres: cluster.versions, flock: execFileSync("flock", ["--version"], { encoding: "utf8" }).trim(), sources,
-      profile: "single Linux host, stable flock inode, cooperative pure documents, canonical PostgreSQL sole-writer authority" }, null, 2) + "\n");
+      tools: nativeReleases,
+      profile: "single Linux host, stable flock inode, pure and verified signed documents, canonical PostgreSQL sole-writer authority" }, null, 2) + "\n");
     campaign = { connection: cluster.connection, directory: join(fixture.temporary, "owners"), script: fixture.script, owners: [], orphanClients: new Set() };
     rows = await runCampaign(campaign, async progress => {
       context.diagnostic(progress.at(-1)?.name ?? "native campaign");
@@ -66,6 +155,21 @@ await test("installed LMU with actual PostgreSQL authority, native exclusion and
     });
     assert.equal(rows.filter(row => row.outcome === "passed").length, 17);
     assert.equal(rows.filter(row => row.outcome === "rejected").length, 3);
+    const ordinaryRows = rows;
+    const publisher = join(fixture.temporary, "publisher"); await mkdir(publisher);
+    registryConstructionStarted = true;
+    registry = await createEfRegistry(publisher, tools);
+    const input = await installedInputs(fixture, registry, tools);
+    const installedRows = await runInstalledCases(campaign, input, async progress => {
+      context.diagnostic(progress.at(-1)?.name ?? "installed lifecycle campaign");
+      await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows: [...ordinaryRows, ...progress] }, null, 2) + "\n");
+    });
+    assert.deepEqual(installedRows.filter(row => row.outcome === "passed").map(row => row.name).toSorted(), installedNames.toSorted());
+    assert.deepEqual(installedRows.filter(row => row.outcome === "rejected").map(row => row.name).toSorted(), installedControls.toSorted());
+    rows = [...ordinaryRows, ...installedRows];
+    assert.equal(new Set(rows.map(row => row.name)).size, rows.length, "native evidence rows must name distinct executed cases");
+    assert.equal(rows.filter(row => row.outcome === "passed").length, 25);
+    assert.equal(rows.filter(row => row.outcome === "rejected").length, 5);
     assert.equal(campaign.orphanClients.size, 0, "a deliberately orphaned native SQL client is still unsettled");
     await writeFile(join(fixture.destination, "postgres-server.log"), await cluster.log());
   } catch (cause) {
@@ -76,7 +180,7 @@ await test("installed LMU with actual PostgreSQL authority, native exclusion and
       if (cluster) { await writeFile(join(fixture.destination, "postgres-server.log"), await cluster.log()); }
     } catch (observation) { failures.push(observation); }
   }
-  await settleCampaign(fixture, cluster, campaign, failures);
+  await settleCampaign(fixture, { cluster, campaign, registry, registryConstructionStarted }, failures);
   // A passing manifest includes the actual native teardown, not only assertions
   // that ran before a possibly failed close/stop operation.
   await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: true, publicAuthorityLaws: 8, rows }, null, 2) + "\n");
