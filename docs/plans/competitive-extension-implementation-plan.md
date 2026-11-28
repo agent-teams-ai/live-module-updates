@@ -529,6 +529,38 @@ durable management owner or restart-safe acquisition is missing, identify
 that owning prerequisite and re-estimate; do not implement an imitation
 inside LMU. R/U/C and LOC are conditional estimates, not achieved guarantees.
 
+#### B.2 — selected PostgreSQL authority discriminator, 2026-11-28
+
+[ADR-0005](../decisions/0005-postgresql-authority-reference.md) selects the
+next bounded B.1 implementation: one disposable PostgreSQL authority and one
+cooperating Node serving process per domain on one Linux host. Kernel
+`flock --no-fork` ownership of a stable inode excludes another live or paused
+serving process; a PostgreSQL owner epoch and conditional transaction fence
+late database work. The actual Node process owns the lock, and its database
+children must not inherit it. This is a reference Host, not a reusable native
+custodian or a distributed failover protocol.
+
+The unchanged installed LMU operation keeps invocation and generation custody.
+The Host persists intent before preparation, closes admission before every
+canonical mutation, preserves unknown outcomes and original immutable
+receipts, and reconstructs only the committed current generation after
+process loss. The selected pure document behavior and process-owned file
+descriptors make that reconstruction explicitly restart-safe. A known
+historical commit remains observable while current admission is disabled.
+
+Run the existing eight authority laws against actual PostgreSQL and add the
+distinct process/visibility failures: live and paused owner contention, lost
+intent acknowledgement, commit before local visibility, both late-backend
+orderings around epoch acquisition, and disable during visibility convergence.
+An independent database/invocation witness must reject a deliberately bypassed
+admission gate. Native execution, exact artifact/tool identities and independent
+review are required before claiming this discriminator qualified.
+
+This increment does not supply EF signed installation, source/artifact/grant
+fence hierarchy, arbitrary native effect reconciliation or product adoption.
+Those joins remain in B and F with their actual existing owners; no second
+grant database, product journal or LMU public contract is introduced here.
+
 ### C — affected cohort, preflight and publication
 
 Start with an already coherent immutable domain. Read-only preview compares
@@ -803,9 +835,16 @@ registry or public LMU surface is required.
 The initial source review estimated 0 public LMU production/API LOC,
 250–450 reference/Host integration LOC and 350–650 scenario/control LOC,
 with reliability/confidence/complexity 9/8/5 for this declared cooperative
-profile. Reconcile these estimates with the actual reviewed diff and native
-results. The maintained reference README owns its execution commands and
-scoped evidence; this paragraph does not assert an unexecuted target passed.
+profile. The independently approved change in
+[PR #17](https://github.com/agent-teams-ai/live-module-updates/pull/17) contains
+20 files, 833 additions and 29 deletions, with zero production LMU/API changes.
+It merged as `5774304009728f65cb84bd16e38fbb0cd9245215`. Both installed Node
+and pinned Chromium passed 49 positive scenarios and nine intended defect
+controls per Host. Resulting-main
+[native checks](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46176652394),
+[packed headless checks](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46176652533)
+and [admission](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46176652747)
+passed. The maintained reference README owns execution commands and scope.
 
 This increment progresses D independently of EF #70 and LMU #12 admission.
 It does not implement B's PostgreSQL installation authority, E's EF loader
@@ -1987,7 +2026,7 @@ The plan is not a release gate or permission to weaken existing protections.
 | --- | --- | --- |
 | Planning review v1–v7 | 7/7 | Integrated critique, competitor/estimate decision brief and review record delivered; planning PR review/CI separate |
 | Owner preimplementation review | Completed; bounded D7-1–4 defaults authorized on 2026-11-28 | Record each applicable selected profile in its owning decision before dependent implementation; escalate only a material change to the accepted promise |
-| Shared foundation A–F | Not delivered by this planning PR | Actual selected installed journey and qualified lifetime/durable/native owner contracts |
+| Shared foundation A–F | Partial: D scoped-stream reference delivered in #17; B.1 PostgreSQL authority discriminator selected in ADR-0005 | Complete the actual selected installed journey and remaining lifetime/durable/native owner joins; partial reference qualification is not full B/F delivery |
 | Five follow-ups G, H1, H2, I, J | Not delivered by this planning PR | Each selected profile implemented and exercised through its actual owner/native/product E2E, including supported failures |
 | Runtime C0–C3 and applicable product adoption | Not delivered by this planning PR | Actual scoped capacity, control, recovery and relevant integration proof; no automatic larger fleet claim |
 | Overall goal | In progress | All selected implementation scopes complete with actual evidence and existing delivery gates; planning completion alone is insufficient |
