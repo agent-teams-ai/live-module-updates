@@ -236,7 +236,104 @@ An ingress socket left behind by a crashed process is not repaired by this
 profile. Existing B.1 SIGKILL recovery cases do not enable this new ingress;
 their success cannot qualify stale-path recovery for E.2.
 
-## Alternatives and size
+## Selected installed-document continuation
+
+The owner's 2026-11-28 A/B/F continuation selects the same sole PostgreSQL
+owner and Linux process fence for one trusted signed document contribution.
+This paragraph selects the contract before its schema and Host implementation;
+the earlier executed B.1/E.2 evidence remains historical until the new native
+campaign passes. Public LMU and EF contracts remain unchanged.
+
+Each artifact installation and its one contribution source have separate,
+immutable identities. A source never changes its parent artifact. A and B are
+different installations even though they serve the same coherent document
+domain. The existing intent table retains original publication and discriminated
+management requests/receipts. Management outcomes are not LMU publication
+receipts. Cold install verifies the exact signed reference and negotiates its
+verified contribution metadata using the retained public EF Core matcher,
+without evaluating the module or acquiring an application asset. One fixed
+read-document capability is admitted; expansion refuses before evaluation.
+
+The same owner records every physical acquisition before verification or
+evaluation, with a fresh acquisition identity and owner epoch, exact source and
+artifact identities, original command or bootstrap purpose, and owned path.
+Reconstructing one logical head under another epoch creates a new acquisition;
+it never overwrites an old disposition. Original cleanup results are immutable;
+later recovery has its own current result. Unknown cleanup retains the hold.
+One finite loader account belongs to the whole Node process, not each candidate.
+
+Enable changes durable desired permission only. The selected bootstrap is
+quiescent: a fresh Host takes the exact artifact reference from canonical state,
+verifies it, reconstructs the current head and opens serving admission only when
+ready. Compatible update uses the ordinary durable intent and LMU operation.
+One publication transaction binds the current source and active acquisition to
+the new head and original receipt; old admitted calls retain their actual asset
+owner. Disable closes fresh admission and permits previously admitted read-only
+work to finish. Removal is a separate exact command, refused while staged,
+active, unknown or incompletely released acquisitions remain. After disable,
+original drain and normal owner exit, the disabled management Host may retain
+removed tombstones and the original receipt. It never removes user document
+bytes or publisher-owned OCI content. An earlier refused removal is not rewritten
+after cleanup; a new authorized command identity is necessary.
+
+The existing bounded command/history policy remains explicit, with reserved
+control capacity for this finite journey and exact replay before capacity checks.
+No history pruning, generic grant issuer, second registry, lifecycle manager or
+supervisor is introduced. The selected implementation estimate is 430–720 TS
+and 120–220 SQL lines, plus 360–580 scenario/staging lines, R/U/C 9/9/6.
+Required rejecting witnesses bypass cold contribution refusal and prematurely
+dispose a held predecessor asset. Both run actual installed bytes after useful
+baselines; setup/import failure cannot stand in for the intended first error.
+Real native qualification must also retain lost-ack receipts, failed candidate
+cleanup, same-head reconstruction and disabled/removed restart evidence.
+
+The concrete reference now stages one public `@fixture/author-document` package
+and uses its exact emitted semantic bytes as the prefix of both signed variants.
+The ordinary public import and signed Host read the same canonical user document;
+neither receives a copied result from the other. The maintained native campaign
+keeps the prior 17 positive and three rejecting cases, then adds eight installed
+journey cases and two rejecting emitted-byte controls. Its added close case pauses
+the real acquisition transaction after COMMIT, proves the original acknowledgement
+and physical preparation are still joined, then releases that same operation.
+The same-head case also requires recovery after an actual failed PostgreSQL
+readback, without replacing the original resource owner.
+The cold case also pauses an original management COMMIT acknowledgement while
+close seals new history and management commands. Only release of an existing
+gate remains admitted during finalization; the original command must settle
+before the same SQL owner closes. The unchanged pure-history renewal case
+independently checks that this admission cutoff precedes the original SQL join.
+
+The existing Resources scope owns pending verification, evaluation and native
+cleanup. The durable publication intent supplies its immutable source/acquisition
+binding; there is no second candidate-selection cache. Cold and failed startup
+owners stay retained until their actual cleanup and canonical disposition finish.
+Generation cleanup joins before the SQL owner is sealed. A retained native staging
+path remains explicit debt, and a failed verification remains the first cause even
+when its cleanup also fails. A process lost after publication COMMIT and before
+local visibility retains the original receipt and unresolved acquisitions; its
+successor refuses reconstruction rather than inventing disposal or choosing A.
+
+The full native gate must execute on the exact final source. Strict compilation,
+installed-package staging, direct OCI signing and single-user SQL smoke checks
+are useful prerequisites; they do not qualify multi-process Host behavior,
+registry transport, crash recovery or the actual Chromium campaign.
+
+The implemented review candidate exceeds the initial size estimate: relative
+to the Core-retention baseline it adds 892 and removes 61 mechanism TS lines,
+adds 405 and removes 16 SQL lines, and adds 749 and removes 42 scenario,
+staging and portable-author TS lines. The existing 77-line finite loader moves
+unchanged and is excluded from those totals. Closed persisted-value parsers,
+transactional replay/cleanup guards and joining original pending acquisitions
+account for the additional mechanism work. The larger native scenario/staging
+slice checks the installed public package, independent kernel/SQL facts and
+original failures; it does not introduce another publication or lifecycle owner.
+
+This is a trusted, finite reference installation journey. It does not admit the
+producer online, implement hostile containment, a general grant engine,
+distributed serving or recovery of arbitrary external effects. Original pure
+authority laws and the exclusive-ingress renewal campaign remain mandatory.
+
+## Original B.1 alternatives and size
 
 | Option | Incremental host / test LOC | Reliability / confidence / complexity | Disposition |
 | --- | --- | --- | --- |
@@ -249,3 +346,19 @@ The main counterexample is an external writer or lock-inode replacement: either
 breaks the selected sole-owner proof and must not be hidden by a passing
 single-process test. A local process mutex or missing-receipt read is not an
 acceptable substitute for the native/transaction evidence above.
+
+The installed document profile bounds persisted transport metadata independently
+of executable and asset bytes: artifact reference 16 KiB, verified description
+2 KiB, acquisition selection 1,536 bytes, cleanup disposition 2,560 bytes, and
+complete management request 24 KiB. Admission checks UTF-8 bytes of JavaScript
+`JSON.stringify(value)` before starting a native command; PostgreSQL also checks
+UTF-8 bytes of its canonical `jsonb::text` representation, including its spacing.
+Both limits must pass; the representations are not assumed byte-identical.
+The fixed 24 normal / 32 total original-command slots and 64 acquisition slots
+keep the complete installed inventory within the existing 1 MiB native output
+budget, while an original management or finalization payload fits one bounded
+`psql --set` argument. Exact replays precede capacity checks. An optional cleanup
+`stagingDebt` retains the actual absolute staging path and original diagnostic
+(each at most 1,024 characters) separately in original and current results;
+its absence never proves native cleanup. The selected profile increases neither
+transport buffers nor evaluator budgets to accommodate a rejected request.

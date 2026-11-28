@@ -1,5 +1,5 @@
 import type { ArtifactRequest, NativeExecutable, NodeArtifactTools } from "@extension-foundation/node-artifact";
-import type { LoaderLimits } from "./ef-loader.ts";
+import type { LoaderLimits } from "../qualification/postgres-authority/artifact-loader.ts";
 
 /** Test transport only; the public verifier receives its real Uint8Array request. */
 export type SignedArtifact = Omit<ArtifactRequest, "signatureBundle"> & { readonly signatureBytes: readonly number[] };
