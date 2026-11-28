@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import type { ArtifactRequest, NodeArtifactTools, Sha256 } from "@extension-foundation/node-artifact";
 import type { AuthoritySnapshot, CandidateDescription, PublicationReceipt, PublicationRequest } from "../../../src/index.ts";
 import type { PgConnection } from "./infrastructure.ts";
 
@@ -6,6 +7,8 @@ export interface State extends AuthoritySnapshot {
   readonly stateRevision: string;
   readonly ownerEpoch: string;
   readonly enabled: boolean;
+  readonly profile: "pure-document" | "signed-document";
+  readonly currentSource: string | null;
 }
 export interface HostConfig {
   readonly connection: PgConnection;
@@ -14,9 +17,23 @@ export interface HostConfig {
   readonly mode: "runtime" | "laws";
   readonly law?: string;
   readonly unsafeGate?: boolean;
+  readonly maxAttempts?: number;
+  readonly ingress?: { readonly path: string; readonly document: string };
+  readonly unsafeEarlyIngressRelease?: boolean;
+  readonly incompleteInitialRelease?: boolean;
+  readonly installed?: InstalledHostConfig;
+  readonly failInstalledPreparation?: boolean;
 }
+export interface InstalledHostConfig {
+  readonly tools: NodeArtifactTools;
+  readonly trustedPublisher: ArtifactRequest["trustedPublisher"];
+  readonly stagingRoot: string;
+  readonly document: string;
+  readonly registryConfig?: string;
+}
+export type DocumentCall = ({ readonly kind: "text"; readonly text: string } | { readonly kind: "document" }) & { readonly hold?: string };
 export type BarrierPhase = "after-commit" | "after-readback" | "after-lookup";
-export type MutationKind = "intent" | "preparation" | "publication" | "control";
+export type MutationKind = "intent" | "preparation" | "publication" | "control" | "installation";
 export interface NativeBarrier { readonly phase: "before-row" | "after-row"; readonly key: string }
 export type Emit = (message: Readonly<Record<string, unknown>>) => void;
 
@@ -52,8 +69,12 @@ export function parseState(value: unknown): State {
   const stateRevision = string(r["stateRevision"]); const ownerEpoch = string(r["ownerEpoch"]);
   assert.match(stateRevision, /^\d+$/u); assert.match(ownerEpoch, /^[1-9]\d*$/u);
   const enabled = r["enabled"]; assert.equal(typeof enabled, "boolean"); assert.ok(typeof enabled === "boolean");
+  const profile = r["profile"] ?? "pure-document";
+  assert.ok(profile === "pure-document" || profile === "signed-document");
+  const currentSource = r["currentSource"];
   return { domainId: identifier(r["domainId"]), head: { generationId: identifier(head["generationId"]), revision: string(head["revision"]) },
-    basis: string(r["basis"]), stateRevision, ownerEpoch, enabled };
+    basis: string(r["basis"]), stateRevision, ownerEpoch, enabled, profile,
+    currentSource: currentSource === null || currentSource === undefined ? null : identifier(currentSource) };
 }
 export function parseReceipt(value: unknown): PublicationReceipt {
   const r = record(value); const request = parseRequest(r["request"]); const previous = record(r["previousHead"]);
@@ -69,9 +90,32 @@ export function parseConfig(value: unknown): HostConfig {
   const r = record(value); const p = record(r["connection"]); const mode = r["mode"];
   assert.ok(mode === "runtime" || mode === "laws");
   const connection: PgConnection = { bin: string(p["bin"]), socket: string(p["socket"]), database: string(p["database"]), user: string(p["user"]) };
+  const maxAttempts = r["maxAttempts"]; assert.ok(maxAttempts === undefined || (typeof maxAttempts === "number" && Number.isSafeInteger(maxAttempts) && maxAttempts >= 1 && maxAttempts <= 32));
+  const ingress = r["ingress"] === undefined ? undefined : record(r["ingress"]);
   return { connection, domain: identifier(r["domain"]), directory: string(r["directory"]), mode,
     ...(mode === "laws" ? { law: identifier(r["law"]) } : {}),
+    ...(maxAttempts === undefined ? {} : { maxAttempts }),
+    ...(ingress === undefined ? {} : { ingress: { path: string(ingress["path"]), document: string(ingress["document"]) } }),
+    ...(r["unsafeEarlyIngressRelease"] === true ? { unsafeEarlyIngressRelease: true } : {}),
+    ...(r["incompleteInitialRelease"] === true ? { incompleteInitialRelease: true } : {}),
+    ...(r["installed"] === undefined ? {} : { installed: parseInstalledConfig(r["installed"]) }),
+    ...(r["failInstalledPreparation"] === true ? { failInstalledPreparation: true } : {}),
     ...(r["unsafeGate"] === true ? { unsafeGate: true } : {}) };
+}
+
+function sha256(value: unknown): Sha256 {
+  assert.ok(typeof value === "string" && /^sha256:[a-f0-9]{64}$/u.test(value));
+  return `sha256:${value.slice(7)}`;
+}
+function parseInstalledConfig(value: unknown): InstalledHostConfig {
+  const r = record(value); const tools = record(r["tools"]); const publisher = record(r["trustedPublisher"]);
+  const oras = record(tools["oras"]); const cosign = record(tools["cosign"]);
+  const publicKeyPem = string(publisher["publicKeyPem"]); assert.ok(publicKeyPem.length <= 8192);
+  return { tools: { oras: { path: string(oras["path"]), digest: sha256(oras["digest"]) },
+    cosign: { path: string(cosign["path"]), digest: sha256(cosign["digest"]) } },
+  trustedPublisher: { id: identifier(publisher["id"]), publicKeyPem, keyDigest: sha256(publisher["keyDigest"]) },
+  stagingRoot: string(r["stagingRoot"]), document: string(r["document"]),
+  ...(r["registryConfig"] === undefined ? {} : { registryConfig: string(r["registryConfig"]) }) };
 }
 
 /** Caller purpose-specific SQL, never arbitrary RPC SQL accepted from plugins. */

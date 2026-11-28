@@ -3,7 +3,7 @@ import { closeSync, fstatSync, openSync } from "node:fs";
 import { mkdir, mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { ArtifactCleanupError, createNodeArtifactVerifier, type EvaluatedArtifact } from "@extension-foundation/node-artifact";
+import { ArtifactCleanupError, createNodeArtifactVerifier, type EvaluatedArtifact, type VerifiedArtifactFacts } from "@extension-foundation/node-artifact";
 import { createScope, type Resources } from "@get-modular/resources";
 import { createUpdateRuntime, type UpdateHandle, type UpdateRuntime } from "../../src/index.ts";
 import { createResourcesPreparation } from "../../src/resources.ts";
@@ -11,6 +11,7 @@ import { candidate, createBarriers, type Command, type GenerationEnvironment, ty
 import { createNodeAuthority } from "./native-node-authority.ts";
 import { prepareGeneration } from "./generation-composition.ts";
 import { artifactContract, artifactRequest, isDocumentFormatter, type DocumentFormatter, type EfFixtureInput } from "./ef-contract.ts";
+import { createFiniteArtifactLoader } from "../qualification/postgres-authority/artifact-loader.ts";
 
 interface Lease { readonly descriptor: number; readonly generation: string; active: boolean; activated: boolean; releases: number }
 interface Recovery { debt: ArtifactCleanupError | undefined }
@@ -69,6 +70,7 @@ async function recoveryObligation(resources: Resources): Promise<Recovery> {
 }
 
 export async function createEfHost(input: EfFixtureInput, pauseBeforeEvaluation: boolean) {
+  const loader = createFiniteArtifactLoader(input.limits);
   const directory = await mkdtemp(join(tmpdir(), "lmu-ef-native-host-"));
   const staging = join(directory, "verification");
   const authority = createNodeAuthority("ef/" + directory);
@@ -77,11 +79,13 @@ export async function createEfHost(input: EfFixtureInput, pauseBeforeEvaluation:
   const initial = createScope({ name: "ef-initial-A" });
   const leases = new Map<string, Lease>();
   const usefulB = Promise.withResolvers<void>();
+  const assetCopies: { readonly generation: string; readonly path: string; readonly content: string; readonly bytes: number }[] = [];
   let registration: Lease | undefined;
   let evaluationGranted = true;
   let runtime: UpdateRuntime<readonly [Command], Reply> | undefined;
   let candidateSignal: AbortSignal | undefined;
   let evaluated: Pick<EvaluatedArtifact<DocumentFormatter>, "evaluationId" | "facts"> | undefined;
+  let verifiedFacts: VerifiedArtifactFacts | undefined;
   let authorizationCalls = 0;
   let transferred = false;
   let foreign: number | undefined;
@@ -115,15 +119,25 @@ export async function createEfHost(input: EfFixtureInput, pauseBeforeEvaluation:
     const request = artifactRequest(input.artifact);
     assert.equal(request.digest, context.request.candidate.closureId, "b7.request-matches-original-candidate");
     candidateSignal = resources.signal;
-    const built = await generation("B", resources);
+    const generationId = context.request.candidate.generationId;
+    const built = await generation(generationId, resources);
     const recovery = await recoveryObligation(resources);
     try {
       const verified = await verifier.verify(request);
+      verifiedFacts = verified.facts;
       assert.equal(verified.facts.digest, request.digest, "b7.requested-verified-identity");
       assert.equal(verified.facts.digest, context.request.candidate.closureId, "b7.verified-closure-identity");
       if (pauseBeforeEvaluation) { await barriers.wait("verified-before-evaluation"); }
-      const artifact = await verified.evaluate({ contract: artifactContract.contract, revision: artifactContract.revision,
-        loader: artifactContract.loader, validate: isDocumentFormatter,
+      for (const file of verified.facts.files.filter(entry => entry.kind === "asset")) {
+        const bytes = loader.readAsset(verified, file.path);
+        assetCopies.push({ generation: generationId, path: file.path, content: Buffer.from(bytes).toString("utf8"), bytes: bytes.byteLength });
+      }
+      const artifact = await loader.evaluate(verified, { contract: artifactContract.contract, revision: artifactContract.revision,
+        loader: artifactContract.loader, validate: (value): value is DocumentFormatter => {
+          const valid = isDocumentFormatter(value);
+          if (input.revokeDuringValidation === true) { evaluationGranted = false; }
+          return valid;
+        },
         authorize: () => { authorizationCalls += 1; return evaluationGranted && runtime !== undefined && !runtime.inspect().closed; } });
       evaluated = { evaluationId: artifact.evaluationId, facts: artifact.facts };
       const format = artifact.value.format;
@@ -140,20 +154,21 @@ export async function createEfHost(input: EfFixtureInput, pauseBeforeEvaluation:
     const built = await generation("A", initial.resources);
     runtime = createUpdateRuntime<readonly [Command], Reply>({ domainId: authority.read().domainId, authority,
       initial: { candidate: candidate("A"), invoke: built.invoke, release: () => initial.control.close() }, preparation,
-      compatibility: { check: ({ candidate: description }) => description.generationId === "B"
+      compatibility: { check: ({ candidate: description }) => ["B", "C", "D"].includes(description.generationId)
         && description.closureId === input.artifact.digest && description.contract.id === "document-operation" && description.contract.revision === "1"
         ? { status: "compatible" } : { status: "refused", reason: "unsupported-ef-document-candidate" } },
-      adoption: { args: [{ kind: "view" }], accept: value => value.kind === "view" && value.text.startsWith("signed:B:") },
+      adoption: { args: [{ kind: "view" }], accept: value => value.kind === "view" && value.text.startsWith("signed:") },
       limits: { maxAttempts: 32, maxCandidates: 2, maxRetainedPredecessors: 2, maxActiveWork: 16 } });
     transferred = true;
     const ownedRuntime = runtime;
-    function start(): UpdateHandle {
-      const result = ownedRuntime.startUpdate({ attemptId: "signed-B", candidate: { ...candidate("B"), closureId: input.artifact.digest } });
+    function start(generationId = "B"): UpdateHandle {
+      const result = ownedRuntime.startUpdate({ attemptId: "signed-" + generationId, candidate: { ...candidate(generationId), closureId: input.artifact.digest } });
       if (result.status === "refused") { throw new Error("b7.update-admission", { cause: result }); }
       return result.handle;
     }
     return { runtime: ownedRuntime, authority, start, entered: barriers.entered, resume: barriers.resume, usefulB: usefulB.promise,
       evaluations: () => witness.evaluations, formatCalls: () => witness.calls, authorizationCalls: () => authorizationCalls,
+      loader: loader.inspect, assetCopies: () => [...assetCopies], verified: () => verifiedFacts,
       revokeEvaluation: () => { evaluationGranted = false; }, candidateAborted: () => candidateSignal?.aborted,
       evaluated: () => evaluated, alive: (id: string) => leases.get(id)?.active ?? false,
       nativeDescriptor: (id: string): number => {

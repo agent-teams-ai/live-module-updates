@@ -112,8 +112,11 @@ boundaries:
       - tests/qualification/postgres-authority/process-fixture.ts
       - tests/qualification/postgres-authority/scenarios.ts
       - tests/qualification/postgres-authority/scenario-support.ts
+      - tests/qualification/postgres-authority/artifact-loader.ts
+      - tests/qualification/postgres-authority/artifact-generation.ts
+      - tests/qualification/postgres-authority/installed-lifecycle-cases.ts
     allow:
       boundaries: [module-public, module-testing]
-      packages: []
-      builtins: ["node:assert/strict", "node:child_process", "node:crypto", "node:fs", "node:fs/promises", "node:os", "node:path", "node:readline", "node:timers/promises", "node:url"]
+      packages: ["@extension-foundation/core", "@extension-foundation/node-artifact", "@get-modular/resources"]
+      builtins: ["node:assert/strict", "node:child_process", "node:crypto", "node:fs", "node:fs/promises", "node:net", "node:os", "node:path", "node:readline", "node:timers/promises", "node:url", "node:util"]
       runtimeReferences: []

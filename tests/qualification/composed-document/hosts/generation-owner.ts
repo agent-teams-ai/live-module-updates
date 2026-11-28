@@ -5,6 +5,7 @@ import { plainFormatProvider, markedFormatProvider, type FormatProvider } from "
 import { authorFormatProvider } from "./author-format.js";
 import { requireFact, type ArtifactInputs, type FormatObservation, type NativeEnvironment } from "./environment.js";
 import { createDocumentStreams } from "./document-stream-source.js";
+import type { PlanOccurrence } from "./cohort-preview.js";
 
 interface FactoryBinding {
   readonly candidate: CandidateDescription;
@@ -25,7 +26,7 @@ function catalog(artifacts: ArtifactInputs, samePlan: boolean): readonly Factory
     const create = provider.create.bind(provider);
     return {
     candidate: Object.freeze({ generationId: generation,
-      closureId: JSON.stringify([artifacts.coreArchive, artifacts.adapterArchive, artifacts.referenceArchive, artifacts.authorSource, member]),
+      closureId: JSON.stringify([artifacts.coreArchive, artifacts.adapterArchive, artifacts.referenceArchive, artifacts.authorSource, artifacts.hostSource, member]),
       contract: Object.freeze({ id: "reference/document-operation", revision: "1" }), profile: "cooperative-operation-v1" }),
     provider: { implementationId: samePlan ? "fixture/format/same" : provider.implementationId, create },
   }; });
@@ -37,6 +38,8 @@ export function createGenerationOwner(environment: NativeEnvironment, artifacts:
   const streams = createDocumentStreams(environment);
   const traces: FormatObservation[] = [];
   const plans = new Map<string, string>();
+  type Admitted = Pick<PlanOccurrence, "plan" | "digest"> & { readonly stateCompatibility: string };
+  const admitted = new Map<string, Admitted>();
   const gates = new Map<string, string>();
   const failures = new Set<string>();
   const evaluations = new Map<string, number>();
@@ -68,6 +71,7 @@ export function createGenerationOwner(environment: NativeEnvironment, artifacts:
     const prepared = await prepareClosure(provider);
     requireFact(prepared.status === "prepared", "c.generation-plan");
     plans.set(generation, prepared.composition.digest);
+    admitted.set(generation, { ...prepared.composition, stateCompatibility: environment.authority.schemaVersion() });
     const built = await prepared.prepared.run({ signal: resources.signal, scope: resources, inputs: {
       state: { "fixture/document/state": environment.document(generation) },
       delivery: { "fixture/export/delivery": environment.delivery(generation) },
@@ -79,6 +83,23 @@ export function createGenerationOwner(environment: NativeEnvironment, artifacts:
     return { invoke: createDocumentEntry({ document: built.roots.document, publication: built.roots.publication,
       summary: built.roots.summary, wait: environment.wait, use: () => { environment.use(generation); }, stream: streams.port(generation) }) };
   });
+  function projection(generation: string, occurrence: string, role: PlanOccurrence["role"],
+    composition: Admitted): PlanOccurrence {
+    const binding = bindings.find(value => value.candidate.generationId === generation);
+    requireFact(binding !== undefined, "c.catalog-generation");
+    const domain = environment.authority.read().domainId;
+    return Object.freeze({ occurrence, domain, role, plan: composition.plan, digest: composition.digest,
+      facts: Object.freeze(composition.plan.selections.map(selection => {
+        const borrowed = selection.moduleId === "fixture/document/state";
+        const hostInput = borrowed || selection.moduleId === "fixture/export/delivery";
+        return Object.freeze({ moduleId: selection.moduleId, borrowed,
+          artifactRevision: hostInput ? artifacts.hostSource : selection.moduleId === "fixture/format" ? binding.candidate.closureId
+            : JSON.stringify([artifacts.coreArchive, artifacts.adapterArchive, artifacts.referenceArchive]),
+          stateCompatibility: composition.stateCompatibility,
+          ownerUnit: JSON.stringify([domain, borrowed ? selection.moduleId : "generation", borrowed ? "host" : occurrence]),
+        });
+      })) });
+  }
   return {
     compatibility, preparation, streams,
     candidate: (generation: string): CandidateDescription => {
@@ -86,6 +107,18 @@ export function createGenerationOwner(environment: NativeEnvironment, artifacts:
       requireFact(binding !== undefined, "c.catalog-generation"); return binding.candidate;
     },
     traces: () => [...traces], plans: () => Object.fromEntries(plans),
+    admitted: (generation: string, occurrence: string, role: PlanOccurrence["role"]): PlanOccurrence => {
+      const composition = admitted.get(generation);
+      requireFact(composition !== undefined, "c.preview-actual-admitted-plan");
+      return projection(generation, occurrence, role, composition);
+    },
+    describe: async (generation: string, occurrence: string): Promise<PlanOccurrence> => {
+      const binding = bindings.find(value => value.candidate.generationId === generation);
+      requireFact(binding !== undefined, "c.catalog-generation");
+      const prepared = await prepareClosure(binding.provider);
+      requireFact(prepared.status === "prepared", "c.preview-candidate-plan");
+      return projection(generation, occurrence, "active", { ...prepared.composition, stateCompatibility: environment.authority.schemaVersion() });
+    },
     evaluations: (generation: string) => evaluations.get(generation) ?? 0,
     holdPreparation: (generation: string, barrier: string) => { gates.set(generation, barrier); },
     failPreparation: (generation: string) => { failures.add(generation); },

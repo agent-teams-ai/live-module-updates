@@ -1,16 +1,18 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cp, lstat, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
+import { cp, lstat, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, isAbsolute, join, normalize, sep } from "node:path";
+import { basename, isAbsolute, join, normalize, relative, sep } from "node:path";
 import { cohort, javascriptInventory } from "./operation-fixture.ts";
 import { compiler, compilerVersion, digest, evidence, object, pack, root, run } from "./pack-operation.ts";
 
 const retainedVersions: Readonly<Record<string, string>> = {
-  "@extension-foundation/node-artifact": "0.0.0", "es-module-lexer": "3.0.5",
+  "@extension-foundation/core": "0.0.0", "@extension-foundation/node-artifact": "0.0.0", "es-module-lexer": "3.0.5",
 };
 const lexerIntegrity = "sha512-RNq2lKJw53c7z9QRHeiKeA6Ez0oikOqiBGdmxQhKDxEiOX1g5QJR4IoFVwicn8uCZcRWNrXC3NZaJihgK7aEbg==";
 const inputsDirectory = join(root, "tests/module/fixtures/ef");
+const authorSource = join(root, "tests/qualification/portable-document/consumer/author-document.ts");
 type Archive = { readonly name: string; readonly version: string; readonly path: string; readonly sha256: string; readonly integrity: string };
 type EfPackageIdentities = {
   readonly source: string; readonly node: string; readonly compiler: string;
@@ -21,6 +23,31 @@ type EfPackageIdentities = {
 export interface EfPackageFixture {
   readonly temporary: string; readonly consumer: string; readonly destination: string; readonly identities: EfPackageIdentities;
   readonly dispose: () => Promise<void>;
+}
+
+function consumerSource(filename: string): string {
+  return filename === "artifact-loader.ts" ? join(root, "tests/qualification/postgres-authority", filename)
+    : join(root, "tests/module", filename);
+}
+
+/** The development Host/runner census is outside Foundation's production scope. */
+async function checkEfSource(consumers: readonly string[]) {
+  const directory = join(root, "tests/module");
+  const maintained = (await readdir(directory, { withFileTypes: true }))
+    .filter(entry => entry.isFile() && /^ef-.*\.ts$/u.test(entry.name)).map(entry => join(directory, entry.name));
+  assert.ok(maintained.length > 0 && consumers.length > 0, "EF typed quality requires actual maintained and staged inputs");
+  const files = [...new Set([...maintained, authorSource, join(root, "tests/qualification/postgres-authority/artifact-generation.ts"),
+    ...consumers.map(consumerSource)])].toSorted();
+  const args = ["--type-aware", "--no-ignore", "--disable-nested-config", "--format=json",
+    "--config", join(root, ".oxlintrc.json"), ...files];
+  const report = object(JSON.parse(execFileSync(join(root, "node_modules/.bin/oxlint"), args, {
+    cwd: root, encoding: "utf8", timeout: 60_000, maxBuffer: 8 * 1024 * 1024,
+    env: { ...process.env, OXLINT_TSGOLINT_PATH: join(root, "node_modules/.bin/tsgolint") },
+  })));
+  assert.equal(report["number_of_files"], files.length, "EF typed lint must inspect every actual fixture input");
+  assert.deepEqual(report["diagnostics"], [], "complete EF fixture source must pass unchanged stock typed lint");
+  const inputs = Object.fromEntries(await Promise.all(files.map(async file => [relative(root, file), digest(await readFile(file))] as const)));
+  return { inputs, report, configSha256: digest(await readFile(join(root, ".oxlintrc.json"))) };
 }
 
 function text(record: Record<string, unknown>, key: string): string {
@@ -41,9 +68,9 @@ async function retainedArchive(value: unknown, directory: string): Promise<Archi
   const input = object(value);
   const name = text(input, "name"); const version = text(input, "version");
   assert.ok(Object.hasOwn(retainedVersions, name)); assert.equal(version, retainedVersions[name]);
-  const relative = text(input, "file");
-  assert.ok(!isAbsolute(relative) && relative === normalize(relative) && !relative.split(sep).includes("..") && relative.endsWith(".tgz"));
-  const path = join(directory, relative);
+  const archivePath = text(input, "file");
+  assert.ok(!isAbsolute(archivePath) && archivePath === normalize(archivePath) && !archivePath.split(sep).includes("..") && archivePath.endsWith(".tgz"));
+  const path = join(directory, archivePath);
   assert.equal(await realpath(path), path, "retained archive must be an ordinary file inside the receipt directory");
   assert.ok((await lstat(path)).isFile());
   const bytes = await readFile(path);
@@ -53,11 +80,15 @@ async function retainedArchive(value: unknown, directory: string): Promise<Archi
   if (name === "es-module-lexer") { assert.equal(integrity, lexerIntegrity); }
   const manifest = object(JSON.parse(run("tar", ["-xOzf", path, "package/package.json"], directory)));
   assert.equal(manifest["name"], name); assert.equal(manifest["version"], version);
-  assert.deepEqual(manifest["dependencies"] ?? {}, name === "es-module-lexer" ? {} : { "es-module-lexer": "3.0.5" });
+  assert.deepEqual(manifest["dependencies"] ?? {}, name === "@extension-foundation/node-artifact" ? { "es-module-lexer": "3.0.5" } : {});
   assert.deepEqual(manifest["optionalDependencies"] ?? {}, {}); assert.deepEqual(manifest["peerDependencies"] ?? {}, {});
+  if (name === "@extension-foundation/core") {
+    assert.equal(manifest["private"], true);
+    assert.deepEqual(manifest["exports"], { ".": { types: "./dist/index.d.ts", import: "./dist/index.js" } });
+  }
   return { name, version, path, sha256, integrity };
 }
-async function readInputs(): Promise<{ readonly record: Record<string, unknown>; readonly bytes: Buffer; readonly archives: readonly Archive[] }> {
+export async function readEfRetainedInputs(): Promise<{ readonly record: Record<string, unknown>; readonly bytes: Buffer; readonly archives: readonly Archive[] }> {
   const directory = await realpath(inputsDirectory);
   const bytes = await readFile(join(directory, "package-inputs.json"));
   const record = object(JSON.parse(bytes.toString("utf8")));
@@ -65,10 +96,17 @@ async function readInputs(): Promise<{ readonly record: Record<string, unknown>;
   const entries = record["archives"]; assert.ok(Array.isArray(entries));
   const archives = await Promise.all(entries.map((entry: unknown) => retainedArchive(entry, directory)));
   assert.deepEqual(archives.map(archive => archive.name).toSorted(), Object.keys(retainedVersions).toSorted());
+  const core = object(record["coreConformance"]); const proof = object(core["proof"]); const producer = object(record["producer"]);
+  assert.equal(core["proofStep"], "Core conformance proof"); assert.equal(core["proofStepNumber"], 16);
+  assert.equal(proof["packageId"], "extension.core"); assert.equal(proof["implementationId"], "extension.core.contributions");
+  assert.equal(proof["sourceRevision"], producer["sourceSha"]); assert.equal(String(proof["runId"]), producer["runId"]);
+  assert.equal(proof["runAttempt"], producer["runAttempt"]);
+  assert.equal(proof["artifactSha256"], "sha256:" + archives.find(archive => archive.name === "@extension-foundation/core")?.sha256);
+  assert.equal(proof["artifactName"], "extension-foundation-core-0.0.0.tgz");
   // The reviewed receipt records producer qualification. This installer does not issue online admission.
   return { record, bytes, archives };
 }
-async function stageRegistryPackage(name: string, version: string, temporary: string): Promise<Archive> {
+export async function stageRegistryPackage(name: string, version: string, temporary: string): Promise<Archive> {
   const installed = await realpath(join(root, "node_modules", name));
   const manifest = object(JSON.parse(await readFile(join(installed, "package.json"), "utf8")));
   assert.equal(manifest["name"], name); assert.equal(manifest["version"], version);
@@ -95,8 +133,9 @@ async function compileConsumer(consumer: string, filenames: readonly string[]): 
   assert.ok(filenames.length > 0 && new Set(filenames).size === filenames.length);
   for (const filename of filenames) {
     assert.ok(filename === basename(filename) && filename.endsWith(".ts"));
-    const original = await readFile(join(root, "tests/module", filename), "utf8");
-    const source = original.replaceAll("../../src/index.ts", "live-module-updates").replaceAll("../../src/resources.ts", "live-module-updates/resources");
+    const original = await readFile(consumerSource(filename), "utf8");
+    const source = original.replaceAll("../../src/index.ts", "live-module-updates").replaceAll("../../src/resources.ts", "live-module-updates/resources")
+      .replaceAll("../qualification/postgres-authority/artifact-loader.ts", "./artifact-loader.ts");
     assert.equal(source.includes("../../src/"), false);
     await writeFile(join(consumer, filename), source);
   }
@@ -118,13 +157,15 @@ async function compileConsumer(consumer: string, filenames: readonly string[]): 
 
 /** Uses the unchanged qualified EF archive; compilation never evaluates the signed fixture payload. */
 export async function prepareEfPackageFixture(options: { readonly consumerFiles: readonly string[] }): Promise<EfPackageFixture> {
-  const inputs = await readInputs();
+  const quality = await checkEfSource(options.consumerFiles);
+  const inputs = await readEfRetainedInputs();
   assert.equal(process.version, "v24.22.3");
   const actualCompiler = compilerVersion();
   const temporary = await mkdtemp(join(tmpdir(), "lmu-ef-operation-"));
   const destination = join(evidence, "ef-operation");
   try {
     await mkdir(destination, { recursive: true });
+    await writeFile(join(destination, "source-quality.json"), JSON.stringify(quality, null, 2) + "\n");
     const library = await pack(root, temporary); assert.ok(typeof library.integrity === "string");
     const manifest = object(JSON.parse(await readFile(join(root, "package.json"), "utf8")));
     const archives: Archive[] = [{ name: "live-module-updates", version: text(manifest, "version"), ...library, integrity: library.integrity }, ...inputs.archives];
@@ -151,4 +192,25 @@ export async function prepareEfPackageFixture(options: { readonly consumerFiles:
     await writeFile(join(destination, "identities.json"), JSON.stringify(identities, null, 2) + "\n");
     return { temporary, consumer, destination, identities, dispose: () => rm(temporary, { recursive: true, force: true }) };
   } catch (cause) { await rm(temporary, { recursive: true, force: true }); throw cause; }
+}
+
+/** One exact portable emit becomes both the ordinary public package and the signed source prefix. */
+export async function prepareDocumentAuthorPackage(temporary: string) {
+  await checkEfSource(["artifact-loader.ts"]);
+  const directory = join(temporary, "document-author"); await mkdir(directory);
+  const original = await readFile(authorSource); await writeFile(join(directory, "index.ts"), original);
+  const name = "@fixture/author-document"; const version = "0.0.0";
+  await writeFile(join(directory, "package.json"), JSON.stringify({ name, version, private: true, type: "module", files: ["dist"],
+    exports: { ".": { types: "./dist/index.d.ts", import: "./dist/index.js" } } }));
+  await writeFile(join(directory, "tsconfig.json"), JSON.stringify({ compilerOptions: {
+    target: "ES2024", module: "NodeNext", moduleResolution: "NodeNext", lib: ["ES2024"], types: [], strict: true,
+    noUncheckedIndexedAccess: true, exactOptionalPropertyTypes: true, verbatimModuleSyntax: true, erasableSyntaxOnly: true,
+    declaration: true, outDir: "dist", noEmitOnError: true, skipLibCheck: false,
+  }, files: ["index.ts"] }));
+  const inputs = run(compiler, ["-p", "tsconfig.json", "--listFiles"], directory).trim().split(/\r?\n/u);
+  assert.ok(inputs.every(path => /\.d\.[cm]?ts$/u.test(path) || path === join(directory, "index.ts")), "author behavior must remain portable and self-contained");
+  const source = await readFile(join(directory, "dist/index.js"), "utf8");
+  const packed = await pack(directory, temporary); assert.ok(typeof packed.integrity === "string");
+  const archive: Archive = { name, version, ...packed, integrity: packed.integrity };
+  return { archive, source, sourceSha256: digest(original), implementationSha256: digest(source) };
 }

@@ -49,6 +49,7 @@ export interface ArtifactInputs {
   readonly adapterArchive: string;
   readonly referenceArchive: string;
   readonly authorSource: string;
+  readonly hostSource: string;
 }
 
 export function requireFact(condition: unknown, oracle: string): asserts condition {

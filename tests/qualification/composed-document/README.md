@@ -21,6 +21,7 @@ separate observations; this README does not promote a pending run to success.
 | `src/features/document-runtime/composition/` | Complete descriptor union and capability map, one declaration per implementation, four single-capability Host input entries, the runtime owner and its downstream client. |
 | `src/composition/` | Actual whole-closure and runtime compositions. The coordinator remains a Host-owned instance; only invocation is published to the dependent module. |
 | `hosts/generation-owner.ts` | Trusted TEST catalogue binding each candidate identity to its actual original provider and complete composition. It uses the existing optional Resources preparation adapter. |
+| `hosts/cohort-preview.ts` and `hosts/cohort-cases.ts` | Bounded inert impact from actual GM plans, artifact/state/owner facts and complete admitted borrowers; independent reverse-dependency, whole-owner, stale-apply and native retention witnesses. |
 | `application/use-cases/consume-document-stream.ts` within the runtime feature | Scoped local consumption, captured callbacks, byte/item bounds, cancellation latch and one original finalization join. No public LMU API or new generation owner. |
 | `hosts/document-stream-source.ts` and stream cases | Actual async generators over document content, independent native probes, controlled pull/acknowledgement/finalizer barriers and handwritten stream expectations. |
 | `hosts/node-environment.ts` | Independent file descriptors, file delivery and the existing native Map authority. |
@@ -114,6 +115,25 @@ really retains that owner, and that actual settlement precedes release. This
 remains trusted, finite, single-consumer local streaming, with no reconnect,
 canonical event replay, forced stop or cross-process callback promise.
 
+## Inert impact and current apply
+
+The selected [C.1 ownership decision](../../../docs/decisions/0003-composed-runtime-ownership.md#bounded-impact-preview-in-the-existing-host)
+uses actual admitted plans and exact measured package/Host-source identities.
+Preview compiles the candidate's immutable plan without running its factory or
+acquiring a native owner. It compares scoped occurrences, ordered bindings,
+state compatibility and physical ownership units. Reverse dependent impact and
+the complete generation owner are separate outputs; delivery descriptors and
+listeners remain generation-owned, while canonical document state is borrowed.
+
+The fixed Host records all active and retained borrowers. Missing borrower facts
+or an atomic change spanning independent domains refuse. Apply accepts only its
+original preview and synchronously rechecks head/basis, artifact/contract,
+current work, native owners, reservations and cleanup before the ordinary LMU
+reservation. A late call, changed grant/schema/head or settled predecessor makes
+the preview stale. Unrelated domains continue useful work, and the original A
+resource remains until A's real work settles. No preview grants permission or
+instructs another owner to dispose a resource.
+
 ## Isolated build and execution
 
 From the repository root, with the frozen root dependency cohort installed:
@@ -155,7 +175,7 @@ integrations.
 
 ## Evidence and limits
 
-The campaign contains 49 positive scenarios covering useful A/B/external-provider behavior, complete
+The campaign contains 52 positive scenarios covering useful A/B/external-provider behavior, complete
 held closures, retained nested work, final edit/grant/schema guards, exact factory
 identity despite equal plans, missing and incompatible dependencies, initial and
 candidate preparation failures, original lost acknowledgement recovery, external
@@ -165,13 +185,17 @@ scenarios add useful Unicode round trips, actual A/B binding across acknowledged
 delivery, cancellation before producer work and after a queued acknowledgement,
 ignored cancellation, blocked finalization, simultaneous failure evidence,
 bounded bytes/items, native cleanup debt, shutdown and control at capacity.
-The existing independent-domain case includes both streaming and finite work.
+The existing independent-domain case includes both streaming and finite work
+through the actual preview/apply path. Three impact scenarios cover actual GM
+ordered-many and removal facts, scoped identities, incomplete census, exact
+artifact identity despite equal plans, whole-owner expansion, native retention
+and current-state revalidation.
 
-Ten negative controls change actual installed or emitted bytes, or select one
+Eleven negative controls change actual installed or emitted bytes, or select one
 deliberately faulty native owner: wrong wiring, mixed closure, plan-only factory
 reuse, effect guard omission, parent-before-admission shutdown, wrong-instance
 removal and omitted physical disposal despite retired bookkeeping, plus detached
-stream finalization, oversized delivery and a manually named runtime scope.
+stream finalization, oversized delivery, omitted reverse dependencies and a manually named runtime scope.
 The scope-identity control first passes the whole-closure transition baseline,
 then requires the original native cleanup debt to identify the declared GM
 implementation. Each stream mutation first passes

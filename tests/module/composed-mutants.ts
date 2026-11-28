@@ -24,6 +24,13 @@ interface ByteDefect {
 
 export const composedByteDefects = Object.freeze([
   Object.freeze({
+    id: "omit-reverse-dependent", target: "emitted-test-consumer",
+    file: "out/<target>/cohort-preview.js", browserPath: "/out/cohort-preview.js",
+    edits: [{ marker: "for (const consumer of index.consumers.get(key) ?? []) {",
+      replacement: "for (const consumer of []) {" }],
+    caseName: "preview-same-plan", oracle: "c.preview-dependent-closure", baselineCase: "construction-plain",
+  }),
+  Object.freeze({
     id: "wrong-provider-wiring", target: "packed-reference-package",
     file: "node_modules/@fixture/composed-document/dist/composition/closure.root.js",
     browserPath: "/packages/@fixture/composed-document/composition/closure.root.js",

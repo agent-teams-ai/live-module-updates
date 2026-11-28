@@ -7,6 +7,7 @@ import { isAbsolute, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { promisify } from "node:util";
 import type { Sha256 } from "@extension-foundation/node-artifact";
+import { installedDocumentContract } from "../qualification/postgres-authority/artifact-generation.ts";
 import { artifactContract, type RegistryTools, type SignedArtifact } from "./ef-contract.ts";
 
 export const runNative = promisify(execFile);
@@ -113,16 +114,21 @@ export async function createEfRegistry(directory: string, tools: RegistryTools) 
       const hex = digest.slice(7);
       return join(registry.storage, "docker/registry/v2/blobs/sha256", hex.slice(0, 2), hex, "data");
     };
-    const publish = async (name: string, source: string): Promise<SignedArtifact> => {
+    const publish = async (name: string, source: string, asset?: string, contributions?: readonly unknown[]): Promise<SignedArtifact> => {
       assert.match(name, /^[a-z][a-z0-9-]*$/u);
       const candidate = join(directory, name);
       await mkdir(candidate);
       await writeFile(join(candidate, "entry.mjs"), source);
-      const annotations = { ...artifactContract, revision: String(artifactContract.revision),
+      if (asset !== undefined) { await writeFile(join(candidate, "note.txt"), asset); }
+      if (contributions !== undefined) { await writeFile(join(candidate, "contributions.json"), JSON.stringify(contributions)); }
+      const expected = contributions === undefined ? artifactContract : installedDocumentContract;
+      const annotations = { ...expected, revision: String(expected.revision),
         publisher: publisher.trustedPublisher.id, entry: "entry.mjs" };
       await runNative(tools.oras.path, ["push", ...flags, "--artifact-type", "application/vnd.extension-foundation.esm-bundle.v1",
         ...Object.entries(annotations).flatMap(([key, value]) => ["--annotation", "dev.extension-foundation." + key + "=" + value]),
-        registry.repository + ":" + name, "entry.mjs:text/javascript"], { cwd: candidate, timeout: 30_000, maxBuffer: 1024 * 1024 });
+        registry.repository + ":" + name, "entry.mjs:text/javascript", ...(asset === undefined ? [] : ["note.txt:application/octet-stream"]),
+        ...(contributions === undefined ? [] : ["contributions.json:application/octet-stream"])],
+      { cwd: candidate, timeout: 30_000, maxBuffer: 1024 * 1024 });
       const resolved = await runNative(tools.oras.path, ["resolve", ...flags, registry.repository + ":" + name], { timeout: 30_000 });
       const identity = resolved.stdout.trim(); assert.match(identity, /^sha256:[a-f0-9]{64}$/u);
       const fetched = await runNative(tools.oras.path, ["manifest", "fetch", ...flags, registry.repository + "@" + identity],
@@ -133,18 +139,31 @@ export async function createEfRegistry(directory: string, tools: RegistryTools) 
       await runNative(tools.cosign.path, ["sign-blob", "--yes", "--key", publisher.keyPrefix + ".key", "--signing-config", publisher.signing,
         "--bundle", bundle, manifest], { timeout: 30_000, maxBuffer: 1024 * 1024, env: { ...process.env, COSIGN_PASSWORD: "" } });
       return { repository: registry.repository, digest, transport: "loopback-http", registryConfig: registry.registryConfig,
-        signatureBytes: [...await readFile(bundle)], trustedPublisher: publisher.trustedPublisher, expected: artifactContract };
+        signatureBytes: [...await readFile(bundle)], trustedPublisher: publisher.trustedPublisher, expected };
+    };
+    const publishDocument = (name: string, compiledAuthorSource: string, options: {
+      readonly variant: "plain" | "marked"; readonly note: string; readonly contributions?: readonly unknown[];
+    }): Promise<SignedArtifact> => {
+      const source = compiledAuthorSource + '\nconst witness = globalThis["__lmuInstalledDocumentEvaluation"];\n'
+        + 'if (witness !== undefined) { witness.evaluations += 1; }\nexport const createDocumentView = '
+        + (options.variant === "plain" ? "createPlainDocumentView" : "createMarkedDocumentView") + ";\n";
+      const contributions = options.contributions ?? [
+        { id: "document.view", contract: installedDocumentContract.contract, revision: 1, required: true,
+          payload: { capability: "read-document", asset: "note.txt" } },
+        { id: "document.optional-theme", contract: "author/optional-theme", revision: 1, required: false, payload: { theme: "quiet" } },
+      ];
+      return publish(name, source, options.note, contributions);
     };
     const moduleBlob = async (artifact: SignedArtifact): Promise<string> => {
       const parsed: unknown = JSON.parse(await readFile(blobPath(artifact.digest), "utf8"));
       assert.ok(isRecord(parsed) && Array.isArray(parsed["layers"]));
-      const layers: readonly unknown[] = parsed["layers"];
+      const layers: readonly unknown[] = parsed["layers"].filter((entry: unknown) => isRecord(entry) && entry["mediaType"] === "text/javascript");
       assert.equal(layers.length, 1, "the signed document fixture has one executable layer");
       const entry = layers[0];
       assert.ok(isRecord(entry) && typeof entry["digest"] === "string");
       return blobPath(entry["digest"]);
     };
-    return { publish, moduleBlob, close: registry.close };
+    return { publish, publishDocument, moduleBlob, close: registry.close };
   } catch (cause) {
     const failures = [cause];
     try { await registry.close(); } catch (cleanup) { failures.push(cleanup); }
