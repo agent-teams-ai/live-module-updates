@@ -1,8 +1,8 @@
 # Competitive extension and live-evolution implementation plan
 
 **Priority: IMPORTANT — owner-requested implementation TODO.**
-Version 4, 2026-11-28. Detailed proposal; completed substantive,
-owner-triggered review rounds: **4/7** (see section 12). The owner now
+Version 5, 2026-11-28. Detailed proposal; completed substantive,
+owner-triggered review rounds: **5/7** (see section 12). The owner now
 requires actual implementation and end-to-end delivery after the seven
 planning rounds; publishing this plan alone does not complete that goal.
 This is the single coordination plan for the competitive extension journey.
@@ -1237,54 +1237,218 @@ full agent-loop rewrite merely to claim competitive parity.
 ### I — actual isolation for untrusted code
 
 **IMPORTANT implementation TODO — before any untrusted executable support
-claim.** Owner: EF artifact/admission, actual Runtime Security/executor and
-product receiver. A separate process in G improves failure/lifetime
-separation but is not the security boundary for I. Investigate one Linux
-profile using the existing [native containment evidence](https://github.com/agent-teams-ai/agent-runtime/blob/main/docs/spikes/linux-nonroot-containment-egress-results.md).
-That evidence is scoped; verify the actual adapter supports this different
-plugin threat model. Select owner-approved filesystem/network/IPC/resource
-and termination policy before implementing or advertising I.
+claim.** EF owns artifact admission; Runtime Security and the actual product
+receiver own authorization/enforcement; the admitted native executor owns
+physical containment, stop and custody. G's trusted recyclable process
+is not the security boundary for I. Keep ordinary trusted libraries and
+static composition unchanged.
 
-1. Inventory the admitted executor, supported native OS/runtime, current
-   credentials and permitted host capabilities. Describe attacker-controlled
-   plugin bytes, trust roots, protected user/tenant data, network and native
-   handles, and threat boundaries. Admission verifies the exact content
-   before evaluation; signed code still has no implicit effect grant.
-2. Use the actual native containment mechanism; narrow host capabilities and
-   validate all receiver inputs, caller/tenant, current grant, generation and
-   resource bounds. Do not expose ambient credentials, generic privileged
-   Host service bags or a raw product database. The artifact verifier is not
-   the process sandbox; the Host supervisor is not the product authorization
-   authority.
-3. Enforce resource budgets and supported termination/disposition through
-   the actual executor. Report refusal, timeout, quarantine or outstanding
-   debt distinctly. Reclaim only after enforcement-backed disposition; late
-   callbacks and unknown external effects retain original reconciliation.
-4. If live replacement is selected, combine the already qualified G/C/D
-   lifecycle with the actual enforcement boundary; fresh B receives current
-   narrow permissions. Revocation closes protected effects at the receiver,
-   not merely in UI or the plugin registry. Old retained work may only do
-   what current policy still permits.
-5. Compare one constrained Wasm/WIT ABI only if a real consumer does not need
-   general Node APIs. Do not force a portability format or new native
-   runtime on ordinary modules. Later Browser/Desktop, macOS/Windows,
-   custom native libraries and remote profiles require their own actual
-   security/custody evidence, not a Linux result.
+#### I.1 — source-checked gap and selected threat boundary (round 5)
 
-**Smallest acceptance:** actual permitted operation and attempted forbidden
-filesystem/network/privileged IPC access using disposable harmless fixtures;
-wrong tenant or stale grant; bounded CPU/memory/output; non-cooperative
-termination with exact process/resource observations; denied external receiver
-after revocation. Verify the forbidden effect did not occur from independent
-receiver/native observations, not plugin-reported errors. If isolation cannot
-be demonstrated, do not run untrusted plugins under this profile.
+| Evidence inspected | Constraint for the next implementation |
+| --- | --- |
+| [EF candidate #70 at 5c35e84c: public artifact contract](https://github.com/agent-teams-ai/extension-foundation/blob/5c35e84c687696a3ea4bfdaec61807350c7cb9c9/packages/node-artifact/src/features/verified-artifact/contracts.ts), [verification](https://github.com/agent-teams-ai/extension-foundation/blob/5c35e84c687696a3ea4bfdaec61807350c7cb9c9/packages/node-artifact/src/features/verified-artifact/verify.ts), [evaluation](https://github.com/agent-teams-ai/extension-foundation/blob/5c35e84c687696a3ea4bfdaec61807350c7cb9c9/packages/node-artifact/src/features/verified-artifact/evaluate.ts) | The Linux x64 self-contained ESM verifier checks immutable manifest/blob digests, direct-key signature, target/scope/contract and bounded files. The public evaluator imports captured source **in the calling process** and validates exports afterward. readAsset supplies inert companion bytes, not executable source. No public verified executable transfer to another realm is established. Never use this trusted evaluator in the control plane for hostile bytes, even just to discover exports or validate a candidate. No-import parsing is not a sandbox. |
+| [EF closed manifest](https://github.com/agent-teams-ai/extension-foundation/blob/5c35e84c687696a3ea4bfdaec61807350c7cb9c9/packages/node-artifact/src/features/verified-artifact/manifest.ts) and [accepted ADR-0011](https://github.com/agent-teams-ai/extension-foundation/blob/65233d072c7010938b1d641ff70b1341769d76fb/docs/decisions/0011-extension-admission-custody-and-retirement-closure.md#revision-bound-admission-and-publication) | Reuse its one module/inert asset grammar and existing verification limits (16 files, 4 MiB/file, 8 MiB total, 256 KiB manifest and bundle in this candidate). A valid direct-key signature is provenance under the selected trust route, not transparency-log evidence, containment, entitlement or a grant. Scope, freshness, staged pins and actual effect authority remain separate. Do not generalize the old profile to arbitrary npm code, archives, native addons or all platforms. |
+| [Runtime Linux containment results at 9655a4d](https://github.com/agent-teams-ai/agent-runtime/blob/9655a4d5ccd97f1dee823fe7bc1660f72a58648c/docs/spikes/linux-nonroot-containment-egress-results.md) and [gateway results](https://github.com/agent-teams-ai/agent-runtime/blob/9655a4d5ccd97f1dee823fe7bc1660f72a58648c/docs/spikes/opencode-container-tls-gateway-results.md) | Existing scoped non-root/container/cgroup limits and actual descendant stop are valuable. The tested internal network also allowed an unintended attached peer; a bridge is not a capability policy. The later gateway qualified a specific synthetic TLS/application route, not arbitrary network access or production hostile multitenancy. Preserve these limitations. |
+| [Runtime native ownership contract](https://github.com/agent-teams-ai/agent-runtime/blob/9655a4d5ccd97f1dee823fe7bc1660f72a58648c/docs/architecture/agent-runtime-architecture-program-plan.md#native-team-coordination-contract-native-integration) and [S2 storage/native integration](https://github.com/agent-teams-ai/agent-runtime/blob/9655a4d5ccd97f1dee823fe7bc1660f72a58648c/docs/architecture/agent-runtime-architecture-program-s2-operations-storage.md) | Runtime already selects a native-owned keeper/init/client lane and existing consumer-owned execution ports. It forbids another TS Docker wrapper, custody journal and local spawn/lock fallback. Actual working repository names custody-keeper/custody-init were not accessible by the GitHub reads in this round; this does not prove nonexistence. The admitted native artifact, contract fixture, supported launch/enforcement/stop profile and release identity must be obtained from their owner before implementing the native-dependent join. |
 
-Alternatives (conditional on selected existing executor/runtime):
-Linux native executor adapter (8/5/8; 900–2,000 P, 1,400–3,000 T);
-Wasm/WIT constrained capability ABI (8/5/8; 700–1,600 P, 1,000–2,500 T);
-JS Worker alone (3/9/3 for hostile-code guarantee; reject; ordinary trusted
-plumbing would be 150–400 P, 300–700 T). No estimates for implementing a
-new sandbox, arbitrary Node compatibility in Wasm or all OS targets.
+Select the **first bounded I experiment**: one self-contained verified
+Linux x64 Node plugin, in the existing native isolation/containment lane
+on a dedicated disposable worker with no customer data or control-plane
+credentials. Direct guest network is disabled; the sole useful capability
+crosses a narrowly validated Host-mediated request/result channel. No
+arbitrary filesystem access, package install, dynamic dependencies,
+provider credentials, custom native libraries, guest-selected mounts or
+untrusted UI are part of the first contract. The useful operation must
+actually succeed under the restricted profile. A trusted process on the
+same privileged Host is not an acceptable fallback.
+
+Assume hostile guest bytes and hostile messages, including code executed
+during evaluation, malformed results, exhaustion and unauthorized effects.
+Protect the control plane, other tenant/installation data, signing and
+provider credentials, native management interfaces and sibling work.
+The first experiment trusts the pinned native supervisor/runtime/kernel
+and explicitly states that boundary. Ordinary Docker namespaces/cgroups
+are not by themselves a claim against shared-kernel compromise or hardware
+side channels. Do not offer shared-host arbitrary hostile multi-tenant
+execution from this fixture. Before accepting that stronger product
+promise, select an actual stronger isolation runtime or dedicated
+deployment boundary with the relevant owner and qualify it. If the
+required boundary is missing, refuse the unsupported execution profile;
+do not weaken its security guarantee for convenience.
+
+Industry comparison: [Node permissions](https://nodejs.org/api/permissions.html)
+explicitly do not protect against malicious code; use only as optional
+defense-in-depth for trusted code. [Docker security](https://docs.docker.com/engine/security/)
+documents kernel and daemon/configuration attack surfaces. [gVisor's
+security model](https://gvisor.dev/docs/architecture_guide/security/)
+offers an additional userspace-kernel boundary through an OCI runtime,
+but retains OS/hardware/resource-policy and compatibility limitations.
+[Extism manifest](https://extism.org/docs/concepts/manifest/) and
+[Wasmtime ResourceLimiter](https://docs.wasmtime.dev/api/wasmtime/runtime/limits/trait.ResourceLimiter.html)
+are useful alternatives for a genuinely constrained guest ABI. Resource
+limits and capability imports still require explicit Host policy;
+a Wasm memory limit alone does not bound all embedder allocations or
+settle host effects. Transfer these principles rather than creating a
+custom sandbox, new universal runtime or mandatory Wasm conversion.
+
+#### I.2 — minimal verified-byte handoff and enforcement sequence
+
+1. **Inert intake and approval (EF/Host).** Choose the exact supported
+   artifact/loader/target and current trust route from owner-approved
+   inputs, not plugin-supplied registry credentials, config paths or
+   arbitrary network destinations. Reuse verified manifest/source/asset
+   validation and size limits; do not run lifecycle scripts, imports,
+   guest factories or dynamic export discovery on the trusted Host.
+   Installation or signer consent alone gives no execution/effect grant.
+   A changed digest, publisher, requested capability or trust evidence
+   requires the corresponding current owner admission before use.
+2. **Close the real EF transfer gap.** Current verify/evaluate retains
+   verified bytes inside its local capability, and readAsset cannot
+   export the executable. EF owns a narrow reviewed successor for
+   transferring the exact captured executable and closed companion
+   content into an admitted realm (or an existing equivalent immutable
+   content-owner capability if found). Prefer one verified content
+   reference or detached bounded payload plus its immutable facts,
+   acquired/staged by the real custodian. Preserve original verified
+   bytes/digests; do not trust a caller-supplied string, reconstruct
+   bytes from a mutable path, use private imports, or refetch a mutable
+   tag. Independently compare exact target bytes/closure against the
+   trusted admitted identity at the actual loading boundary before guest
+   evaluation. Any failed handoff retains the original staging/custody
+   obligations. Keep ordinary trusted evaluate() and its selected ABI
+   unchanged. Do not expose a broad raw-code execution API or recreate
+   signature validation in LMU. If no supported transfer exists, add
+   only this owner-local EF capability after #70's actual qualification.
+3. **Acquire native custody before loading.** Persist B's original
+   admitted intent and stable native correlation before native
+   acquisition. Use the existing keeper/client/actual execution owner
+   through a closed product profile, not a guest-selected command,
+   arbitrary Docker arguments or new supervisor. A trusted immutable
+   bootstrap and pinned Node/image/loader run in the selected realm.
+   Configure the exact allowed read-only content, non-root identity,
+   capability/privilege restrictions, bounded scratch storage, native
+   CPU/memory/PID/output/elapsed-time limits and isolated transport
+   **before evaluating any guest bytes**. No host secret mounts, daemon
+   socket, writable source directory or inherited ambient credentials.
+   Attest the actual launch profile using trusted owner observations;
+   guest "ready" does not establish containment. Verify containment
+   failure/refusal before any guest evaluation, not afterward.
+4. **Narrow authority crossing (Runtime Security/product receiver).**
+   Host owns the selected capability schema and resolves the exact
+   installed generation/realm, authenticated channel identity, tenant,
+   scope, principal, current grant/fence and operation key. Validate
+   bounded request/result bytes at the receiving boundary; no raw
+   Assembly/Resources objects, function/handle serialization, privileged
+   service locator, generic database/HTTP proxy or caller-supplied grant
+   token. A guest cannot acquire Host authority by naming a tool or
+   reporting a successful effect. Define only the first useful effect
+   and its typed input/result; use current owner APIs and durable effect
+   IDs. Reuse G's actual bounded transport/control lane. H1/H2's exact
+   offered-tool identity still applies where the capability is exposed
+   to an agent. Additional outbound networking, provider access and
+   custom UI are separate profiles; if selected later, reuse the
+   existing authorized gateway/receiver rather than grant guest egress.
+5. **Enforce current permission at actual acceptance.** Implement
+   ADR-0011's revision-bound evidence and finite authenticated leases
+   for independently owned remote revocable decisions, including its
+   scope/audience, monotonic fence, expiry and clock requirements.
+   Recheck at each actual invocation/receiver effect acceptance; a
+   cached successful prepare/verify/check is not permanent authority.
+   For an owner-local mutation, serialize acceptance with the relevant
+   current authorization/fence using the actual owner transaction/CAS.
+   For an external effect, use its qualified receiver admission/lease
+   contract; a check followed by an arbitrarily delayed unguarded
+   dispatch is insufficient. Do not hold a DB lock across guest or
+   remote work. If the actual receiver cannot enforce the promised
+   scope/current authority, omit that capability from I.
+6. **Revoke, drain and reclaim separately.** Ordinary compatible update
+   may retain explicitly permitted old work under current policy.
+   Emergency revocation closes affected new admission and advances the
+   real receiver/host fence; an old generation cannot keep obsolete
+   permission merely because LMU retains it. A remote revoke remains
+   pending-enforcement until the actual host advances its projection;
+   across a host set apply ADR-0011's member/freshness/expiry rules,
+   without an unreachable-member fallback. An already accepted external
+   effect follows its actual cancel/reconciliation contract; revocation
+   cannot undo it or prove no effect. Stop through the actual native
+   owner, separately observe process/descendant/handle disposition and
+   original effect outcome. Keep unresolved debt/asset pins/quota with
+   the owning boundary. Reuse B's durable recovery and G's native stop
+   protocol; no second retirement engine. Rollback to prior bytes
+   obtains fresh current admission/authority, not old grants.
+
+#### I.3 — cost, real acceptance and stop conditions
+
+| Alternative for a named capability and trust profile | R/U/C | Incremental P / T LOC | Disposition |
+| --- | --- | --- | --- |
+| Existing native Linux containment lane on dedicated isolated worker; closed verified Node payload, no guest network and one actual mediated capability | 8/5/8 | 900–2,000 / 1,400–3,000 | First recommended experiment/limited profile, conditional on actual native artifacts and enforcement. No general shared-kernel/multi-tenant hostile assurance. |
+| Stronger OCI isolation (for example gVisor/runsc), actual existing native owner and qualified compatibility | 8/5/8 | 300–800 / 500–1,200 conditional increment **only if** the existing owner supports the selected runtime and policy; native prerequisite excluded | Investigate for a shared-host hostile-code requirement. Not an adopted dependency or proved compatibility; choose dedicated boundary or refuse if unavailable. |
+| Wasm/WIT/Extism-style constrained host imports, existing maintained runtime | 8/5/8 | 700–1,600 / 1,000–2,500 as an alternative I adapter, not added to Node I | Useful for a real narrow ABI without arbitrary Node APIs. Requires actual import, memory/CPU/time, host-call and termination enforcement. No blanket Wasm conversion. |
+| Node permissions, same-process vm/Worker, or ordinary subprocess as sole hostile-code boundary | 3/9/3 | 150–400 / 300–700 for trusted plumbing only | Reject for I; not an equivalent security guarantee. |
+
+Allocate the existing I estimate (900–2,000 P, 1,400–3,000 T, 10–20
+engineer-days) approximately as 150–350 P for the verified content
+handoff, 250–500 P for closed native launch/adapter mapping, 300–650 P
+for actual capability receiver and revocation joins, and 200–500 P for
+custody/recovery/profile wiring. Count G/B's shared implementation once.
+The allocation assumes usable existing native enforcement and actual
+owner authorization ports, not building keeper/init, a new OCI runtime,
+credential gateway or product-wide security subsystem. Their actual
+missing artifacts/contracts are explicit prerequisites; re-estimate
+before committing to native-dependent code. Until then inert intake,
+closed DTO/owner contract and fixture design can progress independently.
+The fixture must never become a production fallback.
+
+Use one real signed harmless plugin, one permitted useful capability and
+synthetic disposable data on the exact admitted Linux tuple. Reuse EF's
+existing tamper/closed-manifest and B/G's original custody tests. Add only
+the native enforcement joins that were not already established:
+
+- Exact verified transfer and execution placement: altered executable or
+  companion content is rejected before evaluation; a harmless guest
+  evaluation marker can occur only in the admitted realm. A refused
+  launch/authority does not execute guest code on either side.
+- Actual isolation and receiver: permitted effect succeeds; forbidden
+  filesystem/network/privileged receiver access, wrong tenant, stale
+  incarnation, unauthorized capability and malformed/oversize requests
+  cannot affect synthetic protected data. Observe independent
+  Host/receiver/native evidence, not the guest's error text. Preserve
+  the qualified immutable no-network profile; don't run unnecessary
+  live provider calls or use real secrets.
+- Revoke race and native exhaustion: admit one bounded old operation,
+  advance actual receiver authority, refuse newly attempted stale
+  effects, preserve any already accepted unresolved outcome, and
+  demonstrate bounded native resource/stop behavior and unrelated
+  useful work. A timed-out/non-cooperative guest cannot create a false
+  release or reuse its charged slot. Use harmless disposable limits
+  and actual exact-owner process/descendant observations.
+- Reuse F/B's lost receipt and restart case with real isolated custody:
+  unknown outcome is reconciled by its original ID; retirement/uninstall
+  preserves actual retained bytes and user state until the owner allows
+  disposal. No duplicate effect, new authority or cross-tenant access
+  after restart.
+
+Round 5 executed a finite abstract receiver/custody discriminator with
+six events: precheck, revoke, actual acceptance, stop observed, effect
+settled and release. Among 40 orders satisfying precheck-before-accept,
+revoke-before-stop/release and accept-before-settlement, the variant
+trusting a cached check and reclaiming on revocation alone had 33 unsafe
+orders (12 stale acceptances and 30 premature releases; overlap).
+Serializing current receiver acceptance with the revoke and retaining
+custody until stop and settlement yielded 0 in this abstract model.
+It assumes one owner, no real storage, process, remote lease, clock,
+provider or liveness proof. The result is a design counterexample to
+cached checks and revoke-as-release, not a security certification or
+native E2E. Use the actual receiver/native interleaving above, not a
+new model harness.
+
+No claim of untrusted support until the selected real boundary, exact
+native tuple and receiver denial/stop evidence pass. Record remaining
+shared-host/kernel, hardware, platform and remote-effect limitations.
+If the existing native lane cannot supply the chosen mechanism, report
+the specific owner prerequisite and alternatives; do not imitate it
+with ordinary trusted G, an in-process EF import or a second supervisor.
 
 ### J — usable native plugin management surface
 
@@ -1490,7 +1654,7 @@ Proposed review lenses (not completed work and not a fixed artificial checklist)
 2. Durable state, authority, crash boundaries and idempotency (completed in v2).
 3. Lifetime, streams, recycling, concurrent ownership and old/new bindings (completed in v3).
 4. Agent handoff, offered-tool contracts and real provider limitations (completed in v4).
-5. Trust, artifact/receiver boundaries, native containment and revocation.
+5. Trust, artifact/receiver boundaries, native containment and revocation (completed in v5).
 6. Authoring/UX, proportional tests and comparative benchmarks.
 7. Integrated scope/estimate/schedule, counterexamples, owner routes and
    release readiness; reconcile all prior decisions and remove duplication.
@@ -1502,7 +1666,8 @@ Proposed review lenses (not completed work and not a fixed artificial checklist)
 | v2 | Completed, 2/7 | Reviewed actual LMU synchronous admission, preparation and original authority receipt laws, EF ADR-0011, Orchestrator ADR-0095 and Runtime S2. Fixed intent ordering before startUpdate, specified owner-scoped durable facts, visibility barrier, recovery/revocation and exact attempt/physical custody, compared durable alternatives and executed the bounded abstract visibility discriminator. B estimate retained; no native E2E or new public contract claimed. Owner extended the overall goal to actual end-to-end implementation after round 7. |
 | v3 | Completed, 3/7 | Reviewed actual LMU GenerationOwner, invocation/cleanup contracts, GM Resources, EF data-URL evaluation and Runtime native-custody boundaries. Selected scoped stream consumption reusing the admitted Promise before any escaped-handle API; specified blocked-pull cancellation, exact finalization/debt, separate evaluation/asset/work/history budgets, bounded coordinator renewal, realm overlap and transport/stop ownership. Executed two exploratory Node 22 language/loader probes. D/E/G estimates retained; no supported-target runtime/production qualification or API adoption claimed. |
 | v4 | Completed, 4/7 | Audited exact native Codex/Claude/OpenCode evidence and current Runtime provider source, Run/Context OD-033/028 and ADR-0116; compared documented explicit Responses model-step tool calls and Temporal message/activity semantics. Separated management yield from user Stop, durable claim from actual provider acceptance, exact offered-tool binding from latest-name lookup, and same logical turn from opaque native-session migration. Recommended a concrete H1 candidate and a qualified Host-controlled H2 experiment, exposed missing-loop contingency instead of hiding it in adapter LOC, and ran an abstract 1,260-order stop/duplicate-wake discriminator. No new provider or production runtime qualification claimed. |
-| v5–v7 | Await actual new owner turns | Record real changes and dispositions only after each respective round. |
+| v5 | Completed, 5/7 | Audited current EF #70 verified artifact/evaluate source, accepted ADR-0011, Runtime's scoped Linux/container/gateway and native keeper ownership, and official Node/Docker/gVisor/Wasmtime/Extism references. Found the actual cross-realm verified-byte handoff gap and distinguished trusted G from I, closed initial no-network capability scope, current receiver enforcement and physical/effect reclaim, stronger shared-host alternatives and native prerequisite. Executed a 40-order abstract revoke/accept/reclaim discriminator. I estimate retained conditionally; no new native release, security certification, public API or production E2E claimed. |
+| v6–v7 | Await actual new owner turns | Record real changes and dispositions only after each respective round. |
 
 ### Implementation continuation and completion ledger
 
@@ -1527,7 +1692,7 @@ The plan is not a release gate or permission to weaken existing protections.
 
 | Completion phase | Current state | Required result |
 | --- | --- | --- |
-| Planning review v1–v7 | 4/7 | Seven substantive owner-message rounds, accepted applicable design choices, reviewed plan and published navigation |
+| Planning review v1–v7 | 5/7 | Seven substantive owner-message rounds, accepted applicable design choices, reviewed plan and published navigation |
 | Shared foundation A–F | Not delivered by this planning PR | Actual selected installed journey and qualified lifetime/durable/native owner contracts |
 | Five follow-ups G, H1, H2, I, J | Not delivered by this planning PR | Each selected profile implemented and exercised through its actual owner/native/product E2E, including supported failures |
 | Runtime C0–C3 and applicable product adoption | Not delivered by this planning PR | Actual scoped capacity, control, recovery and relevant integration proof; no automatic larger fleet claim |
