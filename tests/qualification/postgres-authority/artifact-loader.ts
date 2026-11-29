@@ -22,6 +22,9 @@ function cost(facts: VerifiedArtifactFacts): Pick<LoaderLimits, "sourceBytes" | 
   // header/UUID overhead is bounded separately by evaluation count, not included.
   return { sourceBytes, encodedSourceBytes: 4 * Math.ceil(sourceBytes / 3), assetBytes };
 }
+function evaluationCost(facts: VerifiedArtifactFacts): Pick<LoaderLimits, "evaluations" | "sourceBytes" | "encodedSourceBytes" | "assetBytes"> {
+  return { evaluations: 1, ...cost(facts) };
+}
 
 /** One serving Host owns this account; failed evaluation or child retirement never refunds it. */
 export function createFiniteArtifactLoader(input: LoaderLimits = defaultLoaderLimits) {
@@ -49,7 +52,7 @@ export function createFiniteArtifactLoader(input: LoaderLimits = defaultLoaderLi
       const assets = facts.files.filter(file => file.kind === "asset");
       // A child is a placement of the same finite evaluation, not a fresh
       // loader account. Charge the detached transfer before copying any bytes.
-      if (!authorize() || !reserve({ evaluations: 1, ...cost(facts), assetCopies: assets.length,
+      if (!authorize() || !reserve({ ...evaluationCost(facts), assetCopies: assets.length,
         assetCopyBytes: assets.reduce((sum, file) => sum + file.size, 0) })) {
         throw new ArtifactError("artifact.denied", "Host cohort evaluation/transfer budget exhausted");
       }
@@ -60,7 +63,7 @@ export function createFiniteArtifactLoader(input: LoaderLimits = defaultLoaderLi
     evaluate: async <Value>(verified: VerifiedNodeArtifact, binding: ArtifactBinding<Value>) => {
       const facts = verified.facts;
       const originalAuthorize = binding.authorize;
-      const request = { evaluations: 1, ...cost(facts) };
+      const request = evaluationCost(facts);
       let charged = false;
       const authorize = (current: VerifiedArtifactFacts): boolean => {
         // Every callback observes current authority, including the post-import

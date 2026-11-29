@@ -1,0 +1,26 @@
+{
+  "inputs": {
+    "tests/module/ef-consumer.ts": "a05d7c2770cd406f78144ae5a333f557f04ab4ecce12b52a9c995c2acbaa7b84",
+    "tests/module/ef-contract.ts": "4d90ec11992fcb5b66e809ba1b2eff765e3bfdd191149eae99deeb19472a23fc",
+    "tests/module/ef-document.ts": "3b8e2737adcea68daa12b3562ba1f482f92c7279b6f418e5be298234ecfcaa13",
+    "tests/module/ef-e2e.test.ts": "3dbff0b81fb65159da7d895da40c1abaffb13a145a04adb5c844f5bb0c991373",
+    "tests/module/ef-host.ts": "42e691bd59ff4c34f9778e2d4792796a457f1220dcf934fa0aa3b877b4283256",
+    "tests/module/ef-loader-cases.ts": "c4f31d092ec040359e5967d90613f4fa96bfd08ed006db2f761a6d3153dbdc79",
+    "tests/module/ef-package-fixture.ts": "eaed8e03ef9f794b2720808a03655e0489a88a8e64e84c2da7c6608bb91619e6",
+    "tests/module/ef-registry.ts": "523b3ca61fef29861fe1363f138faf1be2f0c6654d51d9c8406540fa8e988d99",
+    "tests/module/generation-composition.ts": "f524da70976e190480ad6edc6d647d11d8925257d48eabdb50bb002e25390e9d",
+    "tests/module/host-contract.ts": "a2be9911f71d9e42eb93a8d4981dda541d865bed12a28ca942fc1440953daca6",
+    "tests/module/native-node-authority.ts": "a0d263ddea2d63bb8e037f8104cda5e4e919485749ec2557e9b1a5b7e80e5982",
+    "tests/qualification/portable-document/consumer/author-document.ts": "840f5405415e350880cd56300645c241c325c987ec24542ccee4807a456e11ca",
+    "tests/qualification/postgres-authority/artifact-generation.ts": "66fd01b269dc365db423817038342908b5b5a357dcaa59a451c76b936f2327f7",
+    "tests/qualification/postgres-authority/artifact-loader.ts": "fd4ecb94535e1ef332f0d9a255504eb0709dd6d8ee28a22b8e74a52f95cc22c9"
+  },
+  "report": {
+    "diagnostics": [],
+    "number_of_files": 14,
+    "number_of_rules": 200,
+    "threads_count": 1,
+    "start_time": 0.6990923
+  },
+  "configSha256": "83d153765c56a7bee0f8b0d38a47a77c5804bf0629f4e582fc67eb96e934b083"
+}

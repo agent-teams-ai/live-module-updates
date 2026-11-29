@@ -1,0 +1,90 @@
+2026-11-29T12:58:15.3328461Z ✖ failing tests:
+2026-11-29T12:58:15.3328634Z 
+2026-11-29T12:58:15.3328865Z test at scripts/check-feature-module.test.ts:135:7
+2026-11-29T12:58:15.3329614Z ✖ Foundation enforces the ordinary runtime, optional testing and external package boundaries (1140.045232ms)
+2026-11-29T12:58:15.3330115Z   AssertionError [ERR_ASSERTION]: {
+2026-11-29T12:58:15.3330386Z     "reportSchemaVersion": 1,
+2026-11-29T12:58:15.3330663Z     "foundationVersion": "4.0.3",
+2026-11-29T12:58:15.3330902Z     "coverage": "selected",
+2026-11-29T12:58:15.3331157Z     "outcome": "invalid-input",
+2026-11-29T12:58:15.3331399Z     "summary": {
+2026-11-29T12:58:15.3331606Z       "errors": 0,
+2026-11-29T12:58:15.3331797Z       "warnings": 0,
+2026-11-29T12:58:15.3331991Z       "infos": 0
+2026-11-29T12:58:15.3332169Z     },
+2026-11-29T12:58:15.3332355Z     "capabilities": [
+2026-11-29T12:58:15.3332560Z       {
+2026-11-29T12:58:15.3332860Z         "capabilityId": "architecture.source-dependencies",
+2026-11-29T12:58:15.3333275Z         "capabilityConfigSchemaVersion": 3,
+2026-11-29T12:58:15.3333577Z         "outcome": "invalid-input",
+2026-11-29T12:58:15.3333826Z         "summary": {
+2026-11-29T12:58:15.3334042Z           "errors": 0,
+2026-11-29T12:58:15.3334272Z           "warnings": 0,
+2026-11-29T12:58:15.3334814Z           "infos": 0
+2026-11-29T12:58:15.3335029Z         },
+2026-11-29T12:58:15.3335234Z         "diagnostics": [],
+2026-11-29T12:58:15.3335474Z         "problem": {
+2026-11-29T12:58:15.3335742Z           "code": "SOURCE_DIRECTORY_UNAVAILABLE",
+2026-11-29T12:58:15.3336554Z           "message": "Required schema v2 source path is unavailable: tests/qualification/composed-document/src/features/document-runtime/application/ports/document-stream.",
+2026-11-29T12:58:15.3337498Z           "phase": "source-workspace-topology",
+2026-11-29T12:58:15.3337816Z           "retryable": false
+2026-11-29T12:58:15.3338049Z         }
+2026-11-29T12:58:15.3338231Z       }
+2026-11-29T12:58:15.3338417Z     ]
+2026-11-29T12:58:15.3338608Z   }
+2026-11-29T12:58:15.3338803Z   
+2026-11-29T12:58:15.3338984Z   
+2026-11-29T12:58:15.3339162Z   2 !== 0
+2026-11-29T12:58:15.3339350Z   
+2026-11-29T12:58:15.3339865Z       at file:///home/runner/work/live-module-updates/live-module-updates/scripts/check-feature-module.test.ts:162:12
+2026-11-29T12:58:15.3340779Z       at async fixture (file:///home/runner/work/live-module-updates/live-module-updates/scripts/check-feature-module.test.ts:63:5)
+2026-11-29T12:58:15.3341851Z       at async TestContext.<anonymous> (file:///home/runner/work/live-module-updates/live-module-updates/scripts/check-feature-module.test.ts:136:3)
+2026-11-29T12:58:15.3342542Z       at async Test.run (node:internal/test_runner/test:1409:7)
+2026-11-29T12:58:15.3342982Z       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+2026-11-29T12:58:15.3343771Z       at async file:///home/runner/work/live-module-updates/live-module-updates/scripts/check-feature-module.test.ts:135:1 {
+2026-11-29T12:58:15.3344319Z     generatedMessage: false,
+2026-11-29T12:58:15.3344571Z     code: 'ERR_ASSERTION',
+2026-11-29T12:58:15.3344788Z     actual: 2,
+2026-11-29T12:58:15.3345029Z     expected: 0,
+2026-11-29T12:58:15.3345268Z     operator: 'strictEqual',
+2026-11-29T12:58:15.3345498Z     diff: 'simple'
+2026-11-29T12:58:15.3345692Z   }
+2026-11-29T12:58:15.3345788Z 
+2026-11-29T12:58:15.3345952Z test at tests/module/ef-e2e.test.ts:131:19
+2026-11-29T12:58:15.3346445Z ✖ omitted-evaluation-debit (2.56691ms)
+2026-11-29T12:58:15.3347081Z   AssertionError [ERR_ASSERTION]: one exact emitted Host defect site
+2026-11-29T12:58:15.3347385Z   
+2026-11-29T12:58:15.3347551Z   3 !== 2
+2026-11-29T12:58:15.3347720Z   
+2026-11-29T12:58:15.3348296Z       at rejectLoaderControl (file:///home/runner/work/live-module-updates/live-module-updates/tests/module/ef-e2e.test.ts:44:10)
+2026-11-29T12:58:15.3349151Z       at async TestContext.<anonymous> (file:///home/runner/work/live-module-updates/live-module-updates/tests/module/ef-e2e.test.ts:131:66)
+2026-11-29T12:58:15.3350042Z       at async Test.run (node:internal/test_runner/test:1409:7)
+2026-11-29T12:58:15.3350687Z       at async TestContext.<anonymous> (file:///home/runner/work/live-module-updates/live-module-updates/tests/module/ef-e2e.test.ts:131:5)
+2026-11-29T12:58:15.3351294Z       at async Test.run (node:internal/test_runner/test:1409:7)
+2026-11-29T12:58:15.3351765Z       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+2026-11-29T12:58:15.3352409Z       at async file:///home/runner/work/live-module-updates/live-module-updates/tests/module/ef-e2e.test.ts:87:1 {
+2026-11-29T12:58:15.3352879Z     generatedMessage: false,
+2026-11-29T12:58:15.3353118Z     code: 'ERR_ASSERTION',
+2026-11-29T12:58:15.3353415Z     actual: 3,
+2026-11-29T12:58:15.3353599Z     expected: 2,
+2026-11-29T12:58:15.3353850Z     operator: 'strictEqual',
+2026-11-29T12:58:15.3354245Z     diff: 'simple'
+2026-11-29T12:58:15.3354433Z   }
+2026-11-29T12:58:15.3354543Z 
+2026-11-29T12:58:15.3354691Z test at tests/module/ef-e2e.test.ts:87:7
+2026-11-29T12:58:15.3355370Z ✖ qualified EF bytes become one useful installed LMU generation in a native Node Host (16770.743184ms)
+2026-11-29T12:58:15.3356068Z   AssertionError [ERR_ASSERTION]: both installed Host defects must reach their native execution oracle
+2026-11-29T12:58:15.3356609Z   
+2026-11-29T12:58:15.3356781Z   1 !== 2
+2026-11-29T12:58:15.3357160Z   
+2026-11-29T12:58:15.3357678Z       at TestContext.<anonymous> (file:///home/runner/work/live-module-updates/live-module-updates/tests/module/ef-e2e.test.ts:133:10)
+2026-11-29T12:58:15.3358318Z       at async Test.run (node:internal/test_runner/test:1409:7)
+2026-11-29T12:58:15.3358782Z       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+2026-11-29T12:58:15.3359410Z       at async file:///home/runner/work/live-module-updates/live-module-updates/tests/module/ef-e2e.test.ts:87:1 {
+2026-11-29T12:58:15.3359877Z     generatedMessage: false,
+2026-11-29T12:58:15.3360111Z     code: 'ERR_ASSERTION',
+2026-11-29T12:58:15.3362368Z     actual: 1,
+2026-11-29T12:58:15.3362551Z     expected: 2,
+2026-11-29T12:58:15.3362754Z     operator: 'strictEqual',
+2026-11-29T12:58:15.3362973Z     diff: 'simple'
+2026-11-29T12:58:15.3363167Z   }

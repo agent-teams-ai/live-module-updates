@@ -1,0 +1,980 @@
+{
+  "source": "local-unpublished",
+  "node": "v24.22.3",
+  "compiler": "7.0.2",
+  "producerInputs": {
+    "schemaVersion": 1,
+    "producer": {
+      "repository": "agent-teams-ai/extension-foundation",
+      "sourceSha": "a57167cd5ec067ad8f7c6379ba15937ef25fe698",
+      "sourceTree": "1b86c627a6429893bbb96420ca385376b03e1597",
+      "workflow": ".github/workflows/package-conformance.yml",
+      "workflowBlobSha": "82ada605aac8d54d6276441b828d915f349c9d6d",
+      "runId": "46261229994",
+      "runAttempt": 1,
+      "jobId": "141341162176",
+      "proofStep": "Artifact conformance proof",
+      "proofStepNumber": 18,
+      "artifactId": "15309903411",
+      "artifactDigest": "sha256:485edc6fcc6adc25ea5cd243ce1b789ffeb7c2227218fea99b8505644d7faf66",
+      "collectorJobId": "141341599524",
+      "collectedEvidence": {
+        "evidence_reference": "https://api.github.com/repos/agent-teams-ai/extension-foundation/actions/jobs/141341162176/steps/18/logs#sha256=5f833735f51bcc8df5d6e470243f1422f3053d6c93ce1756fd770cb22e5a7dae",
+        "source_revision": "a57167cd5ec067ad8f7c6379ba15937ef25fe698",
+        "proof": {
+          "schemaVersion": 1,
+          "packageId": "extension.node-artifact",
+          "repositoryId": 1333298097,
+          "sourceRevision": "a57167cd5ec067ad8f7c6379ba15937ef25fe698",
+          "runId": 46261229994,
+          "runAttempt": 1,
+          "consumerId": "qualification.signed-artifact-host",
+          "implementationId": "extension.node-artifact.verified-artifact",
+          "conformanceVersion": "0.1.0",
+          "conformanceSha256": "sha256:455b17ab9c557024ecff921a0b8b9e3cface6eb3ca661e30e7bba21aaf3f87b6",
+          "sourceInputsSha256": "sha256:bad71b7d47b26eff4e714bc32db6465758b3bb2d714a79b10c3a91dea14dd8e1",
+          "artifactName": "extension-foundation-node-artifact-0.0.0.tgz",
+          "artifactSha256": "sha256:9f86a7464506a5532f5d9df7f54a58339f6d2b98d3bb264fe86c51f44cd70ab9"
+        }
+      }
+    },
+    "archives": [
+      {
+        "name": "@extension-foundation/core",
+        "version": "0.0.0",
+        "file": "c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz",
+        "sha256": "69e28e28eb7e134598903cbc09edd637599f69a4681581b2e93d4af388ef6802",
+        "integrity": "sha512-eBkOdLYWdxTHLUZVq+dIgXuhffnD8maMQkx+U/xX6D12Vv+4lpKyULt+PnedwnZgg39T5ZUyB0wsJ23DOtlX9g=="
+      },
+      {
+        "name": "@extension-foundation/node-artifact",
+        "version": "0.0.0",
+        "file": "a57167cd5ec067ad8f7c6379ba15937ef25fe698/extension-foundation-node-artifact-0.0.0.tgz",
+        "sha256": "9f86a7464506a5532f5d9df7f54a58339f6d2b98d3bb264fe86c51f44cd70ab9",
+        "integrity": "sha512-xtxyslaiqDp7GmItakG8sphxQmOfpqigGc24C9jJqJvoJXIf5nX+uLE6OsU2s6wIdUwNAKhWKmxb2C23On0jCQ=="
+      },
+      {
+        "name": "es-module-lexer",
+        "version": "3.0.5",
+        "file": "c0a8f2733b54323e2f85322b86167491a169af1d/es-module-lexer-3.0.5.tgz",
+        "sha256": "a445e4f01c03194fc6957f7d83d05fb091f86534bebdf0aea3799866048e212e",
+        "integrity": "sha512-RNq2lKJw53c7z9QRHeiKeA6Ez0oikOqiBGdmxQhKDxEiOX1g5QJR4IoFVwicn8uCZcRWNrXC3NZaJihgK7aEbg=="
+      }
+    ],
+    "admission": {
+      "claim": "qualified producer conformance input for a provisional development-only G native preparation campaign",
+      "onlinePackageAdmission": "not inferred from this receipt",
+      "observation": "The original source-preparation push completed its existing package-conformance and collect-evidence jobs on this exact source and intentionally skipped package-admission. EF #70 acceptance, managed admission, full repository gates and accepted dependent integration remain separate.",
+      "acceptancePrerequisite": "The captured-content successor still requires source reconciliation and fresh qualification after actual EF #70 acceptance before accepted publication or dependent integration."
+    },
+    "delivery": {
+      "kind": "immutable-https-mirror-of-qualified-test-archive",
+      "repository": "agent-teams-ai/live-module-updates",
+      "retentionCommit": "aa2cf77ca3cebbf9f26ca0f9930d4008eed357a0",
+      "developmentDependencyUrl": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/aa2cf77ca3cebbf9f26ca0f9930d4008eed357a0/tests/module/fixtures/ef/a57167cd5ec067ad8f7c6379ba15937ef25fe698/extension-foundation-node-artifact-0.0.0.tgz",
+      "history": "This source-preparation branch retains the unchanged producer-tested archive. Preserve the retention commit in any later accepted integration history through ordinary merge. The mirror is not an npm release, online package-admission receipt or accepted dependent-adoption verdict."
+    },
+    "coreConformance": {
+      "proofStep": "Core conformance proof",
+      "proofStepNumber": 17,
+      "evidence_reference": "https://api.github.com/repos/agent-teams-ai/extension-foundation/actions/jobs/141341162176/steps/17/logs#sha256=ed975b7a7041cee76a824eeb6571e4901865c8e3cb8cc0e7c479ce02a799ef45",
+      "proof": {
+        "schemaVersion": 1,
+        "packageId": "extension.core",
+        "repositoryId": 1333298097,
+        "sourceRevision": "a57167cd5ec067ad8f7c6379ba15937ef25fe698",
+        "runId": 46261229994,
+        "runAttempt": 1,
+        "consumerId": "qualification.headline-and-quota",
+        "implementationId": "extension.core.contributions",
+        "conformanceVersion": "0.1.0",
+        "conformanceSha256": "sha256:18064d33a88ca73973bf58851f6a51b76a602a930128f06b7c2a5b5705bf473b",
+        "sourceInputsSha256": "sha256:bad71b7d47b26eff4e714bc32db6465758b3bb2d714a79b10c3a91dea14dd8e1",
+        "artifactName": "extension-foundation-core-0.0.0.tgz",
+        "artifactSha256": "sha256:69e28e28eb7e134598903cbc09edd637599f69a4681581b2e93d4af388ef6802"
+      }
+    },
+    "coreDelivery": {
+      "kind": "immutable-https-mirror-of-qualified-test-archive",
+      "repository": "agent-teams-ai/live-module-updates",
+      "retentionCommit": "736f6aa2124f824e411f5a412bef214ce579eff9",
+      "developmentDependencyUrl": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz",
+      "history": "The normally merged retention preserves the original producer bytes and proof; it is not an npm release or online package-admission verdict."
+    }
+  },
+  "producerInputsSha256": "2b92ff9e49ddcda62674165c6c18c92c7cbd238e901b870cbb3e4e131b5d264a",
+  "archives": {
+    "live-module-updates": {
+      "version": "0.1.0",
+      "sha256": "a6c2cc18be6bd972bb9aca9d1a4bcc58d75a4ac26c7839f2c5d928e802643b61",
+      "integrity": "sha512-Ahot5+mkPm7kmxcHpoTzpDGuyx9dJ7gsmGRiROS9SKcJUVm6XIkB8Wcwx1Ef6/1ss37KPztj2k5nMKqrTOeifQ=="
+    },
+    "@extension-foundation/core": {
+      "version": "0.0.0",
+      "sha256": "69e28e28eb7e134598903cbc09edd637599f69a4681581b2e93d4af388ef6802",
+      "integrity": "sha512-eBkOdLYWdxTHLUZVq+dIgXuhffnD8maMQkx+U/xX6D12Vv+4lpKyULt+PnedwnZgg39T5ZUyB0wsJ23DOtlX9g=="
+    },
+    "@extension-foundation/node-artifact": {
+      "version": "0.0.0",
+      "sha256": "9f86a7464506a5532f5d9df7f54a58339f6d2b98d3bb264fe86c51f44cd70ab9",
+      "integrity": "sha512-xtxyslaiqDp7GmItakG8sphxQmOfpqigGc24C9jJqJvoJXIf5nX+uLE6OsU2s6wIdUwNAKhWKmxb2C23On0jCQ=="
+    },
+    "es-module-lexer": {
+      "version": "3.0.5",
+      "sha256": "a445e4f01c03194fc6957f7d83d05fb091f86534bebdf0aea3799866048e212e",
+      "integrity": "sha512-RNq2lKJw53c7z9QRHeiKeA6Ez0oikOqiBGdmxQhKDxEiOX1g5QJR4IoFVwicn8uCZcRWNrXC3NZaJihgK7aEbg=="
+    },
+    "@get-modular/core": {
+      "version": "0.8.0",
+      "sha256": "532bba3d1f092f7f4777f881a23135ec6ccbcc9ff6f4553c027cfaf8e730f098",
+      "integrity": "sha512-aBbkiFzsjBiLzhh0o6R6KDdCJwOkb/FPbv4gJtu15CXdcWNs+mj8nX2qMIonmK+2QnuqE0GVoh5M4QFeOP3Www=="
+    },
+    "@get-modular/assembly": {
+      "version": "0.8.0",
+      "sha256": "af2772ae67bbef08f9f857a11aa70e6c01d861a1b96e0c287ea69d000925c330",
+      "integrity": "sha512-63Z6UKtcNsE28wfxVwjkVYiRK7uzudyO7kcMFJUy1zdkpVgMzmBREwszyPAjVj35wOjuRNXEkanTU7pUEmfBTw=="
+    },
+    "@get-modular/resources": {
+      "version": "0.2.2",
+      "sha256": "1752fe321b8f816933ad0bdd07d8b27511449e9fa98d88a318378a45dc227381",
+      "integrity": "sha512-jzlxsuZRak8C25oSO7DFIDPiFMnDKT1dcgfONUmvFWIP4pyqiJj9wQRnvYJtJ+SbDwYm7M8n9SWFCjrIjWvfAA=="
+    },
+    "@get-modular/conformance": {
+      "version": "0.5.2",
+      "sha256": "4f2e5c9c86b344d9e586ba2fdf414c3ba7eb20c77fd7a2148a6a428dcffcd5b7",
+      "integrity": "sha512-DNjsSiGPoVL5WiaeQ7/tLTQjkhmMIPxy2Wul+Q3YyqRu3saPbwpdz0Zhufsl+BgZjsx4mmR8NupasMBWUl7qKw=="
+    }
+  },
+  "rootLockSha256": "d903418073e2bd01fce025c85b0b4cb79a0a663a658e64b55d05bc6ab8f8ae0f",
+  "consumerLockSha256": "ecd051430b54346901fc36b2a16750400639e5c19ca1d7c014f5c3c646b999cc",
+  "consumers": {
+    "artifact-loader.js": "e5c1acf45f975c5a9d8b3f419aec97919a11bd8400b86cce026a64a92ad5bcf1",
+    "ef-consumer.js": "56b5a76299debaee9a1ecbb5d927363fd883b80adb32caed957f27de2c20a39c",
+    "ef-contract.js": "b5b41681c8f085cd8330c580dd167fd8a2524e8e913149db7ca38fbc01e41936",
+    "ef-document.js": "e50d4f3c33e2474549e79fb7df59c231e93fd317b1fc3faaea7938900d3e91fd",
+    "ef-host.js": "8a986e3b324961cb6598a483e94839abe19b66e9896809853e337d9dc811d8e9",
+    "ef-loader-cases.js": "212d28e21c67ed3823656b40879f9edaf1d37cbd5ebddc866a2d84d08769f804",
+    "generation-composition.js": "e9a167658b99136d8bb9c22bd7681323fcac2a43f4593edbf6bcc457bfe231dc",
+    "host-contract.js": "e19c5173699e7eabc3383c01c92f09dddb9fac3a3d28a2cbe354b5fceed1e730",
+    "native-node-authority.js": "687b0aa848b5c0b4ca3a0cecdfc807ad21459fcc4e0143bc37c31f39dfaebd2c"
+  },
+  "profile": "trusted-self-contained-esm/cooperative-operation-v1/linux-x64",
+  "tools": {
+    "oras": {
+      "version": "1.4.0",
+      "digest": "sha256:d1aea546c0f929151358925ff7b9693ea9c5ec9c13881ce13bcc71484a561ecd"
+    },
+    "cosign": {
+      "version": "3.1.6",
+      "digest": "sha256:318a99ade4156a0c4113aa983b46c0a0830fa7896a096c63121ee47b610a94c6"
+    },
+    "registry": {
+      "version": "3.1.2",
+      "digest": "sha256:7f9e0df42bd028efb1a11eb7f92ef494156bf308770303a256d3acdcadb378cd"
+    }
+  },
+  "artifact": {
+    "repository": "127.0.0.1:44015/lmu-document",
+    "digest": "sha256:5eb67fe16505565a6e8a6adae23f6eac00095e32501df920ccee74c1f0107095",
+    "executableSha256": "sha256:e50d4f3c33e2474549e79fb7df59c231e93fd317b1fc3faaea7938900d3e91fd",
+    "signatureSha256": "sha256:36e51d00c25eef016b298643fb8e8b2777949e23fbeebd0ee48ffcb5e6376a21",
+    "publisher": "publisher/lmu-joint-fixture",
+    "publisherKeyDigest": "sha256:b25684ba5aad6a56eb39e766f7e2ed4d1601b3160764eae9db3c6aa23b05b39e",
+    "expected": {
+      "target": "node/linux/x64",
+      "scope": "lmu/document",
+      "contract": "lmu/document-formatter",
+      "revision": 1,
+      "loader": "lmu-document-formatter-v1"
+    }
+  },
+  "rows": [
+    {
+      "name": "signed-overlap",
+      "outcome": "passed",
+      "digest": "sha256:5eb67fe16505565a6e8a6adae23f6eac00095e32501df920ccee74c1f0107095",
+      "evaluationId": "232d83aa-6aa8-4c26-a87f-fbec4afed4b4",
+      "generationId": "B",
+      "evaluations": 1,
+      "formatCalls": 3,
+      "authority": {
+        "domainId": "ef//tmp/lmu-ef-native-host-RjKstI",
+        "head": {
+          "generationId": "B",
+          "revision": "node/head/1"
+        },
+        "basis": "[\"schema/1\",0,0]"
+      },
+      "retiredA": 1,
+      "foreignSurvived": true
+    },
+    {
+      "name": "signed-close-drain",
+      "outcome": "passed",
+      "digest": "sha256:5eb67fe16505565a6e8a6adae23f6eac00095e32501df920ccee74c1f0107095",
+      "evaluationId": "49fb4ffd-17f7-43b4-9f72-cfaa912ab695",
+      "nativeIdentity": {
+        "dev": 39,
+        "ino": 99713
+      },
+      "freshAdmission": {
+        "status": "refused",
+        "reason": "boundary-closed"
+      },
+      "originalCloseComplete": true,
+      "releasedB": 1,
+      "originalSignedCallCompleted": true,
+      "foreignSurvived": true,
+      "preservedDocument": {
+        "revision": 1,
+        "text": "user document retained"
+      }
+    },
+    {
+      "name": "tampered-signature",
+      "outcome": "passed",
+      "refusal": "artifact.signature",
+      "evaluations": 0,
+      "formatCalls": 0,
+      "releasedB": 1
+    },
+    {
+      "name": "revoked-evaluation",
+      "outcome": "passed",
+      "refusal": "artifact.denied",
+      "evaluations": 0,
+      "currentAdmission": "revoked",
+      "authorizationCalls": 1,
+      "releasedB": 1
+    },
+    {
+      "name": "closed-before-evaluation",
+      "outcome": "passed",
+      "refusal": "artifact.denied",
+      "evaluations": 0,
+      "currentAdmission": "closed",
+      "authorizationCalls": 1,
+      "releasedB": 1
+    },
+    {
+      "name": "tampered-bytes",
+      "outcome": "passed",
+      "refusal": "artifact.transport",
+      "evaluations": 0,
+      "formatCalls": 0,
+      "releasedB": 1
+    },
+    {
+      "name": "evaluation-budget",
+      "outcome": "passed",
+      "budget": {
+        "limits": {
+          "evaluations": 2,
+          "sourceBytes": 1048576,
+          "encodedSourceBytes": 2097152,
+          "assetBytes": 1048576,
+          "assetCopies": 8,
+          "assetCopyBytes": 65536
+        },
+        "used": {
+          "evaluations": 2,
+          "sourceBytes": 1156,
+          "encodedSourceBytes": 1544,
+          "assetBytes": 0,
+          "assetCopies": 0,
+          "assetCopyBytes": 0
+        },
+        "refusal": "evaluations"
+      },
+      "evaluations": 2,
+      "authorizationCalls": 5,
+      "verified": {
+        "repository": "127.0.0.1:44015/lmu-document",
+        "digest": "sha256:5eb67fe16505565a6e8a6adae23f6eac00095e32501df920ccee74c1f0107095",
+        "publisher": "publisher/lmu-joint-fixture",
+        "publisherKeyDigest": "sha256:b25684ba5aad6a56eb39e766f7e2ed4d1601b3160764eae9db3c6aa23b05b39e",
+        "target": "node/linux/x64",
+        "scope": "lmu/document",
+        "contract": "lmu/document-formatter",
+        "revision": 1,
+        "loader": "lmu-document-formatter-v1",
+        "entry": "entry.mjs",
+        "files": [
+          {
+            "path": "entry.mjs",
+            "digest": "sha256:e50d4f3c33e2474549e79fb7df59c231e93fd317b1fc3faaea7938900d3e91fd",
+            "size": 578,
+            "kind": "module"
+          }
+        ],
+        "signatureProfile": "cosign-direct-key",
+        "executableProfile": "self-contained-esm-v1"
+      },
+      "assetCopies": [],
+      "canonicalHead": {
+        "generationId": "C",
+        "revision": "node/head/2"
+      },
+      "memory": {
+        "before": {
+          "rss": 49057792,
+          "heapTotal": 18403328,
+          "heapUsed": 11663312,
+          "external": 4415839,
+          "arrayBuffers": 408761
+        },
+        "after": {
+          "rss": 217112576,
+          "heapTotal": 20500480,
+          "heapUsed": 11794712,
+          "external": 183676220,
+          "arrayBuffers": 162765567
+        },
+        "meaning": "Native process observations, no GC or heap-unloading assertion"
+      }
+    },
+    {
+      "name": "source-byte-budget",
+      "outcome": "passed",
+      "budget": {
+        "limits": {
+          "evaluations": 8,
+          "sourceBytes": 577,
+          "encodedSourceBytes": 2097152,
+          "assetBytes": 1048576,
+          "assetCopies": 8,
+          "assetCopyBytes": 65536
+        },
+        "used": {
+          "evaluations": 0,
+          "sourceBytes": 0,
+          "encodedSourceBytes": 0,
+          "assetBytes": 0,
+          "assetCopies": 0,
+          "assetCopyBytes": 0
+        },
+        "refusal": "sourceBytes"
+      },
+      "evaluations": 0,
+      "authorizationCalls": 1,
+      "verified": {
+        "repository": "127.0.0.1:44015/lmu-document",
+        "digest": "sha256:5eb67fe16505565a6e8a6adae23f6eac00095e32501df920ccee74c1f0107095",
+        "publisher": "publisher/lmu-joint-fixture",
+        "publisherKeyDigest": "sha256:b25684ba5aad6a56eb39e766f7e2ed4d1601b3160764eae9db3c6aa23b05b39e",
+        "target": "node/linux/x64",
+        "scope": "lmu/document",
+        "contract": "lmu/document-formatter",
+        "revision": 1,
+        "loader": "lmu-document-formatter-v1",
+        "entry": "entry.mjs",
+        "files": [
+          {
+            "path": "entry.mjs",
+            "digest": "sha256:e50d4f3c33e2474549e79fb7df59c231e93fd317b1fc3faaea7938900d3e91fd",
+            "size": 578,
+            "kind": "module"
+          }
+        ],
+        "signatureProfile": "cosign-direct-key",
+        "executableProfile": "self-contained-esm-v1"
+      },
+      "assetCopies": [],
+      "canonicalHead": {
+        "generationId": "A",
+        "revision": "node/head/0"
+      },
+      "memory": {
+        "before": {
+          "rss": 49594368,
+          "heapTotal": 18665472,
+          "heapUsed": 11706768,
+          "external": 4415839,
+          "arrayBuffers": 408761
+        },
+        "after": {
+          "rss": 216842240,
+          "heapTotal": 20238336,
+          "heapUsed": 11292512,
+          "external": 183579210,
+          "arrayBuffers": 162700029
+        },
+        "meaning": "Native process observations, no GC or heap-unloading assertion"
+      }
+    },
+    {
+      "name": "encoded-byte-budget",
+      "outcome": "passed",
+      "budget": {
+        "limits": {
+          "evaluations": 8,
+          "sourceBytes": 1048576,
+          "encodedSourceBytes": 771,
+          "assetBytes": 1048576,
+          "assetCopies": 8,
+          "assetCopyBytes": 65536
+        },
+        "used": {
+          "evaluations": 0,
+          "sourceBytes": 0,
+          "encodedSourceBytes": 0,
+          "assetBytes": 0,
+          "assetCopies": 0,
+          "assetCopyBytes": 0
+        },
+        "refusal": "encodedSourceBytes"
+      },
+      "evaluations": 0,
+      "authorizationCalls": 1,
+      "verified": {
+        "repository": "127.0.0.1:44015/lmu-document",
+        "digest": "sha256:5eb67fe16505565a6e8a6adae23f6eac00095e32501df920ccee74c1f0107095",
+        "publisher": "publisher/lmu-joint-fixture",
+        "publisherKeyDigest": "sha256:b25684ba5aad6a56eb39e766f7e2ed4d1601b3160764eae9db3c6aa23b05b39e",
+        "target": "node/linux/x64",
+        "scope": "lmu/document",
+        "contract": "lmu/document-formatter",
+        "revision": 1,
+        "loader": "lmu-document-formatter-v1",
+        "entry": "entry.mjs",
+        "files": [
+          {
+            "path": "entry.mjs",
+            "digest": "sha256:e50d4f3c33e2474549e79fb7df59c231e93fd317b1fc3faaea7938900d3e91fd",
+            "size": 578,
+            "kind": "module"
+          }
+        ],
+        "signatureProfile": "cosign-direct-key",
+        "executableProfile": "self-contained-esm-v1"
+      },
+      "assetCopies": [],
+      "canonicalHead": {
+        "generationId": "A",
+        "revision": "node/head/0"
+      },
+      "memory": {
+        "before": {
+          "rss": 49737728,
+          "heapTotal": 18665472,
+          "heapUsed": 11645000,
+          "external": 4415839,
+          "arrayBuffers": 408761
+        },
+        "after": {
+          "rss": 216985600,
+          "heapTotal": 20238336,
+          "heapUsed": 11303520,
+          "external": 183579210,
+          "arrayBuffers": 162700029
+        },
+        "meaning": "Native process observations, no GC or heap-unloading assertion"
+      }
+    },
+    {
+      "name": "failed-import-budget",
+      "outcome": "passed",
+      "budget": {
+        "limits": {
+          "evaluations": 1,
+          "sourceBytes": 1048576,
+          "encodedSourceBytes": 2097152,
+          "assetBytes": 1048576,
+          "assetCopies": 8,
+          "assetCopyBytes": 65536
+        },
+        "used": {
+          "evaluations": 1,
+          "sourceBytes": 623,
+          "encodedSourceBytes": 832,
+          "assetBytes": 0,
+          "assetCopies": 0,
+          "assetCopyBytes": 0
+        },
+        "refusal": "evaluations"
+      },
+      "evaluations": 1,
+      "authorizationCalls": 2,
+      "verified": {
+        "repository": "127.0.0.1:44015/lmu-document",
+        "digest": "sha256:378bb23b008870939f8da6fa502ccb2e794612fb74585d2c2fa6e7311b2f609a",
+        "publisher": "publisher/lmu-joint-fixture",
+        "publisherKeyDigest": "sha256:b25684ba5aad6a56eb39e766f7e2ed4d1601b3160764eae9db3c6aa23b05b39e",
+        "target": "node/linux/x64",
+        "scope": "lmu/document",
+        "contract": "lmu/document-formatter",
+        "revision": 1,
+        "loader": "lmu-document-formatter-v1",
+        "entry": "entry.mjs",
+        "files": [
+          {
+            "path": "entry.mjs",
+            "digest": "sha256:68528f7a98f6df46cc46736d784bc17ed346368a1029d50320026eaa27b94d51",
+            "size": 623,
+            "kind": "module"
+          }
+        ],
+        "signatureProfile": "cosign-direct-key",
+        "executableProfile": "self-contained-esm-v1"
+      },
+      "assetCopies": [],
+      "canonicalHead": {
+        "generationId": "A",
+        "revision": "node/head/0"
+      },
+      "memory": {
+        "before": {
+          "rss": 48951296,
+          "heapTotal": 18665472,
+          "heapUsed": 11700488,
+          "external": 4415839,
+          "arrayBuffers": 408761
+        },
+        "after": {
+          "rss": 217120768,
+          "heapTotal": 20500480,
+          "heapUsed": 11563496,
+          "external": 183676932,
+          "arrayBuffers": 162766279
+        },
+        "meaning": "Native process observations, no GC or heap-unloading assertion"
+      }
+    },
+    {
+      "name": "failed-exports-budget",
+      "outcome": "passed",
+      "budget": {
+        "limits": {
+          "evaluations": 1,
+          "sourceBytes": 1048576,
+          "encodedSourceBytes": 2097152,
+          "assetBytes": 1048576,
+          "assetCopies": 8,
+          "assetCopyBytes": 65536
+        },
+        "used": {
+          "evaluations": 1,
+          "sourceBytes": 583,
+          "encodedSourceBytes": 780,
+          "assetBytes": 0,
+          "assetCopies": 0,
+          "assetCopyBytes": 0
+        },
+        "refusal": "evaluations"
+      },
+      "evaluations": 1,
+      "authorizationCalls": 2,
+      "verified": {
+        "repository": "127.0.0.1:44015/lmu-document",
+        "digest": "sha256:f6143b048fde74fa9455c36d840aa1f8e4f89030c3da7f699bcf87a2457c5760",
+        "publisher": "publisher/lmu-joint-fixture",
+        "publisherKeyDigest": "sha256:b25684ba5aad6a56eb39e766f7e2ed4d1601b3160764eae9db3c6aa23b05b39e",
+        "target": "node/linux/x64",
+        "scope": "lmu/document",
+        "contract": "lmu/document-formatter",
+        "revision": 1,
+        "loader": "lmu-document-formatter-v1",
+        "entry": "entry.mjs",
+        "files": [
+          {
+            "path": "entry.mjs",
+            "digest": "sha256:d153da70dcf8abb5bf25f914ecdff56e6ba206d76a7731f2f32ea3a80839b720",
+            "size": 583,
+            "kind": "module"
+          }
+        ],
+        "signatureProfile": "cosign-direct-key",
+        "executableProfile": "self-contained-esm-v1"
+      },
+      "assetCopies": [],
+      "canonicalHead": {
+        "generationId": "A",
+        "revision": "node/head/0"
+      },
+      "memory": {
+        "before": {
+          "rss": 50012160,
+          "heapTotal": 18665472,
+          "heapUsed": 11708616,
+          "external": 4415839,
+          "arrayBuffers": 408761
+        },
+        "after": {
+          "rss": 217534464,
+          "heapTotal": 20238336,
+          "heapUsed": 11566432,
+          "external": 183676812,
+          "arrayBuffers": 162766159
+        },
+        "meaning": "Native process observations, no GC or heap-unloading assertion"
+      }
+    },
+    {
+      "name": "asset-byte-budget",
+      "outcome": "passed",
+      "budget": {
+        "limits": {
+          "evaluations": 8,
+          "sourceBytes": 1048576,
+          "encodedSourceBytes": 2097152,
+          "assetBytes": 11,
+          "assetCopies": 8,
+          "assetCopyBytes": 65536
+        },
+        "used": {
+          "evaluations": 0,
+          "sourceBytes": 0,
+          "encodedSourceBytes": 0,
+          "assetBytes": 0,
+          "assetCopies": 1,
+          "assetCopyBytes": 12
+        },
+        "refusal": "assetBytes"
+      },
+      "evaluations": 0,
+      "authorizationCalls": 1,
+      "verified": {
+        "repository": "127.0.0.1:44015/lmu-document",
+        "digest": "sha256:e468583c98dc4ae0a9f08f45823d614874498dbc42b02876a1e63090b1ba71aa",
+        "publisher": "publisher/lmu-joint-fixture",
+        "publisherKeyDigest": "sha256:b25684ba5aad6a56eb39e766f7e2ed4d1601b3160764eae9db3c6aa23b05b39e",
+        "target": "node/linux/x64",
+        "scope": "lmu/document",
+        "contract": "lmu/document-formatter",
+        "revision": 1,
+        "loader": "lmu-document-formatter-v1",
+        "entry": "entry.mjs",
+        "files": [
+          {
+            "path": "entry.mjs",
+            "digest": "sha256:e50d4f3c33e2474549e79fb7df59c231e93fd317b1fc3faaea7938900d3e91fd",
+            "size": 578,
+            "kind": "module"
+          },
+          {
+            "path": "note.txt",
+            "digest": "sha256:71c933190a8e681209c115334577e42d5fcc37a95705c4b385f68a62083d7eb9",
+            "size": 12,
+            "kind": "asset"
+          }
+        ],
+        "signatureProfile": "cosign-direct-key",
+        "executableProfile": "self-contained-esm-v1"
+      },
+      "assetCopies": [
+        {
+          "generation": "B",
+          "path": "note.txt",
+          "content": "asset β🌿",
+          "bytes": 12
+        }
+      ],
+      "canonicalHead": {
+        "generationId": "A",
+        "revision": "node/head/0"
+      },
+      "memory": {
+        "before": {
+          "rss": 49229824,
+          "heapTotal": 18927616,
+          "heapUsed": 11617624,
+          "external": 4415839,
+          "arrayBuffers": 408761
+        },
+        "after": {
+          "rss": 216477696,
+          "heapTotal": 20500480,
+          "heapUsed": 11599464,
+          "external": 183580206,
+          "arrayBuffers": 162701025
+        },
+        "meaning": "Native process observations, no GC or heap-unloading assertion"
+      }
+    },
+    {
+      "name": "asset-copy-budget",
+      "outcome": "passed",
+      "budget": {
+        "limits": {
+          "evaluations": 1,
+          "sourceBytes": 1048576,
+          "encodedSourceBytes": 2097152,
+          "assetBytes": 1048576,
+          "assetCopies": 8,
+          "assetCopyBytes": 12
+        },
+        "used": {
+          "evaluations": 1,
+          "sourceBytes": 578,
+          "encodedSourceBytes": 772,
+          "assetBytes": 12,
+          "assetCopies": 1,
+          "assetCopyBytes": 12
+        },
+        "refusal": "assetCopyBytes"
+      },
+      "evaluations": 1,
+      "authorizationCalls": 2,
+      "verified": {
+        "repository": "127.0.0.1:44015/lmu-document",
+        "digest": "sha256:e468583c98dc4ae0a9f08f45823d614874498dbc42b02876a1e63090b1ba71aa",
+        "publisher": "publisher/lmu-joint-fixture",
+        "publisherKeyDigest": "sha256:b25684ba5aad6a56eb39e766f7e2ed4d1601b3160764eae9db3c6aa23b05b39e",
+        "target": "node/linux/x64",
+        "scope": "lmu/document",
+        "contract": "lmu/document-formatter",
+        "revision": 1,
+        "loader": "lmu-document-formatter-v1",
+        "entry": "entry.mjs",
+        "files": [
+          {
+            "path": "entry.mjs",
+            "digest": "sha256:e50d4f3c33e2474549e79fb7df59c231e93fd317b1fc3faaea7938900d3e91fd",
+            "size": 578,
+            "kind": "module"
+          },
+          {
+            "path": "note.txt",
+            "digest": "sha256:71c933190a8e681209c115334577e42d5fcc37a95705c4b385f68a62083d7eb9",
+            "size": 12,
+            "kind": "asset"
+          }
+        ],
+        "signatureProfile": "cosign-direct-key",
+        "executableProfile": "self-contained-esm-v1"
+      },
+      "assetCopies": [
+        {
+          "generation": "B",
+          "path": "note.txt",
+          "content": "asset β🌿",
+          "bytes": 12
+        }
+      ],
+      "canonicalHead": {
+        "generationId": "B",
+        "revision": "node/head/1"
+      },
+      "memory": {
+        "before": {
+          "rss": 50262016,
+          "heapTotal": 18403328,
+          "heapUsed": 11683400,
+          "external": 4415839,
+          "arrayBuffers": 408761
+        },
+        "after": {
+          "rss": 217890816,
+          "heapTotal": 20500480,
+          "heapUsed": 11720952,
+          "external": 183677215,
+          "arrayBuffers": 162766562
+        },
+        "meaning": "Native process observations, no GC or heap-unloading assertion"
+      }
+    },
+    {
+      "name": "asset-count-budget",
+      "outcome": "passed",
+      "budget": {
+        "limits": {
+          "evaluations": 8,
+          "sourceBytes": 1048576,
+          "encodedSourceBytes": 2097152,
+          "assetBytes": 1048576,
+          "assetCopies": 1,
+          "assetCopyBytes": 65536
+        },
+        "used": {
+          "evaluations": 1,
+          "sourceBytes": 578,
+          "encodedSourceBytes": 772,
+          "assetBytes": 12,
+          "assetCopies": 1,
+          "assetCopyBytes": 12
+        },
+        "refusal": "assetCopies"
+      },
+      "evaluations": 1,
+      "authorizationCalls": 2,
+      "verified": {
+        "repository": "127.0.0.1:44015/lmu-document",
+        "digest": "sha256:e468583c98dc4ae0a9f08f45823d614874498dbc42b02876a1e63090b1ba71aa",
+        "publisher": "publisher/lmu-joint-fixture",
+        "publisherKeyDigest": "sha256:b25684ba5aad6a56eb39e766f7e2ed4d1601b3160764eae9db3c6aa23b05b39e",
+        "target": "node/linux/x64",
+        "scope": "lmu/document",
+        "contract": "lmu/document-formatter",
+        "revision": 1,
+        "loader": "lmu-document-formatter-v1",
+        "entry": "entry.mjs",
+        "files": [
+          {
+            "path": "entry.mjs",
+            "digest": "sha256:e50d4f3c33e2474549e79fb7df59c231e93fd317b1fc3faaea7938900d3e91fd",
+            "size": 578,
+            "kind": "module"
+          },
+          {
+            "path": "note.txt",
+            "digest": "sha256:71c933190a8e681209c115334577e42d5fcc37a95705c4b385f68a62083d7eb9",
+            "size": 12,
+            "kind": "asset"
+          }
+        ],
+        "signatureProfile": "cosign-direct-key",
+        "executableProfile": "self-contained-esm-v1"
+      },
+      "assetCopies": [
+        {
+          "generation": "B",
+          "path": "note.txt",
+          "content": "asset β🌿",
+          "bytes": 12
+        }
+      ],
+      "canonicalHead": {
+        "generationId": "B",
+        "revision": "node/head/1"
+      },
+      "memory": {
+        "before": {
+          "rss": 49360896,
+          "heapTotal": 18403328,
+          "heapUsed": 11632008,
+          "external": 4415839,
+          "arrayBuffers": 408761
+        },
+        "after": {
+          "rss": 217481216,
+          "heapTotal": 20500480,
+          "heapUsed": 11793104,
+          "external": 183677215,
+          "arrayBuffers": 162766562
+        },
+        "meaning": "Native process observations, no GC or heap-unloading assertion"
+      }
+    },
+    {
+      "name": "revoked-after-import",
+      "outcome": "passed",
+      "budget": {
+        "limits": {
+          "evaluations": 1,
+          "sourceBytes": 1048576,
+          "encodedSourceBytes": 2097152,
+          "assetBytes": 1048576,
+          "assetCopies": 8,
+          "assetCopyBytes": 65536
+        },
+        "used": {
+          "evaluations": 1,
+          "sourceBytes": 578,
+          "encodedSourceBytes": 772,
+          "assetBytes": 0,
+          "assetCopies": 0,
+          "assetCopyBytes": 0
+        }
+      },
+      "evaluations": 1,
+      "authorizationCalls": 2,
+      "verified": {
+        "repository": "127.0.0.1:44015/lmu-document",
+        "digest": "sha256:5eb67fe16505565a6e8a6adae23f6eac00095e32501df920ccee74c1f0107095",
+        "publisher": "publisher/lmu-joint-fixture",
+        "publisherKeyDigest": "sha256:b25684ba5aad6a56eb39e766f7e2ed4d1601b3160764eae9db3c6aa23b05b39e",
+        "target": "node/linux/x64",
+        "scope": "lmu/document",
+        "contract": "lmu/document-formatter",
+        "revision": 1,
+        "loader": "lmu-document-formatter-v1",
+        "entry": "entry.mjs",
+        "files": [
+          {
+            "path": "entry.mjs",
+            "digest": "sha256:e50d4f3c33e2474549e79fb7df59c231e93fd317b1fc3faaea7938900d3e91fd",
+            "size": 578,
+            "kind": "module"
+          }
+        ],
+        "signatureProfile": "cosign-direct-key",
+        "executableProfile": "self-contained-esm-v1"
+      },
+      "assetCopies": [],
+      "canonicalHead": {
+        "generationId": "A",
+        "revision": "node/head/0"
+      },
+      "memory": {
+        "before": {
+          "rss": 49266688,
+          "heapTotal": 18141184,
+          "heapUsed": 11675256,
+          "external": 4415839,
+          "arrayBuffers": 408761
+        },
+        "after": {
+          "rss": 216907776,
+          "heapTotal": 20238336,
+          "heapUsed": 11357000,
+          "external": 183580754,
+          "arrayBuffers": 162701573
+        },
+        "meaning": "Native process observations, no GC or heap-unloading assertion"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "name": "omitted-evaluation-debit",
+      "caseName": "evaluation-budget",
+      "oracle": "e.no-evaluation-at-capacity",
+      "file": "out/artifact-loader.js",
+      "originalSha256": "sha256:e5c1acf45f975c5a9d8b3f419aec97919a11bd8400b86cce026a64a92ad5bcf1",
+      "changedSha256": "sha256:e4b51b797265141f79f5b6ed1a08007ea06053b78549a19ebe77fe229b45216e",
+      "baseline": "signed-overlap passed",
+      "exitCode": 1,
+      "failure": {
+        "name": "evaluation-budget",
+        "outcome": "failed",
+        "primary": {
+          "name": "AssertionError",
+          "message": "e.no-evaluation-at-capacity",
+          "code": "ERR_ASSERTION"
+        },
+        "error": {
+          "name": "AssertionError",
+          "message": "e.no-evaluation-at-capacity",
+          "code": "ERR_ASSERTION"
+        },
+        "cleanup": []
+      }
+    },
+    {
+      "name": "omitted-source-byte-debit",
+      "caseName": "source-byte-budget",
+      "oracle": "e.no-evaluation-at-byte-bound",
+      "file": "out/artifact-loader.js",
+      "originalSha256": "sha256:e5c1acf45f975c5a9d8b3f419aec97919a11bd8400b86cce026a64a92ad5bcf1",
+      "changedSha256": "sha256:ce48fd509804d669405b075b92478927bdc20c5e2afa24b8e5ef890234f87618",
+      "baseline": "signed-overlap passed",
+      "exitCode": 1,
+      "failure": {
+        "name": "source-byte-budget",
+        "outcome": "failed",
+        "primary": {
+          "name": "AssertionError",
+          "message": "e.no-evaluation-at-byte-bound",
+          "code": "ERR_ASSERTION"
+        },
+        "error": {
+          "name": "AssertionError",
+          "message": "e.no-evaluation-at-byte-bound",
+          "code": "ERR_ASSERTION"
+        },
+        "cleanup": []
+      }
+    }
+  ],
+  "lifetime": "Fresh process per case; Node ESM cache remains process-owned until exit; no module unload claim"
+}

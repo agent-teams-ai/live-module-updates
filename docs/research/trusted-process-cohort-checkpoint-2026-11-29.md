@@ -1,6 +1,16 @@
 # Trusted document process cohorts: source checkpoint, 2026-11-29
 
-## Latest checkpoint before hosted G qualification
+## Original hosted campaign and enclosing gate correction
+
+On exact source `cc3afc41123fa72835238bdaf86ae2908a7c4748`, original [native run 46264685787/1](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46264685787) executed the selected Unix/PostgreSQL/Desktop profile. Its PostgreSQL campaign completed all 58 rows: 48 positive results and ten correctly rejected defects, including all six G integration cases, its reply-binding control, six native-owner cases and two owner controls. Eight public authority laws used distinct original Node processes. All ten sandboxed Electron 45.5.0 sessions joined their original exits; original Xvfb teardown completed. PostgreSQL 19.0 used the actual Unix socket and required durability settings. All 46 quality inputs and 40 native source identities matched that exact commit. The [scoped provider verification](evidence/pr24-native-cc3afc4/hosted-native-verification.json) retains the source, artifact digest, native identities, cleanup evidence and limits of this result.
+
+**The encompassing native job failed: 129 tests, 126 passed, three failed, zero skipped.** The original [failure excerpts](evidence/pr24-native-cc3afc4/original-three-failures.log) remain failures. The synthetic Foundation fixture omitted two newly governed stream-contract directories. Separately, the EF evaluation-debit mutant found two copies of its required unique source expression; its parent then correctly reported that only one of two native defect controls had executed. The same-source headless [run 46264685802/1](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46264685802) passed all 46 tests with zero skips; repository admission also succeeded within its existing configured scope.
+
+This correction copies the two governed directories into the disposable fixture and factors the identical evaluation cost into one pure helper used by both evaluation paths. The existing mutation selector, required first native oracle, atomic budget reservation, authority timing, once-only debit and no-refund behavior remain unchanged. Independent source review approved both corrections. Targeted checks passed: feature-module tests 12/12; the complete EF native E2E 18/18, including 15 native cases and both emitted controls at their original exact oracles. Stock typed quality, strict TypeScript 7 and the build passed. See the [fixture repair receipt](evidence/pr24-feature-module-fixture-repair.json) and [EF repair receipt](evidence/pr24-ef-loader-repair.json).
+
+The corrected source requires its own unchanged hosted gates. Earlier failures are not relabelled, and the successful PostgreSQL subcampaign does not substitute for a successful enclosing native job. EF #70 acceptance and post-acceptance source reconciliation/qualification remain prerequisites for accepted dependent adoption; this PR remains a preparation branch.
+
+## Earlier checkpoint before hosted G qualification
 
 The executor recovered and the original workspace survived. Source checkpoint `d026e6fa17f770390411ea9339a129f2fe092200` preserves the recovered G implementation on top of qualified archive retention `aa2cf77ca3cebbf9f26ca0f9930d4008eed357a0` and actual main `4fe978240de0da631cd8f718a45086fb20d7473c`.
 

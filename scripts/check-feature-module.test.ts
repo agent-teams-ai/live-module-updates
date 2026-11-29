@@ -134,7 +134,9 @@ await test("FMS keeps the public testing role out of production application code
 
 await test("Foundation enforces the ordinary runtime, optional testing and external package boundaries", async () => {
   await fixture(async root => {
-    for (const path of ["package.json", "pnpm-workspace.yaml", "foundation.config.yaml", "architecture/foundation"]) {
+    for (const path of ["package.json", "pnpm-workspace.yaml", "foundation.config.yaml", "architecture/foundation",
+      "tests/qualification/composed-document/src/features/document-runtime/application/ports/document-stream",
+      "tests/qualification/composed-document/src/features/document-runtime/application/use-cases"]) {
       await mkdir(dirname(join(root, path)), { recursive: true });
       await cp(join(repositoryRoot, path), join(root, path), { recursive: true });
     }
