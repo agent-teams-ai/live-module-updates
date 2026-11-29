@@ -15,6 +15,7 @@ import { prepareDesktopFixture } from "./desktop-package-fixture.ts";
 import { joinDesktop, type DesktopCampaign } from "./desktop-support.ts";
 import { createEfRegistry, nativeReleases, selectedRegistryTools } from "./ef-registry.ts";
 import { digest, root } from "./pack-operation.ts";
+import { capacityNames, runCapacityCases } from "./postgres-capacity-cases.ts";
 import { preparePostgresFixture } from "./postgres-package-fixture.ts";
 
 type NativeRegistry = Awaited<ReturnType<typeof createEfRegistry>>;
@@ -157,7 +158,7 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
       "tests/module/desktop-cases.ts", "tests/module/desktop-lifecycle-cases.ts", "tests/module/desktop-receiver-cases.ts",
       "tests/module/desktop-support.ts", "tests/module/desktop-package-fixture.ts", "tests/module/desktop-inputs.ts",
       "tests/qualification/postgres-authority/artifact-generation.ts", "tests/qualification/postgres-authority/artifact-loader.ts",
-      "tests/module/postgres-authority-e2e.test.ts", "tests/module/postgres-package-fixture.ts", "tests/module/ef-registry.ts",
+      "tests/module/postgres-authority-e2e.test.ts", "tests/module/postgres-capacity-cases.ts", "tests/module/postgres-package-fixture.ts", "tests/module/ef-registry.ts",
       "tests/module/ef-package-fixture.ts", "tests/qualification/portable-document/consumer/author-document.ts"]) {
       sources[path] = digest(await readFile(join(root, path)));
     }
@@ -192,6 +193,13 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
     assert.deepEqual(installedRows.filter(row => row.outcome === "passed").map(row => row.name).toSorted(), installedNames.toSorted());
     assert.deepEqual(installedRows.filter(row => row.outcome === "rejected").map(row => row.name).toSorted(), installedControls.toSorted());
     rows = [...ordinaryRows, ...installedRows];
+    const installedHistory = rows;
+    const capacityRows = await runCapacityCases(campaign, input, async progress => {
+      context.diagnostic(progress.at(-1)?.name ?? "finite durable history campaign");
+      await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows: [...installedHistory, ...progress] }, null, 2) + "\n");
+    });
+    assert.deepEqual(capacityRows.map(row => row.name), capacityNames); assert.ok(capacityRows.every(row => row.outcome === "passed"));
+    rows = [...installedHistory, ...capacityRows];
     const lifecycleRows = rows;
     const desktopRows = await runDesktopCases(campaign, desktop, input, async progress => {
       context.diagnostic(progress.at(-1)?.name ?? "native Desktop campaign");
@@ -201,7 +209,7 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
     assert.deepEqual(desktopRows.filter(row => row.outcome === "rejected").map(row => row.name), ["desktop-unapproved-native-sender-defect-rejected"]);
     rows = [...lifecycleRows, ...desktopRows];
     assert.equal(new Set(rows.map(row => row.name)).size, rows.length, "native evidence rows must name distinct executed cases");
-    assert.equal(rows.filter(row => row.outcome === "passed").length, 34);
+    assert.equal(rows.filter(row => row.outcome === "passed").length, 36);
     assert.equal(rows.filter(row => row.outcome === "rejected").length, 7);
     assert.equal(campaign.orphanClients.size, 0, "a deliberately orphaned native SQL client is still unsettled");
     await writeFile(join(fixture.destination, "postgres-server.log"), await cluster.log());

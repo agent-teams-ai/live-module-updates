@@ -60,6 +60,7 @@ class InstalledGeneration {
   #verification: Promise<ArtifactDescription> | undefined;
   #preparation: Promise<void> | undefined;
   #verificationFailure: unknown;
+  #preEffectCapacityRefused = false;
   constructor(owners: Owners, environment: ArtifactEnvironment, installation: InstallationSelection, options: GenerationOptions) {
     this.#owners = owners; this.#environment = environment; this.#selection = installation;
     this.#acquisition = options.acquisition; this.#baseline = options.baseline; this.#retainFirstClose = options.retainFirstClose;
@@ -84,7 +85,10 @@ class InstalledGeneration {
       try {
         this.#requireOpen(); this.#reservation = "unknown";
         const admitted = await this.#owners.authority.beginAcquisition(this.#acquisition);
-        if (admitted.status === "refused") { this.#reservation = "none"; }
+        if (admitted.status === "refused") {
+          this.#reservation = "none";
+          this.#preEffectCapacityRefused = admitted.reason === "acquisition-capacity";
+        }
         requireAcquisition(admitted); this.#reservation = "accepted"; this.#requireOpen();
         await mkdir(dirname(this.#acquisition.path), { mode: 0o700 }); this.#directory = true; this.#requireOpen();
         this.#native = openArtifactGeneration({ environment: this.#environment, reference: this.#selection.reference,
@@ -167,7 +171,13 @@ class InstalledGeneration {
     }
   }
   release = (): Promise<CleanupReport> => this.#scope.control.close();
+  preEffectCapacityRefused(): boolean {
+    return this.#preEffectCapacityRefused && this.#reservation === "none" && !this.#directory && this.#native === undefined;
+  }
 }
+
+export type BootstrapResult = { readonly status: "ready"; readonly owner: InstalledGeneration }
+  | { readonly status: "refused"; readonly reason: "acquisition-capacity" };
 
 /** Purpose-specific signed document Host policy over the same canonical authority. */
 export function installedDocuments(owners: Owners) {
@@ -187,7 +197,7 @@ export function installedDocuments(owners: Owners) {
     const selected = state.installations.find(item => item.generation === generation && !item.removed);
     assert.ok(selected, "installed.generation-not-installed"); return selected;
   }
-  async function bootstrap(): Promise<InstalledGeneration> {
+  async function bootstrap(): Promise<BootstrapResult> {
     const state = owners.authority.inspect(); const inventory = await owners.authority.installedState();
     if (inventory.acquisitions.some(item => item.ownerEpoch !== state.ownerEpoch && item.disposition !== "disposed")) {
       throw new Error("installed.bootstrap-retained-acquisition");
@@ -198,7 +208,7 @@ export function installedDocuments(owners: Owners) {
     const owner = new InstalledGeneration(owners, environment, selected, { acquisition: original, baseline: state,
       retainFirstClose: owners.config.incompleteInitialRelease === true });
     assert.ok(coldOwners.size < 64); coldOwners.set(original.acquisitionId, owner);
-    try { await owner.prepare(); coldOwners.delete(original.acquisitionId); return owner; }
+    try { await owner.prepare(); coldOwners.delete(original.acquisitionId); return { status: "ready", owner }; }
     catch (cause) {
       const [cleanup] = await Promise.allSettled([owner.release()]);
       if (cleanup.status === "rejected" || !cleanup.value.complete) {
@@ -206,6 +216,7 @@ export function installedDocuments(owners: Owners) {
           "installed bootstrap failed with retained custody", { cause });
       }
       coldOwners.delete(original.acquisitionId);
+      if (owner.preEffectCapacityRefused() && cleanup.value.settled) { return { status: "refused", reason: "acquisition-capacity" }; }
       throw cause;
     }
   }
