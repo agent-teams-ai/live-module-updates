@@ -23,7 +23,7 @@ function cost(facts: VerifiedArtifactFacts): Pick<LoaderLimits, "sourceBytes" | 
   return { sourceBytes, encodedSourceBytes: 4 * Math.ceil(sourceBytes / 3), assetBytes };
 }
 
-/** One live realm owns this cumulative account; no failed evaluation or retirement refunds it. */
+/** One serving Host owns this account; failed evaluation or child retirement never refunds it. */
 export function createFiniteArtifactLoader(input: LoaderLimits = defaultLoaderLimits) {
   const limits: LoaderLimits = Object.freeze({ evaluations: input.evaluations, sourceBytes: input.sourceBytes,
     encodedSourceBytes: input.encodedSourceBytes, assetBytes: input.assetBytes, assetCopies: input.assetCopies, assetCopyBytes: input.assetCopyBytes });
@@ -44,6 +44,19 @@ export function createFiniteArtifactLoader(input: LoaderLimits = defaultLoaderLi
   }
   return {
     inspect: () => ({ limits, used: { ...used }, refusal }),
+    captureForCohort: (verified: VerifiedNodeArtifact, authorize: () => boolean) => {
+      const facts = verified.facts;
+      const assets = facts.files.filter(file => file.kind === "asset");
+      // A child is a placement of the same finite evaluation, not a fresh
+      // loader account. Charge the detached transfer before copying any bytes.
+      if (!authorize() || !reserve({ evaluations: 1, ...cost(facts), assetCopies: assets.length,
+        assetCopyBytes: assets.reduce((sum, file) => sum + file.size, 0) })) {
+        throw new ArtifactError("artifact.denied", "Host cohort evaluation/transfer budget exhausted");
+      }
+      const captured = verified.copyContent();
+      if (!authorize()) { throw new ArtifactError("artifact.denied", "Host authority changed during capture"); }
+      return captured;
+    },
     evaluate: async <Value>(verified: VerifiedNodeArtifact, binding: ArtifactBinding<Value>) => {
       const facts = verified.facts;
       const originalAuthorize = binding.authorize;

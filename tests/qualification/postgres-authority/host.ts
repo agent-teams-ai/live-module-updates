@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
 import { closeSync, openSync, readFileSync, readSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { createInterface } from "node:readline";
 import { createUpdateRuntime, type CleanupReport, type CloseSnapshot, type PublicationRequest, type UpdateHandle, type UpdateRuntime, type UpdateSnapshot } from "../../../src/index.ts";
 import { PostgresAuthority } from "./authority.ts";
 import { ExclusiveDocumentIngress } from "./exclusive-ingress.ts";
 import { installedDocuments, parseManagementRequest } from "./installed-owner.ts";
-import type { PublicationInstallation } from "./installed-contract.ts";
+import { parseNativeBinding, parseNativeKey, type PublicationInstallation } from "./installed-contract.ts";
+import { CohortProxy } from "./cohort-proxy.ts";
+import { createBoundedWriter, encodeBoundedFrame, readBoundedLines } from "./cohort-wire.ts";
 import { managementView, originalManagementObservation, parseUpdatePreview, previewUpdate, validatePreviewInstallation } from "./management.ts";
 import { ManagementIngress } from "./management-ingress.ts";
 import type { ManagementCall } from "./management-wire.ts";
@@ -235,21 +236,102 @@ async function dispatchManagement(call: ManagementCall, handle: (message: Record
   }
 }
 
-async function runtimeHost(config: HostConfig, emit: Emit): Promise<void> {
+function openHostInput(cohorts: CohortProxy | undefined, emit: Emit) {
+  let dispatch: ((message: Record<string, unknown>) => void) | undefined;
+  const early: Record<string, unknown>[] = [];
+  const originalCommands = new Set<Promise<unknown>>(); let earlyControls = 0;
+  // This reader must run during bootstrap: native readiness arrives through
+  // these same pipes. Reading never waits for held data or a cleanup Promise.
+  const input = readBoundedLines(process.stdin, 32_768, line => {
+    const message = record(JSON.parse(line));
+    if (message["type"] === "native-result") {
+      assert.ok(cohorts, "cohort.unconfigured-result"); cohorts.accept(message); return;
+    }
+    if (dispatch !== undefined) { dispatch(message); return; }
+    if (cohorts !== undefined && (message["command"] === "cohort-reconcile" || message["command"] === "cohort-state")) {
+      const id = identifier(message["id"]);
+      if (earlyControls >= 2) { emit({ type: "reply", id, ok: true, value: { status: "refused", reason: "host-command-capacity" } }); return; }
+      earlyControls += 1;
+      const original = (async () => {
+        if (message["command"] === "cohort-reconcile") { await cohorts.reconcile(); }
+        return cohorts.inspect();
+      })();
+      originalCommands.add(original);
+      void original.then(value => {
+        earlyControls -= 1; originalCommands.delete(original); emit({ type: "reply", id, ok: true, value }); return null;
+      }, (cause: unknown) => {
+        earlyControls -= 1; originalCommands.delete(original);
+        emit({ type: "reply", id, ok: false, error: cause instanceof Error ? cause.message : String(cause) }); return null;
+      });
+      return;
+    }
+    assert.ok(early.length < 32, "host.bootstrap-command-bound"); early.push(message);
+  });
+  void input.catch(() => null);
+  return { input, originalCommands, activate: (handle: (message: Record<string, unknown>) => void): void => {
+    assert.equal(dispatch, undefined); dispatch = handle;
+    for (const message of early.splice(0)) { dispatch(message); }
+  } };
+}
+
+function activateHostCommands(input: {
+  readonly receiver: ReturnType<typeof openHostInput>;
+  readonly handle: (message: Record<string, unknown>) => Promise<unknown>;
+  readonly recovery: ReadonlySet<string>;
+  readonly closingCommands: ReadonlySet<string>;
+  readonly normallyClosed: () => boolean;
+  readonly emit: Emit;
+}): void {
+  const { receiver, handle, recovery, closingCommands, normallyClosed, emit } = input;
+  const originalCommands = receiver.originalCommands;
+  const admitted = { data: 0, recovery: 0 };
+  receiver.activate(message => {
+    const id = identifier(message["id"]); const command = string(message["command"]);
+    const lane = recovery.has(command) ? "recovery" : "data"; const maximum = lane === "recovery" ? 8 : 32;
+    if (admitted[lane] >= maximum) { emit({ type: "reply", id, ok: true, value: { status: "refused", reason: "host-command-capacity" } }); return; }
+    admitted[lane] += 1;
+    const operation = handle(message);
+    if (!closingCommands.has(command)) { originalCommands.add(operation); }
+    void operation.then(value => {
+      admitted[lane] -= 1;
+      originalCommands.delete(operation); emit({ type: "reply", id, ok: true, value });
+      if (closingCommands.has(command) && normallyClosed()) { process.stdin.destroy(); }
+      return null;
+    }, (cause: unknown) => {
+      admitted[lane] -= 1;
+      originalCommands.delete(operation); emit({ type: "reply", id, ok: false, error: cause instanceof Error ? cause.message : String(cause) });
+      return null;
+    });
+  });
+}
+
+async function runtimeHost(config: HostConfig, emit: Emit, output: ReturnType<typeof createBoundedWriter>): Promise<void> {
   const authority = await PostgresAuthority.acquire(config.connection, config.domain, emit, config.unsafeGate,
     config.installed === undefined ? "pure-document" : "signed-document");
+  if (config.processCohort === true) { assert.ok(config.installed, "cohort.requires-signed-document-profile"); }
+  const cohorts = config.processCohort === true ? new CohortProxy((message, lane) => output.write(message, lane), emit) : undefined;
+  if (cohorts !== undefined) {
+    const actual = authority.inspect();
+    emit({ type: "cohort-attached", domainId: actual.domainId, ownerEpoch: actual.ownerEpoch, pid: process.pid });
+  }
+  const receiver = openHostInput(cohorts, emit);
+  const originalCommands = receiver.originalCommands;
   const descriptors: Descriptor[] = [];
   const gates = new Map<string, PromiseWithResolvers<void>>();
   const requests = new Map<string, PublicationRequest>();
   const handles = new Map<string, UpdateHandle>();
   const completions = new Map<string, Promise<UpdateSnapshot>>();
   let phase: "open" | "draining" | "finalizing" | "closed" = "open";
-  const originalCommands = new Set<Promise<unknown>>();
   let management: ManagementIngress | undefined;
   const initial = authority.inspect();
   const accepting = () => phase === "open";
-  const installed = config.installed === undefined ? undefined : installedDocuments({ config, authority, emit, gates, accepting });
-  const { runtime, ingress, servingRefusal } = await createCallableHost({ config, epoch: initial.ownerEpoch, emit, descriptors, gates }, authority, requests, accepting, installed);
+  const normallyClosed = () => phase === "closed";
+  const installed = config.installed === undefined ? undefined : installedDocuments({ config, authority, emit, gates, accepting,
+    ...(cohorts === undefined ? {} : { cohorts }) });
+  let callable: Awaited<ReturnType<typeof createCallableHost>>;
+  try { callable = await createCallableHost({ config, epoch: initial.ownerEpoch, emit, descriptors, gates }, authority, requests, accepting, installed); }
+  catch (cause) { process.stdin.destroy(); throw cause; }
+  const { runtime, ingress, servingRefusal } = callable;
   // A disabled reboot retains only management/history; no callable runtime or
   // descriptor is constructed merely to satisfy LMU's initial read contract.
 
@@ -335,6 +417,13 @@ async function runtimeHost(config: HostConfig, emit: Emit): Promise<void> {
     manage: message => { assert.ok(installed); return installed.manage(parseManagementRequest(message["request"])); },
     "management-lookup": message => authority.lookupManagement(parseManagementRequest(message["request"])),
     installed: () => { assert.ok(installed); return installed.inspect(); },
+    "cohort-reconcile": async () => { assert.ok(cohorts); await cohorts.reconcile(); return cohorts.inspect(); },
+    "cohort-state": () => { assert.ok(cohorts); return cohorts.inspect(); },
+    "cohort-cancel": message => {
+      assert.ok(cohorts); const key = parseNativeKey(message["key"]);
+      assert.equal(key.domainId, config.domain, "cohort.control-domain");
+      return cohorts.request({ action: "cancel", key, binding: parseNativeBinding(message["binding"]), invocationId: identifier(message["invocationId"]) });
+    },
     reconcile: async message => {
       await authority.reconcileVisibility();
       const attempt = message["attempt"];
@@ -349,7 +438,7 @@ async function runtimeHost(config: HostConfig, emit: Emit): Promise<void> {
     close: () => closeHost(false),
     "finalize-close": () => closeHost(true),
   };
-  const recovery = new Set(["release", "inspect", "lookup", "intent", "reconcile", "retry-cleanup", "close", "finalize-close", "installed", "management-lookup", "management-view", "management-receipt"]);
+  const recovery = new Set(["release", "inspect", "lookup", "intent", "reconcile", "retry-cleanup", "close", "finalize-close", "installed", "management-lookup", "management-view", "management-receipt", "cohort-reconcile", "cohort-state", "cohort-cancel"]);
   const closingCommands = new Set(["close", "finalize-close"]);
   async function handle(message: Record<string, unknown>): Promise<unknown> {
     const command = string(message["command"]);
@@ -370,28 +459,31 @@ async function runtimeHost(config: HostConfig, emit: Emit): Promise<void> {
     catch (cause) { await closeFailedHost(cause, { authority, runtime, owner: undefined, ingress, installed, management }); }
   }
   emit({ type: "ready", pid: process.pid, state: initial, runtime: runtime !== undefined });
-  const lines = createInterface({ input: process.stdin, crlfDelay: Infinity });
-  for await (const line of lines) {
-    const message = record(JSON.parse(line)); const id = identifier(message["id"]);
-    const operation = handle(message);
-    if (!closingCommands.has(string(message["command"]))) { originalCommands.add(operation); }
-    void operation.then(value => {
-      originalCommands.delete(operation); emit({ type: "reply", id, ok: true, value });
-      if (closingCommands.has(string(message["command"])) && phase === "closed") { lines.close(); process.stdin.destroy(); }
-      return null;
-    }, (cause: unknown) => {
-      originalCommands.delete(operation); emit({ type: "reply", id, ok: false, error: cause instanceof Error ? cause.message : String(cause) });
-      return null;
-    });
-  }
+  activateHostCommands({ receiver, handle, recovery, closingCommands, normallyClosed, emit });
+  try { await receiver.input; } catch (cause) { if (!normallyClosed()) { throw cause; } }
+  await output.idle();
 }
 
 const configPath = process.argv[2]; assert.ok(configPath !== undefined && configPath.length > 0);
 const config = parseConfig(JSON.parse(readFileSync(configPath, "utf8")));
-const emit: Emit = message => { process.stdout.write(JSON.stringify(message) + "\n"); };
+const output = createBoundedWriter(process.stdout);
+let emitted = Promise.resolve(); let pendingEvents = 0; let pendingEventBytes = 0;
+const emit: Emit = message => {
+  const size = Buffer.byteLength(encodeBoundedFrame(message, 1_048_576));
+  assert.ok(pendingEvents < 64 && size <= 8_388_608 - pendingEventBytes, "host.output-bound");
+  pendingEvents += 1; pendingEventBytes += size;
+  const original = emitted.then(() => output.write(message, "ordinary")); emitted = original;
+  void original.then(() => { pendingEvents -= 1; pendingEventBytes -= size; return null; }, (cause: unknown) => {
+    pendingEvents -= 1; pendingEventBytes -= size;
+    process.exitCode = 1; process.stdin.destroy();
+    process.stderr.write((cause instanceof Error ? cause.message : "Host output failed") + "\n"); return null;
+  });
+};
 try {
   if (config.mode === "laws") { await runLaws(config, emit); }
-  else { await runtimeHost(config, emit); }
+  else { await runtimeHost(config, emit, output); }
+  await emitted; await output.idle();
 } catch (cause) {
+  process.stdin.destroy();
   process.stderr.write((cause instanceof Error ? cause.stack : String(cause)) + "\n"); process.exitCode = 1;
 }

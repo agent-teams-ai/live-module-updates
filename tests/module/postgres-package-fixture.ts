@@ -9,7 +9,12 @@ import { compiler, compilerVersion, digest, evidence, object, root, run } from "
 
 const retained = "25679d10ddc6d24f5ba31aefc93fe61875f72060";
 const sources = ["authority.ts", "protocol.ts", "infrastructure.ts", "process-fixture.ts", "host.ts", "laws.ts", "exclusive-ingress.ts",
-  "installed-contract.ts", "installed-owner.ts", "artifact-generation.ts", "artifact-loader.ts", "management.ts", "management-wire.ts", "management-ingress.ts"] as const;
+  "installed-contract.ts", "installed-owner.ts", "artifact-generation.ts", "artifact-loader.ts", "management.ts", "management-wire.ts", "management-ingress.ts", "cohort-owner.ts", "cohort-wire.ts", "cohort-proxy.ts",
+  "cohort-child.ts", "cohort-generation.ts", "cohort-content.ts", "cohort-owner-check.ts", "cohort-owner-probe.ts"] as const;
+const streamSources = {
+  "consume-document-stream.ts": "tests/qualification/composed-document/src/features/document-runtime/application/use-cases/consume-document-stream.ts",
+  "document-stream.ts": "tests/qualification/composed-document/src/features/document-runtime/application/ports/document-stream/contract.ts",
+} as const;
 
 /** Foundation's production census deliberately leaves development fixtures to their owner. */
 async function checkPostgresSource() {
@@ -21,8 +26,8 @@ async function checkPostgresSource() {
   const modules = (await readdir(join(root, "tests/module"), { withFileTypes: true }))
     .filter(entry => entry.isFile() && /^(?:postgres|desktop)-.*\.ts$/.test(entry.name)).map(entry => join(entry.parentPath, entry.name));
   assert.ok(qualified.length > 0 && modules.length >= 3, "native quality source census is incomplete");
-  const files = [...qualified, ...modules].toSorted();
-  const args = ["--type-aware", "--no-ignore", "--disable-nested-config", "--format=json",
+  const files = [...qualified, ...modules, ...Object.values(streamSources).map(path => join(root, path))].toSorted();
+  const args = ["--type-aware", "--no-ignore", "--disable-nested-config", "--format=json", "--threads", "1",
     "--config", join(root, ".oxlintrc.json"), ...files];
   const report = object(JSON.parse(execFileSync(join(root, "node_modules/.bin/oxlint"), args, {
     cwd: root, encoding: "utf8", timeout: 60_000, maxBuffer: 8 * 1024 * 1024,
@@ -75,8 +80,14 @@ export async function preparePostgresFixture() {
     assert.deepEqual(inventory, packed, "installed archive bytes differ from retained evidence");
     for (const sourceName of sources) {
       const original = await readFile(join(root, "tests/qualification/postgres-authority", sourceName), "utf8");
-      const source = original.replaceAll("../../../src/index.ts", "live-module-updates").replaceAll("../../../src/testing.ts", "live-module-updates/testing");
+      const source = original.replaceAll("../../../src/index.ts", "live-module-updates").replaceAll("../../../src/testing.ts", "live-module-updates/testing")
+        .replaceAll("../composed-document/src/features/document-runtime/application/use-cases/consume-document-stream.ts", "./consume-document-stream.ts")
+        .replaceAll("../composed-document/src/features/document-runtime/application/ports/document-stream/contract.ts", "./document-stream.ts");
       assert.equal(source.includes("../../../src/"), false); await writeFile(join(consumer, sourceName), source);
+    }
+    for (const [streamFilename, path] of Object.entries(streamSources)) {
+      const original = await readFile(join(root, path), "utf8");
+      await writeFile(join(consumer, streamFilename), original.replaceAll("../ports/document-stream/contract.js", "./document-stream.js"));
     }
     await writeFile(join(consumer, "ordinary-author-probe.ts"),
       'import { createPlainDocumentView, createMarkedDocumentView } from "@fixture/author-document";\n'
@@ -96,7 +107,7 @@ export async function preparePostgresFixture() {
       rewriteRelativeImportExtensions: true, skipLibCheck: false, outDir: "out", declaration: true,
     }, include: ["*.ts"] }));
     const compilerInputs = run(compiler, ["-p", "tsconfig.json", "--listFiles"], consumer).trim().split(/\r?\n/u);
-    const staged = new Set([...sources, "ordinary-author-probe.ts"].map(source => join(consumer, source)));
+    const staged = new Set([...sources, ...Object.keys(streamSources), "ordinary-author-probe.ts"].map(source => join(consumer, source)));
     assert.ok(compilerInputs.every(path => /\.d\.[cm]?ts$/u.test(path) || staged.has(path)),
       "PG compiler implementation inputs escaped the deliberately staged consumer");
     for (const name of ["live-module-updates", "@extension-foundation/core", "@extension-foundation/node-artifact", "@get-modular/resources", "@fixture/author-document"]) {

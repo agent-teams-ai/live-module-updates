@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { closeSync, fstatSync, lstatSync, openSync, readSync, unlinkSync, writeFileSync } from "node:fs";
 import { matchContributions, type OmittedContribution } from "@extension-foundation/core";
-import { ArtifactCleanupError, createNodeArtifactVerifier, type ArtifactRequest, type NodeArtifactTools,
+import { ArtifactCleanupError, createNodeArtifactVerifier, type ArtifactRequest, type CapturedArtifactContent, type NodeArtifactTools,
   type Sha256, type VerifiedArtifactFacts, type VerifiedNodeArtifact } from "@extension-foundation/node-artifact";
 import { createScope } from "@get-modular/resources";
 import { createFiniteArtifactLoader } from "./artifact-loader.ts";
@@ -97,6 +97,7 @@ export function openArtifactGeneration(input: {
   let description: ArtifactDescription | undefined;
   let verification: Promise<ArtifactDescription> | undefined;
   let preparation: Promise<void> | undefined;
+  let capture: Promise<CapturedArtifactContent> | undefined;
   let factory: DocumentFactory | undefined;
   let port: DocumentReadPort | undefined;
   let asset: AssetOwner | undefined;
@@ -155,6 +156,14 @@ export function openArtifactGeneration(input: {
   }
   return {
     verify,
+    captureForCohort: (): Promise<CapturedArtifactContent> => {
+      capture ??= (async () => {
+        await verify(); requireCurrent();
+        if (preparation !== undefined || verified === undefined) { throw new Error("installed.capture-state"); }
+        return environment.loader.captureForCohort(verified, current);
+      })();
+      return capture;
+    },
     prepare: (document: DocumentReadPort): Promise<void> => {
       if (preparation !== undefined) { return Promise.reject(new Error("installed.preparation-already-started")); }
       preparation = prepareOnce(document); return preparation;

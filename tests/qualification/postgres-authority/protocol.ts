@@ -3,6 +3,9 @@ import type { ArtifactRequest, NodeArtifactTools, Sha256 } from "@extension-foun
 import type { AuthoritySnapshot, CandidateDescription, PublicationReceipt, PublicationRequest } from "../../../src/index.ts";
 import type { PgConnection } from "./infrastructure.ts";
 import type { ManagementEndpoint } from "./management-wire.ts";
+import type { AcquisitionSelection, NativeAcquisitionKey, NativeBinding, NativeDisposition } from "./installed-contract.ts";
+import type { CohortLaunchContent } from "./cohort-content.ts";
+export type { CohortContent } from "./cohort-content.ts";
 
 export interface State extends AuthoritySnapshot {
   readonly stateRevision: string;
@@ -25,6 +28,7 @@ export interface HostConfig {
   readonly incompleteInitialRelease?: boolean;
   readonly installed?: InstalledHostConfig;
   readonly failInstalledPreparation?: boolean;
+  readonly processCohort?: boolean;
 }
 export interface InstalledHostConfig {
   readonly tools: NodeArtifactTools;
@@ -38,6 +42,43 @@ export type BarrierPhase = "after-commit" | "after-readback" | "after-lookup";
 export type MutationKind = "intent" | "preparation" | "publication" | "control" | "installation";
 export interface NativeBarrier { readonly phase: "before-row" | "after-row"; readonly key: string }
 export type Emit = (message: Readonly<Record<string, unknown>>) => void;
+
+/** Closed TEST transport for the existing Campaign-owned document process. */
+export interface CohortIdentity { readonly key: NativeAcquisitionKey; readonly binding: NativeBinding }
+export interface CohortReadiness {
+  readonly observed: { readonly pid: number; readonly lockDevice: number; readonly lockInode: number };
+  readonly asset: { readonly path: string; readonly descriptor: number; readonly device: number; readonly inode: number };
+  readonly evaluations: number;
+}
+export type CohortOperation =
+  | { readonly action: "reserve"; readonly key: NativeAcquisitionKey; readonly selection: AcquisitionSelection }
+  | (CohortIdentity & CohortLaunchContent & { readonly action: "launch" })
+  | { readonly action: "lookup"; readonly key: NativeAcquisitionKey; readonly binding?: NativeBinding }
+  | (CohortIdentity & { readonly action: "invoke"; readonly invocationId: string; readonly document: { readonly revision: number; readonly text: string } })
+  | (CohortIdentity & { readonly action: "next"; readonly invocationId: string; readonly sequence: number })
+  | (CohortIdentity & { readonly action: "cancel"; readonly invocationId: string })
+  | (CohortIdentity & { readonly action: "finalized"; readonly invocationId: string })
+  | (CohortIdentity & { readonly action: "stop" });
+export type CohortPhase = "reserved" | "starting" | "ready" | "stopping" | "settled";
+export type CohortRefusal = "capacity" | "conflicting-identity" | "stale-connection" | "invalid-content" | "invalid-state";
+export type CohortRefusedOutcome = { readonly status: "refused"; readonly key: NativeAcquisitionKey; readonly reason: CohortRefusal };
+export type CohortFailedOutcome = { readonly status: "failed"; readonly key: NativeAcquisitionKey; readonly error: string };
+export type CohortReserveOutcome = (CohortIdentity & { readonly status: "reserved" }) | CohortRefusedOutcome | CohortFailedOutcome;
+export type CohortLaunchOutcome = (CohortIdentity & { readonly status: "ready"; readonly native: CohortReadiness })
+  | CohortRefusedOutcome | CohortFailedOutcome;
+export type CohortStopOutcome = (CohortIdentity & { readonly status: "disposed"; readonly disposition: NativeDisposition }) | CohortFailedOutcome;
+export type CohortOutcome =
+  | CohortReserveOutcome | CohortLaunchOutcome | CohortStopOutcome
+  | (CohortIdentity & { readonly status: "observed"; readonly phase: CohortPhase; readonly ready: CohortReadiness | null;
+    readonly disposition: NativeDisposition | null; readonly reserveDigest: string; readonly launchDigest: string | null;
+    readonly reserveOutcome: CohortReserveOutcome; readonly launchOutcome: CohortLaunchOutcome | null; readonly stopOutcome: CohortStopOutcome | null })
+  | { readonly status: "reservation-observed"; readonly key: NativeAcquisitionKey;
+    readonly reserveDigest: string; readonly reserveOutcome: CohortReserveOutcome }
+  | (CohortIdentity & { readonly status: "invoked" | "cancelled" | "finalized"; readonly invocationId: string })
+  | (CohortIdentity & { readonly status: "chunk"; readonly invocationId: string; readonly sequence: number; readonly done: boolean; readonly base64: string })
+  | { readonly status: "unknown"; readonly key: NativeAcquisitionKey };
+export interface CohortRequest { readonly type: "native-request"; readonly id: string; readonly operation: CohortOperation }
+export interface CohortResult { readonly type: "native-result"; readonly id: string; readonly outcome: CohortOutcome }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -104,6 +145,7 @@ export function parseConfig(value: unknown): HostConfig {
     ...(r["incompleteInitialRelease"] === true ? { incompleteInitialRelease: true } : {}),
     ...(r["installed"] === undefined ? {} : { installed: parseInstalledConfig(r["installed"]) }),
     ...(r["failInstalledPreparation"] === true ? { failInstalledPreparation: true } : {}),
+    ...(r["processCohort"] === true ? { processCohort: true } : {}),
     ...(r["unsafeGate"] === true ? { unsafeGate: true } : {}) };
 }
 

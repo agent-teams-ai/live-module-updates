@@ -1,6 +1,4 @@
-import type { BoundInvocation } from "live-module-updates";
-import type { DocumentCommand, DocumentReply, DocumentStreamCommand, DocumentStreamPort,
-  DocumentStreamResult } from "../ports/document-operation.js";
+import type { DocumentStreamCommand, DocumentStreamPort, DocumentStreamResult } from "../ports/document-stream/contract.js";
 
 interface Consumption {
   status: DocumentStreamResult["status"];
@@ -27,7 +25,7 @@ function stopped(state: Consumption, requested: () => boolean): boolean {
   return state.cancelled;
 }
 
-async function consume(port: DocumentStreamPort, request: DocumentStreamCommand, state: Consumption,
+async function consume<Context>(port: DocumentStreamPort<Context>, request: DocumentStreamCommand, state: Consumption,
   next: () => Promise<IteratorResult<Uint8Array, void>>): Promise<void> {
   const receive = request.receive.bind(request);
   const requested = request.cancellation.requested.bind(request.cancellation);
@@ -65,8 +63,8 @@ async function finalize(finish: () => Promise<IteratorResult<Uint8Array, void>>,
 }
 
 /** One original invocation owns pull, acknowledgement and finalization; no iterator escapes. */
-export async function consumeDocumentStream(port: DocumentStreamPort, request: DocumentStreamCommand,
-  context: BoundInvocation<readonly [DocumentCommand], DocumentReply>): Promise<DocumentStreamResult> {
+export async function consumeDocumentStream<Context>(port: DocumentStreamPort<Context>, request: DocumentStreamCommand,
+  context: Context): Promise<DocumentStreamResult> {
   const state: Consumption = { status: "cancelled", items: 0, bytes: 0, failure: undefined,
     cancelled: false, closed: false, notified: false, cancel: undefined };
   const requested = request.cancellation.requested.bind(request.cancellation);
