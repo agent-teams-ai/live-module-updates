@@ -114,8 +114,10 @@ boundaries:
       - tests/qualification/postgres-authority/scenario-support.ts
       - tests/qualification/postgres-authority/artifact-loader.ts
       - tests/qualification/postgres-authority/artifact-generation.ts
+      - tests/qualification/postgres-authority/installed-contract.ts
       - tests/qualification/postgres-authority/installed-lifecycle-cases.ts
       - tests/qualification/postgres-authority/management-cases.ts
+      - tests/qualification/postgres-authority/management.ts
       - tests/qualification/postgres-authority/management-wire.ts
       - tests/qualification/postgres-authority/protocol.ts
     allow:
