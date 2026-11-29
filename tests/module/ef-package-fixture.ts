@@ -14,6 +14,7 @@ const lexerIntegrity = "sha512-RNq2lKJw53c7z9QRHeiKeA6Ez0oikOqiBGdmxQhKDxEiOX1g5
 const producerProofSteps: Readonly<Record<string, { readonly core: number; readonly artifact: number }>> = {
   "d8864f5a15e498031cc587eefc8d587422347aaa": { core: 16, artifact: 17 },
   "82ada605aac8d54d6276441b828d915f349c9d6d": { core: 17, artifact: 18 },
+  "a9c6465c42652e707c468f3037c7d3ac88d66ad9": { core: 17, artifact: 18 },
 };
 const inputsDirectory = join(root, "tests/module/fixtures/ef");
 const authorSource = join(root, "tests/qualification/portable-document/consumer/author-document.ts");
