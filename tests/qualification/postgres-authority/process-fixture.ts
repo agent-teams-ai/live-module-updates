@@ -143,7 +143,11 @@ async function childrenByParent(pid: number): Promise<readonly number[]> {
     if (!/^[1-9]\d*$/u.test(name)) { continue; }
     let status: string;
     try { status = await readFile("/proc/" + name + "/status", "utf8"); }
-    catch (cause) { if (absent(cause)) { continue; } throw cause; }
+    catch (cause) {
+      // A sampled process may disappear after readdir or after its status file opens.
+      if (absent(cause) || (cause instanceof Error && "code" in cause && cause.code === "ESRCH")) { continue; }
+      throw cause;
+    }
     const child = /^Pid:\s+([1-9]\d*)\s*$/mu.exec(status)?.[1];
     const parent = /^PPid:\s+(\d+)\s*$/mu.exec(status)?.[1];
     assert.ok(child === name && parent !== undefined, "native PPid census entry is unreadable: " + name);
