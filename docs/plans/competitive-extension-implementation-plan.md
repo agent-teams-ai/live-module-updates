@@ -207,6 +207,73 @@ for deeper source history. Compare reported upstream behavior, our source,
 executed fixtures and actual product behavior in separate evidence classes.
 No competitor suite or common product benchmark was executed for this draft.
 
+### Owner review supplement — 2026-11-29
+
+This is a proposed decision supplement to the existing plan, not another
+foundation, mandatory gate, or authorization for all alternatives. D7-1–4
+remain the approved initial scope. Use the source-linked evidence table above
+and the matched comparisons in §11; do not claim that an unmeasured mechanism
+outperforms an installed competitor.
+
+| Pattern and evidence | Useful trade-off | Failure mode to avoid / owner |
+| --- | --- | --- |
+| [OpenClaw manifest](https://docs.openclaw.ai/plugins/manifest): eligible old/new generation overlap and turn handover | Useful work can continue; an explicit opt-in keeps unsafe instances out | Shared mutable state, exclusive listeners, and retained generations can block replacement; do not infer safe overlap for arbitrary code. LMU G/H1/H2. |
+| [Paperclip worker protocol and SDK](https://github.com/paperclipai/paperclip/blob/master/doc/plugins/PLUGIN_SPEC.md), [authoring guide](https://github.com/paperclipai/paperclip/blob/master/doc/plugins/PLUGIN_AUTHORING_GUIDE.md) | Worker RPC, namespaced contributions and host UI slots reduce accidental coupling | A Node child is not hostile-code containment; same-origin UI is not permission isolation. Do not expose ambient host authority. EF I and native J. |
+| [OSGi wiring](https://docs.osgi.org/specification/osgi.core/8.0.0/framework.wiring.html), [Temporal Worker Versioning](https://docs.temporal.io/production-deployment/worker-deployments/worker-versioning) | Preserve the exact dependencies/version for admitted work | Old revisions may retain resources indefinitely unless ownership and retirement are explicit; no arbitrary live migration of opaque work. LMU C/D/E and Runtime. |
+| [Backstage extension points](https://backstage.io/docs/backend-system/architecture/extension-points/), [VS Code extension hosts](https://code.visualstudio.com/api/advanced-topics/extension-host) | Typed extension points, lazy activation, placement as an explicit host decision | Avoid central DI/service locators, eager executable discovery, and coupling every extension to one renderer or runtime. GM/EF, existing host adapters. |
+| [Extism](https://extism.org/docs/concepts/configuration/) and [Wasmtime](https://docs.wasmtime.dev/security.html) | Restricted capability-oriented execution and portable pure-compute profiles | Restricted ABI is not general Node compatibility; a host function still needs authority and limits. Keep Wasm optional, not a universal runtime. EF I. |
+| [Kubernetes API concurrency](https://kubernetes.io/docs/reference/using-api/api-concepts/#resource-versions) and Central [#496](https://github.com/agent-teams-ai/.github/pull/496) | Conditional writes and scoped reconciliation allow independent work | Do not impose fleet-wide locks or a distributed coordinator for independent targets. Preserve actual shared-resource ownership, stale-base rejection and evidence. Central changes remain separate from LMU. |
+
+The architectural default is one portable typed module and capability contract,
+with static composition, trusted local execution, trusted recyclable process,
+and explicitly qualified untrusted execution as distinct profiles. Do not
+create a second graph, loader, lifecycle engine, persistence authority or universal
+UI renderer. Cold discovery uses inert metadata; activation follows demand.
+Admission checks current authority on each effect, not just at installation.
+Retirement waits for the real acquired owner and distinguishes logical closure
+from physical release. Recover an unknown effect by its original receipt, not
+by retrying it blindly. No mandatory Central dependency for Fully Local.
+
+#### Material choices for owner review (not new mandatory scope)
+
+R/U/C = achievable reliability, confidence in the estimate, and engineering
+complexity, each /10, within the stated profile. P/T are incremental handwritten
+production/test LOC for one representative existing host integration, **not
+additive to §10** where A–J already cover the work. Estimate after reusing the
+current owner implementation; zero additional code if already satisfied.
+
+| Decision / option | R/U/C | P / T LOC | Trade-off |
+| --- | --- | --- | --- |
+| Authoring A: explicit inert manifest + small typed helper and existing CLI/doctor (recommended) | 9/9/3 | 100–250 / 150–400 | Easy to audit and explain; a small amount of explicit metadata. |
+| Authoring B: optional build-time static manifest generation | 8/7/5 | 250–650 / 350–900 | Less duplication if measured; build logic can drift. Only add if a real authoring comparison justifies it. |
+| Authoring C: runtime executable discovery | 4/8/4 | 150–400 / 200–500 | Less initial metadata, but side effects and trust ambiguity; reject. |
+| UI A: typed host-rendered contributions for common screens, trusted native custom UI via existing slots (recommended) | 9/8/4 | 150–350 / 250–600 | Native consistency and headless portability; less expressive than arbitrary UI. |
+| UI B: untrusted custom UI in separately isolated origin/iframe with narrow validated RPC | 8/6/7 | 300–800 / 400–1,000 | Flexible without ambient board/session authority; extra lifecycle, messaging, focus and accessibility work. Conditional on a real custom UI need. |
+| UI C: universal custom UI DSL/renderer | 6/4/9 | 1,200–3,000 / 1,000–2,500 | Theoretical portability, high framework maintenance; reject for current scope. |
+| State A: refuse incompatible live updates, require explicit controlled restart and compatible recovery (recommended default) | 9/8/4 | 150–400 / 300–700 | Clear safe failure; some updates need downtime. |
+| State B: owner-specific expand/contract for a demonstrated concurrent old/new state requirement | 9/7/6 | 300–900 / 500–1,200 | More updates can overlap; temporary schema/reader compatibility and migrations are not free. |
+| State C: general automatic state-migration engine | 5/4/9 | 1,500–4,000 / 2,000–5,000 | Attractive abstraction, arbitrary side effects and unrecoverable schema changes; reject. |
+| Retention A: bounded per-cohort overlap, defer or reject new update at budget, drain admitted work (approved direction) | 9/8/4 | 100–300 / 200–500 | No unbounded generations or silent forced stops; one update can wait locally. |
+| Retention B: explicit operator-authorized cancellation for a supported cancellable effect (conditional) | 7/6/6 | 250–600 / 400–1,000 | Bounded retirement for urgent updates, but cancellation/reconciliation must be proved. Not automatic or a replacement for drain. |
+
+Only open a new implementation decision if it changes the promised UI,
+compatibility window or trust boundary. Existing trusted/isolated profile and
+safe-step decisions are not reopened. No arbitrary numeric retention limit
+or time window is imposed before measuring actual resource pressure.
+
+Prioritize matched, same-host, same-trust tests: an ordinary static module has
+no mandatory plugin runtime; cold discovery executes no plugin code; independent
+work remains available during an update; a held invocation retains its contract
+and original effect; failed updates keep old service when safe; memory and
+native resources remain bounded and are actually reclaimed. Measure authoring
+effort, startup/activation and useful p95/p99 latency, RSS, cleanup and failure
+recovery against a named competitor version and equal workload. A simple target
+is no material regression in independent work latency against our own baseline
+(e.g. p95 ratio <=1.10 as a proposed initial threshold, not a measured result).
+Preserve the existing §11 evidence classification and report unsupported
+competitor scenarios explicitly. No new benchmark framework, broad coverage
+mandate, or waiting on unrelated repository checks.
+
 ## 4. Delivery graph and owners
 
 One semantic implementation owner per mechanism. Use existing FMS/CMS
