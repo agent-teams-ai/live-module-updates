@@ -101,12 +101,21 @@ so source/type/staging checks must remain distinct from required CI-native proof
 
 The first [PR #22 native run](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46196009304)
 on `5938c1dd34907306ef2f661a8aee7d3cab24dfb9` genuinely failed before its first
-Electron window: the ESM entry awaited `app.whenReady()` at module scope while
-Electron awaited entry settlement before announcing readiness. The original
-failed artifact preserves all prior rows and actual cleanup. The corrected entry
-registers a readiness continuation after its synchronous security/configuration
-hooks. The existing first-window timeout, actual sandbox and useful UI oracles
-remain unchanged; only a new complete native run can qualify that correction.
+Electron window. Source inspection also found a startup hazard: awaiting
+`app.whenReady()` at module scope can block the ESM entry that Electron itself
+awaits before announcing readiness. The entry now registers a readiness
+continuation after synchronous security/configuration hooks.
+
+The next executed [native run](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46204993502)
+on `0ea2746157e1b1b3ef008bb3118e57efb294887e` still failed before a window;
+its retained actual runtime observation records `app.isReady() === true` and zero
+windows. Its exact `argv` proves the earlier configuration lookup selected
+Playwright's `--remote-debugging-port=0` switch instead of the configuration file.
+The public custom-executable launch preserves those switches. The entry now
+finds its own exact filename once and requires one absolute configuration path
+after it. Both failed artifacts preserve prior rows and actual cleanup. The
+existing first-window timeout, sandbox and useful UI oracles remain unchanged;
+only a new complete native run can qualify the correction.
 
 ## Required useful evidence
 

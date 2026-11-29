@@ -8,7 +8,12 @@ import { identifier, record, string } from "../postgres-authority/protocol.ts";
 import { ManagementClient } from "./management-client.ts";
 
 const channel = "lmu-document-management/v1";
-const configPath = process.argv[2]; assert.ok(configPath !== undefined);
+// A custom Electron executable keeps Playwright's inspector switches in argv.
+// Bind the sole positional configuration to this exact entry, not a fixed index.
+const entry = process.argv.indexOf(import.meta.filename);
+assert.ok(entry > 0 && process.argv.lastIndexOf(import.meta.filename) === entry);
+const launchArguments = process.argv.slice(entry + 1); assert.equal(launchArguments.length, 1);
+const configPath = launchArguments[0]; assert.ok(configPath !== undefined && isAbsolute(configPath));
 const bytes = readFileSync(configPath); assert.ok(bytes.length <= 4096);
 const config = record(JSON.parse(bytes.toString("utf8")));
 assert.deepEqual(Object.keys(config).toSorted(), ["domainId", "endpoint", "userData", "version"]); assert.equal(config["version"], 1);
