@@ -248,13 +248,26 @@ current owner implementation; zero additional code if already satisfied.
 | Authoring B: optional build-time static manifest generation | 8/7/5 | 250–650 / 350–900 | Less duplication if measured; build logic can drift. Only add if a real authoring comparison justifies it. |
 | Authoring C: runtime executable discovery | 4/8/4 | 150–400 / 200–500 | Less initial metadata, but side effects and trust ambiguity; reject. |
 | UI A: typed host-rendered contributions for common screens, trusted native custom UI via existing slots (recommended) | 9/8/4 | 150–350 / 250–600 | Native consistency and headless portability; less expressive than arbitrary UI. |
-| UI B: untrusted custom UI in separately isolated origin/iframe with narrow validated RPC | 8/6/7 | 300–800 / 400–1,000 | Flexible without ambient board/session authority; extra lifecycle, messaging, focus and accessibility work. Conditional on a real custom UI need. |
+| UI B: untrusted custom UI in separately isolated origin/iframe with narrow validated RPC | 8/6/7 | 300–800 / 400–1,000 | Flexible without ambient board/session authority; extra lifecycle, messaging, focus and accessibility work. Confirmed architectural target by owner on 2026-11-29; qualify one representative isolated surface before offering arbitrary custom UI, without making it mandatory for ordinary plugins. |
 | UI C: universal custom UI DSL/renderer | 6/4/9 | 1,200–3,000 / 1,000–2,500 | Theoretical portability, high framework maintenance; reject for current scope. |
 | State A: refuse incompatible live updates, require explicit controlled restart and compatible recovery (recommended default) | 9/8/4 | 150–400 / 300–700 | Clear safe failure; some updates need downtime. |
 | State B: owner-specific expand/contract for a demonstrated concurrent old/new state requirement | 9/7/6 | 300–900 / 500–1,200 | More updates can overlap; temporary schema/reader compatibility and migrations are not free. |
 | State C: general automatic state-migration engine | 5/4/9 | 1,500–4,000 / 2,000–5,000 | Attractive abstraction, arbitrary side effects and unrecoverable schema changes; reject. |
 | Retention A: bounded per-cohort overlap, defer or reject new update at budget, drain admitted work (approved direction) | 9/8/4 | 100–300 / 200–500 | No unbounded generations or silent forced stops; one update can wait locally. |
 | Retention B: explicit operator-authorized cancellation for a supported cancellable effect (conditional) | 7/6/6 | 250–600 / 400–1,000 | Bounded retirement for urgent updates, but cancellation/reconciliation must be proved. Not automatic or a replacement for drain. |
+
+Owner follow-up (2026-11-29): agreed to the recommended authoring, state
+compatibility and bounded-retention directions, and confirmed that custom
+third-party UI should be considered from the start. Headless business logic,
+optional framework-neutral presentation logic, and Host-owned typed UI
+composition are explicit priorities. The existing
+[headless architecture](../architecture/headless-plugins-and-ui.md#owner-confirmed-headless-and-custom-ui-direction-2026-11-29)
+owns the detailed split, source trade-offs, simple native escape hatch,
+arbitrary isolated custom UI target and representative qualification. UI A
+remains the simple default, UI B is a required architectural target with its
+own supported profile, and UI C remains rejected. Keep code and tests in the
+existing J/I and presentation owners, no duplicate runtime or second
+composition resolver; revise estimates only after inventorying reused work.
 
 Only open a new implementation decision if it changes the promised UI,
 compatibility window or trust boundary. Existing trusted/isolated profile and

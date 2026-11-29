@@ -179,6 +179,93 @@ receive the same validation and authorization as other external input. Generated
 code and tests cannot approve their own activation. Reuse existing review,
 artifact-trust and product authorization owners.
 
+### Owner-confirmed headless and custom UI direction, 2026-11-29
+
+The owner explicitly prioritizes headless architecture at the behavior,
+interaction and UI composition boundaries, while preserving a simple authoring
+path. Arbitrary custom third-party UI is a required architectural target from
+the start, not permission to execute it in the Host's trusted realm. Standard
+Host-rendered surfaces, native trusted custom surfaces and a qualified
+isolated custom surface must coexist. This confirms the direction, not a
+published SDK, dependency selection, universal renderer or cross-target
+execution claim. Continue the already-approved A–J work at its existing
+owners. Do not add a mandatory UI controller to ordinary features.
+
+| Layer | Responsibility and dependency direction |
+| --- | --- |
+| Capability core | Domain/application behavior and narrow ports, usable by CLI, agents, tests, ordinary libraries and plugin Hosts. No dependency on view models, DOM, framework, widget library or UI transport. |
+| Optional presentation model/controller | Framework-neutral feature-specific interaction state and commands where reuse justifies them. Consumes public capability ports, not product internals. Pure local presentation state may stay in the actual framework. |
+| Framework adapter | React/Vue/Svelte/Solid or other appropriate binding, widget markup, accessibility and styling. A particular adapter is optional, not a dependency of the core. Non-JS consumers use a qualified wire contract if needed; no claim that TS binaries or JSX run everywhere. |
+| Product-owned composition | Typed named contributions (settings, actions, navigation, panels, editor, context and results), placement, ordering, availability and failure boundaries. Reuse GM binding facts when applicable; EF owns contribution compatibility, not a second graph compiler. Ephemeral layout and selection stay in presentation, not a full GM recompile per render. |
+| Trust / transport adapter | Inert validated catalog data or selected trusted native UI or isolated custom view. Current receiver authorization and lifetime belong to the Host and its native owners, not to a UI library. |
+
+Prefer the direct capability + ordinary view for simple features, including
+built-ins. Extract a controller only when two presentations share substantial
+interaction behavior, an independent non-UI consumer needs it, or a real
+state/lifetime requirement warrants it. No prescribed package count, base
+class, global UI store or universal state machine. When a controller is needed,
+consider a narrow read-only snapshot/subscription and typed command interface
+over existing Observation/Resources or local state: unchanged snapshots retain
+identity, updated snapshots are immutable, subscriptions release with the view,
+and command outcomes and cancellation retain the original owner. Do not expose
+a mutable store, Host internals or privileged handles to a guest. Prefer
+existing state ownership; use a real wire schema only across an actual process
+or language boundary, with bounded messages, backpressure and resynchronization
+where applicable.
+
+#### Presentation choices
+
+| Path | Default and trade-off |
+| --- | --- |
+| Headless only | No UI artifact or runtime required. The same useful capability works through tools/CLI and independently wired Hosts. |
+| Host-rendered semantic contribution | Default for common actions/settings/lists/forms. Reuse a small approved vocabulary or adapt an existing catalog protocol. Host owns design tokens, localization, keyboard navigation, focus, accessibility and confirmation. No arbitrary executable expressions, raw HTML or unregistered action authority. |
+| Trusted native custom view | Direct framework component or existing native slot for simple and advanced first-party/explicitly admitted third-party views. Lazy load, check declared runtime/framework/contract compatibility, keep mount cleanup and dependency versions explicit. No forced controller or JSON rendering. A foreign framework needs an appropriate bridge or separate realm; a React component is not a Vue component. |
+| Isolated arbitrary custom view | Confirmed target: custom HTML/CSS/JS with its own supported framework inside a separately qualified sandbox/origin or native webview. Use a narrow versioned message bridge and mediated capabilities, no ambient Host DOM, cookies, credentials, Node/Electron APIs, arbitrary IPC or unreviewed network access. Browser/Electron enforcement, current grants and data minimization need distinct actual tests. An iframe is not automatically a complete sandbox. |
+
+CSS tokens/theme, locale and accessibility preferences can be passed as
+bounded presentation context, with a native fallback for unsupported controls.
+A trusted custom view can offer its own markup and design, within the selected
+product trust contract. For isolated views, prefer a distinct unprivileged
+origin or opaque sandbox origin, restrictive CSP and no direct privileged
+bridge; never combine script and same-origin permissions on an untrusted
+same-origin page. Establish the bridge using the selected trusted bootstrap,
+validated source/origin (including explicit handling of opaque origins) and
+instance-bound channel; validate every message and authorize each operation
+at the actual receiver. A frame may not grant permissions, spoof a trusted
+confirmation, or dispatch arbitrary Host command names. UI surface identity,
+plugin/artifact generation, command attempt and canonical effect identity
+remain separate. A view disappearing does not prove the backend operation
+stopped. Unmount releases view-owned subscriptions/handles; it must not dispose
+borrowed shared providers or forget in-flight effect receipts.
+
+For same-framework native composition, use typed input/output slots and
+deterministic attachment constraints, reject ambiguous required providers and
+incompatible contract revisions before loading, and isolate view failures
+without stopping unrelated UI or core work. For a cross-framework Web
+Component wrapper, Shadow DOM can reduce style collisions, but is not a trust
+boundary; registry and realm lifetimes constrain replacement. Module
+Federation can be an optional delivery adapter for trusted compatible bundles,
+not the semantic composition, permissions or update owner.
+
+#### Representative qualification, not a framework matrix
+
+Extend the existing portable document/installed plugin reference with a
+single meaningful interaction rather than another product or parallel
+harness. One ordinary capability should run without optional UI dependencies,
+have a simple native presentation, and be consumed by independently wired
+React and one non-React web presentation (Vue is a candidate, not a mandatory
+new stack); verify the actual external build and package boundary. Demonstrate
+one advanced isolated custom surface with real user actions, denied/forged
+messages, stale-view rejection, revoked permissions, unsupported controls and
+bridge teardown. Qualify Browser and actual Desktop separately at their
+existing native owners. The minimum live-update proof preserves owned drafts
+and original command receipts across view replacement; keyboard/focus,
+selection and IME continuity are distinct promises, not automatic from
+headless architecture. Use existing owner tests, real useful effects, and
+actual cleanup; no framework-count or LOC target. Measure authoring glue,
+cold bytes/startup, first useful action, render/subscription costs and
+retirement overhead before adding adapters or a new shared SDK.
+
 ## 5. Prior art used for this distinction
 
 The following are source observations accessed on 2026-11-24, not dependencies
@@ -191,6 +278,22 @@ selected or natively executed by this consolidation:
 | [Backstage services](https://backstage.io/docs/backend-system/architecture/services/) | Declared service interfaces are separate from selected implementations | Useful dependency discipline; its backend plugin conventions are not our accepted public SPI |
 | [VS Code extension hosts](https://code.visualstudio.com/api/advanced-topics/extension-host) | Local/remote Node and browser hosts have distinct execution capabilities | A portable contribution requires explicit placement/runtime support rather than UI independence alone |
 | [WIT reference](https://component-model.bytecodealliance.org/design/wit.html) | Named interfaces and worlds define component contracts | Potential later language boundary; it does not specify our behavior, state migration or update protocol |
+
+Additional source observations rechecked on 2026-11-29 (no dependencies
+selected or native comparison claimed):
+
+| Source | Take | Do not import by default |
+| --- | --- | --- |
+| [TanStack Table](https://tanstack.com/table/latest/docs/overview) | Framework-neutral TS state/processing core plus thin framework bindings, controlled state and composable features | A whole table/state framework for simple plugin logic |
+| [Zag](https://www.zagjs.com/) / [Ark UI](https://ark-ui.com/) | Reuse accessible interaction machines, then optionally add unstyled component wrappers for React/Vue/Solid/Svelte | One state machine per ordinary feature or DOM semantics in domain contracts |
+| [Radix composition](https://www.radix-ui.com/primitives/docs/guides/composition), [React Aria hooks](https://react-aria.adobe.com/hooks.html), [Headless UI](https://headlessui.com/) | Composable component parts, controlled behavior, accessible focus/keyboard and an easy default with an escape hatch | React-specific component types in portable contracts, or assumed accessibility after arbitrary overrides |
+| [AI SDK UI](https://ai-sdk.dev/docs/ai-sdk-ui/overview) | Shared chat/stream state with framework-specific bindings; useful pattern for independent feature controllers | Chat-specific streams as the universal UI or domain protocol |
+| [Backstage frontend extensions](https://backstage.io/docs/frontend-system/architecture/extensions/) | Typed attachment inputs/outputs, optional/singleton slots and explicit constraints | A second global composition graph or product-specific React dependency in core |
+| [A2UI catalogs](https://a2ui.org/concepts/components/) / [json-render renderers](https://json-render.dev/docs/renderers) | Catalog-constrained declarative UI for agent-generated or standard portable surfaces | A new arbitrary-code DSL, a compulsory renderer, or assuming catalog validation grants authority |
+| [Shopify Remote DOM](https://github.com/Shopify/remote-dom) | Controlled remote rendering from a restricted execution realm to Host components | Full remote DOM synchronization for a few actions/forms; sandbox remains a separate qualification |
+| [MCP Apps specification](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx) / [VS Code webviews](https://code.visualstudio.com/api/extension-guides/webview) | Negotiated custom UI resources, restricted iframe/message bridge, text-only fallback | A mandatory MCP server or arbitrary Host access for local plugins |
+| [React external store](https://react.dev/reference/react/useSyncExternalStore) / [Zustand vanilla store](https://zustand.docs.pmnd.rs/reference/apis/create-store) | Small snapshot/subscribe adapter, state independent of React | Mandatory global state library; preserve existing Observation ownership |
+| [Web Components](https://developer.mozilla.org/en-US/docs/Web/API/Web_components) / [Module Federation shared configuration](https://module-federation.io/configure/shared) | Optional web interop and trusted asset/dependency delivery | Treating CSS scoping or singleton version negotiation as security isolation or automatic live replacement |
 
 Keep exact versioned sources and native results in the eventual selected
 profile's qualification packet. Do not copy an upstream protocol into a new
