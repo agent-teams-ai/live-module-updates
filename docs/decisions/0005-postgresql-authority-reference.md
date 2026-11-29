@@ -476,3 +476,45 @@ rows, plus the eight unchanged public authority laws. Existing accepted evidence
 is preserved; these new counts are required outcomes, not results inferred from
 older runs. The [owning reference](../../tests/qualification/desktop-document/README.md)
 records source boundaries, invocation, input identities and exact exclusions.
+
+## Selected finite-history control continuation
+
+The owner's 2026-11-29 continuation keeps the existing signed-document
+authority and its limits: 24 ordinary intents, 32 total intents with reserved
+disable/remove capacity, and 64 cumulative physical acquisitions. Exact replay
+precedes fresh admission. No rows, original receipts or cleanup history are
+evicted, and normal process renewal does not reset these durable bounds.
+
+Bootstrap returns a closed ready/refused result. The only nonfatal refusal is
+the original PostgreSQL `acquisition-capacity` result, observed before the
+generation creates a directory, verifier, asset or evaluated module. The same
+Resources scope must join and close completely before this outcome is returned.
+Unknown SQL acceptance, prior-epoch holds, verification/preparation failures
+and incomplete cleanup retain their existing failed construction semantics.
+
+That known refusal leaves the same current PostgreSQL and flock owner available
+for management and original history lookup, with no callable runtime or document
+ingress. Canonical head, enabled state and original outcomes remain unchanged.
+The safe management projection records the actual serving refusal separately
+from canonical permission; neither a disabled domain nor a null runtime invents
+that reason. Fresh invocation/update refuses, while exact original replay and
+the existing disable/remove commands retain their normal authority checks.
+
+Two added native scenarios must reach the real limits through the existing
+Host. The first fills ordinary and reserved control history, checks refusal
+before another effect, and preserves original replay/conflict/lookup at capacity.
+The second records three real cold installs, an initial bootstrap and A→B
+preparation, then 59 normal same-head B renewals. Those 64 acquisitions retain
+an original publication to replay and a fresh installed C to refuse. The next Host must keep management
+without a 65th acquisition, verifier, asset or evaluation. Disable and removal,
+the independent sibling and user document bytes remain observable. No test SQL
+seeding or reduced capacity substitutes for those native paths.
+
+The selected estimate is 45–85 maintained TEST mechanism lines and 180–280
+scenario lines, R/U/C 9/9/4. This is a source decision, not an executed result.
+The required combined campaign grows to 36 positive rows and the same seven
+rejected defect controls, plus all eight public authority laws. Existing
+unknown-outcome and custody-failure cases remain required and unchanged.
+Public LMU, package inputs, schema, transport limits and cleanup authority do
+not change. This does not provide unbounded history, general startup recovery,
+a second lifecycle store or a new product management service.

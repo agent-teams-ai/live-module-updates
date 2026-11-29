@@ -146,7 +146,11 @@ async function createCallableHost(owners: DocumentOwners, authority: PostgresAut
       if (installed === undefined) {
         const ordinary = new DocumentGeneration(initial.head.generationId, owners, config.incompleteInitialRelease);
         owner = ordinary; ordinary.open();
-      } else { owner = await installed.bootstrap(); }
+      } else {
+        const bootstrap = await installed.bootstrap();
+        if (bootstrap.status === "refused") { return { runtime, ingress, servingRefusal: bootstrap.reason }; }
+        owner = bootstrap.owner;
+      }
       runtime = createUpdateRuntime<readonly [DocumentCall], string>({
         domainId: config.domain, authority,
         initial: { candidate: candidate(initial.head.generationId), invoke: owner.invoke, release: owner.release },
@@ -178,7 +182,7 @@ async function createCallableHost(owners: DocumentOwners, authority: PostgresAut
       await closeFailedHost(cause, { authority, runtime, owner, ingress, installed });
     }
   }
-  return { runtime, ingress };
+  return { runtime, ingress, servingRefusal: null };
 }
 
 interface UpdateOwners {
@@ -187,10 +191,13 @@ interface UpdateOwners {
   readonly requests: Map<string, PublicationRequest>;
   readonly handles: Map<string, UpdateHandle>;
   readonly completions: Map<string, Promise<UpdateSnapshot>>;
+  readonly servingRefusal: "acquisition-capacity" | null;
 }
 async function startOriginal(owners: UpdateOwners, original: PublicationRequest, binding?: PublicationInstallation): Promise<unknown> {
   const { authority, runtime, requests, handles, completions } = owners;
-  if (!runtime && await authority.findIntent(original.attemptId) === undefined) { return { status: "refused", reason: "runtime-not-constructed" }; }
+  if (!runtime && await authority.findIntent(original.attemptId) === undefined) {
+    return { status: "refused", reason: owners.servingRefusal ?? "runtime-not-constructed" };
+  }
   const admitted = await authority.accept(original, binding);
   if (admitted["status"] !== "accepted") { return admitted; }
   assert.ok(runtime);
@@ -242,7 +249,7 @@ async function runtimeHost(config: HostConfig, emit: Emit): Promise<void> {
   const initial = authority.inspect();
   const accepting = () => phase === "open";
   const installed = config.installed === undefined ? undefined : installedDocuments({ config, authority, emit, gates, accepting });
-  const { runtime, ingress } = await createCallableHost({ config, epoch: initial.ownerEpoch, emit, descriptors, gates }, authority, requests, accepting, installed);
+  const { runtime, ingress, servingRefusal } = await createCallableHost({ config, epoch: initial.ownerEpoch, emit, descriptors, gates }, authority, requests, accepting, installed);
   // A disabled reboot retains only management/history; no callable runtime or
   // descriptor is constructed merely to satisfy LMU's initial read contract.
 
@@ -296,7 +303,7 @@ async function runtimeHost(config: HostConfig, emit: Emit): Promise<void> {
       const text = string(message["text"]); assert.ok(text.length <= 512);
       const hold = message["hold"];
       return runtime ? await runtime.invoke({ kind: "text", text, ...(hold === undefined ? {} : { hold: identifier(hold) }) })
-        : { status: "refused", reason: "disabled" };
+        : { status: "refused", reason: servingRefusal ?? "disabled" };
     },
     start: async message => {
       const attempt = identifier(message["attempt"]); const generation = string(message["generation"]);
@@ -307,23 +314,23 @@ async function runtimeHost(config: HostConfig, emit: Emit): Promise<void> {
         if (original.candidate.generationId !== selected.generationId) { return { status: "refused", reason: "attempt-payload-mismatch" }; }
         return { status: "replayed", ...prior };
       }
-      if (!runtime) { return { status: "refused", reason: "disabled" }; }
+      if (!runtime) { return { status: "refused", reason: servingRefusal ?? "disabled" }; }
       const binding = await installed?.publication(generation);
       const original = requestFor(authority.read(), attempt, generation);
-      return await startOriginal({ authority, runtime, requests, handles, completions }, original, binding);
+      return await startOriginal({ authority, runtime, requests, handles, completions, servingRefusal }, original, binding);
     },
     "preview-update": message => previewUpdate(authority, identifier(message["attempt"]), identifier(message["generation"])),
     "apply-preview": async message => {
       const preview = parseUpdatePreview(message["preview"]);
       await validatePreviewInstallation(authority, preview);
-      return await startOriginal({ authority, runtime, requests, handles, completions }, preview.request, preview.binding ?? undefined);
+      return await startOriginal({ authority, runtime, requests, handles, completions, servingRefusal }, preview.request, preview.binding ?? undefined);
     },
-    "management-view": async () => managementView(await authority.managementSnapshot(), authority.inspect(), runtime?.inspect()),
+    "management-view": async () => managementView(await authority.managementSnapshot(), authority.inspect(), runtime?.inspect(), servingRefusal),
     "management-receipt": message => originalManagementObservation(authority, identifier(message["attempt"])),
     completion: message => { const completion = completions.get(identifier(message["attempt"])); assert.ok(completion); return completion; },
     lookup: message => authority.lookup(parseRequest(message["request"])),
     intent: async message => await authority.intent(parseRequest(message["request"])) ?? null,
-    inspect: () => ({ phase, state: authority.inspect(), runtime: runtime?.inspect() ?? null, descriptors, ingress: ingress?.inspect() ?? null, management: management?.inspect() ?? null }),
+    inspect: () => ({ phase, state: authority.inspect(), runtime: runtime?.inspect() ?? null, servingRefusal, descriptors, ingress: ingress?.inspect() ?? null, management: management?.inspect() ?? null }),
     disable: async () => { assert.equal(installed, undefined, "signed disable requires an original management request"); await authority.disable(); return authority.inspect(); },
     manage: message => { assert.ok(installed); return installed.manage(parseManagementRequest(message["request"])); },
     "management-lookup": message => authority.lookupManagement(parseManagementRequest(message["request"])),

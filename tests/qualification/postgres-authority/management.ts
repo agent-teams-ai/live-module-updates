@@ -67,13 +67,14 @@ function cleanup(value: InstalledState["acquisitions"][number]["currentCleanup"]
     assetReleased: value.assetReleased, stagingCleared: value.stagingCleared, stagingDebt: value.stagingDebt !== undefined };
 }
 /** Canonical facts are distinct from local serving knowledge; native paths stay private. */
-export function managementView(canonical: CanonicalManagement, visibility: ReturnType<PostgresAuthority["inspect"]>, runtime?: RuntimeSnapshot) {
+export function managementView(canonical: CanonicalManagement, visibility: ReturnType<PostgresAuthority["inspect"]>, runtime?: RuntimeSnapshot,
+  servingRefusal: "acquisition-capacity" | null = null) {
   const same = canonical.state.ownerEpoch === visibility.ownerEpoch && canonical.state.stateRevision === visibility.stateRevision;
   const state = canonical.state;
   return { version: 1 as const, canonical: { domainId: state.domainId, head: state.head, basis: state.basis,
     stateRevision: state.stateRevision, enabled: state.enabled, profile: state.profile, currentSource: state.currentSource },
     visibility: { current: same && visibility.pending === 0 && !visibility.closed,
-      pending: visibility.pending, closed: visibility.closed, runtimeConstructed: runtime !== undefined },
+      pending: visibility.pending, closed: visibility.closed, runtimeConstructed: runtime !== undefined, servingRefusal },
     installations: canonical.installed.installations.map(row => ({ artifactId: row.artifactId, sourceId: row.sourceId,
       generation: row.generation, digest: row.reference.digest, removed: row.removed, capability: row.description.capability })),
     acquisitions: canonical.installed.acquisitions.map(row => ({ acquisitionId: row.acquisitionId, sourceId: row.sourceId,
