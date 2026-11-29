@@ -9,15 +9,17 @@ import { compiler, compilerVersion, digest, evidence, object, root, run } from "
 
 const retained = "25679d10ddc6d24f5ba31aefc93fe61875f72060";
 const sources = ["authority.ts", "protocol.ts", "infrastructure.ts", "process-fixture.ts", "host.ts", "laws.ts", "exclusive-ingress.ts",
-  "installed-contract.ts", "installed-owner.ts", "artifact-generation.ts", "artifact-loader.ts"] as const;
+  "installed-contract.ts", "installed-owner.ts", "artifact-generation.ts", "artifact-loader.ts", "management.ts", "management-wire.ts", "management-ingress.ts"] as const;
 
 /** Foundation's production census deliberately leaves development fixtures to their owner. */
 async function checkPostgresSource() {
-  const directory = join(root, "tests/qualification/postgres-authority");
-  const qualified = (await readdir(directory, { recursive: true, withFileTypes: true }))
-    .filter(entry => entry.isFile() && entry.name.endsWith(".ts")).map(entry => join(entry.parentPath, entry.name));
+  const qualified: string[] = [];
+  for (const name of ["postgres-authority", "desktop-document"]) {
+    const entries = await readdir(join(root, "tests/qualification", name), { recursive: true, withFileTypes: true });
+    qualified.push(...entries.filter(entry => entry.isFile() && entry.name.endsWith(".ts")).map(entry => join(entry.parentPath, entry.name)));
+  }
   const modules = (await readdir(join(root, "tests/module"), { withFileTypes: true }))
-    .filter(entry => entry.isFile() && /^postgres-.*\.ts$/.test(entry.name)).map(entry => join(entry.parentPath, entry.name));
+    .filter(entry => entry.isFile() && /^(?:postgres|desktop)-.*\.ts$/.test(entry.name)).map(entry => join(entry.parentPath, entry.name));
   assert.ok(qualified.length > 0 && modules.length >= 3, "native quality source census is incomplete");
   const files = [...qualified, ...modules].toSorted();
   const args = ["--type-aware", "--no-ignore", "--disable-nested-config", "--format=json",

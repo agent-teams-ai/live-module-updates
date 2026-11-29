@@ -362,3 +362,117 @@ budget, while an original management or finalization payload fits one bounded
 (each at most 1,024 characters) separately in original and current results;
 its absence never proves native cleanup. The selected profile increases neither
 transport buffers nor evaluator budgets to accommodate a rejected request.
+
+## Selected J0 and Electron/Linux management reference
+
+The owner's continued implementation instruction selects the explicit J fallback
+and E3 discriminator in the competitive plan. This next increment remains a
+maintained TEST reference. The accepted greenfield product direction is native
+Fully Local V1 under Orchestrator ADR-0115; it does not supply an implemented
+Desktop shell. Inspection of Orchestrator main
+`2034493ec6d294e267b7bb3e7fa4d5d5d32ec4d2`, its proposed adoption in PR #111
+at `c01efb6813f0c048497caeefbb8235cead480cb2`, and Platform main
+`9e3526faf18a9a0ca9dab0e666c86d3107ebec4f` found no materialized native
+application, management receiver or frontend framework. Orchestrator's actual
+Agent Context manifest port remains the proposed product integration owner.
+OD-040 retains local app materialization authority. This reference creates no
+product app, public UI contribution SPI or product dependency adoption.
+
+J0 belongs to this existing PostgreSQL Host. A management snapshot reads head,
+basis, immutable installations, physical acquisitions and original operations
+from one database statement snapshot. Serving visibility and useful observations
+remain separately labeled facts. The view exposes bounded identities and
+dispositions, not SQL credentials, artifact transport configuration, native
+paths, private fences or full error graphs. No new installation table, event bus
+or client lifecycle state machine is introduced.
+
+Update preview captures the exact expected head, authority basis, immutable
+candidate/source binding and original attempt. Apply carries that original
+request through the existing durable acceptance and LMU operation. It never
+rebuilds the baseline from a newer read. Duplicate attempt/payload conflict and
+historical replay retain the existing owner ordering; stale preview refuses
+before evaluation or physical acquisition. Management commands continue through
+their original ManagementRequest and receipt. Read-only preview is not durable
+acceptance or a reservation of future authority.
+
+The first native profile is Electron on Linux x64, with a small semantic HTML
+view and a privileged main-process receiver over that same independent Host.
+The Host remains alive and owns accepted operations when the Desktop client or
+window disappears. A bounded private management endpoint admits only the closed
+document management command set. It exposes neither fixture fault controls nor
+arbitrary Host command forwarding. Main validates the actual window/frame,
+protocol version and fixed Target/domain; the Host validates current authority
+and the exact request. Renderer has no Node, database or grant authority.
+Existing public archives, Resources ownership, PostgreSQL lifecycle and
+Playwright runner are reused. Electron is not a dependency of ordinary LMU.
+
+Select the latest compatible stable [Electron 45.5.0](https://releases.electronjs.org/release/v45.5.0),
+whose official release records Node 24.22.3 and Chromium 156.0.8078.109. The native
+runner must verify the exact Linux archive and declaration inputs against
+recorded SHA-256 identities before use; release labels alone are not immutable
+inputs. Native evidence must name the actual executable, runtime versions,
+source and complete cleanup. This choice selects no production frontend
+framework or all-OS support.
+
+The required native journey is useful A, exact B preview/apply with held A work,
+useful B and sibling continuity, stale/malformed/unauthorized receiver refusal,
+original receipt after window/main loss, visible unknown and cleanup debt,
+disable/drain/remove with user bytes preserved, dirty-view continuity and actual
+listener/connection cleanup. Unsupported old clients refuse; no silent Target
+fallback, offline authority or permission expansion is supported. Host loss
+retains the existing unresolved-acquisition recovery rule. Desktop client
+recovery does not establish stale-socket crash repair, native supervision,
+hostile isolation or production Fully Local packaging.
+
+J0 estimate: 160–280 maintained reference TS lines and 180–300 test lines,
+reliability/confidence/complexity 9/8/3. The subsequent native receiver/view
+increment is 600–900 reference TS lines and 700–1,200 test lines, 8/6/5, plus
+small native HTML/CSS assets. Production LOC is zero. These are incremental
+estimates after reuse, not a new combined allowance for existing B/F cases.
+The first negative control deliberately refreshes a stale preview at apply;
+the existing public operation must then reach the forbidden effect and fail the
+independent oracle. Source compilation or Chromium-only results do not qualify
+the Electron/Linux profile. The maintained source and mandatory native campaign
+are implemented; admission of this increment still requires the complete report
+from the exact reviewed source. No new native PASS is asserted here.
+
+The concrete receiver uses Electron 45.5.0's actual public declarations and
+official Linux distribution. Playwright launches it with `chromiumSandbox: true`;
+the test rejects `--no-sandbox` and `--disable-setuid-sandbox`, checks the shipped
+root-owned setuid helper, actual Electron/Node/Chromium versions and the trusted
+preload's `process.sandboxed`. The renderer has context isolation, no Node or
+subframe integration, a local-only CSP and no delegated permissions or popup
+authority. Main admits only its current window, exact main frame and configured
+local URL. The Host endpoint separately checks its exact version, domain and
+private 32-byte credential. This is a cooperating local-user TEST profile,
+not hostile same-user process isolation or a product authorization service.
+
+The management endpoint accepts at most 12 physical connections, one 32 KiB
+request and one 64 KiB response per connection. Separate admitted-operation
+limits for concurrent management calls are six observations, one apply call and
+one safety/recovery call; the original LMU operation may outlive its apply reply. Excess
+work refuses without a queue. Connection deadlines discard only an observer.
+Every accepted original call remains in Host custody after disconnection.
+Normal close seals new recovery/history admission before joining originals;
+the Unix path is released only after original effects and admitted response
+sockets settle. A returned recovery acknowledgement starts no additional SQL
+read behind that finalizing cutoff. A new UI refresh is a separate admission.
+These finite bounds do not promise latency or availability against socket abuse.
+
+The selected client-loss discriminator is an actual renderer crash and an actual
+normal Electron main-process exit while an original committed management
+acknowledgement remains held in the independent Host. Main joins only its own
+connections and removes its receiver; it does not await or cancel the Host
+operation. Reconnection uses the same original attempt and immutable receipt.
+The client stores only its permitted draft, never a replacement lifecycle ledger.
+This does not qualify unexpected main-process crash supervision or cleanup of
+arbitrary surviving descendants. The existing signed Host-loss rule is unchanged.
+
+The same PostgreSQL campaign now requires three J0 positive rows and its emitted
+baseline-refresh defect control, followed by six actual Electron positive rows
+and an emitted privileged-sender defect control. Alongside the accepted B/E/F
+rows the complete report must contain 34 positive and seven rejected defect
+rows, plus the eight unchanged public authority laws. Existing accepted evidence
+is preserved; these new counts are required outcomes, not results inferred from
+older runs. The [owning reference](../../tests/qualification/desktop-document/README.md)
+records source boundaries, invocation, input identities and exact exclusions.

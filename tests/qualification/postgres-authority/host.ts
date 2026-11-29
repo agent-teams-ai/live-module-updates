@@ -6,6 +6,10 @@ import { createUpdateRuntime, type CleanupReport, type CloseSnapshot, type Publi
 import { PostgresAuthority } from "./authority.ts";
 import { ExclusiveDocumentIngress } from "./exclusive-ingress.ts";
 import { installedDocuments, parseManagementRequest } from "./installed-owner.ts";
+import type { PublicationInstallation } from "./installed-contract.ts";
+import { managementView, originalManagementObservation, parseUpdatePreview, previewUpdate, validatePreviewInstallation } from "./management.ts";
+import { ManagementIngress } from "./management-ingress.ts";
+import type { ManagementCall } from "./management-wire.ts";
 import { runLaws } from "./laws.ts";
 import { candidate, identifier, parseConfig, parseRequest, record, requestFor, string, type DocumentCall, type Emit, type HostConfig } from "./protocol.ts";
 
@@ -83,10 +87,11 @@ async function closeFailedHost(cause: unknown, owned: {
   readonly authority: PostgresAuthority; readonly runtime: UpdateRuntime<readonly [DocumentCall], string> | undefined;
   readonly owner: { readonly release: () => Promise<CleanupReport> } | undefined;
   readonly ingress: ExclusiveDocumentIngress | undefined; readonly installed: ReturnType<typeof installedDocuments> | undefined;
+  readonly management?: ManagementIngress;
 }): Promise<never> {
   const failures: unknown[] = [cause]; let custodyReleased = true;
-  const { authority, runtime, owner, ingress, installed } = owned;
-  const outcomes = await Promise.allSettled([runtime === undefined ? owner?.release() : runtime.close(), ingress?.close(), installed?.closeCold()]);
+  const { authority, runtime, owner, ingress, installed, management } = owned;
+  const outcomes = await Promise.allSettled([runtime === undefined ? owner?.release() : runtime.close(), ingress?.close(), management?.close(), installed?.closeCold()]);
   for (const outcome of outcomes) {
     if (outcome.status === "rejected") { custodyReleased = false; failures.push(outcome.reason); }
     else if (outcome.value !== undefined && "complete" in outcome.value && !outcome.value.complete) {
@@ -176,6 +181,53 @@ async function createCallableHost(owners: DocumentOwners, authority: PostgresAut
   return { runtime, ingress };
 }
 
+interface UpdateOwners {
+  readonly authority: PostgresAuthority;
+  readonly runtime: UpdateRuntime<readonly [DocumentCall], string> | undefined;
+  readonly requests: Map<string, PublicationRequest>;
+  readonly handles: Map<string, UpdateHandle>;
+  readonly completions: Map<string, Promise<UpdateSnapshot>>;
+}
+async function startOriginal(owners: UpdateOwners, original: PublicationRequest, binding?: PublicationInstallation): Promise<unknown> {
+  const { authority, runtime, requests, handles, completions } = owners;
+  if (!runtime && await authority.findIntent(original.attemptId) === undefined) { return { status: "refused", reason: "runtime-not-constructed" }; }
+  const admitted = await authority.accept(original, binding);
+  if (admitted["status"] !== "accepted") { return admitted; }
+  assert.ok(runtime);
+  requests.set(original.attemptId, original);
+  try {
+    assert.deepEqual(authority.read(), { domainId: original.domainId, head: original.expectedHead, basis: original.basis });
+    // The exact durable intent is checked synchronously before the unchanged
+    // library starts. Preview apply never refreshes its original baseline.
+    const started = runtime.startUpdate({ attemptId: original.attemptId, candidate: original.candidate });
+    if (started.status === "refused") { await authority.interruptIntent(original); return started; }
+    handles.set(original.attemptId, started.handle);
+    const completion = started.handle.completion.then(async result => {
+      if (result.publication.status === "not-requested") { await authority.interruptIntent(original); }
+      return result;
+    });
+    completions.set(original.attemptId, completion); void completion.catch(() => null);
+    return { status: started.status, request: original };
+  } catch (cause) {
+    try { await authority.interruptIntent(original); }
+    catch (cleanup) { throw new AggregateError([cause, cleanup], "Host start and original intent disposition failed", { cause: cleanup }); }
+    throw cause;
+  }
+}
+
+async function dispatchManagement(call: ManagementCall, handle: (message: Record<string, unknown>) => Promise<unknown>): Promise<unknown> {
+  switch (call.action) {
+    case "view": return await handle({ command: "management-view" });
+    case "invoke": return await handle({ command: "invoke", text: "" });
+    case "preview": return await handle({ command: "preview-update", attempt: call.attempt, generation: call.generation });
+    case "apply": return await handle({ command: "apply-preview", preview: call.preview });
+    case "manage": return await handle({ command: "manage", request: call.request });
+    case "receipt": return await handle({ command: "management-receipt", attempt: call.attempt });
+    case "reconcile": await handle({ command: "reconcile", ...(call.attempt === undefined ? {} : { attempt: call.attempt }) }); return { status: "observed", action: call.action };
+    case "retry-cleanup": await handle({ command: "retry-cleanup" }); return { status: "observed", action: call.action };
+  }
+}
+
 async function runtimeHost(config: HostConfig, emit: Emit): Promise<void> {
   const authority = await PostgresAuthority.acquire(config.connection, config.domain, emit, config.unsafeGate,
     config.installed === undefined ? "pure-document" : "signed-document");
@@ -186,17 +238,20 @@ async function runtimeHost(config: HostConfig, emit: Emit): Promise<void> {
   const completions = new Map<string, Promise<UpdateSnapshot>>();
   let phase: "open" | "draining" | "finalizing" | "closed" = "open";
   const originalCommands = new Set<Promise<unknown>>();
+  let management: ManagementIngress | undefined;
   const initial = authority.inspect();
   const accepting = () => phase === "open";
   const installed = config.installed === undefined ? undefined : installedDocuments({ config, authority, emit, gates, accepting });
   const { runtime, ingress } = await createCallableHost({ config, epoch: initial.ownerEpoch, emit, descriptors, gates }, authority, requests, accepting, installed);
   // A disabled reboot retains only management/history; no callable runtime or
   // descriptor is constructed merely to satisfy LMU's initial read contract.
-  emit({ type: "ready", pid: process.pid, state: initial, runtime: runtime !== undefined });
 
   let originalRuntimeClose: Promise<CloseSnapshot> | undefined;
   let originalClose: Promise<Record<string, unknown>> | undefined;
   let finalization: Promise<Record<string, unknown>> | undefined;
+  function currentOwners() {
+    return { currentRuntime: runtime?.inspect() ?? null, ingress: ingress?.inspect() ?? null, management: management?.inspect() ?? null };
+  }
   async function finishClosing(): Promise<Record<string, unknown>> {
     const original = await originalRuntimeClose ?? null;
     if (runtime !== undefined && !runtime.inspect().ownershipReleased) {
@@ -204,26 +259,26 @@ async function runtimeHost(config: HostConfig, emit: Emit): Promise<void> {
     }
     // Seal new history/recovery SQL before joining the original commands.
     // Existing release gates remain usable; they admit no new operation.
-    phase = "finalizing"; emit({ type: "close-finalizing" });
+    phase = "finalizing"; management?.sealRecovery(); emit({ type: "close-finalizing" });
     const commands = await Promise.allSettled(originalCommands);
     const updates = await Promise.allSettled(completions.values());
     const cold = await installed?.closeCold() ?? complete;
     const issues = [...commands, ...updates].flatMap(outcome => outcome.status === "rejected"
       ? [outcome.reason instanceof Error ? outcome.reason.message : String(outcome.reason)] : []);
-    if (!cold.complete || issues.length > 0) { phase = "draining"; return { complete: false, runtime: original, cold, native: { complete: false, joined: false }, issues, phase }; }
+    if (!cold.complete || issues.length > 0) { phase = "draining"; management?.recover(); return { complete: false, runtime: original, cold, native: { complete: false, joined: false }, issues, phase }; }
     const native = await authority.close();
-    if (!native.complete || issues.length > 0) { phase = "draining"; return { complete: false, runtime: original, native, issues, phase }; }
-    try { await ingress?.close(); }
-    catch (cause) { phase = "draining"; return { complete: false, runtime: original, native, issues: [cause instanceof Error ? cause.message : String(cause)], phase }; }
+    if (!native.complete || issues.length > 0) { phase = "draining"; management?.recover(); return { complete: false, runtime: original, native, issues, phase }; }
+    try { await ingress?.close(); await management?.close(); }
+    catch (cause) { phase = "draining"; management?.recover(); return { complete: false, runtime: original, native, issues: [cause instanceof Error ? cause.message : String(cause)], phase }; }
     phase = "closed";
-    return { complete: true, runtime: original, currentRuntime: runtime?.inspect() ?? null, native, descriptors, issues, ingress: ingress?.inspect() ?? null, phase };
+    return { complete: true, runtime: original, ...currentOwners(), native, descriptors, issues, phase };
   }
   function closeHost(recover: boolean): Promise<Record<string, unknown>> {
     if (!recover && originalClose !== undefined) { return originalClose; }
     if (finalization !== undefined) { return finalization; }
     assert.ok(phase === "open" || phase === "draining");
     if (phase === "open") {
-      phase = "draining"; ingress?.seal(); originalRuntimeClose = runtime?.close();
+      phase = "draining"; ingress?.seal(); management?.seal(); originalRuntimeClose = runtime?.close();
       if (config.unsafeEarlyIngressRelease === true) { ingress?.deliberatelyReleasePath(); }
       emit({ type: "close-draining" });
     }
@@ -233,6 +288,7 @@ async function runtimeHost(config: HostConfig, emit: Emit): Promise<void> {
     void current.then(() => { finalization = undefined; return null; }, () => { finalization = undefined; return null; });
     return current;
   }
+
 
   const handlers: Readonly<Record<string, (message: Record<string, unknown>) => unknown>> = {
     ...faultControls(authority, gates),
@@ -254,32 +310,20 @@ async function runtimeHost(config: HostConfig, emit: Emit): Promise<void> {
       if (!runtime) { return { status: "refused", reason: "disabled" }; }
       const binding = await installed?.publication(generation);
       const original = requestFor(authority.read(), attempt, generation);
-      const admitted = await authority.accept(original, binding);
-      if (admitted["status"] !== "accepted") { return admitted; }
-      requests.set(attempt, original);
-      try {
-        assert.deepEqual(authority.read(), { domainId: original.domainId, head: original.expectedHead, basis: original.basis });
-        // The durable intent's baseline is checked immediately before the
-        // unchanged library starts; there is no asynchronous admission gap.
-        const started = runtime.startUpdate({ attemptId: attempt, candidate: original.candidate });
-        if (started.status === "refused") { await authority.interruptIntent(original); return started; }
-        handles.set(attempt, started.handle);
-        const completion = started.handle.completion.then(async result => {
-          if (result.publication.status === "not-requested") { await authority.interruptIntent(original); }
-          return result;
-        });
-        completions.set(attempt, completion); void completion.catch(() => null);
-        return { status: started.status, request: original };
-      } catch (cause) {
-        try { await authority.interruptIntent(original); }
-        catch (cleanup) { throw new AggregateError([cause, cleanup], "Host start and original intent disposition failed", { cause: cleanup }); }
-        throw cause;
-      }
+      return await startOriginal({ authority, runtime, requests, handles, completions }, original, binding);
     },
+    "preview-update": message => previewUpdate(authority, identifier(message["attempt"]), identifier(message["generation"])),
+    "apply-preview": async message => {
+      const preview = parseUpdatePreview(message["preview"]);
+      await validatePreviewInstallation(authority, preview);
+      return await startOriginal({ authority, runtime, requests, handles, completions }, preview.request, preview.binding ?? undefined);
+    },
+    "management-view": async () => managementView(await authority.managementSnapshot(), authority.inspect(), runtime?.inspect()),
+    "management-receipt": message => originalManagementObservation(authority, identifier(message["attempt"])),
     completion: message => { const completion = completions.get(identifier(message["attempt"])); assert.ok(completion); return completion; },
     lookup: message => authority.lookup(parseRequest(message["request"])),
     intent: async message => await authority.intent(parseRequest(message["request"])) ?? null,
-    inspect: () => ({ phase, state: authority.inspect(), runtime: runtime?.inspect() ?? null, descriptors, ingress: ingress?.inspect() ?? null }),
+    inspect: () => ({ phase, state: authority.inspect(), runtime: runtime?.inspect() ?? null, descriptors, ingress: ingress?.inspect() ?? null, management: management?.inspect() ?? null }),
     disable: async () => { assert.equal(installed, undefined, "signed disable requires an original management request"); await authority.disable(); return authority.inspect(); },
     manage: message => { assert.ok(installed); return installed.manage(parseManagementRequest(message["request"])); },
     "management-lookup": message => authority.lookupManagement(parseManagementRequest(message["request"])),
@@ -298,7 +342,7 @@ async function runtimeHost(config: HostConfig, emit: Emit): Promise<void> {
     close: () => closeHost(false),
     "finalize-close": () => closeHost(true),
   };
-  const recovery = new Set(["release", "inspect", "lookup", "intent", "reconcile", "retry-cleanup", "close", "finalize-close", "installed", "management-lookup"]);
+  const recovery = new Set(["release", "inspect", "lookup", "intent", "reconcile", "retry-cleanup", "close", "finalize-close", "installed", "management-lookup", "management-view", "management-receipt"]);
   const closingCommands = new Set(["close", "finalize-close"]);
   async function handle(message: Record<string, unknown>): Promise<unknown> {
     const command = string(message["command"]);
@@ -308,6 +352,17 @@ async function runtimeHost(config: HostConfig, emit: Emit): Promise<void> {
     const handler = handlers[command]; assert.ok(handler, "unknown bounded Host command: " + command);
     return await handler(message);
   }
+  function track(original: Promise<unknown>): Promise<unknown> {
+    originalCommands.add(original);
+    void original.then(() => { originalCommands.delete(original); return null; }, () => { originalCommands.delete(original); return null; });
+    return original;
+  }
+  if (config.management !== undefined) {
+    management = new ManagementIngress(config.management, config.domain, call => track(dispatchManagement(call, handle)), emit);
+    try { await management.open(); }
+    catch (cause) { await closeFailedHost(cause, { authority, runtime, owner: undefined, ingress, installed, management }); }
+  }
+  emit({ type: "ready", pid: process.pid, state: initial, runtime: runtime !== undefined });
   const lines = createInterface({ input: process.stdin, crlfDelay: Infinity });
   for await (const line of lines) {
     const message = record(JSON.parse(line)); const id = identifier(message["id"]);

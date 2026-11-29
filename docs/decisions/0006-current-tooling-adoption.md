@@ -1,12 +1,19 @@
 # ADR-0006: current tooling and concrete module reuse
 
-Status: owner-authorized implementation, 2026-11-27. Native qualification and
-normal bootstrap admission are tracked by [Programme D](../plans/tooling-and-module-reuse-plan.md)
-and [LMU PR #12](https://github.com/agent-teams-ai/live-module-updates/pull/12).
-This decision supersedes ADR-0002's initial tooling selection only after those
-gates succeed. Package availability alone is not accepted source admission.
-The [current native checkpoint](../reviews/tooling-and-module-reuse-2026-11-27.md#current-source-review-and-native-checkpoint)
-passed on 014815f5; ordinary Central admission remains pending.
+Status: accepted tooling migration, 2026-11-28, through
+[LMU PR #12](https://github.com/agent-teams-ai/live-module-updates/pull/12)
+and resulting main
+[`c78e72cae3aef5a53aa2ce0a66c1289f7a31c361`](https://github.com/agent-teams-ai/live-module-updates/commit/c78e72cae3aef5a53aa2ce0a66c1289f7a31c361).
+The actual main [native route](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46196504960),
+[packed reference](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46196505280)
+and [source admission](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46196505407)
+passed. This decision supersedes ADR-0002's initial tooling selection for that
+qualified source. Later consumer changes require their own complete checks.
+[Programme D](../plans/tooling-and-module-reuse-plan.md) and its
+[delivery review](../reviews/tooling-and-module-reuse-2026-11-27.md#delivery-reconciliation-2026-11-28)
+retain the earlier source-specific results and failures. Source admission reports
+`configured_not_qualified`; managed Docs, registration, product and npm release
+remain separate.
 
 ## Current exact graph
 
@@ -70,18 +77,27 @@ also pass. Historical sealed fixtures and evidence remain unchanged.
 
 ## Ordinary admission remains an upstream contract
 
-The currently pinned Central bootstrap implementation accepts the previous
-schema/Stack route. Its owning
-[PR #447](https://github.com/agent-teams-ai/.github/pull/447) proposes the schema-5
+The former pinned Central bootstrap implementation accepted the previous
+schema/Stack route and genuinely rejected this migration. Its owning
+[PR #447](https://github.com/agent-teams-ai/.github/pull/447) supplied the schema-5
 reader. Initially inspected source 050d47ec66717f0f177b586c36520eb09f3ab4e0
 recognized Foundation 4.0.2/FMS 0.4.3/Stack 0.3.1. Follow-up source
 [4049391](https://github.com/agent-teams-ai/.github/commit/404939142f6e4bbd03fe53a1f710feed310971a3)
-retains that tuple and adds 4.0.3/0.4.4/0.4.0. It remains an unmerged proposal;
-its source compatibility does not establish accepted workflow authority.
+retains that tuple and adds 4.0.3/0.4.4/0.4.0. Those earlier observations were
+proposal evidence, not accepted workflow authority.
+
+On 2026-11-28, the ordinary protected squash accepted exact reviewed tree
+`586d97334afc6bdd7854f14ce08089f6a71851c1` as
+[`57e3f5b91a9a0699b50d3553009b13112e0b1823`](https://github.com/agent-teams-ai/.github/commit/57e3f5b91a9a0699b50d3553009b13112e0b1823).
+The actual resulting-main [Node 26](https://github.com/agent-teams-ai/.github/actions/runs/46194713347)
+and [Node 24](https://github.com/agent-teams-ai/.github/actions/runs/46194713415)
+complete routes passed. The existing reusable admission caller now selects only
+that accepted immutable revision. The FMS standard/content digest and separate
+commit-identity caller retain their previous owners and pins.
 
 The independent LMU migration passed its native and packed routes on 014815f5.
-Before normal merge, recheck the accepted upstream source and use its legitimately
-admitted immutable revision once available. Do not copy its checker,
+The actual consumer main above passed its fresh native and admission checks
+with that accepted reader. Require the same complete route for later changes. Do not copy its checker,
 invent exceptions, duplicate deprecated fields, point to an unaccepted source
 or relax an existing check. The owning upstream workstream retains this change.
 Central registration, enforced protections and managed Docs admission remain

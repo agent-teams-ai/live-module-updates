@@ -13,6 +13,8 @@ jobs:
     timeout-minutes: 20
     env:
       QUALIFICATION_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      DISPLAY: :99
+      LMU_DISPLAY_UNIT: lmu-desktop-${{ github.run_id }}-${{ github.run_attempt }}.service
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -72,8 +74,64 @@ jobs:
           /usr/lib/postgresql/19/bin/initdb --version
           /usr/lib/postgresql/19/bin/pg_ctl --version
           flock --version | tee .qualification/evidence/flock-version.txt
+      - name: Install and verify the selected native Electron distribution
+        shell: bash
+        run: |
+          sudo apt-get install --yes --no-install-recommends xvfb xauth x11-utils
+          node tests/module/desktop-inputs.ts install "$RUNNER_TEMP/lmu-electron"
+          # Configure the shipped Chromium helper; keep sandbox enforcement enabled.
+          sudo chown root:root "$RUNNER_TEMP/lmu-electron/distribution/chrome-sandbox"
+          sudo chmod 4755 "$RUNNER_TEMP/lmu-electron/distribution/chrome-sandbox"
+          node tests/module/desktop-inputs.ts verify "$RUNNER_TEMP/lmu-electron/distribution" > .qualification/evidence/electron-inputs.json
+          dpkg-query -W -f='${Package}\t${Version}\n' xvfb xauth x11-utils > .qualification/evidence/desktop-display-packages.txt
+          printf 'LMU_ELECTRON_DIR=%s/lmu-electron/distribution\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - name: Start the private native display
+        id: desktop_display
+        shell: bash
+        run: |
+          export XAUTHORITY="$RUNNER_TEMP/lmu-desktop-xauthority"
+          printf 'XAUTHORITY=%s\n' "$XAUTHORITY" >> "$GITHUB_ENV"
+          test ! -e /tmp/.X11-unix/X99 && test ! -L /tmp/.X11-unix/X99
+          test ! -e /tmp/.X99-lock && test ! -L /tmp/.X99-lock
+          umask 077
+          touch "$XAUTHORITY"
+          xauth -f "$XAUTHORITY" add "$DISPLAY" . "$(mcookie)"
+          sudo systemd-run --unit="$LMU_DISPLAY_UNIT" --property=Type=exec --uid="$(id -u)" --gid="$(id -g)" --property=UMask=0077 --property=TimeoutStopSec=10s /usr/bin/Xvfb "$DISPLAY" -screen 0 1280x900x24 -nolisten tcp -auth "$XAUTHORITY"
+          timeout 10s bash -c 'until xdpyinfo -display "$DISPLAY" > .qualification/evidence/desktop-display.txt 2>&1; do sudo systemctl is-active --quiet "$LMU_DISPLAY_UNIT" || exit 1; sleep 0.1; done'
+          sudo systemctl show "$LMU_DISPLAY_UNIT" -p MainPID -p ActiveState -p SubState -p ExecStart -p User -p Group > .qualification/evidence/desktop-display-start.txt
+          test "$(sudo systemctl show "$LMU_DISPLAY_UNIT" --value -p ActiveState)" = active
+          test "$(sudo systemctl show "$LMU_DISPLAY_UNIT" --value -p MainPID)" -gt 0
       - name: Execute every native library gate
         run: pnpm check
+      - name: Stop the original native display and retain its journal
+        if: always() && steps.desktop_display.outcome != 'skipped'
+        shell: bash
+        run: |
+          cleanup_status=0
+          stop_status=0
+          show_status=0
+          sudo systemctl stop "$LMU_DISPLAY_UNIT" || stop_status=$?
+          sudo journalctl --unit="$LMU_DISPLAY_UNIT" --no-pager > .qualification/evidence/desktop-display-journal.txt || cleanup_status=$?
+          sudo systemctl show "$LMU_DISPLAY_UNIT" -p LoadState -p MainPID -p ActiveState -p SubState -p Result > .qualification/evidence/desktop-display-stop.txt || show_status=$?
+          printf 'StopExit=%s\nShowExit=%s\n' "$stop_status" "$show_status" >> .qualification/evidence/desktop-display-stop.txt
+          # A successful transient unit may already be unloaded. Its absence
+          # qualifies only after the synchronous stop of this exact unit succeeds.
+          test "$stop_status" = 0 || cleanup_status=1
+          load_state=$(awk -F= '$1 == "LoadState" { print $2 }' .qualification/evidence/desktop-display-stop.txt)
+          case "$load_state" in
+            loaded)
+              test "$show_status" = 0 || cleanup_status=1
+              test "$(awk -F= '$1 == "MainPID" { print $2 }' .qualification/evidence/desktop-display-stop.txt)" = 0 || cleanup_status=1
+              test "$(awk -F= '$1 == "ActiveState" { print $2 }' .qualification/evidence/desktop-display-stop.txt)" = inactive || cleanup_status=1
+              ;;
+            not-found)
+              test "$show_status" = 0 || cleanup_status=1
+              test "$(awk -F= '$1 == "ActiveState" { print $2 }' .qualification/evidence/desktop-display-stop.txt)" = inactive || cleanup_status=1
+              ;;
+            *) cleanup_status=1 ;;
+          esac
+          rm -f "$XAUTHORITY"
+          exit "$cleanup_status"
       - name: Retain actual qualification evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

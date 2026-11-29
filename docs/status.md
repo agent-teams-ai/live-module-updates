@@ -1,6 +1,6 @@
 # Foundation status and source map
 
-Current update: 2026-11-27. The original source table retains the 2026-11-24
+Current update: 2026-11-28. The original source table retains the 2026-11-24
 consolidation observation; dated fixture successors follow it. This is a
 dated navigation snapshot, not a second package, admission or required-check
 registry. Re-read the linked owner before implementation, adoption or merge.
@@ -14,17 +14,22 @@ the single [PR #9](https://github.com/agent-teams-ai/live-module-updates/pull/9)
 [ADR-0001](decisions/0001-cooperative-update-profile.md) selects the bounded
 cooperative fixture profile. Stronger profiles remain scoped questions.
 
-## Current tooling and reuse audit, 2026-11-27
+## Delivered tooling and reuse audit, 2026-11-28
 
-[Programme D](plans/tooling-and-module-reuse-plan.md) in the single
-[Draft PR #12](https://github.com/agent-teams-ai/live-module-updates/pull/12)
-owns the requested Foundation upgrade and deeper module audit. It corrects
-concrete GM authoring/ownership findings, retains the cohesive operation feature,
-and records the exact next native Effect/Observation decision packet.
-The [review](reviews/tooling-and-module-reuse-2026-11-27.md) separates executed
-CMS regressions, canonical tooling preparation, final native qualification and
-the existing upstream admission prerequisite. No native Effect execution support
-or final merge is inferred from the plan.
+[Programme D](plans/tooling-and-module-reuse-plan.md) was delivered in
+[PR #12](https://github.com/agent-teams-ai/live-module-updates/pull/12), merged as
+[`c78e72c`](https://github.com/agent-teams-ai/live-module-updates/commit/c78e72cae3aef5a53aa2ce0a66c1289f7a31c361).
+It adopts the reviewed Foundation cohort, corrects concrete GM authoring and
+ownership findings, retains the cohesive operation feature, and records the
+next native Effect/Observation decision packet. The resulting main passed its
+[native campaign](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46196504960),
+[headless packed consumer](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46196505280)
+and [repository admission](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46196505407).
+Admission retains the explicit `configured_not_qualified` result.
+[ADR-0006](decisions/0006-current-tooling-adoption.md) records the accepted Central
+caller and scope. The [review](reviews/tooling-and-module-reuse-2026-11-27.md)
+retains the source audit and earlier preparation evidence. This delivery does
+not qualify native Effect execution, a public package release or a product profile.
 
 ## Composed-module successor, 2026-11-27
 

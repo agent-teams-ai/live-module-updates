@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Document modules — native reference</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><p class="eyebrow">Native management reference</p><h1>Document modules</h1><p id="target"></p></header>
+  <section aria-labelledby="current-heading">
+    <div class="section-heading"><h2 id="current-heading">Current document view</h2><button id="refresh" type="button">Refresh facts</button></div>
+    <p id="selected">Reading the canonical owner…</p><p id="visibility"></p>
+    <button id="invoke" type="button">Read document</button><output id="useful" aria-live="polite"></output>
+  </section>
+  <section aria-labelledby="installed-heading">
+    <h2 id="installed-heading">Installed revisions</h2>
+    <table><thead><tr><th>Revision</th><th>Source</th><th>Artifact</th><th>Installation</th></tr></thead><tbody id="installations"></tbody></table>
+    <h3>Physical ownership</h3><ul id="acquisitions"></ul><ul id="runtime-facts"></ul>
+  </section>
+  <section aria-labelledby="update-heading">
+    <h2 id="update-heading">Review an update</h2>
+    <label for="candidate">Installed revision</label><select id="candidate"></select>
+    <button id="preview" type="button">Review update</button>
+    <p id="review-summary">Choose an installed revision. Review preserves the exact original baseline.</p>
+    <details><summary>Exact reviewed request</summary><pre id="review">No update is reviewed.</pre></details>
+    <button id="apply" type="button" disabled>Apply reviewed update</button>
+  </section>
+  <section aria-labelledby="operations-heading">
+    <h2 id="operations-heading">Original operations</h2><ul id="operations"></ul>
+    <pre id="receipt">Select an operation to read its original receipt.</pre>
+    <div class="actions"><button id="reconcile" type="button">Reconcile visibility</button><button id="cleanup" type="button">Retry owned cleanup</button></div>
+  </section>
+  <section aria-labelledby="lifecycle-heading">
+    <h2 id="lifecycle-heading">Availability and removal</h2>
+    <p>Disable closes new document calls. Removal requires a disabled, fully released installation; the original operation is retained.</p>
+    <button id="disable" type="button">Disable document view</button>
+    <label class="confirmation"><input id="confirm-remove" type="checkbox"> Remove these installed sources and keep my document data</label>
+    <pre id="remove-review">No removal is reviewed.</pre>
+    <button id="remove" type="button" disabled>Remove reviewed sources</button>
+  </section>
+  <section aria-labelledby="draft-heading">
+    <h2 id="draft-heading">Personal draft</h2><p>This local draft survives updates and reconnects. It does not alter module facts.</p>
+    <label for="draft">Draft notes</label><textarea id="draft" rows="4"></textarea>
+  </section>
+  <p id="status" role="status" aria-live="polite">Connecting…</p>
+</main>
+<script type="module" src="renderer.js"></script>
+</body>
+</html>

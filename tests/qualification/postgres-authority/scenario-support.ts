@@ -117,18 +117,19 @@ export interface Campaign {
   readonly owners: HostClient[];
   readonly orphanClients: Set<number>;
 }
-export async function launch(campaign: Campaign, domain: string, options: Partial<Pick<HostConfig, "unsafeGate" | "mode" | "law" | "maxAttempts" | "ingress" | "unsafeEarlyIngressRelease" | "incompleteInitialRelease" | "installed" | "failInstalledPreparation">> = {}): Promise<HostClient> {
+export async function launch(campaign: Campaign, domain: string, options: Partial<Pick<HostConfig, "unsafeGate" | "mode" | "law" | "maxAttempts" | "ingress" | "management" | "unsafeEarlyIngressRelease" | "incompleteInitialRelease" | "installed" | "failInstalledPreparation">> = {}): Promise<HostClient> {
   const directory = join(campaign.directory, domain); await mkdir(directory, { recursive: true, mode: 0o700 });
   const config: HostConfig = { connection: campaign.connection, domain, directory, mode: options.mode ?? "runtime",
     ...(options.maxAttempts === undefined ? {} : { maxAttempts: options.maxAttempts }),
     ...(options.ingress === undefined ? {} : { ingress: options.ingress }),
+    ...(options.management === undefined ? {} : { management: options.management }),
     ...(options.unsafeEarlyIngressRelease === true ? { unsafeEarlyIngressRelease: true } : {}),
     ...(options.incompleteInitialRelease === true ? { incompleteInitialRelease: true } : {}),
     ...(options.installed === undefined ? {} : { installed: options.installed }),
     ...(options.failInstalledPreparation === true ? { failInstalledPreparation: true } : {}),
     ...(options.law === undefined ? {} : { law: options.law }),
     ...(options.unsafeGate === true ? { unsafeGate: true } : {}) };
-  const path = join(directory, "config-" + campaign.owners.length + ".json"); await writeFile(path, JSON.stringify(config));
+  const path = join(directory, "config-" + campaign.owners.length + ".json"); await writeFile(path, JSON.stringify(config), { mode: 0o600 });
   const lockFile = join(directory, "owner.lock");
   const native = await startOwner({ lockFile, script: campaign.script, args: [path] });
   const owner = new HostClient(native, lockFile, campaign.orphanClients); campaign.owners.push(owner); return owner;

@@ -4,7 +4,7 @@ workspace:
   manifest: pnpm-workspace.yaml
 rootPackage: true
 packageRoots: []
-governedRoots: [src, scripts, tests/features, tests/module, tests/qualification/postgres-authority]
+governedRoots: [src, scripts, tests/features, tests/module, tests/qualification/postgres-authority, tests/qualification/desktop-document]
 boundaries:
   - id: update-application
     roots: [src/features/update-operation/application]
@@ -100,7 +100,7 @@ boundaries:
     roots: [tests/module]
     entrypoints: []
     allow:
-      boundaries: [module-public, module-resources, module-testing, quality-tooling, postgres-authority-reference]
+      boundaries: [module-public, module-resources, module-testing, quality-tooling, postgres-authority-reference, desktop-document-reference]
       packages: ["@get-modular/resources", "@get-modular/core", "@get-modular/assembly", "@get-modular/conformance", "@extension-foundation/node-artifact", "playwright"]
       builtins: ["node:assert/strict", "node:child_process", "node:crypto", "node:fs", "node:fs/promises", "node:module", "node:net", "node:os", "node:path", "node:test", "node:timers/promises", "node:url", "node:util"]
       runtimeReferences: []
@@ -114,9 +114,27 @@ boundaries:
       - tests/qualification/postgres-authority/scenario-support.ts
       - tests/qualification/postgres-authority/artifact-loader.ts
       - tests/qualification/postgres-authority/artifact-generation.ts
+      - tests/qualification/postgres-authority/installed-contract.ts
       - tests/qualification/postgres-authority/installed-lifecycle-cases.ts
+      - tests/qualification/postgres-authority/management-cases.ts
+      - tests/qualification/postgres-authority/management.ts
+      - tests/qualification/postgres-authority/management-wire.ts
+      - tests/qualification/postgres-authority/protocol.ts
     allow:
       boundaries: [module-public, module-testing]
       packages: ["@extension-foundation/core", "@extension-foundation/node-artifact", "@get-modular/resources"]
       builtins: ["node:assert/strict", "node:child_process", "node:crypto", "node:fs", "node:fs/promises", "node:net", "node:os", "node:path", "node:readline", "node:timers/promises", "node:url", "node:util"]
+      runtimeReferences: []
+  - id: desktop-document-reference
+    dependencyMode: development
+    roots: [tests/qualification/desktop-document]
+    entrypoints:
+      - tests/qualification/desktop-document/main.ts
+      - tests/qualification/desktop-document/preload.ts
+      - tests/qualification/desktop-document/renderer.ts
+      - tests/qualification/desktop-document/management-client.ts
+    allow:
+      boundaries: [postgres-authority-reference]
+      packages: [electron]
+      builtins: ["node:assert/strict", "node:fs", "node:net", "node:path", "node:url"]
       runtimeReferences: []

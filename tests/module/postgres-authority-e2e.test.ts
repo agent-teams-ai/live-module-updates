@@ -6,9 +6,13 @@ import test from "node:test";
 import { installedDocumentContract, type ArtifactReference } from "../qualification/postgres-authority/artifact-generation.ts";
 import { startPostgres, sql, type PostgresCluster } from "../qualification/postgres-authority/infrastructure.ts";
 import { runInstalledCases, type InstalledCaseInputs } from "../qualification/postgres-authority/installed-lifecycle-cases.ts";
+import { runManagementCases } from "../qualification/postgres-authority/management-cases.ts";
 import { runCampaign, type EvidenceRow } from "../qualification/postgres-authority/scenarios.ts";
 import { eventually, processState, type Campaign } from "../qualification/postgres-authority/scenario-support.ts";
 import type { RegistryTools, SignedArtifact } from "./ef-contract.ts";
+import { desktopCases, runDesktopCases } from "./desktop-cases.ts";
+import { prepareDesktopFixture } from "./desktop-package-fixture.ts";
+import { joinDesktop, type DesktopCampaign } from "./desktop-support.ts";
 import { createEfRegistry, nativeReleases, selectedRegistryTools } from "./ef-registry.ts";
 import { digest, root } from "./pack-operation.ts";
 import { preparePostgresFixture } from "./postgres-package-fixture.ts";
@@ -20,6 +24,7 @@ interface NativeOwners {
   readonly campaign: Campaign | undefined;
   readonly registry: NativeRegistry | undefined;
   readonly registryConstructionStarted: boolean;
+  readonly desktop: DesktopCampaign | undefined;
 }
 const installedNames = [
   "installed-document-whole-journey-and-independent-domain",
@@ -78,10 +83,10 @@ async function installedInputs(fixture: Fixture, registry: NativeRegistry, tools
 }
 
 async function reportCampaignFailure(fixture: Fixture, failures: unknown[],
-  custody: { readonly released: boolean; readonly removed: boolean; readonly stopped: boolean; readonly registryStopped: boolean; readonly clusterDirectory: string | undefined }): Promise<never> {
+  custody: { readonly released: boolean; readonly removed: boolean; readonly stopped: boolean; readonly registryStopped: boolean; readonly desktopStopped: boolean; readonly clusterDirectory: string | undefined }): Promise<never> {
   try {
     await writeFile(join(fixture.destination, "cleanup-failures.json"), JSON.stringify({ complete: false, returnedCustodyReleased: custody.released,
-      retainedConsumer: custody.removed ? null : fixture.temporary, registryStopped: custody.registryStopped,
+      retainedConsumer: custody.removed ? null : fixture.temporary, registryStopped: custody.registryStopped, desktopStopped: custody.desktopStopped,
       retainedPostgres: custody.clusterDirectory === undefined ? "see native startup owner diagnostic" : custody.stopped ? null : custody.clusterDirectory,
       failures: failures.map(cause => cause instanceof Error ? cause.stack ?? cause.message : String(cause)) }, null, 2) + "\n");
   } catch (observation) { failures.push(observation); }
@@ -91,6 +96,8 @@ async function reportCampaignFailure(fixture: Fixture, failures: unknown[],
 
 async function joinCampaignOwners(native: NativeOwners, failures: unknown[]) {
   const { cluster, campaign, registry } = native;
+  let desktopStopped = false;
+  try { desktopStopped = await joinDesktop(native.desktop); } catch (cause) { failures.push(cause); }
   // Every native owner is attempted even after a prior join failure. Preserve
   // the primary error and each cleanup failure; never erase a stable lock inode
   // while any of its real owners or orphan SQL clients may still exist.
@@ -106,8 +113,8 @@ async function joinCampaignOwners(native: NativeOwners, failures: unknown[]) {
   let registryStopped = !native.registryConstructionStarted;
   try { if (registry !== undefined) { await registry.close(); registryStopped = true; } }
   catch (cause) { failures.push(cause); }
-  const released = stopped && registryStopped && owners.every(outcome => outcome.status === "fulfilled") && clients.every(outcome => outcome.status === "fulfilled");
-  return { released, stopped, registryStopped, clusterDirectory: cluster?.directory };
+  const released = stopped && registryStopped && desktopStopped && owners.every(outcome => outcome.status === "fulfilled") && clients.every(outcome => outcome.status === "fulfilled");
+  return { released, stopped, registryStopped, desktopStopped, clusterDirectory: cluster?.directory };
 }
 
 async function settleCampaign(fixture: Fixture, native: NativeOwners, failures: unknown[]): Promise<void> {
@@ -118,7 +125,7 @@ async function settleCampaign(fixture: Fixture, native: NativeOwners, failures: 
   if (failures.length > 0) { await reportCampaignFailure(fixture, failures, { ...custody, removed }); }
 }
 
-await test("installed LMU with actual PostgreSQL authority, signed document lifecycle and crash reconstruction", { timeout: 360_000 }, async context => {
+await test("installed LMU with PostgreSQL authority, signed lifecycle and native Desktop management", { timeout: 600_000 }, async context => {
   assert.equal(process.platform, "linux"); assert.equal(process.arch, "x64");
   const directory = process.env["EF_ARTIFACT_TOOLS_DIR"];
   assert.ok(directory !== undefined && directory.length > 0, "the selected real native artifact tools must be installed; no skip or substitute");
@@ -128,10 +135,14 @@ await test("installed LMU with actual PostgreSQL authority, signed document life
   let campaign: Campaign | undefined;
   let registry: NativeRegistry | undefined;
   let registryConstructionStarted = false;
+  let desktop: DesktopCampaign | undefined;
   let rows: readonly EvidenceRow[] = [];
   const failures: unknown[] = [];
   try {
     await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows: [] }) + "\n");
+    const desktopFixture = await prepareDesktopFixture(fixture);
+    const desktopDirectory = join(fixture.temporary, "desktop-native"); await mkdir(desktopDirectory, { mode: 0o700 });
+    desktop = { fixture: desktopFixture, directory: desktopDirectory, destination: fixture.destination, sessions: [], unresolvedLaunches: 0 };
     cluster = await startPostgres();
     const schema = await readFile(join(root, "tests/qualification/postgres-authority/schema.sql"), "utf8");
     await sql(cluster.connection, schema);
@@ -139,6 +150,12 @@ await test("installed LMU with actual PostgreSQL authority, signed document life
     for (const path of ["tests/qualification/postgres-authority/scenarios.ts", "tests/qualification/postgres-authority/renewal-scenarios.ts",
       "tests/qualification/postgres-authority/scenario-support.ts", "tests/qualification/postgres-authority/installed-lifecycle-cases.ts",
       "tests/qualification/postgres-authority/installed-owner.ts", "tests/qualification/postgres-authority/installed-contract.ts",
+      "tests/qualification/postgres-authority/management.ts", "tests/qualification/postgres-authority/management-cases.ts",
+      "tests/qualification/postgres-authority/management-wire.ts", "tests/qualification/postgres-authority/management-ingress.ts",
+      "tests/qualification/desktop-document/main.ts", "tests/qualification/desktop-document/preload.ts",
+      "tests/qualification/desktop-document/renderer.ts", "tests/qualification/desktop-document/management-client.ts",
+      "tests/module/desktop-cases.ts", "tests/module/desktop-lifecycle-cases.ts", "tests/module/desktop-receiver-cases.ts",
+      "tests/module/desktop-support.ts", "tests/module/desktop-package-fixture.ts", "tests/module/desktop-inputs.ts",
       "tests/qualification/postgres-authority/artifact-generation.ts", "tests/qualification/postgres-authority/artifact-loader.ts",
       "tests/module/postgres-authority-e2e.test.ts", "tests/module/postgres-package-fixture.ts", "tests/module/ef-registry.ts",
       "tests/module/ef-package-fixture.ts", "tests/qualification/portable-document/consumer/author-document.ts"]) {
@@ -146,7 +163,7 @@ await test("installed LMU with actual PostgreSQL authority, signed document life
     }
     await writeFile(join(fixture.destination, "native-identities.json"), JSON.stringify({ ...fixture.identities,
       postgres: cluster.versions, flock: execFileSync("flock", ["--version"], { encoding: "utf8" }).trim(), sources,
-      tools: nativeReleases,
+      tools: nativeReleases, desktop: desktopFixture.evidence,
       profile: "single Linux host, stable flock inode, pure and verified signed documents, canonical PostgreSQL sole-writer authority" }, null, 2) + "\n");
     campaign = { connection: cluster.connection, directory: join(fixture.temporary, "owners"), script: fixture.script, owners: [], orphanClients: new Set() };
     rows = await runCampaign(campaign, async progress => {
@@ -155,6 +172,14 @@ await test("installed LMU with actual PostgreSQL authority, signed document life
     });
     assert.equal(rows.filter(row => row.outcome === "passed").length, 17);
     assert.equal(rows.filter(row => row.outcome === "rejected").length, 3);
+    const authorityRows = rows;
+    const managementRows = await runManagementCases(campaign, async progress => {
+      context.diagnostic(progress.at(-1)?.name ?? "management reference campaign");
+      await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows: [...authorityRows, ...progress] }, null, 2) + "\n");
+    });
+    assert.equal(managementRows.filter(row => row.outcome === "passed").length, 3);
+    assert.equal(managementRows.filter(row => row.outcome === "rejected").length, 1);
+    rows = [...authorityRows, ...managementRows];
     const ordinaryRows = rows;
     const publisher = join(fixture.temporary, "publisher"); await mkdir(publisher);
     registryConstructionStarted = true;
@@ -167,9 +192,17 @@ await test("installed LMU with actual PostgreSQL authority, signed document life
     assert.deepEqual(installedRows.filter(row => row.outcome === "passed").map(row => row.name).toSorted(), installedNames.toSorted());
     assert.deepEqual(installedRows.filter(row => row.outcome === "rejected").map(row => row.name).toSorted(), installedControls.toSorted());
     rows = [...ordinaryRows, ...installedRows];
+    const lifecycleRows = rows;
+    const desktopRows = await runDesktopCases(campaign, desktop, input, async progress => {
+      context.diagnostic(progress.at(-1)?.name ?? "native Desktop campaign");
+      await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows: [...lifecycleRows, ...progress] }, null, 2) + "\n");
+    });
+    assert.deepEqual(desktopRows.filter(row => row.outcome === "passed").map(row => row.name), desktopCases.map(([name]) => name));
+    assert.deepEqual(desktopRows.filter(row => row.outcome === "rejected").map(row => row.name), ["desktop-unapproved-native-sender-defect-rejected"]);
+    rows = [...lifecycleRows, ...desktopRows];
     assert.equal(new Set(rows.map(row => row.name)).size, rows.length, "native evidence rows must name distinct executed cases");
-    assert.equal(rows.filter(row => row.outcome === "passed").length, 25);
-    assert.equal(rows.filter(row => row.outcome === "rejected").length, 5);
+    assert.equal(rows.filter(row => row.outcome === "passed").length, 34);
+    assert.equal(rows.filter(row => row.outcome === "rejected").length, 7);
     assert.equal(campaign.orphanClients.size, 0, "a deliberately orphaned native SQL client is still unsettled");
     await writeFile(join(fixture.destination, "postgres-server.log"), await cluster.log());
   } catch (cause) {
@@ -180,7 +213,7 @@ await test("installed LMU with actual PostgreSQL authority, signed document life
       if (cluster) { await writeFile(join(fixture.destination, "postgres-server.log"), await cluster.log()); }
     } catch (observation) { failures.push(observation); }
   }
-  await settleCampaign(fixture, { cluster, campaign, registry, registryConstructionStarted }, failures);
+  await settleCampaign(fixture, { cluster, campaign, registry, registryConstructionStarted, desktop }, failures);
   // A passing manifest includes the actual native teardown, not only assertions
   // that ran before a possibly failed close/stop operation.
   await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: true, publicAuthorityLaws: 8, rows }, null, 2) + "\n");

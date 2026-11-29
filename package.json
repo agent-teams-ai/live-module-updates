@@ -59,6 +59,7 @@
     "@get-modular/core": "0.8.0",
     "@get-modular/resources": "0.2.2",
     "@types/node": "24.19.1",
+    "electron": "45.5.0",
     "oxlint": "1.83.0",
     "oxlint-tsgolint": "7.0.2001",
     "playwright": "1.65.1",
