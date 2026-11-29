@@ -1,0 +1,245 @@
+{
+  "status": "QUALIFIED_TEST_PRODUCER_SOURCE_PREPARATION",
+  "repository": "agent-teams-ai/extension-foundation",
+  "sourceRevision": "a57167cd5ec067ad8f7c6379ba15937ef25fe698",
+  "sourceTree": "1b86c627a6429893bbb96420ca385376b03e1597",
+  "sourceParent": "3d8a0f7af9ba2e976308536e10c40052e61f0f1c",
+  "branch": "prep/copycontent-g-source-20261129",
+  "workflow": ".github/workflows/package-conformance.yml",
+  "workflowBlobSha": "82ada605aac8d54d6276441b828d915f349c9d6d",
+  "runId": 46261229994,
+  "runAttempt": 1,
+  "jobId": 141341162176,
+  "collectorJobId": 141341599524,
+  "proofSteps": {
+    "extension.core": 17,
+    "extension.node-artifact": 18
+  },
+  "proofs": [
+    {
+      "evidence_reference": "https://api.github.com/repos/agent-teams-ai/extension-foundation/actions/jobs/141341162176/steps/17/logs#sha256=ed975b7a7041cee76a824eeb6571e4901865c8e3cb8cc0e7c479ce02a799ef45",
+      "source_revision": "a57167cd5ec067ad8f7c6379ba15937ef25fe698",
+      "proof": {
+        "schemaVersion": 1,
+        "packageId": "extension.core",
+        "repositoryId": 1333298097,
+        "sourceRevision": "a57167cd5ec067ad8f7c6379ba15937ef25fe698",
+        "runId": 46261229994,
+        "runAttempt": 1,
+        "consumerId": "qualification.headline-and-quota",
+        "implementationId": "extension.core.contributions",
+        "conformanceVersion": "0.1.0",
+        "conformanceSha256": "sha256:18064d33a88ca73973bf58851f6a51b76a602a930128f06b7c2a5b5705bf473b",
+        "sourceInputsSha256": "sha256:bad71b7d47b26eff4e714bc32db6465758b3bb2d714a79b10c3a91dea14dd8e1",
+        "artifactName": "extension-foundation-core-0.0.0.tgz",
+        "artifactSha256": "sha256:69e28e28eb7e134598903cbc09edd637599f69a4681581b2e93d4af388ef6802"
+      }
+    },
+    {
+      "evidence_reference": "https://api.github.com/repos/agent-teams-ai/extension-foundation/actions/jobs/141341162176/steps/18/logs#sha256=5f833735f51bcc8df5d6e470243f1422f3053d6c93ce1756fd770cb22e5a7dae",
+      "source_revision": "a57167cd5ec067ad8f7c6379ba15937ef25fe698",
+      "proof": {
+        "schemaVersion": 1,
+        "packageId": "extension.node-artifact",
+        "repositoryId": 1333298097,
+        "sourceRevision": "a57167cd5ec067ad8f7c6379ba15937ef25fe698",
+        "runId": 46261229994,
+        "runAttempt": 1,
+        "consumerId": "qualification.signed-artifact-host",
+        "implementationId": "extension.node-artifact.verified-artifact",
+        "conformanceVersion": "0.1.0",
+        "conformanceSha256": "sha256:455b17ab9c557024ecff921a0b8b9e3cface6eb3ca661e30e7bba21aaf3f87b6",
+        "sourceInputsSha256": "sha256:bad71b7d47b26eff4e714bc32db6465758b3bb2d714a79b10c3a91dea14dd8e1",
+        "artifactName": "extension-foundation-node-artifact-0.0.0.tgz",
+        "artifactSha256": "sha256:9f86a7464506a5532f5d9df7f54a58339f6d2b98d3bb264fe86c51f44cd70ab9"
+      }
+    }
+  ],
+  "artifact": {
+    "artifactId": 15309903411,
+    "zipSha256": "485edc6fcc6adc25ea5cd243ce1b789ffeb7c2227218fea99b8505644d7faf66",
+    "zipBytes": 32990,
+    "members": [
+      {
+        "name": "extension-foundation-core-0.0.0.tgz",
+        "size": 11189,
+        "sha256": "69e28e28eb7e134598903cbc09edd637599f69a4681581b2e93d4af388ef6802",
+        "integrity": "sha512-eBkOdLYWdxTHLUZVq+dIgXuhffnD8maMQkx+U/xX6D12Vv+4lpKyULt+PnedwnZgg39T5ZUyB0wsJ23DOtlX9g=="
+      },
+      {
+        "name": "extension-foundation-node-artifact-0.0.0.tgz",
+        "size": 21422,
+        "sha256": "9f86a7464506a5532f5d9df7f54a58339f6d2b98d3bb264fe86c51f44cd70ab9",
+        "integrity": "sha512-xtxyslaiqDp7GmItakG8sphxQmOfpqigGc24C9jJqJvoJXIf5nX+uLE6OsU2s6wIdUwNAKhWKmxb2C23On0jCQ=="
+      }
+    ]
+  },
+  "sourceInputVerification": {
+    "fileCount": 146,
+    "sha256": "sha256:bad71b7d47b26eff4e714bc32db6465758b3bb2d714a79b10c3a91dea14dd8e1",
+    "conformances": [
+      {
+        "packageId": "extension.core",
+        "files": 4,
+        "conformanceSha256": "sha256:18064d33a88ca73973bf58851f6a51b76a602a930128f06b7c2a5b5705bf473b"
+      },
+      {
+        "packageId": "extension.node-artifact",
+        "files": 11,
+        "conformanceSha256": "sha256:455b17ab9c557024ecff921a0b8b9e3cface6eb3ca661e30e7bba21aaf3f87b6"
+      }
+    ]
+  },
+  "runtime": [
+    "26.12.1",
+    "24.22.3"
+  ],
+  "packageManager": "11.18.0",
+  "compiler": "7.0.2",
+  "nativeTools": {
+    "ORAS": "1.4.0",
+    "Cosign": "3.1.6",
+    "Distribution": "3.1.2"
+  },
+  "capturedContentControls": [
+    {
+      "rawUtf8Bom": true,
+      "cloneTransfer": true,
+      "inertCopy": true,
+      "recipientRefusals": [
+        "module-substitution",
+        "asset-substitution",
+        "missing-module",
+        "missing-asset",
+        "duplicate-module",
+        "duplicate-asset",
+        "extra-file",
+        "reordered-closure",
+        "facts-substitution"
+      ],
+      "control": {
+        "defect": "original-buffer-alias",
+        "original": "sha256:a4b57129ea340642f6ed24f33502d4f17b4f03ad4a3f750c950fc5a857f95d49",
+        "mutated": "sha256:0202f949e40cb13294217fed15f1a589d3602f5190662d0a8f62a7735ea26db7",
+        "usefulBaseline": true,
+        "firstOracle": "ef.transfer.copy-isolation",
+        "restored": true
+      }
+    },
+    {
+      "rawUtf8Bom": true,
+      "cloneTransfer": true,
+      "inertCopy": true,
+      "recipientRefusals": [
+        "module-substitution",
+        "asset-substitution",
+        "missing-module",
+        "missing-asset",
+        "duplicate-module",
+        "duplicate-asset",
+        "extra-file",
+        "reordered-closure",
+        "facts-substitution"
+      ],
+      "control": {
+        "defect": "original-buffer-alias",
+        "original": "sha256:a4b57129ea340642f6ed24f33502d4f17b4f03ad4a3f750c950fc5a857f95d49",
+        "mutated": "sha256:0202f949e40cb13294217fed15f1a589d3602f5190662d0a8f62a7735ea26db7",
+        "usefulBaseline": true,
+        "firstOracle": "ef.transfer.copy-isolation",
+        "restored": true
+      }
+    }
+  ],
+  "package": {
+    "name": "@extension-foundation/node-artifact",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "agentTeamsArchitecture": {
+      "role": "integration-adapter",
+      "ownerDocument": "ADR-0016"
+    },
+    "files": [
+      "dist"
+    ],
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      }
+    },
+    "dependencies": {
+      "es-module-lexer": "3.0.5"
+    },
+    "devDependencies": {
+      "@types/node": "24.13.3"
+    },
+    "scripts": {
+      "build": "tsc --project tsconfig.json --pretty false",
+      "check": "pnpm run clean && pnpm run typecheck && pnpm run build && pnpm run test",
+      "clean": "node -e \"const fs=require('node:fs'); for (const path of ['dist','.cache']) fs.rmSync(path, { recursive: true, force: true })\"",
+      "test": "node --test --test-concurrency=1",
+      "typecheck": "tsc --project tsconfig.json --noEmit --pretty false"
+    }
+  },
+  "packageInventory": [
+    "package/dist/features/verified-artifact/contracts.js",
+    "package/dist/features/verified-artifact/evaluate.js",
+    "package/dist/features/verified-artifact/index.js",
+    "package/dist/index.js",
+    "package/dist/features/verified-artifact/manifest.js",
+    "package/dist/features/verified-artifact/native.js",
+    "package/dist/features/verified-artifact/staging.js",
+    "package/dist/features/verified-artifact/verify.js",
+    "package/package.json",
+    "package/dist/features/verified-artifact/contracts.d.ts.map",
+    "package/dist/features/verified-artifact/evaluate.d.ts.map",
+    "package/dist/features/verified-artifact/index.d.ts.map",
+    "package/dist/index.d.ts.map",
+    "package/dist/features/verified-artifact/manifest.d.ts.map",
+    "package/dist/features/verified-artifact/native.d.ts.map",
+    "package/dist/features/verified-artifact/staging.d.ts.map",
+    "package/dist/features/verified-artifact/verify.d.ts.map",
+    "package/README.md",
+    "package/dist/features/verified-artifact/contracts.d.ts",
+    "package/dist/features/verified-artifact/evaluate.d.ts",
+    "package/dist/features/verified-artifact/index.d.ts",
+    "package/dist/index.d.ts",
+    "package/dist/features/verified-artifact/manifest.d.ts",
+    "package/dist/features/verified-artifact/native.d.ts",
+    "package/dist/features/verified-artifact/staging.d.ts",
+    "package/dist/features/verified-artifact/verify.d.ts",
+    "package/LICENSE"
+  ],
+  "logs": {
+    "ef-copycontent-hosted-conformance.log": {
+      "sha256": "7ef65e2d292ba73cfbe1a1876ff3e20da6011b71390e1a18ef8e55b7bcf8dba8",
+      "bytes": 108693
+    },
+    "ef-copycontent-hosted-collector.log": {
+      "sha256": "8b6d192586708991c8c3e234405ca4b931c8aff87bc8782b5b2407f1eb15fb5f",
+      "bytes": 20070
+    }
+  },
+  "scopeLimits": [
+    "Producing push intentionally skipped package-admission; this evidence is not online package admission.",
+    "No managed consumer admission, full EF70 delivery, publication or accepted G adoption is claimed.",
+    "Candidate still requires actual post-EF70-acceptance source reconciliation and qualification before accepted dependent integration.",
+    "This archived hosted package can feed a separately labelled G preparation campaign using the unchanged native gates."
+  ],
+  "refsReadback": [
+    {
+      "ref": "refs/heads/docs/coordinated-module-foundation-20261126",
+      "sha": "3d8a0f7af9ba2e976308536e10c40052e61f0f1c"
+    },
+    {
+      "ref": "refs/heads/main",
+      "sha": "65233d072c7010938b1d641ff70b1341769d76fb"
+    },
+    {
+      "ref": "refs/heads/prep/copycontent-g-source-20261129",
+      "sha": "a57167cd5ec067ad8f7c6379ba15937ef25fe698"
+    }
+  ]
+}
