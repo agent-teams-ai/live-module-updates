@@ -11,6 +11,10 @@ const retainedVersions: Readonly<Record<string, string>> = {
   "@extension-foundation/core": "0.0.0", "@extension-foundation/node-artifact": "0.0.0", "es-module-lexer": "3.0.5",
 };
 const lexerIntegrity = "sha512-RNq2lKJw53c7z9QRHeiKeA6Ez0oikOqiBGdmxQhKDxEiOX1g5QJR4IoFVwicn8uCZcRWNrXC3NZaJihgK7aEbg==";
+const producerProofSteps: Readonly<Record<string, { readonly core: number; readonly artifact: number }>> = {
+  "d8864f5a15e498031cc587eefc8d587422347aaa": { core: 16, artifact: 17 },
+  "82ada605aac8d54d6276441b828d915f349c9d6d": { core: 17, artifact: 18 },
+};
 const inputsDirectory = join(root, "tests/module/fixtures/ef");
 const authorSource = join(root, "tests/qualification/portable-document/consumer/author-document.ts");
 type Archive = { readonly name: string; readonly version: string; readonly path: string; readonly sha256: string; readonly integrity: string };
@@ -38,7 +42,7 @@ async function checkEfSource(consumers: readonly string[]) {
   assert.ok(maintained.length > 0 && consumers.length > 0, "EF typed quality requires actual maintained and staged inputs");
   const files = [...new Set([...maintained, authorSource, join(root, "tests/qualification/postgres-authority/artifact-generation.ts"),
     ...consumers.map(consumerSource)])].toSorted();
-  const args = ["--type-aware", "--no-ignore", "--disable-nested-config", "--format=json",
+  const args = ["--type-aware", "--threads", "1", "--no-ignore", "--disable-nested-config", "--format=json",
     "--config", join(root, ".oxlintrc.json"), ...files];
   const report = object(JSON.parse(execFileSync(join(root, "node_modules/.bin/oxlint"), args, {
     cwd: root, encoding: "utf8", timeout: 60_000, maxBuffer: 8 * 1024 * 1024,
@@ -97,7 +101,10 @@ export async function readEfRetainedInputs(): Promise<{ readonly record: Record<
   const archives = await Promise.all(entries.map((entry: unknown) => retainedArchive(entry, directory)));
   assert.deepEqual(archives.map(archive => archive.name).toSorted(), Object.keys(retainedVersions).toSorted());
   const core = object(record["coreConformance"]); const proof = object(core["proof"]); const producer = object(record["producer"]);
-  assert.equal(core["proofStep"], "Core conformance proof"); assert.equal(core["proofStepNumber"], 16);
+  const steps = producerProofSteps[text(producer, "workflowBlobSha")];
+  assert.ok(steps !== undefined, "EF producer proof layout must match exact reviewed workflow bytes");
+  assert.equal(core["proofStep"], "Core conformance proof"); assert.equal(core["proofStepNumber"], steps.core);
+  assert.equal(producer["proofStepNumber"], steps.artifact);
   assert.equal(proof["packageId"], "extension.core"); assert.equal(proof["implementationId"], "extension.core.contributions");
   assert.equal(proof["sourceRevision"], producer["sourceSha"]); assert.equal(String(proof["runId"]), producer["runId"]);
   assert.equal(proof["runAttempt"], producer["runAttempt"]);

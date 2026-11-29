@@ -1,0 +1,11 @@
+$ agent-teams-foundation check
+Foundation check: passed
+Foundation version: 4.0.3
+Coverage: full
+Diagnostics: 0 error(s), 0 warning(s), 0 info
+
+architecture.source-dependencies: passed
+
+quality.source-coverage: passed
+
+quality.suppression-governance: passed

@@ -1,18 +1,22 @@
 # Trusted document process cohorts: source checkpoint, 2026-11-29
 
-## Latest checkpoint after executor recovery
+## Latest checkpoint before hosted G qualification
 
-The executor returned and the original workspace survived. This commit preserves all 32 changed/new source files captured from `/workspace/scratch/8441fee0867a/lmu-process-cohort` on top of archive retention `aa2cf77ca3cebbf9f26ca0f9930d4008eed357a0`.
+The executor recovered and the original workspace survived. Source checkpoint `d026e6fa17f770390411ea9339a129f2fe092200` preserves the recovered G implementation on top of qualified archive retention `aa2cf77ca3cebbf9f26ca0f9930d4008eed357a0` and actual main `4fe978240de0da631cd8f718a45086fb20d7473c`.
 
-**This is an incomplete source-preparation checkpoint, not a passing G campaign.** The actual selected package-input update, generated/frozen lock validation, final combined native campaign and complete pipeline review are still pending.
+**The complete G profile remains under qualification.** This preparation branch now selects the authenticated EF candidate archive and its exact source-bound receipt. Accepted main and the shared EF #70 branch remain unchanged. Post-EF70-acceptance reconciliation and accepted dependent adoption remain separate requirements.
 
-The formerly unacknowledged inert-launch patch is now confirmed present: `cohort-owner.ts` SHA256 `68c0852275d266858c69b0d7a65c262cb2c5705514a21029d24e90b4c08fe48b`, `cohort-owner-check.ts` SHA256 `bb9d7d932376c742ce1956d43f55c15dc4b9fa092d20dc6a98e22db31deae311`. Its narrow post-recovery validation remains pending.
+The first authorized launch after an inert stop now retains its original `invalid-state` result without changing phase/resources. Its actual post-recovery observations test passed with eight original entries and complete fixture cleanup; the two changed files passed all 200 stock typed rules. Exact source SHA256: owner `68c0852275d266858c69b0d7a65c262cb2c5705514a21029d24e90b4c08fe48b`, owner-check `bb9d7d932376c742ce1956d43f55c15dc4b9fa092d20dc6a98e22db31deae311`.
 
-The bridge capacity correction described below has also been applied after recovery and is captured in this commit: `scenario-support.ts` SHA256 `262cf0cbeefcf923335143ef088ac7827db1f98cddb4906863a14f105555ec1c`. A real HostClient discriminator and independent review are being completed. Its mere presence does not close the finding.
+The per-acquisition bridge correction is applied and independently approved: `scenario-support.ts` SHA256 `262cf0cbeefcf923335143ef088ac7827db1f98cddb4906863a14f105555ec1c`. Its real HostClient discriminator requires B's complete native stop while A remains charged and physically stopped. This preparation includes that scenario; full execution is recorded separately.
 
-The full pre-outage 46-file quality census is retained in [its original evidence file](evidence/g-source-quality-before-restoration-20261129.json). Preserve its original source hashes; it is not a qualification of the later bridge or inert-launch modifications.
+The actual pnpm 11.25.0 frozen installation passed all 267 supply-chain entries. All 27 installed node-artifact files match the authenticated archive byte for byte. Current and historical receipt layouts passed, while an unknown workflow and incorrect proof position were rejected. The old active receipt is preserved in its original `c0a8f273...` directory. See the [native input validation](g-resume-inputs/native-input-validation.json) and [independent source review](g-resume-inputs/independent-final-source-review.json).
 
-Temporary directories and their native tools were cleared during recovery. Reestablish the actual pinned inputs before execution. The existing selected dependency pins remain unchanged until the prepared qualified TEST input is installed and its lock is verified.
+A fresh isolated source copy with a physical consumer-local dependency store passed the complete `check:fast`: compiler floor, FMS, topology, coverage scope and all four strict Stack compiler projects. Full Foundation checks then passed with zero diagnostics, including source dependencies, source coverage, suppression governance, DEV_ONLY and REGISTRY. The original shared worktree's linked dependency layout had correctly failed the coverage containment rule; no policy was relaxed to pass it. The exact source census and original logs are retained in [the final source gate receipt](g-resume-inputs/final-source-gate/validation.json).
+
+Diagnostic snapshot 6 passed all six emitted native-owner scenarios and both required emitted controls, with native teardown complete. Its first G integration scenario then exposed a test-precondition error: an already used generation was rejected before the intended attempt-capacity boundary. The scenario now uses fresh D/E generations; production refusal precedence was preserved. The later G diagnostic passed all six integration scenarios and the emitted misbound-reply control. It reused the exact unchanged emitted runtime/library/native sources after hash verification, with fresh isolated PostgreSQL, registry and original process owners. Every cleanup field, including the temporary fixture, completed. Its original result SHA256 is `47e91b37dac964d4ca6f327430980fe83e758f6bd7502b7a11076bc11aaf82c3`; [snapshot 6](evidence/g-native-diagnostic-6.json) and [snapshot 7](evidence/g-native-diagnostic-7.json) retain their separate original verdicts and provenance. The unchanged hosted Unix/PostgreSQL/Desktop profile remains a separate required result.
+
+The original pre-outage [46-file source-quality census](evidence/g-source-quality-before-restoration-20261129.json) and failed diagnostic evidence retain their exact old scope. They are not relabelled as a qualification of later source edits. The private TCP diagnostic is not a substitute for the selected hosted native profile.
 
 ## Earlier interruption record
 

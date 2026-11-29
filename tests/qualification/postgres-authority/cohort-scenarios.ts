@@ -87,8 +87,12 @@ async function noHostEvaluation(owner: HostClient, entry: NativeEntry): Promise<
 async function overlapCapacityAndRenewal(campaign: Campaign, input: InstalledCaseInputs): Promise<unknown> {
   const { setup } = await installed.seed(campaign, input, "cohort-overlap");
   const cold = await installed.boot(campaign, setup);
-  const installC = await installed.request(cold.owner, "install/C", { action: "install", installation: installed.selection(input.artifacts.plain, "C") });
-  await installed.management(cold.owner, installC); await cold.owner.finish();
+  for (const generation of ["C", "D", "E"]) {
+    const install = await installed.request(cold.owner, "install/" + generation,
+      { action: "install", installation: installed.selection(input.artifacts.plain, generation) });
+    await installed.management(cold.owner, install);
+  }
+  await cold.owner.finish();
   const { owner, initial } = await boot(campaign, setup, undefined, 2);
   const sibling = await launch(campaign, "cohort-independent"); await sibling.ready();
   await installed.signed(owner, "A", input, "plain"); const a = liveEntry(campaign, setup.domain, "A");
@@ -108,8 +112,8 @@ async function overlapCapacityAndRenewal(campaign: Campaign, input: InstalledCas
   await installed.signed(owner, "B", input, "marked"); await actualLive(a); await useful(sibling, "A");
   await releaseA(owner, held.original, input); const receipt = await finishPublication(owner);
   const disposed = await actualDisposed(campaign, a); await actualLive(b); await installed.signed(owner, "B", input, "marked");
-  assert.deepEqual(await owner.call("start", { attempt: "attempt-overflow/C", generation: "C" }), { status: "refused", reason: "attempt-capacity" });
-  const overflow = await originalIntent(campaign.connection, setup.domain, "attempt-overflow/C");
+  assert.deepEqual(await owner.call("start", { attempt: "attempt-overflow/D", generation: "D" }), { status: "refused", reason: "attempt-capacity" });
+  const overflow = await originalIntent(campaign.connection, setup.domain, "attempt-overflow/D");
   assert.equal(overflow?.["phase"], "interrupted");
   const canonical = await state(campaign.connection, setup.domain); await owner.finish(); await actualDisposed(campaign, b);
   const successor = await boot(campaign, setup, undefined, 2);
@@ -117,10 +121,11 @@ async function overlapCapacityAndRenewal(campaign: Campaign, input: InstalledCas
   assert.ok(BigInt(successor.initial.ownerEpoch) > BigInt(initial.ownerEpoch));
   const renewed = liveEntry(campaign, setup.domain, "B"); assert.notEqual(renewed.pid, b.pid); assert.notDeepEqual(renewed.binding, b.binding);
   assert.deepEqual(await successor.owner.call("lookup", { request: started["request"] }), { status: "known", receipt });
-  const fresh = record(await successor.owner.call("start", { attempt: "renewed/C", generation: "C" })); assert.equal(fresh["status"], "started");
-  const result = record(await successor.owner.call("completion", { attempt: "renewed/C" })); assert.equal(record(result["publication"])["status"], "committed");
-  await installed.signed(successor.owner, "C", input, "plain");
-  assert.deepEqual(await originalIntent(campaign.connection, setup.domain, "attempt-overflow/C"), overflow);
+  const fresh = record(await successor.owner.call("start", { attempt: "renewed/E", generation: "E" })); assert.equal(fresh["status"], "started");
+  const result = record(await successor.owner.call("completion", { attempt: "renewed/E" })); assert.equal(record(result["publication"])["status"], "committed");
+  await installed.signed(successor.owner, "E", input, "plain");
+  assert.deepEqual(await originalIntent(campaign.connection, setup.domain, "attempt-overflow/D"), overflow);
+  assert.deepEqual(await originalIntent(campaign.connection, setup.domain, "capacity/C"), attempt);
   await useful(sibling, "A"); await successor.owner.finish(); await sibling.finish(); await installed.userBytes(setup);
   assert.ok(domainEntries(campaign, setup.domain).every(entry => !entry.charged && entry.disposition !== null && nativeDispositionComplete(entry.disposition)));
   return { a, b, held: held.event, refusedThird: refused, originalA: disposed.disposition, receipt,
@@ -226,6 +231,49 @@ async function failedPreparation(campaign: Campaign, input: InstalledCaseInputs)
   await installed.userBytes(setup); return { originalA: a, rejectedCandidate: b, originalCandidateResult: result, canonicalHeadPreserved: before.head };
 }
 
+export async function independentServingHostStops(campaign: Campaign, input: InstalledCaseInputs, domain = "cohort-independent-stops"): Promise<unknown> {
+  const { setup } = await installed.seed(campaign, input, domain);
+  const bStopped = Promise.withResolvers<CohortResult>();
+  let originalA: NativeEntry | undefined; let armed = false; let paused = false;
+  const probe: CohortBridgeProbe = {
+    request: request => {
+      if (armed && request.operation.action === "stop" && request.operation.key.generation === "A") {
+        assert.ok(originalA); assert.equal(paused, false, "one original A stop request");
+        native(campaign).signal(originalA.key, "SIGSTOP"); paused = true;
+      }
+    },
+    replies: (request, response) => {
+      if (armed && request.operation.action === "stop" && request.operation.key.generation === "B") { bStopped.resolve(response); }
+      return [response];
+    },
+  };
+  const { owner } = await boot(campaign, setup, probe); await installed.signed(owner, "A", input, "plain");
+  const a = liveEntry(campaign, setup.domain, "A"); originalA = a;
+  const held = await heldA(owner); await publishB(campaign, owner, setup.domain, input);
+  const b = liveEntry(campaign, setup.domain, "B"); await actualLive(a); await actualLive(b);
+  const publication = await originalIntent(campaign.connection, setup.domain, "publish/B");
+  try {
+    armed = true; await releaseA(owner, held.original, input);
+    await eventually("the serving Host's original A stop remains native-owned", async () => domainEntries(campaign, setup.domain)
+      .find(entry => entry.key.acquisitionId === a.key.acquisitionId), entry => entry?.phase === "stopping" && entry.charged);
+    assert.equal(paused, true);
+    const closing = owner.call("close");
+    const reply = await Promise.race([bStopped.promise, closing.then(() => null)]);
+    assert.ok(reply !== null && reply.outcome.status === "disposed", "cohort.bridge-independent-stop-reserve");
+    const retainedA = domainEntries(campaign, setup.domain).find(entry => entry.key.acquisitionId === a.key.acquisitionId);
+    assert.ok(retainedA !== undefined && retainedA.charged && retainedA.phase === "stopping", "cohort.bridge-independent-stop-reserve");
+    assert.ok(a.pid !== undefined); assert.equal(await processState(a.pid), "T", "original A must still physically hold its stop slot");
+    assert.equal(nativeDispositionComplete(reply.outcome.disposition), true);
+    native(campaign).signal(a.key, "SIGCONT");
+    const completed = await owner.finish(closing);
+    await actualDisposed(campaign, a); await actualDisposed(campaign, b);
+    assert.deepEqual(await originalIntent(campaign.connection, setup.domain, "publish/B"), publication);
+    await installed.userBytes(setup);
+    return { originalA: a.key, originalB: b.key, bDisposedBeforeOriginalAResumed: reply.outcome.disposition,
+      sameServingPid: owner.native.pid, completed, publication };
+  } finally { armed = false; native(campaign).signal(a.key, "SIGCONT"); }
+}
+
 async function lateReplyWitness(campaign: Campaign, input: InstalledCaseInputs, domain: string) {
   const { setup } = await installed.seed(campaign, input, domain);
   let captured: CohortResult | undefined; let armed = false; let injected = false;
@@ -274,6 +322,7 @@ async function bindingControl(campaign: Campaign, input: InstalledCaseInputs, ro
 
 export const cohortNames = ["cohort-overlap-capacity-and-explicit-host-renewal", "cohort-host-crash-recovers-original-native-custody",
   "cohort-lost-stop-reply-joins-original-disposition", "cohort-failed-preparation-releases-original-child",
+  "cohort-independent-stop-reserve-through-serving-host",
   "cohort-late-A-reply-cannot-settle-B"] as const;
 export const cohortControls = ["cohort-request-id-only-reply-defect-rejected"] as const;
 export async function runCohortCases(campaign: Campaign, input: InstalledCaseInputs,
@@ -284,6 +333,7 @@ export async function runCohortCases(campaign: Campaign, input: InstalledCaseInp
     [cohortNames[1], () => hostCrashRecovery(campaign, input)],
     [cohortNames[2], () => lostStopReply(campaign, input)],
     [cohortNames[3], () => failedPreparation(campaign, input)],
+    [cohortNames[4], () => independentServingHostStops(campaign, input)],
   ];
   for (const [name, run] of cases) { rows.push({ name, outcome: "passed", evidence: await run() }); await report(rows); }
   await bindingControl(campaign, input, rows, report); return rows;

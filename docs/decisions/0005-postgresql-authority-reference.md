@@ -521,11 +521,13 @@ a second lifecycle store or a new product management service.
 
 ## Selected G.1 TEST continuation: trusted document process cohorts
 
-Status: selected next contract, prepared for independent source review on
-2026-11-29 before dependent code. No G execution, product executor, I
-containment or C3 scheduling result is claimed. Existing B/E/F/J evidence
-keeps its original scope. This section extends the competitive plan's G
-profile and the actual native TEST owner; it creates no product default.
+Status: selected TEST contract with source preparation and native qualification
+in progress on 2026-11-29. The [continuation checkpoint](../research/trusted-process-cohort-checkpoint-2026-11-29.md)
+separates completed checks, original failures and the final campaign still to
+qualify. No completed G profile, product executor, I containment or C3 scheduling
+result follows from source preparation. Existing B/E/F/J evidence keeps its
+original scope. This section extends the competitive plan's G profile and the
+actual native TEST owner; it creates no product default.
 
 ### Placement and sole native ownership
 
@@ -578,12 +580,25 @@ fixed document invocation/stream controls. Launch accepts only the fixed
 child entry and the bound verified content. Query is observation of the same
 native map entry, not discovery by PID, a new launch or permission to adopt.
 
-The same native entry retains its original launch, readiness, stop and native
+The native owner retains the first 64 original reservation attempts, including
+their exact refusals and failures; native entries are a subset of that history.
+Each admitted native entry retains its original launch, readiness, stop and native
 exit/capture promises. A Host-side cleanup port waits for that operation's
 terminal evidence; the existing 15-second harness observation is not the
 cleanup Promise. A missing response or disconnected observer leaves custody
 pending. Repeated lookup/stop with the same exact key joins the original;
 a changed key/payload refuses before capacity or native effects.
+One canonical parsed-operation digest binds the original reservation selection
+and launch content. Observation returns their exact settled outcomes, including
+refusals and failures. Readiness or disposition alone cannot substitute for an
+original result. An ambiguous write callback retains its original pending
+operation and capacity until a real reply or matching observation settles it.
+
+Reservation history is never evicted or refunded. Once its 64 slots are full,
+fresh unknown reservations remain inadmissible. A lost exhaustion response for
+an unrecorded attempt remains explicitly unknown; lookup cannot invent a receipt
+or treat a missing entry as evidence of nonexecution. Existing observation,
+stop and cancellation capacity remains available.
 
 Readiness requires the captured ChildProcess, its actual PID, matching
 lock device/inode and the closed child handshake. A reported PID or channel
@@ -615,9 +630,9 @@ The fixed integration vocabulary and original owners are:
 
 | Operation | Exact input and retained outcome |
 | --- | --- |
-| `reserve` | Acquisition key and exact existing selection; returns the same inert `NativeBinding` or a finite refusal. Retain the entry before any await. |
+| `reserve` | Acquisition key and exact existing selection; returns the same inert `NativeBinding` or a finite refusal. Retain the original attempt outcome before native effects or reply. |
 | `launch` | Key, binding, separately trusted `VerifiedArtifactFacts` and captured content; joins one original readiness Promise. Native setup/launch starts only after the Host confirms the exact durable binding. |
-| `lookup` | Original acquisition key, plus binding when already known; observes only that same live Campaign entry. A lost reserve reply is recoverable by its original acquisition key. Missing entry/incarnation is unknown, never absence proof. |
+| `lookup` | Original acquisition key, plus binding when already known; observes only that same retained original attempt or live Campaign entry. A lost reserve reply is recoverable for retained attempts by its original acquisition key. Missing entry/incarnation is unknown, never absence proof. |
 | `invoke` | Key, binding, original invocation ID and bounded canonical `{ revision, text }` snapshot; creates one fixed document operation with its own finalization. No file path, function, SQL or arbitrary method crosses this call. |
 | `next`, `cancel`, `finalized` | The same invocation key and bounded sequence; demand/cancellation only affect that operation, and finalization observes its original Promise. No cancellation acknowledgement replaces finalization. |
 | `stop` | Key and original stop ID; seals fresh child work and joins the same original disposal Promise. It can also terminalize a known inert reservation without starting a child. |
@@ -630,8 +645,10 @@ fabricating a process exit. The existing cleanup booleans become complete
 only when every applicable original native fact is complete.
 
 An observer sees reserved, starting, ready, stopping or settled for a known
-entry, together with its original readiness/disposition when available.
-Unknown is a distinct result. Refusals are closed reasons for capacity,
+entry, together with its original readiness/disposition, reservation/launch
+digests and settled reservation/launch/stop outcomes when available. A retained
+refused reservation without a native entry has a separate closed observation;
+it never acquires a fictional binding. Unknown is a distinct result. Refusals are closed reasons for capacity,
 conflicting identity, stale serving connection, invalid content or invalid
 operation state; arbitrary errors are bounded diagnostics, not new authority.
 The adapter must preserve those distinctions rather than converting transport
@@ -683,11 +700,14 @@ work but cannot settle B's request. Carry demand, cancellation and finalization
 through the same operation identity; reuse the qualified scoped stream owner.
 
 The initial technical envelope is two charged cohort children per domain and
-four across the native campaign, at most 64 retained native identities, four
+four across the native campaign, at most 64 retained reservation attempts and
+their native identities, four
 live data requests per child, 64 retained invocation identities per child,
 one cancellation control and one disposal control.
 Ordinary encoded frames are at most 32 KiB, verified initialization at most
-256 KiB, and at most two 8 KiB stream chunks per child may be outstanding. Reserve encoded
+256 KiB, and at most two 8 KiB stream chunks per child may be outstanding.
+Retained exact replay payload is at most 1 MiB per child; the empty terminal
+demand does not reserve another payload chunk. Reserve encoded
 bytes and pending slots for controls before data admission. Exact replay
 precedes capacity refusal. Refuse rather than evict original identities.
 
@@ -699,6 +719,15 @@ cannot wait behind data-operation completion. The diagnostic tail is 64 KiB of
 retained bytes. Stop through the captured native owner remains available under
 data saturation; cancellation
 acknowledgement does not release original work or its resources.
+
+The serving-Host bridge preserves the same per-child reserves. Its Host totals
+are eight data operations, one initialization, two cancellations and two stops;
+each child still has four data slots and one slot for each control. Read-only
+lookup has one slot per acquisition and four per Host, independent of held
+data. Native operations dispatch independently; only actual reply write
+callbacks serialize per lane. A single bounded capacity-refusal reply prevents
+overload responses from creating an unbounded queue. A real HostClient witness
+must dispose B while A's original stop remains physically live and charged.
 
 Charge actual native reservations, transferred payload/buffers and retained
 predecessors before launch. Unknown launch, held work and incomplete cleanup
@@ -721,12 +750,23 @@ Uint8Array }`. Each copy is independent caller-owned data in manifest order;
 copying or transferring it grants no current authority and performs no
 evaluation or I/O.
 
-The reviewed producer draft is tree
+The reviewed producer draft was tree
 `6eeab8f2839e96a0afe7e32d1f78a8ef5f4a8fc8`, contracts blob
-`ede087877bac13fdc05796c0f02a8637e265fa41`. It is source preparation,
-not a qualified public artifact. The retained old EF archive lacks this API.
-Bind an actual qualified successor archive before crediting installed G
-integration; do not shim the old package or import producer private modules.
+`ede087877bac13fdc05796c0f02a8637e265fa41`. Its unchanged twelve-file delta was
+qualified on current EF source as commit
+`a57167cd5ec067ad8f7c6379ba15937ef25fe698`, tree
+`1b86c627a6429893bbb96420ca385376b03e1597`, by original
+[producer run 46261229994/1](https://github.com/agent-teams-ai/extension-foundation/actions/runs/46261229994).
+The actual node-artifact archive SHA256 is
+`9f86a7464506a5532f5d9df7f54a58339f6d2b98d3bb264fe86c51f44cd70ab9`;
+the [retained producer receipt](../../tests/module/fixtures/ef/a57167cd5ec067ad8f7c6379ba15937ef25fe698/producer-qualification.json)
+binds both hosted runtimes, actual proof steps, archive bytes and source inputs.
+
+This is a qualified private TEST input for the separate preparation campaign.
+It does not satisfy EF70 acceptance, managed admission or the candidate's
+post-acceptance reconciliation prerequisite. Keep accepted adoption distinct
+from preparation evidence. The historical EF archive remains intact and lacks
+this API; do not shim it or import producer private modules.
 
 The Host verifies and copies without evaluating the successor in its realm.
 The closed transport encodes these owned bytes within its declared budget.
@@ -761,9 +801,12 @@ descendant cleanup, stale socket repair and a new native supervisor are excluded
 | `postgres-package-fixture.ts`, native campaign and current source policy | Strict installed child/proxy/bridge coverage, actual public EF transfer and complete source/native identities. |
 | Existing `consume-document-stream.ts` contract and stream cases | Preserve demand, cancellation latch, original finalization and held-resource lifetime across the process boundary. |
 
-Only the fixed document child entry and its generation adapter need new
-mechanism files if this keeps current owners readable; G cases may have one
-scenario file. None becomes a public LMU API, generic allocator or supervisor.
+The native owner, bounded wire/proxy, fixed child and generation evaluator have
+separate mechanism files. A small captured-content leaf keeps the evaluator
+independent of the transport protocol; the existing stream contract is shared
+without duplicating its qualified consumer. G cases have one scenario file and
+focused native-owner checks. None becomes a public LMU API, generic allocator
+or supervisor.
 
 The joined journey holds A's actual stream and native FD, makes B useful in
 another process, preserves useful sibling work, rejects a misbound late A
@@ -789,3 +832,12 @@ once in G/I. Public LMU production change is zero. Reliability/confidence/
 complexity is estimated 8/7/7. Exact installed inputs, all prior campaigns,
 new original native joins, complete teardown and independent review remain
 required before claiming the first trusted G profile.
+
+The implemented source exceeds that original mechanism estimate: the reviewed
+checkpoint has roughly 1,800–1,950 added mechanism lines and approximately 900
+scenario/staging lines before the final bridge witness. The growth covers
+closed wire validation, original negative-result custody and bounded transport
+accounting uncovered by review. It is charged to this TEST profile; no new
+production abstraction or hidden second cleanup owner is introduced to fit the
+estimate. Final source and execution evidence, not the planning range, determine
+the qualification claim.

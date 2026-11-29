@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "kind": "isolated-final-source-gate",
+  "date": "2026-11-29",
+  "result": "PASS",
+  "baseCommit": "d026e6fa17f770390411ea9339a129f2fe092200",
+  "sourceCensusSha256": "c3d550e9004f8054741fa25b89234185ba1cbb86cd844c0ef683ad14da22d1fb",
+  "sourceFileCount": 385,
+  "sourceCensusFile": "source-census.json",
+  "sourceIdentityMeaning": "Exact current working source snapshot, including stabilized D/E scenario selections. This is not retrospectively attributed to a future commit.",
+  "sourceUnchangedDuringChecks": true,
+  "canonicalChangesAfterSnapshot": [],
+  "consumerLocalVirtualStore": true,
+  "foundationResolvedInsideConsumer": true,
+  "rootNodeModulesChanged": false,
+  "runtime": {
+    "node": "24.22.3",
+    "pnpm": "11.25.0",
+    "typescript": "7.0.2",
+    "engineeringFoundation": "4.0.3"
+  },
+  "commands": [
+    {
+      "command": "pnpm install --frozen-lockfile --ignore-scripts --ignore-pnpmfile --engine-strict --strict-peer-dependencies --virtual-store-dir node_modules/.pnpm --reporter=append-only --fetch-retries=0 --fetch-timeout=15000 --network-concurrency=4",
+      "exitCode": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "pnpm run check:fast",
+      "exitCode": 0,
+      "result": "PASS",
+      "checks": [
+        "quality:compiler-floor",
+        "quality:fms",
+        "quality:topology",
+        "quality:scope",
+        "typecheck: tsconfig.json, tsconfig.portable.json, tsconfig.tools.json, tsconfig.tests.json"
+      ]
+    },
+    {
+      "command": "pnpm run foundation:check",
+      "exitCode": 0,
+      "result": "PASS",
+      "coverage": "full",
+      "errors": 0,
+      "warnings": 0,
+      "checks": [
+        "architecture.source-dependencies",
+        "quality.source-coverage",
+        "quality.suppression-governance"
+      ]
+    },
+    {
+      "command": "pnpm run foundation:assert-dev-only",
+      "exitCode": 0,
+      "result": "PASS",
+      "mode": "DEV_ONLY"
+    },
+    {
+      "command": "pnpm run foundation:assert-registry",
+      "exitCode": 0,
+      "result": "PASS",
+      "mode": "REGISTRY"
+    }
+  ],
+  "originalEnvironmentFailure": "The canonical worktree previously rejected an installed lint configuration resolving outside its consumer root through cross-worktree dependency links. This independent check uses a real frozen-installed graph with every Foundation virtual-store path inside the isolated consumer; no containment policy was relaxed.",
+  "independentSourceReview": {
+    "verdict": "APPROVED",
+    "inputsSha256": {
+      "docs/decisions/0005-postgresql-authority-reference.md": "4dbb5e0b6326c9251ba15bfcbc96f65995e26bab4206e2c3155150c06d7c962d",
+      "tests/qualification/postgres-authority/cohort-scenarios.ts": "2065a5744ecd8f071207664b5aa8f9f1b410ed2bb870c62d174a7be9f5d21f2f"
+    },
+    "scope": [
+      "ADR G accurately distinguishes finite 64-attempt immutable history, negative original outcomes, explicit unknown after unretained exhaustion, bridge quotas and independent lookup credits.",
+      "ADR records exact qualified EF preparation source and bytes while preserving EF70 acceptance and post-acceptance reconciliation prerequisite; it does not claim a completed G campaign.",
+      "ADR preserves the original estimate and explicitly charges the larger mechanism implementation to the TEST profile.",
+      "independentServingHostStops joins the real serving bridge, freezes original A stop, requires B complete disposal while A remains physically stopped, charged and stopping, then resumes A and requires both original dispositions plus unchanged publication/user bytes.",
+      "Fresh D/E scenario identities separate native capacity, parent attempt exhaustion and explicit renewal without reusing C generation."
+    ]
+  },
+  "logs": {
+    "foundation-registry.log": {
+      "sha256": "cff78d47e0577e0c226a608f69a478fb24780829f13925f08c3c849692e50482",
+      "bytes": 472
+    },
+    "foundation-dev-only.log": {
+      "sha256": "04f67aafc860bb2dbcea540f0a1bbebaa36f1b15b756648a6f2ec12f00c3c9cb",
+      "bytes": 153
+    },
+    "foundation-check.log": {
+      "sha256": "f1ed074da7fa14980fc515621954e55748dd806ce8c295980c9027df0285fe0b",
+      "bytes": 258
+    },
+    "check-fast.log": {
+      "sha256": "ec6c6ee5f211bc0e80a56e55efffcc6c1a9ee228c85d2b9f00369a1a4d7b2484",
+      "bytes": 2901
+    },
+    "install.log": {
+      "sha256": "1b88309e81841374125281371dd1e6d95b192a073422cdef0ffc5bd0fdd129e7",
+      "bytes": 1603
+    }
+  },
+  "limits": [
+    "This receipt covers source gates and independent source review, not the full hosted native campaign.",
+    "The independent serving Host stop case is source-reviewed here; its runtime verdict belongs to the actual campaign output.",
+    "Accepted main dependency pins and managed admission are outside this source-preparation result."
+  ],
+  "cleanup": "Removed only isolated consumer node_modules after all checks and source-integrity verification; canonical dependencies untouched."
+}

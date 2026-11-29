@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "kind": "provisional-test-candidate-input-validation",
+  "date": "2026-11-29",
+  "result": "PASS",
+  "scope": "Exact retained EF candidate inputs and narrow fixture proof reader; not the full hosted G campaign or accepted dependency adoption.",
+  "repository": "agent-teams-ai/live-module-updates",
+  "producerSource": "a57167cd5ec067ad8f7c6379ba15937ef25fe698",
+  "retentionCommit": "aa2cf77ca3cebbf9f26ca0f9930d4008eed357a0",
+  "runtime": {
+    "node": "24.22.3",
+    "pnpm": "11.25.0",
+    "typescript": "7.0.2"
+  },
+  "nativeChecks": [
+    {
+      "check": "pnpm frozen lock and active supply-chain policy",
+      "result": "PASS",
+      "exitCode": 0,
+      "entries": 267,
+      "command": "pnpm install --frozen-lockfile --lockfile-only --ignore-scripts --ignore-pnpmfile --engine-strict --strict-peer-dependencies --reporter=append-only --fetch-retries=0 --fetch-timeout=10000 --network-concurrency=4"
+    },
+    {
+      "check": "actual isolated pnpm frozen install",
+      "result": "PASS",
+      "exitCode": 0,
+      "command": "pnpm install --frozen-lockfile --ignore-scripts --ignore-pnpmfile --engine-strict --strict-peer-dependencies --reporter=append-only --fetch-retries=0 --fetch-timeout=15000 --network-concurrency=4"
+    },
+    {
+      "check": "strict TS7 helper and actual imported fixture dependencies",
+      "result": "PASS",
+      "exitCode": 0,
+      "command": "./node_modules/.bin/tsc --noEmit --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --verbatimModuleSyntax --module NodeNext --target ES2024 --moduleResolution NodeNext --allowImportingTsExtensions --lib ES2024,ESNext.Disposable --types node tests/module/ef-package-fixture.ts"
+    },
+    {
+      "check": "stock typed lint of changed helper",
+      "result": "PASS",
+      "exitCode": 0,
+      "numberOfFiles": 1,
+      "diagnostics": 0,
+      "threads": 1
+    }
+  ],
+  "installedArchive": {
+    "archiveSha256": "9f86a7464506a5532f5d9df7f54a58339f6d2b98d3bb264fe86c51f44cd70ab9",
+    "installedArchiveFileCount": 27,
+    "installedExactArchiveBytes": true,
+    "inputs": {
+      "package.json": "49eb3d7bbbdb950f477a0e79773e5b52f9300b68f16068f760afcf19972af1dc",
+      "pnpm-lock.yaml": "d903418073e2bd01fce025c85b0b4cb79a0a663a658e64b55d05bc6ab8f8ae0f",
+      "tests/module/ef-package-fixture.ts": "eaed8e03ef9f794b2720808a03655e0489a88a8e64e84c2da7c6608bb91619e6",
+      "tests/module/fixtures/ef/package-inputs.json": "2b92ff9e49ddcda62674165c6c18c92c7cbd238e901b870cbb3e4e131b5d264a"
+    }
+  },
+  "receiptProbes": [
+    {
+      "case": "authentic-candidate-proof-layout",
+      "status": "PASS",
+      "source": "a57167cd5ec067ad8f7c6379ba15937ef25fe698"
+    },
+    {
+      "case": "exact-historical-proof-layout",
+      "status": "PASS",
+      "source": "c0a8f2733b54323e2f85322b86167491a169af1d"
+    },
+    {
+      "case": "unknown-workflow-layout-rejected",
+      "status": "PASS"
+    },
+    {
+      "case": "candidate-wrong-core-proof-step-rejected",
+      "status": "PASS"
+    }
+  ],
+  "preservedEarlierAttempts": [
+    {
+      "result": "INCOMPLETE",
+      "description": "Executor interruption left the original lock-only attempt at supply-chain verification; no success was claimed."
+    },
+    {
+      "result": "FAILED",
+      "code": "ERR_PNPM_NO_OFFLINE_META",
+      "description": "Offline policy verification lacked cached @agent-teams/document-authoring registry metadata; succeeded later with ordinary online policy verification."
+    }
+  ],
+  "logs": {
+    "lmu-g-candidate-inputs-lock-generation.log": {
+      "sha256": "41a2a8911c7a4362d8a12ea63eb5c1ea6bd2e38c34b31c41f6ccae4e6e502dae",
+      "bytes": 68
+    },
+    "lmu-g-candidate-inputs-frozen-offline.log": {
+      "sha256": "6ff0353bff7c4089d0ad6e75cea8b2701933cdebd570d7ed99de51f18f65a6b4",
+      "bytes": 331
+    },
+    "lmu-g-candidate-inputs-frozen-online.log": {
+      "sha256": "3b6ce79f1c7c273b80da6807a5cdd48d7d994b9016b12331a0d7b7490ae26313",
+      "bytes": 1011
+    },
+    "lmu-g-candidate-inputs-frozen-install.log": {
+      "sha256": "dc80c5f4eb3bae993be4a4dc92ac37b37d75ceb043d89c49ab71b682f5860415",
+      "bytes": 1145
+    },
+    "lmu-g-candidate-helper-typecheck.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "lmu-g-candidate-helper-lint.json": {
+      "sha256": "bbedc1fdcf0a3bdc2e3616dda3a2f06b44bbb3a1614dc29a8f3febcb526cd1d7",
+      "bytes": 195
+    }
+  },
+  "lockfileMeaning": "The narrow five-URL/one-integrity mechanical edit was validated by native frozen operations without changing its bytes; this receipt does not claim native lockfile regeneration.",
+  "cleanup": "Isolated candidate node_modules was removed only after successful install, compiler and 27-file archive byte checks. Source and logs retained.",
+  "adoption": "Source preparation branch only. Accepted main pins and the EF70 acceptance/requalification prerequisite remain unchanged.",
+  "retainedLogBlobs": [
+    {
+      "path": "docs/research/g-resume-inputs/logs/lmu-g-candidate-inputs-lock-generation.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44a385f2d5cd85a75338fea12e1c19ebb2ecf215"
+    },
+    {
+      "path": "docs/research/g-resume-inputs/logs/lmu-g-candidate-inputs-frozen-offline.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2901f16b965b2f3b9b94f970fa2857d6a70714d1"
+    },
+    {
+      "path": "docs/research/g-resume-inputs/logs/lmu-g-candidate-inputs-frozen-online.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6dd72ef7cdb07d76b9a3cede6cf636183bf07f1e"
+    },
+    {
+      "path": "docs/research/g-resume-inputs/logs/lmu-g-candidate-inputs-frozen-install.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73414be1dfc139436bedcc71e8461e4d291a02a0"
+    },
+    {
+      "path": "docs/research/g-resume-inputs/logs/lmu-g-candidate-helper-typecheck.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/research/g-resume-inputs/logs/lmu-g-candidate-helper-lint.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86338335d5f78c4040b50ac89f307b1b7ea4e048"
+    }
+  ]
+}

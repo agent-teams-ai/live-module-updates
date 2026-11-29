@@ -1,0 +1,12 @@
+? Verifying lockfile against supply-chain policies (267 entries)...
+
+   ╭──────────────────────────────────────────────────────────────────────╮
+   │                                                                      │
+   │                 Update available! 11.25.0 → 12.23.0.                 │
+   │                 Changelog: https://pnpm.io/v/12.23.0                 │
+   │   To update, run: curl -fsSL https://get.pnpm.io/install.sh | sh -   │
+   │                                                                      │
+   ╰──────────────────────────────────────────────────────────────────────╯
+
+✓ Lockfile passes supply-chain policies (267 entries in 10.1s)
+Done in 11.3s using pnpm v11.25.0
