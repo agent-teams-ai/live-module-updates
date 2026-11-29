@@ -310,7 +310,10 @@ async function unknownClosure({ host, handles }: Scenario): Promise<void> {
 }
 async function multipleDelayed({ host, start }: Scenario): Promise<void> {
   host.authority.publicationMode("delayed");
+  host.prepareAfter("C", "second-original-request");
   const first = start("B"); const second = start("C");
+  await until(() => first.inspect().publication.status === "unknown", "b6.first-original-request");
+  host.resume("second-original-request");
   await until(() => first.inspect().publication.status === "unknown" && second.inspect().publication.status === "unknown", "b6.two-original-requests");
   host.authority.finishPending();
   await first.reconcile(); await second.reconcile();

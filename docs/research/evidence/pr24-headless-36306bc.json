@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "repository": "agent-teams-ai/live-module-updates",
+  "source": "36306bc1f75a1402207471ceefbd69bd56249d36",
+  "tree": "ebb545ebac22b7b9981bf9f80b45ef789baff300",
+  "runId": 46266262502,
+  "runAttempt": 1,
+  "jobId": 141356796234,
+  "conclusion": "success",
+  "counts": {
+    "tests": 46,
+    "pass": 46,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "artifact": {
+    "id": 15312650836,
+    "bytes": 366027,
+    "sha256": "1ad62e7508b13f61435a47d093887b75d82051404fc9be3ef5846b8d0160015f",
+    "zipCrcVerified": true,
+    "pathsAndSymlinksValidated": true,
+    "regularFiles": 205
+  },
+  "sourceBindings": {
+    "checkout": true,
+    "environment": true,
+    "artifactIdentities": true,
+    "featureContractCompiler": true,
+    "installedFeatureConsumer": true,
+    "compositionSpike": true
+  },
+  "runtime": {
+    "node": "24.22.3",
+    "typescript": "7.0.2",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "admission": {
+    "runId": 46266262832,
+    "jobId": 141356797147,
+    "conclusion": "success",
+    "qualificationScope": "configured_not_qualified"
+  },
+  "independentSourceReview": {
+    "reviewer": "recover_scope",
+    "verdict": "APPROVED_SOURCE_SCOPE_AND_EVIDENCE",
+    "productionFilesUnchanged": 19,
+    "workflowFilesUnchanged": 6
+  },
+  "scope": "Actual original packed headless and repository configured admission results; native campaign is verified separately."
+}
