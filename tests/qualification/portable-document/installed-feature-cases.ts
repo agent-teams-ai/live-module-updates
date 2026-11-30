@@ -76,8 +76,11 @@ export function registerInstalledFeatureCases(current: () => Packed, observation
     }, null, 2) + "\n");
     try {
       assert.ok(relative(packed.root, root).startsWith(".."), "consumer must not be a child of the adapter build root");
+      const installStarted = performance.now();
       const installed = await packed.installInto(root);
       lockSha256 = installed.lockSha256;
+      records.push({ label: "external-install", elapsedMs: performance.now() - installStarted });
+      await persist();
       await cp(join(root, "package-lock.json"), join(evidenceRoot, "installed-feature-package-lock.json"));
       await mkdir(join(root, "consumer"));
       await cp(join(fixtureRoot, "consumer/author-entry"), join(root, "consumer/author-entry"), { recursive: true });
@@ -96,10 +99,11 @@ export function registerInstalledFeatureCases(current: () => Packed, observation
         include: ["consumer/author-entry/**/*.ts", "consumer/installed-feature-probe.ts"],
       };
       await writeFile(join(root, "tsconfig.json"), JSON.stringify(config, null, 2));
+      const compileStarted = performance.now();
       const compile = spawnSync(compiler, ["-p", "tsconfig.json", "--pretty", "false"], {
         cwd: root, encoding: "utf8", timeout: 30_000, maxBuffer: 1024 * 1024,
       });
-      records.push({ label: "strict-author-entry", config, result: {
+      records.push({ label: "strict-author-entry", elapsedMs: performance.now() - compileStarted, config, result: {
         status: compile.status, signal: compile.signal, stdout: compile.stdout ?? "",
         stderr: compile.stderr ?? "", error: compile.error?.message ?? null,
       } });
@@ -114,9 +118,17 @@ export function registerInstalledFeatureCases(current: () => Packed, observation
       }
       assert.ok(inputs.some(path => path === join(installed.adapterRoot, "dist/index.d.ts")));
       assert.ok(inputs.every(path => !path.includes("/adapter/src/")));
+      const sourceCensus = await Promise.all(authoredFiles.map(async path => {
+        const bytes = await readFile(join(root, "consumer", path));
+        const role = path === "installed-feature-probe.ts" ? "qualification-probe"
+          : path.includes("/application/") ? "application" : "entry-or-composition";
+        return { path, role, sha256: sha256(bytes), bytes: bytes.byteLength,
+          nonblankLines: bytes.toString("utf8").split(/\r?\n/u).filter(line => line.trim() !== "").length };
+      }));
       records.push({ label: "compiler-input-inventory", inputs,
-        sources: Object.fromEntries(await Promise.all(authoredFiles.map(async path =>
-          [path, sha256(await readFile(join(root, "consumer", path)))] as const))) });
+        sources: Object.fromEntries(sourceCensus.map(source => [source.path, source.sha256])) });
+      records.push({ label: "external-author-source-census", sources: sourceCensus,
+        measurement: "Nonblank source lines (including comments), not human effort; qualification probe reported separately." });
       await persist();
 
       async function contractCase(label: string, program: string, expected: Expected): Promise<void> {
@@ -125,10 +137,11 @@ export function registerInstalledFeatureCases(current: () => Packed, observation
           const contractConfig = { compilerOptions: { ...common, noEmit: true }, files: ["contract-case.ts"] };
           await writeFile(join(directory, "contract-case.ts"), program);
           await writeFile(join(directory, "tsconfig.json"), JSON.stringify(contractConfig, null, 2));
+          const started = performance.now();
           const result = spawnSync(compiler, ["-p", "tsconfig.json", "--pretty", "false"], {
             cwd: directory, encoding: "utf8", timeout: 30_000, maxBuffer: 1024 * 1024,
           });
-          records.push({ label, expected, program, programSha256: sha256(program), config: contractConfig,
+          records.push({ label, expected, elapsedMs: performance.now() - started, program, programSha256: sha256(program), config: contractConfig,
             result: { status: result.status, signal: result.signal, stdout: result.stdout ?? "",
               stderr: result.stderr ?? "", error: result.error?.message ?? null } });
           await persist();
@@ -164,10 +177,11 @@ export function registerInstalledFeatureCases(current: () => Packed, observation
       assert.deepEqual(await readFile(join(installed.adapterRoot, hidden)), expectedHidden, "deep import target must actually exist");
       const entry = join(root, "dist/installed-feature-probe.js");
       await verifyModularRuntimeIdentity(join(installed.adapterRoot, "dist/index.js"), entry);
+      const executionStarted = performance.now();
       const execution = spawnSync(process.execPath, [entry], {
         cwd: root, encoding: "utf8", timeout: 30_000, maxBuffer: 1024 * 1024,
       });
-      records.push({ label: "installed-feature-runtime", result: {
+      records.push({ label: "installed-feature-runtime", elapsedMs: performance.now() - executionStarted, result: {
         status: execution.status, signal: execution.signal, stdout: execution.stdout ?? "",
         stderr: execution.stderr ?? "", error: execution.error?.message ?? null,
       } });
