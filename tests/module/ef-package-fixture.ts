@@ -93,9 +93,9 @@ async function retainedArchive(value: unknown, directory: string): Promise<Archi
   }
   return { name, version, path, sha256, integrity };
 }
-function inspectProofReference(producer: Record<string, unknown>, evidence: Record<string, unknown>, step: number, oracle: string): void {
+function inspectProofReference(producer: Record<string, unknown>, proofEnvelope: Record<string, unknown>, step: number, oracle: string): void {
   const prefix = "https://api.github.com/repos/agent-teams-ai/extension-foundation/actions/jobs/" + text(producer, "jobId") + "/steps/" + step + "/logs#sha256=";
-  const reference = text(evidence, "evidence_reference");
+  const reference = text(proofEnvelope, "evidence_reference");
   assert.ok(reference.startsWith(prefix) && /^[a-f0-9]{64}$/u.test(reference.slice(prefix.length)), oracle);
 }
 function inspectArtifactProof(producer: Record<string, unknown>, core: Record<string, unknown>, archive: Archive | undefined, step: number): void {
