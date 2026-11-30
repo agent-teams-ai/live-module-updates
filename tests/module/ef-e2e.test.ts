@@ -10,7 +10,11 @@ import { object } from "./pack-operation.ts";
 
 await test("retained EF receipt binds both producer proofs to installed archives", async () => {
   const baseline = await readEfRetainedInputs();
-  const originalAttempt = object(baseline.record["producer"])["runAttempt"];
+  const producer = object(baseline.record["producer"]);
+  const originalAttempt = producer["runAttempt"];
+  const coreReference = object(baseline.record["coreConformance"])["evidence_reference"];
+  const artifactReference = object(producer["collectedEvidence"])["evidence_reference"];
+  assert.ok(typeof coreReference === "string" && typeof artifactReference === "string");
   const controls = [
     ["collected", "source_revision", "0".repeat(40), "ef.receipt.collected-source"],
     ["artifact", "packageId", "extension.core", "ef.receipt.artifact-package"],
@@ -25,11 +29,14 @@ await test("retained EF receipt binds both producer proofs to installed archives
     ["core", "sourceInputsSha256", "sha256:invalid", "ef.receipt.core-source-inputs"],
     ["artifact", "sourceInputsSha256", "sha256:" + "0".repeat(64), "ef.receipt.artifact-source-inputs"],
     ["collected", "evidence_reference", "https://api.github.com/repos/agent-teams-ai/extension-foundation/actions/jobs/1/steps/18/logs#sha256=" + "0".repeat(64), "ef.receipt.artifact-reference"],
+    ["coreEvidence", "evidence_reference", artifactReference, "ef.receipt.core-reference"],
+    ["coreEvidence", "evidence_reference", coreReference.slice(0, -64) + "invalid", "ef.receipt.core-reference"],
   ] as const;
   for (const [kind, field, value, oracle] of controls) {
     const record = object(JSON.parse(baseline.bytes.toString("utf8")));
     const collected = object(object(record["producer"])["collectedEvidence"]);
-    const targets = { core: object(object(record["coreConformance"])["proof"]), artifact: object(collected["proof"]), collected };
+    const coreEvidence = object(record["coreConformance"]);
+    const targets = { core: object(coreEvidence["proof"]), artifact: object(collected["proof"]), collected, coreEvidence };
     const target = targets[kind];
     assert.notEqual(target[field], value);
     target[field] = value;

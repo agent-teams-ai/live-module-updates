@@ -93,6 +93,11 @@ async function retainedArchive(value: unknown, directory: string): Promise<Archi
   }
   return { name, version, path, sha256, integrity };
 }
+function inspectProofReference(producer: Record<string, unknown>, evidence: Record<string, unknown>, step: number, oracle: string): void {
+  const prefix = "https://api.github.com/repos/agent-teams-ai/extension-foundation/actions/jobs/" + text(producer, "jobId") + "/steps/" + step + "/logs#sha256=";
+  const reference = text(evidence, "evidence_reference");
+  assert.ok(reference.startsWith(prefix) && /^[a-f0-9]{64}$/u.test(reference.slice(prefix.length)), oracle);
+}
 function inspectArtifactProof(producer: Record<string, unknown>, core: Record<string, unknown>, archive: Archive | undefined, step: number): void {
   const collected = object(producer["collectedEvidence"]); const proof = object(collected["proof"]);
   assert.equal(collected["source_revision"], producer["sourceSha"], "ef.receipt.collected-source");
@@ -108,9 +113,7 @@ function inspectArtifactProof(producer: Record<string, unknown>, core: Record<st
   assert.equal(proof["artifactSha256"], "sha256:" + archive.sha256, "ef.receipt.artifact-digest");
   assert.match(text(core, "sourceInputsSha256"), /^sha256:[a-f0-9]{64}$/u, "ef.receipt.core-source-inputs");
   assert.equal(proof["sourceInputsSha256"], core["sourceInputsSha256"], "ef.receipt.artifact-source-inputs");
-  const prefix = "https://api.github.com/repos/agent-teams-ai/extension-foundation/actions/jobs/" + text(producer, "jobId") + "/steps/" + step + "/logs#sha256=";
-  const reference = text(collected, "evidence_reference");
-  assert.ok(reference.startsWith(prefix) && /^[a-f0-9]{64}$/u.test(reference.slice(prefix.length)), "ef.receipt.artifact-reference");
+  inspectProofReference(producer, collected, step, "ef.receipt.artifact-reference");
 }
 export async function readEfRetainedInputs(receipt?: Buffer): Promise<{ readonly record: Record<string, unknown>; readonly bytes: Buffer; readonly archives: readonly Archive[] }> {
   const directory = await realpath(inputsDirectory);
@@ -125,6 +128,7 @@ export async function readEfRetainedInputs(receipt?: Buffer): Promise<{ readonly
   assert.ok(steps !== undefined, "EF producer proof layout must match exact reviewed workflow bytes");
   assert.equal(core["proofStep"], "Core conformance proof"); assert.equal(core["proofStepNumber"], steps.core);
   assert.equal(producer["proofStepNumber"], steps.artifact);
+  inspectProofReference(producer, core, steps.core, "ef.receipt.core-reference");
   assert.equal(proof["packageId"], "extension.core"); assert.equal(proof["implementationId"], "extension.core.contributions");
   assert.equal(proof["sourceRevision"], producer["sourceSha"]); assert.equal(String(proof["runId"]), producer["runId"]);
   assert.equal(proof["runAttempt"], producer["runAttempt"]);
