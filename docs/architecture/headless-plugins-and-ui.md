@@ -439,3 +439,58 @@ Primary sources: [iframe sandbox](https://developer.mozilla.org/en-US/docs/Web/H
 and [Electron security](https://www.electronjs.org/docs/latest/tutorial/security).
 Run the existing exact-head native/packed checks and actual-main qualification;
 do not call source inspection a PASS.
+
+### J2b follow-up: bind admission to a document, not merely its WindowProxy
+
+Source review of J2a found a distinct limitation, outside its fixed-content
+claim. The [HTML MessageEvent contract](https://html.spec.whatwg.org/multipage/comms.html#the-messageevent-interface)
+and [postMessage guidance](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage)
+distinguish a browsing-context WindowProxy from the document that sent a
+message. Source equality and an opaque serialized origin alone cannot establish
+document incarnation after self-navigation. A load notification alone is not a
+synchronous authorization fence; a new document can run before an observer's
+subsequent load callback. The J2a sibling/stale-frame mutant tests a different
+boundary. Do not treat its PASS as navigation safety.
+
+Extend the same packed Browser campaign with one two-arm native discriminator.
+Both fixed test documents use the existing loopback HTTP owner, real iframe
+sandbox and a restrictive response CSP (see [sandbox directive](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/sandbox)
+and [frame-ancestors](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors)).
+Both must use the actual installed Document/Export Host and publish once
+before a real guest-initiated navigation. Use the same physical frame, no
+replacement element. A new document requesting another export under the
+source-only comparator must produce a second actual receipt while source
+identity and serialized origin remain unchanged. In the one-time-channel
+arm, the first fixed trusted bootstrap transfers a persistent channel to the
+Host, command ingress moves to that channel, and later global messages cannot
+rebind or dispatch. Both a fresh export and fresh connect from the navigated
+document must refuse, leaving only the original receipt. Join original work
+and release actual frames and state. A failure to navigate or load the
+fixture is not an acceptable rejection. Retain exact original native results.
+
+This one-time binding is a candidate mechanism for a controlled bootstrap,
+**not** authentication of arbitrary first-loaded documents, proof that an
+untrusted guest cannot delegate a port, or proof of no network/CPU abuse.
+Do not replace the trusted delivery and authority contracts with a nonce or
+WindowProxy identity. An unrestricted first connect remains unsafe. For an
+actual custom UI profile, compare a dedicated credential-free origin with a
+closed trusted bootstrap and one document-bound channel; a sandboxed opaque
+frame with a trusted outer shell that keeps privilege away from arbitrary
+inner code; and the existing native Electron receiver with actual navigation
+invalidation. Reject direct same-origin arbitrary code, automatic rebind on
+load, and use of a generic Host RPC. Frame-src constrains embedding and
+frame-ancestors constrains embedders; neither is a complete guest egress
+policy. Select a real threat profile before adding reusable protocol code.
+
+Six review perspectives: (1) document identity versus browsing context;
+(2) actual receiver/receipt versus guest-reported outcome; (3) bootstrap
+provenance versus possession of a port; (4) transferred-port delegation and
+revocation versus logical view identity; (5) response CSP versus arbitrary
+guest navigation/egress; (6) reuse of the installed Host and existing workflow
+instead of a second test platform. R/U/C 9/8/4 for the bounded discriminator,
+0 production LOC and approximately 150–210 TEST LOC, no new dependency or
+public API. A local Chromium 144.0.7559.96 non-root OS-sandbox launch succeeded,
+but its loopback navigation was refused by the execution environment
+(ERR_BLOCKED_BY_ADMINISTRATOR); no local native mechanism PASS is claimed.
+Use the unchanged official pinned Chromium workflow for the actual test.
+Full arbitrary custom UI, Desktop and hostile isolation remain separate.

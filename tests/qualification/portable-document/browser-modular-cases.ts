@@ -6,12 +6,13 @@ import { sha256 } from "./pack-consumer.ts";
 import type { packModularConsumer } from "./pack-modular.ts";
 import { assertConstructionTrace, constructionOrderingFailure } from "./construction-controls.ts";
 import { isolatedViewCase, assertIsolatedViewResult, assertIsolatedViewMutant } from "./isolated-view-case.ts";
+import { navigationDocument, viewNavigationCase, assertViewNavigation, type NavigationMode } from "./view-navigation-case.ts";
 import type { ConstructionObservation } from "./consumer/construction-probe.ts";
 
 type Packed = Awaited<ReturnType<typeof packModularConsumer>>;
 type Scenario = "normal" | "held" | "cooperative" | "pending-cleanup" | "debt" | "partial"
   | "conflict" | "denied" | "reentrant" | "construction" | "storage-denied" | "storage-quota";
-type BrowserScenario = Scenario | "isolated-view" | "isolated-view-source-bypass";
+type BrowserScenario = Scenario | "isolated-view" | "isolated-view-source-bypass" | NavigationMode;
 interface Report { readonly settled: boolean; readonly complete: boolean; readonly debts: readonly unknown[] }
 interface Provider { readonly implementationId: string; readonly create: () => {
   readonly title: (revision: number) => string; readonly body: (text: string) => string;
@@ -68,6 +69,16 @@ async function browserCase(browser: Browser, packed: Packed, scenario: BrowserSc
   }
   const server = createServer((request, response) => {
     const path = request.url ?? "";
+    if ((scenario === "source-only" || scenario === "document-channel") && path.startsWith("/j2b/")) {
+      const address = server.address();
+      if (!address || typeof address === "string") { response.writeHead(500); response.end(); return; }
+      const origin = "http://127.0.0.1:" + address.port;
+      const guest = navigationDocument(path, origin);
+      if (guest === undefined) { response.writeHead(404); response.end(); return; }
+      response.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store",
+        "Content-Security-Policy": "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors " + origin });
+      response.end(guest); return;
+    }
     const body = path === "/" ? html : assets.get(path);
     if (body === undefined) { response.writeHead(404); response.end(); return; }
     response.writeHead(200, {
@@ -101,7 +112,9 @@ async function browserCase(browser: Browser, packed: Packed, scenario: BrowserSc
     await page.goto(`http://127.0.0.1:${address.port}/`);
     // The real browser imports independently compiled Host declarations and installed
     // public roots. These small test-facing interfaces do not import fixture source.
-    const values: unknown[] = scenario === "isolated-view" || scenario === "isolated-view-source-bypass"
+    const values: unknown[] = scenario === "source-only" || scenario === "document-channel"
+      ? await viewNavigationCase(page, { hostPath: activeHostPath, adapterPath }, scenario)
+      : scenario === "isolated-view" || scenario === "isolated-view-source-bypass"
       ? await isolatedViewCase(page, { hostPath: activeHostPath, adapterPath }, scenario === "isolated-view-source-bypass")
       : await page.evaluate(async ({ scenario, hostPath, adapterPath }) => {
       const hostModule: {
@@ -525,5 +538,14 @@ export function registerBrowserModularCases(getPacked: () => Packed, observation
     assertIsolatedViewMutant(result.values);
     assert.throws(() => assertIsolatedViewResult(result.values),
       error => error instanceof AssertionError && error.message.includes("isolated-view.foreign-source-effect"));
+  });
+
+  void test("J2b native navigation discriminates WindowProxy from document-bound channel", { timeout: 45000 }, async context => {
+    const browser = await ownedBrowser(context);
+    for (const mode of ["source-only", "document-channel"] as const) {
+      const result = await browserCase(browser, getPacked(), mode);
+      observations.push({ host: "browser-modular", scenario: "view-navigation", mode, ...result });
+      assertViewNavigation(result.values, mode);
+    }
   });
 }
