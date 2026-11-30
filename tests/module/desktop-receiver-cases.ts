@@ -6,6 +6,7 @@ import { parseUpdatePreview } from "../qualification/postgres-authority/manageme
 import { record } from "../qualification/postgres-authority/protocol.ts";
 import { originalIntent, state, update, type Campaign } from "../qualification/postgres-authority/scenario-support.ts";
 import { digest } from "./pack-operation.ts";
+import { desktopCustomView } from "./desktop-custom-view-case.ts";
 import { bootDesktopHost, closeDesktop, formatted, originalManagement, readUseful, refresh, reviewed,
   seedDesktop, startDesktop, type DesktopCampaign } from "./desktop-support.ts";
 
@@ -86,7 +87,7 @@ export async function desktopReceiver(campaign: Campaign, native: DesktopCampaig
     if (result.primary instanceof Error) { throw result.primary; }
     throw new Error("native receiver oracle threw a non-Error value", { cause: result.primary });
   }
-  return result.evidence;
+  return { ...result.evidence, customView: await desktopCustomView(campaign, native, input) };
 }
 export async function desktopReceiverMutant(campaign: Campaign, native: DesktopCampaign, input: InstalledCaseInputs): Promise<unknown> {
   const original = await readFile(native.fixture.script); const source = original.toString("utf8"); const before = "if (!authorized(event))";
