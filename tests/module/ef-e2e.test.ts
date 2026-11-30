@@ -10,6 +10,7 @@ import { object } from "./pack-operation.ts";
 
 await test("retained EF receipt binds both producer proofs to installed archives", async () => {
   const baseline = await readEfRetainedInputs();
+  const originalAttempt = object(baseline.record["producer"])["runAttempt"];
   const controls = [
     ["collected", "source_revision", "0".repeat(40), "ef.receipt.collected-source"],
     ["artifact", "packageId", "extension.core", "ef.receipt.artifact-package"],
@@ -18,7 +19,7 @@ await test("retained EF receipt binds both producer proofs to installed archives
     ["core", "repositoryId", 1, "ef.receipt.core-repository"],
     ["artifact", "sourceRevision", "0".repeat(40), "ef.receipt.artifact-source"],
     ["artifact", "runId", 1, "ef.receipt.artifact-run"],
-    ["artifact", "runAttempt", 2, "ef.receipt.artifact-attempt"],
+    ["artifact", "runAttempt", originalAttempt === 1 ? 2 : 1, "ef.receipt.artifact-attempt"],
     ["artifact", "artifactName", "extension-foundation-core-0.0.0.tgz", "ef.receipt.artifact-name"],
     ["artifact", "artifactSha256", "sha256:" + "0".repeat(64), "ef.receipt.artifact-digest"],
     ["core", "sourceInputsSha256", "sha256:invalid", "ef.receipt.core-source-inputs"],
