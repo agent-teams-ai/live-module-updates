@@ -206,6 +206,14 @@ Promise can remain pending while publication is unknown or original work and
 cleanup are pending. Caller-side `Promise.race` may abandon that caller's wait;
 it does not release the operation or prove physical stop.
 
+An already admitted invocation may request a compatible replacement through its
+actual authorized Host owner. Return its original attempt handle or bounded
+pending acknowledgement without awaiting its own retirement: `completion` can
+require that initiating invocation and its descendants to settle. Waiting for
+that completion from inside the retained invocation creates a circular wait.
+A product agent's terminal handoff and provider continuation are distinct
+contracts; see the [H1/H2 qualification plan](../plans/agent-handoff-qualification-plan.md).
+
 The optional adoption probe supplies explicit call arguments and an
 application-owned useful-result predicate. It invokes the expected generation
 after committed publication. A later C cannot accidentally satisfy a probe for

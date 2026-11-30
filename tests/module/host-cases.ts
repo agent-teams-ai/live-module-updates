@@ -241,6 +241,7 @@ const retention: Case = async ({ host, start }) => {
 
 const cases: Readonly<Record<string, Case>> = {
   "normal-update": normal, "selection-race": selectionRace, "reentrant-close": reentrantClose, "held-cohort": heldCohort,
+  "self-requested-update": selfRequestedUpdate,
   "receiver-fence": receiverFence, "revoked-grant": revokedGrant,
   "lost-publication": lostPublication, "late-publication": latePublication, "unknown-superseded": unknownSuperseded,
   "failed-preparation": failedPreparation, "late-preparation": latePreparation, "unsupported-contract": unsupported,
@@ -427,4 +428,36 @@ async function reentrantClose({ host }: Scenario): Promise<void> {
   const closing = closes[0];
   if (closing === undefined) { throw new Error("b6.reentrant-close-not-observed"); }
   expect((await closing).complete && host.releases("A") === 1, "b6.reentrant-original-cleanup");
+}
+
+/** The initiating call may request replacement, but must not await its own retirement. */
+async function selfRequestedUpdate({ host, start }: Scenario): Promise<void> {
+  const started: UpdateHandle[] = [];
+  host.authority.publicationMode("lost-ack");
+  host.onNextUse(() => { started.push(start("B", "self-request")); });
+  const work = host.runtime.invoke({ kind: "nested", barrier: "self-request-held" });
+  await Promise.race([host.entered("self-request-held"), work.then(() => {
+    throw new Error("h1.origin-settled-before-held-boundary");
+  })]);
+  const update = started[0];
+  if (started.length !== 1 || update === undefined) { throw new Error("h1.original-request"); }
+  await until(() => update.inspect().publication.status === "unknown"
+    && host.authority.observeHead().generationId === "B", "h1.original-publication");
+  expect(host.alive("A") && host.alive("B") && host.releases("A") === 0, "h1.origin-custody");
+  const replay = host.runtime.startUpdate({ attemptId: "self-request", candidate: candidate("B") });
+  expect(replay.status === "replayed" && replay.handle === update, "h1.same-original-request");
+  await update.reconcile();
+  await view(host, "B:SEED");
+  await turns();
+  const pending = update.inspect();
+  expect(pending.publication.status === "committed" && !pending.settled
+    && pending.holds.includes("work") && host.alive("A"), "h1.completion-waits-for-origin");
+  expect(host.authority.publicationCalls() === 1 && host.authority.receipts().length === 1, "h1.no-replayed-effect");
+  host.resume("self-request-held");
+  const actual = returned(await work, "h1.origin-result");
+  expect(actual.kind === "view" && actual.generation === "A" && actual.text === "A:seed", "h1.origin-affinity");
+  const result = await update.completion;
+  expect(result.publication.status === "committed" && result.adoption.status === "observed", "h1.original-completion");
+  expect(host.releases("A") === 1 && !host.alive("A") && host.alive("B")
+    && host.registered() === "B" && host.foreignIntact(), "h1.original-cleanup");
 }
