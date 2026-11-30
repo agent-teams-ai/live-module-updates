@@ -1,5 +1,5 @@
 import type { CloseSnapshot, InvocationOutcome, UpdateHandle, UpdateRequest } from "../../src/index.ts";
-import { candidate, equal, expect, type HostFactory, type HostOptions, type NativeHost, type Reply } from "./host-contract.ts";
+import { candidate, equal, expect, publicationKey, type HostFactory, type HostOptions, type NativeHost, type Reply } from "./host-contract.ts";
 import { qualifyComposition } from "./generation-composition.ts";
 
 type Faults = Pick<HostOptions, "unsafeEffects" | "unsafeRemoval">;
@@ -452,8 +452,14 @@ async function selfRequestedUpdate({ host, start }: Scenario): Promise<void> {
   await view(host, "B:SEED");
   await turns();
   const pending = update.inspect();
-  if (pending.publication.status !== "committed") { throw new Error("h1.original-receipt"); }
-  equal(pending.publication.receipt, host.authority.receipts()[0], "h1.original-receipt-binding");
+  const original = host.authority.receipts()[0];
+  if (pending.publication.status !== "committed" || original?.status !== "committed") { throw new Error("h1.original-receipt"); }
+  const observed = pending.publication.receipt;
+  // Detached receipt copies may reorder object fields; compare every contract field in fixed order.
+  equal([publicationKey(observed.request), observed.previousHead.generationId, observed.previousHead.revision,
+    observed.head.generationId, observed.head.revision],
+  [publicationKey(original.request), original.previousHead.generationId, original.previousHead.revision,
+    original.head.generationId, original.head.revision], "h1.original-receipt-binding");
   expect(!completionObserved && !pending.settled
     && pending.holds.includes("work") && host.alive("A"), "h1.completion-waits-for-origin");
   expect(host.authority.publicationCalls() === 1 && host.authority.receipts().length === 1, "h1.no-replayed-effect");
