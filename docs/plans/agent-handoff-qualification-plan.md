@@ -57,12 +57,13 @@ existing onNextUse hook runs inside an actual admitted generation invocation.
 2. Lose the original publication acknowledgement after actual canonical B commit.
    Both generations remain charged. Exact replay returns the original handle,
    not another preparation/publication. Reconcile the same receipt.
-3. Use B successfully while A remains held. The original completion is still
-   pending with a work hold. A caller waiting on it from inside A would create
+3. Use B successfully while A remains held. Observe both the actual unresolved
+   completion Promise and the work hold; compare the original reconciled receipt
+   with the native authority record. A caller waiting on it from inside A would create
    a circular wait. Never simulate success by resolving completion early.
 4. Release A; the nested result still uses A. Observe original completion,
    actual single A retirement, live B registration and unchanged unrelated
-   resource. Require one publication call and one durable-fixture receipt.
+   resource. Require one publication call and one actual owner receipt.
    The existing native teardown joins every owner.
 
 Add the named row to the closed case census. Keep all six existing deliberate

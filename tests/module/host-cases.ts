@@ -446,18 +446,23 @@ async function selfRequestedUpdate({ host, start }: Scenario): Promise<void> {
   expect(host.alive("A") && host.alive("B") && host.releases("A") === 0, "h1.origin-custody");
   const replay = host.runtime.startUpdate({ attemptId: "self-request", candidate: candidate("B") });
   expect(replay.status === "replayed" && replay.handle === update, "h1.same-original-request");
+  let completionObserved = false;
+  void update.completion.then(() => { completionObserved = true; });
   await update.reconcile();
   await view(host, "B:SEED");
   await turns();
   const pending = update.inspect();
-  expect(pending.publication.status === "committed" && !pending.settled
+  if (pending.publication.status !== "committed") { throw new Error("h1.original-receipt"); }
+  equal(pending.publication.receipt, host.authority.receipts()[0], "h1.original-receipt-binding");
+  expect(!completionObserved && !pending.settled
     && pending.holds.includes("work") && host.alive("A"), "h1.completion-waits-for-origin");
   expect(host.authority.publicationCalls() === 1 && host.authority.receipts().length === 1, "h1.no-replayed-effect");
   host.resume("self-request-held");
   const actual = returned(await work, "h1.origin-result");
   expect(actual.kind === "view" && actual.generation === "A" && actual.text === "A:seed", "h1.origin-affinity");
   const result = await update.completion;
-  expect(result.publication.status === "committed" && result.adoption.status === "observed", "h1.original-completion");
+  expect(completionObserved && result.publication.status === "committed" && result.adoption.status === "observed", "h1.original-completion");
+  expect(host.authority.publicationCalls() === 1 && host.authority.receipts().length === 1, "h1.no-replayed-effect");
   expect(host.releases("A") === 1 && !host.alive("A") && host.alive("B")
     && host.registered() === "B" && host.foreignIntact(), "h1.original-cleanup");
 }
