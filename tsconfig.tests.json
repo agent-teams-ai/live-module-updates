@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": { "types": ["node"], "allowImportingTsExtensions": true },
-  "include": ["tests/features/**/*.ts", "tests/module/**/*.ts", "tests/qualification/postgres-authority/**/*.ts", "tests/qualification/desktop-document/**/*.ts"]
+  "include": ["tests/features/**/*.ts", "tests/module/**/*.ts", "tests/qualification/postgres-authority/**/*.ts", "tests/qualification/desktop-document/**/*.ts", "tests/qualification/desktop-guest/**/*.ts"]
 }
