@@ -379,3 +379,63 @@ already settled; their guarantees and implementation choices remain scoped.
 Technical alternatives should be compared with rejecting examples before an
 owner is asked to choose a public contract. None of these proposals starts a
 production implementation or migrates an existing product pin.
+
+## 2026-11-30 J2a: first bounded native Browser discriminator
+
+Use the existing packed Document/Export Chromium Host for behavior, state,
+current grants and actual receipts. Add one fixed, harmless TEST-only custom
+view, not a new runtime, UI SDK, renderer, command registry or production
+permission model. Preserve existing package/asset byte checks and workflows.
+
+### Scope and acceptance
+
+- One opaque-origin iframe (sandbox allow-scripts, no allow-same-origin), one
+  export action, real native user click and an independent receipt oracle.
+  The fixed synthetic guest transfers a one-shot reply port to the exact Host
+  origin. Receiver checks the physical frame, opaque origin, exact two-field
+  request, one port, current session and grant, with one in-flight action per
+  view. A port is an observation channel, not a new authority.
+- A foreign opaque sibling and a retired physical frame cannot publish.
+  Unsupported requests refuse. The omitted-source-fence control must cause
+  an actual forbidden receipt and fail the same independent oracle. The guest
+  observes native SecurityError for parent DOM and localStorage access.
+- Retire the old view while its original export is held. Close the observation
+  port, retain actual work and its original receipt. The existing controlled
+  restart selects the marked formatter, preserving the owned draft and
+  original receipts. Bind the successor view to its actual session.
+- Revoke during a held successor export at the existing final effect receiver,
+  then refuse fresh work before dispatch. Join original work, physically remove
+  frames and release the existing Host state. No automatic replay, copied
+  lifecycle engine or new effect journal.
+
+This is fixed-content Browser TEST evidence only, not full J2, live LMU A/B
+overlap, Desktop qualification or proof of arbitrary hostile markup, network
+or navigation isolation. A meta CSP inside fixed content does not replace
+trusted delivery enforcement. Self-navigation, delegated ports, hostile flood,
+egress, privileged data and native resource enforcement need separately selected
+owner contracts and native evidence. No production guest evaluator is added.
+
+### Six critical review passes and alternatives
+
+| Perspective | Incorporated constraint |
+| --- | --- |
+| Source/origin | Distinguish two actual opaque frames; mutant must produce an unauthorized receipt. |
+| Authorization | Check current grant and session at dispatch; test real final receiver denial. |
+| Lifetime | Close view observer without cancelling or replaying its held effect. |
+| Replacement | Bind a distinct physical view to the actual successor; refuse retired sender. |
+| Coupling | Use existing installed public capability and native Host; no changes to the portable core. |
+| Threat model | Explicitly defer arbitrary navigation, egress, hostile flood and Desktop; never claim full sandbox support. |
+
+R/U/C 9/8/4 for this bounded discriminator; zero production LOC, approximately
+200–270 TEST lines, within the existing J2 budget. Self-review is not independent
+approval or executed native evidence. MCP Apps may be appropriate for actual MCP
+tool-associated surfaces; its full JSON-RPC protocol is unnecessary for one
+local action. Remote DOM is a different remote-rendering option. Neither is a
+selected dependency. Same-origin trusted components remain a distinct profile.
+
+Primary sources: [iframe sandbox](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe),
+[postMessage](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage),
+[MCP Apps specification](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx)
+and [Electron security](https://www.electronjs.org/docs/latest/tutorial/security).
+Run the existing exact-head native/packed checks and actual-main qualification;
+do not call source inspection a PASS.
