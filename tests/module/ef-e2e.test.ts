@@ -4,9 +4,39 @@ import { join } from "node:path";
 import test from "node:test";
 import type { EfCaseName, EfFixtureInput, EfLoaderCase, SignedArtifact } from "./ef-contract.ts";
 import { defaultLoaderLimits } from "../qualification/postgres-authority/artifact-loader.ts";
-import { prepareEfPackageFixture } from "./ef-package-fixture.ts";
+import { prepareEfPackageFixture, readEfRetainedInputs } from "./ef-package-fixture.ts";
 import { changeSignature, createEfRegistry, nativeReleases, runNative, selectedRegistryTools, sha256 } from "./ef-registry.ts";
 import { object } from "./pack-operation.ts";
+
+await test("retained EF receipt binds both producer proofs to installed archives", async () => {
+  const baseline = await readEfRetainedInputs();
+  const controls = [
+    ["collected", "source_revision", "0".repeat(40), "ef.receipt.collected-source"],
+    ["artifact", "packageId", "extension.core", "ef.receipt.artifact-package"],
+    ["artifact", "implementationId", "extension.core.contributions", "ef.receipt.artifact-implementation"],
+    ["artifact", "repositoryId", 1, "ef.receipt.artifact-repository"],
+    ["core", "repositoryId", 1, "ef.receipt.core-repository"],
+    ["artifact", "sourceRevision", "0".repeat(40), "ef.receipt.artifact-source"],
+    ["artifact", "runId", 1, "ef.receipt.artifact-run"],
+    ["artifact", "runAttempt", 2, "ef.receipt.artifact-attempt"],
+    ["artifact", "artifactName", "extension-foundation-core-0.0.0.tgz", "ef.receipt.artifact-name"],
+    ["artifact", "artifactSha256", "sha256:" + "0".repeat(64), "ef.receipt.artifact-digest"],
+    ["core", "sourceInputsSha256", "sha256:invalid", "ef.receipt.core-source-inputs"],
+    ["artifact", "sourceInputsSha256", "sha256:" + "0".repeat(64), "ef.receipt.artifact-source-inputs"],
+    ["collected", "evidence_reference", "https://api.github.com/repos/agent-teams-ai/extension-foundation/actions/jobs/1/steps/18/logs#sha256=" + "0".repeat(64), "ef.receipt.artifact-reference"],
+  ] as const;
+  for (const [kind, field, value, oracle] of controls) {
+    const record = object(JSON.parse(baseline.bytes.toString("utf8")));
+    const collected = object(object(record["producer"])["collectedEvidence"]);
+    const targets = { core: object(object(record["coreConformance"])["proof"]), artifact: object(collected["proof"]), collected };
+    const target = targets[kind];
+    assert.notEqual(target[field], value);
+    target[field] = value;
+    await assert.rejects(readEfRetainedInputs(Buffer.from(JSON.stringify(record))),
+      (error: unknown) => error instanceof Error && error.name === "AssertionError" && error.message.split("\n")[0] === oracle);
+  }
+  assert.deepEqual(await readEfRetainedInputs(), baseline);
+});
 
 const consumerFiles = ["ef-contract.ts", "ef-document.ts", "ef-host.ts", "ef-consumer.ts", "artifact-loader.ts", "ef-loader-cases.ts",
   "host-contract.ts", "native-node-authority.ts", "generation-composition.ts"];
