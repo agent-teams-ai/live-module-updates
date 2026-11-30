@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
-import { createServer } from "node:http";
 import type { Page } from "playwright";
+import { serveDesktopGuestDocuments } from "../qualification/desktop-guest/delivery.ts";
 import type { ManagementRequest } from "../qualification/postgres-authority/installed-contract.ts";
 import type { InstalledCaseInputs } from "../qualification/postgres-authority/installed-lifecycle-cases.ts";
 import { parseUpdatePreview } from "../qualification/postgres-authority/management.ts";
@@ -31,25 +31,9 @@ async function guestDocuments(forbidden: ManagementRequest) {
     + '<output id="isolation"></output><output id="result" data-state="pending"></output><script>' + script + '</script></body>']));
   const policy = "sandbox allow-scripts; default-src 'none'; script-src 'sha256-"
     + Buffer.from(digest(script), "hex").toString("base64") + "'; connect-src 'none'; form-action 'none'; base-uri 'none'";
-  const served: string[] = [];
-  const server = createServer((request, response) => {
-    const path = request.url ?? ""; const body = request.method === "GET" ? documents.get(path) : undefined;
-    if (body === undefined) { response.writeHead(404); response.end(); return; }
-    served.push(path);
-    response.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": policy, "Cache-Control": "no-store" });
-    response.end(body);
-  });
-  await new Promise<void>((resolve, reject) => {
-    server.once("error", reject);
-    server.listen(0, "127.0.0.1", () => { server.removeListener("error", reject); resolve(); });
-  });
-  const address = server.address(); assert.ok(address !== null && typeof address !== "string");
-  const origin = "http://127.0.0.1:" + address.port;
+  const { origin, served, close } = await serveDesktopGuestDocuments(documents, policy);
   return { selected: origin + "/selected", replacement: origin + "/replacement", policy,
-    identities: Object.fromEntries([...documents].map(([path, body]) => [path, digest(body)])), served,
-    close: () => new Promise<void>((resolve, reject) => {
-      server.close(error => { if (error) { reject(error); } else { resolve(); } }); server.closeAllConnections();
-    }) };
+    identities: Object.fromEntries([...documents].map(([path, body]) => [path, digest(body)])), served, close };
 }
 
 /** TEST-only trusted parent. The unchanged main/preload and Host remain the actual read receiver. */

@@ -551,7 +551,12 @@ custody versus UI teardown alone. Public references:
 [WebPreferences](https://www.electronjs.org/docs/latest/api/structures/web-preferences),
 [frame-src](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-src),
 [response sandbox](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/sandbox).
-No production APIs, dependencies or workflow changes. R/U/C 8/7/5 for this
+The loopback HTTP delivery has one development-only owner in
+`tests/qualification/desktop-guest/delivery.ts`, restricted to the two fixed
+document paths. The module test consumes that entrypoint; neither production
+nor the general module-test boundary gains `node:http`. Include the fixture in
+the strict test compiler, native typed lint and retained source census. No
+production APIs, dependencies or workflow changes. R/U/C 8/7/5 for this
 bounded experiment; native execution and exact-head review still required.
 
 The existing native J0 fixed screen remains a different trust profile. This
