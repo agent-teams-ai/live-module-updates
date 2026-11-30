@@ -43,7 +43,7 @@ async function guestDocuments(forbidden: ManagementRequest) {
     server.once("error", reject);
     server.listen(0, "127.0.0.1", () => { server.removeListener("error", reject); resolve(); });
   });
-  const address = server.address(); assert.ok(address && typeof address !== "string");
+  const address = server.address(); assert.ok(address !== null && typeof address !== "string");
   const origin = "http://127.0.0.1:" + address.port;
   return { selected: origin + "/selected", replacement: origin + "/replacement", policy,
     identities: Object.fromEntries([...documents].map(([path, body]) => [path, digest(body)])), served,
@@ -53,59 +53,63 @@ async function guestDocuments(forbidden: ManagementRequest) {
 }
 
 /** TEST-only trusted parent. The unchanged main/preload and Host remain the actual read receiver. */
-async function mountGuest(page: Page, url: string) {
+async function mountGuest(page: Page, guestUrl: string) {
   return page.evaluateHandle(({ url }) => {
     const frame = document.createElement("iframe"); frame.id = "j2-desktop-guest"; frame.title = "Fixed synthetic custom view";
     frame.sandbox.add("allow-scripts");
-    let channel: MessagePort | undefined; let bound = false; let disposed = false; let flight: Promise<void> | undefined;
+    let channel: MessagePort | undefined; let bound = false; let disposed = false; let flight: Promise<null> | undefined;
     let reads = 0; let unsupported = 0; let rebindRefused = 0; let ownerRefused = 0; const failures: string[] = [];
-    const kind = (value: unknown, expected: string): boolean => typeof value === "object" && value !== null
+    const kind = (value: unknown, expected: string): boolean => !disposed && typeof value === "object" && value !== null
       && !Array.isArray(value) && Object.keys(value).length === 2 && "v" in value && value.v === 1 && "kind" in value && value.kind === expected;
     const reply = (port: MessagePort, value: unknown) => { if (!disposed) { port.postMessage(value); } };
+    function receive(message: MessageEvent<unknown>): void {
+      const port = channel;
+      if (disposed || port === undefined || message.currentTarget !== port) { return; }
+      if (!kind(message.data, "read")) {
+        unsupported += 1; reply(port, { status: "refused", reason: "unsupported" }); return;
+      }
+      if (flight !== undefined) { reply(port, { status: "refused", reason: "busy" }); return; }
+      reads += 1;
+      flight = window.documentManagement.request({ action: "invoke" }).then(value => {
+        if (typeof value === "object" && value !== null && "status" in value && value.status === "returned"
+          && "value" in value && typeof value.value === "string" && value.value.length <= 16384) {
+          reply(port, { status: "read", value: value.value }); return null;
+        }
+        if (typeof value !== "object" || value === null || !("status" in value) || value.status !== "refused") {
+          throw new Error("Unexpected actual Host result");
+        }
+        ownerRefused += 1; reply(port, { status: "refused", reason: "owner-refused" }); return null;
+      }).catch((cause: unknown) => { failures.push(String(cause)); reply(port, { status: "failed" }); return null; })
+        .finally(() => { flight = undefined; });
+    }
     function connect(event: MessageEvent<unknown>): void {
       const port = event.ports[0];
-      if (!port || event.ports.length !== 1 || event.source !== frame.contentWindow || event.origin !== "null" || !kind(event.data, "connect")) {
+      if (port === undefined || event.ports.length !== 1 || event.source !== frame.contentWindow || event.origin !== "null" || !kind(event.data, "connect")) {
         for (const candidate of event.ports) { candidate.close(); } return;
       }
       if (bound) {
         rebindRefused += 1; reply(port, { status: "refused", reason: "unbound-document" }); port.close(); return;
       }
       bound = true; channel = port;
-      port.onmessage = (message: MessageEvent<unknown>) => {
-        if (disposed || channel !== port) { return; }
-        if (!kind(message.data, "read")) {
-          unsupported += 1; reply(port, { status: "refused", reason: "unsupported" }); return;
-        }
-        if (flight) { reply(port, { status: "refused", reason: "busy" }); return; }
-        reads += 1;
-        flight = window.documentManagement.request({ action: "invoke" }).then(value => {
-          if (typeof value === "object" && value !== null && "status" in value && value.status === "returned"
-            && "value" in value && typeof value.value === "string" && value.value.length <= 16384) {
-            reply(port, { status: "read", value: value.value }); return;
-          }
-          if (typeof value !== "object" || value === null || !("status" in value) || value.status !== "refused") {
-            throw new Error("Unexpected actual Host result");
-          }
-          ownerRefused += 1; reply(port, { status: "refused", reason: "owner-refused" });
-        }).catch((cause: unknown) => { failures.push(String(cause)); reply(port, { status: "failed" }); })
-          .finally(() => { flight = undefined; });
-      };
+      port.addEventListener("message", receive); port.start();
       reply(port, { status: "ready" });
     }
     window.addEventListener("message", connect);
     frame.src = url; document.body.append(frame);
     const inspect = async () => { await flight; return { reads, unsupported, rebindRefused, ownerRefused, failures: [...failures] }; };
     return { inspect, async close() {
-      disposed = true; window.removeEventListener("message", connect); channel?.close(); channel = undefined;
-      frame.remove(); await flight;
-      return { connected: frame.isConnected, channelReleased: channel === undefined, pending: flight !== undefined, failures };
+      disposed = true; window.removeEventListener("message", connect);
+      const originalPort = channel;
+      if (originalPort !== undefined) { originalPort.removeEventListener("message", receive); originalPort.close(); }
+      channel = undefined; frame.remove(); await flight;
+      return { connected: frame.isConnected, channelReleased: originalPort !== undefined || !bound, pending: flight !== undefined, failures };
     } };
-  }, { url });
+  }, { url: guestUrl });
 }
 
 async function withGuest<T>(page: Page, url: string, run: (view: ReturnType<Page["frameLocator"]>,
   inspect: () => Promise<{ reads: number; unsupported: number; rebindRefused: number; ownerRefused: number; failures: string[] }>) => Promise<T>): Promise<T> {
-  const handle = await mountGuest(page, url); let primary: unknown; let failed = false;
+  const handle = await mountGuest(page, url); const failures: unknown[] = []; let outcome: { value: T } | undefined;
   try {
     const view = page.frameLocator("#j2-desktop-guest");
     await view.locator('body[data-document="selected"]').waitFor();
@@ -113,18 +117,16 @@ async function withGuest<T>(page: Page, url: string, run: (view: ReturnType<Page
     assert.deepEqual(JSON.parse(string(await view.locator("#isolation").textContent())), {
       bridge: "undefined", require: "undefined", process: "undefined", parentDom: "SecurityError", parentBridge: "SecurityError",
     }, "guest must have no native or trusted parent bridge");
-    return await run(view, () => handle.evaluate(value => value.inspect()));
-  } catch (cause) { failed = true; primary = cause; throw cause; }
-  finally {
-    try {
-      try { assert.deepEqual(await handle.evaluate(value => value.close()), {
-        connected: false, channelReleased: true, pending: false, failures: [],
-      }); } finally { await handle.dispose(); }
-    } catch (cleanup) {
-      if (failed) { throw new AggregateError([primary, cleanup], "guest scenario and original cleanup failed"); }
-      throw cleanup;
-    }
-  }
+    outcome = { value: await run(view, () => handle.evaluate(value => value.inspect())) };
+  } catch (cause) { failures.push(cause); }
+  try {
+    assert.deepEqual(await handle.evaluate(value => value.close()), {
+      connected: false, channelReleased: true, pending: false, failures: [],
+    });
+  } catch (cause) { failures.push(cause); }
+  try { await handle.dispose(); } catch (cause) { failures.push(cause); }
+  if (failures.length > 0) { throw new AggregateError(failures, "guest scenario and original cleanup failed"); }
+  assert.ok(outcome !== undefined); return outcome.value;
 }
 type GuestView = ReturnType<Page["frameLocator"]>;
 async function result(view: GuestView, status: string) {
@@ -134,8 +136,11 @@ async function readGuest(view: GuestView, expected: string): Promise<void> {
   await view.locator("#read").click(); assert.deepEqual(await result(view, "read"), { status: "read", value: expected });
 }
 
-async function exerciseGuest(campaign: Campaign, setup: DesktopSetup, owner: HostClient, page: Page,
-  input: InstalledCaseInputs, documents: Awaited<ReturnType<typeof guestDocuments>>, forbidden: ManagementRequest) {
+async function exerciseGuest(options: {
+  readonly campaign: Campaign; readonly setup: DesktopSetup; readonly owner: HostClient; readonly page: Page;
+  readonly input: InstalledCaseInputs; readonly documents: Awaited<ReturnType<typeof guestDocuments>>; readonly forbidden: ManagementRequest;
+}) {
+  const { campaign, setup, owner, page, input, documents, forbidden } = options;
   await readUseful(page, formatted(input, "plain")); await page.getByLabel("Draft notes", { exact: true }).fill(personalDraft);
   const first = await withGuest(page, documents.selected, async (view, inspect) => {
     await readGuest(view, formatted(input, "plain"));
@@ -189,7 +194,7 @@ export async function desktopCustomView(campaign: Campaign, native: DesktopCampa
     const staged = source.replace(anchor, "frame-src " + documents.selected + " " + documents.replacement);
     await writeFile(native.fixture.index, staged);
     const started = await startDesktop(native, setup); session = started.session;
-    const observed = await exerciseGuest(campaign, setup, owner, started.page, input, documents, forbidden);
+    const observed = await exerciseGuest({ campaign, setup, owner, page: started.page, input, documents, forbidden });
     assert.ok(documents.served.includes("/selected") && documents.served.includes("/replacement"), "actual fixed document loads");
     evidence = { ...observed, originalIndexSha256: digest(original), stagedIndexSha256: digest(staged),
       childPolicy: documents.policy, documents: documents.identities, served: [...documents.served], forbidden };
