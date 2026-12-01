@@ -112,3 +112,23 @@ admitted. Follow the current repository-owned route after actual onboarding.
 Commit useful findings and immediately push each commit through the authorized
 repository route. Do not create unpushable local history while the destination
 is unavailable; preserve reviewable checkpoints in the existing research branch.
+
+## Maintainer review exception
+
+Owner instruction, 2026-12-02: for authorized repository work, the authenticated
+`main-maintainer` account may use its existing GitHub exception without waiting
+for an additional `APPROVED` review. Before each merge, verify the actual GitHub
+profile login/numeric ID and the applicable live rulesets: the owner or
+`main-maintainer` actor must have effective permission for that ruleset. Git
+author name/email, local Git configuration and PR authorship do not establish
+that permission. The observed account `777genius` / `13103045` is a dated
+example; recheck the active connection instead of assuming the same account.
+
+Use the existing [GitHub plugin merge route](https://github.com/agent-teams-ai/.github/blob/main/GOVERNANCE.md#github-plugin-merge-route)
+with the full reviewed `expected_head_sha`. Complete source
+review and fixes, applicable CI/E2E, Docs/admission and identity requirements,
+resolve review threads/conflicts and verify resulting main. The broad GitHub
+`always` capability does not authorize skipping these other requirements.
+Record use of the maintainer review exception accurately; do not create or
+claim a separate approval. Actors without a verified existing exception still
+require the designated maintainer approval. Keep GitHub protection unchanged.

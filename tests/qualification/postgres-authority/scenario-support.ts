@@ -165,7 +165,12 @@ export async function processState(pid: number): Promise<string> {
     const text = await readFile("/proc/" + pid + "/status", "utf8"); const value = /^State:\s+([A-Z])/mu.exec(text)?.[1];
     assert.ok(value !== undefined && value.length > 0); return value;
   }
-  catch (cause) { if (cause instanceof Error && "code" in cause && cause.code === "ENOENT") { return "gone"; } throw cause; }
+  catch (cause) {
+    // A task may exit after procfs opens its status file; read then reports ESRCH.
+    // Native ownership still settles through each original captured exit/cleanup join.
+    if (cause instanceof Error && "code" in cause && (cause.code === "ENOENT" || cause.code === "ESRCH")) { return "gone"; }
+    throw cause;
+  }
 }
 export async function useful(owner: HostClient, generation: string, text = "useful document"): Promise<void> {
   assert.deepEqual(await owner.call("invoke", { text }), { status: "returned", generationId: generation, value: generation + ":" + text });
