@@ -1,0 +1,463 @@
+{
+  "kind": "bounded-agent-node-author-reproduction",
+  "source": {
+    "repository": "agent-teams-ai/live-module-updates",
+    "sha": "1cec6a1b93016d3ae92fe0b2c03764b4e5a770d4",
+    "fixture": "tests/qualification/portable-document",
+    "readmeSha256": "96045112106f610332b90ece03fe21b806d4102753755a46a68c6c5b8991e7ba",
+    "toolLockSha256": "55775425c561910ab52cae530b4679f85c4e85a9af929249ef5bae191c4e46d9",
+    "trackedFixtureFileCount": 71,
+    "trackedFixtureBytesUnchanged": true
+  },
+  "scope": {
+    "trustedStaticNodeOnly": true,
+    "cleanExternalConsumer": true,
+    "priorExampleExposure": true,
+    "toolPackageCache": "warm; initial frozen install reused 50 packages, downloaded 0",
+    "notQualified": [
+      "blind-human-usability",
+      "human-effort-or-first-action-latency",
+      "browser-execution-of-new-feature",
+      "independent-public-SPI-implementation",
+      "signed-installation",
+      "live-A/B-overlap",
+      "production-adoption"
+    ]
+  },
+  "versions": {
+    "node": "v24.22.3",
+    "pnpm": "11.25.0",
+    "typescript": "Version 7.0.2",
+    "core": "0.8.0",
+    "assembly": "0.8.0",
+    "resources": "0.2.2",
+    "conformance": "0.5.2",
+    "engineeringFoundation": "4.0.3",
+    "featureModuleStandard": "0.4.4"
+  },
+  "packages": {
+    "ordinaryCore": {
+      "name": "fixture-portable-document-0.0.0.tgz",
+      "sha256": "9e3e1de436d1717126ecd7176ae9d8dbf84914874cd2a1e5d16c41031d20fe62",
+      "integrity": "sha512-6oJcfccM3ewRAcTij/B7kxSlde07df5pMOWQmmVEk6zb1KJGdHIZajSYz4yB0+h+7GNDXc8+p0UjPHOTvuLo7w=="
+    },
+    "gmAdapter": {
+      "name": "fixture-portable-document-gm-0.0.0.tgz",
+      "sha256": "6a018ac5c6c99644ba2bbe141b25868fb885a0386fc137bacd00d51120315e5f",
+      "integrity": "sha512-YvW40rSyIM4QbPhOLSGI6JR1f8cNv0Cer8iSXSdEmHMDsORIXvxvOZV2OuAekCr6JFXcN7giBht8XvnVNgzT3Q=="
+    },
+    "publicPackages": [
+      {
+        "name": "@get-modular/core",
+        "version": "0.8.0",
+        "sha256": "39a20572753b73713b9af8dc52946ed14cef3554e69b489e86956b90578bf419",
+        "integrity": "sha512-c2zLxvmvSAZPtHXbURkT4LNydqVY2YGRbcoF58hc2tvNe/JzH/6cVZbpO3XEQZXJ2z4W3eBPK9vpN8U9wmXMMQ=="
+      },
+      {
+        "name": "@get-modular/assembly",
+        "version": "0.8.0",
+        "sha256": "3720cacffc00385e5dbcba86423e643351dc3b971839279a77b0ace2a911a479",
+        "integrity": "sha512-UJjGxv+sXY6BzKXm+ffGAFC9gBK1CehDKQwz24LeLthUdhKT6WkZCjRPj8/Gr8XbFVx83pxdhxNtAXAdN/G5DQ=="
+      },
+      {
+        "name": "@get-modular/resources",
+        "version": "0.2.2",
+        "sha256": "1851b36614f4a7f7ff896dba25754e6b5b053db725bb58f6f68c1173c6041707",
+        "integrity": "sha512-gqBT2h3hz33hpKxuP21kqoP+JgMpAp735nWFqnNgCkkCxwtTE3rZdGzS2a5Oxlj0loo9t3R+2J0cODQ4ZX7D7w=="
+      },
+      {
+        "name": "@get-modular/conformance",
+        "version": "0.5.2",
+        "sha256": "5203f6b71083e536fb24fea53fd09289b7a5243800599146d712fbfe30c5e608",
+        "integrity": "sha512-phBRU1FLri+nd/mkrity16d20el7doKA9oO8aomcGQcJnhdVkygcBOdNdlPB1BFLkAphONJSu2tCuzZkXsKN4Q=="
+      }
+    ]
+  },
+  "externalConsumer": {
+    "originalDirectory": "/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/consumer",
+    "lockSha256": "f995c1abea82c17af9d8a5fff7c87d40d56c6e2cff3108de0d7d1655608dbd95",
+    "retainedSourceDirectory": "/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/author-inputs",
+    "packageManifestSha256": "3a94e92957ba519dd65e825a936d6322fc85966974da7a896e3958d5b8d9bf20",
+    "tsconfigSha256": "afd74c3253be74cfdace53bb0b16e05c33ee9b092ec73297131c026a13c2631c",
+    "removedAfterRun": true
+  },
+  "authored": {
+    "census": {
+      "applicationNonblankLines": 22,
+      "entryCompositionNonblankLines": 48,
+      "reusedProbeNonblankLines": 101,
+      "authoredFiles": 7
+    },
+    "files": [
+      {
+        "path": "consumer/line-count/features/line-count/application/ports/line-count.ts",
+        "role": "application",
+        "bytes": 610,
+        "nonblankLines": 12,
+        "sha256": "9733d2c0a90b63526e029d2ba4294a2d9337e9af1d06d3bcf41029dbf2a7ebeb"
+      },
+      {
+        "path": "consumer/line-count/features/line-count/application/use-cases/create-line-count.ts",
+        "role": "application",
+        "bytes": 440,
+        "nonblankLines": 10,
+        "sha256": "6d2f67433e7a0cd2c8b25059d12511696fbdaf55ea48daf2b1529c158d4933fa"
+      },
+      {
+        "path": "consumer/line-count/features/line-count/composition/line-count.contracts.ts",
+        "role": "entry-or-composition",
+        "bytes": 264,
+        "nonblankLines": 4,
+        "sha256": "122cdb247ad7e3e30a33e1207d89f3203a4e93578abe47a504bcb0923525c4d6"
+      },
+      {
+        "path": "consumer/line-count/features/line-count/composition/line-count.declaration.ts",
+        "role": "entry-or-composition",
+        "bytes": 415,
+        "nonblankLines": 8,
+        "sha256": "5c0bc2586912979fe2548f7e1b127909e51e1183c9eab8c7f98ce68a363eb713"
+      },
+      {
+        "path": "consumer/line-count/features/line-count/composition/line-count.module.ts",
+        "role": "entry-or-composition",
+        "bytes": 495,
+        "nonblankLines": 8,
+        "sha256": "e6259ab24b5e0e53c85d82e35fbe0816a3437088d33c05bbecd485d93046f26e"
+      },
+      {
+        "path": "consumer/line-count/features/line-count/composition/line-count.group.ts",
+        "role": "entry-or-composition",
+        "bytes": 204,
+        "nonblankLines": 4,
+        "sha256": "9821382848422ee87a5113568399ae32e0c01d10900e7d69f7ef3ac3f75b33a9"
+      },
+      {
+        "path": "consumer/line-count/index.ts",
+        "role": "entry-or-composition",
+        "bytes": 1336,
+        "nonblankLines": 24,
+        "sha256": "babebe3515cdd9d8a387f864625e4e269c18cfd703343f81b21aeb4d9cf72a71"
+      },
+      {
+        "path": "consumer/line-count-probe.ts",
+        "role": "reused-qualification-probe",
+        "bytes": 5770,
+        "nonblankLines": 101,
+        "sha256": "6aed71b72ecf00cd20e027ceabc1661541192c05a434cd281a8efc6e66c5d719"
+      }
+    ],
+    "probeOrigin": "consumer/installed-feature-probe.ts",
+    "probeOriginalSha256": "629406c0f386633b8951a1e57119b3b2cc4694b4828ef44160767976e27b0e57",
+    "probeAdaptation": "Same maintained caller and rejection/cleanup controls; adapted operation names, sole root, input revision/text and expected lineCount result."
+  },
+  "verification": {
+    "strictCompilePassed": true,
+    "compilerInputInventory": {
+      "authoredAndProbeFiles": 8,
+      "declarationsFromInstalledPackagesOnly": true,
+      "providerSourceImports": false
+    },
+    "physicalGmRuntimeIdentityPassed": true,
+    "nativeOutput": {
+      "soleRoot": "author/line-count/default",
+      "missingProviderRejected": true,
+      "effectsBeforeRun": 0,
+      "deepImportRejected": true,
+      "lineCount": {
+        "status": "published",
+        "revision": 8,
+        "lineCount": 3
+      },
+      "rejection": {
+        "status": "rejected",
+        "reason": "denied"
+      },
+      "deliveries": [
+        {
+          "revision": 8,
+          "content": "Document r8\nalpha\nbeta"
+        }
+      ],
+      "factories": 1,
+      "acquired": 1,
+      "attempts": 2,
+      "released": 1,
+      "remainingLeases": 0
+    },
+    "scopeCloseAssertionPassed": true,
+    "scopeCloseExpected": {
+      "complete": true,
+      "settled": true,
+      "debts": []
+    },
+    "allReproductionCommandsPassedFirstAttempt": true
+  },
+  "commands": [
+    {
+      "command": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts",
+        "--engine-strict",
+        "--strict-peer-dependencies"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document",
+      "exitCode": 0,
+      "elapsedMs": 7391.41
+    },
+    {
+      "command": [
+        "pnpm",
+        "check"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document",
+      "exitCode": 0,
+      "elapsedMs": 2070.557
+    },
+    {
+      "command": [
+        "pnpm",
+        "build"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document",
+      "exitCode": 0,
+      "elapsedMs": 408.197
+    },
+    {
+      "command": [
+        "node",
+        "--input-type=module",
+        "--eval",
+        "<04-command.mjs>"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document",
+      "exitCode": 0,
+      "elapsedMs": 23790.633
+    },
+    {
+      "command": [
+        "/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document/node_modules/.bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/consumer",
+      "exitCode": 0,
+      "elapsedMs": 550.097
+    },
+    {
+      "command": [
+        "node",
+        "--input-type=module",
+        "--eval",
+        "import { verifyModularRuntimeIdentity } from \"file:///workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document/pack-modular.ts\"; await verifyModularRuntimeIdentity(\"/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/consumer/node_modules/@fixture/portable-document-gm/dist/index.js\", \"/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/consumer/dist/line-count-probe.js\"); console.log(\"one physical GM runtime: PASS\");"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/consumer",
+      "exitCode": 0,
+      "elapsedMs": 695.324
+    },
+    {
+      "command": [
+        "node",
+        "dist/line-count-probe.js"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/consumer",
+      "exitCode": 0,
+      "elapsedMs": 98.729
+    },
+    {
+      "command": [
+        "/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document/node_modules/.bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--listFilesOnly"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/consumer",
+      "exitCode": 0,
+      "elapsedMs": 155.909
+    }
+  ],
+  "packingEvalScript": {
+    "path": "/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/04-command.mjs",
+    "sha256": "d7c01ae48e488d6a3d0f235059a06573454be2382feda03b497f546c9047c693",
+    "execution": "node --input-type=module --eval followed by the exact script bytes; cwd and environment recorded explicitly here",
+    "environment": {
+      "QUALIFICATION_SOURCE_SHA": "1cec6a1b93016d3ae92fe0b2c03764b4e5a770d4",
+      "A1_CONSUMER_ROOT": "/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/consumer",
+      "A1_EVIDENCE_ROOT": "/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG"
+    }
+  },
+  "existingTargetedM5": {
+    "command": [
+      "node",
+      "--test",
+      "--test-name-pattern=^M5 ",
+      "qualification.test.ts"
+    ],
+    "cwd": "/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document",
+    "source": "1cec6a1b93016d3ae92fe0b2c03764b4e5a770d4",
+    "exitCode": 0,
+    "elapsedMs": 24859.244,
+    "summary": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "selectedTestName": "M5 installed external feature composes, preserves contracts and rejects broken package boundaries",
+    "fullQualification": false,
+    "nonselectedTests": "Not run; Node summary skipped=0 does not establish full-suite execution.",
+    "observation": {
+      "profile": "installed-feature-consumer",
+      "result": {
+        "soleRoot": "author/export-summary/default",
+        "missingProviderRejected": true,
+        "effectsBeforeRun": 0,
+        "deepImportRejected": true,
+        "summary": {
+          "status": "published",
+          "revision": 7,
+          "contentLength": 22
+        },
+        "rejection": {
+          "status": "rejected",
+          "reason": "denied"
+        },
+        "deliveries": [
+          {
+            "revision": 7,
+            "content": "Document r7\nMiXeD text"
+          }
+        ],
+        "factories": 1,
+        "acquired": 1,
+        "attempts": 2,
+        "released": 1,
+        "remainingLeases": 0
+      },
+      "lockSha256": "fc6fdf1e5bdadd27d2d7d95ecbbfd488364cc74b9c3b919e618d214c4472c3f2",
+      "compiler": "Version 7.0.2"
+    },
+    "logPath": "/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/11-targeted-m5.log",
+    "logSha256": "4671ff042f612b611639e69a6a9f5ab2f41c291abbdc828486bac67a18958577",
+    "installedConsumerEvidenceSha256": "a84159e6915cab6239932a5a64deb0b0efdbb57578045ac8dec7066549606347",
+    "samePackedArchiveBytesAsReproduction": true,
+    "environment": {
+      "QUALIFICATION_SOURCE_SHA": "1cec6a1b93016d3ae92fe0b2c03764b4e5a770d4"
+    },
+    "originalTemporaryConsumerCleanupAssertionsPassed": true
+  },
+  "documentationObservations": [
+    {
+      "path": "tests/qualification/portable-document/README.md",
+      "finding": "Current lock digest does not match tracked pnpm-lock.yaml",
+      "documented": "93c6f1d17b2606aedb4ac2c95c8f15cb8c6f0705875f5149f60e13065993f700",
+      "actual": "55775425c561910ab52cae530b4679f85c4e85a9af929249ef5bae191c4e46d9"
+    },
+    {
+      "finding": "README links the two existing pack helpers and installed-feature example but gives no minimal Node-only external pack/install/compile/run recipe; the only command block drives the full Chromium qualification. This reproduction invoked the existing helpers directly, with no new project harness."
+    }
+  ],
+  "commandSequence": {
+    "path": "/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/a1-command-sequence.txt",
+    "sha256": "dbd2a9a309780e1476b9234e7b1fc2fcfba4bcf938f5aaa30e25555221827b77"
+  },
+  "originalEvidenceSha256": "d89217ce7f1809bfb3b1f92838023de2b36b8398fa74656e93274c5421e74fe1",
+  "retainedInputsPurpose": "Exact historical bytes for reproducing the bounded author observation; inert evidence, not a maintained SDK, new qualification runner or production source.",
+  "retainedInputs": [
+    {
+      "path": "author-inputs/consumer/line-count/features/line-count/application/ports/line-count.ts",
+      "bytes": 610,
+      "sha256": "9733d2c0a90b63526e029d2ba4294a2d9337e9af1d06d3bcf41029dbf2a7ebeb",
+      "content": "export type PublicationOutcome =\n  | { readonly status: \"published\"; readonly revision: number; readonly content: string }\n  | { readonly status: \"rejected\"; readonly reason: \"conflict\" | \"denied\" | \"closed\" | \"cancelled\" };\n\nexport interface PublicationPort {\n  readonly publish: () => Promise<PublicationOutcome>;\n}\n\nexport type LineCountOutcome =\n  | { readonly status: \"published\"; readonly revision: number; readonly lineCount: number }\n  | Extract<PublicationOutcome, { readonly status: \"rejected\" }>;\n\nexport interface LineCountCommands {\n  readonly publishLineCount: () => Promise<LineCountOutcome>;\n}\n"
+    },
+    {
+      "path": "author-inputs/consumer/line-count/features/line-count/application/use-cases/create-line-count.ts",
+      "bytes": 440,
+      "sha256": "6d2f67433e7a0cd2c8b25059d12511696fbdaf55ea48daf2b1529c158d4933fa",
+      "content": "import type { LineCountCommands, PublicationPort } from \"../ports/line-count.js\";\n\nexport function createLineCount({ publish }: PublicationPort): LineCountCommands {\n  return {\n    publishLineCount: async () => {\n      const outcome = await publish();\n      if (outcome.status === \"rejected\") return outcome;\n      return { status: \"published\", revision: outcome.revision, lineCount: outcome.content.split(/\\r?\\n/u).length };\n    },\n  };\n}\n"
+    },
+    {
+      "path": "author-inputs/consumer/line-count/features/line-count/composition/line-count.contracts.ts",
+      "bytes": 264,
+      "sha256": "122cdb247ad7e3e30a33e1207d89f3203a4e93578abe47a504bcb0923525c4d6",
+      "content": "import type { CapabilitiesOf } from \"@get-modular/assembly\";\nimport type { ExportContracts } from \"@fixture/portable-document-gm\";\n\nexport type LineCountContracts = ExportContracts;\nexport interface LineCountCapabilities extends CapabilitiesOf<ExportContracts> {}\n"
+    },
+    {
+      "path": "author-inputs/consumer/line-count/features/line-count/composition/line-count.declaration.ts",
+      "bytes": 415,
+      "sha256": "5c0bc2586912979fe2548f7e1b127909e51e1183c9eab8c7f98ce68a363eb713",
+      "content": "import { declareModule } from \"@get-modular/assembly\";\nimport { required } from \"@get-modular/core\";\nimport { Export } from \"@fixture/portable-document-gm\";\n\nexport const lineCountDeclaration = declareModule({\n  moduleId: \"author/line-count\", implementationId: \"author/line-count/default\",\n  owner: { authority: \"author\", path: [\"line-count\"] }, provides: [],\n  slots: [Export.slot(\"publication\", required())],\n});\n"
+    },
+    {
+      "path": "author-inputs/consumer/line-count/features/line-count/composition/line-count.group.ts",
+      "bytes": 204,
+      "sha256": "9821382848422ee87a5113568399ae32e0c01d10900e7d69f7ef3ac3f75b33a9",
+      "content": "import { group } from \"@get-modular/assembly\";\nimport { lineCountModule } from \"./line-count.module.js\";\n\nexport const lineCountGroup = group(\"line-count\", [lineCountModule]);\nexport { lineCountModule };\n"
+    },
+    {
+      "path": "author-inputs/consumer/line-count/features/line-count/composition/line-count.module.ts",
+      "bytes": 495,
+      "sha256": "e6259ab24b5e0e53c85d82e35fbe0816a3437088d33c05bbecd485d93046f26e",
+      "content": "import { implement } from \"@get-modular/assembly\";\nimport { createLineCount } from \"../application/use-cases/create-line-count.js\";\nimport type { LineCountCapabilities } from \"./line-count.contracts.js\";\nimport { lineCountDeclaration } from \"./line-count.declaration.js\";\n\nexport const lineCountModule = implement<LineCountCapabilities>()(lineCountDeclaration, async dependencies => ({\n  instance: createLineCount({ publish: () => dependencies.publication.publish() }),\n  capabilities: {},\n}));\n"
+    },
+    {
+      "path": "author-inputs/consumer/line-count/index.ts",
+      "bytes": 1336,
+      "sha256": "babebe3515cdd9d8a387f864625e4e269c18cfd703343f81b21aeb4d9cf72a71",
+      "content": "import { assemblyFor, type AssemblyPreparationResult } from \"@get-modular/assembly\";\nimport { documentComposition, type FormatProvider } from \"@fixture/portable-document-gm\";\nimport type { LineCountCapabilities } from \"./features/line-count/composition/line-count.contracts.js\";\nimport { lineCountGroup, lineCountModule } from \"./features/line-count/composition/line-count.group.js\";\n\ntype ProviderComposition = ReturnType<typeof documentComposition>;\nexport type LineCountComposition = Omit<ProviderComposition, \"profileId\" | \"modules\" | \"roots\"> & {\n  readonly profileId: string;\n  readonly modules: readonly [...ProviderComposition[\"modules\"], typeof lineCountGroup];\n  readonly roots: { readonly lineCount: typeof lineCountModule };\n};\n\nexport function lineCountComposition(provider: FormatProvider): LineCountComposition {\n  const base = documentComposition(provider);\n  return {\n    profileId: \"author/line-count/\" + base.profileId,\n    modules: [...base.modules, lineCountGroup] as const,\n    roots: { lineCount: lineCountModule },\n    inputs: base.inputs,\n  };\n}\n\nexport function prepareLineCountComposition(provider: FormatProvider): Promise<AssemblyPreparationResult<\n  LineCountComposition[\"roots\"], LineCountComposition[\"inputs\"]\n>> {\n  return assemblyFor<LineCountCapabilities>().prepare(lineCountComposition(provider));\n}\n"
+    },
+    {
+      "path": "author-inputs/consumer/line-count-probe.ts",
+      "bytes": 5770,
+      "sha256": "6aed71b72ecf00cd20e027ceabc1661541192c05a434cd281a8efc6e66c5d719",
+      "content": "import assert from \"node:assert/strict\";\nimport { assemblyFor } from \"@get-modular/assembly\";\nimport { createScope, type SetupSpec } from \"@get-modular/resources\";\nimport type { ExportDeliveryPort } from \"@fixture/portable-document\";\nimport { plainFormatProvider, type FormatProvider } from \"@fixture/portable-document-gm\";\nimport { prepareLineCountComposition, lineCountComposition } from \"./line-count/index.js\";\nimport type { LineCountCapabilities } from \"./line-count/features/line-count/composition/line-count.contracts.js\";\n\n/** TEST adapter: the separately authored application does not own these runtime concerns. */\nexport async function verifyLineCount() {\n  let factories = 0;\n  let acquired = 0;\n  let released = 0;\n  let attempts = 0;\n  let granted = true;\n  const leases = new Set<ExportDeliveryPort>();\n  const deliveries: { readonly revision: number; readonly content: string }[] = [];\n  const snapshot = { revision: 8, text: \"alpha\\nbeta\" };\n  const provider: FormatProvider = {\n    implementationId: \"fixture/format/plain\",\n    create: () => { factories += 1; return plainFormatProvider.create(); },\n  };\n  const definition = lineCountComposition(provider);\n  assert.deepEqual(Object.keys(definition.roots), [\"lineCount\"], \"the new feature is the sole entry root\");\n  const missing = await assemblyFor<LineCountCapabilities>().prepare({\n    ...definition,\n    modules: [definition.modules[0], definition.modules[1], definition.modules[3]] as const,\n  });\n  assert.equal(missing.status, \"failed\");\n  if (missing.status !== \"failed\") throw new Error(\"author.line-count.missing-export-accepted\");\n  assert.equal(missing.error.code, \"assembly.prepare.unresolved-binding\");\n  assert.ok(Array.isArray(missing.error.cause));\n  assert.ok(missing.error.cause.some((problem: unknown) => typeof problem === \"object\" && problem !== null\n    && \"consumerImplementationId\" in problem && problem.consumerImplementationId === \"author/line-count/default\"\n    && \"slotId\" in problem && problem.slotId === \"publication\"\n    && \"capabilityId\" in problem && problem.capabilityId === \"fixture/export\"\n    && \"candidates\" in problem && Array.isArray(problem.candidates) && problem.candidates.length === 0));\n\n  const accepted = await prepareLineCountComposition(provider);\n  assert.equal(accepted.status, \"prepared\");\n  if (accepted.status !== \"prepared\") throw new Error(\"author.line-count.prepare-failed\");\n  assert.deepEqual({ factories, acquired, attempts, deliveries: deliveries.length, released },\n    { factories: 0, acquired: 0, attempts: 0, deliveries: 0, released: 0 });\n\n  const delivery: ExportDeliveryPort = {\n    prepare: async () => ({ status: \"ready\" }),\n    commit: (revision, content) => {\n      attempts += 1;\n      if (!granted) return { status: \"rejected\", reason: \"denied\" };\n      deliveries.push({ revision, content });\n      return { status: \"published\", revision, content };\n    },\n  };\n  const setup: SetupSpec<ExportDeliveryPort> = {\n    name: \"author-line-count-delivery\",\n    setup: () => { acquired += 1; leases.add(delivery); return delivery; },\n    cleanup: held => {\n      assert.equal(held, delivery, \"cleanup received a different acquisition\");\n      assert.equal(leases.delete(held), true, \"delivery lease was released twice\");\n      released += 1;\n    },\n  };\n  const scope = createScope({ name: \"a1-line-count-consumer\" });\n  try {\n    const result = await accepted.prepared.run({\n      scope: scope.resources,\n      inputs: {\n        state: { \"fixture/document/state\": {\n          read: () => ({ ...snapshot }),\n          commit: () => ({ status: \"rejected\", reason: \"denied\" }),\n        } },\n        delivery: { \"fixture/export/delivery\": setup },\n      },\n    });\n    assert.equal(result.status, \"succeeded\");\n    if (result.status !== \"succeeded\") throw new Error(\"author.line-count.run-failed\");\n    assert.deepEqual(Object.keys(result.roots), [\"lineCount\"]);\n    assert.deepEqual(result.created.map(entry => entry.implementationId).sort(), [\n      \"author/line-count/default\", \"fixture/document/default\", \"fixture/export/default\", \"fixture/format/plain\",\n    ]);\n    assert.deepEqual(await result.roots.lineCount.publishLineCount(), { status: \"published\", revision: 8, lineCount: 3 });\n    assert.deepEqual(deliveries, [{ revision: 8, content: \"Document r8\\nalpha\\nbeta\" }]);\n    granted = false;\n    assert.deepEqual(await result.roots.lineCount.publishLineCount(), { status: \"rejected\", reason: \"denied\" });\n    assert.deepEqual(deliveries, [{ revision: 8, content: \"Document r8\\nalpha\\nbeta\" }], \"denial produced a delivery effect\");\n    assert.deepEqual(snapshot, { revision: 8, text: \"alpha\\nbeta\" });\n  } finally {\n    assert.deepEqual(await scope.control.close(), { complete: true, settled: true, debts: [] });\n  }\n  assert.deepEqual({ factories, acquired, attempts, effects: deliveries.length, released, remainingLeases: leases.size },\n    { factories: 1, acquired: 1, attempts: 2, effects: 1, released: 1, remainingLeases: 0 });\n\n  // The file exists inside the verified artifact; only the public package root\n  // is admitted. A variable models the intentional runtime negative control.\n  const hidden = \"@fixture/portable-document-gm/dist/features/export/composition/export.contracts.js\";\n  await assert.rejects(import(hidden), { code: \"ERR_PACKAGE_PATH_NOT_EXPORTED\" });\n  return {\n    soleRoot: \"author/line-count/default\", missingProviderRejected: true,\n    effectsBeforeRun: 0, deepImportRejected: true,\n    lineCount: { status: \"published\", revision: 8, lineCount: 3 },\n    rejection: { status: \"rejected\", reason: \"denied\" },\n    deliveries, factories, acquired, attempts, released, remainingLeases: leases.size,\n  };\n}\n\nif (import.meta.main) process.stdout.write(JSON.stringify(await verifyLineCount()) + \"\\n\");\n"
+    },
+    {
+      "path": "author-inputs/package.json",
+      "bytes": 1361,
+      "sha256": "3a94e92957ba519dd65e825a936d6322fc85966974da7a896e3958d5b8d9bf20",
+      "content": "{\n  \"name\": \"isolated-modular-author\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"dependencies\": {\n    \"@fixture/portable-document\": \"file:/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document/.qualification/evidence/fixture-portable-document-0.0.0.tgz\",\n    \"@get-modular/core\": \"file:/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document/.qualification/evidence/get-modular-core-0.8.0.tgz\",\n    \"@get-modular/assembly\": \"file:/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document/.qualification/evidence/get-modular-assembly-0.8.0.tgz\",\n    \"@get-modular/resources\": \"file:/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document/.qualification/evidence/get-modular-resources-0.2.2.tgz\",\n    \"@fixture/portable-document-gm\": \"file:/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document/.qualification/evidence/fixture-portable-document-gm-0.0.0.tgz\"\n  },\n  \"devDependencies\": {\n    \"@get-modular/conformance\": \"file:/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document/.qualification/evidence/get-modular-conformance-0.5.2.tgz\"\n  }\n}"
+    },
+    {
+      "path": "author-inputs/tsconfig.json",
+      "bytes": 744,
+      "sha256": "afd74c3253be74cfdace53bb0b16e05c33ee9b092ec73297131c026a13c2631c",
+      "content": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2024\",\n    \"module\": \"NodeNext\",\n    \"moduleResolution\": \"NodeNext\",\n    \"lib\": [\n      \"ES2024\",\n      \"ESNext.Disposable\",\n      \"DOM\"\n    ],\n    \"types\": [\n      \"node\"\n    ],\n    \"typeRoots\": [\n      \"/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document/node_modules/@types\"\n    ],\n    \"strict\": true,\n    \"noUncheckedIndexedAccess\": true,\n    \"exactOptionalPropertyTypes\": true,\n    \"verbatimModuleSyntax\": true,\n    \"erasableSyntaxOnly\": true,\n    \"skipLibCheck\": false,\n    \"declaration\": true,\n    \"rootDir\": \"consumer\",\n    \"outDir\": \"dist\"\n  },\n  \"include\": [\n    \"consumer/line-count/**/*.ts\",\n    \"consumer/line-count-probe.ts\"\n  ]\n}\n"
+    },
+    {
+      "path": "author-inputs/package-lock.json",
+      "bytes": 4372,
+      "sha256": "f995c1abea82c17af9d8a5fff7c87d40d56c6e2cff3108de0d7d1655608dbd95",
+      "content": "{\n  \"name\": \"isolated-modular-author\",\n  \"lockfileVersion\": 3,\n  \"requires\": true,\n  \"packages\": {\n    \"\": {\n      \"name\": \"isolated-modular-author\",\n      \"dependencies\": {\n        \"@fixture/portable-document\": \"file:/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document/.qualification/evidence/fixture-portable-document-0.0.0.tgz\",\n        \"@fixture/portable-document-gm\": \"file:/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document/.qualification/evidence/fixture-portable-document-gm-0.0.0.tgz\",\n        \"@get-modular/assembly\": \"file:/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document/.qualification/evidence/get-modular-assembly-0.8.0.tgz\",\n        \"@get-modular/core\": \"file:/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document/.qualification/evidence/get-modular-core-0.8.0.tgz\",\n        \"@get-modular/resources\": \"file:/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document/.qualification/evidence/get-modular-resources-0.2.2.tgz\"\n      },\n      \"devDependencies\": {\n        \"@get-modular/conformance\": \"file:/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document/.qualification/evidence/get-modular-conformance-0.5.2.tgz\"\n      }\n    },\n    \"node_modules/@fixture/portable-document\": {\n      \"version\": \"0.0.0\",\n      \"resolved\": \"file:../source/tests/qualification/portable-document/.qualification/evidence/fixture-portable-document-0.0.0.tgz\",\n      \"integrity\": \"sha512-6oJcfccM3ewRAcTij/B7kxSlde07df5pMOWQmmVEk6zb1KJGdHIZajSYz4yB0+h+7GNDXc8+p0UjPHOTvuLo7w==\"\n    },\n    \"node_modules/@fixture/portable-document-gm\": {\n      \"version\": \"0.0.0\",\n      \"resolved\": \"file:../source/tests/qualification/portable-document/.qualification/evidence/fixture-portable-document-gm-0.0.0.tgz\",\n      \"integrity\": \"sha512-YvW40rSyIM4QbPhOLSGI6JR1f8cNv0Cer8iSXSdEmHMDsORIXvxvOZV2OuAekCr6JFXcN7giBht8XvnVNgzT3Q==\",\n      \"dependencies\": {\n        \"@fixture/portable-document\": \"0.0.0\"\n      },\n      \"peerDependencies\": {\n        \"@get-modular/assembly\": \"^0.8.0\",\n        \"@get-modular/core\": \"^0.8.0\",\n        \"@get-modular/resources\": \"^0.2.2\"\n      }\n    },\n    \"node_modules/@get-modular/assembly\": {\n      \"version\": \"0.8.0\",\n      \"resolved\": \"file:../source/tests/qualification/portable-document/.qualification/evidence/get-modular-assembly-0.8.0.tgz\",\n      \"integrity\": \"sha512-UJjGxv+sXY6BzKXm+ffGAFC9gBK1CehDKQwz24LeLthUdhKT6WkZCjRPj8/Gr8XbFVx83pxdhxNtAXAdN/G5DQ==\",\n      \"license\": \"Apache-2.0\",\n      \"dependencies\": {\n        \"@get-modular/core\": \"0.8.0\"\n      },\n      \"engines\": {\n        \"node\": \">=24.18.0 <25 || >=26.10.0 <27\"\n      }\n    },\n    \"node_modules/@get-modular/conformance\": {\n      \"version\": \"0.5.2\",\n      \"resolved\": \"file:../source/tests/qualification/portable-document/.qualification/evidence/get-modular-conformance-0.5.2.tgz\",\n      \"integrity\": \"sha512-phBRU1FLri+nd/mkrity16d20el7doKA9oO8aomcGQcJnhdVkygcBOdNdlPB1BFLkAphONJSu2tCuzZkXsKN4Q==\",\n      \"dev\": true,\n      \"license\": \"Apache-2.0\",\n      \"engines\": {\n        \"node\": \">=24.18.0 <25 || >=26.10.0 <27\"\n      },\n      \"peerDependencies\": {\n        \"@get-modular/assembly\": \"^0.8.0\",\n        \"@get-modular/core\": \"^0.8.0\",\n        \"@get-modular/resources\": \"^0.2.2\"\n      }\n    },\n    \"node_modules/@get-modular/core\": {\n      \"version\": \"0.8.0\",\n      \"resolved\": \"file:../source/tests/qualification/portable-document/.qualification/evidence/get-modular-core-0.8.0.tgz\",\n      \"integrity\": \"sha512-c2zLxvmvSAZPtHXbURkT4LNydqVY2YGRbcoF58hc2tvNe/JzH/6cVZbpO3XEQZXJ2z4W3eBPK9vpN8U9wmXMMQ==\",\n      \"license\": \"Apache-2.0\",\n      \"engines\": {\n        \"node\": \">=24.18.0 <25 || >=26.10.0 <27\"\n      }\n    },\n    \"node_modules/@get-modular/resources\": {\n      \"version\": \"0.2.2\",\n      \"resolved\": \"file:../source/tests/qualification/portable-document/.qualification/evidence/get-modular-resources-0.2.2.tgz\",\n      \"integrity\": \"sha512-gqBT2h3hz33hpKxuP21kqoP+JgMpAp735nWFqnNgCkkCxwtTE3rZdGzS2a5Oxlj0loo9t3R+2J0cODQ4ZX7D7w==\",\n      \"license\": \"Apache-2.0\",\n      \"engines\": {\n        \"node\": \">=24.18.0 <25 || >=26.10.0 <27\"\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "path": "04-command.mjs",
+      "bytes": 1259,
+      "sha256": "d7c01ae48e488d6a3d0f235059a06573454be2382feda03b497f546c9047c693",
+      "content": "import { mkdir, writeFile } from \"node:fs/promises\";\nimport { packConsumer } from \"./pack-consumer.ts\";\nimport { packModularConsumer } from \"./pack-modular.ts\";\nconst records = [];\nconst startCore = performance.now();\nconst core = await packConsumer();\nrecords.push({step:\"packConsumer\",elapsedMs:performance.now()-startCore});\nlet modular;\ntry {\n  const started = performance.now();\n  modular = await packModularConsumer(core);\n  records.push({step:\"packModularConsumer\",elapsedMs:performance.now()-started});\n  const consumerRoot = process.env.A1_CONSUMER_ROOT;\n  await mkdir(consumerRoot);\n  const installStarted = performance.now();\n  const installed = await modular.installInto(consumerRoot);\n  records.push({step:\"external-install\",elapsedMs:performance.now()-installStarted});\n  const result = {source:process.env.QUALIFICATION_SOURCE_SHA,consumerRoot,installed,records,artifacts:modular.artifacts};\n  await writeFile(process.env.A1_EVIDENCE_ROOT + \"/04-pack-install.json\", JSON.stringify(result,null,2)+\"\\n\");\n  console.log(JSON.stringify({consumerRoot,installed,records,core:modular.artifacts.core,adapter:modular.artifacts.adapter,publicPackages:modular.artifacts.publicPackages}));\n} finally {\n  await modular?.dispose();\n  await core.dispose();\n}\n"
+    },
+    {
+      "path": "a1-command-sequence.txt",
+      "bytes": 4789,
+      "sha256": "dbd2a9a309780e1476b9234e7b1fc2fcfba4bcf938f5aaa30e25555221827b77",
+      "content": "# Executed command sequence for the bounded A.1 agent reproduction.\n# Node-only; not full qualification or a blind human trial.\n\n# Frozen source was exported without changing the source repository:\ngit archive 1cec6a1b93016d3ae92fe0b2c03764b4e5a770d4 tests/qualification/portable-document | tar -x -C /workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source\n\ncd /workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document\npnpm install --frozen-lockfile --ignore-scripts --engine-strict --strict-peer-dependencies\n# exitCode=0; elapsedMs=7391.41\n\ncd /workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document\npnpm check\n# exitCode=0; elapsedMs=2070.557\n\ncd /workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document\npnpm build\n# exitCode=0; elapsedMs=408.197\n\ncd /workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document\nQUALIFICATION_SOURCE_SHA=1cec6a1b93016d3ae92fe0b2c03764b4e5a770d4 A1_CONSUMER_ROOT=/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/consumer A1_EVIDENCE_ROOT=/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG node --input-type=module --eval 'import { mkdir, writeFile } from \"node:fs/promises\";\nimport { packConsumer } from \"./pack-consumer.ts\";\nimport { packModularConsumer } from \"./pack-modular.ts\";\nconst records = [];\nconst startCore = performance.now();\nconst core = await packConsumer();\nrecords.push({step:\"packConsumer\",elapsedMs:performance.now()-startCore});\nlet modular;\ntry {\n  const started = performance.now();\n  modular = await packModularConsumer(core);\n  records.push({step:\"packModularConsumer\",elapsedMs:performance.now()-started});\n  const consumerRoot = process.env.A1_CONSUMER_ROOT;\n  await mkdir(consumerRoot);\n  const installStarted = performance.now();\n  const installed = await modular.installInto(consumerRoot);\n  records.push({step:\"external-install\",elapsedMs:performance.now()-installStarted});\n  const result = {source:process.env.QUALIFICATION_SOURCE_SHA,consumerRoot,installed,records,artifacts:modular.artifacts};\n  await writeFile(process.env.A1_EVIDENCE_ROOT + \"/04-pack-install.json\", JSON.stringify(result,null,2)+\"\\n\");\n  console.log(JSON.stringify({consumerRoot,installed,records,core:modular.artifacts.core,adapter:modular.artifacts.adapter,publicPackages:modular.artifacts.publicPackages}));\n} finally {\n  await modular?.dispose();\n  await core.dispose();\n}\n'\n\n# Seven authored files and the adapted existing caller were then written into consumer/consumer/.\n# Exact preserved bytes: /workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/author-inputs/consumer\n# Exact compiler configuration: /workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/author-inputs/tsconfig.json\n# exitCode=0; elapsedMs=23790.633\n\ncd /workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/consumer\n/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document/node_modules/.bin/tsc -p tsconfig.json --pretty false\n# exitCode=0; elapsedMs=550.097\n\ncd /workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/consumer\nnode --input-type=module --eval 'import { verifyModularRuntimeIdentity } from \"file:///workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document/pack-modular.ts\"; await verifyModularRuntimeIdentity(\"/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/consumer/node_modules/@fixture/portable-document-gm/dist/index.js\", \"/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/consumer/dist/line-count-probe.js\"); console.log(\"one physical GM runtime: PASS\");'\n# exitCode=0; elapsedMs=695.324\n\ncd /workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/consumer\nnode dist/line-count-probe.js\n# exitCode=0; elapsedMs=98.729\n\ncd /workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/consumer\n/workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document/node_modules/.bin/tsc -p tsconfig.json --listFilesOnly\n# exitCode=0; elapsedMs=155.909\n\n# Existing unmodified M5 targeted check, executed once separately:\ncd /workspace/scratch/6138846b1f3a/a1-reproduction-20261201-674oJG/source/tests/qualification/portable-document\nQUALIFICATION_SOURCE_SHA=1cec6a1b93016d3ae92fe0b2c03764b4e5a770d4 node --test '--test-name-pattern=^M5 ' qualification.test.ts\n# tests=1 pass=1 fail=0 cancelled=0 skipped=0 todo=0; other tests were outside selection.\n\n# Consumer resource cleanup assertions passed. Authored bytes retained; temporary consumer directory was removed and absence verified.\n"
+    },
+    {
+      "path": "08-run.log",
+      "bytes": 373,
+      "sha256": "9d2ca507ab5ee621e3d08b42096dad3661666e29a7fd93dbc8c202953bbc14ca",
+      "content": "{\"soleRoot\":\"author/line-count/default\",\"missingProviderRejected\":true,\"effectsBeforeRun\":0,\"deepImportRejected\":true,\"lineCount\":{\"status\":\"published\",\"revision\":8,\"lineCount\":3},\"rejection\":{\"status\":\"rejected\",\"reason\":\"denied\"},\"deliveries\":[{\"revision\":8,\"content\":\"Document r8\\nalpha\\nbeta\"}],\"factories\":1,\"acquired\":1,\"attempts\":2,\"released\":1,\"remainingLeases\":0}\n"
+    },
+    {
+      "path": "11-targeted-m5.log",
+      "bytes": 1735,
+      "sha256": "4671ff042f612b611639e69a6a9f5ab2f41c291abbdc828486bac67a18958577",
+      "content": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n✔ M5 installed external feature composes, preserves contracts and rejects broken package boundaries (24446.89182ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 24806.479173\n"
+    }
+  ]
+}
