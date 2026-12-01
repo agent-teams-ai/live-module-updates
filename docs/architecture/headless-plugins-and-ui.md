@@ -379,3 +379,190 @@ already settled; their guarantees and implementation choices remain scoped.
 Technical alternatives should be compared with rejecting examples before an
 owner is asked to choose a public contract. None of these proposals starts a
 production implementation or migrates an existing product pin.
+
+## 2026-11-30 J2a: first bounded native Browser discriminator
+
+Use the existing packed Document/Export Chromium Host for behavior, state,
+current grants and actual receipts. Add one fixed, harmless TEST-only custom
+view, not a new runtime, UI SDK, renderer, command registry or production
+permission model. Preserve existing package/asset byte checks and workflows.
+
+### Scope and acceptance
+
+- One opaque-origin iframe (sandbox allow-scripts, no allow-same-origin), one
+  export action, real native user click and an independent receipt oracle.
+  The fixed synthetic guest transfers a one-shot reply port to the exact Host
+  origin. Receiver checks the physical frame, opaque origin, exact two-field
+  request, one port, current session and grant, with one in-flight action per
+  view. A port is an observation channel, not a new authority.
+- A foreign opaque sibling and a retired physical frame cannot publish.
+  Unsupported requests refuse. The omitted-source-fence control must cause
+  an actual forbidden receipt and fail the same independent oracle. The guest
+  observes native SecurityError for parent DOM and localStorage access.
+- Retire the old view while its original export is held. Close the observation
+  port, retain actual work and its original receipt. The existing controlled
+  restart selects the marked formatter, preserving the owned draft and
+  original receipts. Bind the successor view to its actual session.
+- Revoke during a held successor export at the existing final effect receiver,
+  then refuse fresh work before dispatch. Join original work, physically remove
+  frames and release the existing Host state. No automatic replay, copied
+  lifecycle engine or new effect journal.
+
+This is fixed-content Browser TEST evidence only, not full J2, live LMU A/B
+overlap, Desktop qualification or proof of arbitrary hostile markup, network
+or navigation isolation. A meta CSP inside fixed content does not replace
+trusted delivery enforcement. Self-navigation, delegated ports, hostile flood,
+egress, privileged data and native resource enforcement need separately selected
+owner contracts and native evidence. No production guest evaluator is added.
+
+### Six critical review passes and alternatives
+
+| Perspective | Incorporated constraint |
+| --- | --- |
+| Source/origin | Distinguish two actual opaque frames; mutant must produce an unauthorized receipt. |
+| Authorization | Check current grant and session at dispatch; test real final receiver denial. |
+| Lifetime | Close view observer without cancelling or replaying its held effect. |
+| Replacement | Bind a distinct physical view to the actual successor; refuse retired sender. |
+| Coupling | Use existing installed public capability and native Host; no changes to the portable core. |
+| Threat model | Explicitly defer arbitrary navigation, egress, hostile flood and Desktop; never claim full sandbox support. |
+
+R/U/C 9/8/4 for this bounded discriminator; zero production LOC, approximately
+200–270 TEST lines, within the existing J2 budget. Self-review is not independent
+approval or executed native evidence. MCP Apps may be appropriate for actual MCP
+tool-associated surfaces; its full JSON-RPC protocol is unnecessary for one
+local action. Remote DOM is a different remote-rendering option. Neither is a
+selected dependency. Same-origin trusted components remain a distinct profile.
+
+Primary sources: [iframe sandbox](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe),
+[postMessage](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage),
+[MCP Apps specification](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx)
+and [Electron security](https://www.electronjs.org/docs/latest/tutorial/security).
+Run the existing exact-head native/packed checks and actual-main qualification;
+do not call source inspection a PASS.
+
+### J2b follow-up: bind admission to a document, not merely its WindowProxy
+
+Source review of J2a found a distinct limitation, outside its fixed-content
+claim. The [HTML MessageEvent contract](https://html.spec.whatwg.org/multipage/comms.html#the-messageevent-interface)
+and [postMessage guidance](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage)
+distinguish a browsing-context WindowProxy from the document that sent a
+message. Source equality and an opaque serialized origin alone cannot establish
+document incarnation after self-navigation. A load notification alone is not a
+synchronous authorization fence; a new document can run before an observer's
+subsequent load callback. The J2a sibling/stale-frame mutant tests a different
+boundary. Do not treat its PASS as navigation safety.
+
+Extend the same packed Browser campaign with one two-arm native discriminator.
+Both fixed test documents use the existing loopback HTTP owner, real iframe
+sandbox and a restrictive response CSP (see [sandbox directive](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/sandbox)
+and [frame-ancestors](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors)).
+Both must use the actual installed Document/Export Host and publish once
+before a real guest-initiated navigation. Use the same physical frame, no
+replacement element. A new document requesting another export under the
+source-only comparator must produce a second actual receipt while source
+identity and serialized origin remain unchanged. In the one-time-channel
+arm, the first fixed trusted bootstrap transfers a persistent channel to the
+Host, command ingress moves to that channel, and later global messages cannot
+rebind or dispatch. Both a fresh export and fresh connect from the navigated
+document must refuse, leaving only the original receipt. Join original work
+and release actual frames and state. A failure to navigate or load the
+fixture is not an acceptable rejection. Retain exact original native results.
+
+This one-time binding is a candidate mechanism for a controlled bootstrap,
+**not** authentication of arbitrary first-loaded documents, proof that an
+untrusted guest cannot delegate a port, or proof of no network/CPU abuse.
+Do not replace the trusted delivery and authority contracts with a nonce or
+WindowProxy identity. An unrestricted first connect remains unsafe. For an
+actual custom UI profile, compare a dedicated credential-free origin with a
+closed trusted bootstrap and one document-bound channel; a sandboxed opaque
+frame with a trusted outer shell that keeps privilege away from arbitrary
+inner code; and the existing native Electron receiver with actual navigation
+invalidation. Reject direct same-origin arbitrary code, automatic rebind on
+load, and use of a generic Host RPC. Frame-src constrains embedding and
+frame-ancestors constrains embedders; neither is a complete guest egress
+policy. Select a real threat profile before adding reusable protocol code.
+
+Six review perspectives: (1) document identity versus browsing context;
+(2) actual receiver/receipt versus guest-reported outcome; (3) bootstrap
+provenance versus possession of a port; (4) transferred-port delegation and
+revocation versus logical view identity; (5) response CSP versus arbitrary
+guest navigation/egress; (6) reuse of the installed Host and existing workflow
+instead of a second test platform. R/U/C 9/8/4 for the bounded discriminator,
+0 production LOC and approximately 150–210 TEST LOC, no new dependency or
+public API. A local Chromium 144.0.7559.96 non-root OS-sandbox launch succeeded,
+but its loopback navigation was refused by the execution environment
+(ERR_BLOCKED_BY_ADMINISTRATOR); no local native mechanism PASS is claimed.
+Use the unchanged official pinned Chromium workflow for the actual test.
+Full arbitrary custom UI, Desktop and hostile isolation remain separate.
+
+## J2c — native Desktop guest boundary, fixed TEST profile (2026-11-30)
+
+The delivered J0 Electron screen intentionally uses `frame-src 'none'`.
+Its original HTML, preload, actual main-frame IPC receiver, sandbox and Host
+authority are not changed. The separate native experiment stages a copy of
+that exact HTML with a **TEST-only** frame policy listing two precise HTTP
+loopback document URLs. It serves only fixed harmless documents with hash-bound
+script and response CSP sandbox, and restores the original staged HTML bytes
+after the actual Electron client, Host and HTTP owner are joined. There is no
+arbitrary content loader, new privilege policy or UI/runtime SDK.
+
+The controlled guest establishes one inert hello and reply port per explicitly
+mounted view. A file: target needs wildcard delivery of the inert hello
+(see [MDN postMessage](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage)).
+No privileged data or command is sent to a wildcard target. The trusted parent
+accepts only the selected frame with opaque origin, exactly one connect and the
+closed read request. It maps read to the existing actual main/preload/Host
+invoke, exposes only a bounded useful result, and refuses arbitrary management
+payloads. An already bound frame is never automatically rebound after navigation.
+An explicitly new physical view gets its own channel; current serving authority
+is checked by the existing native receiver. This is controlled initial
+bootstrap evidence, not general first-document authentication or non-delegable
+authority for arbitrary guest code.
+
+### Acceptance in the existing native receiver row
+
+1. The actual guest observes absent preload/Node globals and denied parent
+   DOM/bridge access. A real guest action reads A. A valid synthetic disable
+   management payload is rejected by the narrow parent; the actual SQL state,
+   original-intent absence and installed inventory remain unchanged.
+2. The trusted existing UI reviews and publishes B using its actual receiver.
+   The same read-only custom surface returns useful B; original SQL receipt and
+   user draft/document persist. This tests stable read capability, not in-turn
+   guest execution migration.
+3. Real self-navigation loads the replacement document in the same physical
+   frame while the owner is still enabled. Its new connection refuses, with no
+   additional Host read. Retire the frame and close its exact channel.
+4. Explicitly mount a fresh fixed view and prove useful B. Disable through
+   the actual Host owner; the next guest read receives the native owner
+   refusal. Observe zero pending guest calls, physical frame removal, joined
+   client/Host/server, preserved original receipt/data and exact restored
+   staged J0 HTML. Existing J0 foreign-window negative and all previous native
+   Browser controls remain required. Record the two staged policy/asset hashes
+   and nested observations within the existing Desktop receiver evidence row.
+
+Six design review passes: (1) J0 policy versus separate bounded TEST shell;
+(2) exact CSP paths and script hash versus arbitrary guest distribution;
+(3) no subframe preload, Node or parent authority leakage;
+(4) original native read/SQL receiver versus guest status or generic RPC;
+(5) browsing-context navigation versus document-bound channel and explicit
+remount; (6) current owner revocation, original receipt and actual resource
+custody versus UI teardown alone. Public references:
+[Electron security](https://www.electronjs.org/docs/latest/tutorial/security),
+[WebPreferences](https://www.electronjs.org/docs/latest/api/structures/web-preferences),
+[frame-src](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-src),
+[response sandbox](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/sandbox).
+The loopback HTTP delivery has one development-only owner in
+`tests/qualification/desktop-guest/delivery.ts`, restricted to the two fixed
+document paths. The module test consumes that entrypoint; neither production
+nor the general module-test boundary gains `node:http`. Include the fixture in
+the strict test compiler, native typed lint and retained source census. No
+production APIs, dependencies or workflow changes. R/U/C 8/7/5 for this
+bounded experiment; native execution and exact-head review still required.
+
+The existing native J0 fixed screen remains a different trust profile. This
+experiment does not qualify arbitrary document authentication, delegated ports,
+network/CPU abuse, navigation containment in every OS, user-installed
+third-party UI, hostile native plugins, or full live generation overlap.
+A future production profile must select actual trusted asset delivery/origin,
+document incarnation and revocation enforcement, and qualify the native
+receiver; never expose raw Host IPC or relax the original policy to claim support.

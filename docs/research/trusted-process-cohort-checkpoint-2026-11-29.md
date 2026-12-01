@@ -1,5 +1,65 @@
 # Trusted document process cohorts: source checkpoint, 2026-11-29
 
+## Preparation proof refresh, 2026-12-01
+
+The current private TEST input now binds the joined EF candidate's original
+producer evidence. This is a proof-only preparation refresh, not the final
+rebind to an accepted EF producer. The joined LMU preparation starts from #24
+`318384c2dacfedbd2ca66792a5e0e7a2d83507fe` and incorporates these exact inputs:
+
+| Joined input | Source retained for this preparation |
+| --- | --- |
+| Main navigation and execution handoff | `1cec6a1b93016d3ae92fe0b2c03764b4e5a770d4` |
+| #26 author reproduction and timings | `4d555b3b492be5d28a10119de0bc5850392c1ce9` |
+| #27 fixed-content Browser/Desktop J2 | `1094febe951cfdc7adfee4bbdb3a2d0258d47dd5` |
+| #28 H1.0 custody and procfs regression | `7551d22ad7ae61026ae4a879c5ac9d4ae24d5d6b` |
+
+These are immutable input coordinates, not a claim that the joined candidate
+has passed native qualification. The two merge conflicts preserve both sides:
+source coverage includes G's stream ports/use-cases and J2's desktop guest;
+the process fixture imports retain G's native-child census and #28's narrow
+process-state regression. The original flock/cleanup tests, G publication-order
+barrier, H1.0 custody cases and J2 HTTP boundary remain in the joined source.
+
+The ordinary LMU delivery order is #28 → #26 → #27 → #24, with actual resulting-main
+verification after each merge. Final #24 acceptance additionally requires
+accepted EF #70, then EF #75 and the accepted-source consumer qualification.
+This provisional joined campaign does not change either prerequisite.
+
+| Producer observation | Exact evidence |
+| --- | --- |
+| Joined source and tree | `592344ee15f4483f0f27ba8ed81f1dfb2f19d2f9`; tree `2a6c9dac73cdf8a12b62b6d965ccfd87fb3a4f3f` |
+| Original successful push | [Package conformance 46743433913/1](https://github.com/agent-teams-ai/extension-foundation/actions/runs/46743433913/attempts/1); conformance job `142986501665`, collector `142991115294` |
+| Reviewed workflow and proof layout | Blob `a9c6465c42652e707c468f3037c7d3ac88d66ad9`; core step 17, node-artifact step 18, already supported by the unchanged receipt helper |
+| Collected source-input binding | Both proofs bind `sha256:9d6ce0849468f0825855889d730cd75cbe351e231f690975d58ce5bd48a6d220`; the 146 selected source inputs and both conformance fingerprints were independently reconstructed |
+| Downloaded archive | [Artifact 15538369108](https://github.com/agent-teams-ai/extension-foundation/actions/runs/46743433913/artifacts/15538369108), 32,990 bytes; ZIP SHA256 `7d01330a24c4317680806068ebc278ff3fda2d3cfd3f4aca716462cfde4d4a5a` |
+
+Both downloaded package archives were compared byte for byte with the existing
+retained inputs; their SHA256 and SHA512 SRI also match. Core remains 11,189 bytes,
+SHA256 `69e28e28eb7e134598903cbc09edd637599f69a4681581b2e93d4af388ef6802`.
+Node-artifact remains 21,422 bytes, SHA256
+`9f86a7464506a5532f5d9df7f54a58339f6d2b98d3bb264fe86c51f44cd70ab9`.
+The original archive paths, retention commits, dependency URLs, lockfile, native
+tool pins and historical producer packets are unchanged. The preceding
+`29ef754e` preparation receipt remains in
+[the original #24 source](https://github.com/agent-teams-ai/live-module-updates/blob/318384c2dacfedbd2ca66792a5e0e7a2d83507fe/tests/module/fixtures/ef/package-inputs.json).
+
+Only the active [producer input record](../../tests/module/fixtures/ef/package-inputs.json)
+selects the new source/run/artifact coordinates and authentic collected proofs.
+The producing push deliberately skips online package-admission; its success
+does not establish managed enrollment, a published package or accepted G
+adoption. The record's provisional claim and acceptance prerequisites remain
+unchanged.
+
+The updated LMU source still requires its own original full native, packed and
+repository-admission results. Verify that the retained `ef-operation` and
+`postgres-authority` evidence contains this exact producer-input record and
+its digest; do not carry the prior 130/130 and 46/46 verdicts to a new head.
+After accepted EF #70/#75 delivery, perform the final accepted-source rebind,
+repeat the applicable consumer qualification, satisfy ordinary repository
+review/protection and verify resulting main. All historical results below
+retain their original source and scope.
+
 ## Native procfs exit observation correction
 
 Original [native run 46267477361/1](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46267477361) on source `cf165f4e9292522585ef27f68d4ad7c92303755c` passed the corrected B6 baseline and all six controls in both Node and Chromium, plus all 15 EF cases and both EF controls. **The enclosing native job failed: 129 tests, 128 passed, one failed, zero skipped.** The PostgreSQL campaign stopped in the installed process-loss case when reading `/proc/PID/status` returned `ESRCH`; no complete PG/G result is credited for that run. Headless [46267477312/1](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46267477312) passed 46/46, and admission passed within its configured scope. The [original failure and repair receipt](evidence/pr24-procfs-exit-repair.json) preserves the stack and exact source/run/artifact identity.

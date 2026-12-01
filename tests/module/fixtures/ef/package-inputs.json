@@ -2,33 +2,33 @@
   "schemaVersion": 1,
   "producer": {
     "repository": "agent-teams-ai/extension-foundation",
-    "sourceSha": "29ef754e772351d50cb96a3a1b0c0909c6ef1d32",
-    "sourceTree": "0604fa9ced131d8601ceee1da424ed3fcdb5e862",
+    "sourceSha": "592344ee15f4483f0f27ba8ed81f1dfb2f19d2f9",
+    "sourceTree": "2a6c9dac73cdf8a12b62b6d965ccfd87fb3a4f3f",
     "workflow": ".github/workflows/package-conformance.yml",
     "workflowBlobSha": "a9c6465c42652e707c468f3037c7d3ac88d66ad9",
-    "runId": "46305776582",
+    "runId": "46743433913",
     "runAttempt": 1,
-    "jobId": "141480650846",
+    "jobId": "142986501665",
     "proofStep": "Artifact conformance proof",
     "proofStepNumber": 18,
-    "artifactId": "15327901146",
-    "artifactDigest": "sha256:0aa74e732847462c479f56521c0b544ebc80d9110499c3bc0b8a076ae7ee5f28",
-    "collectorJobId": "141481591559",
+    "artifactId": "15538369108",
+    "artifactDigest": "sha256:7d01330a24c4317680806068ebc278ff3fda2d3cfd3f4aca716462cfde4d4a5a",
+    "collectorJobId": "142991115294",
     "collectedEvidence": {
-      "evidence_reference": "https://api.github.com/repos/agent-teams-ai/extension-foundation/actions/jobs/141480650846/steps/18/logs#sha256=d868aabeb166937ed85f813bf690047606173c3121abc33e1268b237e37d2f52",
-      "source_revision": "29ef754e772351d50cb96a3a1b0c0909c6ef1d32",
+      "evidence_reference": "https://api.github.com/repos/agent-teams-ai/extension-foundation/actions/jobs/142986501665/steps/18/logs#sha256=2176dd3b25c843724019e58baebcd5dd79f11b59abee0bdb3d2a79967c5f7df0",
+      "source_revision": "592344ee15f4483f0f27ba8ed81f1dfb2f19d2f9",
       "proof": {
         "schemaVersion": 1,
         "packageId": "extension.node-artifact",
         "repositoryId": 1333298097,
-        "sourceRevision": "29ef754e772351d50cb96a3a1b0c0909c6ef1d32",
-        "runId": 46305776582,
+        "sourceRevision": "592344ee15f4483f0f27ba8ed81f1dfb2f19d2f9",
+        "runId": 46743433913,
         "runAttempt": 1,
         "consumerId": "qualification.signed-artifact-host",
         "implementationId": "extension.node-artifact.verified-artifact",
         "conformanceVersion": "0.1.0",
         "conformanceSha256": "sha256:a23a9792de08ed4a0f95bb0f8906d79552d3dbdd3dc443bf6d466a5936acca56",
-        "sourceInputsSha256": "sha256:fc05714d86f5982e2879f1dfe4b2af8f5ecef99fde8d9044cabace3cafd8658d",
+        "sourceInputsSha256": "sha256:9d6ce0849468f0825855889d730cd75cbe351e231f690975d58ce5bd48a6d220",
         "artifactName": "extension-foundation-node-artifact-0.0.0.tgz",
         "artifactSha256": "sha256:9f86a7464506a5532f5d9df7f54a58339f6d2b98d3bb264fe86c51f44cd70ab9"
       }
@@ -60,7 +60,7 @@
   "admission": {
     "claim": "qualified producer conformance input for a provisional development-only G native preparation campaign",
     "onlinePackageAdmission": "not inferred from this receipt",
-    "observation": "Exact independent EF stable37 preparation producer run 46305776582/1 and authenticated collector 141481591559 passed on source 29ef754e; this development-only LMU consumer uses the same immutable originally mirrored archive, whose SHA256/SRI match the newly producer-qualified bytes exactly. The producing push intentionally skipped online package-admission; EF #70 and EF #75 acceptance, full repository gates and current selected authority remain separate.",
+    "observation": "Original EF candidate preparation producer run 46743433913/1 and authenticated collector 142991115294 passed on joined source 592344ee. Both downloaded archives are byte-identical to the existing immutable mirrors, with matching SHA256 and SRI. This refresh changes preparation proof coordinates only; the producing push intentionally skipped online package-admission. Accepted EF #70 / #75 source, managed admission, current selected authority and final accepted-source consumer qualification remain separate prerequisites.",
     "acceptancePrerequisite": "New producer proof is provisional only until accepted EF #70 / #75 source, managed admission and independent review, followed by fresh native consumer E2E on accepted bytes."
   },
   "delivery": {
@@ -68,24 +68,24 @@
     "repository": "agent-teams-ai/live-module-updates",
     "retentionCommit": "aa2cf77ca3cebbf9f26ca0f9930d4008eed357a0",
     "developmentDependencyUrl": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/aa2cf77ca3cebbf9f26ca0f9930d4008eed357a0/tests/module/fixtures/ef/a57167cd5ec067ad8f7c6379ba15937ef25fe698/extension-foundation-node-artifact-0.0.0.tgz",
-    "history": "Original immutable retention commit and archive path from a57167cd remain byte-identical to the newly qualified 29ef754e producer archive; this is a test mirror and not an npm release, acceptance of EF #75 or online package admission. Preserve original archive/retention identity."
+    "history": "The original a57167cd archive path and aa2cf77c retention identity remain unchanged. The new joined-candidate preparation producer 592344ee authenticates these exact bytes again; the preceding 29ef754e preparation receipt is preserved at LMU commit 318384c2dacfedbd2ca66792a5e0e7a2d83507fe. This mirror is private TEST input, not an npm release, accepted EF #75 adoption or online package admission."
   },
   "coreConformance": {
     "proofStep": "Core conformance proof",
     "proofStepNumber": 17,
-    "evidence_reference": "https://api.github.com/repos/agent-teams-ai/extension-foundation/actions/jobs/141480650846/steps/17/logs#sha256=d9b4d57eac014b2262bd3dd33f80bc5ee98beda0a5b710c7c553cc39a790b900",
+    "evidence_reference": "https://api.github.com/repos/agent-teams-ai/extension-foundation/actions/jobs/142986501665/steps/17/logs#sha256=ab391095b3b6584f28158197055fa88cb13674f34d40c00c91428da94b34900d",
     "proof": {
       "schemaVersion": 1,
       "packageId": "extension.core",
       "repositoryId": 1333298097,
-      "sourceRevision": "29ef754e772351d50cb96a3a1b0c0909c6ef1d32",
-      "runId": 46305776582,
+      "sourceRevision": "592344ee15f4483f0f27ba8ed81f1dfb2f19d2f9",
+      "runId": 46743433913,
       "runAttempt": 1,
       "consumerId": "qualification.headline-and-quota",
       "implementationId": "extension.core.contributions",
       "conformanceVersion": "0.1.0",
       "conformanceSha256": "sha256:18064d33a88ca73973bf58851f6a51b76a602a930128f06b7c2a5b5705bf473b",
-      "sourceInputsSha256": "sha256:fc05714d86f5982e2879f1dfe4b2af8f5ecef99fde8d9044cabace3cafd8658d",
+      "sourceInputsSha256": "sha256:9d6ce0849468f0825855889d730cd75cbe351e231f690975d58ce5bd48a6d220",
       "artifactName": "extension-foundation-core-0.0.0.tgz",
       "artifactSha256": "sha256:69e28e28eb7e134598903cbc09edd637599f69a4681581b2e93d4af388ef6802"
     }
@@ -95,6 +95,6 @@
     "repository": "agent-teams-ai/live-module-updates",
     "retentionCommit": "736f6aa2124f824e411f5a412bef214ce579eff9",
     "developmentDependencyUrl": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz",
-    "history": "Unchanged original core mirror has byte-identical archive confirmed by new 29ef754e original source producer and authenticated proof; no accepted EF release is inferred."
+    "history": "The original core archive path and 736f6aa2 retention identity remain unchanged. Its bytes match the new joined-candidate preparation producer 592344ee and authenticated core proof; the preceding 29ef754e receipt is preserved at LMU commit 318384c2dacfedbd2ca66792a5e0e7a2d83507fe. No accepted EF release is inferred."
   }
 }

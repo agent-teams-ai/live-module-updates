@@ -1,5 +1,5 @@
 import type { CloseSnapshot, InvocationOutcome, UpdateHandle, UpdateRequest } from "../../src/index.ts";
-import { candidate, equal, expect, type HostFactory, type HostOptions, type NativeHost, type Reply } from "./host-contract.ts";
+import { candidate, equal, expect, publicationKey, type HostFactory, type HostOptions, type NativeHost, type Reply } from "./host-contract.ts";
 import { qualifyComposition } from "./generation-composition.ts";
 
 type Faults = Pick<HostOptions, "unsafeEffects" | "unsafeRemoval">;
@@ -241,6 +241,7 @@ const retention: Case = async ({ host, start }) => {
 
 const cases: Readonly<Record<string, Case>> = {
   "normal-update": normal, "selection-race": selectionRace, "reentrant-close": reentrantClose, "held-cohort": heldCohort,
+  "self-requested-update": selfRequestedUpdate,
   "receiver-fence": receiverFence, "revoked-grant": revokedGrant,
   "lost-publication": lostPublication, "late-publication": latePublication, "unknown-superseded": unknownSuperseded,
   "failed-preparation": failedPreparation, "late-preparation": latePreparation, "unsupported-contract": unsupported,
@@ -430,4 +431,47 @@ async function reentrantClose({ host }: Scenario): Promise<void> {
   const closing = closes[0];
   if (closing === undefined) { throw new Error("b6.reentrant-close-not-observed"); }
   expect((await closing).complete && host.releases("A") === 1, "b6.reentrant-original-cleanup");
+}
+
+/** The initiating call may request replacement, but must not await its own retirement. */
+async function selfRequestedUpdate({ host, start }: Scenario): Promise<void> {
+  const started: UpdateHandle[] = [];
+  host.authority.publicationMode("lost-ack");
+  host.onNextUse(() => { started.push(start("B", "self-request")); });
+  const work = host.runtime.invoke({ kind: "nested", barrier: "self-request-held" });
+  await Promise.race([host.entered("self-request-held"), work.then(() => {
+    throw new Error("h1.origin-settled-before-held-boundary");
+  })]);
+  const update = started[0];
+  if (started.length !== 1 || update === undefined) { throw new Error("h1.original-request"); }
+  await until(() => update.inspect().publication.status === "unknown"
+    && host.authority.observeHead().generationId === "B", "h1.original-publication");
+  expect(host.alive("A") && host.alive("B") && host.releases("A") === 0, "h1.origin-custody");
+  const replay = host.runtime.startUpdate({ attemptId: "self-request", candidate: candidate("B") });
+  expect(replay.status === "replayed" && replay.handle === update, "h1.same-original-request");
+  let completionObserved = false;
+  void update.completion.then(() => { completionObserved = true; });
+  await update.reconcile();
+  await view(host, "B:SEED");
+  await turns();
+  const pending = update.inspect();
+  const original = host.authority.receipts()[0];
+  if (pending.publication.status !== "committed" || original?.status !== "committed") { throw new Error("h1.original-receipt"); }
+  const observed = pending.publication.receipt;
+  // Detached receipt copies may reorder object fields; compare every contract field in fixed order.
+  equal([publicationKey(observed.request), observed.previousHead.generationId, observed.previousHead.revision,
+    observed.head.generationId, observed.head.revision],
+  [publicationKey(original.request), original.previousHead.generationId, original.previousHead.revision,
+    original.head.generationId, original.head.revision], "h1.original-receipt-binding");
+  expect(!completionObserved && !pending.settled
+    && pending.holds.includes("work") && host.alive("A"), "h1.completion-waits-for-origin");
+  expect(host.authority.publicationCalls() === 1 && host.authority.receipts().length === 1, "h1.no-replayed-effect");
+  host.resume("self-request-held");
+  const actual = returned(await work, "h1.origin-result");
+  expect(actual.kind === "view" && actual.generation === "A" && actual.text === "A:seed", "h1.origin-affinity");
+  const result = await update.completion;
+  expect(completionObserved && result.publication.status === "committed" && result.adoption.status === "observed", "h1.original-completion");
+  expect(host.authority.publicationCalls() === 1 && host.authority.receipts().length === 1, "h1.no-replayed-effect");
+  expect(host.releases("A") === 1 && !host.alive("A") && host.alive("B")
+    && host.registered() === "B" && host.foreignIntact(), "h1.original-cleanup");
 }

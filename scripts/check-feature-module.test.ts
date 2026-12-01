@@ -152,9 +152,13 @@ await test("Foundation enforces the ordinary runtime, optional testing and exter
       join(root, "tests/qualification/postgres-authority"), { recursive: true });
     await cp(join(repositoryRoot, "tests/qualification/desktop-document"),
       join(root, "tests/qualification/desktop-document"), { recursive: true });
+    await cp(join(repositoryRoot, "tests/qualification/desktop-guest"),
+      join(root, "tests/qualification/desktop-guest"), { recursive: true });
     await mkdir(join(root, "tests/module"));
     await put(root, "tests/module/testing-consumer.ts",
-      'import { cases } from "../../src/testing.js";\nexport const observed = cases({ revision: 1 });\n');
+      'import { cases } from "../../src/testing.js";\n'
+      + 'export { serveDesktopGuestDocuments } from "../qualification/desktop-guest/delivery.js";\n'
+      + 'export const observed = cases({ revision: 1 });\n');
     const cli = fileURLToPath(new URL("./dist/cli.js", import.meta.resolve("@agent-teams/engineering-foundation/package.json")));
     const check = () => spawnSync(process.execPath,
       [cli, "check", "architecture.source-dependencies", "--consumer", root, "--format", "json"],
@@ -163,6 +167,7 @@ await test("Foundation enforces the ordinary runtime, optional testing and exter
     assert.equal(before.error, undefined);
     assert.equal(before.status, 0, before.stdout + before.stderr);
     const changes = [
+      { path: "tests/module/testing-consumer.ts", content: 'import "node:http";\n', rule: "forbidden-builtin-dependency" },
       { path: "src/features/update-operation/application/invocation.ts", content: 'import "@get-modular/resources";\n', rule: "forbidden-package-dependency" },
       { path: "src/features/update-operation/application/invocation.ts", content: 'import "../testing/authority-contract.js";\n', rule: "runtime-boundary-imports-development-boundary" },
       { path: "src/index.ts", content: 'export { cases } from "./features/update-operation/testing/authority-contract.js";\n', rule: "runtime-boundary-imports-development-boundary" },

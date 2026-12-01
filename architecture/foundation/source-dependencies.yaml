@@ -4,7 +4,7 @@ workspace:
   manifest: pnpm-workspace.yaml
 rootPackage: true
 packageRoots: []
-governedRoots: [src, scripts, tests/features, tests/module, tests/qualification/postgres-authority, tests/qualification/desktop-document, tests/qualification/composed-document/src/features/document-runtime/application/ports/document-stream, tests/qualification/composed-document/src/features/document-runtime/application/use-cases]
+governedRoots: [src, scripts, tests/features, tests/module, tests/qualification/postgres-authority, tests/qualification/desktop-document, tests/qualification/composed-document/src/features/document-runtime/application/ports/document-stream, tests/qualification/composed-document/src/features/document-runtime/application/use-cases, tests/qualification/desktop-guest]
 boundaries:
   - id: update-application
     roots: [src/features/update-operation/application]
@@ -100,7 +100,7 @@ boundaries:
     roots: [tests/module]
     entrypoints: []
     allow:
-      boundaries: [module-public, module-resources, module-testing, quality-tooling, postgres-authority-reference, desktop-document-reference]
+      boundaries: [module-public, module-resources, module-testing, quality-tooling, postgres-authority-reference, desktop-document-reference, desktop-guest-http]
       packages: ["@get-modular/resources", "@get-modular/core", "@get-modular/assembly", "@get-modular/conformance", "@extension-foundation/node-artifact", "playwright"]
       builtins: ["node:assert/strict", "node:child_process", "node:crypto", "node:fs", "node:fs/promises", "node:module", "node:net", "node:os", "node:path", "node:test", "node:timers/promises", "node:url", "node:util"]
       runtimeReferences: []
@@ -199,4 +199,13 @@ boundaries:
       boundaries: [postgres-authority-reference]
       packages: [electron]
       builtins: ["node:assert/strict", "node:fs", "node:net", "node:path", "node:url"]
+      runtimeReferences: []
+  - id: desktop-guest-http
+    dependencyMode: development
+    roots: [tests/qualification/desktop-guest]
+    entrypoints: [tests/qualification/desktop-guest/delivery.ts]
+    allow:
+      boundaries: []
+      packages: []
+      builtins: ["node:assert/strict", "node:http"]
       runtimeReferences: []

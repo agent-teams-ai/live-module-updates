@@ -7,8 +7,10 @@ first. For application foundation and reusable plugins, read the
 [delivery plan](docs/plans/foundation-delivery-plan.md). Read the
 [operation proposal](docs/architecture/operation.md) and
 [open decisions](docs/decisions/open-decisions.md) before changing dynamic scope.
-For implementation, follow the [phase/step plan](docs/plans/first-operation-implementation-plan.md),
-the selected profile packet and exact unfinished step. An unresolved decision
+For implementation, start with the [current execution handoff](docs/plans/competitive-extension-implementation-plan.md#implementation-continuation-and-completion-ledger),
+then the assigned lane, selected profile packet and exact unfinished step.
+The [first-operation plan](docs/plans/first-operation-implementation-plan.md)
+retains the completed B0–B7 baseline. An unresolved decision
 blocks its dependent contract only; continue independent work within the assigned
 scope and retain the question with alternatives. Do not infer production defaults
 from a merged plan.
@@ -20,12 +22,12 @@ Read [source ownership](docs/architecture/source-ownership.md) before changing
 its public surface and [usage contracts](docs/architecture/cooperative-operation-usage.md)
 before changing invocation or Host obligations. The root package is private; source implementation, native
 qualification, managed admission and public npm release remain separate.
-The successor [Programme C](docs/plans/composed-module-adoption-plan.md) owns
-current GM composition/adoption after completed B0–B7. Follow its phase and
+The delivered [Programme C](docs/plans/composed-module-adoption-plan.md) records
+GM composition/adoption after completed B0–B7. Reuse its ownership and
 lifetime/abstraction discriminator before adding public APIs. Executor A retains
 EF and upstream GM mechanisms.
 
-The owner-requested tooling/reuse successor follows
+The delivered owner-requested tooling/reuse successor follows
 [Programme D](docs/plans/tooling-and-module-reuse-plan.md) and
 [ADR-0006](docs/decisions/0006-current-tooling-adoption.md). Read its exact
 Foundation/Stack migration, GM audit findings and native Effect decision before

@@ -11,6 +11,12 @@ composition systems, resource scopes and executors retain their responsibilities
 
 ## Current status
 
+For the next implementation step, use the existing
+[execution handoff and completion table](docs/plans/competitive-extension-implementation-plan.md#implementation-continuation-and-completion-ledger)
+through the [task-oriented documentation map](docs/README.md). It distinguishes
+delivered source, open candidates, qualified profiles and remaining owner joins.
+The exact-source checkpoints below retain their original evidence limits.
+
 **Qualified private implementation delivered through [PR #9](https://github.com/agent-teams-ai/live-module-updates/pull/9).
 No npm release or product adoption is claimed.** The selected
 [cooperative operation profile](docs/decisions/0001-cooperative-update-profile.md)
@@ -35,9 +41,10 @@ The same delivery PR tracks final-head, normal-merge and actual-main receipts;
 each is added only after its check or action finishes. The original complete
 campaign's later policy failure is preserved separately.
 
-The current [Programme D](docs/plans/tooling-and-module-reuse-plan.md) in
-[Draft PR #12](https://github.com/agent-teams-ai/live-module-updates/pull/12)
-upgrades the maintained tooling graph and audits concrete GM reuse. The
+The delivered [Programme D](docs/plans/tooling-and-module-reuse-plan.md) in
+[PR #12](https://github.com/agent-teams-ai/live-module-updates/pull/12), merged as
+[`c78e72c`](https://github.com/agent-teams-ai/live-module-updates/commit/c78e72cae3aef5a53aa2ce0a66c1289f7a31c361),
+upgraded the maintained tooling graph and audited concrete GM reuse. The
 [review record](docs/reviews/tooling-and-module-reuse-2026-11-27.md) binds the
 additional scope-identity control and actual Node/Chromium results to their
 source. [ADR-0006](docs/decisions/0006-current-tooling-adoption.md) separates
@@ -125,7 +132,7 @@ for the current executable slice and the remaining discriminating tests.
 | Greenfield continuous evolution, future-trend evidence and concrete GM-first foundation | [Continuous evolution vision](docs/architecture/continuous-evolution-vision-2026-11-23.md) |
 | Complete operation, ports and failure outcomes | [Operation proposal](docs/architecture/operation.md) |
 | How does a project use the implemented cooperative operation? | [Usage and ownership contracts](docs/architecture/cooperative-operation-usage.md) |
-| How should an implementing agent proceed phase by phase? | [Programme C: composition and Host ownership](docs/plans/composed-module-adoption-plan.md); [completed first-operation plan](docs/plans/first-operation-implementation-plan.md) |
+| How should an implementing agent proceed now? | [Current execution handoff](docs/plans/competitive-extension-implementation-plan.md#implementation-continuation-and-completion-ledger), then the [task map](docs/README.md); Programme C and B0–B7 remain completed baselines, not a new implementation assignment |
 | Which experiment addresses a particular risk? | [Research and evidence map](docs/research/README.md) |
 | What changed after independent critique? | [Consolidation review](docs/reviews/foundation-consolidation-2026-11-24.md) |
 | What corrects the earlier product-first sequence? | [Fixture-first successor review](docs/reviews/fixture-first-foundation-2026-11-24.md) |

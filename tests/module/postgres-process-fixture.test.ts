@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
+import fs, { mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { syncBuiltinESMExports } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { setImmediate } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { NativeProcessClosedError, nativeChildren, startOwner, type OwnedProcess } from "../qualification/postgres-authority/process-fixture.ts";
+import { processState } from "../qualification/postgres-authority/scenario-support.ts";
 
 const probe = fileURLToPath(new URL("../qualification/postgres-authority/process-probe.ts", import.meta.url));
 function ready(value: unknown, owner: OwnedProcess): void {
@@ -29,6 +31,35 @@ async function stopped(owner: OwnedProcess): Promise<void> {
   }
   assert.fail("kernel did not report the actual owner stopped");
 }
+
+await test("procfs process-state disappearance preserves other read and parse failures", async context => {
+  const pid = 123;
+  let response = Promise.resolve("Name:\tfixture\nState:\tS (sleeping)\n");
+  const read = context.mock.method(fs, "readFile", async (path: unknown, encoding: unknown) => {
+    assert.equal(path, "/proc/" + pid + "/status"); assert.equal(encoding, "utf8");
+    return await response;
+  });
+  syncBuiltinESMExports();
+  try {
+    assert.equal(await processState(pid), "S");
+    for (const code of ["ENOENT", "ESRCH"]) {
+      const cause = Object.assign(new Error("process disappeared"), { code, syscall: code === "ESRCH" ? "read" : "open" });
+      response = Promise.reject(cause);
+      assert.equal(await processState(pid), "gone", code);
+    }
+    for (const cause of [
+      ...["EACCES", "EPERM", "EIO", "ENOSYS"].map(code => Object.assign(new Error("procfs unavailable"), { code })),
+      new Error("unknown read failure"), { code: "ESRCH" }, "untyped read failure", null,
+    ]) {
+      response = Promise.reject(cause);
+      await assert.rejects(processState(pid), (actual: unknown) => actual === cause);
+    }
+    response = Promise.resolve("Name:\tfixture\n");
+    await assert.rejects(processState(pid), { code: "ERR_ASSERTION" });
+  } finally {
+    read.mock.restore(); syncBuiltinESMExports();
+  }
+});
 
 await test("actual Node PID retains flock while paused, releases on death, and excludes descriptor inheritance", { timeout: 20_000 }, async () => {
   const directory = await mkdtemp(join(tmpdir(), "lmu-owner-"));

@@ -19,7 +19,7 @@ const streamSources = {
 /** Foundation's production census deliberately leaves development fixtures to their owner. */
 async function checkPostgresSource() {
   const qualified: string[] = [];
-  for (const name of ["postgres-authority", "desktop-document"]) {
+  for (const name of ["postgres-authority", "desktop-document", "desktop-guest"]) {
     const entries = await readdir(join(root, "tests/qualification", name), { recursive: true, withFileTypes: true });
     qualified.push(...entries.filter(entry => entry.isFile() && entry.name.endsWith(".ts")).map(entry => join(entry.parentPath, entry.name)));
   }
