@@ -259,6 +259,23 @@ Run from `tests/qualification/portable-document` with the exact frozen cohort:
 pnpm install --frozen-lockfile --ignore-scripts --engine-strict --strict-peer-dependencies
 pnpm check
 pnpm build
+```
+
+For quick feedback on the maintained external-author example, run the existing
+M5 case after install/check/build above, from a clean checkout:
+
+```sh
+QUALIFICATION_SOURCE_SHA="$(git rev-parse HEAD)" \
+  node --test --test-name-pattern='^M5 ' qualification.test.ts
+```
+
+This packs and installs the public artifacts outside the build root, compiles
+and invokes the dependent feature, and checks its contract refusals and cleanup.
+It runs one selected Node case and needs no browser binary. Other tests are
+outside the selection even when Node reports zero skipped. Run the complete
+Node/Chromium campaign separately:
+
+```sh
 pnpm exec playwright install --with-deps chromium --only-shell
 pnpm qualify
 ```
@@ -267,8 +284,19 @@ pnpm qualify
 source checks. [source-profile.ts](source-profile.ts) pins FMS v1.1 and the
 adopted CMS source; it also checks the initialized Foundation compiler version.
 These are fixture-local checks, not admission of the whole research repository
-to a production tooling profile. The current tool lock SHA256 is
-`93c6f1d17b2606aedb4ac2c95c8f15cb8c6f0705875f5149f60e13065993f700`.
+to a production tooling profile. Read the current tool lock with
+`sha256sum pnpm-lock.yaml`; the packer records its exact `toolLockSha256` in
+`.qualification/evidence/artifact-identities.json`. Compare it with the tested
+source and that run's retained inputs, not a hash copied from an older README.
+Historical evidence keeps its original lock identities.
+
+The [December 1 external-agent reproduction](../../../docs/research/evidence/a1-agent-author-reproduction-20261201.json)
+retains a new LineCount feature's seven authored files, package identities,
+strict compile, useful output, denied effect and zero remaining leases at source
+`1cec6a1b`. Its 22 application and 48 entry/composition nonblank lines exclude
+the reused 101-line probe. The authoring agent already knew the example and
+used a warm package cache; this is one Node reproduction, not a human-usability
+benchmark or independent public-SPI qualification.
 
 `pnpm qualify` executes standalone feature-map and installed-dependent-feature
 compiler/runtime controls, native storage
