@@ -1,7 +1,10 @@
 # Foundation status and source map
 
-Current update: 2026-11-28. The original source table retains the 2026-11-24
-consolidation observation; dated fixture successors follow it. This is a
+Navigation refreshed: 2026-12-01. For current implementation, use the existing
+[execution handoff and completion table](plans/competitive-extension-implementation-plan.md#implementation-continuation-and-completion-ledger),
+which distinguishes accepted main from the open candidate lanes. The checkpoints
+below retain their original 2026-11-28 and earlier evidence; the original source
+table retains the 2026-11-24 consolidation observation. This is a
 dated navigation snapshot, not a second package, admission or required-check
 registry. Re-read the linked owner before implementation, adoption or merge.
 The [delivery plan](plans/foundation-delivery-plan.md) records proposed work;

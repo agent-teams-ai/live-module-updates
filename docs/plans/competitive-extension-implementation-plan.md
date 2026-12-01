@@ -515,9 +515,9 @@ C0–C3 fleet delivery is a separate owner lane (§9).
 
 ## 5. Foundation baseline: complete the trusted installed journey (A–F)
 
-Do not start a duplicate implementation while EF #70 and LMU #12 are delivering
-their current selected scopes. Reuse their actual published/qualified public
-surfaces after admission. Work on design/independent fixtures may proceed
+Reuse delivered LMU #12 tooling and continue the existing EF #70 → EF #75 →
+LMU #24 owner chain for its remaining scopes. Reuse each actual qualified public
+surface after its applicable admission. Work on design/independent fixtures may proceed
 without inventing a consumer release or weakening a dependency.
 
 ### A — authoring and cold discovery
@@ -2127,7 +2127,7 @@ Recommended sequencing after owner approval:
 
 | Delivery lane | Concrete smallest next result and dependency |
 | --- | --- |
-| Existing delivery | Finish EF #70, LMU #12 and their canonical admission/toolchain prerequisites in the existing PRs; actual supported packages/fixtures and caller pins. Research #33 is already merged; planning approval is not a package release. |
+| Existing delivery | Reuse delivered LMU #12 tooling and the qualified installed reference. Continue the EF #70 → EF #75 → LMU #24 acceptance chain at its existing owners; the current handoff below separates accepted main from open candidates. Research #33 is already merged; planning approval is not a package release. |
 | Parallel foundation start | A/E plus D's finite streaming fixture independently; B/C select real owner state, serving exclusion, affected scope and actual admission. Use existing accepted profile decisions, not a new repo or universal contract. |
 | First integrated milestone | F joins A–E: real signed installed artifact, useful A/B, held A, unaffected sibling, permission denial, disable/uninstall/restart and actual receipt/custody. Independently wired test Hosts; verify promised Chromium/Node behavior with its true native profile. |
 | Operator + physical replacement | G's verified transfer/native cohort and J's owner-backed management projection. UI prototype can begin earlier; final J uses B/F and real effects. Add E3 actual Desktop receiver/window/IPC proof at the selected shell boundary. |
@@ -2328,8 +2328,8 @@ profiles or replace their admission, review and release gates.
 After owner review/authorization, continue actual authorized work rather
 than stop at a merged document. Re-read selected owner decisions and live
 source/PR state.
-Coordinate with ongoing EF #70, LMU #12 and required admission/toolchain
-owners; reuse their completed work without expanding unrelated scope or
+Coordinate with the EF #70 → EF #75 → LMU #24 chain and required admission/toolchain
+owners; reuse delivered LMU #12 work without expanding unrelated scope or
 starting parallel competing implementations. Deliver A–F and each of the
 five required follow-ups G/H1/H2/I/J through the selected bounded profile,
 plus C0–C3 and applicable product seams of §9, in the established owners.
@@ -2345,14 +2345,35 @@ native positive/negative E2E, actual review dispositions, final-head checks,
 ordinary merge and applicable resulting-main/release/consumer verification.
 The plan is not a release gate or permission to weaken existing protections.
 
-| Completion phase | Current state | Required result |
+Navigation checked **2026-12-01, 19:25 UTC** against main
+[`60a409c3`](https://github.com/agent-teams-ai/live-module-updates/tree/60a409c3605a39c27d42fab5ad93d6bbf459eccb)
+and the live PR records below. Its
+[native workflow](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46719688139)
+succeeded. This table routes current work; it does not rename historical runs,
+turn a proposed refinement into a selected decision or replace an owner receipt.
+Re-read the actual main, PR head and owner state before the next edit or merge.
+Source delivery, exact-profile qualification, public release and product adoption
+remain separate. No public npm release or product adoption is established here.
+
+| Completion phase / task | Source and qualification state | Next bounded result / existing route |
 | --- | --- | --- |
-| Planning review v1–v7 | 7/7 | Integrated critique, competitor/estimate decision brief and review record delivered; planning PR review/CI separate |
+| Planning review v1–v7 | 7/7; the documentation refinement in [#30](https://github.com/agent-teams-ai/live-module-updates/pull/30) is in main | Use the selected D7 profiles and their owning decisions. The December 1 supplement remains a proposed refinement, not new implementation authority. |
 | Owner preimplementation review | Completed; bounded D7-1–4 defaults authorized on 2026-11-28 | Record each applicable selected profile in its owning decision before dependent implementation; escalate only a material change to the accepted promise |
-| Shared foundation A–F | Partial: D delivered in #17; B.1 in #18; actual-plan impact, finite loader accounting and quiescent renewal in #19; original EF Core archive retained in #20. The selected signed installed-document reference under ADR-0005 was delivered in [#21](https://github.com/agent-teams-ai/live-module-updates/pull/21), main `fcb19f60a239cb86c9ae537047fea5763124764c`; its [actual-main native run](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46191934735) passed 119/119 with zero skips and all ordinary gates green | Complete the remaining lifetime/durable/native owner joins; the selected installed reference is not full B/F product delivery |
-| Five follow-ups G, H1, H2, I, J | G/H1/H2/I remain separate owner work. J0 and the selected Electron/Linux TEST management reference are implemented under ADR-0005; exact-source native qualification and ordinary delivery are pending | Each selected profile implemented and exercised through its actual owner/native/product E2E, including supported failures; the small J fallback does not materialize or admit a product Desktop app |
+| Shared foundation A–F and external authoring | D delivered in #17; B.1 in #18; actual-plan impact, finite loader accounting and quiescent renewal in #19; original EF Core archive retained in #20. The signed installed-document reference under ADR-0005 is in main through [#21](https://github.com/agent-teams-ai/live-module-updates/pull/21); its original [native run](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46191934735) passed 119/119. [#26](https://github.com/agent-teams-ai/live-module-updates/pull/26), head `d8eb5a71`, remains an open candidate for author-source/machine timings and the detailed §13 continuation. | Follow [A.1](#a1--external-author-journey-with-a-measured-deletion-rule-round-6) and [F](#f--one-integrated-reference-and-adoption-handoff). Reuse the existing ordinary/signed author and full installed journey; measure the actual external author task. Machine timings do not prove human usability; the fixture does not complete product delivery. |
+| G — trusted recyclable cohort | [#24](https://github.com/agent-teams-ai/live-module-updates/pull/24), head `318384c2`, remains an open candidate; its TEST evidence does not accept the upstream producer. | Follow [G](#6-g--replace-a-coherent-group-in-a-recyclable-process): accepted EF #70, then EF #75, then reconcile #24 with the accepted producer and current main. Preserve the original archive/receipt identities and verify the resulting joined source. |
+| H1.0 / H1 / H2 — agent continuation | [#28](https://github.com/agent-teams-ai/live-module-updates/pull/28), head `868f4bb5`, remains an open H1.0 TEST discriminator and detailed owner-plan candidate. H1/H2 product/provider continuation is not qualified by that case. | Follow [H1](#7-h1--agent-requests-its-own-plugin-update-and-resumes-the-conversation), [H2](#h2--transfer-only-at-a-provider-supported-safe-boundary) and the candidate plan linked by #28. Recheck the actual Runtime provider/session and Orchestrator Run/ResumeGate ports; implement one supported join at those owners. These H labels are unrelated to managed Docs enrollment stages. |
+| I — isolated execution | A separate selected execution profile; trusted G and controlled UI tests do not qualify it. | Use [I](#i--actual-isolation-for-untrusted-code) and the native execution owner. Establish the actual admitted enforcement/launch/stop contract before dependent code; do not add an execution engine to LMU. |
+| J — native management and custom UI | J0/E3 TEST and finite-history corrections are in main through [#22](https://github.com/agent-teams-ai/live-module-updates/pull/22) and [#23](https://github.com/agent-teams-ai/live-module-updates/pull/23). [#27](https://github.com/agent-teams-ai/live-module-updates/pull/27), head `1094febe`, remains an open fixed-content Browser/Desktop J2 candidate. | Start with the [maintained native reference](../../tests/qualification/desktop-document/README.md) and [headless/UI guide](../architecture/headless-plugins-and-ui.md). Preserve the J0 receiver; qualify the selected J2 boundary separately. Neither fixed guest content nor one Linux shell establishes arbitrary third-party UI or all-OS product support. |
 | Runtime C0–C3 and applicable product adoption | Not delivered by this planning PR | Actual scoped capacity, control, recovery and relevant integration proof; no automatic larger fleet claim |
 | Overall goal | In progress | All selected implementation scopes complete with actual evidence and existing delivery gates; planning completion alone is insufficient |
+
+For a handoff, name the assigned row, accepted ADR/profile, actual source and
+candidate head, one missing owner seam, existing acceptance command/oracle and
+the exact evidence needed to finish. Keep that record in the owning PR; do not
+copy this table into another ledger. A stale snapshot is refreshed from its
+owner, while immutable failure/qualification reports stay unchanged. An unknown
+outcome or missing owner contract is recorded explicitly; independently assigned
+work can continue without inferring a wider authorization.
 
 The goal is a useful, smaller, safer implementation with proven behavior,
 not seven rounds of adding text. Delete unnecessary layers or tests when
