@@ -9,7 +9,7 @@ export const hostSources = ["host-contract.ts", "host-cases.ts", "native-node-au
 export const cohort = { "@get-modular/core": "0.8.0", "@get-modular/assembly": "0.8.0",
   "@get-modular/resources": "0.2.2", "@get-modular/conformance": "0.5.2" } as const;
 export const expectedCases = ["actual-gm-conformance", "normal-update", "selection-race", "reentrant-close", "held-cohort", "receiver-fence",
-  "revoked-grant", "lost-publication", "late-publication", "unknown-superseded", "failed-preparation", "late-preparation",
+  "self-requested-update", "revoked-grant", "lost-publication", "late-publication", "unknown-superseded", "failed-preparation", "late-preparation",
   "unsupported-contract", "state-basis-change", "schema-basis-change", "grant-basis-change", "attempt-replay", "racing-updates",
   "cleanup-debt", "retention-capacity", "registration-identity", "abandoned-waiter", "incompatible-state", "unknown-closure",
   "multiple-delayed-attempts", "receipt-capacity", "pending-receipt-capacity", "attempt-capacity", "independent-domains-both-orders"] as const;

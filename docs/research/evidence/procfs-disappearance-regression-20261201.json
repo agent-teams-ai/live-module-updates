@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "kind": "historical-failure-and-local-regression-evidence",
+  "repository": "agent-teams-ai/live-module-updates",
+  "pullRequest": 28,
+  "originalNativeFailure": {
+    "sourceRevision": "58f26348c24e87668ad9bcb62fe0ba4a03022f19",
+    "runId": 46744578106,
+    "runAttempt": 1,
+    "jobId": 142990626970,
+    "url": "https://github.com/agent-teams-ai/live-module-updates/actions/runs/46744578106/job/142990626970",
+    "conclusion": "failure",
+    "testCount": 128,
+    "passed": 127,
+    "failed": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "failedCase": "installed LMU with PostgreSQL authority, signed lifecycle and native Desktop management",
+    "operation": "read /proc/<pid>/status after that process exits",
+    "errorCode": "ESRCH",
+    "syscall": "read",
+    "decodedJobLogSha256": "281ba27c4d7b4aa7ee2f0426f451af7e553f60223239dc4e226a5fb20dd608ba",
+    "originalLogExcerpt": "2026-12-01T21:11:10.8980010Z ℹ tests 128\n2026-12-01T21:11:10.8980216Z ℹ suites 0\n2026-12-01T21:11:10.8980433Z ℹ pass 127\n2026-12-01T21:11:10.8980613Z ℹ fail 1\n2026-12-01T21:11:10.8980788Z ℹ cancelled 0\n2026-12-01T21:11:10.8981095Z ℹ skipped 0\n2026-12-01T21:11:10.8981293Z ℹ todo 0\n2026-12-01T21:11:10.8981479Z ℹ duration_ms 58718.161368\n2026-12-01T21:11:10.8988718Z \n2026-12-01T21:11:10.8989178Z test at tests/module/postgres-authority-e2e.test.ts:129:7\n2026-12-01T21:11:10.8989693Z ✖ installed LMU with PostgreSQL authority, signed lifecycle and native Desktop management (26665.710368ms)\n2026-12-01T21:11:10.8990078Z   Error: ESRCH: no such process, read\n2026-12-01T21:11:10.8990402Z       at async readFileHandle (node:internal/fs/promises:1261:24)\n2026-12-01T21:11:10.8991839Z       at async processState (file:///home/runner/work/live-module-updates/live-module-updates/tests/qualification/postgres-authority/scenario-support.ts:165:18)\n2026-12-01T21:11:10.8992724Z       at async eventually (file:///home/runner/work/live-module-updates/live-module-updates/tests/qualification/postgres-authority/scenario-support.ts:142:13)\n2026-12-01T21:11:10.8993506Z       at async processLoss (file:///home/runner/work/live-module-updates/live-module-updates/tests/qualification/postgres-authority/installed-lifecycle-cases.ts:367:3)\n2026-12-01T21:11:10.8994333Z       at async runInstalledCases (file:///home/runner/work/live-module-updates/live-module-updates/tests/qualification/postgres-authority/installed-lifecycle-cases.ts:482:85)\n2026-12-01T21:11:10.8995324Z       at async TestContext.<anonymous> (file:///home/runner/work/live-module-updates/live-module-updates/tests/module/postgres-authority-e2e.test.ts:189:27)\n2026-12-01T21:11:10.8995828Z       at async Test.run (node:internal/test_runner/test:1409:7)\n2026-12-01T21:11:10.8996179Z       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n2026-12-01T21:11:10.8996710Z       at async file:///home/runner/work/live-module-updates/live-module-updates/tests/module/postgres-authority-e2e.test.ts:129:1 {\n2026-12-01T21:11:10.8997130Z     errno: -3,\n2026-12-01T21:11:10.8997289Z     code: 'ESRCH',\n2026-12-01T21:11:10.8997451Z     syscall: 'read'\n2026-12-01T21:11:10.8997601Z   }\n2026-12-01T21:11:10.9299235Z [ELIFECYCLE] Test failed. See above for more details.\n2026-12-01T21:11:11.0149761Z [ELIFECYCLE] Command failed with exit code 1.\n2026-12-01T21:11:11.0299893Z ##[error]Process completed with exit code 1.\n2026-12-01T21:11:11.0342234Z ##[group]Run cleanup_status=0\n2026-12-01T21:11:11.0342507Z \u001b[36;1mcleanup_status=0\u001b[0m\n",
+    "artifactMetadata": {
+      "artifactId": 15541100308,
+      "name": "native-library-evidence",
+      "sizeInBytes": 1196929,
+      "providerDigest": "sha256:677025bd52853db127fa0141ce1668e67e8f09de720edfaa1b04e23331292ae7",
+      "independentlyDownloadedOrVerified": false
+    }
+  },
+  "correction": {
+    "baseRevision": "58f26348c24e87668ad9bcb62fe0ba4a03022f19",
+    "reusedFunctionFrom": "318384c2dacfedbd2ca66792a5e0e7a2d83507fe",
+    "sameFunctionBytes": true,
+    "rule": "Only Error instances with code ENOENT or ESRCH become the process-state observation gone.",
+    "preservedObligations": [
+      "Original successor.native.exited and native.close joins",
+      "Exact bootstrap refusal stderr and original exit status",
+      "Acquisition, receipt, canonical-head and user-bytes assertions",
+      "Children/descriptor census errors and all other read/parse failures"
+    ],
+    "filesSha256": {
+      "tests/qualification/postgres-authority/scenario-support.ts": "9069f5685cf7ff79dd547d3f7df3745752d4dd4537c5632b87bbbf5286b8ad5f",
+      "tests/module/postgres-process-fixture.test.ts": "35bfacbc143bf5597ea9d70d67fee1da99a640c902ac0d2ee635768dde673a8b"
+    },
+    "patchSha256": "d17b71d8b04b712b5e96b5fcbf05a4e61e978acee83a0b9f0f4728c9edfa3e07",
+    "patch": "diff --git a/tests/module/postgres-process-fixture.test.ts b/tests/module/postgres-process-fixture.test.ts\nindex c587508..ec1ef39 100644\n--- a/tests/module/postgres-process-fixture.test.ts\n+++ b/tests/module/postgres-process-fixture.test.ts\n@@ -1,11 +1,13 @@\n import assert from \"node:assert/strict\";\n-import { mkdtemp, readFile, rm, stat, writeFile } from \"node:fs/promises\";\n+import fs, { mkdtemp, readFile, rm, stat, writeFile } from \"node:fs/promises\";\n+import { syncBuiltinESMExports } from \"node:module\";\n import { tmpdir } from \"node:os\";\n import { join } from \"node:path\";\n import test from \"node:test\";\n import { setImmediate } from \"node:timers/promises\";\n import { fileURLToPath } from \"node:url\";\n import { startOwner, type OwnedProcess } from \"../qualification/postgres-authority/process-fixture.ts\";\n+import { processState } from \"../qualification/postgres-authority/scenario-support.ts\";\n \n const probe = fileURLToPath(new URL(\"../qualification/postgres-authority/process-probe.ts\", import.meta.url));\n function ready(value: unknown, owner: OwnedProcess): void {\n@@ -30,6 +32,35 @@ async function stopped(owner: OwnedProcess): Promise<void> {\n   assert.fail(\"kernel did not report the actual owner stopped\");\n }\n \n+await test(\"procfs process-state disappearance preserves other read and parse failures\", async context => {\n+  const pid = 123;\n+  let response = Promise.resolve(\"Name:\\tfixture\\nState:\\tS (sleeping)\\n\");\n+  const read = context.mock.method(fs, \"readFile\", async (path: unknown, encoding: unknown) => {\n+    assert.equal(path, \"/proc/\" + pid + \"/status\"); assert.equal(encoding, \"utf8\");\n+    return await response;\n+  });\n+  syncBuiltinESMExports();\n+  try {\n+    assert.equal(await processState(pid), \"S\");\n+    for (const code of [\"ENOENT\", \"ESRCH\"]) {\n+      const cause = Object.assign(new Error(\"process disappeared\"), { code, syscall: code === \"ESRCH\" ? \"read\" : \"open\" });\n+      response = Promise.reject(cause);\n+      assert.equal(await processState(pid), \"gone\", code);\n+    }\n+    for (const cause of [\n+      ...[\"EACCES\", \"EPERM\", \"EIO\", \"ENOSYS\"].map(code => Object.assign(new Error(\"procfs unavailable\"), { code })),\n+      new Error(\"unknown read failure\"), { code: \"ESRCH\" }, \"untyped read failure\", null,\n+    ]) {\n+      response = Promise.reject(cause);\n+      await assert.rejects(processState(pid), (actual: unknown) => actual === cause);\n+    }\n+    response = Promise.resolve(\"Name:\\tfixture\\n\");\n+    await assert.rejects(processState(pid), { code: \"ERR_ASSERTION\" });\n+  } finally {\n+    read.mock.restore(); syncBuiltinESMExports();\n+  }\n+});\n+\n await test(\"actual Node PID retains flock while paused, releases on death, and excludes descriptor inheritance\", { timeout: 20_000 }, async () => {\n   const directory = await mkdtemp(join(tmpdir(), \"lmu-owner-\"));\n   const lockFile = join(directory, \"domain.lock\"); const document = join(directory, \"document.txt\");\ndiff --git a/tests/qualification/postgres-authority/scenario-support.ts b/tests/qualification/postgres-authority/scenario-support.ts\nindex e5f1c2a..eee6925 100644\n--- a/tests/qualification/postgres-authority/scenario-support.ts\n+++ b/tests/qualification/postgres-authority/scenario-support.ts\n@@ -165,7 +165,12 @@ export async function processState(pid: number): Promise<string> {\n     const text = await readFile(\"/proc/\" + pid + \"/status\", \"utf8\"); const value = /^State:\\s+([A-Z])/mu.exec(text)?.[1];\n     assert.ok(value !== undefined && value.length > 0); return value;\n   }\n-  catch (cause) { if (cause instanceof Error && \"code\" in cause && cause.code === \"ENOENT\") { return \"gone\"; } throw cause; }\n+  catch (cause) {\n+    // A task may exit after procfs opens its status file; read then reports ESRCH.\n+    // Native ownership still settles through each original captured exit/cleanup join.\n+    if (cause instanceof Error && \"code\" in cause && (cause.code === \"ENOENT\" || cause.code === \"ESRCH\")) { return \"gone\"; }\n+    throw cause;\n+  }\n }\n export async function useful(owner: HostClient, generation: string, text = \"useful document\"): Promise<void> {\n   assert.deepEqual(await owner.call(\"invoke\", { text }), { status: \"returned\", generationId: generation, value: generation + \":\" + text });\n"
+  },
+  "localValidation": {
+    "node": "24.22.3",
+    "typescript": "7.0.2",
+    "checks": [
+      {
+        "name": "red",
+        "outcome": "expected-failure",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=^procfs process-state ",
+          "tests/module/postgres-process-fixture.test.ts"
+        ],
+        "exitCode": 1,
+        "elapsedMs": 228.157,
+        "source": "58f26348c24e87668ad9bcb62fe0ba4a03022f19 plus new regression, helper unchanged",
+        "logSha256": "3ab7f68ed6fda6c552558b10cef601fdd42f3171176872d3f091277ca8db8e46",
+        "log": "✖ procfs process-state disappearance preserves other read and parse failures (2.397853ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 159.051881\n\n✖ failing tests:\n\ntest at tests/module/postgres-process-fixture.test.ts:35:7\n✖ procfs process-state disappearance preserves other read and parse failures (2.397853ms)\n  Error: process disappeared\n      at TestContext.<anonymous> (file:///workspace/scratch/6138846b1f3a/work-lmu-handoff-seams/tests/module/postgres-process-fixture.test.ts:46:35)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n      at async file:///workspace/scratch/6138846b1f3a/work-lmu-handoff-seams/tests/module/postgres-process-fixture.test.ts:35:1 {\n    code: 'ESRCH',\n    syscall: 'read'\n  }\n"
+      },
+      {
+        "name": "green-final",
+        "outcome": "pass",
+        "command": [
+          "node",
+          "--test",
+          "tests/module/postgres-process-fixture.test.ts"
+        ],
+        "exitCode": 0,
+        "elapsedMs": 818.341,
+        "logSha256": "c7e3277133ca579fd68a2a107480dcb33a2e329e9d0d299791359447890f8b7c",
+        "log": "✔ procfs process-state disappearance preserves other read and parse failures (8.082267ms)\n✔ actual Node PID retains flock while paused, releases on death, and excludes descriptor inheritance (576.477536ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 743.360912\n"
+      },
+      {
+        "name": "typecheck-final",
+        "outcome": "pass",
+        "command": [
+          "/workspace/scratch/6138846b1f3a/work-lmu-handoff-seams/node_modules/.bin/tsc",
+          "-p",
+          "tsconfig.tests.json"
+        ],
+        "exitCode": 0,
+        "elapsedMs": 730.219,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": ""
+      },
+      {
+        "name": "typed-lint-final",
+        "outcome": "pass",
+        "command": [
+          "/workspace/scratch/6138846b1f3a/work-lmu-handoff-seams/node_modules/.bin/oxlint",
+          "--type-aware",
+          "--no-ignore",
+          "--disable-nested-config",
+          "--format=json",
+          "--config",
+          "/workspace/scratch/6138846b1f3a/work-lmu-handoff-seams/.oxlintrc.json",
+          "tests/module/postgres-process-fixture.test.ts",
+          "tests/qualification/postgres-authority/scenario-support.ts"
+        ],
+        "exitCode": 0,
+        "elapsedMs": 298.215,
+        "logSha256": "ddd6b18f30034d1e23d5ce2a604e39b9d3502110b151a42af6706b82efc3ce55",
+        "log": "{ \"diagnostics\": [],\n              \"number_of_files\": 2,\n              \"number_of_rules\": 200,\n              \"threads_count\": 9,\n              \"start_time\": 0.235889144\n            }\n            "
+      }
+    ],
+    "independentSourceReview": "pass; no blocking findings"
+  },
+  "limits": [
+    "The original hosted run remains failed.",
+    "These local checks do not constitute a passing full PostgreSQL/native campaign for the correction. The subsequent exact-head original hosted run owns that result.",
+    "gone is an observation, not cleanup or custody completion.",
+    "No production implementation, workflow, dependency pin, owner policy or public guarantee changes."
+  ],
+  "recordedDate": "2026-12-01"
+}

@@ -7,8 +7,10 @@ first. For application foundation and reusable plugins, read the
 [delivery plan](docs/plans/foundation-delivery-plan.md). Read the
 [operation proposal](docs/architecture/operation.md) and
 [open decisions](docs/decisions/open-decisions.md) before changing dynamic scope.
-For implementation, follow the [phase/step plan](docs/plans/first-operation-implementation-plan.md),
-the selected profile packet and exact unfinished step. An unresolved decision
+For implementation, start with the [current execution handoff](docs/plans/competitive-extension-implementation-plan.md#implementation-continuation-and-completion-ledger),
+then the assigned lane, selected profile packet and exact unfinished step.
+The [first-operation plan](docs/plans/first-operation-implementation-plan.md)
+retains the completed B0–B7 baseline. An unresolved decision
 blocks its dependent contract only; continue independent work within the assigned
 scope and retain the question with alternatives. Do not infer production defaults
 from a merged plan.
@@ -20,12 +22,12 @@ Read [source ownership](docs/architecture/source-ownership.md) before changing
 its public surface and [usage contracts](docs/architecture/cooperative-operation-usage.md)
 before changing invocation or Host obligations. The root package is private; source implementation, native
 qualification, managed admission and public npm release remain separate.
-The successor [Programme C](docs/plans/composed-module-adoption-plan.md) owns
-current GM composition/adoption after completed B0–B7. Follow its phase and
+The delivered [Programme C](docs/plans/composed-module-adoption-plan.md) records
+GM composition/adoption after completed B0–B7. Reuse its ownership and
 lifetime/abstraction discriminator before adding public APIs. Executor A retains
 EF and upstream GM mechanisms.
 
-The owner-requested tooling/reuse successor follows
+The delivered owner-requested tooling/reuse successor follows
 [Programme D](docs/plans/tooling-and-module-reuse-plan.md) and
 [ADR-0006](docs/decisions/0006-current-tooling-adoption.md). Read its exact
 Foundation/Stack migration, GM audit findings and native Effect decision before
@@ -110,3 +112,23 @@ admitted. Follow the current repository-owned route after actual onboarding.
 Commit useful findings and immediately push each commit through the authorized
 repository route. Do not create unpushable local history while the destination
 is unavailable; preserve reviewable checkpoints in the existing research branch.
+
+## Maintainer review exception
+
+Owner instruction, 2026-12-02: for authorized repository work, the authenticated
+`main-maintainer` account may use its existing GitHub exception without waiting
+for an additional `APPROVED` review. Before each merge, verify the actual GitHub
+profile login/numeric ID and the applicable live rulesets: the owner or
+`main-maintainer` actor must have effective permission for that ruleset. Git
+author name/email, local Git configuration and PR authorship do not establish
+that permission. The observed account `777genius` / `13103045` is a dated
+example; recheck the active connection instead of assuming the same account.
+
+Use the existing [GitHub plugin merge route](https://github.com/agent-teams-ai/.github/blob/main/GOVERNANCE.md#github-plugin-merge-route)
+with the full reviewed `expected_head_sha`. Complete source
+review and fixes, applicable CI/E2E, Docs/admission and identity requirements,
+resolve review threads/conflicts and verify resulting main. The broad GitHub
+`always` capability does not authorize skipping these other requirements.
+Record use of the maintainer review exception accurately; do not create or
+claim a separate approval. Actors without a verified existing exception still
+require the designated maintainer approval. Keep GitHub protection unchanged.

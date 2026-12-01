@@ -10,10 +10,20 @@ release, stable plugin SDK or product admission is established by this index.
 coordinates the installed plugin journey and later recyclable process, agent
 handoff, isolation, management UX and fleet seams. Read its critical early
 architecture decisions before the corresponding dependent contract. Existing
-owner gates remain authoritative; this is the current planning stream.
+owner gates remain authoritative. Start at its existing
+[execution handoff and completion table](plans/competitive-extension-implementation-plan.md#implementation-continuation-and-completion-ledger)
+for the next bounded step; the long plan supplies rationale and acceptance.
+
+Before editing, identify the assigned lane, accepted owner decision, current
+main and any candidate PR it depends on. Read the selected task route below,
+then the existing implementation and its useful/rejecting acceptance case.
+Record the exact remaining join in the existing owning PR; a candidate plan
+or passing fixture does not adopt a product contract. Current navigation uses
+maintained paths; reproduced results use immutable source and run identities.
 
 | Your task | Read in this order | Concrete outcome |
 | --- | --- | --- |
+| Continue the current A–J implementation | [Execution handoff](plans/competitive-extension-implementation-plan.md#implementation-continuation-and-completion-ledger), the linked lane and its accepted owner profile | Reuse delivered work; select one unfinished increment and distinguish open candidate evidence from accepted main |
 | Qualify the foundation before applications exist | [Current status](status.md), [foundation guide](architecture/application-foundation.md), [qualification matrix](research/foundation-qualification-matrix.md) | Select representative behavior, independent test Hosts and evidence for the claimed profile |
 | Adopt a qualified foundation in an application | Foundation guide, [delivery plan](plans/foundation-delivery-plan.md), the product's accepted profile | Preserve the product's own pins, integration and expansion gates |
 | Reuse a module or plugin across applications | [Headless plugins and UI](architecture/headless-plugins-and-ui.md), the consumer's pinned Get Modular CMS, [owner choices](decisions/open-decisions.md) | Separate portable behavior, host capabilities, composition and optional rendering |
@@ -22,10 +32,10 @@ owner gates remain authoritative; this is the current planning stream.
 | Use the implemented cooperative operation | [Usage and ownership contracts](architecture/cooperative-operation-usage.md), [selected profile](decisions/0001-cooperative-update-profile.md), [complete packed evidence](research/foundation-qualification-matrix.md#3c-complete-packed-operation) | Adopt the actual facade and narrow Host ports with their qualified limits |
 | Install a fixed TEST package for an independent fixture | [Retained cooperative archive and provenance](../tests/module/fixtures/lmu/25679d10ddc6d24f5ba31aefc93fe61875f72060/README.md), then the usage contract and consumer's qualification route | Pin the exact merged retention commit and integrity without inferring npm release or product admission |
 | Compose and own LMU through actual GM modules | [Composed reference](../tests/qualification/composed-document/README.md), [Programme C](plans/composed-module-adoption-plan.md), [native evidence](research/foundation-qualification-matrix.md#3e-composed-modules-and-gm-owned-lmu), then owning usage contracts | Reuse a coherent replaceable closure and truthful external Host ownership; keep EF admission and product choices with their owners |
-| Review current tooling, feature boundaries and native Effect/Observation reuse | [Programme D](plans/tooling-and-module-reuse-plan.md), [reuse review](reviews/tooling-and-module-reuse-2026-11-27.md), [current tooling decision](decisions/0006-current-tooling-adoption.md), then the [owning operation plan](plans/first-operation-implementation-plan.md) | Use concrete public mechanisms and revisit triggers; migrate the current graph without weakening ordinary admission |
+| Review tooling, feature boundaries and native Effect/Observation reuse | [Delivered Programme D](plans/tooling-and-module-reuse-plan.md), [reuse review](reviews/tooling-and-module-reuse-2026-11-27.md), [current tooling decision](decisions/0006-current-tooling-adoption.md), then the [owning operation plan](plans/first-operation-implementation-plan.md) | Reuse the delivered migration; native Effect/Observation remains a separate selected experiment, not an instruction to repeat #12 |
 | Update a verified signed artifact in the selected Node Host | [Concrete B7 plan](plans/first-operation-implementation-plan.md#b7--one-signed-ef-artifact-through-the-existing-node-operation), [joint native evidence](research/foundation-qualification-matrix.md#3d-signed-ef-artifact-through-the-complete-operation), [actual fixture](../tests/module/ef-host.ts) | Map real EF verification/evaluation into one existing LMU preparation owner and preserve exact-generation custody |
 | Design the update operation | [Operation](architecture/operation.md), owner choices, [evidence map](research/README.md) | Distinguish preparation, authoritative publication, useful adoption, old work and cleanup |
-| Implement the first complete operation | [Step-by-step plan](plans/first-operation-implementation-plan.md), its selected profile packet, then the current unfinished step | Qualify dependencies, implement one operation and retain exact adverse/packed-consumer evidence; keep unresolved policies scoped |
+| Inspect or extend the completed first operation | [Step-by-step B0–B7 plan](plans/first-operation-implementation-plan.md), its selected profile packet, then [current continuation](plans/competitive-extension-implementation-plan.md#implementation-continuation-and-completion-ledger) | Preserve the qualified operation and its adverse/packed-consumer evidence; change only the assigned unfinished join |
 | Write or qualify a modular feature | [Maintained example](../tests/qualification/portable-document/README.md), then the [original reviewed implementation plan](plans/module-authoring-implementation-plan.md) | Connect typed features, optional GM composition, explicit ownership and actual Node/browser evidence without inventing a public runtime |
 | Check a claim or reproduce a finding | Evidence map, its dated report, then the original manifest and raw output | Identify the exact tested inputs and the claim that remains unproved |
 | Review delivery and remaining disagreements | [Implementation-plan review](reviews/implementation-plans-2026-11-25.md), [fixture-first successor](reviews/fixture-first-foundation-2026-11-24.md), [earlier consolidation](reviews/foundation-consolidation-2026-11-24.md), owner choices | See current corrections and retained historical decisions |
