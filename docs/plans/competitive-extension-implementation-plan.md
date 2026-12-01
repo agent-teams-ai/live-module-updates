@@ -115,6 +115,198 @@ No new programming-pattern vote, generic framework or second lifecycle
 engine is required. The full implementation ranges and excluded
 prerequisites are in §10.
 
+## Cross-owner competitive coherence review, 2026-12-01
+
+**Status: proposed preimplementation refinement of the existing A–J plan.**
+This owner-requested review does not reset the seven-round record, change
+the selected D7 profiles, or authorize a new implementation programme.
+Continue already authorized work at its owners. The paired
+[EF contract and coherence review](https://github.com/agent-teams-ai/extension-foundation/blob/feff4891d91343463f5995fc39f7f3f3b875e2e8/docs/architecture/plugin-delivery-plan.md#cross-owner-coherence-and-authoring-acceptance-2026-12-01)
+is proposed in [EF #76](https://github.com/agent-teams-ai/extension-foundation/pull/76).
+It owns artifact/contract and authoring distinctions; this section owns the
+joined journey and comparative evidence criteria. Neither creates a new
+runtime framework, required CI context or duplicate status ledger.
+
+### Updated competitive baseline and transferable design
+
+Source/documentation recheck on 2026-12-01, not matched benchmark execution.
+Preserve the earlier pinned comparisons and distinguish documented behavior
+from a demonstrated local run. Current primary evidence:
+
+| Reference and observed strength | Transfer and counterexample for our plan |
+| --- | --- |
+| [OpenClaw author commands](https://github.com/openclaw/openclaw/blob/ee3f04ff93244c73c0c599af236e97301e9a5b80/docs/cli/plugins/authoring.md) and [manifest](https://docs.openclaw.ai/plugins/manifest): scaffold, build, validate, package and cold metadata | Match the simple external-author journey and derived metadata. Do not require ordinary libraries to depend on a product SDK or copy several declarations. |
+| [OpenClaw management](https://github.com/openclaw/openclaw/blob/ee3f04ff93244c73c0c599af236e97301e9a5b80/docs/plugins/manage-plugins.md) and [runtime handover](https://github.com/openclaw/openclaw/blob/ee3f04ff93244c73c0c599af236e97301e9a5b80/docs/plugins/sdk-runtime.md): selective replacement, generation receipts, explicit restart and cleanup limits, terminal conversation resume and opted-in model-step handover | Compare their applicable selective/handover mode, not a whole-Gateway restart. Require observable original work, receiver and physical retirement evidence; do not assume a more complicated cohort yields a better result. |
+| [Paperclip local authoring](https://github.com/paperclipai/paperclip/blob/0abb7834f71ca09fbb6c3f5214c66315eea18310/doc/plugins/LOCAL_PLUGIN_DEVELOPMENT.md), [SDK](https://github.com/paperclipai/paperclip/blob/0abb7834f71ca09fbb6c3f5214c66315eea18310/packages/plugins/sdk/README.md): local install, watch/rebuild, test harness and bundling presets | Measure edit-to-use and diagnostic repair, not just initial packaging. Reuse existing fixtures/commands first; a thin optional helper is justified only by recurring measured friction. |
+| [Paperclip specification](https://github.com/paperclipai/paperclip/blob/0abb7834f71ca09fbb6c3f5214c66315eea18310/doc/plugins/PLUGIN_SPEC.md): instance plugin workers, scoped capabilities, UI bridge and current single-host installation/same-origin trusted UI limits | Distinguish process fault separation, receiver authorization and actual containment. Match ordinary operator ergonomics without claiming broader isolated UI or multi-node support. |
+| [Backstage extension inputs](https://backstage.io/docs/frontend-system/architecture/extensions/) and [overrides](https://backstage.io/docs/frontend-system/architecture/extension-overrides/): typed attachment points and app-selected customizations | Make Configure/Add and independent extensions easy. Prefer owner-published narrow inputs to overrides; no shared private implementation or universal extension tree. |
+| [VS Code extension placement](https://code.visualstudio.com/api/advanced-topics/extension-host) and [activation](https://code.visualstudio.com/api/references/activation-events): runtime-specific local/web/remote hosts and demand-driven activation | Keep placement and lazy activation independent of distribution. No process or UI runtime required for a pure headless author. |
+
+OpenClaw and Paperclip already address useful plugin behavior. The
+competitive hypothesis is not feature count: deliver comparable convenience
+with independent headless reuse, coherent selected-scope composition,
+observable failure/recovery and less unnecessary integration work.
+Do not rank proposals as shipped behavior or claim their unsupported cases
+as measured failures.
+
+### Author journey and development loop
+
+Use the existing Document/Format/Export reference and A/B/C/D extension
+fixture, not a fresh demo product. Maintain one copyable public-contract
+example that works from a clean external project and through the selected
+installed profile. The same business implementation is used with or without
+dynamic replacement. Ordinary library use is not required to install
+EF/GM/LMU, an authoring SDK, a catalog or product UI runtime.
+
+Evaluate the full path: obtain a supported contract; create and invoke useful
+behavior; add a required and an optional integration; package/validate;
+install/inspect; change and retire. Record actual user commands and useful
+outcomes. Derive repeated views from existing declarations where safe.
+Do not duplicate independently owned grants, artifacts, provider choices,
+state identities or compatibility policy. A contract package must not
+install implementation-only dependencies. Separate authored semantic code,
+integration glue, generated code and independent qualification code.
+
+A trusted local edit path should keep the last useful selected generation
+when build/validation fails. Compare coalescing watch events and cancellation
+of obsolete preparations through the existing owner operation; a late build
+must not replace a newer selected revision. Dev and production admission are
+distinct profiles. Do not turn a local watch path, disposable signing
+credential or source checkout into production authorization.
+
+Reuse the measurements underway in [#26](https://github.com/agent-teams-ai/live-module-updates/pull/26).
+Machine install, compile and native test times are not hands-on author time
+or the latency of the first useful action. Extend the same evidence only
+where the existing test or external author journey cannot answer a question.
+Retain the existing A.1 deletion rule: remove a convenience layer that does
+not reduce real effort; do not mandate a generator, manifest DSL, global
+SDK or new test runner.
+
+### Selected-scope coherence and continuity
+
+The product Host joins the existing EF artifact/compatibility facts, GM
+selected composition, product extension-point selection and current owner
+policy/state basis. Build dependencies are not runtime bindings. Do not add a
+second dependency compiler, global transaction, active-head store or
+permission cache. Bind this basis to the existing preview/attempt and
+publication contract, with current owner revalidation before admission.
+No extension code runs inside a database transaction.
+
+| Situation | Acceptance and rejecting observation |
+| --- | --- |
+| Two independently authored extensions target one slot | Explicit compatible selection/order gives the same result regardless of install order; an actual conflict refuses before new candidate evaluation. Optional absence is distinguishable from denied access or a broken provider. |
+| Preview followed by a changed dependency, grant or state basis | Stale candidate refuses or requires a new visible preview; no silent artifact/provider selection. Unknown outcome reconciles the original attempt instead of creating a fresh operation. |
+| Compatible replacement with held work | New eligible work is admitted under the selected successor according to the qualified profile; original work/receipts remain bound; unrelated D stays useful and physical old-generation retirement remains observable. |
+| Exclusive or incompatible state/resource | Choose the declared supported handoff or restart; do not offer overlap or automatic data rollback without its owner evidence. No code rollback rewrites an already committed external effect or restores revoked grants. |
+| User/agent initiates its own replacement | Reuse H1 terminal handoff or H2 actual model-step owner; no circular wait for its own retirement, no stale offered-tool rebinding, and stop/revocation wins at the real receiver. |
+| Receiver, transport or native owner is unavailable | Preserve unknown versus known refusal, original state/effect/cleanup receipts and debt. Do not infer physical stop from a timeout or fall back to weaker trust. |
+
+Use the existing B/C/D/G and owner-specific tests; do not reproduce every
+failure at each adapter or UI. The H1/H2 labels in this plan denote agent
+continuation, not the separate Foundation managed Docs qualification stages.
+A successful fixture in one does not satisfy the other.
+
+### One practical operator surface
+
+Project the owning facts into the existing native management journey in J:
+saved intent, verified artifact, actual active/useful status, affected scope,
+changed permissions, held work, restart requirement and cleanup debt.
+Provide a concise explanation and one relevant next action when safe; retain
+detailed evidence for diagnosis. Do not hide partial publication or failure
+behind a successful installation label. Preview and apply are separate;
+the receiver rechecks actual authority and basis. A reconnect or duplicate
+submit resolves the original operation. Disable, uninstall and removal of
+owner data are distinct; preserve user-owned data by default.
+
+Use a local and a remote/bounded-hosted profile as applicable, with the same
+semantic contract. A local-only user should not need organization-specific
+services for ordinary development or an admitted Fully Local profile.
+Authority unavailability is not a successful offline installation or
+authorization; report the actual permitted local behavior. Keep trusted
+native management, optional headless presentation and isolated custom UI
+separate. Reuse current J2 qualification in
+[#27](https://github.com/agent-teams-ai/live-module-updates/pull/27)
+and actual agent-continuation owner work in
+[#28](https://github.com/agent-teams-ai/live-module-updates/pull/28).
+Those are separate candidate TEST increments, not general product adoption.
+
+### Evidence protocol and competitive decision rule
+
+Use the existing §11 comparative route. Freeze task, supported features,
+trust/placement, versions, hardware, load, initial caches and stop criteria
+before a measured run. Record unsuccessful attempts and unsupported cases;
+do not equate missing data with zero. Use matched cold and warm tasks and
+repeat where practical; preliminary repeated measurements are not population
+statistics. Measure hands-on human time separately from build/queue times
+and from fixed-model agent-assisted tasks. Use the same public documentation
+and available starter/test tools for each platform. Retain original receipts
+and versioned inputs rather than adding a new benchmark framework.
+
+| Shared task | Measure | Design decision |
+| --- | --- | --- |
+| First useful external tool and local compatible edit | Author steps/time, handwritten glue/files, diagnostic correction and edit-to-use time | Seek parity with the best comparable author path before adding advanced author tooling. |
+| Independent extension without fork and contract-only reuse | Changes to A/core, public dependency closure, useful result and deterministic conflict | Aim for no changes to A's private code and no implementation-only dependency in the contract consumer. Compare Backstage for attachment semantics as well as agent platforms. |
+| Install, update and remove under equivalent trust | User steps, consent, affected scope, held work, actual cleanup and preserved data | Prefer the smallest truthful mechanism; unsupported trust/continuity is not comparable. |
+| Compatible update during active work | Unrelated completions/refusals, useful downtime, p50/p95 latency, peak overlap and debt | Compare OpenClaw selective and handover modes where supported; use our no-update baseline and the existing proposed p95 ratio after calibration. |
+| Interrupted update and recovery | Original attempt/effect counts, unresolved debt, time and operator actions to reach a safe known result | A correctness violation is a failed result, not a speed trade-off. |
+
+Before claiming a win, require all advertised correctness invariants in the
+matched task; show measured improvement in at least one relevant dimension
+without material regression in others at the same supported profile.
+Agree what counts as material from the baseline and intended user journey
+before collecting the comparison. A faster weaker trust profile does not
+win. Report parity or inconclusive evidence honestly. These are evaluation
+criteria, not new mandatory CI thresholds or a promise of industry
+superiority.
+
+### Scale, governance and delivery economy
+
+Keep catalog entries, installed scope, active generation and concurrent
+workload as different dimensions. EF's existing 10k/100k catalog and
+10/100/1,000 installed-graph proposals test metadata/plan cost, not live fleet
+capacity. Measure selected closure, cold/warm metadata reads, invalidation
+cost, diagnostics, memory and activation under declared limits. Reject
+unsupported constraints or exhausted budgets without partial activation;
+compare incremental results to full recomputation before optimizing.
+Reserve actual execution and control-plane capacity at existing Runtime/
+Host owners. Do not add a scheduler, global cache or consensus service just
+to match the design envelope.
+
+Separately route the shared qualification-dependency risk to Engineering
+Foundation/Central: investigate compatible policy/cohort evolution and
+bounded independent repository adoption. Measure affected-repository count,
+delay to eligible independent releases, transition recovery and retained
+evidence. The current Central incident motivates the study, not changing
+rules or bypassing a mandatory gate. No governance implementation is part of
+this planning PR.
+
+Priorities remain inside existing A–J and E0–E6 budgets:
+
+| Priority | Refinement and owner | Target reliability/confidence/complexity |
+| --- | --- | --- |
+| P0 | Contract-only use, explicit profile and coherent selected basis before new public SPI: EF, product/GM owners | 9/8/7 |
+| P0 | Independent useful author and rejecting extension/install cases: A/F, #26 and EF | 9/8/4 |
+| P0 | Current B–G custody, exact producer and ordinary acceptance chain: #70/#75/#24 | 9/8/7 |
+| P1 | Actual H1/H2 provider/owner join and J presentation, I isolated profile: existing owners, #27/#28 | 8/6/8 |
+| P1 | Matched author/operation comparison and bounded diagnostics: A/J/§11 | 8/7/5 |
+| P2 | Scale optimization, stronger profiles and qualification evolution: applicable existing owners after measurement | 8/6/7 |
+
+These are planning assessments, not observed reliability. Preserve §10
+conditional estimates; do not add duplicate LOC for these refinements.
+Re-estimate only a demonstrated missing owner seam. Keep the accepted
+EF70 → EF75 → LMU24 sequence, and do independently authorized A/J/H
+preparation without modifying that chain or counting candidate tests as
+accepted releases. The existing A–J completion ledger and future exact
+source-bound updates own delivery status.
+
+Two critical review rounds informed this supplement: first checked
+competitor parity, independent owner and profile boundaries; second checked
+contradictory outcomes, author friction, overlapping work, state/authority
+and recovery. The correction is to bind existing outputs and measure useful
+behavior rather than introduce a fifth framework or an additional roadmap.
+This is an author review, not independent approval, executed native evidence
+or adoption of an unresolved decision.
+
 ## 1. Outcome, scope and stop rule
 
 Deliver a developer- and agent-authored plugin that can be installed, used,
@@ -323,9 +515,9 @@ C0–C3 fleet delivery is a separate owner lane (§9).
 
 ## 5. Foundation baseline: complete the trusted installed journey (A–F)
 
-Do not start a duplicate implementation while EF #70 and LMU #12 are delivering
-their current selected scopes. Reuse their actual published/qualified public
-surfaces after admission. Work on design/independent fixtures may proceed
+Reuse delivered LMU #12 tooling and continue the existing EF #70 → EF #75 →
+LMU #24 owner chain for its remaining scopes. Reuse each actual qualified public
+surface after its applicable admission. Work on design/independent fixtures may proceed
 without inventing a consumer release or weakening a dependency.
 
 ### A — authoring and cold discovery
@@ -1555,6 +1747,12 @@ static composition unchanged.
 | [Runtime Linux containment results at 9655a4d](https://github.com/agent-teams-ai/agent-runtime/blob/9655a4d5ccd97f1dee823fe7bc1660f72a58648c/docs/spikes/linux-nonroot-containment-egress-results.md) and [gateway results](https://github.com/agent-teams-ai/agent-runtime/blob/9655a4d5ccd97f1dee823fe7bc1660f72a58648c/docs/spikes/opencode-container-tls-gateway-results.md) | Existing scoped non-root/container/cgroup limits and actual descendant stop are valuable. The tested internal network also allowed an unintended attached peer; a bridge is not a capability policy. The later gateway qualified a specific synthetic TLS/application route, not arbitrary network access or production hostile multitenancy. Preserve these limitations. |
 | [Runtime native ownership contract](https://github.com/agent-teams-ai/agent-runtime/blob/9655a4d5ccd97f1dee823fe7bc1660f72a58648c/docs/architecture/agent-runtime-architecture-program-plan.md#native-team-coordination-contract-native-integration) and [S2 storage/native integration](https://github.com/agent-teams-ai/agent-runtime/blob/9655a4d5ccd97f1dee823fe7bc1660f72a58648c/docs/architecture/agent-runtime-architecture-program-s2-operations-storage.md) | Runtime already selects a native-owned keeper/init/client lane and existing consumer-owned execution ports. It forbids another TS Docker wrapper, custody journal and local spawn/lock fallback. Actual working repository names custody-keeper/custody-init were not accessible by the GitHub reads in this round; this does not prove nonexistence. The admitted native artifact, contract fixture, supported launch/enforcement/stop profile and release identity must be obtained from their owner before implementing the native-dependent join. |
 
+The repository-availability observation above is historical. The
+[December 1 native-owner inventory](agent-handoff-qualification-plan.md#native-execution-prerequisite-refreshed-2026-12-01)
+identifies custody-keeper #1 and its executed trusted fixture, then names the
+remaining init, keeper, generic-client and Runtime joins. It does not qualify
+the selected I isolation profile or replace the existing native owner.
+
 Select the **first bounded I experiment**: one self-contained verified
 Linux x64 Node plugin, in the existing native isolation/containment lane
 on a dedicated disposable worker with no customer data or control-plane
@@ -1935,7 +2133,7 @@ Recommended sequencing after owner approval:
 
 | Delivery lane | Concrete smallest next result and dependency |
 | --- | --- |
-| Existing delivery | Finish EF #70, LMU #12 and their canonical admission/toolchain prerequisites in the existing PRs; actual supported packages/fixtures and caller pins. Research #33 is already merged; planning approval is not a package release. |
+| Existing delivery | Reuse delivered LMU #12 tooling and the qualified installed reference. Continue the EF #70 → EF #75 → LMU #24 acceptance chain at its existing owners; the current handoff below separates accepted main from open candidates. Research #33 is already merged; planning approval is not a package release. |
 | Parallel foundation start | A/E plus D's finite streaming fixture independently; B/C select real owner state, serving exclusion, affected scope and actual admission. Use existing accepted profile decisions, not a new repo or universal contract. |
 | First integrated milestone | F joins A–E: real signed installed artifact, useful A/B, held A, unaffected sibling, permission denial, disable/uninstall/restart and actual receipt/custody. Independently wired test Hosts; verify promised Chromium/Node behavior with its true native profile. |
 | Operator + physical replacement | G's verified transfer/native cohort and J's owner-backed management projection. UI prototype can begin earlier; final J uses B/F and real effects. Add E3 actual Desktop receiver/window/IPC proof at the selected shell boundary. |
@@ -2136,8 +2334,8 @@ profiles or replace their admission, review and release gates.
 After owner review/authorization, continue actual authorized work rather
 than stop at a merged document. Re-read selected owner decisions and live
 source/PR state.
-Coordinate with ongoing EF #70, LMU #12 and required admission/toolchain
-owners; reuse their completed work without expanding unrelated scope or
+Coordinate with the EF #70 → EF #75 → LMU #24 chain and required admission/toolchain
+owners; reuse delivered LMU #12 work without expanding unrelated scope or
 starting parallel competing implementations. Deliver A–F and each of the
 five required follow-ups G/H1/H2/I/J through the selected bounded profile,
 plus C0–C3 and applicable product seams of §9, in the established owners.
@@ -2153,14 +2351,44 @@ native positive/negative E2E, actual review dispositions, final-head checks,
 ordinary merge and applicable resulting-main/release/consumer verification.
 The plan is not a release gate or permission to weaken existing protections.
 
-| Completion phase | Current state | Required result |
+Navigation checked **2026-12-01** against main
+[`1cec6a1b`](https://github.com/agent-teams-ai/live-module-updates/tree/1cec6a1b93016d3ae92fe0b2c03764b4e5a770d4)
+and the live PR records below. Its
+[native workflow](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46728188510)
+succeeded. This table routes current work; it does not rename historical runs,
+turn a proposed refinement into a selected decision or replace an owner receipt.
+Re-read the actual main, PR head and owner state before the next edit or merge.
+Source delivery, exact-profile qualification, public release and product adoption
+remain separate. No public npm release or product adoption is established here.
+
+| Completion phase / task | Source and qualification state | Next bounded result / existing route |
 | --- | --- | --- |
-| Planning review v1–v7 | 7/7 | Integrated critique, competitor/estimate decision brief and review record delivered; planning PR review/CI separate |
+| Planning review v1–v7 | 7/7; the documentation refinement in [#30](https://github.com/agent-teams-ai/live-module-updates/pull/30) is in main | Use the selected D7 profiles and their owning decisions. The December 1 supplement remains a proposed refinement, not new implementation authority. |
 | Owner preimplementation review | Completed; bounded D7-1–4 defaults authorized on 2026-11-28 | Record each applicable selected profile in its owning decision before dependent implementation; escalate only a material change to the accepted promise |
-| Shared foundation A–F | Partial: D delivered in #17; B.1 in #18; actual-plan impact, finite loader accounting and quiescent renewal in #19; original EF Core archive retained in #20. The selected signed installed-document reference under ADR-0005 was delivered in [#21](https://github.com/agent-teams-ai/live-module-updates/pull/21), main `fcb19f60a239cb86c9ae537047fea5763124764c`; its [actual-main native run](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46191934735) passed 119/119 with zero skips and all ordinary gates green | Complete the remaining lifetime/durable/native owner joins; the selected installed reference is not full B/F product delivery |
-| Five follow-ups G, H1, H2, I, J | G/H1/H2/I remain separate owner work. J0 and the selected Electron/Linux TEST management reference are implemented under ADR-0005; exact-source native qualification and ordinary delivery are pending | Each selected profile implemented and exercised through its actual owner/native/product E2E, including supported failures; the small J fallback does not materialize or admit a product Desktop app |
+| Shared foundation A–F and external authoring | D delivered in #17; B.1 in #18; actual-plan impact, finite loader accounting and quiescent renewal in #19; original EF Core archive retained in #20. The signed installed-document reference under ADR-0005 is in main through [#21](https://github.com/agent-teams-ai/live-module-updates/pull/21); its original [native run](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46191934735) passed 119/119. [#26](https://github.com/agent-teams-ai/live-module-updates/pull/26), head `d8eb5a71`, remains an open candidate for author-source/machine timings and the detailed §13 continuation. | Follow [A.1](#a1--external-author-journey-with-a-measured-deletion-rule-round-6) and [F](#f--one-integrated-reference-and-adoption-handoff). Reuse the existing ordinary/signed author and full installed journey; measure the actual external author task. Machine timings do not prove human usability; the fixture does not complete product delivery. |
+| G — trusted recyclable cohort | [#24](https://github.com/agent-teams-ai/live-module-updates/pull/24), head `318384c2`, remains an open candidate. [EF #75](https://github.com/agent-teams-ai/extension-foundation/pull/75), head `592344ee`, reconciles current #70. It is pushed and awaits fresh producer CI and both PR admission receipts. Existing TEST evidence does not accept the upstream producer. | Follow [G](#6-g--replace-a-coherent-group-in-a-recyclable-process): accepted EF #70, then EF #75, then reconcile #24 with the accepted producer and current main. Verify original archive bytes and evidence; do not select either stale admission JSON to resolve a source conflict. |
+| H1.0 / H1 / H2 — agent continuation | [#28](https://github.com/agent-teams-ai/live-module-updates/pull/28) remains an open H1.0 TEST discriminator and [owner-plan candidate](agent-handoff-qualification-plan.md). Its previously qualified `868f4bb5` is not qualification of later source. H1/H2 product/provider continuation is not delivered by that case. | Follow the plan's H1a–H1c and H2 packets. Runtime's historical implementation, ADR-0091's additive feature, an admitted provider/Host and product Run/ResumeGate are distinct prerequisites. Missing Run/storage/model-loop owners stay explicit; no substitute engine in LMU. These H labels are unrelated to managed Docs enrollment. |
+| I — isolated execution | A separate selected execution profile. [custody-keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1) has trusted synthetic native evidence, not production containment or an admitted release tuple. | Follow the [native-owner prerequisite](agent-handoff-qualification-plan.md#native-execution-prerequisite-refreshed-2026-12-01), then [I](#i--actual-isolation-for-untrusted-code): actual init/keeper/client tuple and Runtime port, verified bytes in the selected worker, useful mediated capability and enforced refusal/stop. |
+| J — native management and custom UI | J0/E3 TEST and finite-history corrections are in main through [#22](https://github.com/agent-teams-ai/live-module-updates/pull/22) and [#23](https://github.com/agent-teams-ai/live-module-updates/pull/23). [#27](https://github.com/agent-teams-ai/live-module-updates/pull/27), head `1094febe`, remains an open fixed-content Browser/Desktop J2 candidate. | Start with the [maintained native reference](../../tests/qualification/desktop-document/README.md) and [headless/UI guide](../architecture/headless-plugins-and-ui.md). Preserve the J0 receiver; qualify the selected J2 boundary separately. Neither fixed guest content nor one Linux shell establishes arbitrary third-party UI or all-OS product support. |
 | Runtime C0–C3 and applicable product adoption | Not delivered by this planning PR | Actual scoped capacity, control, recovery and relevant integration proof; no automatic larger fleet claim |
 | Overall goal | In progress | All selected implementation scopes complete with actual evidence and existing delivery gates; planning completion alone is insufficient |
+
+The next independent LMU delivery order is **#26 → #27 → #28**, with current-head
+native/packed evidence and resulting-main verification after each merge. Their
+reviewed prior heads passed native 128/128; packed results are 46/46, 49/49 and
+46/46 respectively, with no skips. The [live main rule](https://github.com/agent-teams-ai/live-module-updates/rules/28503084)
+observed on December 1 requires an approving review from its designated team;
+COMMENTED reviews are not approval. Preserve that gate and do not assign a
+reviewer without the owner's instruction. A queued native job is still running
+work, not a failed prerequisite. Re-read the PR for the next exact source/run.
+
+For a handoff, name the assigned row, accepted ADR/profile, actual source and
+candidate head, one missing owner seam, existing acceptance command/oracle and
+the exact evidence needed to finish. Keep that record in the owning PR; do not
+copy this table into another ledger. A stale snapshot is refreshed from its
+owner, while immutable failure/qualification reports stay unchanged. An unknown
+outcome or missing owner contract is recorded explicitly; independently assigned
+work can continue without inferring a wider authorization.
 
 The goal is a useful, smaller, safer implementation with proven behavior,
 not seven rounds of adding text. Delete unnecessary layers or tests when
