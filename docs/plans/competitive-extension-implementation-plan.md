@@ -2382,10 +2382,14 @@ packed results were 46/46, 49/49 and 46/46 respectively, with no skips. Later
 source requires its own result; #28 retains the [actual procfs failure and
 correction](../research/evidence/procfs-disappearance-regression-20261201.json)
 rather than treating that prior pass as current. The [live main rule](https://github.com/agent-teams-ai/live-module-updates/rules/28503084)
-observed on December 1 requires an approving review from its designated team;
-COMMENTED reviews are not approval. Preserve that gate and do not assign a
-reviewer without the owner's instruction. A queued native job is still running
-work, not a failed prerequisite. Re-read the PR for the next exact source/run.
+requires designated-team approval for actors without its existing maintainer
+exception. The owner's December 2 clarification authorizes the authenticated
+maintainer route described in [AGENTS](../../AGENTS.md#maintainer-review-exception):
+verify the active account and effective live permission, then retain every
+non-review gate. An additional `APPROVED` is not required for that verified
+route; COMMENTED reviews remain comments. Do not assign a reviewer without the
+owner's instruction. A queued native job is still running work, not a failed
+prerequisite. Re-read the PR for the next exact source/run.
 
 For a handoff, name the assigned row, accepted ADR/profile, actual source and
 candidate head, one missing owner seam, existing acceptance command/oracle and
