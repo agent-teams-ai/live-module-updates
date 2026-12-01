@@ -157,6 +157,7 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
       "tests/qualification/desktop-document/renderer.ts", "tests/qualification/desktop-document/management-client.ts",
       "tests/module/desktop-cases.ts", "tests/module/desktop-lifecycle-cases.ts", "tests/module/desktop-receiver-cases.ts",
       "tests/module/desktop-support.ts", "tests/module/desktop-package-fixture.ts", "tests/module/desktop-inputs.ts",
+      "tests/module/desktop-custom-view-case.ts", "tests/qualification/desktop-guest/delivery.ts",
       "tests/qualification/postgres-authority/artifact-generation.ts", "tests/qualification/postgres-authority/artifact-loader.ts",
       "tests/module/postgres-authority-e2e.test.ts", "tests/module/postgres-capacity-cases.ts", "tests/module/postgres-package-fixture.ts", "tests/module/ef-registry.ts",
       "tests/module/ef-package-fixture.ts", "tests/qualification/portable-document/consumer/author-document.ts"]) {
