@@ -1,6 +1,6 @@
 # Agent-initiated replacement and provider continuation — qualification plan
 
-Status: bounded H1/H2 implementation follow-through; owner inventory refreshed 2026-12-01.
+Status: bounded H1/H2 implementation follow-through; owner inventory refreshed 2026-12-02.
 Parent: [competitive extension implementation plan](competitive-extension-implementation-plan.md),
 sections 7, 8 and 13.3–13.4 (the section 13 successor is in
 [LMU #26](https://github.com/agent-teams-ai/live-module-updates/pull/26)).
@@ -20,8 +20,10 @@ The existing owner decisions and admission gates remain authoritative.
 | H1 | Agent asks an authorized Host to update; the current technical turn reaches its actual supported terminal boundary; an authorized successor input continues the same logical conversation. | In-turn provider migration, retry of uncertain calls, implicit privilege expansion. |
 | H2 | One product turn continues across explicit application-owned model/tool steps, with original tool offer and outcomes fixed until settlement. | Migration of opaque CLI/SDK stacks, arbitrary live server-side tool replacement, exactly-once provider billing. |
 
-For H1.0, extend the existing packed operation cases and independent Node
-FD/Chromium DOM Hosts. No production source or dependency changes. For H1/H2,
+H1.0 was delivered in the existing packed operation cases and independent Node
+FD/Chromium DOM Hosts, without production source or dependency changes; retain
+the [completed acceptance contract](#3-h10--concrete-independent-native-discriminator).
+For H1/H2,
 reuse the actual Runtime/Orchestrator management and execution owners; do not
 derive their business authority from the H1.0 proof.
 
@@ -29,7 +31,7 @@ derive their business authority from the H1.0 proof.
 
 Runtime inspected at [be8a55df](https://github.com/agent-teams-ai/agent-runtime/tree/be8a55df3f5cf177a08fe7e2c5492c957872cbaf);
 Orchestrator inspected at [88e3d608](https://github.com/agent-teams-ai/agent-teams-orchestrator/tree/88e3d6081055b3d16b0369197729adab2fa2867d).
-Both main revisions were rechecked on 2026-12-01. The source inventory below
+Both main revisions were rechecked on 2026-12-02. The source inventory below
 does not adopt those implementations as the greenfield Runtime baseline:
 [Runtime's instructions](https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/AGENTS.md)
 classify current code as a behavioral oracle. ADR-0091 separately admits the
@@ -56,7 +58,9 @@ compatible. Native resume after changed configuration requires a qualified
 successor contract or explicit semantic continuity-loss handling. A completed
 technical turn does not complete product Work.
 
-### Native execution prerequisite, refreshed 2026-12-01
+### Native execution prerequisite
+
+Owner source and repository state rechecked 2026-12-02.
 
 For the parent plan's selected I profile, the native owner is now concrete:
 [custody-keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1),
@@ -67,6 +71,14 @@ Main `16cebfbb40983b2030e9a3ad5d88e135996cc03b` contains only the preparation
 README; this candidate delivers no production native tuple. The run qualifies
 the trusted synthetic fixture only, not Docker, hostile isolation or H1/H2.
 Preserve its historical preparation status separately from that later run.
+
+The December 2 readback shows a public repository and the active
+[main ruleset](https://github.com/agent-teams-ai/custody-keeper/rules/28503301).
+The old private-repository/GitHub Team limitation is a historical observation,
+not the current prerequisite. That ruleset does not configure required native
+status checks. Full Rust bootstrap still needs the reviewed native admission
+adapter, actual Foundation/FMS coverage and native check enforcement; a passing
+fixture or the maintainer's review exception does not establish those facts.
 
 Continue the existing [native contract](https://github.com/agent-teams-ai/custody-keeper/blob/bf34ef0e470283983db1c8ed9b4eb07a507b634e/NATIVE-CONTRACT.md#next-coherent-implementation-slice):
 init's real process/stream/partial-write/stop slice under Tini, then keeper's
@@ -82,7 +94,11 @@ separate; authorized native fixture work can continue at its owner.
 
 ## 3. H1.0 — concrete independent native discriminator
 
-Add one case to the existing packed operation campaign, not another Host,
+Delivered through [#28](https://github.com/agent-teams-ai/live-module-updates/pull/28);
+see the parent [completion ledger](competitive-extension-implementation-plan.md#implementation-continuation-and-completion-ledger)
+for accepted source and resulting-main evidence. The sequence below is its
+retained acceptance contract, not an instruction to add a duplicate case.
+It extends the existing packed operation campaign without another Host,
 fixture runner or public API. The independent Native Node and Chromium Hosts
 already exercise real resource leases through public GM/LMU surfaces. Their
 existing onNextUse hook runs inside an actual admitted generation invocation.
@@ -102,7 +118,7 @@ existing onNextUse hook runs inside an actual admitted generation invocation.
    resource. Require one publication call and one actual owner receipt.
    The existing native teardown joins every owner.
 
-Add the named row to the closed case census. Keep all six existing deliberate
+The named row is in the closed case census. Keep all six existing deliberate
 defect controls. The added scenario discriminates reentrant replacement from
 the existing external held-cohort and reentrant-close cases. The fixture
 authority is native local state, not a deployed durable Run ledger or signed
@@ -247,9 +263,9 @@ independent reviews or ten executed E2E campaigns.
 | 9 — credentials/production | Synthetic, actual SDK transport, real authenticated provider and deployed product are distinct gates; no production secrets in fixtures. |
 | 10 — economy | One selected provider and one useful operation, existing owners and tests; no new scheduler, universal tool schema, dependency, database or framework. |
 
-| Remaining slice | Incremental estimate | R/U/C |
+| Slice and delivery state | Original incremental estimate | R/U/C |
 | --- | --- | --- |
-| H1.0 native packed discriminator | 0 P / 30–45 T | 9/9/3 |
+| H1.0 native packed discriminator — delivered in #28 | 0 P / 30–45 T | 9/9/3 |
 | H1 actual owner joins beyond H1.0 | 600–1,300 P / 1,000–2,000 T | 8/7/6 |
 | H2 beyond H1, if existing admitted loop supports it | 500–1,100 P / 900–1,700 T | 8/6/7 |
 

@@ -1748,7 +1748,7 @@ static composition unchanged.
 | [Runtime native ownership contract](https://github.com/agent-teams-ai/agent-runtime/blob/9655a4d5ccd97f1dee823fe7bc1660f72a58648c/docs/architecture/agent-runtime-architecture-program-plan.md#native-team-coordination-contract-native-integration) and [S2 storage/native integration](https://github.com/agent-teams-ai/agent-runtime/blob/9655a4d5ccd97f1dee823fe7bc1660f72a58648c/docs/architecture/agent-runtime-architecture-program-s2-operations-storage.md) | Runtime already selects a native-owned keeper/init/client lane and existing consumer-owned execution ports. It forbids another TS Docker wrapper, custody journal and local spawn/lock fallback. Actual working repository names custody-keeper/custody-init were not accessible by the GitHub reads in this round; this does not prove nonexistence. The admitted native artifact, contract fixture, supported launch/enforcement/stop profile and release identity must be obtained from their owner before implementing the native-dependent join. |
 
 The repository-availability observation above is historical. The
-[December 1 native-owner inventory](agent-handoff-qualification-plan.md#native-execution-prerequisite-refreshed-2026-12-01)
+[current native-owner inventory](agent-handoff-qualification-plan.md#native-execution-prerequisite)
 identifies custody-keeper #1 and its executed trusted fixture, then names the
 remaining init, keeper, generic-client and Runtime joins. It does not qualify
 the selected I isolation profile or replace the existing native owner.
@@ -2351,10 +2351,10 @@ native positive/negative E2E, actual review dispositions, final-head checks,
 ordinary merge and applicable resulting-main/release/consumer verification.
 The plan is not a release gate or permission to weaken existing protections.
 
-Navigation checked **2026-12-01** against main
-[`1cec6a1b`](https://github.com/agent-teams-ai/live-module-updates/tree/1cec6a1b93016d3ae92fe0b2c03764b4e5a770d4)
+Navigation checked **2026-12-02** against main
+[`8026557c`](https://github.com/agent-teams-ai/live-module-updates/tree/8026557c135105115a8381fd50ed11f1d5b2f63f)
 and the live PR records below. Its
-[native workflow](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46728188510)
+[native workflow](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46765144741)
 succeeded. This table routes current work; it does not rename historical runs,
 turn a proposed refinement into a selected decision or replace an owner receipt.
 Re-read the actual main, PR head and owner state before the next edit or merge.
@@ -2366,9 +2366,9 @@ remain separate. No public npm release or product adoption is established here.
 | Planning review v1–v7 | 7/7; the documentation refinement in [#30](https://github.com/agent-teams-ai/live-module-updates/pull/30) is in main | Use the selected D7 profiles and their owning decisions. The December 1 supplement remains a proposed refinement, not new implementation authority. |
 | Owner preimplementation review | Completed; bounded D7-1–4 defaults authorized on 2026-11-28 | Record each applicable selected profile in its owning decision before dependent implementation; escalate only a material change to the accepted promise |
 | Shared foundation A–F and external authoring | D delivered in #17; B.1 in #18; actual-plan impact, finite loader accounting and quiescent renewal in #19; original EF Core archive retained in #20. The signed installed-document reference under ADR-0005 is in main through [#21](https://github.com/agent-teams-ai/live-module-updates/pull/21); its original [native run](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46191934735) passed 119/119. [#26](https://github.com/agent-teams-ai/live-module-updates/pull/26) merged the author-source/machine timings, detailed §13 continuation and bounded external-agent reproduction into main at [`a2aa8ec`](https://github.com/agent-teams-ai/live-module-updates/commit/a2aa8ecdb5bce0cd58ff3e6ce5ee8015cbcf7ea4). Its original actual-main [native qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46761827532) passed 129/129 and [packed qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46761827331) passed 46/46. | Follow [A.1](#a1--external-author-journey-with-a-measured-deletion-rule-round-6) and [F](#f--one-integrated-reference-and-adoption-handoff). Reuse the ordinary/signed author and full installed journey. One agent reproduction and machine timings do not prove human usability or complete product delivery. |
-| G — trusted recyclable cohort | [#24](https://github.com/agent-teams-ai/live-module-updates/pull/24) remains an open private TEST preparation. [EF #75](https://github.com/agent-teams-ai/extension-foundation/pull/75) producer `592344ee` passed [push conformance and collection](https://github.com/agent-teams-ai/extension-foundation/actions/runs/46743433913); its record-only successor `04f44f82` received [two satisfied online package-admission receipts](https://github.com/agent-teams-ai/extension-foundation/actions/runs/46745689439/job/142994658931). Both archives retain their original bytes. This does not accept the upstream producer. | Finish the provisional joined G/H1.0/J2 campaign through #24's existing native/packed gates. Final accepted-source delivery still follows EF #70 → EF #75 → LMU #24. Keep proof-only preparation distinct from accepted rebind; preserve historical archives and never resolve a source conflict by selecting stale admission JSON. |
+| G — trusted recyclable cohort | [#24](https://github.com/agent-teams-ai/live-module-updates/pull/24) remains an open private TEST preparation. Its joined head `59fb518d` passed original [native 131/131](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46766719976) and [packed 49/49](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46766722661), including cleanup. [EF #75](https://github.com/agent-teams-ai/extension-foundation/pull/75) producer `592344ee` passed [push conformance and collection](https://github.com/agent-teams-ai/extension-foundation/actions/runs/46743433913); its record-only successor `04f44f82` received [two satisfied online package-admission receipts](https://github.com/agent-teams-ai/extension-foundation/actions/runs/46745689439/job/142994658931). Both archives retain their original bytes. This does not accept the upstream producer. | The provisional joined campaign is complete for that source; a later source owns its own result. Final accepted-source delivery still follows EF #70 → EF #75 → LMU #24. Keep proof-only preparation distinct from accepted rebind; preserve historical archives and never resolve a source conflict by selecting stale admission JSON. |
 | H1.0 / H1 / H2 — agent continuation | [#28](https://github.com/agent-teams-ai/live-module-updates/pull/28) merged the H1.0 TEST discriminator, procfs regression and [owner handoff plan](agent-handoff-qualification-plan.md) into main at [`3b9201a`](https://github.com/agent-teams-ai/live-module-updates/commit/3b9201a34af2083d032f59281a2ccab9e75e5d02). Its original actual-main [native qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46759312161) passed 129/129 and [packed qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46759312210) passed 46/46. H1/H2 product/provider continuation is not delivered. | Follow the plan's H1a–H1c and H2 packets. Runtime's historical implementation, ADR-0091's additive feature, an admitted provider/Host and product Run/ResumeGate are distinct prerequisites. Missing Run/storage/model-loop owners stay explicit; no substitute engine in LMU. These H labels are unrelated to managed Docs enrollment. |
-| I — isolated execution | A separate selected execution profile. [custody-keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1) has trusted synthetic native evidence, not production containment or an admitted release tuple. | Follow the [native-owner prerequisite](agent-handoff-qualification-plan.md#native-execution-prerequisite-refreshed-2026-12-01), then [I](#i--actual-isolation-for-untrusted-code): actual init/keeper/client tuple and Runtime port, verified bytes in the selected worker, useful mediated capability and enforced refusal/stop. |
+| I — isolated execution | A separate selected execution profile. [custody-keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1) has trusted synthetic native evidence, not production containment or an admitted release tuple. | Follow the [native-owner prerequisite](agent-handoff-qualification-plan.md#native-execution-prerequisite), then [I](#i--actual-isolation-for-untrusted-code): actual init/keeper/client tuple and Runtime port, verified bytes in the selected worker, useful mediated capability and enforced refusal/stop. |
 | J — native management and custom UI | J0/E3 TEST and finite-history corrections are in main through [#22](https://github.com/agent-teams-ai/live-module-updates/pull/22) and [#23](https://github.com/agent-teams-ai/live-module-updates/pull/23). The bounded fixed-content Browser/Desktop J2 source was merged through [#27](https://github.com/agent-teams-ai/live-module-updates/pull/27) at [`8026557`](https://github.com/agent-teams-ai/live-module-updates/commit/8026557c135105115a8381fd50ed11f1d5b2f63f). Its original actual-main [native qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46765144741) passed 129/129 and [packed qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46765144786) passed 49/49. | Start with the [maintained native reference](../../tests/qualification/desktop-document/README.md) and [headless/UI guide](../architecture/headless-plugins-and-ui.md). Preserve the J0 receiver; qualify the selected J2 boundary separately. The fixed-content TEST profile does not qualify the full J2 threat model, arbitrary third-party UI or all-OS product support. |
 | Runtime C0–C3 and applicable product adoption | Not delivered by this planning PR | Actual scoped capacity, control, recovery and relevant integration proof; no automatic larger fleet claim |
 | Overall goal | In progress | All selected implementation scopes complete with actual evidence and existing delivery gates; planning completion alone is insufficient |
@@ -2471,23 +2471,19 @@ make this agent-path evidence, not a blind human trial. It found and corrected
 the maintained README's stale lock hash and missing targeted Node command;
 no new SDK, runner or production abstraction was added.
 
-The remaining A.1 gap is **measured author usability**, not the existence of a
-formatter or another dependency graph. Execute in this order:
+The M5 source-size and machine-timing increment in
+[installed-feature-cases.ts](../../tests/qualification/portable-document/installed-feature-cases.ts)
+was delivered through #26; its accepted-source and resulting-main evidence is in
+the [completion ledger](#implementation-continuation-and-completion-ledger).
+It preserves source/lock/package identities, strict TS7, public-root parity,
+transitive conflicts, deep-import rejection and zero remaining leases. Its
+application, entry/composition and probe sizes and install/compile/native timings
+are machine evidence, without timing thresholds or claims of human effort.
+Do not repeat that completed increment as new implementation work.
 
-- Extend the existing M5 independent packed consumer evidence in
-  [installed-feature-cases.ts](../../tests/qualification/portable-document/installed-feature-cases.ts).
-  Preserve its exact source/lock/package hashes, strict TS7, public-root
-  parity, transitive conflicts, deep-import rejection and useful result with
-  zero remaining leases. Record actual per-file bytes and nonblank source lines,
-  separately classify application, entry/composition and qualification probe;
-  record elapsed install, compile, negative compiler cases and complete native
-  process duration using the existing execution boundaries. No pass threshold on
-  these timings; no claim of human effort, first-action latency or cross-machine
-  benchmark. This independent increment is TEST-only and does not overlap G.
-- Run the existing packed headless and normal native routes, review retained
-  evidence and exact artifact. Check the original result and rejecting controls
-  remain unchanged. Do not add a new workflow, dependency, separate benchmark
-  runner or redundant assertion framework.
+The remaining A.1 work is the external signed author journey and measured author
+usability. Continue in this order:
+
 - Reuse the existing signed author pack/publisher and full installed journey
   after G's accepted producer is available. Document one actual external
   reproduction: ordinary public root, required read port, optional inert
@@ -2501,7 +2497,8 @@ formatter or another dependency graph. Execute in this order:
   it if it offers no material simplification. No template DSL, generic SDK,
   npm resolver, second package manager or new product.
 
-Current evidence increment: 0 production / 15–35 TEST lines, R/U/C 9/9/2.
+Delivered M5 increment (original estimate): 0 production / 15–35 TEST lines,
+R/U/C 9/9/2.
 Remaining author workflow measurement and documentation: 0–100 P / 50–200 T,
 8/8/3, within the existing A budget. Do not declare all of A/F complete from
 this metric change; actual native signed and external author outcomes own that
