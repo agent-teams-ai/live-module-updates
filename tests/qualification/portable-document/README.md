@@ -5,7 +5,12 @@ keep state, authority and resource ownership explicit. This TEST reference has
 three features—Document, Format and Export—and two private packed artifacts:
 an ordinary core and an optional Get Modular adapter.
 
-The [full modular run](https://github.com/agent-teams-ai/live-module-updates/actions/runs/45833913782/job/139957585454)
+The latest retained packed checkpoint at `75a59d33` passed **49/49 tests**,
+with zero failures, cancellations, skips or todo in the original
+[Node/Chromium run](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46774335185).
+A later source owns its own qualification; the PR records its current head.
+
+The historical [full modular run](https://github.com/agent-teams-ai/live-module-updates/actions/runs/45833913782/job/139957585454)
 at `7ff1b0492e955b1df0ff9846986c305c8798438b` passed **44 tests, zero
 failures/cancellations/skips/todo**, including actual Chromium. This adds complete
 standalone feature contracts and native storage boundaries to the prior 41-test
@@ -120,6 +125,75 @@ Node consumption. Existing browser regression does not imply that the new
 summary entry has run in a browser. The [B0 plan](../../../docs/plans/installed-feature-consumer-plan.md)
 retains the bounded scope and acceptance requirements; exact execution receipts
 belong to the qualification matrix.
+
+### Add an ordinary read-only function
+
+An ordinary headless function can consume a narrow view of an already assembled
+public Document root. For example, keep a `TextSource` port with only
+`readonly read: () => { readonly revision: number; readonly text: string }`
+in the function's application code.
+A word-statistics use case can take one snapshot and return its revision,
+whitespace-separated token count, Unicode code-point count and JavaScript
+code-unit count. State and write authority remain with the Host.
+
+The outer composition needs only the installed core's public type:
+
+```ts
+import type { DocumentCommands } from "@fixture/portable-document";
+import type { WordStatisticsCommands } from "../application/ports/text-source.js";
+import { createWordStatistics } from "../application/use-cases/create-word-statistics.js";
+
+export function createDocumentWordStatistics(document: Pick<DocumentCommands, "query">): WordStatisticsCommands {
+  return createWordStatistics({ read: document.query });
+}
+```
+
+After a successful `prepareDocumentComposition(provider)` and
+`prepared.run(...)`, the one-shot caller connects it using
+`createDocumentWordStatistics({ query: run.roots.document.query })`.
+Supply the run's input capability records under
+`state["fixture/document/state"]` and `delivery["fixture/export/delivery"]`;
+`RunInputs<ReturnType<typeof documentComposition>["inputs"]>` names their
+public type. Invoke `run({ scope: scope.resources, inputs })`. Await all
+operations before calling `scope.control.close()`, including in a `finally`
+block, and check both the close report and an independent resource count.
+
+For a separate consumer directory, the selected M5 command below produces
+the exact core, adapter and GM TEST archives in `.qualification/evidence`.
+With `fixture` set to this qualification directory's absolute path, create
+the consumer's own `package.json` with `"type": "module"` and `"private": true`,
+its sources and strict `tsconfig.json`, then install those archives. The checked
+consumer uses NodeNext resolution, ES2024, declaration output in `dist`,
+`skipLibCheck: false`, and includes `src/**/*.ts` plus `probe.ts`. Its Node probe
+sets `types: ["node"]` and `typeRoots` to the fixture's absolute
+`node_modules/@types` directory, reusing the pinned Node declarations:
+
+```sh
+npm install --offline --ignore-scripts --no-audit --no-fund \
+  "$fixture/.qualification/evidence/fixture-portable-document-0.0.0.tgz" \
+  "$fixture/.qualification/evidence/fixture-portable-document-gm-0.0.0.tgz" \
+  "$fixture/.qualification/evidence/get-modular-core-0.8.0.tgz" \
+  "$fixture/.qualification/evidence/get-modular-assembly-0.8.0.tgz" \
+  "$fixture/.qualification/evidence/get-modular-resources-0.2.2.tgz"
+"$fixture/node_modules/.bin/tsc" -p tsconfig.json --typeRoots "$fixture/node_modules/@types"
+node dist/probe.js
+```
+
+Use the existing compiler directly; install the consumer's packages into its
+own directory. The caller supplies its own borrowed state and delivery setup
+through those public types. A read-only function needs no new GM descriptor or
+group when the Host already owns the constructed Document root. An independently
+declared GM-dependent feature still follows the complete-contract and source
+profile requirements above.
+
+The [December 2 agent-path check](../../../docs/research/evidence/a1-cold-agent-author-20261202.json)
+retains the complete tested source, configurations and logs for this route. It used a warm
+tool/package cache. Its separate TypeScript and Node probe covered useful
+statistics, missing-state preparation refusal, denied write/publication and
+complete Resources cleanup. The new function itself was not the M5 test target;
+M5 supplied freshly packed archives and checked the maintained example. This
+is bounded trusted Node evidence, with no human-usability, public-SPI or EF
+adoption claim.
 
 ## Add or select a Format provider
 

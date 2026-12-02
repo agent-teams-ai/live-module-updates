@@ -39,12 +39,17 @@ additive interactive feature; its synthetic acceptance does not qualify a
 provider, Host or deployment. Use that actual admitted successor or the owning
 S4/S5 route, preserving frozen contained-turn. The open route PRs below identify
 their selected contracts; they are not automatic dependencies of every successor.
+Current main already records `composition.embedded-runtime.interactive-host-feature`
+as adopted in its [CMS profile](https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/architecture/get-modular/consumer-profile.json).
+Its [Host root](https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/packages/apps/embedded-runtime/src/composition/interactive-session-host.root.ts)
+exists. An older pending CMS review note does not establish Host absence;
+provider joining, native settlement and deployment still need their own evidence.
 
 | Fact | Actual owner and evidence | Missing join |
 | --- | --- | --- |
 | Technical interactive session | Runtime [ADR-0091](https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/docs/decisions/0091-interactive-agent-session-synthetic-vertical-slice.md), [public API](https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/packages/contexts/agent-execution/src/features/interactive-agent-session/contracts/interactive-session.ts) | Existing open/read/submit/reply/interrupt/close/restore; not a product Run or plugin manager. |
 | Scheduling and settlement | [Interactive feature factory](https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/packages/contexts/agent-execution/src/features/interactive-agent-session/composition/interactive-session-factory.ts) and [owner](https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/packages/contexts/agent-execution/src/features/interactive-agent-session/application/use-cases/interactive-session-owner.ts) | Trusted Host dispatch/pumpOutput/recover/checkpoint/cleanup, durable CAS and exact command/input/operation identities. Need actual plugin handoff and current admission, not a second scheduler. |
-| Provider continuation | [Provider SPI](https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/packages/contexts/agent-execution/src/features/interactive-agent-session/application/ports/outbound/interactive-provider-driver.ts), [Claude experiment](https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/experiments/interactive-provider-contract/README.md), [#239](https://github.com/agent-teams-ai/agent-runtime/pull/239) | #239 remains open at `7805dbf49d298f21bbb489faa99fe79a1116c17a`. Its synthetic/localhost SDK evidence does not complete adopted provider/Host/credential and native-settlement qualification. Continue that owner delivery, not another driver in LMU. |
+| Provider continuation | [Provider SPI](https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/packages/contexts/agent-execution/src/features/interactive-agent-session/application/ports/outbound/interactive-provider-driver.ts), [Claude experiment](https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/experiments/interactive-provider-contract/README.md), [#239](https://github.com/agent-teams-ai/agent-runtime/pull/239) | #239 remains open at `7805dbf49d298f21bbb489faa99fe79a1116c17a`; [prepared source `568db629`](https://github.com/agent-teams-ai/agent-runtime/commit/568db6297aba24fdf04bc59a326f01a246e79591) adds a passing actual SDK terminal barrier and packed public-artifact qualification. Full tooling/provider/Host/credential adoption remains pending. Continue that owner delivery, not another driver in LMU. |
 | Provider/native authority | Runtime [#180](https://github.com/agent-teams-ai/agent-runtime/pull/180), [#257](https://github.com/agent-teams-ai/agent-runtime/issues/257), [#259](https://github.com/agent-teams-ai/agent-runtime/pull/259), [#260](https://github.com/agent-teams-ai/agent-runtime/pull/260) | These remain open. #257 owns missing production broker-route bindings; #259 is a private PostgreSQL fixture and #260 remains the intentionally RED cross-boot admission oracle. The [readiness record](https://github.com/agent-teams-ai/agent-runtime/blob/be8a55df3f5cf177a08fe7e2c5492c957872cbaf/docs/architecture/readiness.md#execution-tools-and-child-agents) still refuses the Claude product route. Do not reproduce adapters or treat a route-registry row as an executable Host. |
 | Product continuation | [OD-028](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/88e3d6081055b3d16b0369197729adab2fa2867d/docs/open-decisions/OD-028-agent-context-lifecycle.md), [OD-033](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/88e3d6081055b3d16b0369197729adab2fa2867d/docs/open-decisions/OD-033-ooda-convergence-and-context-activation.md), [ADR-0116](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/88e3d6081055b3d16b0369197729adab2fa2867d/docs/decisions/0116-native-temporal-for-fully-local-durable-workflows.md) | Run owns causal continuation, ResumeGate and stop, but `packages/contexts/run-orchestration` is not materialized at this main. Temporal selection and ADR-0103's narrower sandbox admission are not that implementation. Reconcile the owning scope before dependent product code. |
 | Product installation and effect receiver | [Orchestrator #111's OD-043 handoff](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/853c4820af50fd5a1e4b12713abf6def8c9d5d1d/docs/open-decisions/OD-043-extension-lifecycle-catalog-and-hot-update.md#first-orchestrator-adoption-journey), O3/O4 | The read-only Agent Context summary is reserved, not an admitted contribution port. Host installation/head/attempt storage and its actual Access Control binding remain substantive owner work. LMU's signed PostgreSQL reference supplies qualification evidence, not those product primitives; do not count a missing store inside an adapter estimate. |
@@ -63,14 +68,19 @@ technical turn does not complete product Work.
 Owner source and repository state rechecked 2026-12-02.
 
 For the parent plan's selected I profile, the native owner is now concrete:
-[custody-keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1),
-draft head `bf34ef0e470283983db1c8ed9b4eb07a507b634e`. Its original
-[run 46306072426](https://github.com/agent-teams-ai/custody-keeper/actions/runs/46306072426)
-passed 18 library/binary, 11 Guardian and seven negotiated real-process cases.
-Main `16cebfbb40983b2030e9a3ad5d88e135996cc03b` contains only the preparation
-README; this candidate delivers no production native tuple. The run qualifies
-the trusted synthetic fixture only, not Docker, hostile isolation or H1/H2.
-Preserve its historical preparation status separately from that later run.
+[custody-keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1).
+Its original [run 46794489528/1](https://github.com/agent-teams-ai/custody-keeper/actions/runs/46794489528)
+qualified source `3a904876bdf3ca330d2c3d5ce6444b5ec4631000`, tree
+`6bd2ca1ce16451eeb5fb63c7f14833cf2598746d`: all four jobs passed, including
+36 retained Guardian cases, one short-write unit case and six actual Docker/Tini
+init cases. The original init artifact `15563895400` was independently opened:
+ZIP digest/CRC, all 56 source hashes, actual image/container identity, constrained
+TEST configuration, original exit and owned-container removal matched. This
+qualifies that synthetic init slice and its recorded container only. Main
+`16cebfbb40983b2030e9a3ad5d88e135996cc03b` still contains the preparation README;
+the candidate is Draft, with no production native tuple or hostile/H1/H2 claim.
+Retain the older `bf34ef0e` 36-case Guardian result as history, not the current
+init scope. Later changes need their own actual-source qualification.
 
 The December 2 readback shows a public repository and the active
 [main ruleset](https://github.com/agent-teams-ai/custody-keeper/rules/28503301).
@@ -80,10 +90,13 @@ status checks. Full Rust bootstrap still needs the reviewed native admission
 adapter, actual Foundation/FMS coverage and native check enforcement; a passing
 fixture or the maintainer's review exception does not establish those facts.
 
-Continue the existing [native contract](https://github.com/agent-teams-ai/custody-keeper/blob/bf34ef0e470283983db1c8ed9b4eb07a507b634e/NATIVE-CONTRACT.md#next-coherent-implementation-slice):
-init's real process/stream/partial-write/stop slice under Tini, then keeper's
-Docker intent, journal, deadline and cleanup recovery, with the generic client
-and exact artifact/image tuple. Runtime maps its existing
+Continue the existing [native contract](https://github.com/agent-teams-ai/custody-keeper/blob/3a904876bdf3ca330d2c3d5ce6444b5ec4631000/NATIVE-CONTRACT.md#next-keeper-test-slice--planned-not-qualified)
+through the native-owner PR. The next missing discriminator is a real host-side
+keeper controlling container init: the current TEST controller runs inside the
+container and does not qualify that transport. Keeper then binds Docker intent,
+journal acknowledgement, the original deadline and cleanup-only crash recovery;
+the generic client and exact artifact/image tuple remain separate delivery work.
+Runtime maps its existing
 `process.reserve(...).start(dispatch_claim, signal)` and release facts; native
 owns physical custody. Their actual supported profile and original-attempt
 lost-ack/stop observations precede I's verified-byte execution and receiver
@@ -131,6 +144,65 @@ patch assumption. No new dependency or workflow. Estimate 0 production /
 ## 4. H1 — implementation packets and acceptance
 
 ### H1a: establish provider terminal semantics
+
+Continue [Runtime #239](https://github.com/agent-teams-ai/agent-runtime/pull/239).
+Its PR head remains `7805dbf49d298f21bbb489faa99fe79a1116c17a`; the reconciled,
+reviewed preparation is now saved at
+[`568db629`](https://github.com/agent-teams-ai/agent-runtime/commit/568db6297aba24fdf04bc59a326f01a246e79591)
+on `prep/h1a-native-terminal-20261202`, with original PR head and actual main
+`be8a55df` as parents. Use that checkpoint instead of recreating the merge.
+It is not a new qualified PR head, protected adoption or a production Host result.
+The original [137-case provider job](https://github.com/agent-teams-ai/agent-runtime/actions/runs/39533879621/job/119005875583)
+remains separate historical evidence.
+
+Completed local boundaries at that preparation:
+
+| Boundary | Actual result and retained limit |
+| --- | --- |
+| Current-main reconciliation | Preserves the single physical Darwin runner, serial 45-minute route, provider as ninth shard, current CMS pin/Host profile and main's InteractiveSession PostgreSQL case. Existing focused CI contracts pass 33/33, including rejecting cases; this is not the whole gate. |
+| Cold dependency build | The original [TS2307 quick-job failure](https://github.com/agent-teams-ai/agent-runtime/actions/runs/39533879621/job/119005874970) is corrected by building the experiment's exact dependency closure before its own build/typecheck/test. A fresh frozen installation and source build pass 26/26; no borrowed `dist` or dependency shim. The old command and build-after-consumer order are rejected. |
+| Actual SDK terminal barrier | The [existing SDK TEST](https://github.com/agent-teams-ai/agent-runtime/blob/568db6297aba24fdf04bc59a326f01a246e79591/experiments/interactive-provider-contract/test/sdk-process.e2e.test.ts) passes 1/1 against native SDK 0.3.305. After real `tool_result`, the next submit remains pending and has not reached the model. Releasing the held final response produces correctly attributed terminals and exactly one next model request; late duplicate authority refuses. All three sessions and both owned custody roots close; endpoint and TEST directories are removed. |
+| Installed public artifact | The unchanged packed qualifier passes 24/24 using actual provider/C/custody archives and frozen donor `c9740b35`. Real PreToolUse binding produces `BOUND_A_ONE` and `BOUND_B_PERMISSION` at MCP with exact session/input/operation/native-tool identities. The retained provider archive SHA256 is `3bebdf744ea4793a6fbb23067e65a4e1cc9674ed8094076c83b1694686a46ace`; all 168 `dist` files match the fresh build. An incomplete auxiliary C-archive snapshot is excluded from archive-identity evidence. |
+
+The native tests ran on tree `9d325eb472d03e7178705e2af125f428d61f7f27` with
+Node 26.11.1, pnpm 11.18.0 and actual TypeScript 7.0.2. The published checkpoint's
+only later changes correct two maintained documents; the package/fixture/lock
+inputs are unchanged. Its local Docs check covers 113 documents and all five
+frozen-history tests pass. Original failures and earlier attempts remain retained
+in the owner PR; local Docs validity is not protected cohort admission.
+
+Remaining owner work, in order:
+
+1. **Complete the existing tool-adoption route.** Foundation 1.7.2 statically
+   initializes Extractor's TypeScript 5.9.3 through its CLI/node-test entrypoints,
+   below the 7.0.2 floor. Do not execute that path or override its nested compiler.
+   The existing `docs-2026-11-29-runtime-token-v3` tuple selects Foundation 4.2.0 /
+   Docs 0.7.0 / adapter 0.9.0. Reconcile the retained
+   [Runtime lifecycle run](https://github.com/agent-teams-ai/agent-runtime/actions/runs/46223400131/attempts/2)
+   and [Central #486](https://github.com/agent-teams-ai/.github/pull/486), continued
+   by [#501](https://github.com/agent-teams-ai/.github/pull/501), with the concrete
+   quality-v5/Stack/runtime/lock steps recorded in #239. Retained lifecycle PASS
+   does not qualify the full initialized graph. A newer release alone does not
+   authorize another unqualified cohort.
+2. **Qualify the reconciled owner source through the whole required route.**
+   Keep actual Foundation/FMS, typed/native, Darwin and PostgreSQL coverage.
+   The old green [PostgreSQL job](https://github.com/agent-teams-ai/agent-runtime/actions/runs/39533879621/job/119005874708)
+   includes contained-turn cases only; main's InteractiveSession store case must
+   be included before claiming its qualification. Publish the corrected PR head
+   through that owner route, then complete accepted-source and resulting-main
+   verification. The prep branch supplies source, not omitted-check evidence.
+3. **Join the actual admitted Host.** The completed direct-session barrier and
+   packed tool binding do not yet prove management effect/reply → technical
+   terminal → original output drain → one next Host input. Use the existing
+   InteractiveSession Host and original operation/input identities; independently
+   observe its drain and custody boundaries. Pass those facts to H1b/H1c's real
+   management receiver and Run owner. Do not replace their missing product
+   authority with the SDK fixture, a second scheduler or a new LMU Run engine.
+
+Keep tool result, provider terminal, output drain, module retirement and product
+Run authority separate. Runtime [#271](https://github.com/agent-teams-ai/agent-runtime/pull/271)
+owns the design-only no-turn context proposal; it supplies no implementation or
+automatic migration authority for this test.
 
 Select the existing interactive Claude session route, conditional on accepted
 provider/Host adoption. Use its same logical conversation, explicit operation
