@@ -51,7 +51,7 @@ jobs:
           node-version: 24.22.3
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
         with:
-          version: 11.25.0
+          version: 11.28.10
           package_json_file: tests/qualification/portable-document/package.json
       - name: Record exact source and install the frozen tool graph
         env:
@@ -64,7 +64,7 @@ jobs:
           printf 'QUALIFICATION_SOURCE_SHA=%s\nQUALIFICATION_PR_HEAD=%s\nQUALIFICATION_PR_BASE=%s\n' "$source_sha" "$QUALIFICATION_PR_HEAD" "$QUALIFICATION_PR_BASE" >> "$GITHUB_ENV"
           printf 'source=%s\nevent=%s\npr_head=%s\npr_base=%s\nrun=%s\nattempt=%s\n' "$source_sha" "$GITHUB_SHA" "$QUALIFICATION_PR_HEAD" "$QUALIFICATION_PR_BASE" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > .qualification/evidence/run.txt
           test "$(node --version)" = v24.22.3
-          test "$(pnpm --version)" = 11.25.0
+          test "$(pnpm --version)" = 11.28.10
           git ls-files -z -- . | sort -z | xargs -0 sha256sum > .qualification/evidence/input-sha256.txt
           sha256sum "$GITHUB_WORKSPACE/.github/workflows/portable-document-qualification.yml" >> .qualification/evidence/input-sha256.txt
           cp "$GITHUB_WORKSPACE/.github/workflows/portable-document-qualification.yml" .qualification/evidence/inputs/

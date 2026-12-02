@@ -20,9 +20,16 @@ remain separate.
 Upgrade the root development graph to Engineering Foundation **4.0.3**, Feature
 Module Standard tooling **0.4.4** and Stack Toolchain **0.4.0**. Preserve
 TypeScript **7.0.2**, Oxlint **1.83.0**, its TypeScript checker **7.0.2001**,
-Node **24.22.3** and pnpm **11.25.0**. The maintained portable-document reference
+Node **24.22.3** and pnpm **11.28.10**. The maintained portable-document reference
 has its own manifest and lock; upgrade its Foundation/FMS versions explicitly
 while retaining its narrower source-dependency profile.
+
+For the PR #24 continuation on 2026-12-02, the ordinary root and CI manager
+pin moves to pnpm **11.28.10**. This addresses the affected v11 range in
+[GHSA-vhr2-359g-qgjm](https://github.com/pnpm/pnpm/security/advisories/GHSA-vhr2-359g-qgjm)
+without changing Node, the selected package graph, FMS authority or admission.
+The complete frozen native and packed routes must qualify the actual new head;
+previous pnpm 11.25 execution records remain historical evidence.
 
 The root frozen lockfile owns the actual dependency closure. Strict peer and
 engine installation must pass. The accepted immutable FMS v1.1 content and its
