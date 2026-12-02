@@ -89,3 +89,9 @@ executed positive/negative evidence. If one is missing, name the gap. Current
 navigation may use maintained owner paths; exact evidence uses immutable source
 and run identities. Verify new cross-repository destinations before publishing
 links to main, and retain a published proposal revision while a target is draft.
+
+## Paradev implementation reference (2026-12-02; advisory)
+
+[Central source-pinned research dossier](https://github.com/agent-teams-ai/engineering-research/blob/bac02d07ee3bce3a0b4b2efd318ce0510c9597e7/docs/competitors/competitor-watchlist.md#paradev-targeted-source-audit-2026-12-02) (PD-14, PD-15). Study the practical modular/package and agent-facing integration examples only where they intersect existing versioned compatibility. The inspected Paradev source does not qualify live replacement, drain, rollback or executable trust; preserve the existing LMU lifecycle and admission.
+
+Reference only: inspected source and documented claims, no executed competitor benchmark or adoption. Reconcile current owner evidence, existing contracts and counterexamples before considering a change; no new implementation is authorized by this link.
