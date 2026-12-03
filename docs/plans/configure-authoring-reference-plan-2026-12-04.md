@@ -1,0 +1,194 @@
+# Configure authoring reference — implementation packet, 2026-12-04
+
+Status: selected bounded TEST implementation after independent scope critique.
+Baseline: live-module-updates main `aabc9a80b46d20a68f62ef093b0b0716f688854e`.
+This packet precedes source implementation. Local source checks, executed Node
+qualification, hosted Chromium qualification, accepted source and product
+admission are separate observations.
+
+## 1. Goal and selected scope
+
+Extend the existing trusted composed-document Host with one useful authoring
+cycle: bounded data-only Format draft -> check -> immutable candidate -> existing
+impact preview -> existing LMU apply -> manual repair after refusal or failure.
+Already-running independent Node and Chromium Hosts must produce the authored
+format through the real Document/Format/Export/Summary closure.
+
+Configuration is exactly version 1 with `titlePrefix` and `bodyPrefix` strings.
+The known Format implementation appends the decimal revision to the title prefix
+and preserves document text after the body prefix. The author supplies JSON
+source and a separate intent string. Raw source, canonical behavioral config,
+implementation provenance and publication authority remain distinct.
+
+This is Configure only. It neither imports nor evaluates submitted code, adds a
+renderer/framework, nor installs arbitrary plugins. It adds no public LMU API,
+package, dependency, workflow, SQL schema, EF mechanism, process cohort or second
+graph/lifecycle/receipt owner. The existing cooperative effect policy remains:
+held old work retains its formatter, but a late protected export may be refused
+by the current-generation receiver.
+
+## 2. Existing authorities and source boundaries
+
+Reuse [ADR-0003](../decisions/0003-composed-runtime-ownership.md) and the
+[maintained reference](../../tests/qualification/composed-document/README.md).
+
+- `hosts/generation-owner.ts` remains the candidate/factory catalogue and uses
+  the existing Resources preparation adapter.
+- `hosts/runtime-host.ts` retains its actual `impactBasis`, `preview` and
+  `applyPreview`. Draft revision checks supplement author interaction; they do
+  not copy canonical head/basis or ownership revalidation.
+- Installed LMU owns invocation, attempts, publication, reconciliation,
+  retirement and original results. Resources owns physical cleanup.
+- Native environments retain document state, schema, grants, delivery and native
+  resources. Source/intent never grants authority.
+- The fixture installer measures core/adapter/reference archives, author source
+  and the complete Host source inventory. Candidate identity binds those measured
+  inputs to canonical config; equal GM plan digests do not establish equal behavior.
+
+LMU #24 is a separate draft at `518caf0669d4cece8100ca3ad829acfad1084e26`.
+This implementation does not edit its cohort, PostgreSQL, portable application,
+EF archive or workflow files. The coordinator owns any competitive-ledger links.
+
+## 3. Concrete file map
+
+| File | Work |
+| --- | --- |
+| New `tests/qualification/composed-document/hosts/configure-authoring.ts` | Bounded draft/check/preview interaction, diagnostics, exact revision/token identity and session-only raw source/intent preservation. |
+| `tests/qualification/composed-document/hosts/generation-owner.ts` | At most four Configure bindings; immutable config captured by the actual known Format factory and candidate closure. |
+| `tests/qualification/composed-document/hosts/runtime-host.ts` | Wire Configure to the catalogue, compatibility, preview and apply; no second publication path. |
+| New `tests/qualification/composed-document/hosts/configure-cases.ts` | Shared meaningful Node/Chromium cases with independent useful-output and custody assertions. |
+| `tests/qualification/composed-document/hosts/host-cases.ts` | Register cases in the existing campaign. |
+| `tests/module/composed-e2e.test.ts` | Extend independent exact scenario census. |
+| `tests/qualification/composed-document/README.md` | Copyable journey, limits and accurately scoped evidence. |
+| This packet | Invariants, review passes, actual commands/results and outstanding evidence. |
+
+Split a small parsing/types helper in the same Host directory only if actual
+maintainability gates require it. The installer already discovers the complete
+Host inventory and checks combined strict Node/browser compiler coverage. No
+new runner or source-check exemption is needed.
+
+## 4. Finite state and input limits
+
+The interaction owns one current draft, one current checked result and one
+current preview. It is not an operation journal. Original update handles and
+failures remain owned by LMU and the caller.
+
+| Selected TEST limit | Value and behavior |
+| --- | --- |
+| Raw JSON source | At most 4,096 UTF-8 bytes. |
+| Intent | At most 1,024 UTF-8 bytes. |
+| Each prefix | At most 128 UTF-8 bytes; empty strings are valid. |
+| Configure bindings | At most four successful new checks per Host session. |
+| Recheck | Same unchanged draft returns the same checked identity without another binding. |
+| Edits | Every accepted edit advances a monotonic revision, including A -> B -> A, and invalidates checked/preview state. |
+| Invalid input | Bounded malformed/unsupported JSON and its intent remain available. Over-limit edits are refused without retaining unbounded input or replacing the preceding bounded draft. |
+| Exhaustion | Refuse before evaluation/acquisition; no history reset, altered-payload attempt reuse or automatic renewal. |
+
+Each successfully checked new revision receives a fresh immutable generation ID.
+Reverting to an earlier configuration is not replay of its earlier attempt.
+Canonical values may be equal while authored revision/generation are distinct.
+No candidate or original failure is rewritten.
+
+Preservation is session-only: update, refusal and preparation failure cannot
+discard current source/intent. Host restart, disk/browser crash recovery, sync,
+automatic migration and AI rebase are outside this increment.
+
+## 5. Required invariants
+
+1. Raw source/intent are detached immutable strings. Checked config is a separate
+   normalized immutable value. Apply never reparses current editable source or
+   closes over a mutable caller object.
+2. Actual factory and closure capture the checked config and measured code.
+   The public Format contract stays at revision 1; GM remains composition owner.
+3. Draft revision is monotonic. A -> B -> A cannot revive prior check/preview.
+4. Only the current checked identity can request preview. After awaited existing
+   Host preview completes, recheck draft revision and checked identity. A late
+   old result cannot become actionable or overwrite newer interaction state.
+5. Apply requires the exact current author preview and draft/check identity, then
+   delegates to existing `applyPreview`. Reuse `impactBasis`, not another ledger.
+6. Compatibility follows existing current schema/contract decisions. Do not add a
+   historical schema epoch: schema/1 -> schema/2 -> schema/1 is judged by current
+   compatibility and the existing canonical basis rules.
+7. Check and impact preview construct no generation, acquire no native resources
+   and cause no document write/publication. Submitted code is never evaluated.
+8. Refusal/failure preserves bounded draft and intent. Original handles/outcomes
+   remain observable and immutable; manual repair creates an explicit new candidate.
+9. Held work under configured A uses A's captured config while B serves fresh
+   work. Native retention/release and late-effect policy remain with existing owners.
+10. Host close retains normal runtime cutoff and cleanup debt. No alternate
+    invocation/update owner or framework/product/isolation promise is introduced.
+
+## 6. Acceptance cases
+
+Seven shared native cases; expected useful strings are handwritten independently
+of the implementation. Group related assertions under the invariant they witness.
+
+| Case | Required observable result |
+| --- | --- |
+| Invalid draft -> repair -> useful | Retain exact bounded invalid source/intent with diagnostics and no evaluation/acquisition. Repair, check, preview and apply; actual Export/Summary emits authored output. |
+| Immutable input and canonical identity | Later mutation of input object cannot change stored strings/config. Configurations sharing a GM plan have distinct closures and independently expected content. |
+| Monotonic edit invalidation | Check/preview A, edit B then A. Old identities refuse before acquisition; fresh check receives a new generation. |
+| Async preview completion | Begin genuine preview, edit/recheck before awaited completion. Old completion cannot become actionable or erase newer state. |
+| Preparation failure -> repair | Existing failure leaves A useful and source/intent intact; repaired candidate becomes useful; original failed handle/result stays unchanged. |
+| Held configured work | Hold configured work, apply another config, observe useful successor, then release old work and observe its original traces and actual retention/release under unchanged effect policy. |
+| Finite catalogue/current compatibility | Unchanged recheck uses no slot; four bindings fit and next new check refuses before execution. Current incompatible schema refuses through existing port; restored supported schema is not rejected by an invented epoch. |
+
+Existing head/basis, grants, borrowed-owner census, cross-domain, forged impact,
+cleanup debt and native-resource controls remain in the same campaign. Do not
+duplicate their complete matrices. Add a narrow rejecting control only if review
+finds a new invariant lacks a meaningful independent oracle.
+
+## 7. Three review passes
+
+1. **Scope/architecture, before source.** Independent critique selected Configure
+   only and the invariants above. Coordinator reviews this packet before edits.
+2. **Implementation/failure paths.** Independent review checks mutable aliases,
+   A/B/A revival, late results, budget allocation, source loss, generation/attempt
+   identity and accidental new authority. Fix material findings before completion.
+3. **Evidence/final diff.** Review useful native outputs, original failures and
+   cleanup, exact inputs and unaffected gates. Distinguish local Node, unavailable
+   local Chromium, hosted browser and product status. Correct claims to facts.
+
+## 8. Validation and delivery
+
+Pinned profile: Node 24.22.3, pnpm 11.25.0, TypeScript 7.0.2. Existing GM cohort,
+Foundation/Stack profiles and eight packed archives remain unchanged.
+
+From the repository root:
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts --engine-strict --strict-peer-dependencies
+pnpm run check:fast
+QUALIFICATION_SOURCE_SHA="$(git rev-parse HEAD)" node --test --test-name-pattern='native Node' tests/module/composed-e2e.test.ts
+```
+
+Verify Node's nested-test selection behavior before using the targeted result.
+If necessary, use the existing emitted Node consumer entry and retain exact
+commands/inputs. Never add a skip or weaken the complete campaign for this host.
+
+Complete qualification in the existing native CI environment:
+
+```sh
+pnpm exec playwright install chromium --only-shell
+QUALIFICATION_SOURCE_SHA="$(git rev-parse HEAD)" node --test tests/module/composed-e2e.test.ts
+pnpm run check
+```
+
+The coordinator observed HTTP 403 downloading pinned Chromium locally. Retain
+that environmental limitation; do not use an unpinned substitute or report
+Chromium success without execution. Existing CI owns full browser/PG/Electron
+prerequisites and resulting-source evidence.
+
+The implementer makes no commits/pushes. The coordinator owns authenticated
+connector publication, exact-head review/CI and merge. No Git identity or broad
+capability substitutes for current owner authorization and successful checks.
+
+## 9. Execution record
+
+- Packet recorded before source implementation.
+- Scope critique accepted with section 5 corrections.
+- Implementation: pending.
+- Local Node/quality evidence: pending.
+- Hosted Chromium/full repository evidence: pending.
+- Product adoption, durable draft storage and arbitrary-code authoring are
+  outside this selected increment.
