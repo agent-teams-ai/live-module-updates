@@ -14,7 +14,8 @@ impact preview -> existing LMU apply -> manual repair after refusal or failure.
 Already-running independent Node and Chromium Hosts must produce the authored
 format through the real Document/Format/Export/Summary closure.
 
-Configuration is exactly version 1 with `titlePrefix` and `bodyPrefix` strings.
+The exact JSON shape is `{ "version": 1, "titlePrefix": string, "bodyPrefix": string }`;
+additional fields and other value types are refused.
 The known Format implementation appends the decimal revision to the title prefix
 and preserves document text after the body prefix. The author supplies JSON
 source and a separate intent string. Raw source, canonical behavioral config,
@@ -79,7 +80,7 @@ failures remain owned by LMU and the caller.
 | Intent | At most 1,024 UTF-8 bytes. |
 | Each prefix | At most 128 UTF-8 bytes; empty strings are valid. |
 | Configure bindings | At most four successful new checks per Host session. |
-| Recheck | Same unchanged draft returns the same checked identity without another binding. |
+| Recheck | Same unchanged draft returns the same checked identity without another binding while its current compatibility base remains supported. |
 | Edits | Every accepted edit advances a monotonic revision, including A -> B -> A, and invalidates checked/preview state. |
 | Invalid input | Bounded malformed/unsupported JSON and its intent remain available. Over-limit edits are refused without retaining unbounded input or replacing the preceding bounded draft. |
 | Exhaustion | Refuse before evaluation/acquisition; no history reset, altered-payload attempt reuse or automatic renewal. |
@@ -88,6 +89,14 @@ Each successfully checked new revision receives a fresh immutable generation ID.
 Reverting to an earlier configuration is not replay of its earlier attempt.
 Canonical values may be equal while authored revision/generation are distinct.
 No candidate or original failure is rewritten.
+
+Two bases remain distinct. Draft/check provenance identifies the measured
+implementation and supported current schema value. Operational preview freshness
+belongs to existing `impactBasis` (canonical authority and runtime census).
+Unchanged recheck consults current compatibility; observed incompatibility
+invalidates check/preview and preserves draft. Changed head/grant/work census
+requires a fresh existing preview, not another check ledger. An unobserved
+schema excursion back to the supported value is not claimed detectable.
 
 Preservation is session-only: update, refusal and preparation failure cannot
 discard current source/intent. Host restart, disk/browser crash recovery, sync,
@@ -110,7 +119,9 @@ automatic migration and AI rebase are outside this increment.
    historical schema epoch: schema/1 -> schema/2 -> schema/1 is judged by current
    compatibility and the existing canonical basis rules.
 7. Check and impact preview construct no generation, acquire no native resources
-   and cause no document write/publication. Submitted code is never evaluated.
+   and cause no document write/publication. A bounded illustrative sample uses
+   the same known pure formatter and immutable config without GM construction.
+   Submitted code is never evaluated.
 8. Refusal/failure preserves bounded draft and intent. Original handles/outcomes
    remain observable and immutable; manual repair creates an explicit new candidate.
 9. Held work under configured A uses A's captured config while B serves fresh
@@ -159,12 +170,14 @@ From the repository root:
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts --engine-strict --strict-peer-dependencies
 pnpm run check:fast
-QUALIFICATION_SOURCE_SHA="$(git rev-parse HEAD)" node --test --test-name-pattern='native Node' tests/module/composed-e2e.test.ts
+QUALIFICATION_SOURCE_SHA=local-working-tree-configure-reference node --test --test-skip-pattern='native Chromium' tests/module/composed-e2e.test.ts
 ```
 
-Verify Node's nested-test selection behavior before using the targeted result.
-If necessary, use the existing emitted Node consumer entry and retain exact
-commands/inputs. Never add a skip or weaken the complete campaign for this host.
+This CLI selection executes the actual parent and Node subtest. It excludes the
+Chromium subtest; the native reporter's two passes and zero reported skips do not
+mean that Chromium ran. No committed test skip or altered complete campaign was
+added. A working-tree result uses this explicit source label plus measured file
+hashes; it must not be attributed to the baseline commit or a newer remote head.
 
 Complete qualification in the existing native CI environment:
 
@@ -186,9 +199,31 @@ capability substitutes for current owner authorization and successful checks.
 ## 9. Execution record
 
 - Packet recorded before source implementation.
-- Scope critique accepted with section 5 corrections.
-- Implementation: pending.
-- Local Node/quality evidence: pending.
+- Source/ownership, trust, draft/schema ABA and independent plan critiques passed
+  within this scope. Root approved implementation after the base clarification.
+- Root source/UX review corrections implemented: field-specific diagnostics and
+  remediation; one frozen measured artifact input snapshot; exact accepted UTF-8
+  boundaries; and the copyable example stops on a refused edit before checking.
+- Independent implementation review: no blockers within the selected scope.
+  Confirmed actual immutable factory capture, stale/ABA guards, useful outputs,
+  original failure preservation and a held formatter call after an actual await.
+- Implementation: complete for the seven selected reference cases. No public
+  source, dependencies, workflows, PostgreSQL or EF source changed.
+- Local `pnpm run check:fast`: passed. The final changed Host files also passed
+  staged strict Node/browser compilation and unchanged native typed lint.
+- Local original composed Node campaign: passed, 59 positive cases (including
+  all seven Configure cases) and all 11 unchanged independent rejecting controls;
+  eight genuine installed archives, native resources and cleanup. Its exact
+  working-tree input/source inventories are retained in `identities.json` and
+  `node.json` under `.qualification/evidence/composed-document/`.
+- Local Node report SHA-256:
+  `1e789c62aa6f1f4d332ba65dd1d6b0f0ad5c34e84f90e3859b8343036c0adfd8`.
+  Source label: `local-working-tree-configure-reference`, not a qualified commit.
+- Original failed local attempts were retained: test-helper union compile error;
+  one interrupted rerun without evidence; parser-indexing narrowing compile
+  error; and four redundant test comparisons rejected by typed lint. All actual
+  source failures were corrected without changing checks, and the final original
+  Node campaign passed. No failed run was represented as successful qualification.
 - Hosted Chromium/full repository evidence: pending.
 - Product adoption, durable draft storage and arbitrary-code authoring are
   outside this selected increment.

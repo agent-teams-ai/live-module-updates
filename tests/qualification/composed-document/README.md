@@ -21,6 +21,7 @@ separate observations; this README does not promote a pending run to success.
 | `src/features/document-runtime/composition/` | Complete descriptor union and capability map, one declaration per implementation, four single-capability Host input entries, the runtime owner and its downstream client. |
 | `src/composition/` | Actual whole-closure and runtime compositions. The coordinator remains a Host-owned instance; only invocation is published to the dependent module. |
 | `hosts/generation-owner.ts` | Trusted TEST catalogue binding each candidate identity to its actual original provider and complete composition. It uses the existing optional Resources preparation adapter. |
+| `hosts/configure-authoring.ts` and `hosts/configure-cases.ts` | Bounded session-only JSON Configure authoring, exact checked identities, illustrative samples and useful native repair/retention evidence through the existing Host. |
 | `hosts/cohort-preview.ts` and `hosts/cohort-cases.ts` | Bounded inert impact from actual GM plans, artifact/state/owner facts and complete admitted borrowers; independent reverse-dependency, whole-owner, stale-apply and native retention witnesses. |
 | `application/use-cases/consume-document-stream.ts` within the runtime feature | Scoped local consumption, captured callbacks, byte/item bounds, cancellation latch and one original finalization join. No public LMU API or new generation owner. |
 | `hosts/document-stream-source.ts` and stream cases | Actual async generators over document content, independent native probes, controlled pull/acknowledgement/finalizer barriers and handwritten stream expectations. |
@@ -115,6 +116,73 @@ really retains that owner, and that actual settlement precedes release. This
 remains trusted, finite, single-consumer local streaming, with no reconnect,
 canonical event replay, forced stop or cross-process callback promise.
 
+## Configure authoring in an already-running Host
+
+The [selected implementation packet](../../../docs/plans/configure-authoring-reference-plan-2026-12-04.md)
+adds one private TEST Configure path. An author supplies data for the existing
+trusted formatter, while the same GM-owned LMU runtime keeps serving document
+calls. This does not evaluate submitted code, choose a frontend, define a public
+authoring SDK or qualify arbitrary plugins.
+
+For an already constructed `host` from `createComposedRuntime`:
+
+```ts
+const draft = host.configure.edit({
+  source: '{ "version": 1, "titlePrefix": "Personal r", "bodyPrefix": "→ " }',
+  intent: "Use a personal title and mark the document text",
+});
+if ("status" in draft) { throw new Error((draft.field ?? "draft") + ": " + (draft.remediation ?? draft.reason)); }
+const checked = host.configure.check();
+if (checked.status !== "checked") { throw new Error(checked.reason); }
+const preview = await host.configure.preview(checked);
+if (preview.status !== "ready") { throw new Error(preview.reason); }
+// Review preview.sample, preview.impact and checked.draft before applying.
+const update = host.configure.apply(preview);
+if (update.status === "refused") { throw new Error(update.reason); }
+const original = await update.handle.completion;
+// Read original publication/adoption/cleanup facts and invoke the real document.
+```
+
+The exact JSON fields are `version: 1`, `titlePrefix: string` and
+`bodyPrefix: string`; other fields/types are refused. The illustrative sample
+uses revision 0 and the literal text `Preview text` through the same known pure
+formatter as the actual candidate. It does not construct a GM generation or
+acquire native resources. Real Export/Summary calls use actual document data and
+the normal current receiver policy.
+
+Raw JSON and intent stay separate from normalized immutable config. The Host
+records measured implementation provenance; candidate closure identity includes
+the exact config even when two configurations have the same GM plan. Editing a
+draft advances a monotonic revision, so A -> B -> A does not revive old checks.
+An asynchronous preview only becomes actionable for its still-current check.
+Apply consumes that exact review and delegates to the existing `applyPreview`;
+the returned original LMU handle remains with the caller.
+
+An unchanged recheck reuses its checked identity while current schema
+compatibility remains supported. Observed incompatibility invalidates check and
+preview, preserving source/intent for repair. Changes to head, grants or admitted
+work use the existing impact revalidation and may require a new preview. Current
+schema equality is the promise; there is no historical schema-change epoch.
+
+The selected limits are 4,096 UTF-8 bytes of source, 1,024 bytes of intent, 128
+bytes per prefix, and four new Configure bindings per Host session. Empty
+prefixes are valid. An unchanged recheck consumes no extra slot; failed parsing
+does not allocate one. A new checked edit, including a return to earlier text,
+gets a new generation identity. Exhaustion refuses without resetting original
+LMU history. Over-limit edits preserve the preceding bounded draft.
+
+`host.configure.inspect()` exposes the current draft/check/preview. Bounded
+invalid source and intent survive check failure, failed preparation and live
+updates. Repair is an explicit edit followed by a new check/review/apply; original
+failure handles are not rewritten. Storage is session-only: this is not restart
+durability, migration, synchronization or AI rebase.
+
+Seven shared Node/Chromium scenarios cover useful non-canned configuration,
+mutable input detachment, equal-plan distinct behavior, draft ABA, late previews,
+existing owner freshness, one original apply, failure/repair, held original
+config and finite limits. Their actual local/hosted execution status belongs to
+the packet; source presence is not browser or product admission.
+
 ## Inert impact and current apply
 
 The selected [C.1 ownership decision](../../../docs/decisions/0003-composed-runtime-ownership.md#bounded-impact-preview-in-the-existing-host)
@@ -175,7 +243,7 @@ integrations.
 
 ## Evidence and limits
 
-The campaign contains 52 positive scenarios covering useful A/B/external-provider behavior, complete
+The campaign contains 59 positive scenarios covering useful A/B/external-provider behavior, complete
 held closures, retained nested work, final edit/grant/schema guards, exact factory
 identity despite equal plans, missing and incompatible dependencies, initial and
 candidate preparation failures, original lost acknowledgement recovery, external
