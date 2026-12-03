@@ -1,8 +1,9 @@
 # Configure authoring reference — implementation packet, 2026-12-04
 
-Status: selected bounded TEST implementation after independent scope critique.
+Status: implemented and qualified for the selected trusted TEST profile; exact
+source-bound hosted evidence is recorded below.
 Baseline: live-module-updates main `aabc9a80b46d20a68f62ef093b0b0716f688854e`.
-This packet precedes source implementation. Local source checks, executed Node
+The initial packet preceded source implementation. Local source checks, executed Node
 qualification, hosted Chromium qualification, accepted source and product
 admission are separate observations.
 
@@ -224,6 +225,39 @@ capability substitutes for current owner authorization and successful checks.
   error; and four redundant test comparisons rejected by typed lint. All actual
   source failures were corrected without changing checks, and the final original
   Node campaign passed. No failed run was represented as successful qualification.
-- Hosted Chromium/full repository evidence: pending.
+- Hosted original full repository qualification: passed for source
+  `099c16cfc744ca3847001832da55cd4ab1ce1ea7`; see the immutable evidence checkpoint
+  below. The independent final UX review on that published head also found no
+  blockers and verified the refused-edit correction and accurate sample/storage
+  claims.
 - Product adoption, durable draft storage and arbitrary-code authoring are
   outside this selected increment.
+
+### Hosted evidence checkpoint
+
+The original [native-library run 47229628312, attempt 1](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47229628312)
+passed `pnpm check` on source
+[`099c16cfc744ca3847001832da55cd4ab1ce1ea7`](https://github.com/agent-teams-ai/live-module-updates/commit/099c16cfc744ca3847001832da55cd4ab1ce1ea7).
+Both composed reports were downloaded and inspected, including their exact
+source, complete case census, useful Configure results and shared installed
+input inventory. Each target passed 59 positive scenarios and all 11 existing
+independent controls; all seven new Configure cases actually ran in each Host.
+
+| Evidence | Observed identity/result |
+| --- | --- |
+| Real Chromium | Playwright 1.65.1, revision 1255, actual browser 159.0.8154.6; no browser substitute. |
+| Installed input inventory, both Hosts | `3e1e0e67415ac4a68901a904ce438811014529c3989c8e3bb966608e32194090`; eight measured archives. |
+| Node report SHA-256 | `f49d2760603b3a872ae88d904a4ff392534e75bc0a64769cfa50ffa7158d5dc4` |
+| Chromium report SHA-256 | `06149999fddf3a3a9668f2412e9573778906f02d02d969ddc0cfb8143ea526b8` |
+| Native artifact | `native-library-evidence`, ID `15785252718`; downloaded ZIP SHA-256 `bc4a041d61ad21d44e1b6468f92e321c442ee8b99697b37ff107460a60a6112c` matched GitHub's digest. |
+| Separate packed qualification | [Run 47229628427, attempt 1](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47229628427) passed. |
+| Repository admission configuration | [Run 47229629084, attempt 1](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47229629084) passed its bounded inert configuration check; this is not managed acceptance or product admission. |
+
+The full gate also retained the existing PostgreSQL-authority and native Desktop
+qualification. This does not turn Configure's Node/Chromium evidence into a new
+Desktop editor, durable customization or arbitrary-code execution claim.
+[Delivery PR #32](https://github.com/agent-teams-ai/live-module-updates/pull/32)
+records final-head review/checks and resulting-main verification. Subsequent
+documentation commits must pass the unchanged original workflows before merge;
+this checkpoint remains evidence for the named source rather than an assertion
+about an untested successor.

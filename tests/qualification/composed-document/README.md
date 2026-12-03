@@ -133,7 +133,7 @@ const draft = host.configure.edit({
 });
 if ("status" in draft) { throw new Error((draft.field ?? "draft") + ": " + (draft.remediation ?? draft.reason)); }
 const checked = host.configure.check();
-if (checked.status !== "checked") { throw new Error(checked.reason); }
+if (checked.status !== "checked") { throw new Error((checked.field ?? "draft") + ": " + (checked.remediation ?? checked.reason)); }
 const preview = await host.configure.preview(checked);
 if (preview.status !== "ready") { throw new Error(preview.reason); }
 // Review preview.sample, preview.impact and checked.draft before applying.
