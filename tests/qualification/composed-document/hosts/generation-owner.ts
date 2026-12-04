@@ -6,6 +6,7 @@ import { authorFormatProvider } from "./author-format.js";
 import { requireFact, type ArtifactInputs, type FormatObservation, type NativeEnvironment } from "./environment.js";
 import { createDocumentStreams } from "./document-stream-source.js";
 import type { PlanOccurrence } from "./cohort-preview.js";
+import { createConfiguredFormat, type ConfigureValue } from "./configure-authoring.js";
 
 interface FactoryBinding {
   readonly candidate: CandidateDescription;
@@ -17,7 +18,7 @@ function sameCandidate(left: CandidateDescription, right: CandidateDescription):
     && left.contract.id === right.contract.id && left.contract.revision === right.contract.revision;
 }
 
-function catalog(artifacts: ArtifactInputs, samePlan: boolean): readonly FactoryBinding[] {
+function catalog(artifacts: ArtifactInputs, samePlan: boolean): FactoryBinding[] {
   const members = [
     ["A", "plain", plainFormatProvider], ["B", "marked", markedFormatProvider], ["C", "author", authorFormatProvider],
     ...Array.from({ length: 34 }, (_, index) => ["R" + String(index), "plain", plainFormatProvider] as const),
@@ -35,6 +36,7 @@ function catalog(artifacts: ArtifactInputs, samePlan: boolean): readonly Factory
 /** The catalog binds actual imported factories; no prepared-plan cache or second resolver exists. */
 export function createGenerationOwner(environment: NativeEnvironment, artifacts: ArtifactInputs, samePlan = false) {
   const bindings = catalog(artifacts, samePlan);
+  let configured = 0;
   const streams = createDocumentStreams(environment);
   const traces: FormatObservation[] = [];
   const plans = new Map<string, string>();
@@ -102,6 +104,17 @@ export function createGenerationOwner(environment: NativeEnvironment, artifacts:
   }
   return {
     compatibility, preparation, streams,
+    registerConfigure: (input: ConfigureValue): CandidateDescription | undefined => {
+      if (configured >= 4) { return undefined; }
+      const config = Object.freeze({ version: input.version, titlePrefix: input.titlePrefix, bodyPrefix: input.bodyPrefix });
+      const candidate: CandidateDescription = Object.freeze({ generationId: "CONFIG" + String(++configured),
+        closureId: JSON.stringify([artifacts.coreArchive, artifacts.adapterArchive, artifacts.referenceArchive,
+          artifacts.authorSource, artifacts.hostSource, "configured", config]),
+        contract: Object.freeze({ id: "reference/document-operation", revision: "1" }), profile: "cooperative-operation-v1" });
+      bindings.push({ candidate, provider: { implementationId: "fixture/format/configured", create: () => createConfiguredFormat(config) } });
+      return candidate;
+    },
+    configuredBindings: () => configured,
     candidate: (generation: string): CandidateDescription => {
       const binding = bindings.find(value => value.candidate.generationId === generation);
       requireFact(binding !== undefined, "c.catalog-generation"); return binding.candidate;

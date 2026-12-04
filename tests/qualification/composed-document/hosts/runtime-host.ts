@@ -9,6 +9,7 @@ import { Invocation, prepareRuntime, runtimeComposition, type DocumentCommand, t
 import { createGenerationOwner } from "./generation-owner.js";
 import { requireFact, type ArtifactInputs, type NativeEnvironment } from "./environment.js";
 import { previewCohort, scopedModule, type BorrowedCensus, type CohortImpact, type ImpactResult, type PlanOccurrence } from "./cohort-preview.js";
+import { createConfigureAuthoring } from "./configure-authoring.js";
 
 export interface RuntimeOptions {
   readonly artifacts: ArtifactInputs;
@@ -74,7 +75,8 @@ function composition(failDependent: boolean) {
 /** An inert Host owns its parent before any construction or acquisition can fail. */
 export function createComposedRuntime(environment: NativeEnvironment, options: RuntimeOptions) {
   const parent = createScope({ name: "composed-document-host" });
-  const generations = createGenerationOwner(environment, options.artifacts, options.samePlan);
+  const artifacts = Object.freeze({ ...options.artifacts });
+  const generations = createGenerationOwner(environment, artifacts, options.samePlan);
   let document: DocumentInvocation | undefined;
   let runtime: UpdateRuntime<readonly [DocumentCommand], DocumentReply> | undefined;
   let recovery: DocumentRuntimeRecovery | undefined;
@@ -183,8 +185,15 @@ export function createComposedRuntime(environment: NativeEnvironment, options: R
     if (started.status !== "refused") { attempts.push(started.handle); }
     return started;
   }
+  const configure = createConfigureAuthoring({
+    origin: { implementation: JSON.stringify(artifacts), contract: "fixture/format", revision: 1 },
+    schema: () => environment.authority.schemaVersion(),
+    compatible: candidate => runtime === undefined || runtime.inspect().closed ? { status: "refused", reason: "configure-host-not-open" }
+      : generations.compatibility.check({ candidate: candidate ?? generations.candidate("A"), current: environment.authority.read() }),
+    register: generations.registerConfigure, preview, apply: applyPreview,
+  });
   return {
-    environment, generations, abortInvocation: abortInvocation.promise, preview, applyPreview,
+    environment, generations, configure, abortInvocation: abortInvocation.promise, preview, applyPreview,
     construct: () => { construction ??= construct(); return construction; },
     get runtime() { requireFact(runtime !== undefined, "c.runtime-root-not-published"); return runtime; },
     get document() { requireFact(document !== undefined, "c.invocation-root-not-published"); return document; },
