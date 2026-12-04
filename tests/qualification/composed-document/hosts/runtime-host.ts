@@ -142,6 +142,10 @@ export function createComposedRuntime(environment: NativeEnvironment, options: R
       || snapshot.attempts.some(value => value.holds.includes("authority") || value.holds.includes("publication"))) {
       return { status: "refused", reason: "unsettled-current-owner" };
     }
+    if (generation !== authority.head.generationId
+      && (generation === "A" || snapshot.attempts.some(value => value.candidate.generationId === generation))) {
+      return { status: "refused", reason: "generation-reused" };
+    }
     const occurrence = authority.domainId + "/active";
     const current = generations.admitted(authority.head.generationId, occurrence, "active");
     const retained = snapshot.generations.filter(value => value.retained && value.generationId !== authority.head.generationId)

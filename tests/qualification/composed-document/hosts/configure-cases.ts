@@ -122,6 +122,55 @@ const late: LiveCase = { name: "configure-late-preview-cannot-revive", run: asyn
   return { rejectedOldRevision: old.draft.revision, acceptedRevision: fresh.draft.revision, originalAttempt: handle.attemptId };
 } };
 
+const used: LiveCase = { name: "configure-used-generation-needs-fresh-edit", run: async host => {
+  await baseline(host); refusal(await host.preview("A"), "no-material-change");
+  const draft = edit(host, source("Original r", "mine "), "Keep the same formatting after another update");
+  const first = checked(host); const original = await activate(host, first);
+  const completion = await original.completion; const originalCompletion = JSON.stringify(completion);
+  await summary(host, first.candidate.generationId, "Original r0\nmine seed");
+  refusal(await host.configure.preview(first), "no-material-change");
+  requireFact((await host.start("B").completion).publication.status === "committed", "c.configure-intervening-update");
+  await summary(host, "B", "[Document r0]\n> seed");
+  const acquired = host.environment.acquired().join(); const publications = host.environment.authority.publicationCalls();
+  requireFact(host.configure.check() === first, "c.configure-recheck-keeps-original-candidate");
+  const reused = await host.configure.preview(first);
+  requireFact(reused.status === "refused", "c.configure-used-preview-refused/observed-" + reused.status);
+  refusal(reused, "generation-reused", "source");
+  refusal(await host.preview("A"), "generation-reused");
+  requireFact(host.environment.acquired().join() === acquired && host.environment.authority.publicationCalls() === publications
+    && host.configure.inspect().draft === draft && host.configure.inspect().checked === first
+    && host.generations.configuredBindings() === 1, "c.configure-used-refusal-inert-retains-draft");
+  const replay = host.runtime.startUpdate({ attemptId: original.attemptId, candidate: first.candidate });
+  requireFact(replay.status === "replayed" && replay.handle === original, "c.configure-original-core-replay");
+  await replay.handle.reconcile();
+  requireFact(host.environment.authority.publicationCalls() === publications, "c.configure-replay-is-not-new-publication");
+  await summary(host, "B", "[Document r0]\n> seed");
+
+  const restored = edit(host, draft.source, draft.intent); const fresh = checked(host);
+  requireFact(restored.revision === draft.revision + 1 && restored.source === draft.source && restored.intent === draft.intent
+    && fresh.candidate.generationId !== first.candidate.generationId, "c.configure-explicit-same-source-fresh-generation");
+  const replacement = await activate(host, fresh);
+  await summary(host, fresh.candidate.generationId, "Original r0\nmine seed");
+  requireFact(replacement !== original && host.environment.authority.publicationCalls() === publications + 1,
+    "c.configure-explicit-edit-actually-published");
+
+  edit(host, source("Racing r", "next "), draft.intent); const racing = checked(host);
+  const preview = await reviewed(host, racing); const beforeRace = host.environment.authority.publicationCalls();
+  host.generations.holdPreparation(racing.candidate.generationId, "configure-consumed-preview");
+  const competing = host.start(racing.candidate.generationId); await host.environment.entered("configure-consumed-preview");
+  refusal(await host.preview(first.candidate.generationId), "unsettled-current-owner");
+  const stale = host.configure.apply(preview); refusal(stale, "stale-preview");
+  requireFact(host.runtime.inspect().attempts.filter(value => value.candidate.generationId === racing.candidate.generationId).length === 1
+    && host.environment.authority.publicationCalls() === beforeRace, "c.configure-consumed-preview-no-second-operation");
+  host.environment.resume("configure-consumed-preview");
+  requireFact((await competing.completion).publication.status === "committed", "c.configure-competing-original-completes");
+  await summary(host, racing.candidate.generationId, "Racing r0\nnext seed");
+  requireFact(await original.completion === completion && JSON.stringify(completion) === originalCompletion,
+    "c.configure-original-completion-not-rewritten");
+  return { originalAttempt: original.attemptId, originalCompletion: completion, reused, replay: replay.status,
+    freshGeneration: fresh.candidate.generationId, stale, deliveries: host.environment.deliveries() };
+} };
+
 const failed: LiveCase = { name: "configure-original-failure-and-manual-repair", run: async host => {
   await baseline(host); const draft = edit(host, source("Failed r", "failed "), "Keep intent after preparation failure");
   const broken = checked(host); host.generations.failPreparation(broken.candidate.generationId);
@@ -131,6 +180,11 @@ const failed: LiveCase = { name: "configure-original-failure-and-manual-repair",
   const originalFailure = JSON.stringify(failure);
   await summary(host, "A", "Document r0\nseed");
   requireFact(!await host.environment.probeAlive(broken.candidate.generationId), "c.configure-failed-native-release");
+  const acquired = host.environment.acquired().join(); const publications = host.environment.authority.publicationCalls();
+  refusal(await host.configure.preview(broken), "generation-reused", "source");
+  requireFact(host.environment.acquired().join() === acquired && host.environment.authority.publicationCalls() === publications
+    && host.configure.inspect().draft === draft && host.configure.inspect().checked === broken,
+    "c.configure-failed-generation-stays-used-after-cleanup");
   edit(host, source("Repaired r", "fixed "), draft.intent); const repaired = checked(host); await activate(host, repaired);
   await summary(host, repaired.candidate.generationId, "Repaired r0\nfixed seed");
   requireFact(await original.completion === failure && JSON.stringify(failure) === originalFailure
@@ -187,4 +241,4 @@ const limits: LiveCase = { name: "configure-finite-bindings-current-schema", run
   return { bindings: host.generations.configuredBindings(), currentDraft: current, sourceBytes: 4096, intentBytes: 1024, prefixBytes: 128 };
 } };
 
-export const configureCases: readonly LiveCase[] = [repair, immutable, edits, late, failed, held, limits];
+export const configureCases: readonly LiveCase[] = [repair, immutable, edits, late, used, failed, held, limits];

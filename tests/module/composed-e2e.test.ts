@@ -26,7 +26,7 @@ const expectedCases = [
   "finite-session-history", "independent-domains",
   "preview-plan-facts", "preview-same-plan", "preview-current-census",
   "configure-invalid-repair-useful", "configure-immutable-config-equal-plan", "configure-monotonic-edit-and-owner-preview",
-  "configure-late-preview-cannot-revive", "configure-original-failure-and-manual-repair",
+  "configure-late-preview-cannot-revive", "configure-used-generation-needs-fresh-edit", "configure-original-failure-and-manual-repair",
   "configure-held-original-config", "configure-finite-bindings-current-schema",
   "stream-document", "stream-unicode-document", "stream-backpressure-update", "stream-cancel-before-producer",
   "stream-ignored-cancel-held-pull", "stream-cancel-held-delivery", "stream-cancel-before-next-pull",

@@ -123,7 +123,11 @@ export function createConfigureAuthoring(ports: ConfigurePorts) {
     const impact = await ports.preview(input.candidate.generationId);
     if (requested !== previewRevision || input !== checked || input.draft !== draft) { return refused("stale-configure-preview"); }
     const changed = current(input.candidate); if (changed !== undefined) { return changed; }
-    if (impact.status === "refused") { return impact; }
+    if (impact.status === "refused") {
+      return impact.reason === "generation-reused" ? refused(impact.reason, { field: "source",
+        remediation: "Edit the retained source and intent, then check and preview a fresh candidate before applying. The same text is allowed." })
+        : impact;
+    }
     const format = createConfiguredFormat(input.config);
     const sample = Object.freeze({ revision: 0 as const, text: "Preview text" as const,
       title: format.title(0), body: format.body("Preview text") });
