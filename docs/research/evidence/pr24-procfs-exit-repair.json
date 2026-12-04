@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original hosted failure and narrowly reviewed procfs observation correction. This run does not qualify the full PostgreSQL/Desktop/G campaign.",
+  "provider": {
+    "repository": "agent-teams-ai/live-module-updates",
+    "source": "cf165f4e9292522585ef27f68d4ad7c92303755c",
+    "sourceTree": "7c39e779f836c9d299b7c55fe5b59bef7545c2f2",
+    "runId": 46267477361,
+    "runAttempt": 1,
+    "event": "pull_request",
+    "runUrl": "https://github.com/agent-teams-ai/live-module-updates/actions/runs/46267477361",
+    "jobId": 141360601404,
+    "jobUrl": "https://github.com/agent-teams-ai/live-module-updates/actions/runs/46267477361/job/141360601404",
+    "status": "completed",
+    "conclusion": "failure",
+    "startedAt": "2026-11-29T13:26:38Z",
+    "completedAt": "2026-11-29T13:28:34Z"
+  },
+  "counts": {
+    "tests": 129,
+    "pass": 128,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "failure": {
+    "test": "installed LMU with PostgreSQL authority, signed lifecycle and native Desktop management",
+    "errno": -3,
+    "code": "ESRCH",
+    "syscall": "read",
+    "procFile": "/proc/<successor.native.pid>/status",
+    "location": "scenario-support.ts processState -> installed-lifecycle-cases.ts processLoss",
+    "originalLogExcerpt": "2026-11-29T13:28:31.4055114Z ✖ failing tests:\n2026-11-29T13:28:31.4055214Z \n2026-11-29T13:28:31.4055379Z test at tests/module/postgres-authority-e2e.test.ts:140:7\n2026-11-29T13:28:31.4055862Z ✖ installed LMU with PostgreSQL authority, signed lifecycle and native Desktop management (27126.063991ms)\n2026-11-29T13:28:31.4056163Z   Error: ESRCH: no such process, read\n2026-11-29T13:28:31.4056418Z       at async readFileHandle (node:internal/fs/promises:1261:24)\n2026-11-29T13:28:31.4056918Z       at async processState (file:///home/runner/work/live-module-updates/live-module-updates/tests/qualification/postgres-authority/scenario-support.ts:254:18)\n2026-11-29T13:28:31.4057574Z       at async eventually (file:///home/runner/work/live-module-updates/live-module-updates/tests/qualification/postgres-authority/scenario-support.ts:231:13)\n2026-11-29T13:28:31.4058624Z       at async processLoss (file:///home/runner/work/live-module-updates/live-module-updates/tests/qualification/postgres-authority/installed-lifecycle-cases.ts:367:3)\n2026-11-29T13:28:31.4059438Z       at async runInstalledCases (file:///home/runner/work/live-module-updates/live-module-updates/tests/qualification/postgres-authority/installed-lifecycle-cases.ts:482:85)\n2026-11-29T13:28:31.4060222Z       at async TestContext.<anonymous> (file:///home/runner/work/live-module-updates/live-module-updates/tests/module/postgres-authority-e2e.test.ts:207:27)\n2026-11-29T13:28:31.4060725Z       at async Test.run (node:internal/test_runner/test:1409:7)\n2026-11-29T13:28:31.4061193Z       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n2026-11-29T13:28:31.4061800Z       at async file:///home/runner/work/live-module-updates/live-module-updates/tests/module/postgres-authority-e2e.test.ts:140:1 {\n2026-11-29T13:28:31.4062411Z     errno: -3,\n2026-11-29T13:28:31.4062609Z     code: 'ESRCH',\n2026-11-29T13:28:31.4062826Z     syscall: 'read'\n2026-11-29T13:28:31.4063007Z   }\n"
+  },
+  "scopedPasses": [
+    "2026-11-29T13:27:39.1514608Z ✔ Foundation enforces the ordinary runtime, optional testing and external package boundaries (4470.013412ms)",
+    "2026-11-29T13:28:00.1766416Z ✔ the public authority contract cases qualify the actual native Map owner (11.081826ms)",
+    "2026-11-29T13:28:11.8008495Z   ✔ native Chromium loads the same archives and rejects all eleven controls (14796.16409ms)",
+    "2026-11-29T13:28:11.8260700Z ✔ one installed composed module closure qualifies in Node and Chromium (35160.455527ms)",
+    "2026-11-29T13:28:11.8706258Z ℹ Actual signed EF archive join: 15 native cases and two intended loader rejections passed on v24.22.3; no producer admission claim issued by this fixture",
+    "2026-11-29T13:28:11.8708003Z   ✔ native Node rejects all six named defects (1590.884883ms)",
+    "2026-11-29T13:28:11.8708445Z   ✔ native Chromium uses independent Storage and DOM owners (3377.287101ms)"
+  ],
+  "artifact": {
+    "id": 15312369690,
+    "name": "native-library-evidence",
+    "bytes": 1204018,
+    "providerDigest": "sha256:23d229c7b00df0936866443c5942dd43c79379b8e2f16d4af6b1a306fd1f819b",
+    "createdAt": "2026-11-29T13:28:32Z",
+    "expiresAt": "2027-02-27T13:26:35Z",
+    "workflowRun": {
+      "id": 46267477361,
+      "repository_id": 1469193941,
+      "head_repository_id": 1469193941,
+      "head_branch": "feat/trusted-process-cohort",
+      "head_sha": "cf165f4e9292522585ef27f68d4ad7c92303755c"
+    },
+    "downloadToolSucceeded": true,
+    "independentZipByteDigestVerified": false,
+    "independentZipCrcVerified": false,
+    "extractedFileVerification": false,
+    "reason": "Executor environment unavailable; reusable archive transfer reference obtained through GitHub connector, but archive bytes were not independently inspected."
+  },
+  "diagnosis": {
+    "kind": "Procfs observation race after opening an exiting process status file",
+    "reason": "Linux documents ESRCH for operations on open procfs descriptors whose task has exited. The existing helper only classified ENOENT as absence; a successful open followed by ESRCH at read therefore aborted a case that was waiting for that original successor to exit.",
+    "primarySources": [
+      {
+        "url": "https://www.kernel.org/doc/html/v6.11/filesystems/proc.html",
+        "section": "1.1 Process-Specific Subdirectories",
+        "finding": "Open descriptors to dead processes generally fail with ESRCH and do not act on a reused PID."
+      },
+      {
+        "url": "https://github.com/torvalds/linux/blob/master/fs/proc/base.c",
+        "symbol": "proc_single_show",
+        "finding": "get_pid_task returning no task produces -ESRCH before proc_show."
+      }
+    ]
+  },
+  "correction": {
+    "path": "tests/qualification/postgres-authority/scenario-support.ts",
+    "baseSource": "cf165f4e9292522585ef27f68d4ad7c92303755c",
+    "baseBlob": "1c2f53fe8e6c0a72f720e0e2912e183e5d0e261c",
+    "candidateBlob": "d6046d1db508feb82f7f29331356bfbbd58f65ea",
+    "before": "  catch (cause) { if (cause instanceof Error && \"code\" in cause && cause.code === \"ENOENT\") { return \"gone\"; } throw cause; }",
+    "after": "  catch (cause) {\n    // A task may exit after procfs opens its status file; read then reports ESRCH.\n    // Native ownership still settles through each original captured exit/cleanup join.\n    if (cause instanceof Error && \"code\" in cause && (cause.code === \"ENOENT\" || cause.code === \"ESRCH\")) { return \"gone\"; }\n    throw cause;\n  }",
+    "change": "Recognize ENOENT or ESRCH only as absent procfs observation; rethrow every other cause.",
+    "preservation": "Original native ownership remains authoritative. The failing processLoss caller still awaits the same successor.native.exited, requires code 1 and null signal, verifies the bootstrap-retained-acquisition stderr marker, and preserves canonical receipts/acquisition custody.",
+    "review": "Independent source/caller review approved exact candidate blob: all source outside processState unchanged; original native close/owner/cohort/PostgreSQL joins retained. Unknown, permission and parse errors still throw.",
+    "localExecution": "not performed: executor environment unavailable",
+    "hostedValidation": "requires a new original workflow on the correction commit; this failed run is retained unchanged"
+  },
+  "jobSteps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-11-29T13:26:39Z",
+      "completed_at": "2026-11-29T13:26:40Z"
+    },
+    {
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-11-29T13:26:40Z",
+      "completed_at": "2026-11-29T13:26:43Z"
+    },
+    {
+      "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-11-29T13:26:43Z",
+      "completed_at": "2026-11-29T13:26:46Z"
+    },
+    {
+      "name": "Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-11-29T13:26:46Z",
+      "completed_at": "2026-11-29T13:26:49Z"
+    },
+    {
+      "name": "Install the exact development graph",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-11-29T13:26:49Z",
+      "completed_at": "2026-11-29T13:26:52Z"
+    },
+    {
+      "name": "Read the qualified producer's native tool installer",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-11-29T13:26:52Z",
+      "completed_at": "2026-11-29T13:26:53Z"
+    },
+    {
+      "name": "Install the exact verified artifact tools",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-11-29T13:26:53Z",
+      "completed_at": "2026-11-29T13:26:55Z"
+    },
+    {
+      "name": "Install the pinned native browser",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-11-29T13:26:55Z",
+      "completed_at": "2026-11-29T13:27:14Z"
+    },
+    {
+      "name": "Install the exact stable native PostgreSQL qualification tools",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-11-29T13:27:14Z",
+      "completed_at": "2026-11-29T13:27:20Z"
+    },
+    {
+      "name": "Install and verify the selected native Electron distribution",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10,
+      "started_at": "2026-11-29T13:27:20Z",
+      "completed_at": "2026-11-29T13:27:25Z"
+    },
+    {
+      "name": "Start the private native display",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11,
+      "started_at": "2026-11-29T13:27:25Z",
+      "completed_at": "2026-11-29T13:27:25Z"
+    },
+    {
+      "name": "Execute every native library gate",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 12,
+      "started_at": "2026-11-29T13:27:25Z",
+      "completed_at": "2026-11-29T13:28:31Z"
+    },
+    {
+      "name": "Stop the original native display and retain its journal",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13,
+      "started_at": "2026-11-29T13:28:31Z",
+      "completed_at": "2026-11-29T13:28:31Z"
+    },
+    {
+      "name": "Retain actual qualification evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 14,
+      "started_at": "2026-11-29T13:28:31Z",
+      "completed_at": "2026-11-29T13:28:32Z"
+    },
+    {
+      "name": "Post Read the qualified producer's native tool installer",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 25,
+      "started_at": "2026-11-29T13:28:32Z",
+      "completed_at": "2026-11-29T13:28:32Z"
+    },
+    {
+      "name": "Post Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 26,
+      "started_at": "2026-11-29T13:28:32Z",
+      "completed_at": "2026-11-29T13:28:32Z"
+    },
+    {
+      "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 27,
+      "started_at": "2026-11-29T13:28:32Z",
+      "completed_at": "2026-11-29T13:28:32Z"
+    },
+    {
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 28,
+      "started_at": "2026-11-29T13:28:32Z",
+      "completed_at": "2026-11-29T13:28:32Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 29,
+      "started_at": "2026-11-29T13:28:32Z",
+      "completed_at": "2026-11-29T13:28:32Z"
+    }
+  ]
+}

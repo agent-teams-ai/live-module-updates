@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "status": "APPROVED",
+  "baseCommit": "cf165f4e9292522585ef27f68d4ad7c92303755c",
+  "files": [
+    {
+      "path": "tests/qualification/postgres-authority/scenario-support.ts",
+      "originalBlob": "1c2f53fe8e6c0a72f720e0e2912e183e5d0e261c",
+      "candidateBlob": "d6046d1db508feb82f7f29331356bfbbd58f65ea",
+      "author": "cohort_native_e2e",
+      "reviewers": [
+        "recover_scope",
+        "root"
+      ],
+      "change": "Only the processState catch maps exact ENOENT or ESRCH to gone; all other errors rethrow."
+    },
+    {
+      "path": "tests/qualification/postgres-authority/process-fixture.ts",
+      "originalBlob": "33eb1691d3850115b350aab47f1084801d673ba5",
+      "candidateBlob": "89e885af3aace0865b787ceafcc1d11a4e57509a",
+      "author": "root",
+      "reviewer": "recover_scope",
+      "change": "Only the per-entry status read in childrenByParent additionally skips ESRCH. All bytes outside that catch are unchanged."
+    }
+  ],
+  "preserved": [
+    "The global absent() helper remains ENOENT-only.",
+    "The optional children-file fallback condition and both live parent identity/start-time checks remain unchanged.",
+    "Status parsing, Pid/PPid validation and all permission/unknown-error refusals remain unchanged.",
+    "A process absence observation does not replace original captured ChildProcess exit/capture/close, resource disposition or SQL outcome joins.",
+    "All production source, native authority behavior, mutation controls and workflow gates remain unchanged."
+  ],
+  "primarySources": [
+    "https://docs.kernel.org/filesystems/proc.html#process-specific-subdirectories",
+    "https://github.com/torvalds/linux/blob/master/fs/proc/base.c"
+  ],
+  "validationReceipt": "pr24-procfs-native-validation.json",
+  "fullHostedQualification": "Required on the new source; original cf165f4 run remains 128/129 with the PostgreSQL campaign incomplete.",
+  "remainingFindings": []
+}

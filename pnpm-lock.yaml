@@ -18,8 +18,8 @@ importers:
         specifier: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz
         version: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz
       '@extension-foundation/node-artifact':
-        specifier: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/f966e204c61e8f4474073449d879501769fc835e/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-node-artifact-0.0.0.tgz
-        version: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/f966e204c61e8f4474073449d879501769fc835e/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-node-artifact-0.0.0.tgz
+        specifier: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/aa2cf77ca3cebbf9f26ca0f9930d4008eed357a0/tests/module/fixtures/ef/a57167cd5ec067ad8f7c6379ba15937ef25fe698/extension-foundation-node-artifact-0.0.0.tgz
+        version: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/aa2cf77ca3cebbf9f26ca0f9930d4008eed357a0/tests/module/fixtures/ef/a57167cd5ec067ad8f7c6379ba15937ef25fe698/extension-foundation-node-artifact-0.0.0.tgz
       '@get-modular/assembly':
         specifier: 0.8.0
         version: 0.8.0
@@ -132,8 +132,8 @@ packages:
     resolution: {integrity: sha512-eBkOdLYWdxTHLUZVq+dIgXuhffnD8maMQkx+U/xX6D12Vv+4lpKyULt+PnedwnZgg39T5ZUyB0wsJ23DOtlX9g==, tarball: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz}
     version: 0.0.0
 
-  '@extension-foundation/node-artifact@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/f966e204c61e8f4474073449d879501769fc835e/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-node-artifact-0.0.0.tgz':
-    resolution: {integrity: sha512-H1Jdm4oT3+8MOn4wZWrLTaasskZc34qgSNO+OOWKQmWq5co7WPY5gS4pr+zqpAELqZ2GOidrLdC1eea4mZpyuA==, tarball: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/f966e204c61e8f4474073449d879501769fc835e/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-node-artifact-0.0.0.tgz}
+  '@extension-foundation/node-artifact@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/aa2cf77ca3cebbf9f26ca0f9930d4008eed357a0/tests/module/fixtures/ef/a57167cd5ec067ad8f7c6379ba15937ef25fe698/extension-foundation-node-artifact-0.0.0.tgz':
+    resolution: {integrity: sha512-xtxyslaiqDp7GmItakG8sphxQmOfpqigGc24C9jJqJvoJXIf5nX+uLE6OsU2s6wIdUwNAKhWKmxb2C23On0jCQ==, tarball: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/aa2cf77ca3cebbf9f26ca0f9930d4008eed357a0/tests/module/fixtures/ef/a57167cd5ec067ad8f7c6379ba15937ef25fe698/extension-foundation-node-artifact-0.0.0.tgz}
     version: 0.0.0
 
   '@get-modular/assembly@0.8.0':
@@ -1518,7 +1518,7 @@ snapshots:
 
   '@extension-foundation/core@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz': {}
 
-  '@extension-foundation/node-artifact@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/f966e204c61e8f4474073449d879501769fc835e/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-node-artifact-0.0.0.tgz':
+  '@extension-foundation/node-artifact@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/aa2cf77ca3cebbf9f26ca0f9930d4008eed357a0/tests/module/fixtures/ef/a57167cd5ec067ad8f7c6379ba15937ef25fe698/extension-foundation-node-artifact-0.0.0.tgz':
     dependencies:
       es-module-lexer: 3.0.5
 

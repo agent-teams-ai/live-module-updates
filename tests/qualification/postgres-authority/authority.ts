@@ -4,9 +4,9 @@ import type { AuthoritySnapshot, PublicationRequest, PublicationResult, ReceiptL
 import type { ArtifactDescription } from "./artifact-generation.ts";
 import { sql, sqlSync, startSql, type PgConnection } from "./infrastructure.ts";
 import { parseAcquisition, parseAcquisitionResult, parseCleanup, parseDescription, parseInstalledState, parseInstallOutcome,
-  parseManagement, parseManagementReceipt, parseManagementResult, parsePublicationInstallation,
+  parseManagement, parseManagementReceipt, parseManagementResult, parseNativeBinding, parsePublicationInstallation,
   type AcquisitionCleanup, type AcquisitionResult, type AcquisitionSelection, type InstalledProfile, type InstalledState,
-  type InstallOutcome, type ManagementLookup, type ManagementRequest, type ManagementResult, type PublicationInstallation } from "./installed-contract.ts";
+  type InstallOutcome, type ManagementLookup, type ManagementRequest, type ManagementResult, type NativeBinding, type PublicationInstallation } from "./installed-contract.ts";
 import { identifier, parseReceipt, parseRequest, parseState, record, string, transaction, type BarrierPhase, type Emit, type MutationKind, type NativeBarrier, type State } from "./protocol.ts";
 import { managementSnapshotSql, parseCanonicalManagement, type CanonicalManagement } from "./management.ts";
 
@@ -15,7 +15,10 @@ type NativePayload = PublicationRequest | ManagementRequest
   | { readonly operation: "finalize"; readonly request: ManagementRequest; readonly acquisitionId: string; readonly outcome: InstallOutcome }
   | { readonly operation: "acquire"; readonly selection: AcquisitionSelection }
   | { readonly operation: "ready"; readonly acquisitionId: string; readonly description: ArtifactDescription }
-  | { readonly operation: "cleanup"; readonly acquisitionId: string; readonly cleanup: AcquisitionCleanup };
+  | { readonly operation: "bind-native"; readonly acquisitionId: string; readonly binding: NativeBinding }
+  | { readonly operation: "cleanup"; readonly acquisitionId: string; readonly cleanup: AcquisitionCleanup }
+  | { readonly operation: "recover-native"; readonly acquisitionId: string; readonly priorEpoch: string;
+    readonly binding: NativeBinding; readonly cleanup: AcquisitionCleanup };
 interface Flight { readonly kind: MutationKind; readonly payload?: NativePayload; readonly reconciliation?: true; uncertain: boolean; commitConfirmed: boolean }
 interface Pause { readonly entered: () => void; readonly released: Promise<void> }
 
@@ -234,10 +237,32 @@ export class PostgresAuthority implements UpdateAuthority {
       "test_lmu_authority.cleanup_acquisition(:'domain', :'epoch'::bigint, :'request'::jsonb->>'acquisitionId', :'request'::jsonb->'cleanup')", { operation: "cleanup", acquisitionId: identifier(acquisitionId), cleanup })); }
     catch { return { status: "unknown" }; }
   }
-  async #acquisitionWitness(payload: Extract<NativePayload, { readonly operation: "acquire" | "ready" | "cleanup" }>): Promise<boolean> {
-    const selector = payload.operation === "acquire" ? "acquisition_id=:'request'::jsonb#>>'{selection,acquisitionId}' AND selection=:'request'::jsonb->'selection'"
-      : "acquisition_id=:'request'::jsonb->>'acquisitionId' AND " + (payload.operation === "ready"
-        ? "description=:'request'::jsonb->'description'" : "(original_cleanup=:'request'::jsonb->'cleanup' OR current_cleanup=:'request'::jsonb->'cleanup')");
+  async bindNativeAcquisition(acquisitionId: string, input: NativeBinding): Promise<AcquisitionResult> {
+    const binding = parseNativeBinding(input);
+    try { return parseAcquisitionResult(await this.#mutation("control",
+      "test_lmu_authority.bind_native_acquisition(:'domain', :'epoch'::bigint, :'request'::jsonb->>'acquisitionId', :'request'::jsonb->'binding')",
+      { operation: "bind-native", acquisitionId: identifier(acquisitionId), binding })); }
+    catch { return { status: "unknown" }; }
+  }
+  async recoverNativeCleanup(priorEpoch: string, acquisitionId: string, input: NativeBinding, result: AcquisitionCleanup): Promise<AcquisitionResult> {
+    assert.match(priorEpoch, /^[1-9]\d*$/u);
+    const binding = parseNativeBinding(input); const cleanup = parseCleanup(result);
+    try { return parseAcquisitionResult(await this.#mutation("control",
+      "test_lmu_authority.recover_native_cleanup(:'domain', :'epoch'::bigint, (:'request'::jsonb->>'priorEpoch')::bigint, :'request'::jsonb->>'acquisitionId', :'request'::jsonb->'binding', :'request'::jsonb->'cleanup')",
+      { operation: "recover-native", priorEpoch, acquisitionId: identifier(acquisitionId), binding, cleanup })); }
+    catch { return { status: "unknown" }; }
+  }
+  async #acquisitionWitness(payload: Extract<NativePayload, { readonly operation: "acquire" | "ready" | "cleanup" | "bind-native" | "recover-native" }>): Promise<boolean> {
+    let selector: string;
+    if (payload.operation === "acquire") {
+      selector = "acquisition_id=:'request'::jsonb#>>'{selection,acquisitionId}' AND selection=:'request'::jsonb->'selection'";
+    } else {
+      const meaning = payload.operation === "ready" ? "description=:'request'::jsonb->'description'"
+        : payload.operation === "bind-native" ? "native_binding=:'request'::jsonb->'binding'"
+        : "(original_cleanup=:'request'::jsonb->'cleanup' OR current_cleanup=:'request'::jsonb->'cleanup')"
+          + (payload.operation === "recover-native" ? " AND owner_epoch::text=:'request'::jsonb->>'priorEpoch' AND native_binding=:'request'::jsonb->'binding'" : "");
+      selector = "acquisition_id=:'request'::jsonb->>'acquisitionId' AND " + meaning;
+    }
     const value = await sql(this.#connection, "SELECT EXISTS(SELECT 1 FROM test_lmu_authority.acquisitions WHERE domain_id=:'domain' AND " + selector + ");",
       { domain: this.#domain, request: JSON.stringify(payload) });
     assert.ok(value === "t" || value === "f"); return value === "t";

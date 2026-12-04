@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "status": "NARROW_NATIVE_VALIDATED_FULL_HOSTED_PENDING",
+  "scope": "Linux procfs status disappearance during native observation",
+  "repository": "agent-teams-ai/live-module-updates",
+  "baseSource": "cf165f4e9292522585ef27f68d4ad7c92303755c",
+  "source": [
+    {
+      "path": "tests/qualification/postgres-authority/scenario-support.ts",
+      "gitBlob": "d6046d1db508feb82f7f29331356bfbbd58f65ea",
+      "sha256": "b173aa8b14e5c55442687d13f495d87dbfb8c4c4ca64720bf15c65f68ac5b7b3",
+      "change": "processState treats ENOENT and ESRCH from reading the captured PID's status as gone; other errors still propagate."
+    },
+    {
+      "path": "tests/qualification/postgres-authority/process-fixture.ts",
+      "gitBlob": "89e885af3aace0865b787ceafcc1d11a4e57509a",
+      "sha256": "b5d73dce291338d4d8e68880b75940ab5e517dee65419fc79fc285cafccea55e",
+      "change": "The PPid census skips only sampled status entries that disappeared with ENOENT or ESRCH. Parent identity checks and the ENOENT-only optional-children-file fallback remain unchanged."
+    }
+  ],
+  "nativeKernelDiscriminator": {
+    "status": "passed",
+    "exitCode": 0,
+    "procedure": [
+      "Spawn one actual Node child and retain its original ChildProcess handle and close promise.",
+      "Await its readiness byte, then open /proc/<captured pid>/status while it is live.",
+      "Read and verify that the opened status identifies this same PID in a live R/S state.",
+      "Terminate through that original ChildProcess.kill('SIGTERM') and await its original close.",
+      "Read the already-held status descriptor, requiring ESRCH.",
+      "Read the same status path afresh, requiring ENOENT; close the held descriptor in finally."
+    ],
+    "actual": {
+      "node": "v24.22.3",
+      "platform": "linux",
+      "pid": 13,
+      "originalChild": true,
+      "liveState": "S (sleeping)",
+      "originalClose": {
+        "exitCode": null,
+        "signal": "SIGTERM"
+      },
+      "heldDescriptorError": "ESRCH",
+      "freshPathError": "ENOENT"
+    },
+    "noMocks": true,
+    "signalTarget": "original captured ChildProcess only; no process discovery or PID-based termination"
+  },
+  "existingNativeTests": {
+    "command": "node --test tests/module/postgres-process-fixture.test.ts",
+    "status": "passed",
+    "exitCode": 0,
+    "tests": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "stdout": "✔ actual Node PID retains flock while paused, releases on death, and excludes descriptor inheritance (731.223718ms)\n✔ native child census retains the actual child when procfs omits the optional children file (300.938363ms)\nℹ actual live-parent PPid fallback observed: optional children file absent\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1283.181805\n",
+    "actualLiveParentPPidFallbackObserved": true
+  },
+  "typecheck": {
+    "command": "GOMAXPROCS=1 node_modules/.bin/tsc --project tsconfig.tests.json",
+    "compiler": "7.0.2",
+    "status": "passed",
+    "exitCode": 0,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "skipLibCheck": false
+  },
+  "stockTypedLint": {
+    "command": "GOMAXPROCS=1 OXLINT_TSGOLINT_PATH=\"$PWD/node_modules/.bin/tsgolint\" node_modules/.bin/oxlint --config .oxlintrc.json --format json --threads 1 --no-ignore --disable-nested-config tests/qualification/postgres-authority/scenario-support.ts tests/qualification/postgres-authority/process-fixture.ts",
+    "linter": "1.83.0",
+    "typedBackend": "7.0.2001",
+    "status": "passed",
+    "exitCode": 0,
+    "actual": {
+      "diagnostics": [],
+      "number_of_files": 2,
+      "number_of_rules": 200,
+      "threads_count": 1,
+      "start_time": 1.018836522
+    }
+  },
+  "sourceReview": {
+    "independent": "approved",
+    "exactSourceBlobsRecheckedAfterTests": true,
+    "diffCheck": "passed",
+    "scope": "Only the two reviewed files differ from the base source.",
+    "preserved": "Original native child handles, termination and capture/close joins, charged-debt rules, before/after parent identity, unknown/permission error propagation, existing test oracles, CI and quality gates."
+  },
+  "validationLimit": "These are the requested focused native checks, strict TypeScript and unchanged stock typed lint. Full G/EF/library qualification was not rerun locally; the next hosted run must qualify the exact committed source.",
+  "publication": {
+    "gitRefsChangedByThisAgent": false,
+    "sourceEditsByThisAgent": false
+  }
+}

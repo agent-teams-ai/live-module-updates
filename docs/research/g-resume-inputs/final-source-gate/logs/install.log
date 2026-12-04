@@ -1,0 +1,39 @@
+✓ Lockfile passes supply-chain policies (verified 8m ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +149
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 149, reused 0, downloaded 0, added 0
+Progress: resolved 149, reused 0, downloaded 1, added 0
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /tmp/.pnpm-store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 149, reused 0, downloaded 20, added 20
+Progress: resolved 149, reused 0, downloaded 35, added 34
+Progress: resolved 149, reused 0, downloaded 49, added 47
+Progress: resolved 149, reused 0, downloaded 63, added 63
+Progress: resolved 149, reused 0, downloaded 107, added 107
+Progress: resolved 149, reused 0, downloaded 146, added 146
+Progress: resolved 149, reused 0, downloaded 147, added 147
+Progress: resolved 149, reused 0, downloaded 148, added 147
+Progress: resolved 149, reused 0, downloaded 149, added 149, done
+
+devDependencies:
++ @agent-teams/engineering-foundation 4.0.3
++ @agent-teams/feature-module-standard 0.4.4
++ @extension-foundation/core 0.0.0
++ @extension-foundation/node-artifact 0.0.0
++ @get-modular/assembly 0.8.0
++ @get-modular/conformance 0.5.2
++ @get-modular/core 0.8.0
++ @get-modular/resources 0.2.2
++ @types/node 24.19.1
++ electron 45.5.0
++ oxlint 1.83.0
++ oxlint-tsgolint 7.0.2001
++ playwright 1.65.1
++ stack-toolchain 0.4.0
++ typescript 7.0.2
++ yaml 2.9.0
+
+Done in 16.9s using pnpm v11.25.0

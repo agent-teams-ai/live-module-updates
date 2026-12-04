@@ -4,7 +4,7 @@ workspace:
   manifest: pnpm-workspace.yaml
 rootPackage: true
 packageRoots: []
-governedRoots: [src, scripts, tests/features, tests/module, tests/qualification/postgres-authority, tests/qualification/desktop-document, tests/qualification/desktop-guest]
+governedRoots: [src, scripts, tests/features, tests/module, tests/qualification/postgres-authority, tests/qualification/desktop-document, tests/qualification/composed-document/src/features/document-runtime/application/ports/document-stream, tests/qualification/composed-document/src/features/document-runtime/application/use-cases, tests/qualification/desktop-guest]
 boundaries:
   - id: update-application
     roots: [src/features/update-operation/application]
@@ -106,7 +106,34 @@ boundaries:
       runtimeReferences: []
   - id: postgres-authority-reference
     dependencyMode: development
-    roots: [tests/qualification/postgres-authority]
+    roots:
+      - tests/qualification/postgres-authority/artifact-generation.ts
+      - tests/qualification/postgres-authority/artifact-loader.ts
+      - tests/qualification/postgres-authority/authority.ts
+      - tests/qualification/postgres-authority/cohort-child.ts
+      - tests/qualification/postgres-authority/cohort-owner-check.ts
+      - tests/qualification/postgres-authority/cohort-owner-probe.ts
+      - tests/qualification/postgres-authority/cohort-owner.ts
+      - tests/qualification/postgres-authority/cohort-proxy.ts
+      - tests/qualification/postgres-authority/cohort-scenarios.ts
+      - tests/qualification/postgres-authority/cohort-wire.ts
+      - tests/qualification/postgres-authority/exclusive-ingress.ts
+      - tests/qualification/postgres-authority/host.ts
+      - tests/qualification/postgres-authority/infrastructure.ts
+      - tests/qualification/postgres-authority/installed-contract.ts
+      - tests/qualification/postgres-authority/installed-lifecycle-cases.ts
+      - tests/qualification/postgres-authority/installed-owner.ts
+      - tests/qualification/postgres-authority/laws.ts
+      - tests/qualification/postgres-authority/management-cases.ts
+      - tests/qualification/postgres-authority/management-ingress.ts
+      - tests/qualification/postgres-authority/management-wire.ts
+      - tests/qualification/postgres-authority/management.ts
+      - tests/qualification/postgres-authority/process-fixture.ts
+      - tests/qualification/postgres-authority/process-probe.ts
+      - tests/qualification/postgres-authority/protocol.ts
+      - tests/qualification/postgres-authority/renewal-scenarios.ts
+      - tests/qualification/postgres-authority/scenario-support.ts
+      - tests/qualification/postgres-authority/scenarios.ts
     entrypoints:
       - tests/qualification/postgres-authority/infrastructure.ts
       - tests/qualification/postgres-authority/process-fixture.ts
@@ -120,10 +147,45 @@ boundaries:
       - tests/qualification/postgres-authority/management.ts
       - tests/qualification/postgres-authority/management-wire.ts
       - tests/qualification/postgres-authority/protocol.ts
+      - tests/qualification/postgres-authority/cohort-owner.ts
+      - tests/qualification/postgres-authority/cohort-scenarios.ts
+      - tests/qualification/postgres-authority/cohort-proxy.ts
+      - tests/qualification/postgres-authority/cohort-wire.ts
     allow:
-      boundaries: [module-public, module-testing]
+      boundaries: [module-public, module-testing, document-stream-reference, postgres-cohort-evaluation, postgres-cohort-content]
       packages: ["@extension-foundation/core", "@extension-foundation/node-artifact", "@get-modular/resources"]
-      builtins: ["node:assert/strict", "node:child_process", "node:crypto", "node:fs", "node:fs/promises", "node:net", "node:os", "node:path", "node:readline", "node:timers/promises", "node:url", "node:util"]
+      builtins: ["node:assert/strict", "node:child_process", "node:crypto", "node:fs", "node:fs/promises", "node:net", "node:os", "node:path", "node:readline", "node:stream", "node:timers/promises", "node:url", "node:util"]
+      runtimeReferences: []
+  - id: postgres-cohort-evaluation
+    dependencyMode: development
+    roots: [tests/qualification/postgres-authority/cohort-generation.ts]
+    entrypoints: [tests/qualification/postgres-authority/cohort-generation.ts]
+    allow:
+      boundaries: [postgres-cohort-content]
+      packages: ["@extension-foundation/core", "@get-modular/resources"]
+      builtins: ["node:assert/strict", "node:crypto", "node:fs", "node:util"]
+      runtimeReferences: [dynamic]
+  - id: postgres-cohort-content
+    dependencyMode: development
+    roots: [tests/qualification/postgres-authority/cohort-content.ts]
+    entrypoints: [tests/qualification/postgres-authority/cohort-content.ts]
+    allow:
+      boundaries: []
+      packages: ["@extension-foundation/node-artifact"]
+      builtins: []
+      runtimeReferences: []
+  - id: document-stream-reference
+    dependencyMode: development
+    roots:
+      - tests/qualification/composed-document/src/features/document-runtime/application/ports/document-stream/contract.ts
+      - tests/qualification/composed-document/src/features/document-runtime/application/use-cases/consume-document-stream.ts
+    entrypoints:
+      - tests/qualification/composed-document/src/features/document-runtime/application/ports/document-stream/contract.ts
+      - tests/qualification/composed-document/src/features/document-runtime/application/use-cases/consume-document-stream.ts
+    allow:
+      boundaries: []
+      packages: []
+      builtins: []
       runtimeReferences: []
   - id: desktop-document-reference
     dependencyMode: development

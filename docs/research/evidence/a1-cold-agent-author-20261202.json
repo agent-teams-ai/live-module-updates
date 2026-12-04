@@ -1,0 +1,1082 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-agent-ordinary-author-path",
+  "capturedAt": "2026-12-02T00:32:37.921521+00:00",
+  "source": {
+    "checkout": "/workspace/scratch/6138846b1f3a/cold-author-20261202/reference",
+    "sha": "75a59d33d496b3214e759c78a90d795680d9f2d2",
+    "tree": "d9bba2d75b8ea8b4407d64805c2c9440ba6772d8",
+    "gitStatusPorcelain": "",
+    "readmeSha256": "16b06e90282b4f5129917ff2faebbbfcad52957ace89f70a7cfd54f29c9d3e1e",
+    "fixtureToolLockSha256": "55775425c561910ab52cae530b4679f85c4e85a9af929249ef5bae191c4e46d9"
+  },
+  "boundary": {
+    "trustedStaticNode": true,
+    "ordinaryHeadlessFunction": true,
+    "independentlyDeclaredGmDependentModule": false,
+    "humanUsabilityStudy": false,
+    "publicSpiAdmission": false,
+    "acceptedEfAdoption": false,
+    "priorAuthorImplementationsRead": false,
+    "newRuntimeDependencies": false,
+    "newRunnerOrSdk": false,
+    "sourceModifications": false,
+    "browserCoverageForNewFunction": false,
+    "warmCache": true,
+    "cacheDetails": "Separate frozen fixture install reused 50 packages, downloaded zero; maintained M5 created fresh exact-source archives; ordinary consumer npm install was offline. Earlier mistaken shared node_modules use is recorded as an environment incident and was restored."
+  },
+  "toolchain": {
+    "node": "v24.22.3",
+    "pnpm": "11.25.0",
+    "npm": "11.19.1",
+    "compilerVersion": "Version 7.0.2",
+    "compilerPath": "/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.bin/tsc",
+    "compilerPackageSha256": "3722b30210616a13a3213ded11575ba6b2dbab10c32a5ef67afca8513e27017e",
+    "initializedFoundationCompiler": "7.0.2",
+    "foundationCompilerEvidence": "logs/10-isolated-check.log"
+  },
+  "packages": [
+    {
+      "name": "@fixture/portable-document",
+      "version": "0.0.0",
+      "archive": "/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/.qualification/evidence/fixture-portable-document-0.0.0.tgz",
+      "sha256": "9e3e1de436d1717126ecd7176ae9d8dbf84914874cd2a1e5d16c41031d20fe62",
+      "integrity": "sha512-6oJcfccM3ewRAcTij/B7kxSlde07df5pMOWQmmVEk6zb1KJGdHIZajSYz4yB0+h+7GNDXc8+p0UjPHOTvuLo7w==",
+      "installedDirectory": "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document",
+      "installedRegularFiles": 23,
+      "installedBytesMatchArchive": true,
+      "lockIntegrityMatchesArchive": true,
+      "manifestSha256": "009983a1cf81bd04180ed0ad73ed9c4b0785b96d2e6b32ed575768aa7a8e9b2d",
+      "entrySha256": "e2699a9ed434a7ec48241e1722a8c1433471af6c178e28e8d12abf47d2b2a674",
+      "declarationSha256": "2d2c46d85ecabe20d5301aad4ad9d0c42f91a73efabb55945b0900169fb2d3dd"
+    },
+    {
+      "name": "@fixture/portable-document-gm",
+      "version": "0.0.0",
+      "archive": "/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/.qualification/evidence/fixture-portable-document-gm-0.0.0.tgz",
+      "sha256": "6a018ac5c6c99644ba2bbe141b25868fb885a0386fc137bacd00d51120315e5f",
+      "integrity": "sha512-YvW40rSyIM4QbPhOLSGI6JR1f8cNv0Cer8iSXSdEmHMDsORIXvxvOZV2OuAekCr6JFXcN7giBht8XvnVNgzT3Q==",
+      "installedDirectory": "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document-gm",
+      "installedRegularFiles": 33,
+      "installedBytesMatchArchive": true,
+      "lockIntegrityMatchesArchive": true,
+      "manifestSha256": "f8c116a131a31670405cbb39971e3fb0d505d7766a19c926857f762a0317e069",
+      "entrySha256": "d954f653889f581c5869db44e94b6754082ea42d217ce03c75eb882ce78a1bcc",
+      "declarationSha256": "f1a5bfd2102a63ede6d6e63d0eedff60bfe2b5b5e6e8a077a8b5ecece38b883d"
+    },
+    {
+      "name": "@get-modular/core",
+      "version": "0.8.0",
+      "archive": "/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/.qualification/evidence/get-modular-core-0.8.0.tgz",
+      "sha256": "39a20572753b73713b9af8dc52946ed14cef3554e69b489e86956b90578bf419",
+      "integrity": "sha512-c2zLxvmvSAZPtHXbURkT4LNydqVY2YGRbcoF58hc2tvNe/JzH/6cVZbpO3XEQZXJ2z4W3eBPK9vpN8U9wmXMMQ==",
+      "installedDirectory": "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/core",
+      "installedRegularFiles": 52,
+      "installedBytesMatchArchive": true,
+      "lockIntegrityMatchesArchive": true,
+      "manifestSha256": "38808ac90c588386ea00e742b17978bbf5234ab8e5af374b73a77be27c925970",
+      "entrySha256": "957b0b510435788f66a2112805aedc194f5e4619a10cac0e5bf2bd06ea1b95ef",
+      "declarationSha256": "399999340720e59b1d44cc98155edee9ac9b9cdd1ef1a33bf12811f3fe0cadfb"
+    },
+    {
+      "name": "@get-modular/assembly",
+      "version": "0.8.0",
+      "archive": "/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/.qualification/evidence/get-modular-assembly-0.8.0.tgz",
+      "sha256": "3720cacffc00385e5dbcba86423e643351dc3b971839279a77b0ace2a911a479",
+      "integrity": "sha512-UJjGxv+sXY6BzKXm+ffGAFC9gBK1CehDKQwz24LeLthUdhKT6WkZCjRPj8/Gr8XbFVx83pxdhxNtAXAdN/G5DQ==",
+      "installedDirectory": "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly",
+      "installedRegularFiles": 44,
+      "installedBytesMatchArchive": true,
+      "lockIntegrityMatchesArchive": true,
+      "manifestSha256": "c8a44e0bb7c4468a3362898ea9ade3a9070b4ad0d89620359bcb03ef847a2819",
+      "entrySha256": "6b916f2d437911b861976ffba593a1ef0db9d8d9509ef9afc21932c353ca9b6e",
+      "declarationSha256": "b9fa44f4d626b651aacbf3fed2d954103cdbdb97a76e2509179d402a675456db"
+    },
+    {
+      "name": "@get-modular/resources",
+      "version": "0.2.2",
+      "archive": "/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/.qualification/evidence/get-modular-resources-0.2.2.tgz",
+      "sha256": "1851b36614f4a7f7ff896dba25754e6b5b053db725bb58f6f68c1173c6041707",
+      "integrity": "sha512-gqBT2h3hz33hpKxuP21kqoP+JgMpAp735nWFqnNgCkkCxwtTE3rZdGzS2a5Oxlj0loo9t3R+2J0cODQ4ZX7D7w==",
+      "installedDirectory": "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/resources",
+      "installedRegularFiles": 16,
+      "installedBytesMatchArchive": true,
+      "lockIntegrityMatchesArchive": true,
+      "manifestSha256": "23e26f650af54d8eed37132ff5a3259fb17093eaf55afe01ac94102129cedb7f",
+      "entrySha256": "b7f636c0944add3e5926e0eda6c48e2847a09bf460e879fc59a45ab6b31010bb",
+      "declarationSha256": "73b2e6eb35dcdf88cb040715495b8160a96f099a03b6c096d4b25a5b37141afa"
+    }
+  ],
+  "consumerLockSha256": "1d765ee4f5063c32b17f99ea7d01719999744b67bb2bdba6296d4c4126ddbf66",
+  "consumerManifestSha256": "918b988d83b3fb05e24aed478ea1345cc2bcd4572a65be241817008d12f2e42e",
+  "consumerRuntimePackageCount": 5,
+  "authoredFiles": [
+    {
+      "path": "controls/write-authority.ts",
+      "category": "negative_compile_control",
+      "sha256": "93ff745001f44827c643944eaa0d742d2291499182fda306c8898db7d4ec3ec2",
+      "physicalLines": 3,
+      "nonblankLines": 3
+    },
+    {
+      "path": "probe.ts",
+      "category": "probe",
+      "sha256": "c6f0db6e9e4de59418b247df9afa32916f31f23b2a6b081ea8a676e5505f1c01",
+      "physicalLines": 80,
+      "nonblankLines": 78
+    },
+    {
+      "path": "src/features/word-statistics/application/ports/text-source.ts",
+      "category": "application",
+      "sha256": "be420860c744848c5a55f8e37c252d86e92d3781f120c46ed452bbdd4b26317c",
+      "physicalLines": 14,
+      "nonblankLines": 12
+    },
+    {
+      "path": "src/features/word-statistics/application/use-cases/create-word-statistics.ts",
+      "category": "application",
+      "sha256": "92ace5fabdf86f78a001a3a65decaf477792e4f5206ad5ef31e28002ff6935bc",
+      "physicalLines": 17,
+      "nonblankLines": 16
+    },
+    {
+      "path": "src/features/word-statistics/composition/word-statistics.ts",
+      "category": "entry_composition",
+      "sha256": "9f882d25b8d5fd239414424e4885942ff6673ff0e1202256090c3365e1b62085",
+      "physicalLines": 7,
+      "nonblankLines": 6
+    },
+    {
+      "path": "src/index.ts",
+      "category": "entry_composition",
+      "sha256": "7bec28d4c4f0e43ba6a5efa5725061927ecedd836f7fcda77d296f420e8bb4f9",
+      "physicalLines": 2,
+      "nonblankLines": 2
+    }
+  ],
+  "lineCounts": {
+    "application": {
+      "files": 2,
+      "physicalLines": 31,
+      "nonblankLines": 28
+    },
+    "entry_composition": {
+      "files": 2,
+      "physicalLines": 9,
+      "nonblankLines": 8
+    },
+    "negative_compile_control": {
+      "files": 1,
+      "physicalLines": 3,
+      "nonblankLines": 3
+    },
+    "probe": {
+      "files": 1,
+      "physicalLines": 80,
+      "nonblankLines": 78
+    }
+  },
+  "imports": [
+    {
+      "file": "src/features/word-statistics/composition/word-statistics.ts",
+      "import": "import type { DocumentCommands } from \"@fixture/portable-document\";"
+    },
+    {
+      "file": "src/features/word-statistics/composition/word-statistics.ts",
+      "import": "import type { WordStatisticsCommands } from \"../application/ports/text-source.js\";"
+    },
+    {
+      "file": "src/features/word-statistics/composition/word-statistics.ts",
+      "import": "import { createWordStatistics } from \"../application/use-cases/create-word-statistics.js\";"
+    },
+    {
+      "file": "src/features/word-statistics/application/use-cases/create-word-statistics.ts",
+      "import": "import type { TextSource, WordStatisticsCommands } from \"../ports/text-source.js\";"
+    }
+  ],
+  "compilerInputInventory": [
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/document/application/ports/document.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/document/application/use-cases/create-document-commands.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/document/composition/document.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/format/application/ports/format.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/format/application/use-cases/create-plain-format.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/format/application/use-cases/create-marked-format.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/format/composition/format.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/export/application/ports/export.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/export/application/use-cases/create-export-commands.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/export/composition/export.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/index.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/src/features/word-statistics/application/ports/text-source.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/src/features/word-statistics/application/use-cases/create-word-statistics.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/src/features/word-statistics/composition/word-statistics.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/src/index.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/core/dist/features/authoring/wire-types.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/core/dist/features/authoring/helpers.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/core/dist/features/authoring/diagnostic-types.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/core/dist/features/authoring/internal.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/core/dist/index.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/types.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/wiring-types.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/composition/root.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/ports.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/entry-store.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/entry.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/group-collection.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/group.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/contract.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/wiring.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/wiring-values.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/factory.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/format-failure.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/index.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/resources/dist/features/scope/types.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/resources/dist/features/scope/scope.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/resources/dist/composition/root.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/resources/dist/features/scope/errors.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/resources/dist/index.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document-gm/dist/features/document/composition/document.contracts.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document-gm/dist/features/format/composition/format.contracts.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document-gm/dist/features/export/composition/export.contracts.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document-gm/dist/features/format/composition/format.module.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document-gm/dist/features/format/composition/format.group.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document-gm/dist/composition/root.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document-gm/dist/index.d.ts",
+    "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/probe.ts"
+  ],
+  "results": {
+    "maintainedM5": {
+      "selectedTests": 1,
+      "pass": 1,
+      "fail": 0,
+      "note": "Fresh archives and maintained example only, separate from the new consumer"
+    },
+    "firstStrictAuthorCompile": {
+      "exitCode": 0,
+      "declarationsEmitted": true,
+      "unexpectedDiagnostics": []
+    },
+    "newFunctionProbe": {
+      "exitCode": 0,
+      "input": {
+        "revision": 7,
+        "text": "Hello world\nПривет 🐋"
+      },
+      "useful": {
+        "revision": 7,
+        "words": 4,
+        "codePoints": 20,
+        "codeUnits": 21
+      },
+      "wordDefinition": "nonempty whitespace-separated tokens, including standalone symbols; no linguistic segmentation claim",
+      "coherentSnapshotReadsPerMeasurement": 1,
+      "ownReadOnlyApi": [
+        "measure"
+      ],
+      "writeCallsDuringUsefulMeasurement": 0,
+      "publicationCallsDuringUsefulMeasurement": 0,
+      "whitespaceOnly": {
+        "revision": 8,
+        "words": 0,
+        "codePoints": 3,
+        "codeUnits": 3
+      },
+      "freshSnapshot": {
+        "revision": 9,
+        "words": 2,
+        "codePoints": 11,
+        "codeUnits": 11
+      },
+      "deniedEdit": {
+        "status": "rejected",
+        "reason": "denied"
+      },
+      "deniedPublication": {
+        "status": "rejected",
+        "reason": "denied"
+      },
+      "documentPreservedAfterDenials": true,
+      "readGrantRefusal": "not applicable: the public query contract has no read-grant result",
+      "missingCapability": "fixture/document/state",
+      "missingCapabilityResult": {
+        "status": "failed",
+        "code": "assembly.prepare.unresolved-binding"
+      },
+      "cleanup": {
+        "complete": true,
+        "settled": true,
+        "debts": [],
+        "testLeasesBefore": 1,
+        "testLeasesAfter": 0,
+        "kind": "actual Resources close with independently counted TEST delivery lease; no native-handle claim"
+      },
+      "missingCapabilityExactCodeAsserted": true
+    },
+    "negativeCompile": {
+      "expectedFailure": true,
+      "exitCode": 1,
+      "code": "TS2339",
+      "message": "Property 'edit' does not exist on type 'WordStatisticsCommands'."
+    },
+    "finalStrictAuthorCompile": {
+      "exitCode": 0,
+      "explicitTypeRoots": "/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/@types",
+      "log": "logs/22-final-compile-explicit-type-roots.log"
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "git",
+        "clone",
+        "--shared",
+        "--no-hardlinks",
+        "/workspace/scratch/6138846b1f3a/lmu24-proof-refresh-20261201",
+        "/workspace/scratch/6138846b1f3a/cold-author-20261202/reference"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/cold-author-20261202",
+      "started_at": "2026-12-01T23:59:45.035694+00:00",
+      "elapsed_seconds": 0.053399262000311865,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document",
+      "started_at": "2026-12-01T23:59:54.161308+00:00",
+      "elapsed_seconds": 0.005172946999664418,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "pnpm",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document",
+      "started_at": "2026-12-01T23:59:54.166663+00:00",
+      "elapsed_seconds": 0.3268585420009913,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "pnpm",
+        "exec",
+        "tsc",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document",
+      "started_at": "2026-12-01T23:59:54.493789+00:00",
+      "elapsed_seconds": 0.9785082369999145,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "pnpm",
+        "check"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document",
+      "started_at": "2026-12-01T23:59:55.472630+00:00",
+      "elapsed_seconds": 1.8917722320002213,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts",
+        "--offline"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/lmu24-proof-refresh-20261201",
+      "started_at": "2026-12-02T00:00:20.034330+00:00",
+      "elapsed_seconds": 2.037895864999882,
+      "exit_code": 1
+    },
+    {
+      "command": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/lmu24-proof-refresh-20261201",
+      "started_at": "2026-12-02T00:00:46.179218+00:00",
+      "elapsed_seconds": 7.760297189000994,
+      "exit_code": -9
+    },
+    {
+      "command": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts",
+        "--engine-strict",
+        "--strict-peer-dependencies"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document",
+      "started_at": "2026-12-02T00:01:04.660748+00:00",
+      "elapsed_seconds": 0.9171049970027525,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "pnpm",
+        "check"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document",
+      "started_at": "2026-12-02T00:01:29.616701+00:00",
+      "elapsed_seconds": 2.2327455740014557,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "pnpm",
+        "build"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document",
+      "started_at": "2026-12-02T00:01:31.849724+00:00",
+      "elapsed_seconds": 0.39626983900234336,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "pnpm",
+        "store",
+        "add",
+        "tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz",
+        "tests/module/fixtures/ef/a57167cd5ec067ad8f7c6379ba15937ef25fe698/extension-foundation-node-artifact-0.0.0.tgz"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/lmu24-proof-refresh-20261201",
+      "started_at": "2026-12-02T00:01:47.656064+00:00",
+      "elapsed_seconds": 0.4734307139988232,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^M5 ",
+        "qualification.test.ts"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document",
+      "env": {
+        "QUALIFICATION_SOURCE_SHA": "75a59d33d496b3214e759c78a90d795680d9f2d2"
+      },
+      "started_at": "2026-12-02T00:01:47.658686+00:00",
+      "elapsed_seconds": 28.72649909699976,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts",
+        "--offline",
+        "--network-concurrency=1",
+        "--child-concurrency=1"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/lmu24-proof-refresh-20261201",
+      "started_at": "2026-12-02T00:01:53.622798+00:00",
+      "elapsed_seconds": 0.6125215369975194,
+      "exit_code": -9
+    },
+    {
+      "command": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts",
+        "--offline",
+        "--network-concurrency=1",
+        "--child-concurrency=1",
+        "--reporter=ndjson"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/lmu24-proof-refresh-20261201",
+      "env": {
+        "NODE_OPTIONS": "--max-old-space-size=256"
+      },
+      "started_at": "2026-12-02T00:02:32.513885+00:00",
+      "elapsed_seconds": 2.1145425510003406,
+      "exit_code": 1
+    },
+    {
+      "command": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts",
+        "--network-concurrency=1",
+        "--child-concurrency=1",
+        "--fetch-retries=0",
+        "--fetch-timeout=15000"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/lmu24-proof-refresh-20261201",
+      "env": {
+        "NODE_OPTIONS": "--max-old-space-size=256"
+      },
+      "started_at": "2026-12-02T00:03:05.386327+00:00",
+      "elapsed_seconds": 10.406474221999815,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "npm",
+        "install",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer",
+      "started_at": "2026-12-02T00:24:51.895112+00:00",
+      "elapsed_seconds": 0.3578480850010237,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.bin/tsc",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer",
+      "started_at": "2026-12-02T00:25:29.109567+00:00",
+      "elapsed_seconds": 0.07137731199691189,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--listFiles"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer",
+      "started_at": "2026-12-02T00:25:29.181213+00:00",
+      "elapsed_seconds": 0.23053305899884435,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "node",
+        "dist/probe.js"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer",
+      "started_at": "2026-12-02T00:25:29.412075+00:00",
+      "elapsed_seconds": 0.0882265299987921,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.bin/tsc",
+        "-p",
+        "tsconfig.no-write.json"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer",
+      "started_at": "2026-12-02T00:27:29.652618+00:00",
+      "elapsed_seconds": 0.30611914499968407,
+      "exit_code": 1,
+      "expected_nonzero": true,
+      "expected_diagnostic": "TS2339",
+      "control_passed": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.bin/tsc",
+        "-p",
+        "tsconfig.json",
+        "--typeRoots",
+        "/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/@types"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer",
+      "started_at": "2026-12-02T00:32:15.047791+00:00",
+      "elapsed_seconds": 0.2631037249993824,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "node",
+        "dist/probe.js"
+      ],
+      "cwd": "/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer",
+      "started_at": "2026-12-02T00:32:15.311228+00:00",
+      "elapsed_seconds": 0.10016527900006622,
+      "exit_code": 0
+    }
+  ],
+  "firstErrors": [
+    {
+      "phase": "preflight",
+      "error": "rg: tests/qualification/portable-document/.qualification: No such file or directory (os error 2)",
+      "interpretation": "Fresh exact source checkout had no packed qualification outputs; solved using documented M5."
+    },
+    {
+      "phase": "local timing utility",
+      "error": "/bin/bash: line 1: /usr/bin/time: No such file or directory",
+      "log": "logs/01-clone.log",
+      "interpretation": "Environment tool absence, before clone; subsequent elapsed times use Python time.monotonic."
+    },
+    {
+      "phase": "environment reuse mistake",
+      "error": "pnpm exec auto-install pruned 99 root-only packages through an agent-created shared node_modules symlink",
+      "log": "logs/05-tsc.log",
+      "interpretation": "Agent error, not product authoring/API defect. Removed shared links, isolated fixture install, restored root frozen dependency graph."
+    },
+    {
+      "phase": "restore",
+      "error": "ERR_PNPM_NO_OFFLINE_TARBALL for existing exact EF archives; two later unbounded attempts received SIGKILL",
+      "logs": [
+        "logs/07-restore-source-tools.log",
+        "logs/08-restore-source-tools-network.log",
+        "logs/14-restore-source-tools-seeded.log",
+        "logs/15-restore-source-tools-after-m5.log"
+      ],
+      "interpretation": "Environment restoration only; final limited install logs/16 exit 0. Parent independently checked all root devDependencies and compiler floor."
+    }
+  ],
+  "findings": {
+    "newOrdinaryFeatureAuthoringSucceeded": true,
+    "firstBlockingPublicApiGap": null,
+    "navigationFriction": "README gives a selected M5 command for its maintained Summary feature, but no compact external ordinary-function recipe with archive paths, RunInputs capability record shape and scope.resources. Public exports/types and the shipped Resources README were enough; proposed README insertion adds that route without a new runner.",
+    "scopeLimit": "The function is connected to an already assembled Document root by its owning Host. This does not qualify a new independently declared GM module selected as the only graph root, a new source/adoption profile, native browser execution or production SPI/EF admission."
+  },
+  "notes": [
+    "Initial docs-reading time was not measured. Process elapsed times measure these actual invocations, not author usability or typical speed.",
+    "No existing author-document.ts, installed-feature-cases.ts, maintained author-entry implementation or previous reproduction implementation/report was used as source to copy.",
+    "README itself mentions the earlier LineCount reproduction; this does not imply exposure to its implementation.",
+    "All new ordinary application code and probe source is retained. No source aliases, declaration shims or private package runtime imports.",
+    "The exact-source M5 and fixture source checks are pre-existing owner checks; they do not confer source-profile admission on the new external module."
+  ],
+  "reviewTightening": {
+    "requestedBy": "independent root review",
+    "change": "Added an explicit assertion for assembly.prepare.unresolved-binding after checking missing-state preparation failure. Clarified scope.resources and explicit external Node typeRoots in the README recipe.",
+    "originalProbeSourceSha256": "9b2e4626f82c74d6ee7626e40c9b4896e78e53f0df70998d17b1a2c565ad1f82",
+    "finalProbeSourceSha256": "c6f0db6e9e4de59418b247df9afa32916f31f23b2a6b081ea8a676e5505f1c01",
+    "finalProbeJavaScriptSha256": "380671a519daac7e652d4dec1a6ed452c84cc11f2ca13d681766ee48c098e85a",
+    "originalLogsRetained": [
+      "logs/19-author-compile.log",
+      "logs/20-author-probe.log",
+      "logs/21-reject-write-authority.log"
+    ],
+    "originalReceipt": "snapshots/receipt-before-exact-error-assertion.json",
+    "finalCompileLog": "logs/22-final-compile-explicit-type-roots.log",
+    "finalProbeLog": "logs/23-final-exact-refusal-probe.log",
+    "finalCompileExitCode": 0,
+    "finalProbeExitCode": 0,
+    "recipeCompilerCommandVerified": true
+  },
+  "compilerInputInventoryNote": "Paths captured from the first strict compile with --listFiles; the final compile uses the same authored paths, with one tightened assertion in probe.ts and explicit --typeRoots.",
+  "emittedOutputs": [
+    {
+      "path": "dist/probe.d.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/probe.js",
+      "sha256": "380671a519daac7e652d4dec1a6ed452c84cc11f2ca13d681766ee48c098e85a"
+    },
+    {
+      "path": "dist/src/features/word-statistics/application/ports/text-source.d.ts",
+      "sha256": "364695527212a0d839161ac351896cc6d51e6c574e40e0c536eb32fca0d56e9a"
+    },
+    {
+      "path": "dist/src/features/word-statistics/application/ports/text-source.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/src/features/word-statistics/application/use-cases/create-word-statistics.d.ts",
+      "sha256": "502fb07f713d2f68862fe63034bc8151825bf8ce4f89ce02c0bf8de2aef27a3b"
+    },
+    {
+      "path": "dist/src/features/word-statistics/application/use-cases/create-word-statistics.js",
+      "sha256": "cc3fde1cc76d591703ea92fd2acfb42026f559fb42a23f871a985b70a6cce03d"
+    },
+    {
+      "path": "dist/src/features/word-statistics/composition/word-statistics.d.ts",
+      "sha256": "d72e45478e4322ed1ede4adb2813bdb451735a0781450c9a30417716eb51f109"
+    },
+    {
+      "path": "dist/src/features/word-statistics/composition/word-statistics.js",
+      "sha256": "954430e31f4ecc2e78a6b55da86edacf0883de07744967239130f56d5f7c227b"
+    },
+    {
+      "path": "dist/src/index.d.ts",
+      "sha256": "7bec28d4c4f0e43ba6a5efa5725061927ecedd836f7fcda77d296f420e8bb4f9"
+    },
+    {
+      "path": "dist/src/index.js",
+      "sha256": "f01ef9a6e7a24ac8210be59cf26a635ae188d49762aab4ec1632a79bfc7407cc"
+    }
+  ],
+  "proposedDocumentation": {
+    "fragment": "README-insertion.md",
+    "fragmentSha256": "704a5e910edd1a056080a8edf755aad0c90b03e7c18e2a6836c49602261cc8e4",
+    "patch": "README-insertion.patch",
+    "patchSha256": "651cbfe2840a35ed46a8fe99dc120a91741e10a4b912f8095d62e4c3595a7a38",
+    "sourceApplied": false
+  },
+  "originalEvidenceSha256": "0068942689573c94b11defc65ecb838ef583a26adff83f09527e29ef3242032d",
+  "retainedInputsPurpose": "Exact external ordinary-function source, first and reviewed probes, configurations and observed command outputs. These are retained TEST evidence, not additional maintained production source or a GM/CMS adoption profile.",
+  "retainedInputs": [
+    {
+      "path": "consumer/src/features/word-statistics/application/ports/text-source.ts",
+      "bytes": 349,
+      "sha256": "be420860c744848c5a55f8e37c252d86e92d3781f120c46ed452bbdd4b26317c",
+      "content": "export interface TextSource {\n  readonly read: () => { readonly revision: number; readonly text: string };\n}\n\nexport interface WordStatistics {\n  readonly revision: number;\n  readonly words: number;\n  readonly codePoints: number;\n  readonly codeUnits: number;\n}\n\nexport interface WordStatisticsCommands {\n  readonly measure: () => WordStatistics;\n}\n"
+    },
+    {
+      "path": "consumer/src/features/word-statistics/application/use-cases/create-word-statistics.ts",
+      "bytes": 606,
+      "sha256": "92ace5fabdf86f78a001a3a65decaf477792e4f5206ad5ef31e28002ff6935bc",
+      "content": "import type { TextSource, WordStatisticsCommands } from \"../ports/text-source.js\";\n\n/** Words are nonempty whitespace-separated tokens; symbols are not linguistic words. */\nexport function createWordStatistics(source: TextSource): WordStatisticsCommands {\n  return {\n    measure: () => {\n      const snapshot = source.read();\n      const trimmed = snapshot.text.trim();\n      return {\n        revision: snapshot.revision,\n        words: trimmed === \"\" ? 0 : trimmed.split(/\\s+/u).length,\n        codePoints: Array.from(snapshot.text).length,\n        codeUnits: snapshot.text.length,\n      };\n    },\n  };\n}\n"
+    },
+    {
+      "path": "consumer/src/features/word-statistics/composition/word-statistics.ts",
+      "bytes": 416,
+      "sha256": "9f882d25b8d5fd239414424e4885942ff6673ff0e1202256090c3365e1b62085",
+      "content": "import type { DocumentCommands } from \"@fixture/portable-document\";\nimport type { WordStatisticsCommands } from \"../application/ports/text-source.js\";\nimport { createWordStatistics } from \"../application/use-cases/create-word-statistics.js\";\n\nexport function createDocumentWordStatistics(document: Pick<DocumentCommands, \"query\">): WordStatisticsCommands {\n  return createWordStatistics({ read: document.query });\n}\n"
+    },
+    {
+      "path": "consumer/src/index.ts",
+      "bytes": 229,
+      "sha256": "7bec28d4c4f0e43ba6a5efa5725061927ecedd836f7fcda77d296f420e8bb4f9",
+      "content": "export { createDocumentWordStatistics } from \"./features/word-statistics/composition/word-statistics.js\";\nexport type { WordStatistics, WordStatisticsCommands } from \"./features/word-statistics/application/ports/text-source.js\";\n"
+    },
+    {
+      "path": "consumer/probe.ts",
+      "bytes": 4099,
+      "sha256": "c6f0db6e9e4de59418b247df9afa32916f31f23b2a6b081ea8a676e5505f1c01",
+      "content": "import assert from \"node:assert/strict\";\nimport { assemblyFor, type RunInputs } from \"@get-modular/assembly\";\nimport { createScope } from \"@get-modular/resources\";\nimport type { DocumentPort, DocumentSnapshot, ExportDeliveryPort } from \"@fixture/portable-document\";\nimport { documentComposition, plainFormatProvider, prepareDocumentComposition,\n  type PortableDocumentCapabilities } from \"@fixture/portable-document-gm\";\nimport { createDocumentWordStatistics } from \"./src/index.js\";\n\nlet snapshot: DocumentSnapshot = { revision: 7, text: \"Hello world\\nПривет 🐋\" };\nlet reads = 0;\nlet writeAttempts = 0;\nlet publicationAttempts = 0;\nlet leases = 0;\nconst state: DocumentPort = {\n  read: () => { reads += 1; return snapshot; },\n  commit: () => { writeAttempts += 1; return { status: \"rejected\", reason: \"denied\" }; },\n};\nconst delivery: ExportDeliveryPort = {\n  prepare: async () => ({ status: \"ready\" }),\n  commit: () => { publicationAttempts += 1; return { status: \"rejected\", reason: \"denied\" }; },\n};\nconst inputs: RunInputs<ReturnType<typeof documentComposition>[\"inputs\"]> = {\n  state: { \"fixture/document/state\": state },\n  delivery: { \"fixture/export/delivery\": {\n    name: \"cold-author-delivery\",\n    setup: () => { leases += 1; return delivery; },\n    cleanup: () => { leases -= 1; },\n  } },\n};\nconst scope = createScope({ name: \"cold-word-statistics\" });\ntry {\n  const prepared = await prepareDocumentComposition(plainFormatProvider);\n  assert.equal(prepared.status, \"prepared\");\n  if (prepared.status !== \"prepared\") throw new Error(\"Composition did not prepare\");\n  const run = await prepared.prepared.run({ scope: scope.resources, inputs });\n  assert.equal(run.status, \"succeeded\");\n  if (run.status !== \"succeeded\") throw new Error(\"Composition did not run\");\n  assert.equal(leases, 1);\n  const statistics = createDocumentWordStatistics({ query: run.roots.document.query });\n  const before = reads;\n  const useful = statistics.measure();\n  assert.deepEqual(useful, { revision: 7, words: 4, codePoints: 20, codeUnits: 21 });\n  assert.equal(reads - before, 1, \"statistics takes one coherent snapshot\");\n  assert.deepEqual(Object.keys(statistics), [\"measure\"]);\n  assert.equal(writeAttempts, 0);\n  assert.equal(publicationAttempts, 0);\n  const deniedEdit = run.roots.document.edit(7, \"A forbidden replacement\");\n  assert.deepEqual(deniedEdit, { status: \"rejected\", reason: \"denied\" });\n  const deniedPublication = await run.roots.export.publish();\n  assert.deepEqual(deniedPublication, { status: \"rejected\", reason: \"denied\" });\n  assert.deepEqual(statistics.measure(), useful);\n  assert.equal(snapshot.text, \"Hello world\\nПривет 🐋\");\n  assert.equal(writeAttempts, 1);\n  assert.equal(publicationAttempts, 1);\n  snapshot = { revision: 8, text: \"\\n \\t\" };\n  assert.deepEqual(statistics.measure(), { revision: 8, words: 0, codePoints: 3, codeUnits: 3 });\n  snapshot = { revision: 9, text: \"alpha  beta\" };\n  assert.deepEqual(statistics.measure(), { revision: 9, words: 2, codePoints: 11, codeUnits: 11 });\n  console.log(JSON.stringify({ useful, deniedEdit, deniedPublication, readOnly: true,\n    emptyWhitespace: true, freshRevision: true, leasesBeforeClose: leases }));\n} finally {\n  const close = await scope.control.close();\n  assert.deepEqual(close, { complete: true, settled: true, debts: [] });\n  assert.equal(leases, 0);\n  console.log(JSON.stringify({ close, leasesAfterClose: leases }));\n}\n\nconst composition = documentComposition(plainFormatProvider);\nconst missingState = await assemblyFor<PortableDocumentCapabilities>().prepare({\n  ...composition,\n  inputs: { delivery: composition.inputs.delivery },\n});\nassert.equal(missingState.status, \"failed\");\nif (missingState.status !== \"failed\") throw new Error(\"Missing state was accepted\");\nassert.equal(missingState.error.code, \"assembly.prepare.unresolved-binding\");\nassert.equal(leases, 0);\nassert.equal(writeAttempts, 1);\nassert.equal(publicationAttempts, 1);\nconsole.log(JSON.stringify({ missingCapability: \"fixture/document/state\",\n  preparation: missingState.status, code: missingState.error.code, leases }));\n"
+    },
+    {
+      "path": "consumer/controls/write-authority.ts",
+      "bytes": 220,
+      "sha256": "93ff745001f44827c643944eaa0d742d2291499182fda306c8898db7d4ec3ec2",
+      "content": "import { createDocumentWordStatistics } from \"../src/index.js\";\nconst statistics = createDocumentWordStatistics({ query: () => ({ revision: 0, text: \"\" }) });\nstatistics.edit(0, \"write authority must not be available\");\n"
+    },
+    {
+      "path": "consumer/package.json",
+      "bytes": 1116,
+      "sha256": "918b988d83b3fb05e24aed478ea1345cc2bcd4572a65be241817008d12f2e42e",
+      "content": "{\n  \"name\": \"cold-word-statistics-consumer\",\n  \"version\": \"0.0.0\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"dependencies\": {\n    \"@fixture/portable-document\": \"file:/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/.qualification/evidence/fixture-portable-document-0.0.0.tgz\",\n    \"@fixture/portable-document-gm\": \"file:/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/.qualification/evidence/fixture-portable-document-gm-0.0.0.tgz\",\n    \"@get-modular/core\": \"file:/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/.qualification/evidence/get-modular-core-0.8.0.tgz\",\n    \"@get-modular/assembly\": \"file:/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/.qualification/evidence/get-modular-assembly-0.8.0.tgz\",\n    \"@get-modular/resources\": \"file:/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/.qualification/evidence/get-modular-resources-0.2.2.tgz\"\n  }\n}\n"
+    },
+    {
+      "path": "consumer/package-lock.json",
+      "bytes": 3543,
+      "sha256": "1d765ee4f5063c32b17f99ea7d01719999744b67bb2bdba6296d4c4126ddbf66",
+      "content": "{\n  \"name\": \"cold-word-statistics-consumer\",\n  \"version\": \"0.0.0\",\n  \"lockfileVersion\": 3,\n  \"requires\": true,\n  \"packages\": {\n    \"\": {\n      \"name\": \"cold-word-statistics-consumer\",\n      \"version\": \"0.0.0\",\n      \"dependencies\": {\n        \"@fixture/portable-document\": \"file:/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/.qualification/evidence/fixture-portable-document-0.0.0.tgz\",\n        \"@fixture/portable-document-gm\": \"file:/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/.qualification/evidence/fixture-portable-document-gm-0.0.0.tgz\",\n        \"@get-modular/assembly\": \"file:/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/.qualification/evidence/get-modular-assembly-0.8.0.tgz\",\n        \"@get-modular/core\": \"file:/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/.qualification/evidence/get-modular-core-0.8.0.tgz\",\n        \"@get-modular/resources\": \"file:/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/.qualification/evidence/get-modular-resources-0.2.2.tgz\"\n      }\n    },\n    \"node_modules/@fixture/portable-document\": {\n      \"version\": \"0.0.0\",\n      \"resolved\": \"file:../reference/tests/qualification/portable-document/.qualification/evidence/fixture-portable-document-0.0.0.tgz\",\n      \"integrity\": \"sha512-6oJcfccM3ewRAcTij/B7kxSlde07df5pMOWQmmVEk6zb1KJGdHIZajSYz4yB0+h+7GNDXc8+p0UjPHOTvuLo7w==\"\n    },\n    \"node_modules/@fixture/portable-document-gm\": {\n      \"version\": \"0.0.0\",\n      \"resolved\": \"file:../reference/tests/qualification/portable-document/.qualification/evidence/fixture-portable-document-gm-0.0.0.tgz\",\n      \"integrity\": \"sha512-YvW40rSyIM4QbPhOLSGI6JR1f8cNv0Cer8iSXSdEmHMDsORIXvxvOZV2OuAekCr6JFXcN7giBht8XvnVNgzT3Q==\",\n      \"dependencies\": {\n        \"@fixture/portable-document\": \"0.0.0\"\n      },\n      \"peerDependencies\": {\n        \"@get-modular/assembly\": \"^0.8.0\",\n        \"@get-modular/core\": \"^0.8.0\",\n        \"@get-modular/resources\": \"^0.2.2\"\n      }\n    },\n    \"node_modules/@get-modular/assembly\": {\n      \"version\": \"0.8.0\",\n      \"resolved\": \"file:../reference/tests/qualification/portable-document/.qualification/evidence/get-modular-assembly-0.8.0.tgz\",\n      \"integrity\": \"sha512-UJjGxv+sXY6BzKXm+ffGAFC9gBK1CehDKQwz24LeLthUdhKT6WkZCjRPj8/Gr8XbFVx83pxdhxNtAXAdN/G5DQ==\",\n      \"license\": \"Apache-2.0\",\n      \"dependencies\": {\n        \"@get-modular/core\": \"0.8.0\"\n      },\n      \"engines\": {\n        \"node\": \">=24.18.0 <25 || >=26.10.0 <27\"\n      }\n    },\n    \"node_modules/@get-modular/core\": {\n      \"version\": \"0.8.0\",\n      \"resolved\": \"file:../reference/tests/qualification/portable-document/.qualification/evidence/get-modular-core-0.8.0.tgz\",\n      \"integrity\": \"sha512-c2zLxvmvSAZPtHXbURkT4LNydqVY2YGRbcoF58hc2tvNe/JzH/6cVZbpO3XEQZXJ2z4W3eBPK9vpN8U9wmXMMQ==\",\n      \"license\": \"Apache-2.0\",\n      \"engines\": {\n        \"node\": \">=24.18.0 <25 || >=26.10.0 <27\"\n      }\n    },\n    \"node_modules/@get-modular/resources\": {\n      \"version\": \"0.2.2\",\n      \"resolved\": \"file:../reference/tests/qualification/portable-document/.qualification/evidence/get-modular-resources-0.2.2.tgz\",\n      \"integrity\": \"sha512-gqBT2h3hz33hpKxuP21kqoP+JgMpAp735nWFqnNgCkkCxwtTE3rZdGzS2a5Oxlj0loo9t3R+2J0cODQ4ZX7D7w==\",\n      \"license\": \"Apache-2.0\",\n      \"engines\": {\n        \"node\": \">=24.18.0 <25 || >=26.10.0 <27\"\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "path": "consumer/tsconfig.json",
+      "bytes": 633,
+      "sha256": "7d8eb4084b66ab6ddff7325241708f8047954a36d628c3de628b5e363722ee46",
+      "content": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2024\",\n    \"module\": \"NodeNext\",\n    \"moduleResolution\": \"NodeNext\",\n    \"lib\": [\n      \"ES2024\"\n    ],\n    \"types\": [\n      \"node\"\n    ],\n    \"typeRoots\": [\n      \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/@types\"\n    ],\n    \"strict\": true,\n    \"noUncheckedIndexedAccess\": true,\n    \"exactOptionalPropertyTypes\": true,\n    \"verbatimModuleSyntax\": true,\n    \"erasableSyntaxOnly\": true,\n    \"skipLibCheck\": false,\n    \"declaration\": true,\n    \"outDir\": \"dist\"\n  },\n  \"include\": [\n    \"src/**/*.ts\",\n    \"probe.ts\"\n  ]\n}\n"
+    },
+    {
+      "path": "consumer/tsconfig.no-write.json",
+      "bytes": 137,
+      "sha256": "352365e6def072361acc9cb23cf744b44661442cb89eacb465b19ff7fba08d0c",
+      "content": "{\n  \"extends\": \"./tsconfig.json\",\n  \"compilerOptions\": { \"noEmit\": true },\n  \"include\": [\"src/**/*.ts\", \"controls/write-authority.ts\"]\n}\n"
+    },
+    {
+      "path": "snapshots/probe-before-exact-error-assertion.ts",
+      "bytes": 4021,
+      "sha256": "9b2e4626f82c74d6ee7626e40c9b4896e78e53f0df70998d17b1a2c565ad1f82",
+      "content": "import assert from \"node:assert/strict\";\nimport { assemblyFor, type RunInputs } from \"@get-modular/assembly\";\nimport { createScope } from \"@get-modular/resources\";\nimport type { DocumentPort, DocumentSnapshot, ExportDeliveryPort } from \"@fixture/portable-document\";\nimport { documentComposition, plainFormatProvider, prepareDocumentComposition,\n  type PortableDocumentCapabilities } from \"@fixture/portable-document-gm\";\nimport { createDocumentWordStatistics } from \"./src/index.js\";\n\nlet snapshot: DocumentSnapshot = { revision: 7, text: \"Hello world\\nПривет 🐋\" };\nlet reads = 0;\nlet writeAttempts = 0;\nlet publicationAttempts = 0;\nlet leases = 0;\nconst state: DocumentPort = {\n  read: () => { reads += 1; return snapshot; },\n  commit: () => { writeAttempts += 1; return { status: \"rejected\", reason: \"denied\" }; },\n};\nconst delivery: ExportDeliveryPort = {\n  prepare: async () => ({ status: \"ready\" }),\n  commit: () => { publicationAttempts += 1; return { status: \"rejected\", reason: \"denied\" }; },\n};\nconst inputs: RunInputs<ReturnType<typeof documentComposition>[\"inputs\"]> = {\n  state: { \"fixture/document/state\": state },\n  delivery: { \"fixture/export/delivery\": {\n    name: \"cold-author-delivery\",\n    setup: () => { leases += 1; return delivery; },\n    cleanup: () => { leases -= 1; },\n  } },\n};\nconst scope = createScope({ name: \"cold-word-statistics\" });\ntry {\n  const prepared = await prepareDocumentComposition(plainFormatProvider);\n  assert.equal(prepared.status, \"prepared\");\n  if (prepared.status !== \"prepared\") throw new Error(\"Composition did not prepare\");\n  const run = await prepared.prepared.run({ scope: scope.resources, inputs });\n  assert.equal(run.status, \"succeeded\");\n  if (run.status !== \"succeeded\") throw new Error(\"Composition did not run\");\n  assert.equal(leases, 1);\n  const statistics = createDocumentWordStatistics({ query: run.roots.document.query });\n  const before = reads;\n  const useful = statistics.measure();\n  assert.deepEqual(useful, { revision: 7, words: 4, codePoints: 20, codeUnits: 21 });\n  assert.equal(reads - before, 1, \"statistics takes one coherent snapshot\");\n  assert.deepEqual(Object.keys(statistics), [\"measure\"]);\n  assert.equal(writeAttempts, 0);\n  assert.equal(publicationAttempts, 0);\n  const deniedEdit = run.roots.document.edit(7, \"A forbidden replacement\");\n  assert.deepEqual(deniedEdit, { status: \"rejected\", reason: \"denied\" });\n  const deniedPublication = await run.roots.export.publish();\n  assert.deepEqual(deniedPublication, { status: \"rejected\", reason: \"denied\" });\n  assert.deepEqual(statistics.measure(), useful);\n  assert.equal(snapshot.text, \"Hello world\\nПривет 🐋\");\n  assert.equal(writeAttempts, 1);\n  assert.equal(publicationAttempts, 1);\n  snapshot = { revision: 8, text: \"\\n \\t\" };\n  assert.deepEqual(statistics.measure(), { revision: 8, words: 0, codePoints: 3, codeUnits: 3 });\n  snapshot = { revision: 9, text: \"alpha  beta\" };\n  assert.deepEqual(statistics.measure(), { revision: 9, words: 2, codePoints: 11, codeUnits: 11 });\n  console.log(JSON.stringify({ useful, deniedEdit, deniedPublication, readOnly: true,\n    emptyWhitespace: true, freshRevision: true, leasesBeforeClose: leases }));\n} finally {\n  const close = await scope.control.close();\n  assert.deepEqual(close, { complete: true, settled: true, debts: [] });\n  assert.equal(leases, 0);\n  console.log(JSON.stringify({ close, leasesAfterClose: leases }));\n}\n\nconst composition = documentComposition(plainFormatProvider);\nconst missingState = await assemblyFor<PortableDocumentCapabilities>().prepare({\n  ...composition,\n  inputs: { delivery: composition.inputs.delivery },\n});\nassert.equal(missingState.status, \"failed\");\nif (missingState.status !== \"failed\") throw new Error(\"Missing state was accepted\");\nassert.equal(leases, 0);\nassert.equal(writeAttempts, 1);\nassert.equal(publicationAttempts, 1);\nconsole.log(JSON.stringify({ missingCapability: \"fixture/document/state\",\n  preparation: missingState.status, code: missingState.error.code, leases }));\n"
+    },
+    {
+      "path": "snapshots/receipt-before-exact-error-assertion.json",
+      "bytes": 29667,
+      "sha256": "886599ba0d57d0dd21e31edf2bedd03de8c4e905cca18729cd6771ccb34e6c93",
+      "content": "{\n  \"schemaVersion\": 1,\n  \"kind\": \"independent-agent-ordinary-author-path\",\n  \"capturedAt\": \"2026-12-02T00:29:17.812387+00:00\",\n  \"source\": {\n    \"checkout\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference\",\n    \"sha\": \"75a59d33d496b3214e759c78a90d795680d9f2d2\",\n    \"tree\": \"d9bba2d75b8ea8b4407d64805c2c9440ba6772d8\",\n    \"gitStatusPorcelain\": \"\",\n    \"readmeSha256\": \"16b06e90282b4f5129917ff2faebbbfcad52957ace89f70a7cfd54f29c9d3e1e\",\n    \"fixtureToolLockSha256\": \"55775425c561910ab52cae530b4679f85c4e85a9af929249ef5bae191c4e46d9\"\n  },\n  \"boundary\": {\n    \"trustedStaticNode\": true,\n    \"ordinaryHeadlessFunction\": true,\n    \"independentlyDeclaredGmDependentModule\": false,\n    \"humanUsabilityStudy\": false,\n    \"publicSpiAdmission\": false,\n    \"acceptedEfAdoption\": false,\n    \"priorAuthorImplementationsRead\": false,\n    \"newRuntimeDependencies\": false,\n    \"newRunnerOrSdk\": false,\n    \"sourceModifications\": false,\n    \"browserCoverageForNewFunction\": false,\n    \"warmCache\": true,\n    \"cacheDetails\": \"Separate frozen fixture install reused 50 packages, downloaded zero; maintained M5 created fresh exact-source archives; ordinary consumer npm install was offline. Earlier mistaken shared node_modules use is recorded as an environment incident and was restored.\"\n  },\n  \"toolchain\": {\n    \"node\": \"v24.22.3\",\n    \"pnpm\": \"11.25.0\",\n    \"npm\": \"11.19.1\",\n    \"compilerVersion\": \"Version 7.0.2\",\n    \"compilerPath\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.bin/tsc\",\n    \"compilerPackageSha256\": \"3722b30210616a13a3213ded11575ba6b2dbab10c32a5ef67afca8513e27017e\",\n    \"initializedFoundationCompiler\": \"7.0.2\",\n    \"foundationCompilerEvidence\": \"logs/10-isolated-check.log\"\n  },\n  \"packages\": [\n    {\n      \"name\": \"@fixture/portable-document\",\n      \"version\": \"0.0.0\",\n      \"archive\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/.qualification/evidence/fixture-portable-document-0.0.0.tgz\",\n      \"sha256\": \"9e3e1de436d1717126ecd7176ae9d8dbf84914874cd2a1e5d16c41031d20fe62\",\n      \"integrity\": \"sha512-6oJcfccM3ewRAcTij/B7kxSlde07df5pMOWQmmVEk6zb1KJGdHIZajSYz4yB0+h+7GNDXc8+p0UjPHOTvuLo7w==\",\n      \"installedDirectory\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document\",\n      \"installedRegularFiles\": 23,\n      \"installedBytesMatchArchive\": true,\n      \"lockIntegrityMatchesArchive\": true,\n      \"manifestSha256\": \"009983a1cf81bd04180ed0ad73ed9c4b0785b96d2e6b32ed575768aa7a8e9b2d\",\n      \"entrySha256\": \"e2699a9ed434a7ec48241e1722a8c1433471af6c178e28e8d12abf47d2b2a674\",\n      \"declarationSha256\": \"2d2c46d85ecabe20d5301aad4ad9d0c42f91a73efabb55945b0900169fb2d3dd\"\n    },\n    {\n      \"name\": \"@fixture/portable-document-gm\",\n      \"version\": \"0.0.0\",\n      \"archive\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/.qualification/evidence/fixture-portable-document-gm-0.0.0.tgz\",\n      \"sha256\": \"6a018ac5c6c99644ba2bbe141b25868fb885a0386fc137bacd00d51120315e5f\",\n      \"integrity\": \"sha512-YvW40rSyIM4QbPhOLSGI6JR1f8cNv0Cer8iSXSdEmHMDsORIXvxvOZV2OuAekCr6JFXcN7giBht8XvnVNgzT3Q==\",\n      \"installedDirectory\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document-gm\",\n      \"installedRegularFiles\": 33,\n      \"installedBytesMatchArchive\": true,\n      \"lockIntegrityMatchesArchive\": true,\n      \"manifestSha256\": \"f8c116a131a31670405cbb39971e3fb0d505d7766a19c926857f762a0317e069\",\n      \"entrySha256\": \"d954f653889f581c5869db44e94b6754082ea42d217ce03c75eb882ce78a1bcc\",\n      \"declarationSha256\": \"f1a5bfd2102a63ede6d6e63d0eedff60bfe2b5b5e6e8a077a8b5ecece38b883d\"\n    },\n    {\n      \"name\": \"@get-modular/core\",\n      \"version\": \"0.8.0\",\n      \"archive\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/.qualification/evidence/get-modular-core-0.8.0.tgz\",\n      \"sha256\": \"39a20572753b73713b9af8dc52946ed14cef3554e69b489e86956b90578bf419\",\n      \"integrity\": \"sha512-c2zLxvmvSAZPtHXbURkT4LNydqVY2YGRbcoF58hc2tvNe/JzH/6cVZbpO3XEQZXJ2z4W3eBPK9vpN8U9wmXMMQ==\",\n      \"installedDirectory\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/core\",\n      \"installedRegularFiles\": 52,\n      \"installedBytesMatchArchive\": true,\n      \"lockIntegrityMatchesArchive\": true,\n      \"manifestSha256\": \"38808ac90c588386ea00e742b17978bbf5234ab8e5af374b73a77be27c925970\",\n      \"entrySha256\": \"957b0b510435788f66a2112805aedc194f5e4619a10cac0e5bf2bd06ea1b95ef\",\n      \"declarationSha256\": \"399999340720e59b1d44cc98155edee9ac9b9cdd1ef1a33bf12811f3fe0cadfb\"\n    },\n    {\n      \"name\": \"@get-modular/assembly\",\n      \"version\": \"0.8.0\",\n      \"archive\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/.qualification/evidence/get-modular-assembly-0.8.0.tgz\",\n      \"sha256\": \"3720cacffc00385e5dbcba86423e643351dc3b971839279a77b0ace2a911a479\",\n      \"integrity\": \"sha512-UJjGxv+sXY6BzKXm+ffGAFC9gBK1CehDKQwz24LeLthUdhKT6WkZCjRPj8/Gr8XbFVx83pxdhxNtAXAdN/G5DQ==\",\n      \"installedDirectory\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly\",\n      \"installedRegularFiles\": 44,\n      \"installedBytesMatchArchive\": true,\n      \"lockIntegrityMatchesArchive\": true,\n      \"manifestSha256\": \"c8a44e0bb7c4468a3362898ea9ade3a9070b4ad0d89620359bcb03ef847a2819\",\n      \"entrySha256\": \"6b916f2d437911b861976ffba593a1ef0db9d8d9509ef9afc21932c353ca9b6e\",\n      \"declarationSha256\": \"b9fa44f4d626b651aacbf3fed2d954103cdbdb97a76e2509179d402a675456db\"\n    },\n    {\n      \"name\": \"@get-modular/resources\",\n      \"version\": \"0.2.2\",\n      \"archive\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/.qualification/evidence/get-modular-resources-0.2.2.tgz\",\n      \"sha256\": \"1851b36614f4a7f7ff896dba25754e6b5b053db725bb58f6f68c1173c6041707\",\n      \"integrity\": \"sha512-gqBT2h3hz33hpKxuP21kqoP+JgMpAp735nWFqnNgCkkCxwtTE3rZdGzS2a5Oxlj0loo9t3R+2J0cODQ4ZX7D7w==\",\n      \"installedDirectory\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/resources\",\n      \"installedRegularFiles\": 16,\n      \"installedBytesMatchArchive\": true,\n      \"lockIntegrityMatchesArchive\": true,\n      \"manifestSha256\": \"23e26f650af54d8eed37132ff5a3259fb17093eaf55afe01ac94102129cedb7f\",\n      \"entrySha256\": \"b7f636c0944add3e5926e0eda6c48e2847a09bf460e879fc59a45ab6b31010bb\",\n      \"declarationSha256\": \"73b2e6eb35dcdf88cb040715495b8160a96f099a03b6c096d4b25a5b37141afa\"\n    }\n  ],\n  \"consumerLockSha256\": \"1d765ee4f5063c32b17f99ea7d01719999744b67bb2bdba6296d4c4126ddbf66\",\n  \"consumerManifestSha256\": \"918b988d83b3fb05e24aed478ea1345cc2bcd4572a65be241817008d12f2e42e\",\n  \"consumerRuntimePackageCount\": 5,\n  \"authoredFiles\": [\n    {\n      \"path\": \"controls/write-authority.ts\",\n      \"category\": \"negative_compile_control\",\n      \"sha256\": \"93ff745001f44827c643944eaa0d742d2291499182fda306c8898db7d4ec3ec2\",\n      \"physicalLines\": 3,\n      \"nonblankLines\": 3\n    },\n    {\n      \"path\": \"probe.ts\",\n      \"category\": \"probe\",\n      \"sha256\": \"9b2e4626f82c74d6ee7626e40c9b4896e78e53f0df70998d17b1a2c565ad1f82\",\n      \"physicalLines\": 79,\n      \"nonblankLines\": 77\n    },\n    {\n      \"path\": \"src/features/word-statistics/application/ports/text-source.ts\",\n      \"category\": \"application\",\n      \"sha256\": \"be420860c744848c5a55f8e37c252d86e92d3781f120c46ed452bbdd4b26317c\",\n      \"physicalLines\": 14,\n      \"nonblankLines\": 12\n    },\n    {\n      \"path\": \"src/features/word-statistics/application/use-cases/create-word-statistics.ts\",\n      \"category\": \"application\",\n      \"sha256\": \"92ace5fabdf86f78a001a3a65decaf477792e4f5206ad5ef31e28002ff6935bc\",\n      \"physicalLines\": 17,\n      \"nonblankLines\": 16\n    },\n    {\n      \"path\": \"src/features/word-statistics/composition/word-statistics.ts\",\n      \"category\": \"entry_composition\",\n      \"sha256\": \"9f882d25b8d5fd239414424e4885942ff6673ff0e1202256090c3365e1b62085\",\n      \"physicalLines\": 7,\n      \"nonblankLines\": 6\n    },\n    {\n      \"path\": \"src/index.ts\",\n      \"category\": \"entry_composition\",\n      \"sha256\": \"7bec28d4c4f0e43ba6a5efa5725061927ecedd836f7fcda77d296f420e8bb4f9\",\n      \"physicalLines\": 2,\n      \"nonblankLines\": 2\n    }\n  ],\n  \"lineCounts\": {\n    \"application\": {\n      \"files\": 2,\n      \"physicalLines\": 31,\n      \"nonblankLines\": 28\n    },\n    \"entry_composition\": {\n      \"files\": 2,\n      \"physicalLines\": 9,\n      \"nonblankLines\": 8\n    },\n    \"negative_compile_control\": {\n      \"files\": 1,\n      \"physicalLines\": 3,\n      \"nonblankLines\": 3\n    },\n    \"probe\": {\n      \"files\": 1,\n      \"physicalLines\": 79,\n      \"nonblankLines\": 77\n    }\n  },\n  \"imports\": [\n    {\n      \"file\": \"src/features/word-statistics/composition/word-statistics.ts\",\n      \"import\": \"import type { DocumentCommands } from \\\"@fixture/portable-document\\\";\"\n    },\n    {\n      \"file\": \"src/features/word-statistics/composition/word-statistics.ts\",\n      \"import\": \"import type { WordStatisticsCommands } from \\\"../application/ports/text-source.js\\\";\"\n    },\n    {\n      \"file\": \"src/features/word-statistics/composition/word-statistics.ts\",\n      \"import\": \"import { createWordStatistics } from \\\"../application/use-cases/create-word-statistics.js\\\";\"\n    },\n    {\n      \"file\": \"src/features/word-statistics/application/use-cases/create-word-statistics.ts\",\n      \"import\": \"import type { TextSource, WordStatisticsCommands } from \\\"../ports/text-source.js\\\";\"\n    }\n  ],\n  \"compilerInputInventory\": [\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/document/application/ports/document.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/document/application/use-cases/create-document-commands.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/document/composition/document.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/format/application/ports/format.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/format/application/use-cases/create-plain-format.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/format/application/use-cases/create-marked-format.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/format/composition/format.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/export/application/ports/export.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/export/application/use-cases/create-export-commands.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/export/composition/export.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/index.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/src/features/word-statistics/application/ports/text-source.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/src/features/word-statistics/application/use-cases/create-word-statistics.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/src/features/word-statistics/composition/word-statistics.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/src/index.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/core/dist/features/authoring/wire-types.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/core/dist/features/authoring/helpers.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/core/dist/features/authoring/diagnostic-types.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/core/dist/features/authoring/internal.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/core/dist/index.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/types.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/wiring-types.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/composition/root.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/ports.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/entry-store.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/entry.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/group-collection.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/group.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/contract.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/wiring.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/wiring-values.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/factory.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/format-failure.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/index.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/resources/dist/features/scope/types.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/resources/dist/features/scope/scope.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/resources/dist/composition/root.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/resources/dist/features/scope/errors.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/resources/dist/index.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document-gm/dist/features/document/composition/document.contracts.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document-gm/dist/features/format/composition/format.contracts.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document-gm/dist/features/export/composition/export.contracts.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document-gm/dist/features/format/composition/format.module.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document-gm/dist/features/format/composition/format.group.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document-gm/dist/composition/root.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document-gm/dist/index.d.ts\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/probe.ts\"\n  ],\n  \"results\": {\n    \"maintainedM5\": {\n      \"selectedTests\": 1,\n      \"pass\": 1,\n      \"fail\": 0,\n      \"note\": \"Fresh archives and maintained example only, separate from the new consumer\"\n    },\n    \"firstStrictAuthorCompile\": {\n      \"exitCode\": 0,\n      \"declarationsEmitted\": true,\n      \"unexpectedDiagnostics\": []\n    },\n    \"newFunctionProbe\": {\n      \"exitCode\": 0,\n      \"input\": {\n        \"revision\": 7,\n        \"text\": \"Hello world\\nПривет 🐋\"\n      },\n      \"useful\": {\n        \"revision\": 7,\n        \"words\": 4,\n        \"codePoints\": 20,\n        \"codeUnits\": 21\n      },\n      \"wordDefinition\": \"nonempty whitespace-separated tokens, including standalone symbols; no linguistic segmentation claim\",\n      \"coherentSnapshotReadsPerMeasurement\": 1,\n      \"ownReadOnlyApi\": [\n        \"measure\"\n      ],\n      \"writeCallsDuringUsefulMeasurement\": 0,\n      \"publicationCallsDuringUsefulMeasurement\": 0,\n      \"whitespaceOnly\": {\n        \"revision\": 8,\n        \"words\": 0,\n        \"codePoints\": 3,\n        \"codeUnits\": 3\n      },\n      \"freshSnapshot\": {\n        \"revision\": 9,\n        \"words\": 2,\n        \"codePoints\": 11,\n        \"codeUnits\": 11\n      },\n      \"deniedEdit\": {\n        \"status\": \"rejected\",\n        \"reason\": \"denied\"\n      },\n      \"deniedPublication\": {\n        \"status\": \"rejected\",\n        \"reason\": \"denied\"\n      },\n      \"documentPreservedAfterDenials\": true,\n      \"readGrantRefusal\": \"not applicable: the public query contract has no read-grant result\",\n      \"missingCapability\": \"fixture/document/state\",\n      \"missingCapabilityResult\": {\n        \"status\": \"failed\",\n        \"code\": \"assembly.prepare.unresolved-binding\"\n      },\n      \"cleanup\": {\n        \"complete\": true,\n        \"settled\": true,\n        \"debts\": [],\n        \"testLeasesBefore\": 1,\n        \"testLeasesAfter\": 0,\n        \"kind\": \"actual Resources close with independently counted TEST delivery lease; no native-handle claim\"\n      }\n    },\n    \"negativeCompile\": {\n      \"expectedFailure\": true,\n      \"exitCode\": 1,\n      \"code\": \"TS2339\",\n      \"message\": \"Property 'edit' does not exist on type 'WordStatisticsCommands'.\"\n    }\n  },\n  \"commands\": [\n    {\n      \"command\": [\n        \"git\",\n        \"clone\",\n        \"--shared\",\n        \"--no-hardlinks\",\n        \"/workspace/scratch/6138846b1f3a/lmu24-proof-refresh-20261201\",\n        \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference\"\n      ],\n      \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202\",\n      \"started_at\": \"2026-12-01T23:59:45.035694+00:00\",\n      \"elapsed_seconds\": 0.053399262000311865,\n      \"exit_code\": 0\n    },\n    {\n      \"command\": [\n        \"node\",\n        \"--version\"\n      ],\n      \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document\",\n      \"started_at\": \"2026-12-01T23:59:54.161308+00:00\",\n      \"elapsed_seconds\": 0.005172946999664418,\n      \"exit_code\": 0\n    },\n    {\n      \"command\": [\n        \"pnpm\",\n        \"--version\"\n      ],\n      \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document\",\n      \"started_at\": \"2026-12-01T23:59:54.166663+00:00\",\n      \"elapsed_seconds\": 0.3268585420009913,\n      \"exit_code\": 0\n    },\n    {\n      \"command\": [\n        \"pnpm\",\n        \"exec\",\n        \"tsc\",\n        \"--version\"\n      ],\n      \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document\",\n      \"started_at\": \"2026-12-01T23:59:54.493789+00:00\",\n      \"elapsed_seconds\": 0.9785082369999145,\n      \"exit_code\": 0\n    },\n    {\n      \"command\": [\n        \"pnpm\",\n        \"check\"\n      ],\n      \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document\",\n      \"started_at\": \"2026-12-01T23:59:55.472630+00:00\",\n      \"elapsed_seconds\": 1.8917722320002213,\n      \"exit_code\": 0\n    },\n    {\n      \"command\": [\n        \"pnpm\",\n        \"install\",\n        \"--frozen-lockfile\",\n        \"--ignore-scripts\",\n        \"--offline\"\n      ],\n      \"cwd\": \"/workspace/scratch/6138846b1f3a/lmu24-proof-refresh-20261201\",\n      \"started_at\": \"2026-12-02T00:00:20.034330+00:00\",\n      \"elapsed_seconds\": 2.037895864999882,\n      \"exit_code\": 1\n    },\n    {\n      \"command\": [\n        \"pnpm\",\n        \"install\",\n        \"--frozen-lockfile\",\n        \"--ignore-scripts\"\n      ],\n      \"cwd\": \"/workspace/scratch/6138846b1f3a/lmu24-proof-refresh-20261201\",\n      \"started_at\": \"2026-12-02T00:00:46.179218+00:00\",\n      \"elapsed_seconds\": 7.760297189000994,\n      \"exit_code\": -9\n    },\n    {\n      \"command\": [\n        \"pnpm\",\n        \"install\",\n        \"--frozen-lockfile\",\n        \"--ignore-scripts\",\n        \"--engine-strict\",\n        \"--strict-peer-dependencies\"\n      ],\n      \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document\",\n      \"started_at\": \"2026-12-02T00:01:04.660748+00:00\",\n      \"elapsed_seconds\": 0.9171049970027525,\n      \"exit_code\": 0\n    },\n    {\n      \"command\": [\n        \"pnpm\",\n        \"check\"\n      ],\n      \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document\",\n      \"started_at\": \"2026-12-02T00:01:29.616701+00:00\",\n      \"elapsed_seconds\": 2.2327455740014557,\n      \"exit_code\": 0\n    },\n    {\n      \"command\": [\n        \"pnpm\",\n        \"build\"\n      ],\n      \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document\",\n      \"started_at\": \"2026-12-02T00:01:31.849724+00:00\",\n      \"elapsed_seconds\": 0.39626983900234336,\n      \"exit_code\": 0\n    },\n    {\n      \"command\": [\n        \"pnpm\",\n        \"store\",\n        \"add\",\n        \"tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz\",\n        \"tests/module/fixtures/ef/a57167cd5ec067ad8f7c6379ba15937ef25fe698/extension-foundation-node-artifact-0.0.0.tgz\"\n      ],\n      \"cwd\": \"/workspace/scratch/6138846b1f3a/lmu24-proof-refresh-20261201\",\n      \"started_at\": \"2026-12-02T00:01:47.656064+00:00\",\n      \"elapsed_seconds\": 0.4734307139988232,\n      \"exit_code\": 0\n    },\n    {\n      \"command\": [\n        \"node\",\n        \"--test\",\n        \"--test-name-pattern=^M5 \",\n        \"qualification.test.ts\"\n      ],\n      \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document\",\n      \"env\": {\n        \"QUALIFICATION_SOURCE_SHA\": \"75a59d33d496b3214e759c78a90d795680d9f2d2\"\n      },\n      \"started_at\": \"2026-12-02T00:01:47.658686+00:00\",\n      \"elapsed_seconds\": 28.72649909699976,\n      \"exit_code\": 0\n    },\n    {\n      \"command\": [\n        \"pnpm\",\n        \"install\",\n        \"--frozen-lockfile\",\n        \"--ignore-scripts\",\n        \"--offline\",\n        \"--network-concurrency=1\",\n        \"--child-concurrency=1\"\n      ],\n      \"cwd\": \"/workspace/scratch/6138846b1f3a/lmu24-proof-refresh-20261201\",\n      \"started_at\": \"2026-12-02T00:01:53.622798+00:00\",\n      \"elapsed_seconds\": 0.6125215369975194,\n      \"exit_code\": -9\n    },\n    {\n      \"command\": [\n        \"pnpm\",\n        \"install\",\n        \"--frozen-lockfile\",\n        \"--ignore-scripts\",\n        \"--offline\",\n        \"--network-concurrency=1\",\n        \"--child-concurrency=1\",\n        \"--reporter=ndjson\"\n      ],\n      \"cwd\": \"/workspace/scratch/6138846b1f3a/lmu24-proof-refresh-20261201\",\n      \"env\": {\n        \"NODE_OPTIONS\": \"--max-old-space-size=256\"\n      },\n      \"started_at\": \"2026-12-02T00:02:32.513885+00:00\",\n      \"elapsed_seconds\": 2.1145425510003406,\n      \"exit_code\": 1\n    },\n    {\n      \"command\": [\n        \"pnpm\",\n        \"install\",\n        \"--frozen-lockfile\",\n        \"--ignore-scripts\",\n        \"--network-concurrency=1\",\n        \"--child-concurrency=1\",\n        \"--fetch-retries=0\",\n        \"--fetch-timeout=15000\"\n      ],\n      \"cwd\": \"/workspace/scratch/6138846b1f3a/lmu24-proof-refresh-20261201\",\n      \"env\": {\n        \"NODE_OPTIONS\": \"--max-old-space-size=256\"\n      },\n      \"started_at\": \"2026-12-02T00:03:05.386327+00:00\",\n      \"elapsed_seconds\": 10.406474221999815,\n      \"exit_code\": 0\n    },\n    {\n      \"command\": [\n        \"npm\",\n        \"install\",\n        \"--offline\",\n        \"--ignore-scripts\",\n        \"--no-audit\",\n        \"--no-fund\"\n      ],\n      \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer\",\n      \"started_at\": \"2026-12-02T00:24:51.895112+00:00\",\n      \"elapsed_seconds\": 0.3578480850010237,\n      \"exit_code\": 0\n    },\n    {\n      \"command\": [\n        \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.bin/tsc\",\n        \"--version\"\n      ],\n      \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer\",\n      \"started_at\": \"2026-12-02T00:25:29.109567+00:00\",\n      \"elapsed_seconds\": 0.07137731199691189,\n      \"exit_code\": 0\n    },\n    {\n      \"command\": [\n        \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.bin/tsc\",\n        \"-p\",\n        \"tsconfig.json\",\n        \"--listFiles\"\n      ],\n      \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer\",\n      \"started_at\": \"2026-12-02T00:25:29.181213+00:00\",\n      \"elapsed_seconds\": 0.23053305899884435,\n      \"exit_code\": 0\n    },\n    {\n      \"command\": [\n        \"node\",\n        \"dist/probe.js\"\n      ],\n      \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer\",\n      \"started_at\": \"2026-12-02T00:25:29.412075+00:00\",\n      \"elapsed_seconds\": 0.0882265299987921,\n      \"exit_code\": 0\n    },\n    {\n      \"command\": [\n        \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.bin/tsc\",\n        \"-p\",\n        \"tsconfig.no-write.json\"\n      ],\n      \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer\",\n      \"started_at\": \"2026-12-02T00:27:29.652618+00:00\",\n      \"elapsed_seconds\": 0.30611914499968407,\n      \"exit_code\": 1,\n      \"expected_nonzero\": true,\n      \"expected_diagnostic\": \"TS2339\",\n      \"control_passed\": true\n    }\n  ],\n  \"firstErrors\": [\n    {\n      \"phase\": \"preflight\",\n      \"error\": \"rg: tests/qualification/portable-document/.qualification: No such file or directory (os error 2)\",\n      \"interpretation\": \"Fresh exact source checkout had no packed qualification outputs; solved using documented M5.\"\n    },\n    {\n      \"phase\": \"local timing utility\",\n      \"error\": \"/bin/bash: line 1: /usr/bin/time: No such file or directory\",\n      \"log\": \"logs/01-clone.log\",\n      \"interpretation\": \"Environment tool absence, before clone; subsequent elapsed times use Python time.monotonic.\"\n    },\n    {\n      \"phase\": \"environment reuse mistake\",\n      \"error\": \"pnpm exec auto-install pruned 99 root-only packages through an agent-created shared node_modules symlink\",\n      \"log\": \"logs/05-tsc.log\",\n      \"interpretation\": \"Agent error, not product authoring/API defect. Removed shared links, isolated fixture install, restored root frozen dependency graph.\"\n    },\n    {\n      \"phase\": \"restore\",\n      \"error\": \"ERR_PNPM_NO_OFFLINE_TARBALL for existing exact EF archives; two later unbounded attempts received SIGKILL\",\n      \"logs\": [\n        \"logs/07-restore-source-tools.log\",\n        \"logs/08-restore-source-tools-network.log\",\n        \"logs/14-restore-source-tools-seeded.log\",\n        \"logs/15-restore-source-tools-after-m5.log\"\n      ],\n      \"interpretation\": \"Environment restoration only; final limited install logs/16 exit 0. Parent independently checked all root devDependencies and compiler floor.\"\n    }\n  ],\n  \"findings\": {\n    \"newOrdinaryFeatureAuthoringSucceeded\": true,\n    \"firstBlockingPublicApiGap\": null,\n    \"navigationFriction\": \"README gives a selected M5 command for its maintained Summary feature, but no compact external ordinary-function recipe with archive paths, RunInputs capability record shape and scope.resources. Public exports/types and the shipped Resources README were enough; proposed README insertion adds that route without a new runner.\",\n    \"scopeLimit\": \"The function is connected to an already assembled Document root by its owning Host. This does not qualify a new independently declared GM module selected as the only graph root, a new source/adoption profile, native browser execution or production SPI/EF admission.\"\n  },\n  \"notes\": [\n    \"Initial docs-reading time was not measured. Process elapsed times measure these actual invocations, not author usability or typical speed.\",\n    \"No existing author-document.ts, installed-feature-cases.ts, maintained author-entry implementation or previous reproduction implementation/report was used as source to copy.\",\n    \"README itself mentions the earlier LineCount reproduction; this does not imply exposure to its implementation.\",\n    \"All new ordinary application code and probe source is retained. No source aliases, declaration shims or private package runtime imports.\",\n    \"The exact-source M5 and fixture source checks are pre-existing owner checks; they do not confer source-profile admission on the new external module.\"\n  ]\n}\n"
+    },
+    {
+      "path": "logs/01-clone.log",
+      "bytes": 60,
+      "sha256": "3e737f6a9117cec194b02103b357f8668fae9adb86a8a8cd0bf25efab8948548",
+      "content": "/bin/bash: line 1: /usr/bin/time: No such file or directory\n"
+    },
+    {
+      "path": "logs/02-clone.json",
+      "bytes": 400,
+      "sha256": "1f27ec26974805fb4a851f5960663f5eaae4cc84d201396b22aad5b7f25f4569",
+      "content": "{\n  \"command\": [\n    \"git\",\n    \"clone\",\n    \"--shared\",\n    \"--no-hardlinks\",\n    \"/workspace/scratch/6138846b1f3a/lmu24-proof-refresh-20261201\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference\"\n  ],\n  \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202\",\n  \"started_at\": \"2026-12-01T23:59:45.035694+00:00\",\n  \"elapsed_seconds\": 0.053399262000311865,\n  \"exit_code\": 0\n}\n"
+    },
+    {
+      "path": "logs/02-clone.log",
+      "bytes": 667,
+      "sha256": "8793dc4d22abb0f1d85676552fa110598cff01aae0bc151b644c3ab12dd2effd",
+      "content": "Cloning into '/workspace/scratch/6138846b1f3a/cold-author-20261202/reference'...\ndone.\nNote: switching to '75a59d33d496b3214e759c78a90d795680d9f2d2'.\n\nYou are in 'detached HEAD' state. You can look around, make experimental\nchanges and commit them, and you can discard any commits you make in this\nstate without impacting any branches by switching back to a branch.\n\nIf you want to create a new branch to retain commits you create, you may\ndo so (now or later) by using -c with the switch command. Example:\n\n  git switch -c <new-branch-name>\n\nOr undo this operation with:\n\n  git switch -\n\nTurn off this advice by setting config variable advice.detachedHead to false\n\n"
+    },
+    {
+      "path": "logs/03-tools.json",
+      "bytes": 277,
+      "sha256": "5d07b959637f189d28ca7f0fa4913492ef0aede10ed57800ee3fe022ee7462df",
+      "content": "{\n  \"command\": [\n    \"node\",\n    \"--version\"\n  ],\n  \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document\",\n  \"started_at\": \"2026-12-01T23:59:54.161308+00:00\",\n  \"elapsed_seconds\": 0.005172946999664418,\n  \"exit_code\": 0\n}\n"
+    },
+    {
+      "path": "logs/03-tools.log",
+      "bytes": 9,
+      "sha256": "4409d3bfa08b82f385bd424eeda65fc63b756129f0e89e82df77f1fecafccc14",
+      "content": "v24.22.3\n"
+    },
+    {
+      "path": "logs/04-pnpm.json",
+      "bytes": 275,
+      "sha256": "e61ec433306aa6800baf26c9ab118ac6e702852cccc2b9bf7ec8d6bf8ed64beb",
+      "content": "{\n  \"command\": [\n    \"pnpm\",\n    \"--version\"\n  ],\n  \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document\",\n  \"started_at\": \"2026-12-01T23:59:54.166663+00:00\",\n  \"elapsed_seconds\": 0.3268585420009913,\n  \"exit_code\": 0\n}\n"
+    },
+    {
+      "path": "logs/04-pnpm.log",
+      "bytes": 8,
+      "sha256": "1acf35ba7a81d53e41971d981bc25c487856729fd68651de3222c1a2f856ec0f",
+      "content": "11.25.0\n"
+    },
+    {
+      "path": "logs/05-tsc.json",
+      "bytes": 298,
+      "sha256": "0edf2a071de4453ab1d690f34e933ab3050b8c78a73682144ee5fb802f020c0c",
+      "content": "{\n  \"command\": [\n    \"pnpm\",\n    \"exec\",\n    \"tsc\",\n    \"--version\"\n  ],\n  \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document\",\n  \"started_at\": \"2026-12-01T23:59:54.493789+00:00\",\n  \"elapsed_seconds\": 0.9785082369999145,\n  \"exit_code\": 0\n}\n"
+    },
+    {
+      "path": "logs/05-tsc.log",
+      "bytes": 450,
+      "sha256": "d3a797e1238f476562b42e3935b80edb9d20b40e734bf7ac62264412522e27ee",
+      "content": "✓ Lockfile passes supply-chain policies (verified 3h ago)\nLockfile is up to date, resolution step is skipped\nPackages: -99\n--------------------------------------------------------------------------------\n\ndevDependencies:\n- @extension-foundation/core 0.0.0\n- @extension-foundation/node-artifact 0.0.0\n- electron 45.5.0\n- oxlint 1.83.0\n- oxlint-tsgolint 7.0.2001\n- stack-toolchain 0.4.0\n- yaml 2.9.0\n\nDone in 481ms using pnpm v11.25.0\nVersion 7.0.2\n"
+    },
+    {
+      "path": "logs/06-check.json",
+      "bytes": 271,
+      "sha256": "cbd2586b1e8455c4fde315db4ea6ddc7cc839f5b4bdb2226a96e537b5a551975",
+      "content": "{\n  \"command\": [\n    \"pnpm\",\n    \"check\"\n  ],\n  \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document\",\n  \"started_at\": \"2026-12-01T23:59:55.472630+00:00\",\n  \"elapsed_seconds\": 1.8917722320002213,\n  \"exit_code\": 0\n}\n"
+    },
+    {
+      "path": "logs/06-check.log",
+      "bytes": 8202,
+      "sha256": "d42ec86c831c67070e7ee19845b361a1c3156e895871ca4a80e314bb61fc1692",
+      "content": "$ tsc -p tsconfig.json && node source-check.ts\n{\n  \"ok\": true,\n  \"authority\": {\n    \"fms\": {\n      \"id\": \"agent-teams.feature-module-standard\",\n      \"version\": \"v1.1\",\n      \"digest\": \"sha256:cfa088ef7396139554fe5e3bcc839271b23299c6b60c569a3a7f1cd7c9f0bc6c\"\n    },\n    \"cms\": \"https://github.com/agent-teams-ai/get-modular/blob/a5f41853200aed26d692e89d768185013d629a12/docs/architecture/common-assembly.md#consumer-module-standard\",\n    \"tools\": {\n      \"@agent-teams/engineering-foundation\": \"4.0.3\",\n      \"@agent-teams/feature-module-standard\": \"0.4.4\",\n      \"@get-modular/conformance\": \"0.5.2\",\n      \"typescript\": \"7.0.2\"\n    }\n  },\n  \"tools\": {\n    \"versions\": {\n      \"@agent-teams/engineering-foundation\": \"4.0.3\",\n      \"@agent-teams/feature-module-standard\": \"0.4.4\",\n      \"@get-modular/conformance\": \"0.5.2\",\n      \"typescript\": \"7.0.2\"\n    },\n    \"embeddedTypeScript\": \"7.0.2\"\n  },\n  \"dependencies\": {\n    \"reportSchemaVersion\": 1,\n    \"foundationVersion\": \"4.0.3\",\n    \"coverage\": \"selected\",\n    \"outcome\": \"passed\",\n    \"summary\": {\n      \"errors\": 0,\n      \"warnings\": 0,\n      \"infos\": 0\n    },\n    \"capabilities\": [\n      {\n        \"capabilityId\": \"architecture.source-dependencies\",\n        \"capabilityConfigSchemaVersion\": 3,\n        \"outcome\": \"passed\",\n        \"summary\": {\n          \"errors\": 0,\n          \"warnings\": 0,\n          \"infos\": 0\n        },\n        \"diagnostics\": []\n      }\n    ]\n  },\n  \"modules\": [\n    {\n      \"id\": \"ordinary-core\",\n      \"ok\": true,\n      \"coverage\": [],\n      \"inventory\": {\n        \"files\": [\n          \"core/features/document/application/ports/document.ts\",\n          \"core/features/document/application/use-cases/create-document-commands.ts\",\n          \"core/features/document/composition/document.ts\",\n          \"core/features/export/application/ports/export.ts\",\n          \"core/features/export/application/use-cases/create-export-commands.ts\",\n          \"core/features/export/composition/export.ts\",\n          \"core/features/format/application/ports/format.ts\",\n          \"core/features/format/application/use-cases/create-marked-format.ts\",\n          \"core/features/format/application/use-cases/create-plain-format.ts\",\n          \"core/features/format/composition/format.ts\",\n          \"core/index.ts\"\n        ],\n        \"emptyDirectories\": []\n      },\n      \"fms\": {\n        \"ok\": true,\n        \"features\": [\n          {\n            \"id\": \"document\",\n            \"name\": \"document\",\n            \"root\": \"core/features/document\",\n            \"depth\": 1\n          },\n          {\n            \"id\": \"export\",\n            \"name\": \"export\",\n            \"root\": \"core/features/export\",\n            \"depth\": 1\n          },\n          {\n            \"id\": \"format\",\n            \"name\": \"format\",\n            \"root\": \"core/features/format\",\n            \"depth\": 1\n          }\n        ],\n        \"diagnostics\": [],\n        \"metrics\": [\n          {\n            \"id\": \"document\",\n            \"depth\": 1,\n            \"sourceFiles\": 3,\n            \"testFiles\": 0,\n            \"subFeatures\": 0,\n            \"groups\": {}\n          },\n          {\n            \"id\": \"export\",\n            \"depth\": 1,\n            \"sourceFiles\": 3,\n            \"testFiles\": 0,\n            \"subFeatures\": 0,\n            \"groups\": {}\n          },\n          {\n            \"id\": \"format\",\n            \"depth\": 1,\n            \"sourceFiles\": 4,\n            \"testFiles\": 0,\n            \"subFeatures\": 0,\n            \"groups\": {}\n          }\n        ]\n      },\n      \"cms\": {\n        \"ok\": true,\n        \"report\": {\n          \"featureCount\": 3,\n          \"moduleCount\": 0,\n          \"modulesPerFeature\": {\n            \"core/features/document\": 0,\n            \"core/features/export\": 0,\n            \"core/features/format\": 0\n          },\n          \"violations\": []\n        }\n      }\n    },\n    {\n      \"id\": \"gm-adapter\",\n      \"ok\": true,\n      \"coverage\": [],\n      \"inventory\": {\n        \"files\": [\n          \"adapter/src/composition/root.ts\",\n          \"adapter/src/features/document/composition/document.contracts.ts\",\n          \"adapter/src/features/document/composition/document.declaration.ts\",\n          \"adapter/src/features/document/composition/document.group.ts\",\n          \"adapter/src/features/document/composition/document.inputs.ts\",\n          \"adapter/src/features/document/composition/document.module.ts\",\n          \"adapter/src/features/export/composition/export.contracts.ts\",\n          \"adapter/src/features/export/composition/export.declaration.ts\",\n          \"adapter/src/features/export/composition/export.group.ts\",\n          \"adapter/src/features/export/composition/export.inputs.ts\",\n          \"adapter/src/features/export/composition/export.module.ts\",\n          \"adapter/src/features/format/composition/format.contracts.ts\",\n          \"adapter/src/features/format/composition/format.declaration.ts\",\n          \"adapter/src/features/format/composition/format.group.ts\",\n          \"adapter/src/features/format/composition/format.module.ts\",\n          \"adapter/src/index.ts\"\n        ],\n        \"emptyDirectories\": []\n      },\n      \"fms\": {\n        \"ok\": true,\n        \"features\": [\n          {\n            \"id\": \"document\",\n            \"name\": \"document\",\n            \"root\": \"adapter/src/features/document\",\n            \"depth\": 1\n          },\n          {\n            \"id\": \"export\",\n            \"name\": \"export\",\n            \"root\": \"adapter/src/features/export\",\n            \"depth\": 1\n          },\n          {\n            \"id\": \"format\",\n            \"name\": \"format\",\n            \"root\": \"adapter/src/features/format\",\n            \"depth\": 1\n          }\n        ],\n        \"diagnostics\": [],\n        \"metrics\": [\n          {\n            \"id\": \"document\",\n            \"depth\": 1,\n            \"sourceFiles\": 5,\n            \"testFiles\": 0,\n            \"subFeatures\": 0,\n            \"groups\": {}\n          },\n          {\n            \"id\": \"export\",\n            \"depth\": 1,\n            \"sourceFiles\": 5,\n            \"testFiles\": 0,\n            \"subFeatures\": 0,\n            \"groups\": {}\n          },\n          {\n            \"id\": \"format\",\n            \"depth\": 1,\n            \"sourceFiles\": 4,\n            \"testFiles\": 0,\n            \"subFeatures\": 0,\n            \"groups\": {}\n          }\n        ]\n      },\n      \"cms\": {\n        \"ok\": true,\n        \"report\": {\n          \"featureCount\": 3,\n          \"moduleCount\": 3,\n          \"modulesPerFeature\": {\n            \"adapter/src/features/document\": 1,\n            \"adapter/src/features/export\": 1,\n            \"adapter/src/features/format\": 1\n          },\n          \"violations\": []\n        }\n      }\n    },\n    {\n      \"id\": \"author-entry\",\n      \"ok\": true,\n      \"coverage\": [],\n      \"inventory\": {\n        \"files\": [\n          \"consumer/author-entry/features/export-summary/application/ports/export-summary.ts\",\n          \"consumer/author-entry/features/export-summary/application/use-cases/create-export-summary.ts\",\n          \"consumer/author-entry/features/export-summary/composition/export-summary.contracts.ts\",\n          \"consumer/author-entry/features/export-summary/composition/export-summary.declaration.ts\",\n          \"consumer/author-entry/features/export-summary/composition/export-summary.group.ts\",\n          \"consumer/author-entry/features/export-summary/composition/export-summary.module.ts\",\n          \"consumer/author-entry/index.ts\"\n        ],\n        \"emptyDirectories\": []\n      },\n      \"fms\": {\n        \"ok\": true,\n        \"features\": [\n          {\n            \"id\": \"export-summary\",\n            \"name\": \"export-summary\",\n            \"root\": \"consumer/author-entry/features/export-summary\",\n            \"depth\": 1\n          }\n        ],\n        \"diagnostics\": [],\n        \"metrics\": [\n          {\n            \"id\": \"export-summary\",\n            \"depth\": 1,\n            \"sourceFiles\": 6,\n            \"testFiles\": 0,\n            \"subFeatures\": 0,\n            \"groups\": {}\n          }\n        ]\n      },\n      \"cms\": {\n        \"ok\": true,\n        \"report\": {\n          \"featureCount\": 1,\n          \"moduleCount\": 1,\n          \"modulesPerFeature\": {\n            \"consumer/author-entry/features/export-summary\": 1\n          },\n          \"violations\": []\n        }\n      }\n    }\n  ]\n}\n"
+    },
+    {
+      "path": "logs/07-restore-source-tools.json",
+      "bytes": 298,
+      "sha256": "a890e67e9d4d6d04e3acc696117c486f67d8af0d5951a807cd3e8c3f76427e0b",
+      "content": "{\n  \"command\": [\n    \"pnpm\",\n    \"install\",\n    \"--frozen-lockfile\",\n    \"--ignore-scripts\",\n    \"--offline\"\n  ],\n  \"cwd\": \"/workspace/scratch/6138846b1f3a/lmu24-proof-refresh-20261201\",\n  \"started_at\": \"2026-12-02T00:00:20.034330+00:00\",\n  \"elapsed_seconds\": 2.037895864999882,\n  \"exit_code\": 1\n}\n"
+    },
+    {
+      "path": "logs/07-restore-source-tools.log",
+      "bytes": 688,
+      "sha256": "73dd9fa7d88f8ed911695ed79e59c58cbd5070453d78f603efb82b8e5c0c970b",
+      "content": "✓ Lockfile passes supply-chain policies (verified 2h ago)\nLockfile is up to date, resolution step is skipped\nProgress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +99\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\nProgress: resolved 99, reused 93, downloaded 0, added 53\n[ERR_PNPM_NO_OFFLINE_TARBALL] A package is missing from the store but cannot download it in offline mode. The missing package may be downloaded from https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/aa2cf77ca3cebbf9f26ca0f9930d4008eed357a0/tests/module/fixtures/ef/a57167cd5ec067ad8f7c6379ba15937ef25fe698/extension-foundation-node-artifact-0.0.0.tgz.\n"
+    },
+    {
+      "path": "logs/08-restore-source-tools-network.json",
+      "bytes": 282,
+      "sha256": "a521664f92c03712febd3d109501ca7dfc1a39473315c6d2c68ed7e45591171d",
+      "content": "{\n  \"command\": [\n    \"pnpm\",\n    \"install\",\n    \"--frozen-lockfile\",\n    \"--ignore-scripts\"\n  ],\n  \"cwd\": \"/workspace/scratch/6138846b1f3a/lmu24-proof-refresh-20261201\",\n  \"started_at\": \"2026-12-02T00:00:46.179218+00:00\",\n  \"elapsed_seconds\": 7.760297189000994,\n  \"exit_code\": -9\n}\n"
+    },
+    {
+      "path": "logs/08-restore-source-tools-network.log",
+      "bytes": 540,
+      "sha256": "26abe091cc540c4ad22e2fb4cef1743323df96b7153d88a1197993a60b51102b",
+      "content": "✓ Lockfile passes supply-chain policies (verified 2h ago)\nLockfile is up to date, resolution step is skipped\nProgress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +99\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\nProgress: resolved 99, reused 38, downloaded 0, added 0\nProgress: resolved 99, reused 40, downloaded 0, added 0\nProgress: resolved 99, reused 41, downloaded 0, added 0\nProgress: resolved 99, reused 42, downloaded 0, added 0\nProgress: resolved 99, reused 45, downloaded 0, added 0\n"
+    },
+    {
+      "path": "logs/09-fixture-install.json",
+      "bytes": 379,
+      "sha256": "99b3a7c568380dc30b6ce893a0a9b5c23539e3c6f0d7a9490b5988d48e84d41c",
+      "content": "{\n  \"command\": [\n    \"pnpm\",\n    \"install\",\n    \"--frozen-lockfile\",\n    \"--ignore-scripts\",\n    \"--engine-strict\",\n    \"--strict-peer-dependencies\"\n  ],\n  \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document\",\n  \"started_at\": \"2026-12-02T00:01:04.660748+00:00\",\n  \"elapsed_seconds\": 0.9171049970027525,\n  \"exit_code\": 0\n}\n"
+    },
+    {
+      "path": "logs/09-fixture-install.log",
+      "bytes": 814,
+      "sha256": "26e9e1b7dfc49f8d9ff115de2e3186b5e146a68e87c431a9a7d64a3cdd895f01",
+      "content": "✓ Lockfile passes supply-chain policies (verified 3h ago)\nLockfile is up to date, resolution step is skipped\nProgress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +50\n++++++++++++++++++++++++++++++++++++++++++++++++++\nPackages are hard linked from the content-addressable store to the virtual store.\n  Content-addressable store is at: /workspace/.pnpm-store/v11\n  Virtual store is at:             node_modules/.pnpm\nProgress: resolved 50, reused 50, downloaded 0, added 50, done\n\ndevDependencies:\n+ @agent-teams/engineering-foundation 4.0.3\n+ @agent-teams/feature-module-standard 0.4.4\n+ @get-modular/assembly 0.8.0\n+ @get-modular/conformance 0.5.2\n+ @get-modular/core 0.8.0\n+ @get-modular/resources 0.2.2\n+ @types/node 24.19.1\n+ playwright 1.65.1\n+ typescript 7.0.2\n\nDone in 823ms using pnpm v11.25.0\n"
+    },
+    {
+      "path": "logs/10-isolated-check.json",
+      "bytes": 271,
+      "sha256": "f81108b7b3fbfd5d21502954bb73811f83ac7222241ace8ac1ce0fcd86f267e9",
+      "content": "{\n  \"command\": [\n    \"pnpm\",\n    \"check\"\n  ],\n  \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document\",\n  \"started_at\": \"2026-12-02T00:01:29.616701+00:00\",\n  \"elapsed_seconds\": 2.2327455740014557,\n  \"exit_code\": 0\n}\n"
+    },
+    {
+      "path": "logs/10-isolated-check.log",
+      "bytes": 8202,
+      "sha256": "d42ec86c831c67070e7ee19845b361a1c3156e895871ca4a80e314bb61fc1692",
+      "content": "$ tsc -p tsconfig.json && node source-check.ts\n{\n  \"ok\": true,\n  \"authority\": {\n    \"fms\": {\n      \"id\": \"agent-teams.feature-module-standard\",\n      \"version\": \"v1.1\",\n      \"digest\": \"sha256:cfa088ef7396139554fe5e3bcc839271b23299c6b60c569a3a7f1cd7c9f0bc6c\"\n    },\n    \"cms\": \"https://github.com/agent-teams-ai/get-modular/blob/a5f41853200aed26d692e89d768185013d629a12/docs/architecture/common-assembly.md#consumer-module-standard\",\n    \"tools\": {\n      \"@agent-teams/engineering-foundation\": \"4.0.3\",\n      \"@agent-teams/feature-module-standard\": \"0.4.4\",\n      \"@get-modular/conformance\": \"0.5.2\",\n      \"typescript\": \"7.0.2\"\n    }\n  },\n  \"tools\": {\n    \"versions\": {\n      \"@agent-teams/engineering-foundation\": \"4.0.3\",\n      \"@agent-teams/feature-module-standard\": \"0.4.4\",\n      \"@get-modular/conformance\": \"0.5.2\",\n      \"typescript\": \"7.0.2\"\n    },\n    \"embeddedTypeScript\": \"7.0.2\"\n  },\n  \"dependencies\": {\n    \"reportSchemaVersion\": 1,\n    \"foundationVersion\": \"4.0.3\",\n    \"coverage\": \"selected\",\n    \"outcome\": \"passed\",\n    \"summary\": {\n      \"errors\": 0,\n      \"warnings\": 0,\n      \"infos\": 0\n    },\n    \"capabilities\": [\n      {\n        \"capabilityId\": \"architecture.source-dependencies\",\n        \"capabilityConfigSchemaVersion\": 3,\n        \"outcome\": \"passed\",\n        \"summary\": {\n          \"errors\": 0,\n          \"warnings\": 0,\n          \"infos\": 0\n        },\n        \"diagnostics\": []\n      }\n    ]\n  },\n  \"modules\": [\n    {\n      \"id\": \"ordinary-core\",\n      \"ok\": true,\n      \"coverage\": [],\n      \"inventory\": {\n        \"files\": [\n          \"core/features/document/application/ports/document.ts\",\n          \"core/features/document/application/use-cases/create-document-commands.ts\",\n          \"core/features/document/composition/document.ts\",\n          \"core/features/export/application/ports/export.ts\",\n          \"core/features/export/application/use-cases/create-export-commands.ts\",\n          \"core/features/export/composition/export.ts\",\n          \"core/features/format/application/ports/format.ts\",\n          \"core/features/format/application/use-cases/create-marked-format.ts\",\n          \"core/features/format/application/use-cases/create-plain-format.ts\",\n          \"core/features/format/composition/format.ts\",\n          \"core/index.ts\"\n        ],\n        \"emptyDirectories\": []\n      },\n      \"fms\": {\n        \"ok\": true,\n        \"features\": [\n          {\n            \"id\": \"document\",\n            \"name\": \"document\",\n            \"root\": \"core/features/document\",\n            \"depth\": 1\n          },\n          {\n            \"id\": \"export\",\n            \"name\": \"export\",\n            \"root\": \"core/features/export\",\n            \"depth\": 1\n          },\n          {\n            \"id\": \"format\",\n            \"name\": \"format\",\n            \"root\": \"core/features/format\",\n            \"depth\": 1\n          }\n        ],\n        \"diagnostics\": [],\n        \"metrics\": [\n          {\n            \"id\": \"document\",\n            \"depth\": 1,\n            \"sourceFiles\": 3,\n            \"testFiles\": 0,\n            \"subFeatures\": 0,\n            \"groups\": {}\n          },\n          {\n            \"id\": \"export\",\n            \"depth\": 1,\n            \"sourceFiles\": 3,\n            \"testFiles\": 0,\n            \"subFeatures\": 0,\n            \"groups\": {}\n          },\n          {\n            \"id\": \"format\",\n            \"depth\": 1,\n            \"sourceFiles\": 4,\n            \"testFiles\": 0,\n            \"subFeatures\": 0,\n            \"groups\": {}\n          }\n        ]\n      },\n      \"cms\": {\n        \"ok\": true,\n        \"report\": {\n          \"featureCount\": 3,\n          \"moduleCount\": 0,\n          \"modulesPerFeature\": {\n            \"core/features/document\": 0,\n            \"core/features/export\": 0,\n            \"core/features/format\": 0\n          },\n          \"violations\": []\n        }\n      }\n    },\n    {\n      \"id\": \"gm-adapter\",\n      \"ok\": true,\n      \"coverage\": [],\n      \"inventory\": {\n        \"files\": [\n          \"adapter/src/composition/root.ts\",\n          \"adapter/src/features/document/composition/document.contracts.ts\",\n          \"adapter/src/features/document/composition/document.declaration.ts\",\n          \"adapter/src/features/document/composition/document.group.ts\",\n          \"adapter/src/features/document/composition/document.inputs.ts\",\n          \"adapter/src/features/document/composition/document.module.ts\",\n          \"adapter/src/features/export/composition/export.contracts.ts\",\n          \"adapter/src/features/export/composition/export.declaration.ts\",\n          \"adapter/src/features/export/composition/export.group.ts\",\n          \"adapter/src/features/export/composition/export.inputs.ts\",\n          \"adapter/src/features/export/composition/export.module.ts\",\n          \"adapter/src/features/format/composition/format.contracts.ts\",\n          \"adapter/src/features/format/composition/format.declaration.ts\",\n          \"adapter/src/features/format/composition/format.group.ts\",\n          \"adapter/src/features/format/composition/format.module.ts\",\n          \"adapter/src/index.ts\"\n        ],\n        \"emptyDirectories\": []\n      },\n      \"fms\": {\n        \"ok\": true,\n        \"features\": [\n          {\n            \"id\": \"document\",\n            \"name\": \"document\",\n            \"root\": \"adapter/src/features/document\",\n            \"depth\": 1\n          },\n          {\n            \"id\": \"export\",\n            \"name\": \"export\",\n            \"root\": \"adapter/src/features/export\",\n            \"depth\": 1\n          },\n          {\n            \"id\": \"format\",\n            \"name\": \"format\",\n            \"root\": \"adapter/src/features/format\",\n            \"depth\": 1\n          }\n        ],\n        \"diagnostics\": [],\n        \"metrics\": [\n          {\n            \"id\": \"document\",\n            \"depth\": 1,\n            \"sourceFiles\": 5,\n            \"testFiles\": 0,\n            \"subFeatures\": 0,\n            \"groups\": {}\n          },\n          {\n            \"id\": \"export\",\n            \"depth\": 1,\n            \"sourceFiles\": 5,\n            \"testFiles\": 0,\n            \"subFeatures\": 0,\n            \"groups\": {}\n          },\n          {\n            \"id\": \"format\",\n            \"depth\": 1,\n            \"sourceFiles\": 4,\n            \"testFiles\": 0,\n            \"subFeatures\": 0,\n            \"groups\": {}\n          }\n        ]\n      },\n      \"cms\": {\n        \"ok\": true,\n        \"report\": {\n          \"featureCount\": 3,\n          \"moduleCount\": 3,\n          \"modulesPerFeature\": {\n            \"adapter/src/features/document\": 1,\n            \"adapter/src/features/export\": 1,\n            \"adapter/src/features/format\": 1\n          },\n          \"violations\": []\n        }\n      }\n    },\n    {\n      \"id\": \"author-entry\",\n      \"ok\": true,\n      \"coverage\": [],\n      \"inventory\": {\n        \"files\": [\n          \"consumer/author-entry/features/export-summary/application/ports/export-summary.ts\",\n          \"consumer/author-entry/features/export-summary/application/use-cases/create-export-summary.ts\",\n          \"consumer/author-entry/features/export-summary/composition/export-summary.contracts.ts\",\n          \"consumer/author-entry/features/export-summary/composition/export-summary.declaration.ts\",\n          \"consumer/author-entry/features/export-summary/composition/export-summary.group.ts\",\n          \"consumer/author-entry/features/export-summary/composition/export-summary.module.ts\",\n          \"consumer/author-entry/index.ts\"\n        ],\n        \"emptyDirectories\": []\n      },\n      \"fms\": {\n        \"ok\": true,\n        \"features\": [\n          {\n            \"id\": \"export-summary\",\n            \"name\": \"export-summary\",\n            \"root\": \"consumer/author-entry/features/export-summary\",\n            \"depth\": 1\n          }\n        ],\n        \"diagnostics\": [],\n        \"metrics\": [\n          {\n            \"id\": \"export-summary\",\n            \"depth\": 1,\n            \"sourceFiles\": 6,\n            \"testFiles\": 0,\n            \"subFeatures\": 0,\n            \"groups\": {}\n          }\n        ]\n      },\n      \"cms\": {\n        \"ok\": true,\n        \"report\": {\n          \"featureCount\": 1,\n          \"moduleCount\": 1,\n          \"modulesPerFeature\": {\n            \"consumer/author-entry/features/export-summary\": 1\n          },\n          \"violations\": []\n        }\n      }\n    }\n  ]\n}\n"
+    },
+    {
+      "path": "logs/11-isolated-build.json",
+      "bytes": 272,
+      "sha256": "f5fc3f80cccbb3aae6b4eb885d97603c4effb83535c4543595e9a8b5f0191e00",
+      "content": "{\n  \"command\": [\n    \"pnpm\",\n    \"build\"\n  ],\n  \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document\",\n  \"started_at\": \"2026-12-02T00:01:31.849724+00:00\",\n  \"elapsed_seconds\": 0.39626983900234336,\n  \"exit_code\": 0\n}\n"
+    },
+    {
+      "path": "logs/11-isolated-build.log",
+      "bytes": 28,
+      "sha256": "c6a24f84c194f10a2d73a9bfd244a2472eaf30396d75e7d2fa0bca66006ac8a3",
+      "content": "$ tsc -p tsconfig.core.json\n"
+    },
+    {
+      "path": "logs/12-cache-exact-ef-archives.json",
+      "bytes": 469,
+      "sha256": "2269f6e2139bf143db201da993692ec0b34c408fbc431d94da09a47de19b9a6e",
+      "content": "{\n  \"command\": [\n    \"pnpm\",\n    \"store\",\n    \"add\",\n    \"tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz\",\n    \"tests/module/fixtures/ef/a57167cd5ec067ad8f7c6379ba15937ef25fe698/extension-foundation-node-artifact-0.0.0.tgz\"\n  ],\n  \"cwd\": \"/workspace/scratch/6138846b1f3a/lmu24-proof-refresh-20261201\",\n  \"started_at\": \"2026-12-02T00:01:47.656064+00:00\",\n  \"elapsed_seconds\": 0.4734307139988232,\n  \"exit_code\": 0\n}\n"
+    },
+    {
+      "path": "logs/12-cache-exact-ef-archives.log",
+      "bytes": 227,
+      "sha256": "6c4416b3135c0dc87bbf7d413c83d831e295fb659b7f2649291c8baa64834c56",
+      "content": "+ file:tests/module/fixtures/ef/a57167cd5ec067ad8f7c6379ba15937ef25fe698/extension-foundation-node-artifact-0.0.0.tgz\n+ file:tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz\n"
+    },
+    {
+      "path": "logs/13-documented-m5.json",
+      "bytes": 423,
+      "sha256": "880df2522705e541630cf9696b5381b3f8a3475c6d3b97dd72274a8b1cad7456",
+      "content": "{\n  \"command\": [\n    \"node\",\n    \"--test\",\n    \"--test-name-pattern=^M5 \",\n    \"qualification.test.ts\"\n  ],\n  \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document\",\n  \"env\": {\n    \"QUALIFICATION_SOURCE_SHA\": \"75a59d33d496b3214e759c78a90d795680d9f2d2\"\n  },\n  \"started_at\": \"2026-12-02T00:01:47.658686+00:00\",\n  \"elapsed_seconds\": 28.72649909699976,\n  \"exit_code\": 0\n}\n"
+    },
+    {
+      "path": "logs/13-documented-m5.log",
+      "bytes": 1736,
+      "sha256": "ab804962fcfbf5d1808c37f554111a8b19a9048f263dc80aaac1f6cf20cf9b2d",
+      "content": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n✔ M5 installed external feature composes, preserves contracts and rejects broken package boundaries (28225.258957ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 28679.784441\n"
+    },
+    {
+      "path": "logs/14-restore-source-tools-seeded.json",
+      "bytes": 360,
+      "sha256": "2b5cd72e9013c6601aab9b1f34ba2ec0bbe86b3f319e2840ed2a78eb8f7b10fe",
+      "content": "{\n  \"command\": [\n    \"pnpm\",\n    \"install\",\n    \"--frozen-lockfile\",\n    \"--ignore-scripts\",\n    \"--offline\",\n    \"--network-concurrency=1\",\n    \"--child-concurrency=1\"\n  ],\n  \"cwd\": \"/workspace/scratch/6138846b1f3a/lmu24-proof-refresh-20261201\",\n  \"started_at\": \"2026-12-02T00:01:53.622798+00:00\",\n  \"elapsed_seconds\": 0.6125215369975194,\n  \"exit_code\": -9\n}\n"
+    },
+    {
+      "path": "logs/14-restore-source-tools-seeded.log",
+      "bytes": 260,
+      "sha256": "6d126cf2eef4ba4bc6e01b5cfc14ca1ca960ef10c603277ea1525a2fd0025e0b",
+      "content": "✓ Lockfile passes supply-chain policies (verified 2h ago)\nLockfile is up to date, resolution step is skipped\nProgress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +99\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n"
+    },
+    {
+      "path": "logs/15-restore-source-tools-after-m5.json",
+      "bytes": 447,
+      "sha256": "03585308a797e585999951dc82a8718a80c3c82e4035eefab11ed06481c0f554",
+      "content": "{\n  \"command\": [\n    \"pnpm\",\n    \"install\",\n    \"--frozen-lockfile\",\n    \"--ignore-scripts\",\n    \"--offline\",\n    \"--network-concurrency=1\",\n    \"--child-concurrency=1\",\n    \"--reporter=ndjson\"\n  ],\n  \"cwd\": \"/workspace/scratch/6138846b1f3a/lmu24-proof-refresh-20261201\",\n  \"env\": {\n    \"NODE_OPTIONS\": \"--max-old-space-size=256\"\n  },\n  \"started_at\": \"2026-12-02T00:02:32.513885+00:00\",\n  \"elapsed_seconds\": 2.1145425510003406,\n  \"exit_code\": 1\n}\n"
+    },
+    {
+      "path": "logs/16-restore-source-tools-limited.json",
+      "bytes": 459,
+      "sha256": "5396a4ad7e8d1b3b495b14921c2b165a5a3e86ba405fc0dc7003ce1017b770b7",
+      "content": "{\n  \"command\": [\n    \"pnpm\",\n    \"install\",\n    \"--frozen-lockfile\",\n    \"--ignore-scripts\",\n    \"--network-concurrency=1\",\n    \"--child-concurrency=1\",\n    \"--fetch-retries=0\",\n    \"--fetch-timeout=15000\"\n  ],\n  \"cwd\": \"/workspace/scratch/6138846b1f3a/lmu24-proof-refresh-20261201\",\n  \"env\": {\n    \"NODE_OPTIONS\": \"--max-old-space-size=256\"\n  },\n  \"started_at\": \"2026-12-02T00:03:05.386327+00:00\",\n  \"elapsed_seconds\": 10.406474221999815,\n  \"exit_code\": 0\n}\n"
+    },
+    {
+      "path": "logs/16-restore-source-tools-limited.log",
+      "bytes": 781,
+      "sha256": "380c3f6ff59fc411798d125d1f5a44e7c1e8b123fa1f9d0117073713c6c5e647",
+      "content": "✓ Lockfile passes supply-chain policies (verified 2h ago)\nLockfile is up to date, resolution step is skipped\nProgress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +99\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\nProgress: resolved 99, reused 93, downloaded 0, added 93\nProgress: resolved 99, reused 93, downloaded 1, added 93\nProgress: resolved 99, reused 93, downloaded 1, added 94\nProgress: resolved 99, reused 93, downloaded 2, added 94\nProgress: resolved 99, reused 93, downloaded 6, added 99, done\n\ndevDependencies:\n+ @extension-foundation/core 0.0.0\n+ @extension-foundation/node-artifact 0.0.0\n+ electron 45.5.0\n+ oxlint 1.83.0\n+ oxlint-tsgolint 7.0.2001\n+ stack-toolchain 0.4.0\n+ yaml 2.9.0\n\nDone in 10.2s using pnpm v11.25.0\n"
+    },
+    {
+      "path": "logs/17-independent-consumer-install.json",
+      "bytes": 309,
+      "sha256": "aef45e55271dfdf23c7e8d5bec7a555138539c254a63d71a0c314348d476edba",
+      "content": "{\n  \"command\": [\n    \"npm\",\n    \"install\",\n    \"--offline\",\n    \"--ignore-scripts\",\n    \"--no-audit\",\n    \"--no-fund\"\n  ],\n  \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer\",\n  \"started_at\": \"2026-12-02T00:24:51.895112+00:00\",\n  \"elapsed_seconds\": 0.3578480850010237,\n  \"exit_code\": 0\n}\n"
+    },
+    {
+      "path": "logs/17-independent-consumer-install.log",
+      "bytes": 177,
+      "sha256": "68650d4ce4b4174dcca724e56503501e38b493c341ff1762773127a8e45851f1",
+      "content": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\nadded 5 packages in 284ms\n"
+    },
+    {
+      "path": "logs/18-author-compiler-version.json",
+      "bytes": 355,
+      "sha256": "4100b7109999510d5c1c27499bdfb0b096981150155135652884964939bf5304",
+      "content": "{\n  \"command\": [\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.bin/tsc\",\n    \"--version\"\n  ],\n  \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer\",\n  \"started_at\": \"2026-12-02T00:25:29.109567+00:00\",\n  \"elapsed_seconds\": 0.07137731199691189,\n  \"exit_code\": 0\n}\n"
+    },
+    {
+      "path": "logs/18-author-compiler-version.log",
+      "bytes": 14,
+      "sha256": "41024334022fa58f9c7337359517de307cbcfc6055c19f2b734245eacc2fe97a",
+      "content": "Version 7.0.2\n"
+    },
+    {
+      "path": "logs/19-author-compile.json",
+      "bytes": 388,
+      "sha256": "97be4f71866bb4dba95cbe677ad459c6a9683b5f2d751116f68ce771ab587f41",
+      "content": "{\n  \"command\": [\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.bin/tsc\",\n    \"-p\",\n    \"tsconfig.json\",\n    \"--listFiles\"\n  ],\n  \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer\",\n  \"started_at\": \"2026-12-02T00:25:29.181213+00:00\",\n  \"elapsed_seconds\": 0.23053305899884435,\n  \"exit_code\": 0\n}\n"
+    },
+    {
+      "path": "logs/19-author-compile.log",
+      "bytes": 42705,
+      "sha256": "a4d498d760faf9a01388c3e4d5b3826933303eecdc675c6cccef7a9862b94a2c",
+      "content": "/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es5.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2016.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2018.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2019.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2021.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2022.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2023.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.core.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.collection.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.generator.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.iterable.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.promise.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.proxy.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.reflect.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.symbol.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.symbol.wellknown.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2016.array.include.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2016.intl.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.arraybuffer.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.date.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.object.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.sharedmemory.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.string.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.intl.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.typedarrays.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2018.asyncgenerator.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2018.asynciterable.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2018.intl.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2018.promise.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2018.regexp.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2019.array.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2019.object.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2019.string.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2019.symbol.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2019.intl.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.bigint.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.date.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.promise.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.sharedmemory.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.string.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.symbol.wellknown.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.intl.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.number.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2021.promise.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2021.string.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2021.weakref.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2021.intl.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2022.array.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2022.error.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2022.intl.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2022.object.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2022.string.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2022.regexp.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2023.array.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2023.collection.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2023.intl.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.arraybuffer.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.collection.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.object.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.promise.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.regexp.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.sharedmemory.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.string.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.float16.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.esnext.disposable.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.decorators.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.decorators.legacy.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/document/application/ports/document.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/document/application/use-cases/create-document-commands.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/document/composition/document.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/format/application/ports/format.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/format/application/use-cases/create-plain-format.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/format/application/use-cases/create-marked-format.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/format/composition/format.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/export/application/ports/export.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/export/application/use-cases/create-export-commands.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/features/export/composition/export.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document/dist/index.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/src/features/word-statistics/application/ports/text-source.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/src/features/word-statistics/application/use-cases/create-word-statistics.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/src/features/word-statistics/composition/word-statistics.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/src/index.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/core/dist/features/authoring/wire-types.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/core/dist/features/authoring/helpers.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/core/dist/features/authoring/diagnostic-types.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/core/dist/features/authoring/internal.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/core/dist/index.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/types.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/wiring-types.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/composition/root.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/ports.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/entry-store.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/entry.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/group-collection.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/group.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/contract.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/wiring.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/wiring-values.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/factory.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/features/construction/format-failure.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/assembly/dist/index.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/resources/dist/features/scope/types.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/resources/dist/features/scope/scope.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/resources/dist/composition/root.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/resources/dist/features/scope/errors.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@get-modular/resources/dist/index.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document-gm/dist/features/document/composition/document.contracts.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document-gm/dist/features/format/composition/format.contracts.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document-gm/dist/features/export/composition/export.contracts.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document-gm/dist/features/format/composition/format.module.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document-gm/dist/features/format/composition/format.group.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document-gm/dist/composition/root.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/node_modules/@fixture/portable-document-gm/dist/index.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer/probe.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/compatibility/iterators.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/globals.typedarray.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/buffer.buffer.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/globals.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/web-globals/abortcontroller.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/web-globals/crypto.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/web-globals/domexception.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/web-globals/events.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/utility.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/header.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/readable.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/fetch.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/formdata.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/connector.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/client-stats.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/client.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/errors.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/dispatcher.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/global-dispatcher.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/global-origin.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/pool-stats.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/pool.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/handlers.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/balanced-pool.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/round-robin-pool.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/h2c-client.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/agent.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/mock-interceptor.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/mock-call-history.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/mock-agent.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/mock-client.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/mock-pool.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/snapshot-agent.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/mock-errors.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/proxy-agent.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/socks5-proxy-agent.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/env-http-proxy-agent.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/retry-handler.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/retry-agent.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/api.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/cache-interceptor.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/interceptors.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/util.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/cookies.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/patch.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/websocket.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/eventsource.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/diagnostics-channel.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/content-type.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/cache.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/undici-types@7.24.6/node_modules/undici-types/index.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/web-globals/fetch.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/web-globals/navigator.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/web-globals/storage.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/web-globals/streams.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/assert.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/assert/strict.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/async_hooks.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/buffer.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/child_process.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/cluster.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/console.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/constants.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/crypto.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/dgram.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/diagnostics_channel.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/dns.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/dns/promises.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/domain.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/events.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/fs.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/fs/promises.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/http.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/http2.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/https.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/inspector.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/inspector.generated.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/module.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/net.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/os.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/path.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/perf_hooks.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/process.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/punycode.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/querystring.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/readline.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/readline/promises.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/repl.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/sea.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/sqlite.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/stream.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/stream/promises.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/stream/consumers.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/stream/web.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/string_decoder.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/test.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/timers.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/timers/promises.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/tls.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/trace_events.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/tty.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/url.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/util.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/v8.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/vm.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/wasi.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/worker_threads.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/zlib.d.ts\n/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.pnpm/@types+node@24.19.1/node_modules/@types/node/index.d.ts\n"
+    },
+    {
+      "path": "logs/20-author-probe.json",
+      "bytes": 240,
+      "sha256": "74197461d0304b1ccef6f9fd5428de9ad4b4d23f62e5545a7f75ea8dd10173a0",
+      "content": "{\n  \"command\": [\n    \"node\",\n    \"dist/probe.js\"\n  ],\n  \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer\",\n  \"started_at\": \"2026-12-02T00:25:29.412075+00:00\",\n  \"elapsed_seconds\": 0.0882265299987921,\n  \"exit_code\": 0\n}\n"
+    },
+    {
+      "path": "logs/20-author-probe.log",
+      "bytes": 463,
+      "sha256": "622ca771a65aee2c2f8046a6e945dfec6f3d48a78c2392424847f1adaf022298",
+      "content": "{\"useful\":{\"revision\":7,\"words\":4,\"codePoints\":20,\"codeUnits\":21},\"deniedEdit\":{\"status\":\"rejected\",\"reason\":\"denied\"},\"deniedPublication\":{\"status\":\"rejected\",\"reason\":\"denied\"},\"readOnly\":true,\"emptyWhitespace\":true,\"freshRevision\":true,\"leasesBeforeClose\":1}\n{\"close\":{\"complete\":true,\"settled\":true,\"debts\":[]},\"leasesAfterClose\":0}\n{\"missingCapability\":\"fixture/document/state\",\"preparation\":\"failed\",\"code\":\"assembly.prepare.unresolved-binding\",\"leases\":0}\n"
+    },
+    {
+      "path": "logs/21-reject-write-authority.json",
+      "bytes": 467,
+      "sha256": "7cab0429330350670d73821dde69f46201ae1e3b1ca058466c25301e9e06d601",
+      "content": "{\n  \"command\": [\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.bin/tsc\",\n    \"-p\",\n    \"tsconfig.no-write.json\"\n  ],\n  \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer\",\n  \"started_at\": \"2026-12-02T00:27:29.652618+00:00\",\n  \"elapsed_seconds\": 0.30611914499968407,\n  \"exit_code\": 1,\n  \"expected_nonzero\": true,\n  \"expected_diagnostic\": \"TS2339\",\n  \"control_passed\": true\n}\n"
+    },
+    {
+      "path": "logs/21-reject-write-authority.log",
+      "bytes": 114,
+      "sha256": "c6f76b4b9fb837f937907bf79bfef28ea75ee4403bd588c99e088cc11ae80d48",
+      "content": "controls/write-authority.ts(3,12): error TS2339: Property 'edit' does not exist on type 'WordStatisticsCommands'.\n"
+    },
+    {
+      "path": "logs/22-final-compile-explicit-type-roots.json",
+      "bytes": 515,
+      "sha256": "0700aa86948f2cd9555416604f8cb2cc1f2a82efd534ff48facd4cff6221cbfd",
+      "content": "{\n  \"command\": [\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/.bin/tsc\",\n    \"-p\",\n    \"tsconfig.json\",\n    \"--typeRoots\",\n    \"/workspace/scratch/6138846b1f3a/cold-author-20261202/reference/tests/qualification/portable-document/node_modules/@types\"\n  ],\n  \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer\",\n  \"started_at\": \"2026-12-02T00:32:15.047791+00:00\",\n  \"elapsed_seconds\": 0.2631037249993824,\n  \"exit_code\": 0\n}\n"
+    },
+    {
+      "path": "logs/22-final-compile-explicit-type-roots.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content": ""
+    },
+    {
+      "path": "logs/23-final-exact-refusal-probe.json",
+      "bytes": 241,
+      "sha256": "5e99075899caecf9386bce0020645c7932b30e9c06fa693dce32899d2b236465",
+      "content": "{\n  \"command\": [\n    \"node\",\n    \"dist/probe.js\"\n  ],\n  \"cwd\": \"/workspace/scratch/6138846b1f3a/cold-author-20261202/consumer\",\n  \"started_at\": \"2026-12-02T00:32:15.311228+00:00\",\n  \"elapsed_seconds\": 0.10016527900006622,\n  \"exit_code\": 0\n}\n"
+    },
+    {
+      "path": "logs/23-final-exact-refusal-probe.log",
+      "bytes": 463,
+      "sha256": "622ca771a65aee2c2f8046a6e945dfec6f3d48a78c2392424847f1adaf022298",
+      "content": "{\"useful\":{\"revision\":7,\"words\":4,\"codePoints\":20,\"codeUnits\":21},\"deniedEdit\":{\"status\":\"rejected\",\"reason\":\"denied\"},\"deniedPublication\":{\"status\":\"rejected\",\"reason\":\"denied\"},\"readOnly\":true,\"emptyWhitespace\":true,\"freshRevision\":true,\"leasesBeforeClose\":1}\n{\"close\":{\"complete\":true,\"settled\":true,\"debts\":[]},\"leasesAfterClose\":0}\n{\"missingCapability\":\"fixture/document/state\",\"preparation\":\"failed\",\"code\":\"assembly.prepare.unresolved-binding\",\"leases\":0}\n"
+    }
+  ],
+  "environmentDiagnosticNotEmbedded": {
+    "path": "logs/15-restore-source-tools-after-m5.log",
+    "bytes": 307281,
+    "sha256": "b064347048853433f7296ec2638ed43273733d6817f416e3fc77497e212fab03",
+    "reason": "Repetitive package-store debug output from the unsuccessful environment repair; its command/outcome and successful replacement are retained. Not source, package or execution qualification evidence."
+  },
+  "rootReview": {
+    "reviewedAt": "2026-12-02T00:38:57.386100+00:00",
+    "sourceHashesVerified": true,
+    "allFiveRuntimeArchivesAndInstalledFileSetsIndependentlyCompared": true,
+    "installedRegularFileCounts": [
+      23,
+      33,
+      52,
+      44,
+      16
+    ],
+    "exactRefusalAssertionReviewed": true,
+    "initialAndFinalProbeLogsRead": true,
+    "negativeCompileLogRead": true,
+    "readmeExplicitTypeRootsCommandReviewed": true,
+    "newTestExecutionByRoot": false,
+    "claim": "Bounded ordinary-function authoring through the already assembled public Document root; the existing GM-dependent sole-root case and accepted EF lifecycle remain separate."
+  }
+}

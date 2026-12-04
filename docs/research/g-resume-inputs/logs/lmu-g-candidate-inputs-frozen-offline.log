@@ -1,0 +1,3 @@
+? Verifying lockfile against supply-chain policies (267 entries)...
+✗ Lockfile failed supply-chain policy check (267 entries in 102ms)
+[ERR_PNPM_NO_OFFLINE_META] Failed to resolve @agent-teams/document-authoring in package mirror /home/agent/.cache/pnpm/v11/metadata-full/registry.npmjs.org/@agent-teams/document-authoring.jsonl

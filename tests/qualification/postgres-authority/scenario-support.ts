@@ -1,13 +1,26 @@
 import assert from "node:assert/strict";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { startOwner, type OwnedProcess } from "./process-fixture.ts";
+import { nativeChildren, startOwner, type OwnedProcess } from "./process-fixture.ts";
 import { sql, type PgConnection } from "./infrastructure.ts";
-import { parseState, record, string, type HostConfig, type State } from "./protocol.ts";
+import { parseState, record, string, type CohortRequest, type CohortResult, type HostConfig, type State } from "./protocol.ts";
+import { createCohortOwner, type CohortOwner } from "./cohort-owner.ts";
+import { cohortLane, parseCohortRequest, type CohortLane } from "./cohort-wire.ts";
 
+/** Native fault injection stays in the observing TEST Campaign, outside Host authority. */
+export interface CohortBridgeProbe {
+  readonly request?: (request: CohortRequest) => void;
+  readonly replies?: (request: CohortRequest, response: CohortResult) => readonly CohortResult[];
+}
+type CohortConnection = { readonly owner: CohortOwner; readonly domain: string; readonly probe?: CohortBridgeProbe };
 type Message = Record<string, unknown>;
 interface Waiter { readonly matches: (message: Message) => boolean; readonly reply: PromiseWithResolvers<Message> }
+type NativeCredit = CohortLane | "lookup";
+type NativeCounts = Record<NativeCredit, number>;
+const childNativeLimits: NativeCounts = { data: 4, initialization: 1, cancel: 1, stop: 1, lookup: 1 };
+const hostNativeLimits: NativeCounts = { data: 8, initialization: 1, cancel: 2, stop: 2, lookup: 4 };
+function nativeCounts(): NativeCounts { return { data: 0, initialization: 0, cancel: 0, stop: 0, lookup: 0 }; }
 
 async function observed<T>(original: Promise<T>, description: string): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -27,11 +40,23 @@ export class HostClient {
   readonly #pending = new Map<string, PromiseWithResolvers<unknown>>();
   readonly #events: Message[] = [];
   readonly #waiters: Waiter[] = [];
+  readonly #cohort: CohortConnection | undefined;
+  readonly #cohortFlights = new Set<Promise<unknown>>();
+  readonly #pumpCompletion: Promise<void>;
+  readonly #cohortCounts = nativeCounts();
+  readonly #cohortAcquisitions = new Map<string, NativeCounts>();
+  readonly #cohortWrites: Record<CohortLane, Promise<unknown>> = {
+    data: Promise.resolve(), initialization: Promise.resolve(), cancel: Promise.resolve(), stop: Promise.resolve(),
+  };
+  #cohortRefusal = false;
   #sequence = 0;
   #failure: unknown;
-  constructor(native: OwnedProcess, lockFile: string, clients: Set<number>) {
+  constructor(native: OwnedProcess, lockFile: string, clients: Set<number>, cohort?: CohortConnection) {
     this.native = native; this.lockFile = lockFile; this.#clients = clients;
-    void this.#pump().catch((cause: unknown) => {
+    this.#cohort = cohort;
+    void native.exited.then(() => { cohort?.owner.detach(this); return null; });
+    this.#pumpCompletion = this.#pump();
+    void this.#pumpCompletion.catch((cause: unknown) => {
       this.#failure = cause;
       for (const pending of this.#pending.values()) { pending.reject(cause); } this.#pending.clear();
       for (const waiter of this.#waiters.splice(0)) { waiter.reply.reject(cause); }
@@ -40,6 +65,14 @@ export class HostClient {
   async #pump(): Promise<void> {
     for (;;) {
       const message = record(await this.native.nextMessage());
+      if (message["type"] === "cohort-attached") {
+        const cohort = this.#cohort; assert.ok(cohort !== undefined);
+        assert.deepEqual(Object.keys(message).toSorted(), ["domainId", "ownerEpoch", "pid", "type"]);
+        assert.equal(message["domainId"], cohort.domain); assert.equal(message["pid"], this.native.pid);
+        const epoch = string(message["ownerEpoch"]); assert.match(epoch, /^[1-9]\d*$/u);
+        cohort.owner.attach(this, cohort.domain, epoch, this.native.running); continue;
+      }
+      if (message["type"] === "native-request") { this.#nativeRequest(message); continue; }
       if (message["type"] === "reply") {
         const id = string(message["id"]); const pending = this.#pending.get(id); assert.ok(pending, "unowned Host reply");
         this.#pending.delete(id);
@@ -51,6 +84,59 @@ export class HostClient {
         else { this.#events.push(message); assert.ok(this.#events.length < 256, "bounded observer event history"); }
       }
     }
+  }
+  #nativeRequest(message: Message): void {
+    const cohort = this.#cohort; assert.ok(cohort !== undefined);
+    const request = parseCohortRequest(message); assert.equal(request.operation.key.domainId, cohort.domain);
+    cohort.probe?.request?.(request);
+    const lane = cohortLane(request.operation); const credit = request.operation.action === "lookup" ? "lookup" : lane;
+    const key = request.operation.key;
+    const acquisition = JSON.stringify([key.domainId, key.ownerEpoch, key.acquisitionId, key.generation]);
+    const active = this.#cohortAcquisitions.get(acquisition) ?? nativeCounts();
+    if (active[credit] >= childNativeLimits[credit] || this.#cohortCounts[credit] >= hostNativeLimits[credit]) {
+      this.#refuseNative(request, lane); return;
+    }
+    assert.ok(this.#cohortAcquisitions.has(acquisition) || this.#cohortAcquisitions.size < 64, "bounded active native acquisition census");
+    this.#cohortAcquisitions.set(acquisition, active); active[credit] += 1; this.#cohortCounts[credit] += 1;
+    const original = cohort.owner.dispatch(this, request).then(outcome => {
+      const response: CohortResult = { type: "native-result", id: request.id, outcome };
+      const replies = cohort.probe?.replies?.(request, response) ?? [response];
+      assert.ok(replies.length <= 2, "bounded TEST native reply fault");
+      return this.#writeNativeReplies(replies, lane);
+    });
+    this.#retainNativeReply(original, () => {
+      active[credit] -= 1; this.#cohortCounts[credit] -= 1;
+      if (Object.values(active).every(count => count === 0)) { this.#cohortAcquisitions.delete(acquisition); }
+    });
+  }
+  #writeNativeReplies(replies: readonly CohortResult[], lane: CohortLane): Promise<null> {
+    // Operations dispatch independently. Only their bounded reply write
+    // callbacks serialize, retaining each child's reserved control slot.
+    const written = this.#cohortWrites[lane].then(async () => {
+      for (const reply of replies) { await this.native.send(reply, lane); }
+      return null;
+    });
+    this.#cohortWrites[lane] = written.catch(() => null); return written;
+  }
+  #refuseNative(request: CohortRequest, lane: CohortLane): void {
+    assert.equal(this.#cohortRefusal, false, "bounded native capacity refusal reply"); this.#cohortRefusal = true;
+    const response: CohortResult = { type: "native-result", id: request.id,
+      outcome: { status: "refused", key: request.operation.key, reason: "capacity" } };
+    this.#retainNativeReply(this.#writeNativeReplies([response], lane), () => { this.#cohortRefusal = false; });
+  }
+  #retainNativeReply(original: Promise<unknown>, release: () => void): void {
+    this.#cohortFlights.add(original);
+    void original.then(() => {
+      this.#cohortFlights.delete(original); release(); return null;
+    }, (cause: unknown) => {
+      this.#cohortFlights.delete(original); release();
+      if (this.native.running()) { this.#failure ??= cause; }
+    });
+  }
+  /** Original native calls outlive a disconnected Host observer. */
+  async settleCohortBridge(): Promise<void> {
+    await Promise.allSettled([this.native.captured, this.#pumpCompletion]);
+    await Promise.allSettled(this.#cohortFlights);
   }
   call(command: string, fields: Readonly<Record<string, unknown>> = {}): Promise<unknown> {
     if (this.#failure !== undefined) { return Promise.reject(this.#failure); }
@@ -97,10 +183,7 @@ export class HostClient {
           // All SQL clients are direct execFile children. With every Node
           // thread stopped, no callback can spawn another readback/lookup child
           // between this actual kernel census and the owner's SIGKILL.
-          const children = await readFile("/proc/" + this.native.pid + "/task/" + this.native.pid + "/children", "utf8");
-          for (const child of children.trim().split(/\s+/u).filter(value => value.length > 0)) {
-            const pid = Number(child); assert.ok(Number.isSafeInteger(pid) && pid > 0); this.#clients.add(pid);
-          }
+          for (const pid of await nativeChildren(this.native.pid)) { this.#clients.add(pid); }
         }
       }
     } catch (cause) { failures.push(cause); }
@@ -116,8 +199,10 @@ export interface Campaign {
   readonly script: string;
   readonly owners: HostClient[];
   readonly orphanClients: Set<number>;
+  cohorts?: CohortOwner;
+  cohortProbe?: CohortBridgeProbe;
 }
-export async function launch(campaign: Campaign, domain: string, options: Partial<Pick<HostConfig, "unsafeGate" | "mode" | "law" | "maxAttempts" | "ingress" | "management" | "unsafeEarlyIngressRelease" | "incompleteInitialRelease" | "installed" | "failInstalledPreparation">> = {}): Promise<HostClient> {
+export async function launch(campaign: Campaign, domain: string, options: Partial<Pick<HostConfig, "unsafeGate" | "mode" | "law" | "maxAttempts" | "ingress" | "management" | "unsafeEarlyIngressRelease" | "incompleteInitialRelease" | "installed" | "failInstalledPreparation" | "processCohort">> = {}): Promise<HostClient> {
   const directory = join(campaign.directory, domain); await mkdir(directory, { recursive: true, mode: 0o700 });
   const config: HostConfig = { connection: campaign.connection, domain, directory, mode: options.mode ?? "runtime",
     ...(options.maxAttempts === undefined ? {} : { maxAttempts: options.maxAttempts }),
@@ -127,12 +212,16 @@ export async function launch(campaign: Campaign, domain: string, options: Partia
     ...(options.incompleteInitialRelease === true ? { incompleteInitialRelease: true } : {}),
     ...(options.installed === undefined ? {} : { installed: options.installed }),
     ...(options.failInstalledPreparation === true ? { failInstalledPreparation: true } : {}),
+    ...(options.processCohort === true ? { processCohort: true } : {}),
     ...(options.law === undefined ? {} : { law: options.law }),
     ...(options.unsafeGate === true ? { unsafeGate: true } : {}) };
   const path = join(directory, "config-" + campaign.owners.length + ".json"); await writeFile(path, JSON.stringify(config), { mode: 0o600 });
   const lockFile = join(directory, "owner.lock");
+  if (options.processCohort === true) { campaign.cohorts ??= createCohortOwner(campaign.directory, join(dirname(campaign.script), "cohort-child.js")); }
   const native = await startOwner({ lockFile, script: campaign.script, args: [path] });
-  const owner = new HostClient(native, lockFile, campaign.orphanClients); campaign.owners.push(owner); return owner;
+  const cohort = options.processCohort === true && campaign.cohorts !== undefined ? { owner: campaign.cohorts, domain,
+    ...(campaign.cohortProbe === undefined ? {} : { probe: campaign.cohortProbe }) } : undefined;
+  const owner = new HostClient(native, lockFile, campaign.orphanClients, cohort); campaign.owners.push(owner); return owner;
 }
 
 /** Timeout is a failing observation, never evidence of release or noncommit. */

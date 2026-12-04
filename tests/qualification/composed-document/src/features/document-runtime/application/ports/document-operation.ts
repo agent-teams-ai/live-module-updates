@@ -1,6 +1,8 @@
 import type { DocumentCommands, DocumentSnapshot, EditResult, ExportCommands, ExportResult } from "@fixture/portable-document";
 import type { BoundInvocation, InvocationFacade } from "live-module-updates";
 import type { SummaryCommands, SummaryOutcome } from "../../../export-summary/application/ports/export-summary.js";
+import type { DocumentStreamCommand, DocumentStreamPort as StreamPort, DocumentStreamResult } from "./document-stream/contract.js";
+export type { DocumentStreamCommand, DocumentStreamResult } from "./document-stream/contract.js";
 
 /** This application owns its finite operations; the LMU library owns admission outcomes. */
 export type DocumentCommand =
@@ -9,35 +11,8 @@ export type DocumentCommand =
   | { readonly kind: "nested-summary" | "held-view"; readonly barrier: string }
   | DocumentStreamCommand;
 
-/** Local callbacks only: neither this command nor its producer is an IPC message. */
-export interface DocumentStreamCommand {
-  readonly kind: "stream";
-  readonly cancellation: {
-    readonly requested: () => boolean;
-    readonly subscribe: (listener: () => void) => () => void;
-  };
-  readonly receive: (chunk: Uint8Array) => PromiseLike<"continue" | "stop">;
-}
-
-export interface DocumentStreamResult {
-  readonly status: "completed" | "cancelled" | "stopped" | "limit" | "failed";
-  readonly items: number;
-  readonly bytes: number;
-  readonly failure?: { readonly phase: "open" | "producer" | "consumer" | "cancel"; readonly cause: unknown };
-  readonly subscriptionFailure?: { readonly cause: unknown };
-  readonly finalization: { readonly status: "not-opened" | "completed" }
-    | { readonly status: "failed"; readonly cause: unknown };
-}
-
-export interface DocumentStreamPort {
-  readonly open: (context: BoundInvocation<readonly [DocumentCommand], DocumentReply>) => {
-    readonly stream: AsyncGenerator<Uint8Array, void, void>;
-    readonly cancel: () => void;
-    /** The original owner observation; iterator return alone is not cleanup evidence. */
-    readonly finalized: Promise<void>;
-  };
-  readonly limits: { readonly chunkBytes: number; readonly bytes: number; readonly items: number };
-}
+/** Preserve the existing authored operation's exact invocation context. */
+export type DocumentStreamPort = StreamPort<BoundInvocation<readonly [DocumentCommand], DocumentReply>>;
 
 export type DocumentReply =
   | { readonly kind: "document"; readonly snapshot: DocumentSnapshot }

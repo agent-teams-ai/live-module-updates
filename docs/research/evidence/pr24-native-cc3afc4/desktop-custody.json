@@ -1,0 +1,266 @@
+{
+  "custodyJoined": true,
+  "unresolvedLaunches": 0,
+  "sessions": [
+    {
+      "pid": 22537,
+      "runtime": {
+        "argv": [
+          "/home/runner/work/_temp/lmu-electron/distribution/electron",
+          "--inspect=0",
+          "--remote-debugging-port=0",
+          "/tmp/lmu-pg-consumer-VdYb5X/consumer/desktop-out/desktop/main.js",
+          "/tmp/lmu-pg-consumer-VdYb5X/owners/desktop-journey/desktop.json"
+        ],
+        "electron": "45.5.0",
+        "node": "24.22.3",
+        "chromium": "156.0.8078.109",
+        "pid": 22537,
+        "initialAppReady": true,
+        "initialWindowCount": 1
+      },
+      "sandboxed": true,
+      "originalExit": {
+        "code": 0,
+        "signal": null
+      },
+      "stdout": "{\"type\":\"desktop-client-closed\",\"closed\":true,\"connections\":0,\"receiverRemoved\":true}\n",
+      "stderr": "[22537:1129/125729.518345:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[22537:1129/125729.518408:ERROR:dbus/object_proxy.cc:589] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[22537:1129/125729.518480:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[22537:1129/125729.518491:ERROR:dbus/object_proxy.cc:589] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \nDebugger ending on ws://127.0.0.1:41163/9b81ad63-aae3-48a5-9df3-21b2b052d7e0\nFor help, see: https://nodejs.org/learn/getting-started/debugging\n",
+      "truncated": false
+    },
+    {
+      "pid": 22797,
+      "runtime": {
+        "argv": [
+          "/home/runner/work/_temp/lmu-electron/distribution/electron",
+          "--inspect=0",
+          "--remote-debugging-port=0",
+          "/tmp/lmu-pg-consumer-VdYb5X/consumer/desktop-out/desktop/main.js",
+          "/tmp/lmu-pg-consumer-VdYb5X/owners/desktop-journey/desktop.json"
+        ],
+        "electron": "45.5.0",
+        "node": "24.22.3",
+        "chromium": "156.0.8078.109",
+        "pid": 22797,
+        "initialAppReady": true,
+        "initialWindowCount": 1
+      },
+      "sandboxed": true,
+      "originalExit": {
+        "code": 0,
+        "signal": null
+      },
+      "stdout": "{\"type\":\"desktop-client-closed\",\"closed\":true,\"connections\":0,\"receiverRemoved\":true}\n",
+      "stderr": "Debugger ending on ws://127.0.0.1:38759/5c2c4558-2b9e-4432-8a5d-545bd43cf61e\nFor help, see: https://nodejs.org/learn/getting-started/debugging\n",
+      "truncated": false
+    },
+    {
+      "pid": 23156,
+      "runtime": {
+        "argv": [
+          "/home/runner/work/_temp/lmu-electron/distribution/electron",
+          "--inspect=0",
+          "--remote-debugging-port=0",
+          "/tmp/lmu-pg-consumer-VdYb5X/consumer/desktop-out/desktop/main.js",
+          "/tmp/lmu-pg-consumer-VdYb5X/owners/desktop-client-loss/desktop.json"
+        ],
+        "electron": "45.5.0",
+        "node": "24.22.3",
+        "chromium": "156.0.8078.109",
+        "pid": 23156,
+        "initialAppReady": true,
+        "initialWindowCount": 1
+      },
+      "sandboxed": true,
+      "originalExit": {
+        "code": 0,
+        "signal": null
+      },
+      "stdout": "{\"type\":\"desktop-client-closed\",\"closed\":true,\"connections\":0,\"receiverRemoved\":true}\n",
+      "stderr": "[23156:1129/125732.560996:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[23245:1129/125732.656440:FATAL:content/child/child_thread_impl.cc:379] Crashing because hung\n[23156:1129/125732.666498:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\nDebugger ending on ws://127.0.0.1:42427/a08d5830-5f6d-4059-9a8e-88bebda6e45e\nFor help, see: https://nodejs.org/learn/getting-started/debugging\n",
+      "truncated": false
+    },
+    {
+      "pid": 23285,
+      "runtime": {
+        "argv": [
+          "/home/runner/work/_temp/lmu-electron/distribution/electron",
+          "--inspect=0",
+          "--remote-debugging-port=0",
+          "/tmp/lmu-pg-consumer-VdYb5X/consumer/desktop-out/desktop/main.js",
+          "/tmp/lmu-pg-consumer-VdYb5X/owners/desktop-client-loss/desktop.json"
+        ],
+        "electron": "45.5.0",
+        "node": "24.22.3",
+        "chromium": "156.0.8078.109",
+        "pid": 23285,
+        "initialAppReady": true,
+        "initialWindowCount": 1
+      },
+      "sandboxed": true,
+      "originalExit": {
+        "code": 0,
+        "signal": null
+      },
+      "stdout": "{\"type\":\"desktop-client-closed\",\"closed\":true,\"connections\":0,\"receiverRemoved\":true}\n",
+      "stderr": "Debugger ending on ws://127.0.0.1:46227/bc9b2768-72bc-4cdc-a699-0aea38ece3a5\nFor help, see: https://nodejs.org/learn/getting-started/debugging\n",
+      "truncated": false
+    },
+    {
+      "pid": 23647,
+      "runtime": {
+        "argv": [
+          "/home/runner/work/_temp/lmu-electron/distribution/electron",
+          "--inspect=0",
+          "--remote-debugging-port=0",
+          "/tmp/lmu-pg-consumer-VdYb5X/consumer/desktop-out/desktop/main.js",
+          "/tmp/lmu-pg-consumer-VdYb5X/owners/desktop-debt/desktop.json"
+        ],
+        "electron": "45.5.0",
+        "node": "24.22.3",
+        "chromium": "156.0.8078.109",
+        "pid": 23647,
+        "initialAppReady": true,
+        "initialWindowCount": 1
+      },
+      "sandboxed": true,
+      "originalExit": {
+        "code": 0,
+        "signal": null
+      },
+      "stdout": "{\"type\":\"desktop-client-closed\",\"closed\":true,\"connections\":0,\"receiverRemoved\":true}\n",
+      "stderr": "Debugger ending on ws://127.0.0.1:41171/21e116b1-184a-419c-ae4e-31fee4835469\nFor help, see: https://nodejs.org/learn/getting-started/debugging\n",
+      "truncated": false
+    },
+    {
+      "pid": 24127,
+      "runtime": {
+        "argv": [
+          "/home/runner/work/_temp/lmu-electron/distribution/electron",
+          "--inspect=0",
+          "--remote-debugging-port=0",
+          "/tmp/lmu-pg-consumer-VdYb5X/consumer/desktop-out/desktop/main.js",
+          "/tmp/lmu-pg-consumer-VdYb5X/owners/desktop-close-join/desktop.json"
+        ],
+        "electron": "45.5.0",
+        "node": "24.22.3",
+        "chromium": "156.0.8078.109",
+        "pid": 24127,
+        "initialAppReady": true,
+        "initialWindowCount": 1
+      },
+      "sandboxed": true,
+      "originalExit": {
+        "code": 0,
+        "signal": null
+      },
+      "stdout": "{\"type\":\"desktop-client-closed\",\"closed\":true,\"connections\":0,\"receiverRemoved\":true}\n",
+      "stderr": "Debugger ending on ws://127.0.0.1:44533/e5092c8c-4eb3-4a67-8e77-bf7a71befc95\nFor help, see: https://nodejs.org/learn/getting-started/debugging\n",
+      "truncated": false
+    },
+    {
+      "pid": 24481,
+      "runtime": {
+        "argv": [
+          "/home/runner/work/_temp/lmu-electron/distribution/electron",
+          "--inspect=0",
+          "--remote-debugging-port=0",
+          "/tmp/lmu-pg-consumer-VdYb5X/consumer/desktop-out/desktop/main.js",
+          "/tmp/lmu-pg-consumer-VdYb5X/owners/desktop-stale-preview/desktop.json"
+        ],
+        "electron": "45.5.0",
+        "node": "24.22.3",
+        "chromium": "156.0.8078.109",
+        "pid": 24481,
+        "initialAppReady": true,
+        "initialWindowCount": 1
+      },
+      "sandboxed": true,
+      "originalExit": {
+        "code": 0,
+        "signal": null
+      },
+      "stdout": "{\"type\":\"desktop-client-closed\",\"closed\":true,\"connections\":0,\"receiverRemoved\":true}\n",
+      "stderr": "Debugger ending on ws://127.0.0.1:33229/e61c8efb-9dcb-4912-a930-95e7059285b0\nFor help, see: https://nodejs.org/learn/getting-started/debugging\n",
+      "truncated": false
+    },
+    {
+      "pid": 24935,
+      "runtime": {
+        "argv": [
+          "/home/runner/work/_temp/lmu-electron/distribution/electron",
+          "--inspect=0",
+          "--remote-debugging-port=0",
+          "/tmp/lmu-pg-consumer-VdYb5X/consumer/desktop-out/desktop/main.js",
+          "/tmp/lmu-pg-consumer-VdYb5X/owners/desktop-disabled-preview/desktop.json"
+        ],
+        "electron": "45.5.0",
+        "node": "24.22.3",
+        "chromium": "156.0.8078.109",
+        "pid": 24935,
+        "initialAppReady": true,
+        "initialWindowCount": 1
+      },
+      "sandboxed": true,
+      "originalExit": {
+        "code": 0,
+        "signal": null
+      },
+      "stdout": "{\"type\":\"desktop-client-closed\",\"closed\":true,\"connections\":0,\"receiverRemoved\":true}\n",
+      "stderr": "Debugger ending on ws://127.0.0.1:41065/e2c1fcbd-5b63-4729-9b42-7ca234b7771a\nFor help, see: https://nodejs.org/learn/getting-started/debugging\n",
+      "truncated": false
+    },
+    {
+      "pid": 25312,
+      "runtime": {
+        "argv": [
+          "/home/runner/work/_temp/lmu-electron/distribution/electron",
+          "--inspect=0",
+          "--remote-debugging-port=0",
+          "/tmp/lmu-pg-consumer-VdYb5X/consumer/desktop-out/desktop/main.js",
+          "/tmp/lmu-pg-consumer-VdYb5X/owners/desktop-receiver/desktop.json"
+        ],
+        "electron": "45.5.0",
+        "node": "24.22.3",
+        "chromium": "156.0.8078.109",
+        "pid": 25312,
+        "initialAppReady": true,
+        "initialWindowCount": 1
+      },
+      "sandboxed": true,
+      "originalExit": {
+        "code": 0,
+        "signal": null
+      },
+      "stdout": "{\"type\":\"desktop-client-closed\",\"closed\":true,\"connections\":0,\"receiverRemoved\":true}\n",
+      "stderr": "[25312:1129/125745.031148:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\nDebugger ending on ws://127.0.0.1:39723/3e758eae-0156-4905-a875-36bdcaf90537\nFor help, see: https://nodejs.org/learn/getting-started/debugging\n",
+      "truncated": false
+    },
+    {
+      "pid": 25696,
+      "runtime": {
+        "argv": [
+          "/home/runner/work/_temp/lmu-electron/distribution/electron",
+          "--inspect=0",
+          "--remote-debugging-port=0",
+          "/tmp/lmu-pg-consumer-VdYb5X/consumer/desktop-out/desktop/main.js",
+          "/tmp/lmu-pg-consumer-VdYb5X/owners/desktop-sender-mutant/desktop.json"
+        ],
+        "electron": "45.5.0",
+        "node": "24.22.3",
+        "chromium": "156.0.8078.109",
+        "pid": 25696,
+        "initialAppReady": true,
+        "initialWindowCount": 1
+      },
+      "sandboxed": true,
+      "originalExit": {
+        "code": 0,
+        "signal": null
+      },
+      "stdout": "{\"type\":\"desktop-client-closed\",\"closed\":true,\"connections\":0,\"receiverRemoved\":true}\n",
+      "stderr": "[25696:1129/125747.112914:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\nDebugger ending on ws://127.0.0.1:38833/b5617097-de43-4c33-a555-db05c1e080f1\nFor help, see: https://nodejs.org/learn/getting-started/debugging\n",
+      "truncated": false
+    }
+  ]
+}

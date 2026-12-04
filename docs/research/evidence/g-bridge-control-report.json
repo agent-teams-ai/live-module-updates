@@ -1,0 +1,392 @@
+{
+  "name": "cohort-global-stop-reserve-defect-rejected",
+  "outcome": "rejected",
+  "scope": "additional local TCP source-feedback discriminator; not an accepted Unix or Desktop qualification row",
+  "oracle": "cohort.bridge-independent-stop-reserve",
+  "baselineResultSha256": "47e91b37dac964d4ca6f327430980fe83e758f6bd7502b7a11076bc11aaf82c3",
+  "mutantResultSha256": "20d9888c0bf96291082e2ec2ba3bf12bccc8defa89ffaefb122e016a1625b290",
+  "mutation": {
+    "path": "tests/qualification/postgres-authority/scenario-support.ts",
+    "originalSha256": "262cf0cbeefcf923335143ef088ac7827db1f98cddb4906863a14f105555ec1c",
+    "actualSha256": "8590b620d9fb6176714df3b375ed0082029703a1b1ac56ec991b68a9f328df91",
+    "defect": "global Host stop reserve reduced from2to1"
+  },
+  "sameCaseBody": true,
+  "setupDifference": "separate isolated PG/registry/Campaign and unique domain; same checked emitted Host/library/author bytes",
+  "baseline": {
+    "name": "cohort-independent-stop-reserve-through-serving-host",
+    "outcome": "passed",
+    "evidence": {
+      "originalA": {
+        "domainId": "cohort-independent-stops",
+        "ownerEpoch": "2",
+        "acquisitionId": "acq-ee068578-34f9-4fc0-9e38-926a7bdfff67",
+        "generation": "A"
+      },
+      "originalB": {
+        "domainId": "cohort-independent-stops",
+        "ownerEpoch": "2",
+        "acquisitionId": "acq-1a936487-cb2c-484c-b231-2f72546e7916",
+        "generation": "B"
+      },
+      "bDisposedBeforeOriginalAResumed": {
+        "key": {
+          "domainId": "cohort-independent-stops",
+          "ownerEpoch": "2",
+          "acquisitionId": "acq-1a936487-cb2c-484c-b231-2f72546e7916",
+          "generation": "B"
+        },
+        "binding": {
+          "campaignId": "campaign-648aa21c-5581-4aea-a914-e1aa44428ca2",
+          "launchId": "launch-65ac54a9-266f-4f8a-9d89-ef509ae7ab73",
+          "stopId": "stop-1c04e676-451f-464f-bcdf-9739f8d42dc3"
+        },
+        "neverLaunched": false,
+        "processExited": true,
+        "captureSettled": true,
+        "assetReleased": true,
+        "stagingCleared": true,
+        "observed": {
+          "pid": 3428,
+          "lockDevice": 39,
+          "lockInode": 72409
+        }
+      },
+      "sameServingPid": 3171,
+      "completed": {
+        "complete": true,
+        "runtime": {
+          "complete": true,
+          "snapshot": {
+            "domainId": "cohort-independent-stops",
+            "closed": true,
+            "ownershipReleased": true,
+            "attempts": [
+              {
+                "attemptId": "publish/B",
+                "candidate": {
+                  "generationId": "B",
+                  "closureId": "fixture/B",
+                  "profile": "cooperative-operation-v1",
+                  "contract": {
+                    "id": "document-operation",
+                    "revision": "1"
+                  }
+                },
+                "planning": {
+                  "status": "ready",
+                  "baseline": {
+                    "domainId": "cohort-independent-stops",
+                    "basis": "basis/1",
+                    "head": {
+                      "generationId": "A",
+                      "revision": "head/1"
+                    }
+                  }
+                },
+                "preparation": {
+                  "status": "ready"
+                },
+                "publication": {
+                  "status": "committed",
+                  "receipt": {
+                    "status": "committed",
+                    "request": {
+                      "domainId": "cohort-independent-stops",
+                      "attemptId": "publish/B",
+                      "basis": "basis/1",
+                      "expectedHead": {
+                        "generationId": "A",
+                        "revision": "head/1"
+                      },
+                      "candidate": {
+                        "generationId": "B",
+                        "closureId": "fixture/B",
+                        "profile": "cooperative-operation-v1",
+                        "contract": {
+                          "id": "document-operation",
+                          "revision": "1"
+                        }
+                      }
+                    },
+                    "previousHead": {
+                      "generationId": "A",
+                      "revision": "head/1"
+                    },
+                    "head": {
+                      "generationId": "B",
+                      "revision": "head/2"
+                    }
+                  }
+                },
+                "adoption": {
+                  "status": "observed",
+                  "generationId": "B"
+                },
+                "candidateLifetime": {
+                  "generationId": "B",
+                  "installed": false,
+                  "sealed": true,
+                  "retained": false,
+                  "pendingWork": 0,
+                  "cleanup": {
+                    "requested": true,
+                    "original": {
+                      "status": "settled",
+                      "report": {
+                        "complete": true,
+                        "settled": true,
+                        "debts": []
+                      }
+                    },
+                    "latest": {
+                      "status": "settled",
+                      "report": {
+                        "complete": true,
+                        "settled": true,
+                        "debts": []
+                      }
+                    },
+                    "retryCount": 0
+                  }
+                },
+                "predecessorLifetime": {
+                  "generationId": "A",
+                  "installed": false,
+                  "sealed": true,
+                  "retained": false,
+                  "pendingWork": 0,
+                  "cleanup": {
+                    "requested": true,
+                    "original": {
+                      "status": "settled",
+                      "report": {
+                        "complete": true,
+                        "settled": true,
+                        "debts": []
+                      }
+                    },
+                    "latest": {
+                      "status": "settled",
+                      "report": {
+                        "complete": true,
+                        "settled": true,
+                        "debts": []
+                      }
+                    },
+                    "retryCount": 0
+                  }
+                },
+                "holds": [],
+                "settled": true
+              }
+            ],
+            "generations": [],
+            "candidates": 0,
+            "retainedPredecessors": 0,
+            "reservedPredecessors": []
+          }
+        },
+        "currentRuntime": {
+          "domainId": "cohort-independent-stops",
+          "closed": true,
+          "ownershipReleased": true,
+          "attempts": [
+            {
+              "attemptId": "publish/B",
+              "candidate": {
+                "generationId": "B",
+                "closureId": "fixture/B",
+                "profile": "cooperative-operation-v1",
+                "contract": {
+                  "id": "document-operation",
+                  "revision": "1"
+                }
+              },
+              "planning": {
+                "status": "ready",
+                "baseline": {
+                  "domainId": "cohort-independent-stops",
+                  "basis": "basis/1",
+                  "head": {
+                    "generationId": "A",
+                    "revision": "head/1"
+                  }
+                }
+              },
+              "preparation": {
+                "status": "ready"
+              },
+              "publication": {
+                "status": "committed",
+                "receipt": {
+                  "status": "committed",
+                  "request": {
+                    "domainId": "cohort-independent-stops",
+                    "attemptId": "publish/B",
+                    "basis": "basis/1",
+                    "expectedHead": {
+                      "generationId": "A",
+                      "revision": "head/1"
+                    },
+                    "candidate": {
+                      "generationId": "B",
+                      "closureId": "fixture/B",
+                      "profile": "cooperative-operation-v1",
+                      "contract": {
+                        "id": "document-operation",
+                        "revision": "1"
+                      }
+                    }
+                  },
+                  "previousHead": {
+                    "generationId": "A",
+                    "revision": "head/1"
+                  },
+                  "head": {
+                    "generationId": "B",
+                    "revision": "head/2"
+                  }
+                }
+              },
+              "adoption": {
+                "status": "observed",
+                "generationId": "B"
+              },
+              "candidateLifetime": {
+                "generationId": "B",
+                "installed": false,
+                "sealed": true,
+                "retained": false,
+                "pendingWork": 0,
+                "cleanup": {
+                  "requested": true,
+                  "original": {
+                    "status": "settled",
+                    "report": {
+                      "complete": true,
+                      "settled": true,
+                      "debts": []
+                    }
+                  },
+                  "latest": {
+                    "status": "settled",
+                    "report": {
+                      "complete": true,
+                      "settled": true,
+                      "debts": []
+                    }
+                  },
+                  "retryCount": 0
+                }
+              },
+              "predecessorLifetime": {
+                "generationId": "A",
+                "installed": false,
+                "sealed": true,
+                "retained": false,
+                "pendingWork": 0,
+                "cleanup": {
+                  "requested": true,
+                  "original": {
+                    "status": "settled",
+                    "report": {
+                      "complete": true,
+                      "settled": true,
+                      "debts": []
+                    }
+                  },
+                  "latest": {
+                    "status": "settled",
+                    "report": {
+                      "complete": true,
+                      "settled": true,
+                      "debts": []
+                    }
+                  },
+                  "retryCount": 0
+                }
+              },
+              "holds": [],
+              "settled": true
+            }
+          ],
+          "generations": [],
+          "candidates": 0,
+          "retainedPredecessors": 0,
+          "reservedPredecessors": []
+        },
+        "ingress": null,
+        "management": null,
+        "native": {
+          "complete": true,
+          "unresolved": 0
+        },
+        "descriptors": [],
+        "issues": [],
+        "phase": "closed"
+      },
+      "publication": {
+        "phase": "settled",
+        "receipt": {
+          "head": {
+            "revision": "head/2",
+            "generationId": "B"
+          },
+          "status": "committed",
+          "request": {
+            "basis": "basis/1",
+            "domainId": "cohort-independent-stops",
+            "attemptId": "publish/B",
+            "candidate": {
+              "profile": "cooperative-operation-v1",
+              "contract": {
+                "id": "document-operation",
+                "revision": "1"
+              },
+              "closureId": "fixture/B",
+              "generationId": "B"
+            },
+            "expectedHead": {
+              "revision": "head/1",
+              "generationId": "A"
+            }
+          },
+          "previousHead": {
+            "revision": "head/1",
+            "generationId": "A"
+          }
+        },
+        "request": {
+          "basis": "basis/1",
+          "domainId": "cohort-independent-stops",
+          "attemptId": "publish/B",
+          "candidate": {
+            "profile": "cooperative-operation-v1",
+            "contract": {
+              "id": "document-operation",
+              "revision": "1"
+            },
+            "closureId": "fixture/B",
+            "generationId": "B"
+          },
+          "expectedHead": {
+            "revision": "head/1",
+            "generationId": "A"
+          }
+        }
+      }
+    }
+  },
+  "nativeCleanup": {
+    "hosts": true,
+    "nativeCohorts": true,
+    "nativeBridges": true,
+    "postgres": true,
+    "orphanSql": true,
+    "registry": true,
+    "fixture": false
+  },
+  "expectedOriginalFailure": "AssertionError [ERR_ASSERTION]: cohort.bridge-independent-stop-reserve\n    at independentServingHostStops (file:///workspace/scratch/d8838da6524f/cohort-provisional/attempt-bridge/source/tests/qualification/postgres-authority/cohort-scenarios.ts:262:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///workspace/scratch/d8838da6524f/cohort-provisional/attempt-bridge/source/provisional-cohort-runner.ts:102:17",
+  "retainedFixture": "/tmp/lmu-g-replay-ZzTlmO"
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "provisional-G-source-feedback",
+  "transport": "permitted private loopback TCP; AF_UNIX unqualified",
+  "overlays": [
+    {
+      "path": "tests/qualification/postgres-authority/infrastructure.ts",
+      "originalSha256": "fa86a276c6b1d29142d561f1525ab9be1bc83584a489abb97525b4cc293b09a1",
+      "actualSha256": "6ddd363276105c6d2b9af7d521dd9b99402ad5e700f1eadcacf0f319867b9310"
+    },
+    {
+      "path": "tests/qualification/postgres-authority/protocol.ts",
+      "originalSha256": "1698fd00fa60b4dec1c475d48decacf06afe59c5c49a08e5f3d142bb25e6c0b1",
+      "actualSha256": "56868184fd0ad30ce1751f777d2786a632ebee322d413f4281bcaaa56d299a20"
+    }
+  ],
+  "retainedRepositoryInputsModified": false,
+  "diagnosticRunnerSha256": "4b9f58f12d7273f927a064e60a29a8bd051ea575ca25190258b90832c6258840"
+}

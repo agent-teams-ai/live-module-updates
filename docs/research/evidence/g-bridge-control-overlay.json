@@ -1,0 +1,26 @@
+{
+  "kind": "provisional-G-source-feedback",
+  "transport": "permitted private loopback TCP; AF_UNIX unqualified",
+  "overlays": [
+    {
+      "path": "tests/qualification/postgres-authority/infrastructure.ts",
+      "originalSha256": "fa86a276c6b1d29142d561f1525ab9be1bc83584a489abb97525b4cc293b09a1",
+      "actualSha256": "6ddd363276105c6d2b9af7d521dd9b99402ad5e700f1eadcacf0f319867b9310"
+    },
+    {
+      "path": "tests/qualification/postgres-authority/protocol.ts",
+      "originalSha256": "1698fd00fa60b4dec1c475d48decacf06afe59c5c49a08e5f3d142bb25e6c0b1",
+      "actualSha256": "56868184fd0ad30ce1751f777d2786a632ebee322d413f4281bcaaa56d299a20"
+    },
+    {
+      "path": "tests/qualification/postgres-authority/scenario-support.ts",
+      "originalSha256": "262cf0cbeefcf923335143ef088ac7827db1f98cddb4906863a14f105555ec1c",
+      "actualSha256": "8590b620d9fb6176714df3b375ed0082029703a1b1ac56ec991b68a9f328df91",
+      "defect": "global Host stop reserve reduced from2to1"
+    }
+  ],
+  "retainedRepositoryInputsModified": false,
+  "diagnosticRunnerSha256": "5ca8ae2c3ed84e7bb88fc80cfd94af9d2f7cb653cb5fd6f60a93048eaf7c0342",
+  "expectedFailure": "cohort.bridge-independent-stop-reserve",
+  "selectedCase": "cohort-independent-stop-reserve-through-serving-host"
+}

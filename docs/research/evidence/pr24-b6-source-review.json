@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "status": "APPROVED_SOURCE_CHANGE_NATIVE_PENDING",
+  "baseCommit": "36306bc1f75a1402207471ceefbd69bd56249d36",
+  "path": "tests/module/host-cases.ts",
+  "originalBlob": "01c1e958fb2974a5ef828fe7ef5540916871e434",
+  "candidateBlob": "bde2b5cf0159ea0f72d5b269878672f5098e39ca",
+  "author": "cohort_native_owner",
+  "independentReviewers": [
+    "recover_scope",
+    "root"
+  ],
+  "exactChange": "Three inserted lines only in multipleDelayed; every other byte equal to the base.",
+  "semantics": [
+    "Both update requests still start concurrently.",
+    "C waits at the existing preparation barrier until B has an original unknown publication.",
+    "Both native authorities synchronously retain the delayed request before returning unknown, establishing the chosen admission order.",
+    "createBarriers retains a resolved resume even when C has not yet reached wait; there is no lost release.",
+    "Both requests remain unknown before finishPending; original completion, receipt/call counts and useful B output assertions are unchanged.",
+    "Production code, authority implementations, mutation controls and workflow gates are unchanged."
+  ],
+  "limits": [
+    "The original hosted oracle labels two assertions and details is empty. This review does not identify the individual failed assertion or claim an observed C-first schedule in that run.",
+    "The local executor is unavailable. No native reproduction or post-change local test result is claimed.",
+    "The new source must complete its own unchanged original hosted gates."
+  ],
+  "remainingSourceFindings": []
+}

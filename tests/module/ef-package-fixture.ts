@@ -11,6 +11,11 @@ const retainedVersions: Readonly<Record<string, string>> = {
   "@extension-foundation/core": "0.0.0", "@extension-foundation/node-artifact": "0.0.0", "es-module-lexer": "3.0.5",
 };
 const lexerIntegrity = "sha512-RNq2lKJw53c7z9QRHeiKeA6Ez0oikOqiBGdmxQhKDxEiOX1g5QJR4IoFVwicn8uCZcRWNrXC3NZaJihgK7aEbg==";
+const producerProofSteps: Readonly<Record<string, { readonly core: number; readonly artifact: number }>> = {
+  "d8864f5a15e498031cc587eefc8d587422347aaa": { core: 16, artifact: 17 },
+  "82ada605aac8d54d6276441b828d915f349c9d6d": { core: 17, artifact: 18 },
+  "a9c6465c42652e707c468f3037c7d3ac88d66ad9": { core: 17, artifact: 18 },
+};
 const inputsDirectory = join(root, "tests/module/fixtures/ef");
 const authorSource = join(root, "tests/qualification/portable-document/consumer/author-document.ts");
 type Archive = { readonly name: string; readonly version: string; readonly path: string; readonly sha256: string; readonly integrity: string };
@@ -38,7 +43,7 @@ async function checkEfSource(consumers: readonly string[]) {
   assert.ok(maintained.length > 0 && consumers.length > 0, "EF typed quality requires actual maintained and staged inputs");
   const files = [...new Set([...maintained, authorSource, join(root, "tests/qualification/postgres-authority/artifact-generation.ts"),
     ...consumers.map(consumerSource)])].toSorted();
-  const args = ["--type-aware", "--no-ignore", "--disable-nested-config", "--format=json",
+  const args = ["--type-aware", "--threads", "1", "--no-ignore", "--disable-nested-config", "--format=json",
     "--config", join(root, ".oxlintrc.json"), ...files];
   const report = object(JSON.parse(execFileSync(join(root, "node_modules/.bin/oxlint"), args, {
     cwd: root, encoding: "utf8", timeout: 60_000, maxBuffer: 8 * 1024 * 1024,
@@ -88,22 +93,49 @@ async function retainedArchive(value: unknown, directory: string): Promise<Archi
   }
   return { name, version, path, sha256, integrity };
 }
-export async function readEfRetainedInputs(): Promise<{ readonly record: Record<string, unknown>; readonly bytes: Buffer; readonly archives: readonly Archive[] }> {
+function inspectProofReference(producer: Record<string, unknown>, proofEnvelope: Record<string, unknown>, step: number, oracle: string): void {
+  const prefix = "https://api.github.com/repos/agent-teams-ai/extension-foundation/actions/jobs/" + text(producer, "jobId") + "/steps/" + step + "/logs#sha256=";
+  const reference = text(proofEnvelope, "evidence_reference");
+  assert.ok(reference.startsWith(prefix) && /^[a-f0-9]{64}$/u.test(reference.slice(prefix.length)), oracle);
+}
+function inspectArtifactProof(producer: Record<string, unknown>, core: Record<string, unknown>, archive: Archive | undefined, step: number): void {
+  const collected = object(producer["collectedEvidence"]); const proof = object(collected["proof"]);
+  assert.equal(collected["source_revision"], producer["sourceSha"], "ef.receipt.collected-source");
+  assert.equal(proof["packageId"], "extension.node-artifact", "ef.receipt.artifact-package");
+  assert.equal(proof["implementationId"], "extension.node-artifact.verified-artifact", "ef.receipt.artifact-implementation");
+  assert.equal(proof["repositoryId"], 1333298097, "ef.receipt.artifact-repository");
+  assert.equal(core["repositoryId"], proof["repositoryId"], "ef.receipt.core-repository");
+  assert.equal(proof["sourceRevision"], producer["sourceSha"], "ef.receipt.artifact-source");
+  assert.equal(String(proof["runId"]), producer["runId"], "ef.receipt.artifact-run");
+  assert.equal(proof["runAttempt"], producer["runAttempt"], "ef.receipt.artifact-attempt");
+  assert.equal(proof["artifactName"], "extension-foundation-node-artifact-0.0.0.tgz", "ef.receipt.artifact-name");
+  assert.ok(archive !== undefined);
+  assert.equal(proof["artifactSha256"], "sha256:" + archive.sha256, "ef.receipt.artifact-digest");
+  assert.match(text(core, "sourceInputsSha256"), /^sha256:[a-f0-9]{64}$/u, "ef.receipt.core-source-inputs");
+  assert.equal(proof["sourceInputsSha256"], core["sourceInputsSha256"], "ef.receipt.artifact-source-inputs");
+  inspectProofReference(producer, collected, step, "ef.receipt.artifact-reference");
+}
+export async function readEfRetainedInputs(receipt?: Buffer): Promise<{ readonly record: Record<string, unknown>; readonly bytes: Buffer; readonly archives: readonly Archive[] }> {
   const directory = await realpath(inputsDirectory);
-  const bytes = await readFile(join(directory, "package-inputs.json"));
+  const bytes = receipt ?? await readFile(join(directory, "package-inputs.json"));
   const record = object(JSON.parse(bytes.toString("utf8")));
   assert.equal(record["schemaVersion"], 1); inspectProducer(record["producer"]);
   const entries = record["archives"]; assert.ok(Array.isArray(entries));
   const archives = await Promise.all(entries.map((entry: unknown) => retainedArchive(entry, directory)));
   assert.deepEqual(archives.map(archive => archive.name).toSorted(), Object.keys(retainedVersions).toSorted());
   const core = object(record["coreConformance"]); const proof = object(core["proof"]); const producer = object(record["producer"]);
-  assert.equal(core["proofStep"], "Core conformance proof"); assert.equal(core["proofStepNumber"], 16);
+  const steps = producerProofSteps[text(producer, "workflowBlobSha")];
+  assert.ok(steps !== undefined, "EF producer proof layout must match exact reviewed workflow bytes");
+  assert.equal(core["proofStep"], "Core conformance proof"); assert.equal(core["proofStepNumber"], steps.core);
+  assert.equal(producer["proofStepNumber"], steps.artifact);
+  inspectProofReference(producer, core, steps.core, "ef.receipt.core-reference");
   assert.equal(proof["packageId"], "extension.core"); assert.equal(proof["implementationId"], "extension.core.contributions");
   assert.equal(proof["sourceRevision"], producer["sourceSha"]); assert.equal(String(proof["runId"]), producer["runId"]);
   assert.equal(proof["runAttempt"], producer["runAttempt"]);
   assert.equal(proof["artifactSha256"], "sha256:" + archives.find(archive => archive.name === "@extension-foundation/core")?.sha256);
   assert.equal(proof["artifactName"], "extension-foundation-core-0.0.0.tgz");
-  // The reviewed receipt records producer qualification. This installer does not issue online admission.
+  inspectArtifactProof(producer, proof, archives.find(archive => archive.name === "@extension-foundation/node-artifact"), steps.artifact);
+  // These checks bind retained receipt fields and bytes; they do not authenticate the provider or issue online admission.
   return { record, bytes, archives };
 }
 export async function stageRegistryPackage(name: string, version: string, temporary: string): Promise<Archive> {

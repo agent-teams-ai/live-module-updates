@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-in-process-protocol-recovery-review",
+  "recordedDate": "2026-11-29",
+  "repository": "agent-teams-ai/live-module-updates",
+  "workdir": "/workspace/scratch/8441fee0867a/lmu-process-cohort",
+  "sourceIdentity": {
+    "commit": null,
+    "contentHashes": null,
+    "qualification": "Uncommitted working source at execution time; no complete source hash snapshot was captured. No retrospective exact-commit attribution."
+  },
+  "verdict": "APPROVED_FOR_FOUR_FOCUSED_RECOVERY_PROBES",
+  "scope": [
+    "cohort-generation.ts immutable original reservation and lifecycle receipts",
+    "cohort-proxy.ts digest-aware observation joining and ambiguous effect writes",
+    "cohort-wire.ts closed observation wire shapes",
+    "cohort-protocol.ts canonical operation digests and finite receipt semantics"
+  ],
+  "execution": {
+    "implementation": "Actual createCohortOwner and CohortProxy in process, with explicit injected dropped reply and post-delivery write exception boundaries.",
+    "nativeChild": false,
+    "postgres": false,
+    "operatingSystemPipeFailure": false,
+    "hostedGCampaign": false
+  },
+  "probes": [
+    {
+      "id": "lost-conflicting-reservation-refusal",
+      "result": "PASS",
+      "sequence": "Accept source-a reservation, submit same key with source-b, drop original conflict refusal, reconcile through lookup.",
+      "observed": {
+        "originalPromise": "rejected with cohort.original-payload-conflict",
+        "pending": 0,
+        "entries": 1
+      },
+      "assertion": "Observation cannot turn a different original payload into accepted admission."
+    },
+    {
+      "id": "lost-pre-effect-capacity-refusal",
+      "result": "PASS",
+      "sequence": "Accept two reservations in a domain, drop the third original capacity refusal, reconcile it, then stop the first reservation.",
+      "observed": {
+        "originalPromise": "resolved to original refused/capacity",
+        "pending": 0,
+        "retainedStops": 1,
+        "observedReplies": 1,
+        "uncertainWrites": 0
+      },
+      "assertion": "Rejected admission has an immutable bounded receipt without requiring a live Entry."
+    },
+    {
+      "id": "post-delivery-effect-write-exception",
+      "result": "PASS",
+      "sequence": "Owner actually reserves; injected writer throws after delivery. Reconcile over a healthy observing transport and stop the original reservation.",
+      "observedBeforeLookup": {
+        "pending": 1,
+        "uncertainWrites": 1
+      },
+      "observedAfterCleanup": {
+        "originalPromise": "resolved to original accepted binding",
+        "charged": 0,
+        "pending": 0,
+        "retainedStops": 1,
+        "unresolvedStops": 0,
+        "observedReplies": 1,
+        "uncertainWrites": 0
+      },
+      "assertion": "An ambiguous effect write retains its original promise and admission debt until exact observation resolves it."
+    },
+    {
+      "id": "finite-reservation-receipt-boundary",
+      "result": "PASS",
+      "sequence": "Two accepted plus 62 capacity-refused reservation attempts fill the 64-receipt limit. Stop both accepted reservations, replay an old refusal, then drop a fresh 65th refusal and look it up.",
+      "observed": {
+        "oldRefusalReplay": "original refused/capacity despite newly free capacity",
+        "fresh65thLookup": "unknown",
+        "fresh65thOriginalPending": 1,
+        "charged": 0,
+        "oldReceipt": "reservation-observed/refused"
+      },
+      "assertion": "Finite observation exhaustion fails closed. Unknown does not prove absence or authorize a new admission, and old refused attempts remain inert."
+    }
+  ],
+  "limits": [
+    "These probes establish the specific in-process owner/proxy recovery behavior, not an operating-system transport or full installed G qualification.",
+    "The finite 64-reservation receipt budget deliberately leaves a lost fresh refusal after exhaustion unresolved and unknown.",
+    "Full hosted G and accepted dependency adoption remain separate gates.",
+    "No generated lockfile or native frozen-install result is asserted by this evidence."
+  ],
+  "adjacentIssuesAtProbeSnapshot": [
+    {
+      "id": "host-client-cross-child-lane-capacity",
+      "status": "OUTSIDE_FOUR_PROBE_APPROVAL_REQUIRES_FINAL_SOURCE_REVIEW",
+      "description": "HostClient lane capacity was narrower than proxy capacity; concurrent cross-child control and independent observation required alignment."
+    },
+    {
+      "id": "first-launch-after-inert-stop-original-refusal",
+      "status": "FIX_REPORTED_APPLIED_PENDING_INDEPENDENT_SOURCE_REREVIEW",
+      "description": "The first authorized launch in an already disposed inert reservation must retain its original invalid-state outcome in the existing single launch slot."
+    }
+  ]
+}

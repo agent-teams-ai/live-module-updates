@@ -1,0 +1,28 @@
+▶ qualified EF bytes become one useful installed LMU generation in a native Node Host
+  ✔ signed-overlap (753.015838ms)
+  ✔ signed-close-drain (735.717169ms)
+  ✔ tampered-signature (686.744185ms)
+  ✔ revoked-evaluation (562.041281ms)
+  ✔ closed-before-evaluation (917.450757ms)
+  ✔ tampered-bytes (592.587983ms)
+  ✔ evaluation-budget (1482.825009ms)
+  ✔ source-byte-budget (576.459775ms)
+  ✔ encoded-byte-budget (568.629512ms)
+  ✔ failed-import-budget (997.87391ms)
+  ✔ failed-exports-budget (2380.762657ms)
+  ✔ asset-byte-budget (1471.408457ms)
+  ✔ asset-copy-budget (2011.113472ms)
+  ✔ asset-count-budget (1117.549851ms)
+  ✔ revoked-after-import (631.809257ms)
+  ✔ omitted-evaluation-debit (1874.937406ms)
+  ✔ omitted-source-byte-debit (1050.374115ms)
+✔ qualified EF bytes become one useful installed LMU generation in a native Node Host (25322.822531ms)
+ℹ Actual signed EF archive join: 15 native cases and two intended loader rejections passed on v24.22.3; no producer admission claim issued by this fixture
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25508.774287
