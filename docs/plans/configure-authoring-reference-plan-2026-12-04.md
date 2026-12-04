@@ -257,7 +257,8 @@ The full gate also retained the existing PostgreSQL-authority and native Desktop
 qualification. This does not turn Configure's Node/Chromium evidence into a new
 Desktop editor, durable customization or arbitrary-code execution claim.
 [Delivery PR #32](https://github.com/agent-teams-ai/live-module-updates/pull/32)
-records final-head review/checks and resulting-main verification. Subsequent
-documentation commits must pass the unchanged original workflows before merge;
-this checkpoint remains evidence for the named source rather than an assertion
-about an untested successor.
+tracks final-head review/checks and, after merge, resulting-main verification.
+Each result is recorded only after the corresponding action completes.
+Subsequent documentation commits must pass the unchanged original workflows
+before merge. This checkpoint remains evidence for the named source rather
+than an assertion about an untested successor.
