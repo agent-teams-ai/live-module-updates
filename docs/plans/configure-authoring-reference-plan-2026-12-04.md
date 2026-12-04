@@ -338,3 +338,49 @@ resulting main.
 - Independent final source review found no material issue in the guard ordering,
   original operation preservation, explicit fresh edit or race witness. The
   final diff is limited to the six planned files; `git diff --check` passed.
+
+
+### Hosted H1 follow-up evidence — resulting main 2026-12-04
+
+The H1 source correction is now published through merged PR #33. Resulting main
+is `916a8236e802565feeb192c51f13b0f13d84641e`. This supersedes the earlier
+H1 note that hosted Chromium evidence was still pending for the published
+successor. The earlier local HTTP 403 remains an accurate local-environment
+observation, but it is no longer an outstanding hosted-evidence gap for this
+source.
+
+The original [Native library checks run 47354812899, attempt 1](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47354812899/attempts/1)
+completed SUCCESS on that exact main SHA. Its downloaded
+`native-library-evidence` artifact (ID `15851339337`) has ZIP SHA-256
+`58cb976f88e3a01bf15863ff4953ae4e4ef71cf5756e415147f04315f03f0a69`.
+Both reports were opened and parsed from the downloaded artifact:
+
+| Report | Exact source | Result | Positive cases | Rejecting controls | Configure cases |
+| --- | --- | --- | ---: | ---: | ---: |
+| Node | `916a8236e802565feeb192c51f13b0f13d84641e` | PASS | 60 | 11 | 8 |
+| Real Chromium | `916a8236e802565feeb192c51f13b0f13d84641e` | PASS | 60 | 11 | 8 |
+
+Both reports bind the same installed-input inventory SHA-256
+`702d8665ce9419117cbc1fd17ed573ed02657d877fb7c2c2a3bf9c292605d8b0`.
+The exact report SHA-256 values are:
+
+- Node: `75050ad750d348ab226eca19125c008b0975555000658481dd7d0727e3ba162e`
+- Chromium: `25453362ee0d4b3f7973680937c6c48a4b19c4031406e9bc7e172a9a04595b61`
+
+The eight Configure cases include the spent-generation/same-source fresh-edit
+regression. All eleven negative controls have observed status `rejected`.
+The artifact also retains the full native campaign material, including the
+actual Chromium version, native display journal, packed consumers and
+PostgreSQL/EF operation evidence.
+
+Separate same-source results on resulting main:
+
+- [Packed headless fixture qualification run 47354812982](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47354812982): SUCCESS.
+- [Repository admission run 47354813518](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47354813518): SUCCESS for its bounded inert configuration check only. This is not managed acceptance, production artifact admission or product Host admission.
+
+PR #32 (bounded Configure authoring) and PR #33 (spent-generation preview correction)
+are both merged. The resulting-main evidence above qualifies the bounded
+cooperative TEST reference and its actual Node/Chromium Hosts. It does **not**
+qualify a production Agent Teams Host, durable authoring across restart,
+arbitrary submitted code, public Plugin SPI, or the separate LMU #24 producer/
+cohort lane. Those remain independent gates.
