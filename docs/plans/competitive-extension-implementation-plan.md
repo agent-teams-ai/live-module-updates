@@ -609,6 +609,17 @@ starting a fleet, production credentials or a UI renderer. If the wrapper
 adds no useful reduction in friction, remove it. The existing ordinary
 module path remains zero additional dynamic runtime dependency.
 
+##### Bounded Configure authoring continuation — 2026-12-04
+
+The owner authorized a narrow authoring increment after the Loom/Dictator
+research review: [Configure authoring in the existing composed reference](configure-authoring-reference-plan-2026-12-04.md).
+Edited data-only draft → exact check → existing impact preview/apply → useful
+configured behavior → manual repair runs in the private Node/Chromium TEST
+Hosts. Reuse delivered external authoring and LMU authority/lifetime mechanisms;
+this is not another signed-plugin path, SDK, renderer or public API. The packet
+owns its concrete files, finite limits, review corrections and acceptance.
+It leaves #24's producer/cohort work and production adoption gates intact.
+
 ### B — durable installation and Host authority
 
 Select one disposable owner-backed PostgreSQL Host and actual signed artifact
