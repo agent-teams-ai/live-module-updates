@@ -135,7 +135,7 @@ if ("status" in draft) { throw new Error((draft.field ?? "draft") + ": " + (draf
 const checked = host.configure.check();
 if (checked.status !== "checked") { throw new Error((checked.field ?? "draft") + ": " + (checked.remediation ?? checked.reason)); }
 const preview = await host.configure.preview(checked);
-if (preview.status !== "ready") { throw new Error(preview.reason); }
+if (preview.status !== "ready") { throw new Error((preview.field ?? "draft") + ": " + (preview.remediation ?? preview.reason)); }
 // Review preview.sample, preview.impact and checked.draft before applying.
 const update = host.configure.apply(preview);
 if (update.status === "refused") { throw new Error(update.reason); }
@@ -164,6 +164,17 @@ preview, preserving source/intent for repair. Changes to head, grants or admitte
 work use the existing impact revalidation and may require a new preview. Current
 schema equality is the promise; there is no historical schema-change epoch.
 
+Preview refuses `generation-reused` when an earlier generation is no longer
+current, including the initial A and failed attempts whose resources have already
+been cleaned up. Configure keeps the source, intent and checked candidate and
+explains how to start a fresh edit/check/preview/apply, even with the same text.
+It does not silently spend another binding. An unsettled owner still takes
+precedence, and the currently active generation still gives `no-material-change`.
+The existing apply revalidation rejects `stale-preview` if another ordinary
+operation consumes a fresh candidate after preview. Keep the original LMU handle
+to observe or reconcile its original operation: core replay remains available,
+but its old committed completion is not evidence of a new application.
+
 The selected limits are 4,096 UTF-8 bytes of source, 1,024 bytes of intent, 128
 bytes per prefix, and four new Configure bindings per Host session. Empty
 prefixes are valid. An unchanged recheck consumes no extra slot; failed parsing
@@ -177,11 +188,12 @@ updates. Repair is an explicit edit followed by a new check/review/apply; origin
 failure handles are not rewritten. Storage is session-only: this is not restart
 durability, migration, synchronization or AI rebase.
 
-Seven shared Node/Chromium scenarios cover useful non-canned configuration,
+Eight shared Node/Chromium scenarios cover useful non-canned configuration,
 mutable input detachment, equal-plan distinct behavior, draft ABA, late previews,
-existing owner freshness, one original apply, failure/repair, held original
-config and finite limits. Their actual local/hosted execution status belongs to
-the packet; source presence is not browser or product admission.
+existing owner freshness, one original apply, spent-generation refusal and
+explicit same-source application, original core replay, failure/repair, held
+original config and finite limits. Their actual local/hosted execution status
+belongs to the packet; source presence is not browser or product admission.
 
 ## Inert impact and current apply
 

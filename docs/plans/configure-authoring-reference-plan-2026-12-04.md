@@ -262,3 +262,79 @@ Each result is recorded only after the corresponding action completes.
 Subsequent documentation commits must pass the unchanged original workflows
 before merge. This checkpoint remains evidence for the named source rather
 than an assertion about an untested successor.
+
+## 10. H1 follow-up packet — 2026-12-04
+
+The accepted baseline is `5f874baa01610015a4882700531a87ce6297b206`.
+The independently reviewed follow-up plan v2 selects one TEST Host correction:
+a fresh preview must not promise a new application of an already used,
+noncurrent generation. After CONFIG1 commits and an ordinary update selects B,
+the original core operation correctly replays its original handle; that receipt
+does not establish a new B-to-CONFIG1 publication.
+
+Use the existing runtime attempt history and the known initial generation A in
+Host preview. Preserve the unsettled-owner refusal before this check and the
+current generation's `no-material-change` result. A failed attempt remains used
+after native cleanup. Configure must retain the bounded source and intent and
+explain the existing explicit `edit` → `check` → `preview` → `apply` route, even
+when the user chooses the same source. Do not allocate a candidate implicitly.
+Keep the core's original handle, completion, replay and reconciliation contract.
+The existing attempt-bearing preview basis also rejects a candidate consumed
+between preview and apply; no second ledger or apply guard is planned.
+
+The source slice is limited to the TEST Host, Configure adapter/cases, composed
+E2E census and this fixture's README/plan. Core, SDK, finite budgets,
+dependencies, workflows and production admission remain unchanged. Before the
+implementation change, add a regression for CONFIG1 → B and record its erroneous
+`ready` result on the original Host. The same case covers initial A, the current
+generation, a fresh same-source edit with useful output, original core replay and
+the between-preview-and-apply race. Extend the existing failed-preparation case
+to reject its cleaned-up spent candidate. Preserve all eleven rejecting controls
+and update the exact positive census.
+
+Validation uses the existing Node 24.22.3 / pnpm 11.25.0 / TypeScript 7.0.2
+profile and original Node/Chromium routes. Working-tree source labels and
+measured inventories identify new local evidence; the historical seven-case,
+59-positive records above remain evidence for their named sources. Actual
+baseline and final results will be appended after execution. The coordinator
+publishes the reviewed source through the existing PR route and verifies
+resulting main.
+
+### H1 execution record
+
+- The packet above was recorded before source changes. The installed Node,
+  pnpm and initialized root/Foundation/Stack compiler matched the pinned profile.
+- At 14:11 UTC, the original composed Node route ran the added regression against
+  unchanged Host/Configure implementations. It failed with the first native
+  witness `c.configure-used-preview-refused/observed-ready`, after entering the
+  real case runner. The working-tree source label was
+  `local-working-tree-configure-h1-regression-before`. This expected failure did
+  not execute the later eleven controls and is not a successful qualification.
+- The source correction uses the existing initial generation and attempt
+  history in Host preview, plus an actionable Configure diagnostic. It introduces
+  no additional apply guard or runtime state. Final results are recorded below
+  only after their commands complete.
+- `pnpm run check:fast` passed at 14:12:11 UTC; `pnpm run quality:typed`
+  passed at 14:12:26 UTC with zero diagnostics. The composed fixture's unchanged
+  strict staged Node/browser compilation and typed consumer checks also passed.
+- At 14:13:24–14:13:48 UTC, the original complete composed E2E file ran with
+  source label `local-working-tree-configure-h1-after`. Its native Node campaign
+  passed all 60 positive cases, including eight Configure cases, and all eleven
+  unchanged rejecting controls against eight measured installed archives. The
+  new case delivered `Original r0\nmine seed` through fresh CONFIG2 after B,
+  retained the original CONFIG1 completion and replayed handle, and rejected a
+  consumed CONFIG3 preview with `stale-preview`. The failed-preparation extension
+  also passed after native cleanup.
+- Final local Node report SHA-256:
+  `4b1c1ae1c9b9c4f0b243c3aefd98d50e29dd3fdff644f4f16191e4c0e56f671a`.
+  Installed input inventory SHA-256:
+  `702d8665ce9419117cbc1fd17ed573ed02657d877fb7c2c2a3bf9c292605d8b0`.
+- The complete E2E command exited 1 because the Chromium subtest could not launch
+  its missing pinned executable. The preceding ordinary Playwright install for
+  shell revision 1255 / browser 159.0.8154.6 failed with HTTP 403. No Chromium case
+  executed locally, and no substitute or committed skip was introduced. The
+  coordinator must obtain original hosted full-gate evidence for the published
+  successor; the prior source's browser result is not transferred to this diff.
+- Independent final source review found no material issue in the guard ordering,
+  original operation preservation, explicit fresh edit or race witness. The
+  final diff is limited to the six planned files; `git diff --check` passed.
