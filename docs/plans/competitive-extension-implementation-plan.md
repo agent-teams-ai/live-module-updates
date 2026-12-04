@@ -2727,3 +2727,74 @@ provider/containment/product contract is an explicit owner prerequisite, not
 permission to invent another platform. Publication and product adoption remain
 separate acceptance decisions; no overall readiness percentage or new release
 gate is introduced by this continuation.
+
+### E1 scoped stream reference — 2026-12-04
+
+The selected E1 discriminator from accepted [ADR-0004](../decisions/0004-scoped-document-stream-reference.md)
+is now implemented in the private composed-document qualification reference,
+not in the public LMU package API.
+
+- One admitted LMU Promise owns stream iteration, delivery acknowledgement,
+  cancellation and the original finalizer. The iterator does not escape the
+  admitted operation; no new public stream/session API or second lifecycle
+  owner was introduced.
+- The exact native test source is
+  `tests/module/composed-e2e.test.ts` plus the
+  `tests/qualification/composed-document` reference. Its independent census
+  includes 15 stream cases: ordinary and Unicode documents, backpressure during
+  update, cancellation before producer/pull/delivery, ignored cancellation,
+  held finalizer/shutdown, capacity and bounded delivery, producer/consumer
+  failure, native cleanup debt, child-capacity refusal and unsubscribe cleanup.
+- Exact PR-head [Native library checks 47395985175](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47395985175)
+  on `15bb7b48fe0b2eb4a1707cba984c885d38404d53` passed **131/131** with zero
+  failures, cancellations, skips or TODOs. The original log confirms both
+  `native Node qualifies the whole closure and all eleven independent controls`
+  and `native Chromium loads the same archives and rejects all eleven controls`.
+  Both execute the exact composed-document case census, including the 15
+  stream cases. The full original native job also passed the actual Electron,
+  PostgreSQL, signed EF fixture, authority and cleanup suites.
+- The separate [Packed headless fixture qualification 47395985165](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47395985165)
+  passed **49/49** on the same exact head. Repository admission
+  [47395985698](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47395985698)
+  succeeded only with `configured_not_qualified`,
+  `acceptedProducer=false`, `missing_accepted_producer` and
+  `runtimeQualified=false`.
+
+This closes the **bounded E1 reference discriminator only**. It does not
+qualify cross-process streams, reconnect/replay, an arbitrary async iterator,
+a public LMU stream API, production Host adoption, EF admission or a product
+plugin lifecycle. Keep the existing finite Promise API and its ownership
+contract unchanged until a separate accepted product requirement demonstrates
+that a public stream surface is necessary.
+
+### Central producer compatibility checkpoint — 2026-12-04
+
+The central EF stable38 candidate is now source-bound to current protected-main
+base `0a6fe97888879398f227dc92bff5938b86c62342` on
+[Central #508](https://github.com/agent-teams-ai/.github/pull/508), current PR
+head `ea10715083ae099c7c2b7f58a986a10d0741c939`. Its append-only registry
+merge preserves the prior 54 cohort / 216 event prefix and appends the
+stable38 candidate as cohort 55 with events 217–219. Current exact-head
+Trusted Docs Admission Authority Evolution V1, Trusted Docs Admission Evidence,
+Qualified Docs Cohort Trusted Validation, CI and Node 24 compatibility pass.
+The candidate is qualified **on that Draft PR branch**, not present on
+protected main and not a consumer admission.
+
+Do not merge or select stable38 yet. Central #510 documents a concrete
+backward-compatibility defect: the observed Runtime/Token B304 reader
+`1abb3d62e359b93920360b664bbcc43975954ca1` rejects registry policy 3.2,
+which stable38 introduces. The strict reader-compatibility preflight remains
+Draft, and the current V22 source-successor run is still executing after an
+earlier provider GET returned HTTP 502. Qualify and observe a compatible reader
+before publishing policy 3.2 to shared consumers; do not bypass the reader
+guard or treat the stable38 cohort validation as fleet compatibility.
+
+EF #70 current head `e3b66fe0bfc07a037c5912f1670ca1e87f8dcdd7` has passing
+package conformance and ordinary CI, but its Docs Protocol gate still rejects
+the producer invocation/eligibility tuple because it does not match one
+complete reviewed central contract. EF #75 remains Draft and stacked.
+Consequently LMU #24 remains a private TEST preparation: native 131/131 and
+packed 49/49 are source-bound, but repository admission is still
+`configured_not_qualified`, with no accepted producer and no runtime
+qualification. Rebind only after Central reader compatibility, EF #70/#75
+acceptance on protected main, and exact producer-artifact reconciliation.
