@@ -80,10 +80,21 @@ export async function desktopJourney(campaign: Campaign, native: DesktopCampaign
 }
 
 async function reopenWindow(session: DesktopSession, page: Page): Promise<Page> {
-  const old = page.waitForEvent("close");
-  await session.application.evaluate(({ BrowserWindow }) => { const window = BrowserWindow.getAllWindows()[0]; if (!window) { throw new Error("missing original window"); } window.close(); });
-  await old; const opened = session.application.waitForEvent("window");
-  await session.application.evaluate(({ app }) => { app.emit("activate"); }); const current = await opened;
+  // Main releases its window owner on native closed, independently of Page close.
+  await Promise.all([
+    page.waitForEvent("close"),
+    session.application.evaluate(({ BrowserWindow }) => {
+      const window = BrowserWindow.getAllWindows()[0]; if (!window) { throw new Error("missing original window"); }
+      return new Promise<void>(resolve => {
+        window.once("closed", () => { resolve(); });
+        window.close();
+      });
+    }),
+  ]);
+  const [current] = await Promise.all([
+    session.application.waitForEvent("window"),
+    session.application.evaluate(({ app }) => { app.emit("activate"); }),
+  ]);
   await current.getByText("Canonical facts refreshed", { exact: true }).waitFor(); return current;
 }
 async function crashRenderer(session: DesktopSession, page: Page): Promise<Page> {
