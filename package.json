@@ -53,7 +53,7 @@
     "@agent-teams/engineering-foundation": "4.0.3",
     "@agent-teams/feature-module-standard": "0.4.4",
     "@extension-foundation/core": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz",
-    "@extension-foundation/node-artifact": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/aa2cf77ca3cebbf9f26ca0f9930d4008eed357a0/tests/module/fixtures/ef/a57167cd5ec067ad8f7c6379ba15937ef25fe698/extension-foundation-node-artifact-0.0.0.tgz",
+    "@extension-foundation/node-artifact": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/2d1c54c0cbcb9624e6c294598a6b0104c746e735/tests/module/fixtures/ef/d1a711d8772c2c7498c1710d7837552ef3fc0975/extension-foundation-node-artifact-0.0.0.tgz",
     "@get-modular/assembly": "0.8.0",
     "@get-modular/conformance": "0.5.2",
     "@get-modular/core": "0.8.0",
