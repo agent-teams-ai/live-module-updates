@@ -1,0 +1,223 @@
+{
+  "status": "QUALIFIED_TEST_PRODUCER_ACCEPTED_MAIN",
+  "repository": "agent-teams-ai/extension-foundation",
+  "sourceRevision": "d1a711d8772c2c7498c1710d7837552ef3fc0975",
+  "sourceTree": "3071d0ba497d821fb5b44a9b0c005188b7eef75e",
+  "sourceParent": "e9f8871fe0505f2312a8c4e18a48e2035f0c700f",
+  "branch": "main",
+  "workflow": ".github/workflows/package-conformance.yml",
+  "workflowBlobSha": "a9c6465c42652e707c468f3037c7d3ac88d66ad9",
+  "workflowSha256": "sha256:706ea7a9030f3ef216203fd289cf4499b505e31163034a92125fe20e89b03b73",
+  "runId": 47558416170,
+  "runAttempt": 1,
+  "jobId": 145793862349,
+  "collectorJobId": 145794992684,
+  "proofSteps": {
+    "extension.core": 17,
+    "extension.node-artifact": 18
+  },
+  "proofs": [
+    {
+      "evidence_reference": "https://api.github.com/repos/agent-teams-ai/extension-foundation/actions/jobs/145793862349/steps/17/logs#sha256=57d62a7c383c48f52e5c6919151979d4cce3e9e2175e08e9cb0f0764634146f4",
+      "source_revision": "d1a711d8772c2c7498c1710d7837552ef3fc0975",
+      "proof": {
+        "schemaVersion": 1,
+        "packageId": "extension.core",
+        "repositoryId": 1333298097,
+        "sourceRevision": "d1a711d8772c2c7498c1710d7837552ef3fc0975",
+        "runId": 47558416170,
+        "runAttempt": 1,
+        "consumerId": "qualification.headline-and-quota",
+        "implementationId": "extension.core.contributions",
+        "conformanceVersion": "0.1.0",
+        "conformanceSha256": "sha256:18064d33a88ca73973bf58851f6a51b76a602a930128f06b7c2a5b5705bf473b",
+        "sourceInputsSha256": "sha256:959045631dce232d9f78feb994f193301982237842bfdd2d8e451c00d47c02b0",
+        "artifactName": "extension-foundation-core-0.0.0.tgz",
+        "artifactSha256": "sha256:69e28e28eb7e134598903cbc09edd637599f69a4681581b2e93d4af388ef6802"
+      }
+    },
+    {
+      "evidence_reference": "https://api.github.com/repos/agent-teams-ai/extension-foundation/actions/jobs/145793862349/steps/18/logs#sha256=8febaa4879999f3fa5e02b76305918d96d82c54a8e46883bc9c2882d5d262784",
+      "source_revision": "d1a711d8772c2c7498c1710d7837552ef3fc0975",
+      "proof": {
+        "schemaVersion": 1,
+        "packageId": "extension.node-artifact",
+        "repositoryId": 1333298097,
+        "sourceRevision": "d1a711d8772c2c7498c1710d7837552ef3fc0975",
+        "runId": 47558416170,
+        "runAttempt": 1,
+        "consumerId": "qualification.signed-artifact-host",
+        "implementationId": "extension.node-artifact.verified-artifact",
+        "conformanceVersion": "0.1.0",
+        "conformanceSha256": "sha256:a23a9792de08ed4a0f95bb0f8906d79552d3dbdd3dc443bf6d466a5936acca56",
+        "sourceInputsSha256": "sha256:959045631dce232d9f78feb994f193301982237842bfdd2d8e451c00d47c02b0",
+        "artifactName": "extension-foundation-node-artifact-0.0.0.tgz",
+        "artifactSha256": "sha256:4731b6cdff8c33b2d133c9ffdb1b1f25d2ecb690a7daf11eecbc90416cb4e537"
+      }
+    }
+  ],
+  "artifact": {
+    "artifactId": 15948896521,
+    "zipSha256": "e1b29e144c0739371d0056146eac2d90af3ca1c2dac0f14782e1910f9f45e1ad",
+    "zipBytes": 33266,
+    "members": [
+      {
+        "name": "extension-foundation-core-0.0.0.tgz",
+        "size": 11189,
+        "sha256": "69e28e28eb7e134598903cbc09edd637599f69a4681581b2e93d4af388ef6802",
+        "integrity": "sha512-eBkOdLYWdxTHLUZVq+dIgXuhffnD8maMQkx+U/xX6D12Vv+4lpKyULt+PnedwnZgg39T5ZUyB0wsJ23DOtlX9g==",
+        "gitBlobSha": "97c873ab73185f1913d102289c5645f81649cfd3"
+      },
+      {
+        "name": "extension-foundation-node-artifact-0.0.0.tgz",
+        "size": 21698,
+        "sha256": "4731b6cdff8c33b2d133c9ffdb1b1f25d2ecb690a7daf11eecbc90416cb4e537",
+        "integrity": "sha512-k2d5/3Fn8fj2IVM80JlXWHM0sCgjZm/nJQjbBr/JdLT85dCHkcN3xZjNsAcY/WtReosxU0I2GPE/9EFSvYW9HA==",
+        "gitBlobSha": "55e116c487e0be544d303e43ec243aed23f155ff"
+      }
+    ]
+  },
+  "sourceInputVerification": {
+    "fileCount": 148,
+    "sha256": "sha256:959045631dce232d9f78feb994f193301982237842bfdd2d8e451c00d47c02b0",
+    "conformances": [
+      {
+        "packageId": "extension.core",
+        "files": 4,
+        "conformanceSha256": "sha256:18064d33a88ca73973bf58851f6a51b76a602a930128f06b7c2a5b5705bf473b"
+      },
+      {
+        "packageId": "extension.node-artifact",
+        "files": 11,
+        "conformanceSha256": "sha256:a23a9792de08ed4a0f95bb0f8906d79552d3dbdd3dc443bf6d466a5936acca56"
+      }
+    ]
+  },
+  "runtime": [
+    "26.12.1",
+    "24.22.3"
+  ],
+  "packageManager": "11.20.0",
+  "compiler": "7.0.2",
+  "nativeTools": {
+    "ORAS": "1.4.0",
+    "Cosign": "3.1.6",
+    "Distribution": "3.1.2"
+  },
+  "capturedContentControls": [
+    {
+      "rawUtf8Bom": true,
+      "cloneTransfer": true,
+      "inertCopy": true,
+      "recipientRefusals": [
+        "module-substitution",
+        "asset-substitution",
+        "missing-module",
+        "missing-asset",
+        "duplicate-module",
+        "duplicate-asset",
+        "extra-file",
+        "reordered-closure",
+        "facts-substitution"
+      ],
+      "control": {
+        "defect": "original-buffer-alias",
+        "original": "sha256:a4b57129ea340642f6ed24f33502d4f17b4f03ad4a3f750c950fc5a857f95d49",
+        "mutated": "sha256:0202f949e40cb13294217fed15f1a589d3602f5190662d0a8f62a7735ea26db7",
+        "usefulBaseline": true,
+        "firstOracle": "ef.transfer.copy-isolation",
+        "restored": true
+      }
+    },
+    {
+      "rawUtf8Bom": true,
+      "cloneTransfer": true,
+      "inertCopy": true,
+      "recipientRefusals": [
+        "module-substitution",
+        "asset-substitution",
+        "missing-module",
+        "missing-asset",
+        "duplicate-module",
+        "duplicate-asset",
+        "extra-file",
+        "reordered-closure",
+        "facts-substitution"
+      ],
+      "control": {
+        "defect": "original-buffer-alias",
+        "original": "sha256:a4b57129ea340642f6ed24f33502d4f17b4f03ad4a3f750c950fc5a857f95d49",
+        "mutated": "sha256:0202f949e40cb13294217fed15f1a589d3602f5190662d0a8f62a7735ea26db7",
+        "usefulBaseline": true,
+        "firstOracle": "ef.transfer.copy-isolation",
+        "restored": true
+      }
+    }
+  ],
+  "producerAcceptance": {
+    "pullRequest": "https://github.com/agent-teams-ai/extension-foundation/pull/75",
+    "reviewedHead": "eb3a46fe878b85cb5a3feebed7504c0e24b0e5ad",
+    "protectedMain": "d1a711d8772c2c7498c1710d7837552ef3fc0975",
+    "tree": "3071d0ba497d821fb5b44a9b0c005188b7eef75e",
+    "onlineAdmission": {
+      "head": "eb3a46fe878b85cb5a3feebed7504c0e24b0e5ad",
+      "runId": 47555959735,
+      "jobId": 145786120937,
+      "result": {
+        "schemaVersion": 1,
+        "verification": "online-package-admission",
+        "receipts": [
+          {
+            "packageId": "extension.core",
+            "admissionRecordDigest": "sha256:cac171773fda097c6da621bc49562a0e6ae0ecc1b39848bffdabf6b1c1167ec4",
+            "requiredGateId": "phase-3-package-admission",
+            "outcome": "satisfied"
+          },
+          {
+            "packageId": "extension.node-artifact",
+            "admissionRecordDigest": "sha256:6713966f3474aae711cae762a2075c9f68404d56fe948273b77637a5944a35b5",
+            "requiredGateId": "phase-3-package-admission",
+            "outcome": "satisfied"
+          }
+        ]
+      }
+    }
+  },
+  "evidenceScope": "Original accepted-main producer and collector evidence for the private trusted TEST packages. The main push skips online package-admission by its unchanged event condition; the original final-PR online admission above verified the same resulting-main tree and current records. LMU's own native/packed qualification is a separate consumer result.",
+  "history": "The earlier source-specific a57167cd preparation archive and records, and current-before-join package-inputs.json at LMU commit d59cf54c0fba6b996bdd1ab14b545cfad5e14f47, remain unchanged in delivery ancestry. Producer receipts from source 85650ddf759d4827b9cb72c29560921bfcbad2cd retain that original source identity.",
+  "resultingMainQualification": {
+    "sourceRevision": "d1a711d8772c2c7498c1710d7837552ef3fc0975",
+    "workflows": [
+      {
+        "name": "Package conformance",
+        "runId": 47558416170,
+        "event": "push",
+        "conclusion": "success"
+      },
+      {
+        "name": "Push on main",
+        "runId": 47558415567,
+        "event": "dynamic",
+        "conclusion": "success"
+      },
+      {
+        "name": "Documentation Protocol",
+        "runId": 47558416549,
+        "event": "push",
+        "conclusion": "success"
+      },
+      {
+        "name": "CI",
+        "runId": 47558416188,
+        "event": "push",
+        "conclusion": "success"
+      }
+    ],
+    "jobs": {
+      "total": 15,
+      "succeeded": 14,
+      "conditionalSkipped": 1
+    },
+    "conditionalSkip": "The unchanged package-admission job runs on pull_request. The resulting-main push retained original producer and collector results; final-PR admission is bound separately above."
+  }
+}
