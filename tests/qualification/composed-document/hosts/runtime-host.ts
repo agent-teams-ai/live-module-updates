@@ -6,7 +6,7 @@ import type { CleanupReport, CloseSnapshot, InvocationOutcome, ModuleEntry, Prep
   PreparedGeneration, UpdateHandle, UpdateLimits, UpdateRuntime } from "live-module-updates";
 import { Invocation, prepareRuntime, runtimeComposition, type DocumentCommand, type DocumentInvocation,
   type DocumentReply, type DocumentRuntimeRecovery, type RuntimeCapabilities } from "@fixture/composed-document";
-import { createGenerationOwner } from "./generation-owner.js";
+import { createGenerationOwner, type ArtifactFormats } from "./generation-owner.js";
 import { requireFact, type ArtifactInputs, type NativeEnvironment } from "./environment.js";
 import { previewCohort, scopedModule, type BorrowedCensus, type CohortImpact, type ImpactResult, type PlanOccurrence } from "./cohort-preview.js";
 import { createConfigureAuthoring } from "./configure-authoring.js";
@@ -18,6 +18,7 @@ export interface RuntimeOptions {
   readonly unsafeParentFirst?: boolean;
   readonly receiverCustody?: boolean;
   readonly failDependent?: boolean;
+  readonly artifactFormats?: ArtifactFormats;
 }
 
 interface NativeOwnerFact {
@@ -76,7 +77,7 @@ function composition(failDependent: boolean) {
 export function createComposedRuntime(environment: NativeEnvironment, options: RuntimeOptions) {
   const parent = createScope({ name: "composed-document-host" });
   const artifacts = Object.freeze({ ...options.artifacts });
-  const generations = createGenerationOwner(environment, artifacts, options.samePlan);
+  const generations = createGenerationOwner(environment, artifacts, options.samePlan, options.artifactFormats);
   let document: DocumentInvocation | undefined;
   let runtime: UpdateRuntime<readonly [DocumentCommand], DocumentReply> | undefined;
   let recovery: DocumentRuntimeRecovery | undefined;
@@ -190,7 +191,7 @@ export function createComposedRuntime(environment: NativeEnvironment, options: R
     return started;
   }
   const configure = createConfigureAuthoring({
-    origin: { implementation: JSON.stringify(artifacts), contract: "fixture/format", revision: 1 },
+    origin: { implementation: generations.formatOrigin, contract: "fixture/format", revision: 1 },
     schema: () => environment.authority.schemaVersion(),
     compatible: candidate => runtime === undefined || runtime.inspect().closed ? { status: "refused", reason: "configure-host-not-open" }
       : generations.compatibility.check({ candidate: candidate ?? generations.candidate("A"), current: environment.authority.read() }),

@@ -114,7 +114,7 @@ async function readonlyContract(consumer: string) {
 async function verifyInstalled(directory: string, archives: readonly ComposedArchive[], builds: ReadonlyMap<string, string>): Promise<void> {
   for (const item of archives) {
     const original = builds.get(item.name);
-    assert.ok(original);
+    assert.ok(original !== undefined && original.length > 0);
     const packageRoot = join(directory, "node_modules", item.name);
     const entries = await readdir(packageRoot, { recursive: true, withFileTypes: true });
     assert.ok(entries.every(entry => !entry.isSymbolicLink()), "installed archive contains a symbolic link");
@@ -166,9 +166,9 @@ async function compileConsumers(consumer: string) {
 }
 
 /** One package build followed by a second clean installation; no child graph or source aliases. */
-export async function prepareComposedFixture() {
+export async function prepareComposedFixture(evidenceName: "composed-document" | "signed-composed-document" = "composed-document") {
   const temporary = await mkdtemp(join(tmpdir(), "lmu-composed-document-"));
-  const destination = join(evidence, "composed-document");
+  const destination = join(evidence, evidenceName);
   await mkdir(destination, { recursive: true });
   try {
     const actualCompiler = compilerVersion();
