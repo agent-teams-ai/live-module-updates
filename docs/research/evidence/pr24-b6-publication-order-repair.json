@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_REVIEWED_NATIVE_PENDING",
+  "scope": "B6 multiple-delayed-attempts test arrangement",
+  "repository": "agent-teams-ai/live-module-updates",
+  "baseSource": "36306bc1f75a1402207471ceefbd69bd56249d36",
+  "originalFailure": {
+    "workflowRunId": 46266262501,
+    "runAttempt": 1,
+    "jobId": 141356795951,
+    "jobUrl": "https://github.com/agent-teams-ai/live-module-updates/actions/runs/46266262501/job/141356795951",
+    "test": "packed complete operation qualifies in both native targets / native Node rejects all six named defects",
+    "baseline": {
+      "status": "rejected",
+      "oracle": "b6.original-request-custody",
+      "details": []
+    },
+    "phase": "Native Node baseline, before its six-defect mutation loop and node.json write",
+    "artifactSha256": "8259cd4436bcb1b7bb679d68c8814a0b8e5787462bf190083fba549d5a64dfb4",
+    "limitation": "Both the outcome-order assertion and the receipt/call-count assertion use this oracle ID. The original details[] do not identify which assertion failed or retain the actual winning candidate. No claim is made that C won in this recorded run."
+  },
+  "sourceFinding": {
+    "finding": "Starting B before C does not guarantee that B reaches publication first.",
+    "evidence": [
+      "The original case starts both candidates concurrently and waits until both original publication requests are unknown.",
+      "The runtime awaits generation preparation before requesting publication. The pinned actual GM preparation includes asynchronous SHA-256 computation through WebCrypto.",
+      "Both native authorities retain delayed original publication requests in a Map; finishPending commits in actual insertion order."
+    ],
+    "legalCounterexample": "If C completes preparation and enters the pending Map first, its request commits and B's original request is rejected with head-conflict. Both original receipts and both publication calls can remain correctly retained, while the old B-commits/C-rejects assertion fails.",
+    "classification": "Source-proven invalid ordering assumption in the qualification arrangement; the proposed C-first native diagnostic has not run.",
+    "preparationDependency": {
+      "package": "@get-modular/core",
+      "version": "0.8.0",
+      "installedPath": "dist/features/plan-output/factory.js",
+      "observation": "Independent reviewer read the actual pinned installed package: preparation awaits globalThis.crypto.subtle.digest(\"SHA-256\", bytes). No upstream source-commit identity is claimed."
+    }
+  },
+  "change": {
+    "path": "tests/module/host-cases.ts",
+    "beforeBlob": "01c1e958fb2974a5ef828fe7ef5540916871e434",
+    "afterBlob": "bde2b5cf0159ea0f72d5b269878672f5098e39ca",
+    "addedLines": 3,
+    "removedLines": 0,
+    "arrangement": "Hold C at the existing preparation barrier, start B and C concurrently, wait for B's original publication status to become unknown, then release C and retain the existing wait until both original requests are unknown.",
+    "unchanged": [
+      "Existing B-committed/C-rejected assertion and b6.original-request-custody oracle IDs",
+      "Exactly two original receipts and exactly two publication calls",
+      "Useful B:SEED invocation and original Host cleanup",
+      "All 29 baseline case names, all six named negative controls, native Node and Chromium profiles",
+      "Library/runtime/authority implementation, admission limits, timeouts, package dependencies, CI and quality gates"
+    ]
+  },
+  "validation": {
+    "source": "Independent exact provider-blob review APPROVED: afterBlob is immutable base plus only the three stated insertions. Existing assertions, finish/reconcile and useful B oracle are byte-identical. The retained barrier also preserves resume-before-wait signals.",
+    "native": "NOT_RUN_ENVIRONMENT_UNAVAILABLE",
+    "forcedCFirstDiagnostic": "NOT_RUN_ENVIRONMENT_UNAVAILABLE",
+    "typecheckAndLintAfterChange": "NOT_RUN_ENVIRONMENT_UNAVAILABLE",
+    "environmentFailure": "exec-server transport disconnected; session recovery timed out after 45s; environment explicitly reported unavailable.",
+    "required": "Run unchanged hosted qualification on the resulting exact source, including both native profiles and their existing six negative controls. This receipt does not claim an E2E pass."
+  },
+  "publication": {
+    "gitRefsChanged": false,
+    "localWorktreeChanged": false,
+    "artifact": "Git blob only; parent owns commit/ref publication."
+  }
+}

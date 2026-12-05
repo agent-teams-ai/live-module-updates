@@ -1,0 +1,981 @@
+{
+  "schemaVersion": 1,
+  "scope": "Exact-source original hosted Unix/PostgreSQL/Desktop native campaign subresult. The encompassing repository job failed and is not qualified by this subresult.",
+  "provider": {
+    "repository": "agent-teams-ai/live-module-updates",
+    "source": "cc3afc41123fa72835238bdaf86ae2908a7c4748",
+    "sourceTree": "ba8fad5a2ab5806b287a813701c50d90cdac83c4",
+    "pullRequest": 24,
+    "runId": 46264685787,
+    "runAttempt": 1,
+    "runEvent": "pull_request",
+    "workflow": ".github/workflows/ci.yml",
+    "workflowBlob": "46430f9410ad6f1093b533e99ba036daf414761e",
+    "runUrl": "https://github.com/agent-teams-ai/live-module-updates/actions/runs/46264685787",
+    "jobId": 141351908677,
+    "jobUrl": "https://github.com/agent-teams-ai/live-module-updates/actions/runs/46264685787/job/141351908677",
+    "jobName": "native-library",
+    "runnerLabels": [
+      "ubuntu-24.04"
+    ],
+    "createdAt": "2026-11-29T12:54:31Z",
+    "completedAt": "2026-11-29T12:58:18Z",
+    "status": "completed",
+    "conclusion": "failure"
+  },
+  "artifact": {
+    "id": 15312165075,
+    "name": "native-library-evidence",
+    "sha256": "7a640714a606e0b92d2ae3f6f62d980378eab65062add1a35289bb61af07b9cb",
+    "bytes": 1452611,
+    "providerDigest": "sha256:7a640714a606e0b92d2ae3f6f62d980378eab65062add1a35289bb61af07b9cb",
+    "createdAt": "2026-11-29T12:58:16Z",
+    "expiresAt": "2027-02-27T12:54:32Z",
+    "zipCrcVerified": true,
+    "entryPathsValidated": true,
+    "extractedBytesVerified": true,
+    "files": 97
+  },
+  "overallNativeJob": {
+    "passed": false,
+    "counts": {
+      "tests": 129,
+      "pass": 126,
+      "fail": 3,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "failedTestLocations": [
+      "scripts/check-feature-module.test.ts:135:7",
+      "tests/module/ef-e2e.test.ts:131:19",
+      "tests/module/ef-e2e.test.ts:87:7"
+    ],
+    "failureLog": {
+      "path": "original-three-failures.log",
+      "sha256": "c4e414f95e70c97df7832f818c337570fd84da0dea4f0ac3f3bc773edb4d1332"
+    },
+    "completeJobLog": {
+      "path": "native-library-original-job.log",
+      "bytes": 122521,
+      "sha256": "ccc378f17e2c109d89c48bedb60c5c9af3760de1b76c018a0ba141b5773e9bbf"
+    }
+  },
+  "postgresCampaign": {
+    "passed": true,
+    "complete": true,
+    "distinctRows": 58,
+    "counts": {
+      "passed": 48,
+      "rejected": 10
+    },
+    "publicAuthorityLaws": 8,
+    "rows": [
+      {
+        "name": "existing-public-authority-laws",
+        "outcome": "passed"
+      },
+      {
+        "name": "useful-generation-retention-and-independent-domain",
+        "outcome": "passed"
+      },
+      {
+        "name": "native-owner-exclusion-and-reacquisition",
+        "outcome": "passed"
+      },
+      {
+        "name": "lost-intent-ack-no-preparation-or-replay",
+        "outcome": "passed"
+      },
+      {
+        "name": "committed-gap-reconstructs-original-head",
+        "outcome": "passed"
+      },
+      {
+        "name": "old-backend-commits-before-new-epoch",
+        "outcome": "passed"
+      },
+      {
+        "name": "new-epoch-fences-delayed-old-backend",
+        "outcome": "passed"
+      },
+      {
+        "name": "publication-completes-before-disable",
+        "outcome": "passed"
+      },
+      {
+        "name": "disable-completes-before-older-publication-readback",
+        "outcome": "passed"
+      },
+      {
+        "name": "disable-after-preparation-claim-before-acquisition",
+        "outcome": "passed"
+      },
+      {
+        "name": "publication-visibility-admission-gate",
+        "outcome": "passed"
+      },
+      {
+        "name": "reconciliation-visibility-admission-gate",
+        "outcome": "passed"
+      },
+      {
+        "name": "quiescent-renewal-preserves-canonical-head-and-history",
+        "outcome": "passed"
+      },
+      {
+        "name": "quiescent-renewal-joins-original-pending-publication",
+        "outcome": "passed"
+      },
+      {
+        "name": "incomplete-close-retains-ingress-until-bounded-recovery",
+        "outcome": "passed"
+      },
+      {
+        "name": "foreign-exclusive-endpoint-is-preserved-on-bind-failure",
+        "outcome": "passed"
+      },
+      {
+        "name": "disabled-restart-preserves-user-data-without-ingress",
+        "outcome": "passed"
+      },
+      {
+        "name": "gate-bypass-rejected-at-mutation",
+        "outcome": "rejected"
+      },
+      {
+        "name": "gate-bypass-rejected-at-reconciliation",
+        "outcome": "rejected"
+      },
+      {
+        "name": "premature-exclusive-ingress-release-rejected",
+        "outcome": "rejected"
+      },
+      {
+        "name": "management-exact-preview-refuses-stale-basis",
+        "outcome": "passed"
+      },
+      {
+        "name": "management-original-preview-replay-after-disable-and-restart",
+        "outcome": "passed"
+      },
+      {
+        "name": "management-canonical-commit-and-local-visibility-are-distinct",
+        "outcome": "passed"
+      },
+      {
+        "name": "management-baseline-refresh-defect-rejected",
+        "outcome": "rejected"
+      },
+      {
+        "name": "installed-document-whole-journey-and-independent-domain",
+        "outcome": "passed"
+      },
+      {
+        "name": "installed-cold-required-revision-grant-and-optional-boundaries",
+        "outcome": "passed"
+      },
+      {
+        "name": "installed-management-original-receipt-after-lost-ack",
+        "outcome": "passed"
+      },
+      {
+        "name": "installed-failed-candidate-releases-real-asset",
+        "outcome": "passed"
+      },
+      {
+        "name": "installed-same-head-reconstruction-has-new-physical-owner",
+        "outcome": "passed"
+      },
+      {
+        "name": "installed-close-joins-pending-physical-acquisition",
+        "outcome": "passed"
+      },
+      {
+        "name": "installed-original-incomplete-cleanup-and-current-recovery",
+        "outcome": "passed"
+      },
+      {
+        "name": "installed-process-loss-refuses-fabricated-cleanup-and-fallback",
+        "outcome": "passed"
+      },
+      {
+        "name": "installed-drop-required-cold-contribution-rejected",
+        "outcome": "rejected"
+      },
+      {
+        "name": "installed-premature-held-native-asset-release-rejected",
+        "outcome": "rejected"
+      },
+      {
+        "name": "installed-finite-intent-history-reserves-control-and-preserves-replay",
+        "outcome": "passed"
+      },
+      {
+        "name": "installed-finite-acquisition-history-retains-real-management-owner",
+        "outcome": "passed"
+      },
+      {
+        "name": "desktop-signed-update-held-old-sibling-and-dirty-state",
+        "outcome": "passed"
+      },
+      {
+        "name": "desktop-renderer-crash-and-original-main-exit-during-ack",
+        "outcome": "passed"
+      },
+      {
+        "name": "desktop-original-unknown-outcome-and-native-cleanup-debt",
+        "outcome": "passed"
+      },
+      {
+        "name": "desktop-admitted-recovery-joins-after-finalizing-cutoff",
+        "outcome": "passed"
+      },
+      {
+        "name": "desktop-stale-reviewed-request-refuses-without-effect",
+        "outcome": "passed"
+      },
+      {
+        "name": "desktop-actual-privileged-receiver-and-native-domain-fences",
+        "outcome": "passed"
+      },
+      {
+        "name": "desktop-unapproved-native-sender-defect-rejected",
+        "outcome": "rejected"
+      },
+      {
+        "name": "cohort-overlap-capacity-and-explicit-host-renewal",
+        "outcome": "passed"
+      },
+      {
+        "name": "cohort-host-crash-recovers-original-native-custody",
+        "outcome": "passed"
+      },
+      {
+        "name": "cohort-lost-stop-reply-joins-original-disposition",
+        "outcome": "passed"
+      },
+      {
+        "name": "cohort-failed-preparation-releases-original-child",
+        "outcome": "passed"
+      },
+      {
+        "name": "cohort-independent-stop-reserve-through-serving-host",
+        "outcome": "passed"
+      },
+      {
+        "name": "cohort-late-A-reply-cannot-settle-B",
+        "outcome": "passed"
+      },
+      {
+        "name": "cohort-request-id-only-reply-defect-rejected",
+        "outcome": "rejected"
+      },
+      {
+        "name": "cohort-original-stop-before-ready-and-protocol-debt",
+        "outcome": "passed"
+      },
+      {
+        "name": "cohort-original-native-debit-through-stop",
+        "outcome": "passed"
+      },
+      {
+        "name": "cohort-reserved-control-with-four-data-flights",
+        "outcome": "passed"
+      },
+      {
+        "name": "cohort-bounded-replay-history-terminal-demand",
+        "outcome": "passed"
+      },
+      {
+        "name": "cohort-original-outcomes-after-lost-replies",
+        "outcome": "passed"
+      },
+      {
+        "name": "cohort-bounded-original-reservation-receipts",
+        "outcome": "passed"
+      },
+      {
+        "name": "cohort-release-native-debit-before-exit-rejected",
+        "outcome": "rejected"
+      },
+      {
+        "name": "cohort-data-consumes-cancellation-reserve-rejected",
+        "outcome": "rejected"
+      }
+    ],
+    "laws": [
+      {
+        "name": "detached-read",
+        "domain": "law-detached-read",
+        "nodePid": 10799,
+        "lockFile": "/tmp/lmu-pg-consumer-VdYb5X/owners/law-detached-read/owner.lock"
+      },
+      {
+        "name": "canonical-publication",
+        "domain": "law-canonical-publication",
+        "nodePid": 10824,
+        "lockFile": "/tmp/lmu-pg-consumer-VdYb5X/owners/law-canonical-publication/owner.lock"
+      },
+      {
+        "name": "original-payload",
+        "domain": "law-original-payload",
+        "nodePid": 10862,
+        "lockFile": "/tmp/lmu-pg-consumer-VdYb5X/owners/law-original-payload/owner.lock"
+      },
+      {
+        "name": "stale-head",
+        "domain": "law-stale-head",
+        "nodePid": 10943,
+        "lockFile": "/tmp/lmu-pg-consumer-VdYb5X/owners/law-stale-head/owner.lock"
+      },
+      {
+        "name": "stale-basis",
+        "domain": "law-stale-basis",
+        "nodePid": 10970,
+        "lockFile": "/tmp/lmu-pg-consumer-VdYb5X/owners/law-stale-basis/owner.lock"
+      },
+      {
+        "name": "pending-original",
+        "domain": "law-pending-original",
+        "nodePid": 11001,
+        "lockFile": "/tmp/lmu-pg-consumer-VdYb5X/owners/law-pending-original/owner.lock"
+      },
+      {
+        "name": "lost-acknowledgement",
+        "domain": "law-lost-acknowledgement",
+        "nodePid": 11044,
+        "lockFile": "/tmp/lmu-pg-consumer-VdYb5X/owners/law-lost-acknowledgement/owner.lock"
+      },
+      {
+        "name": "immutable-receipt",
+        "domain": "law-immutable-receipt",
+        "nodePid": 11075,
+        "lockFile": "/tmp/lmu-pg-consumer-VdYb5X/owners/law-immutable-receipt/owner.lock"
+      }
+    ],
+    "cleanupEvidence": "The exact committed runner writes complete:true only after awaiting settleCampaign. That path joins each original Host, CohortOwner and bridge, original Desktop custody, original PostgreSQL stop, orphan clients and registry, removes the fixture only after native custody is released, and throws on any failure. No per-campaign failure or cleanup-failures artifact exists. This is source-bound cleanup evidence, not an independently sampled whole-runner process census.",
+    "ownerNativeReports": [
+      {
+        "name": "cohort-original-stop-before-ready-and-protocol-debt",
+        "outcome": "passed",
+        "report": {
+          "scenario": "lifecycle",
+          "passed": true,
+          "originalIdentities": 3,
+          "expectedProtocolDebt": true,
+          "cleanupComplete": true,
+          "failureCount": 0,
+          "firstFailure": null
+        },
+        "oracle": null
+      },
+      {
+        "name": "cohort-original-native-debit-through-stop",
+        "outcome": "passed",
+        "report": {
+          "scenario": "debit",
+          "passed": true,
+          "originalIdentities": 2,
+          "expectedProtocolDebt": false,
+          "cleanupComplete": true,
+          "failureCount": 0,
+          "firstFailure": null
+        },
+        "oracle": null
+      },
+      {
+        "name": "cohort-reserved-control-with-four-data-flights",
+        "outcome": "passed",
+        "report": {
+          "scenario": "controls",
+          "passed": true,
+          "originalIdentities": 1,
+          "expectedProtocolDebt": false,
+          "cleanupComplete": true,
+          "failureCount": 0,
+          "firstFailure": null
+        },
+        "oracle": null
+      },
+      {
+        "name": "cohort-bounded-replay-history-terminal-demand",
+        "outcome": "passed",
+        "report": {
+          "scenario": "history",
+          "passed": true,
+          "originalIdentities": 1,
+          "expectedProtocolDebt": false,
+          "cleanupComplete": true,
+          "failureCount": 0,
+          "firstFailure": null
+        },
+        "oracle": null
+      },
+      {
+        "name": "cohort-original-outcomes-after-lost-replies",
+        "outcome": "passed",
+        "report": {
+          "scenario": "observations",
+          "passed": true,
+          "originalIdentities": 8,
+          "expectedProtocolDebt": true,
+          "cleanupComplete": true,
+          "failureCount": 0,
+          "firstFailure": null
+        },
+        "oracle": null
+      },
+      {
+        "name": "cohort-bounded-original-reservation-receipts",
+        "outcome": "passed",
+        "report": {
+          "scenario": "reservation-history",
+          "passed": true,
+          "originalIdentities": 2,
+          "expectedProtocolDebt": false,
+          "cleanupComplete": true,
+          "failureCount": 0,
+          "firstFailure": null
+        },
+        "oracle": null
+      },
+      {
+        "name": "cohort-release-native-debit-before-exit-rejected",
+        "outcome": "rejected",
+        "report": {
+          "scenario": "debit",
+          "passed": false,
+          "originalIdentities": 3,
+          "expectedProtocolDebt": false,
+          "cleanupComplete": true,
+          "failureCount": 1,
+          "firstFailure": "cohort.original-native-debit-retained"
+        },
+        "oracle": "cohort.original-native-debit-retained"
+      },
+      {
+        "name": "cohort-data-consumes-cancellation-reserve-rejected",
+        "outcome": "rejected",
+        "report": {
+          "scenario": "controls",
+          "passed": false,
+          "originalIdentities": 1,
+          "expectedProtocolDebt": false,
+          "cleanupComplete": true,
+          "failureCount": 1,
+          "firstFailure": "cohort.reserved-cancellation-under-data-pressure\n+ actual - expected\n\n+ 'refused'\n- 'cancelled'\n"
+        },
+        "oracle": "cohort.reserved-cancellation-under-data-pressure"
+      }
+    ],
+    "bridgeStopEvidence": {
+      "sameServingPid": 28498,
+      "bDisposedBeforeOriginalAResumed": {
+        "key": {
+          "domainId": "cohort-independent-stops",
+          "ownerEpoch": "2",
+          "acquisitionId": "acq-0cba296a-83e2-491d-bca4-2e806d65607b",
+          "generation": "B"
+        },
+        "binding": {
+          "campaignId": "campaign-e84ef6bf-8997-461d-82cb-424e2f1d69af",
+          "launchId": "launch-3fa9d0ca-386d-44c8-949e-da7f3fa6a58e",
+          "stopId": "stop-cea0fff5-309f-4440-b7d5-8f47b3b4872a"
+        },
+        "neverLaunched": false,
+        "processExited": true,
+        "captureSettled": true,
+        "assetReleased": true,
+        "stagingCleared": true,
+        "observed": {
+          "pid": 28728,
+          "lockDevice": 64512,
+          "lockInode": 5510869
+        }
+      },
+      "originalHostCloseCompleted": true
+    }
+  },
+  "inputs": {
+    "source": "cc3afc41123fa72835238bdaf86ae2908a7c4748",
+    "installedSource": "25679d10ddc6d24f5ba31aefc93fe61875f72060",
+    "installedArchiveSha256": "334cb34a4ed477b2187441cb379508aa80ececbfe803eba8ae9a1672906b6db0",
+    "node": "v24.22.3",
+    "compiler": "7.0.2",
+    "rootLockSha256": "d903418073e2bd01fce025c85b0b4cb79a0a663a658e64b55d05bc6ab8f8ae0f",
+    "postgres": {
+      "postgres": "postgres (PostgreSQL) 19.0 (Ubuntu 19.0-2.pgdg24.04+1)",
+      "psql": "psql (PostgreSQL) 19.0 (Ubuntu 19.0-2.pgdg24.04+1)",
+      "initdb": "initdb (PostgreSQL) 19.0 (Ubuntu 19.0-2.pgdg24.04+1)",
+      "pg_ctl": "pg_ctl (PostgreSQL) 19.0 (Ubuntu 19.0-2.pgdg24.04+1)",
+      "serverVersionNumber": "190000",
+      "server": "PostgreSQL 19.0 (Ubuntu 19.0-2.pgdg24.04+1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit"
+    },
+    "tools": {
+      "oras": {
+        "version": "1.4.0",
+        "digest": "sha256:d1aea546c0f929151358925ff7b9693ea9c5ec9c13881ce13bcc71484a561ecd"
+      },
+      "cosign": {
+        "version": "3.1.6",
+        "digest": "sha256:318a99ade4156a0c4113aa983b46c0a0830fa7896a096c63121ee47b610a94c6"
+      },
+      "registry": {
+        "version": "3.1.2",
+        "digest": "sha256:7f9e0df42bd028efb1a11eb7f92ef494156bf308770303a256d3acdcadb378cd"
+      }
+    },
+    "electron": {
+      "version": "45.5.0",
+      "archiveSha256": "36b44cd0c3d355ee74557bea2353e4539f96e1a09733a52a052bd093134a6142",
+      "declarationsSha256": "2ef62a698a1da1cbec03f66c8cdc69e53f85c8f689c06d66c5010f199845ee94",
+      "executableSha256": "7daeab5c35ae8416f7aa05fd9a0401e4482ead8316b43c571ec503ffa8aabcc6",
+      "inputManifestSha256": "b01e6553cc479f7ad65c277318638aafdff119d91473972d3035fecc53476993",
+      "files": 72,
+      "distributionBytes": 286956316,
+      "expectedNode": "24.22.3",
+      "expectedChromium": "156.0.8078.109",
+      "sandboxOwnerUid": 0,
+      "sandboxMode": 2541
+    },
+    "producer": {
+      "repository": "agent-teams-ai/extension-foundation",
+      "sourceSha": "a57167cd5ec067ad8f7c6379ba15937ef25fe698",
+      "sourceTree": "1b86c627a6429893bbb96420ca385376b03e1597",
+      "workflow": ".github/workflows/package-conformance.yml",
+      "workflowBlobSha": "82ada605aac8d54d6276441b828d915f349c9d6d",
+      "runId": "46261229994",
+      "runAttempt": 1,
+      "jobId": "141341162176",
+      "proofStep": "Artifact conformance proof",
+      "proofStepNumber": 18,
+      "artifactId": "15309903411",
+      "artifactDigest": "sha256:485edc6fcc6adc25ea5cd243ce1b789ffeb7c2227218fea99b8505644d7faf66",
+      "collectorJobId": "141341599524",
+      "collectedEvidence": {
+        "evidence_reference": "https://api.github.com/repos/agent-teams-ai/extension-foundation/actions/jobs/141341162176/steps/18/logs#sha256=5f833735f51bcc8df5d6e470243f1422f3053d6c93ce1756fd770cb22e5a7dae",
+        "source_revision": "a57167cd5ec067ad8f7c6379ba15937ef25fe698",
+        "proof": {
+          "schemaVersion": 1,
+          "packageId": "extension.node-artifact",
+          "repositoryId": 1333298097,
+          "sourceRevision": "a57167cd5ec067ad8f7c6379ba15937ef25fe698",
+          "runId": 46261229994,
+          "runAttempt": 1,
+          "consumerId": "qualification.signed-artifact-host",
+          "implementationId": "extension.node-artifact.verified-artifact",
+          "conformanceVersion": "0.1.0",
+          "conformanceSha256": "sha256:455b17ab9c557024ecff921a0b8b9e3cface6eb3ca661e30e7bba21aaf3f87b6",
+          "sourceInputsSha256": "sha256:bad71b7d47b26eff4e714bc32db6465758b3bb2d714a79b10c3a91dea14dd8e1",
+          "artifactName": "extension-foundation-node-artifact-0.0.0.tgz",
+          "artifactSha256": "sha256:9f86a7464506a5532f5d9df7f54a58339f6d2b98d3bb264fe86c51f44cd70ab9"
+        }
+      }
+    },
+    "producerAdmissionScope": {
+      "claim": "qualified producer conformance input for a provisional development-only G native preparation campaign",
+      "onlinePackageAdmission": "not inferred from this receipt",
+      "observation": "The original source-preparation push completed its existing package-conformance and collect-evidence jobs on this exact source and intentionally skipped package-admission. EF #70 acceptance, managed admission, full repository gates and accepted dependent integration remain separate.",
+      "acceptancePrerequisite": "The captured-content successor still requires source reconciliation and fresh qualification after actual EF #70 acceptance before accepted publication or dependent integration."
+    }
+  },
+  "sourceVerification": {
+    "sourceQuality": {
+      "diagnostics": [],
+      "number_of_files": 46,
+      "number_of_rules": 200,
+      "threads_count": 1,
+      "start_time": 0.672898144
+    },
+    "sourceQualityInputCount": 46,
+    "allSourceQualityInputsMatchCommittedSource": true,
+    "nativeIdentitySourceCount": 40,
+    "allNativeIdentitySourcesMatchCommittedSource": true,
+    "configSha256": "83d153765c56a7bee0f8b0d38a47a77c5804bf0629f4e582fc67eb96e934b083"
+  },
+  "postgresTransport": {
+    "actualUnixSocketLog": "2026-11-29 12:56:18.136 UTC [10781] LOG:  listening on Unix socket \"/tmp/lmu-pg-sWbyk0/socket/.s.PGSQL.5432\"",
+    "durabilityAndIsolation": "Exact source startPostgres queries and asserts fsync=on, full_page_writes=on, synchronous_commit=on, listen_addresses empty; selected native server_version_num 190000.",
+    "source": "tests/qualification/postgres-authority/infrastructure.ts"
+  },
+  "desktop": {
+    "custodyJoined": true,
+    "unresolvedLaunches": 0,
+    "sessions": [
+      {
+        "pid": 22537,
+        "sandboxed": true,
+        "originalExit": {
+          "code": 0,
+          "signal": null
+        },
+        "versions": {
+          "electron": "45.5.0",
+          "node": "24.22.3",
+          "chromium": "156.0.8078.109"
+        }
+      },
+      {
+        "pid": 22797,
+        "sandboxed": true,
+        "originalExit": {
+          "code": 0,
+          "signal": null
+        },
+        "versions": {
+          "electron": "45.5.0",
+          "node": "24.22.3",
+          "chromium": "156.0.8078.109"
+        }
+      },
+      {
+        "pid": 23156,
+        "sandboxed": true,
+        "originalExit": {
+          "code": 0,
+          "signal": null
+        },
+        "versions": {
+          "electron": "45.5.0",
+          "node": "24.22.3",
+          "chromium": "156.0.8078.109"
+        }
+      },
+      {
+        "pid": 23285,
+        "sandboxed": true,
+        "originalExit": {
+          "code": 0,
+          "signal": null
+        },
+        "versions": {
+          "electron": "45.5.0",
+          "node": "24.22.3",
+          "chromium": "156.0.8078.109"
+        }
+      },
+      {
+        "pid": 23647,
+        "sandboxed": true,
+        "originalExit": {
+          "code": 0,
+          "signal": null
+        },
+        "versions": {
+          "electron": "45.5.0",
+          "node": "24.22.3",
+          "chromium": "156.0.8078.109"
+        }
+      },
+      {
+        "pid": 24127,
+        "sandboxed": true,
+        "originalExit": {
+          "code": 0,
+          "signal": null
+        },
+        "versions": {
+          "electron": "45.5.0",
+          "node": "24.22.3",
+          "chromium": "156.0.8078.109"
+        }
+      },
+      {
+        "pid": 24481,
+        "sandboxed": true,
+        "originalExit": {
+          "code": 0,
+          "signal": null
+        },
+        "versions": {
+          "electron": "45.5.0",
+          "node": "24.22.3",
+          "chromium": "156.0.8078.109"
+        }
+      },
+      {
+        "pid": 24935,
+        "sandboxed": true,
+        "originalExit": {
+          "code": 0,
+          "signal": null
+        },
+        "versions": {
+          "electron": "45.5.0",
+          "node": "24.22.3",
+          "chromium": "156.0.8078.109"
+        }
+      },
+      {
+        "pid": 25312,
+        "sandboxed": true,
+        "originalExit": {
+          "code": 0,
+          "signal": null
+        },
+        "versions": {
+          "electron": "45.5.0",
+          "node": "24.22.3",
+          "chromium": "156.0.8078.109"
+        }
+      },
+      {
+        "pid": 25696,
+        "sandboxed": true,
+        "originalExit": {
+          "code": 0,
+          "signal": null
+        },
+        "versions": {
+          "electron": "45.5.0",
+          "node": "24.22.3",
+          "chromium": "156.0.8078.109"
+        }
+      }
+    ],
+    "displayStart": "MainPID=5352\nExecStart={ path=/usr/bin/Xvfb ; argv[]=/usr/bin/Xvfb :99 -screen 0 1280x900x24 -nolisten tcp -auth /home/runner/work/_temp/lmu-desktop-xauthority ; ignore_errors=no ; start_time=[Sun 2026-11-29 12:55:32 UTC] ; stop_time=[n/a] ; pid=5352 ; code=(null) ; status=0/0 }\nUser=1001\nGroup=1001\nActiveState=active\nSubState=running\n",
+    "displayStop": "MainPID=0\nResult=success\nLoadState=not-found\nActiveState=inactive\nSubState=dead\nStopExit=0\nShowExit=0\n"
+  },
+  "jobSteps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-11-29T12:54:35Z",
+      "completed_at": "2026-11-29T12:54:37Z"
+    },
+    {
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-11-29T12:54:37Z",
+      "completed_at": "2026-11-29T12:54:41Z"
+    },
+    {
+      "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-11-29T12:54:41Z",
+      "completed_at": "2026-11-29T12:54:46Z"
+    },
+    {
+      "name": "Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-11-29T12:54:46Z",
+      "completed_at": "2026-11-29T12:54:50Z"
+    },
+    {
+      "name": "Install the exact development graph",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-11-29T12:54:50Z",
+      "completed_at": "2026-11-29T12:54:54Z"
+    },
+    {
+      "name": "Read the qualified producer's native tool installer",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-11-29T12:54:54Z",
+      "completed_at": "2026-11-29T12:54:54Z"
+    },
+    {
+      "name": "Install the exact verified artifact tools",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-11-29T12:54:54Z",
+      "completed_at": "2026-11-29T12:54:56Z"
+    },
+    {
+      "name": "Install the pinned native browser",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-11-29T12:54:56Z",
+      "completed_at": "2026-11-29T12:55:19Z"
+    },
+    {
+      "name": "Install the exact stable native PostgreSQL qualification tools",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-11-29T12:55:19Z",
+      "completed_at": "2026-11-29T12:55:26Z"
+    },
+    {
+      "name": "Install and verify the selected native Electron distribution",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10,
+      "started_at": "2026-11-29T12:55:26Z",
+      "completed_at": "2026-11-29T12:55:32Z"
+    },
+    {
+      "name": "Start the private native display",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11,
+      "started_at": "2026-11-29T12:55:32Z",
+      "completed_at": "2026-11-29T12:55:32Z"
+    },
+    {
+      "name": "Execute every native library gate",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 12,
+      "started_at": "2026-11-29T12:55:32Z",
+      "completed_at": "2026-11-29T12:58:15Z"
+    },
+    {
+      "name": "Stop the original native display and retain its journal",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13,
+      "started_at": "2026-11-29T12:58:15Z",
+      "completed_at": "2026-11-29T12:58:15Z"
+    },
+    {
+      "name": "Retain actual qualification evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 14,
+      "started_at": "2026-11-29T12:58:15Z",
+      "completed_at": "2026-11-29T12:58:16Z"
+    },
+    {
+      "name": "Post Read the qualified producer's native tool installer",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 25,
+      "started_at": "2026-11-29T12:58:16Z",
+      "completed_at": "2026-11-29T12:58:16Z"
+    },
+    {
+      "name": "Post Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 26,
+      "started_at": "2026-11-29T12:58:16Z",
+      "completed_at": "2026-11-29T12:58:16Z"
+    },
+    {
+      "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 27,
+      "started_at": "2026-11-29T12:58:16Z",
+      "completed_at": "2026-11-29T12:58:16Z"
+    },
+    {
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 28,
+      "started_at": "2026-11-29T12:58:16Z",
+      "completed_at": "2026-11-29T12:58:16Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 29,
+      "started_at": "2026-11-29T12:58:16Z",
+      "completed_at": "2026-11-29T12:58:16Z"
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": "postgres-authority/results.json",
+      "bytes": 368533,
+      "sha256": "771b05f71407a2d4551aa6e079d05da14fffc4d647b3d881cf0e1aa25d8da458"
+    },
+    {
+      "path": "postgres-authority/native-identities.json",
+      "bytes": 51098,
+      "sha256": "535fb4c3a71adc39230a30e7d3dfc6aac94af228dd4c4d20ead3ce73d45d469c"
+    },
+    {
+      "path": "postgres-authority/identities.json",
+      "bytes": 7014,
+      "sha256": "184387591c8928b920b7ce38fee3fea8d9e705a05aa8710943b8ef3ee1dbcb3b"
+    },
+    {
+      "path": "postgres-authority/source-quality.json",
+      "bytes": 6220,
+      "sha256": "d28133946950efaca58e79d79ac0f479c9e2b07b702f7b3a80d9f1f312cb3025"
+    },
+    {
+      "path": "postgres-authority/ef-producer-inputs.json",
+      "bytes": 6104,
+      "sha256": "2b92ff9e49ddcda62674165c6c18c92c7cbd238e901b870cbb3e4e131b5d264a"
+    },
+    {
+      "path": "postgres-authority/archive-provenance.json",
+      "bytes": 7415,
+      "sha256": "8aeabc3054df5994ecf5301505098374bd07b054c1fcb1e52ee488ffb05ddbe6"
+    },
+    {
+      "path": "postgres-authority/desktop-processes.json",
+      "bytes": 11390,
+      "sha256": "f9dad5e1f8f18aa9154c87ced8871b80afbd014934b49b5c4106ba40e0b69412"
+    },
+    {
+      "path": "postgres-authority/desktop-identities.json",
+      "bytes": 37261,
+      "sha256": "08f89c039525047dd426c48e928b28ef2070c77c75395bc6251fd403f027e90a"
+    },
+    {
+      "path": "postgres-authority/postgres-server.log",
+      "bytes": 972,
+      "sha256": "91db096017d031bc1588109fe3d09172ca80fc0b0c1d30763a9905278a29c637"
+    },
+    {
+      "path": "postgres-authority/signed-update-held-old.png",
+      "bytes": 253085,
+      "sha256": "50269f0ef1ddda3fb9682aa3cec1842937ab04f0f80ccf1da743e59afa80894e"
+    },
+    {
+      "path": "electron-inputs.json",
+      "bytes": 677,
+      "sha256": "02c2b5b52a6ece995d615967b9fb75193b4d88a4131936675044e3cbd6b536dc"
+    },
+    {
+      "path": "postgresql-packages.txt",
+      "bytes": 133,
+      "sha256": "630146409dcda2425bce4bfdd5d051557ee89bb57b6fbfc235a158b905503fff"
+    },
+    {
+      "path": "postgresql-signing-key.txt",
+      "bytes": 222,
+      "sha256": "42e0145d959061688389fdf3d5bc591d47bcbade8ba6ecaf0491b13b3545b096"
+    },
+    {
+      "path": "desktop-display-start.txt",
+      "bytes": 337,
+      "sha256": "bb5227302e53b13be206c653ef8b4554bc7a9456e3b3fb33b93deefb0f0f849d"
+    },
+    {
+      "path": "desktop-display-stop.txt",
+      "bytes": 102,
+      "sha256": "9d61bef8859540852ffc00af5b34bc8e145a686c6924ff27c7ef125dfe6ab03f"
+    },
+    {
+      "path": "desktop-display-journal.txt",
+      "bytes": 27234,
+      "sha256": "f066ddd7b6a27d0221a7048043b9ff4c0f7d17dcc08811374d05270e0f030b2c"
+    }
+  ],
+  "limitations": [
+    "The encompassing original job failed three assertions; no rerun, cancellation or retry was performed.",
+    "The selected EF producer archive is qualified source-preparation evidence; its retained receipt explicitly does not assert accepted upstream adoption or online package admission.",
+    "Future source fixes require their own original hosted run. This evidence binds only cc3afc41123fa72835238bdaf86ae2908a7c4748."
+  ]
+}

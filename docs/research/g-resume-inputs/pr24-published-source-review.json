@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-exact-published-source-review",
+  "date": "2026-11-29",
+  "verdict": "APPROVED_G_SOURCE_AND_PROVENANCE",
+  "repository": "agent-teams-ai/live-module-updates",
+  "pullRequest": 24,
+  "head": "cc3afc41123fa72835238bdaf86ae2908a7c4748",
+  "tree": "ba8fad5a2ab5806b287a813701c50d90cdac83c4",
+  "base": "4fe978240de0da631cd8f718a45086fb20d7473c",
+  "scope": "Exact published G source, artifact inputs and evidence attribution. This is not a merge approval, a replacement for hosted checks, or accepted upstream adoption.",
+  "providerObservations": {
+    "prState": "open",
+    "draft": true,
+    "changedFiles": 63,
+    "headAndTreeVerified": true,
+    "recursiveTreesTruncated": false,
+    "providerDiffRead": true
+  },
+  "comparison": {
+    "head": "cc3afc41123fa72835238bdaf86ae2908a7c4748",
+    "tree": "ba8fad5a2ab5806b287a813701c50d90cdac83c4",
+    "base": "4fe978240de0da631cd8f718a45086fb20d7473c",
+    "reviewedCensusFiles": 385,
+    "publishedFiles": 408,
+    "productionFilesUnchanged": 19,
+    "workflowFilesUnchanged": 6,
+    "missingReviewedInputs": [],
+    "reviewedToPublishedDifferences": [
+      {
+        "path": "docs/research/trusted-process-cohort-checkpoint-2026-11-29.md",
+        "reviewed": "be8d967c5ad2caf8127366b2add92a988cd8df7aefbf11a943f9aa2db60ae332",
+        "published": "c14933f82c4721543287a952bd98b9ea6c4d50b5149130ea3661f18bc35bc480"
+      }
+    ],
+    "newPublishedPaths": [
+      "docs/research/evidence/g-bridge-control-overlay.json",
+      "docs/research/evidence/g-bridge-control-report.json",
+      "docs/research/evidence/g-bridge-control-result.json",
+      "docs/research/evidence/g-native-diagnostic-6.json",
+      "docs/research/evidence/g-native-diagnostic-7-overlay.json",
+      "docs/research/evidence/g-native-diagnostic-7-source-manifest.json",
+      "docs/research/evidence/g-native-diagnostic-7.json",
+      "docs/research/g-resume-inputs/final-source-gate/logs/check-fast.log",
+      "docs/research/g-resume-inputs/final-source-gate/logs/foundation-check.log",
+      "docs/research/g-resume-inputs/final-source-gate/logs/foundation-dev-only.log",
+      "docs/research/g-resume-inputs/final-source-gate/logs/foundation-registry.log",
+      "docs/research/g-resume-inputs/final-source-gate/logs/install.log",
+      "docs/research/g-resume-inputs/final-source-gate/source-census.json",
+      "docs/research/g-resume-inputs/final-source-gate/validation.json",
+      "docs/research/g-resume-inputs/independent-final-source-review.json",
+      "docs/research/g-resume-inputs/independent-recovery-review.json",
+      "docs/research/g-resume-inputs/logs/lmu-g-candidate-helper-lint.json",
+      "docs/research/g-resume-inputs/logs/lmu-g-candidate-helper-typecheck.log",
+      "docs/research/g-resume-inputs/logs/lmu-g-candidate-inputs-frozen-install.log",
+      "docs/research/g-resume-inputs/logs/lmu-g-candidate-inputs-frozen-offline.log",
+      "docs/research/g-resume-inputs/logs/lmu-g-candidate-inputs-frozen-online.log",
+      "docs/research/g-resume-inputs/logs/lmu-g-candidate-inputs-lock-generation.log",
+      "docs/research/g-resume-inputs/native-input-validation.json"
+    ],
+    "diagnosticSourceManifestFiles": 385,
+    "diagnosticToPublishedDifferences": [
+      {
+        "path": "docs/research/trusted-process-cohort-checkpoint-2026-11-29.md",
+        "diagnostic": "be8d967c5ad2caf8127366b2add92a988cd8df7aefbf11a943f9aa2db60ae332",
+        "published": "c14933f82c4721543287a952bd98b9ea6c4d50b5149130ea3661f18bc35bc480"
+      }
+    ],
+    "diagnosticVsReviewedDifferences": [],
+    "candidateFiveInputsExact": true,
+    "historicalEfFilesUnchanged": [
+      "tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/core-README.md",
+      "tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/core-provenance.json",
+      "tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/es-module-lexer-3.0.5.tgz",
+      "tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz",
+      "tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-node-artifact-0.0.0.tgz"
+    ],
+    "historicalReceiptEqualsOriginalBase": true,
+    "packageOnlyNodeArtifactDevelopmentUrlChanged": true,
+    "lockOnlyFiveUrlsAndOneIntegrityChanged": true,
+    "publishedLockSha256": "d903418073e2bd01fce025c85b0b4cb79a0a663a658e64b55d05bc6ab8f8ae0f",
+    "publishedEfInputsSha256": "2b92ff9e49ddcda62674165c6c18c92c7cbd238e901b870cbb3e4e131b5d264a",
+    "diagnosticMatchesPublishedLock": true,
+    "diagnosticMatchesPublishedEfInputs": true
+  },
+  "sourcePolicy": "The changed source-dependencies declaration explicitly covers the shared stream leaf and use-case and isolates dynamic evaluation in its narrow TEST evaluator. Production source, six workflow files, lint rules, coverage profile and compiler settings are unchanged.",
+  "provenance": {
+    "retentionCommit": "aa2cf77ca3cebbf9f26ca0f9930d4008eed357a0",
+    "producerSource": "a57167cd5ec067ad8f7c6379ba15937ef25fe698",
+    "producerTree": "1b86c627a6429893bbb96420ca385376b03e1597",
+    "producerRunId": 46261229994,
+    "nodeArtifactSha256": "9f86a7464506a5532f5d9df7f54a58339f6d2b98d3bb264fe86c51f44cd70ab9",
+    "nodeArtifactBlob": "4766a7887d307dc95bb0c1f4cdf54ae276bdeb43",
+    "coreArtifactBlob": "97c873ab73185f1913d102289c5645f81649cfd3",
+    "producerReceiptBlob": "0e4c26d83d95019bf53ba2ce17f561b54aa498d2",
+    "constraints": "Qualified private TEST source preparation. EF70 acceptance and post-acceptance reconciliation/qualification remain required before accepted dependent adoption."
+  },
+  "diagnosticEvidence": {
+    "snapshot7Complete": true,
+    "positiveRows": 6,
+    "intendedRejectedRows": 1,
+    "failures": [],
+    "cleanup": {
+      "hosts": true,
+      "nativeCohorts": true,
+      "nativeBridges": true,
+      "postgres": true,
+      "orphanSql": true,
+      "registry": true,
+      "fixture": true
+    },
+    "transport": "Explicit private TCP overlay in infrastructure.ts and protocol.ts. Published retained originals match both reviewed source and original diagnostic manifest; this does not qualify the hosted Unix or Desktop profile.",
+    "nativeOwnerReuse": {
+      "snapshot6OriginalDigestMatches": true,
+      "originalSixPositiveTwoMutantRowsPreservedExactly": true,
+      "sixToSevenEmittedConsumerAndLibraryHashesUnchanged": true,
+      "snapshot6Complete": false,
+      "snapshot6Failures": [
+        "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   reason: 'generation-reused',\n-   reason: 'attempt-capacity',\n    status: 'refused'\n  }\n\n    at overlapCapacityAndRenewal (file:///workspace/scratch/d8838da6524f/cohort-provisional/attempt-6/source/tests/qualification/postgres-authority/cohort-scenarios.ts:111:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async runCohortCases (file:///workspace/scratch/d8838da6524f/cohort-provisional/attempt-6/source/tests/qualification/postgres-authority/cohort-scenarios.ts:333:85)\n    at async file:///workspace/scratch/d8838da6524f/cohort-provisional/attempt-6/source/provisional-cohort-runner.ts:59:22"
+      ],
+      "snapshot7Complete": true,
+      "snapshot7RowCount": 7,
+      "snapshot7Failures": []
+    },
+    "additionalBridgeControl": "The separate global stop reserve 2-to-1 defect is rejected by cohort.bridge-independent-stop-reserve. Its original result remains complete:false with the expected assertion. All native cleanup fields are true; fixture:false explicitly records the retained temporary compiled fixture. No full fixture-cleanup PASS is inferred for that control."
+  },
+  "upstreamMetadata": {
+    "repository": "agent-teams-ai/extension-foundation",
+    "pullRequest": 70,
+    "state": "open",
+    "draft": false,
+    "merged": false,
+    "mergedAt": null,
+    "head": "3d8a0f7af9ba2e976308536e10c40052e61f0f1c",
+    "base": "65233d072c7010938b1d641ff70b1341769d76fb",
+    "mutationPerformed": false
+  },
+  "inventoryCaveat": "The earlier check:fast/Foundation gate and diagnostic manifest describe 385 source inputs. Publication adds 23 evidence/log files and changes only the explanatory checkpoint within that prior inventory. All 384 remaining inputs, including every runtime/config/archive source, match. Newly added reports were reviewed as provenance, not retrospectively labelled as part of the earlier compiler run.",
+  "knownFollowup": {
+    "path": "scripts/check-feature-module.test.ts",
+    "finding": "Published hosted execution found that the disposable source-graph test omitted the two newly governed shared stream directories.",
+    "independentReproduction": "12 targeted tests:11 pass/1 fail with SOURCE_DIRECTORY_UNAVAILABLE.",
+    "localRepair": "Copy the exact two required directories without changing policy;12/12 then pass, all original negative oracles preserved; stock typed lint and strict tools compilation pass.",
+    "correctedBlob": "1da2167f559ce078bebd251a9a9f10c51de929fc",
+    "repairEvidenceBlob": "cc1f93b4c70addf24aa89d80e5322e849a5b4d1e",
+    "status": "A later source commit and unchanged hosted gates are required; this correction is not silently attributed to cc3afc4."
+  }
+}

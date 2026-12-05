@@ -6,6 +6,7 @@ import test from "node:test";
 import { installedDocumentContract, type ArtifactReference } from "../qualification/postgres-authority/artifact-generation.ts";
 import { startPostgres, sql, type PostgresCluster } from "../qualification/postgres-authority/infrastructure.ts";
 import { runInstalledCases, type InstalledCaseInputs } from "../qualification/postgres-authority/installed-lifecycle-cases.ts";
+import { cohortControls, cohortNames, runCohortCases } from "../qualification/postgres-authority/cohort-scenarios.ts";
 import { runManagementCases } from "../qualification/postgres-authority/management-cases.ts";
 import { runCampaign, type EvidenceRow } from "../qualification/postgres-authority/scenarios.ts";
 import { eventually, processState, type Campaign } from "../qualification/postgres-authority/scenario-support.ts";
@@ -15,6 +16,7 @@ import { prepareDesktopFixture } from "./desktop-package-fixture.ts";
 import { joinDesktop, type DesktopCampaign } from "./desktop-support.ts";
 import { createEfRegistry, nativeReleases, selectedRegistryTools } from "./ef-registry.ts";
 import { digest, root } from "./pack-operation.ts";
+import { cohortOwnerControls, cohortOwnerNames, runCohortOwnerCases } from "./postgres-cohort-owner-cases.ts";
 import { capacityNames, runCapacityCases } from "./postgres-capacity-cases.ts";
 import { preparePostgresFixture } from "./postgres-package-fixture.ts";
 
@@ -84,15 +86,23 @@ async function installedInputs(fixture: Fixture, registry: NativeRegistry, tools
 }
 
 async function reportCampaignFailure(fixture: Fixture, failures: unknown[],
-  custody: { readonly released: boolean; readonly removed: boolean; readonly stopped: boolean; readonly registryStopped: boolean; readonly desktopStopped: boolean; readonly clusterDirectory: string | undefined }): Promise<never> {
+  custody: { readonly released: boolean; readonly removed: boolean; readonly stopped: boolean; readonly registryStopped: boolean; readonly desktopStopped: boolean; readonly cohortsStopped: boolean; readonly clusterDirectory: string | undefined }): Promise<never> {
   try {
     await writeFile(join(fixture.destination, "cleanup-failures.json"), JSON.stringify({ complete: false, returnedCustodyReleased: custody.released,
-      retainedConsumer: custody.removed ? null : fixture.temporary, registryStopped: custody.registryStopped, desktopStopped: custody.desktopStopped,
+      retainedConsumer: custody.removed ? null : fixture.temporary, registryStopped: custody.registryStopped, desktopStopped: custody.desktopStopped, cohortsStopped: custody.cohortsStopped,
       retainedPostgres: custody.clusterDirectory === undefined ? "see native startup owner diagnostic" : custody.stopped ? null : custody.clusterDirectory,
       failures: failures.map(cause => cause instanceof Error ? cause.stack ?? cause.message : String(cause)) }, null, 2) + "\n");
   } catch (observation) { failures.push(observation); }
   if (failures.length === 1) { throw failures[0]; }
   throw new AggregateError(failures, "native PostgreSQL qualification and/or cleanup failed");
+}
+
+async function joinCohorts(campaign: Campaign | undefined, failures: unknown[]): Promise<boolean> {
+  let stopped = campaign?.cohorts === undefined;
+  try { await campaign?.cohorts?.close(); stopped = true; } catch (cause) { failures.push(cause); }
+  const bridges = await Promise.allSettled(campaign?.owners.map(owner => owner.settleCohortBridge()) ?? []);
+  for (const outcome of bridges) { if (outcome.status === "rejected") { failures.push(outcome.reason); } }
+  return stopped && bridges.every(outcome => outcome.status === "fulfilled");
 }
 
 async function joinCampaignOwners(native: NativeOwners, failures: unknown[]) {
@@ -104,6 +114,7 @@ async function joinCampaignOwners(native: NativeOwners, failures: unknown[]) {
   // while any of its real owners or orphan SQL clients may still exist.
   const owners = await Promise.allSettled(campaign?.owners.map(owner => owner.terminate()) ?? []);
   for (const outcome of owners) { if (outcome.status === "rejected") { failures.push(outcome.reason); } }
+  const cohortsStopped = await joinCohorts(campaign, failures);
   let stopped = cluster === undefined;
   try { await cluster?.close(); stopped = true; } catch (cause) { failures.push(cause); }
   const clients = await Promise.allSettled([...(campaign?.orphanClients ?? [])].map(pid =>
@@ -114,8 +125,8 @@ async function joinCampaignOwners(native: NativeOwners, failures: unknown[]) {
   let registryStopped = !native.registryConstructionStarted;
   try { if (registry !== undefined) { await registry.close(); registryStopped = true; } }
   catch (cause) { failures.push(cause); }
-  const released = stopped && registryStopped && desktopStopped && owners.every(outcome => outcome.status === "fulfilled") && clients.every(outcome => outcome.status === "fulfilled");
-  return { released, stopped, registryStopped, desktopStopped, clusterDirectory: cluster?.directory };
+  const released = [stopped, registryStopped, desktopStopped, cohortsStopped, owners.every(outcome => outcome.status === "fulfilled"), clients.every(outcome => outcome.status === "fulfilled")].every(Boolean);
+  return { released, stopped, registryStopped, desktopStopped, cohortsStopped, clusterDirectory: cluster?.directory };
 }
 
 async function settleCampaign(fixture: Fixture, native: NativeOwners, failures: unknown[]): Promise<void> {
@@ -150,6 +161,13 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
     const sources: Record<string, string> = { "schema.sql": digest(schema) };
     for (const path of ["tests/qualification/postgres-authority/scenarios.ts", "tests/qualification/postgres-authority/renewal-scenarios.ts",
       "tests/qualification/postgres-authority/scenario-support.ts", "tests/qualification/postgres-authority/installed-lifecycle-cases.ts",
+      "tests/qualification/postgres-authority/cohort-scenarios.ts", "tests/qualification/postgres-authority/cohort-owner.ts",
+      "tests/qualification/postgres-authority/cohort-owner-check.ts", "tests/qualification/postgres-authority/cohort-owner-probe.ts",
+      "tests/qualification/postgres-authority/cohort-proxy.ts", "tests/qualification/postgres-authority/cohort-wire.ts",
+      "tests/qualification/postgres-authority/cohort-child.ts", "tests/qualification/postgres-authority/cohort-generation.ts",
+      "tests/qualification/composed-document/src/features/document-runtime/application/use-cases/consume-document-stream.ts",
+      "tests/qualification/composed-document/src/features/document-runtime/application/ports/document-stream/contract.ts",
+      "tests/module/postgres-cohort-owner-cases.ts",
       "tests/qualification/postgres-authority/installed-owner.ts", "tests/qualification/postgres-authority/installed-contract.ts",
       "tests/qualification/postgres-authority/management.ts", "tests/qualification/postgres-authority/management-cases.ts",
       "tests/qualification/postgres-authority/management-wire.ts", "tests/qualification/postgres-authority/management-ingress.ts",
@@ -209,9 +227,22 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
     assert.deepEqual(desktopRows.filter(row => row.outcome === "passed").map(row => row.name), desktopCases.map(([name]) => name));
     assert.deepEqual(desktopRows.filter(row => row.outcome === "rejected").map(row => row.name), ["desktop-unapproved-native-sender-defect-rejected"]);
     rows = [...lifecycleRows, ...desktopRows];
+    const qualifiedBaseline = rows;
+    const cohortRows = await runCohortCases(campaign, input, async progress => {
+      context.diagnostic(progress.at(-1)?.name ?? "native process cohort campaign");
+      await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows: [...qualifiedBaseline, ...progress] }, null, 2) + "\n");
+    });
+    assert.deepEqual(cohortRows.filter(row => row.outcome === "passed").map(row => row.name), [...cohortNames]);
+    assert.deepEqual(cohortRows.filter(row => row.outcome === "rejected").map(row => row.name), [...cohortControls]);
+    rows = [...qualifiedBaseline, ...cohortRows];
+    const ownerRows = await runCohortOwnerCases(fixture.consumer);
+    assert.deepEqual(ownerRows.filter(row => row.outcome === "passed").map(row => row.name), [...cohortOwnerNames]);
+    assert.deepEqual(ownerRows.filter(row => row.outcome === "rejected").map(row => row.name), [...cohortOwnerControls]);
+    rows = [...rows, ...ownerRows];
+    await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows }, null, 2) + "\n");
     assert.equal(new Set(rows.map(row => row.name)).size, rows.length, "native evidence rows must name distinct executed cases");
-    assert.equal(rows.filter(row => row.outcome === "passed").length, 36);
-    assert.equal(rows.filter(row => row.outcome === "rejected").length, 7);
+    assert.equal(rows.filter(row => row.outcome === "passed").length, 36 + cohortNames.length + cohortOwnerNames.length);
+    assert.equal(rows.filter(row => row.outcome === "rejected").length, 7 + cohortControls.length + cohortOwnerControls.length);
     assert.equal(campaign.orphanClients.size, 0, "a deliberately orphaned native SQL client is still unsettled");
     await writeFile(join(fixture.destination, "postgres-server.log"), await cluster.log());
   } catch (cause) {

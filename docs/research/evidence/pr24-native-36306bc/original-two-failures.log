@@ -1,0 +1,24 @@
+2026-11-29T13:16:44.8480045Z ✖ failing tests:
+2026-11-29T13:16:44.8480191Z 
+2026-11-29T13:16:44.8480671Z test at tests/module/operation-e2e.test.ts:121:17
+2026-11-29T13:16:44.8481084Z ✖ native Node rejects all six named defects (273.179324ms)
+2026-11-29T13:16:44.8481570Z   AssertionError [ERR_ASSERTION]: {"status":"rejected","oracle":"b6.original-request-custody","details":[]}
+2026-11-29T13:16:44.8481962Z   + actual - expected
+2026-11-29T13:16:44.8482142Z   
+2026-11-29T13:16:44.8482303Z   + 'rejected'
+2026-11-29T13:16:44.8482469Z   - 'passed'
+2026-11-29T13:16:44.8482648Z   
+2026-11-29T13:16:44.8483246Z       at campaign (file:///home/runner/work/live-module-updates/live-module-updates/tests/module/operation-e2e.test.ts:90:10)
+2026-11-29T13:16:44.8484422Z       at async TestContext.<anonymous> (file:///home/runner/work/live-module-updates/live-module-updates/tests/module/operation-e2e.test.ts:122:5)
+2026-11-29T13:16:44.8485306Z       at async Test.run (node:internal/test_runner/test:1409:7)
+2026-11-29T13:16:44.8486470Z       at async TestContext.<anonymous> (file:///home/runner/work/live-module-updates/live-module-updates/tests/module/operation-e2e.test.ts:121:3)
+2026-11-29T13:16:44.8487418Z       at async Test.run (node:internal/test_runner/test:1409:7)
+2026-11-29T13:16:44.8487839Z       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+2026-11-29T13:16:44.8488764Z       at async file:///home/runner/work/live-module-updates/live-module-updates/tests/module/operation-e2e.test.ts:118:1 {
+2026-11-29T13:16:44.8489252Z     generatedMessage: false,
+2026-11-29T13:16:44.8489468Z     code: 'ERR_ASSERTION',
+2026-11-29T13:16:44.8489655Z     actual: 'rejected',
+2026-11-29T13:16:44.8489838Z     expected: 'passed',
+2026-11-29T13:16:44.8490041Z     operator: 'strictEqual',
+2026-11-29T13:16:44.8490237Z     diff: 'simple'
+2026-11-29T13:16:44.8490414Z   }

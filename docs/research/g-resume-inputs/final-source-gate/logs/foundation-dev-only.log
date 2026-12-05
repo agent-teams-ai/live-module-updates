@@ -1,0 +1,4 @@
+$ agent-teams-foundation assert-dev-only
+Foundation dependency policy: DEV_ONLY
+Consumer: /tmp/lmu-g-finalgate-666wtngx/consumer
+Declared version: 4.0.3

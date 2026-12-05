@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "status": "LOCAL_NATIVE_REPAIR_VERIFIED",
+  "repository": "agent-teams-ai/live-module-updates",
+  "originalHostedFailure": {
+    "runId": 46264685787,
+    "runAttempt": 1,
+    "jobId": 141351908677,
+    "sourceRevision": "cc3afc41123fa72835238bdaf86ae2908a7c4748",
+    "conclusion": "failure",
+    "url": "https://github.com/agent-teams-ai/live-module-updates/actions/runs/46264685787",
+    "cause": "Cohort capture duplicated the evaluation debit expression; the unchanged exact-site mutant stopped before its native semantic oracle.",
+    "exactSiteAssertion": {
+      "message": "one exact emitted Host defect site",
+      "expectedSplitParts": 2,
+      "actualSplitParts": 3
+    },
+    "parentAssertion": {
+      "message": "both installed Host defects must reach their native execution oracle",
+      "expectedControls": 2,
+      "actualControls": 1
+    }
+  },
+  "repair": {
+    "path": "tests/qualification/postgres-authority/artifact-loader.ts",
+    "sha256": "fd4ecb94535e1ef332f0d9a255504eb0709dd6d8ee28a22b8e74a52f95cc22c9",
+    "gitBlobSha": "716e233eecedea8b25bd42b6eb1a0ed9283f2a44",
+    "change": "Both evaluate and captureForCohort use the same evaluationCost(facts). Capture still reserves evaluation, bytes and asset copies atomically; evaluate retains its original authority timing and one-charge latch.",
+    "workflowOrGateChanges": false,
+    "testOrMutantDefinitionChanges": false,
+    "oracleChanges": false,
+    "budgetOrRefundPolicyChanges": false
+  },
+  "verification": {
+    "sourceLabel": "local-unpublished",
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0
+    },
+    "test": {
+      "command": "node --test --test-concurrency=1 tests/module/ef-e2e.test.ts",
+      "requiredEnvironment": "EF_ARTIFACT_TOOLS_DIR points to restored pinned native tools",
+      "exitCode": 0,
+      "tests": 18,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "nativeCases": 15,
+      "emittedControls": 2,
+      "includesParentTest": true
+    },
+    "node": "v24.22.3",
+    "compiler": "7.0.2",
+    "tools": {
+      "oras": {
+        "version": "1.4.0",
+        "digest": "sha256:d1aea546c0f929151358925ff7b9693ea9c5ec9c13881ce13bcc71484a561ecd"
+      },
+      "cosign": {
+        "version": "3.1.6",
+        "digest": "sha256:318a99ade4156a0c4113aa983b46c0a0830fa7896a096c63121ee47b610a94c6"
+      },
+      "registry": {
+        "version": "3.1.2",
+        "digest": "sha256:7f9e0df42bd028efb1a11eb7f92ef494156bf308770303a256d3acdcadb378cd"
+      }
+    },
+    "typedQuality": {
+      "files": 14,
+      "rules": 200,
+      "diagnostics": 0,
+      "threads": 1,
+      "sourceHashMatches": true
+    },
+    "controls": [
+      {
+        "name": "omitted-evaluation-debit",
+        "caseName": "evaluation-budget",
+        "baseline": "signed-overlap passed",
+        "firstOracle": "e.no-evaluation-at-capacity",
+        "originalFailureType": "AssertionError",
+        "exitCode": 1,
+        "cleanup": [],
+        "originalEmittedSha256": "sha256:e5c1acf45f975c5a9d8b3f419aec97919a11bd8400b86cce026a64a92ad5bcf1",
+        "mutatedEmittedSha256": "sha256:e4b51b797265141f79f5b6ed1a08007ea06053b78549a19ebe77fe229b45216e"
+      },
+      {
+        "name": "omitted-source-byte-debit",
+        "caseName": "source-byte-budget",
+        "baseline": "signed-overlap passed",
+        "firstOracle": "e.no-evaluation-at-byte-bound",
+        "originalFailureType": "AssertionError",
+        "exitCode": 1,
+        "cleanup": [],
+        "originalEmittedSha256": "sha256:e5c1acf45f975c5a9d8b3f419aec97919a11bd8400b86cce026a64a92ad5bcf1",
+        "mutatedEmittedSha256": "sha256:ce48fd509804d669405b075b92478927bdc20c5e2afa24b8e5ef890234f87618"
+      }
+    ]
+  },
+  "retainedLocalEvidence": {
+    "nativeReport": {
+      "sha256": "f21dd53e9e94c83645c23866b5476914225e9ce0da3210c84de5a4eb918c8aa0",
+      "bytes": 34980
+    },
+    "sourceQuality": {
+      "sha256": "8ee9d96e0e61c3021d7a4360f1e6c8ccdcc3239212a35052a442c84694612f53",
+      "bytes": 1830
+    },
+    "nativeLog": {
+      "sha256": "156eb2c3334d6a28f3c958ccd18b91011c059a5fba0e611262b8cd4c98c7cd1f",
+      "bytes": 1171
+    }
+  },
+  "scope": "The original hosted run remains failed. These results cover the repaired local installed EF native suite with its unchanged controls. Qualification of the new final hosted candidate, the complete PostgreSQL/Desktop campaign on that candidate, and accepted upstream adoption remain separate."
+}

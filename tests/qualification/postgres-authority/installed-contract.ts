@@ -47,6 +47,28 @@ export interface AcquisitionSelection {
   readonly commandId: string | null;
   readonly path: string;
 }
+/** Original Campaign-owned operation; neither a PID nor a replacement owner is authority. */
+export interface NativeAcquisitionKey {
+  readonly domainId: string;
+  readonly ownerEpoch: string;
+  readonly acquisitionId: string;
+  readonly generation: string;
+}
+export interface NativeBinding {
+  readonly campaignId: string;
+  readonly launchId: string;
+  readonly stopId: string;
+}
+export interface NativeDisposition {
+  readonly key: NativeAcquisitionKey;
+  readonly binding: NativeBinding;
+  readonly neverLaunched: boolean;
+  readonly processExited: boolean;
+  readonly captureSettled: boolean;
+  readonly assetReleased: boolean;
+  readonly stagingCleared: boolean;
+  readonly observed?: { readonly pid: number; readonly lockDevice: number; readonly lockInode: number };
+}
 /** Host projects its actual original Resources/native outcome, never SQL absence. */
 export interface AcquisitionCleanup {
   readonly complete: boolean;
@@ -54,9 +76,11 @@ export interface AcquisitionCleanup {
   readonly assetReleased: boolean;
   readonly stagingCleared: boolean;
   readonly stagingDebt?: { readonly path: string; readonly reason: string };
+  readonly native?: NativeDisposition;
 }
 export interface AcquisitionRecord extends AcquisitionSelection {
   readonly ownerEpoch: string;
+  readonly nativeBinding: NativeBinding | null;
   readonly disposition: "held" | "ready" | "active" | "retained" | "disposed";
   readonly description: ArtifactDescription | null;
   readonly originalCleanup: AcquisitionCleanup | null;
@@ -156,22 +180,52 @@ export function parseAcquisition(value: unknown): AcquisitionSelection {
   return { acquisitionId: identifier(r["acquisitionId"]), purpose, artifactId: identifier(r["artifactId"]), sourceId: identifier(r["sourceId"]), generation: generation(r["generation"]),
     commandId: r["commandId"] === null ? null : identifier(r["commandId"]), path };
 }
+export function parseNativeKey(value: unknown): NativeAcquisitionKey {
+  const r = fields(value, ["domainId", "ownerEpoch", "acquisitionId", "generation"]);
+  const ownerEpoch = string(r["ownerEpoch"]); assert.match(ownerEpoch, /^[1-9]\d*$/u);
+  return { domainId: identifier(r["domainId"]), ownerEpoch,
+    acquisitionId: identifier(r["acquisitionId"]), generation: generation(r["generation"]) };
+}
+export function parseNativeBinding(value: unknown): NativeBinding {
+  bytes(value, 512);
+  const r = fields(value, ["campaignId", "launchId", "stopId"]);
+  return { campaignId: identifier(r["campaignId"]), launchId: identifier(r["launchId"]), stopId: identifier(r["stopId"]) };
+}
+export function parseNativeDisposition(value: unknown): NativeDisposition {
+  const names = ["key", "binding", "neverLaunched", "processExited", "captureSettled", "assetReleased", "stagingCleared"];
+  const r = record(value); fields(r, r["observed"] === undefined ? names : [...names, "observed"]);
+  const selected = { key: parseNativeKey(r["key"]), binding: parseNativeBinding(r["binding"]),
+    neverLaunched: flag(r["neverLaunched"]), processExited: flag(r["processExited"]),
+    captureSettled: flag(r["captureSettled"]), assetReleased: flag(r["assetReleased"]), stagingCleared: flag(r["stagingCleared"]) };
+  if (r["observed"] === undefined) { return selected; }
+  assert.equal(selected.neverLaunched, false, "an inert reservation has no process identity");
+  const observed = fields(r["observed"], ["pid", "lockDevice", "lockInode"]);
+  const pid = count(observed["pid"], 2147483647); assert.ok(pid > 0);
+  return { ...selected, observed: { pid, lockDevice: count(observed["lockDevice"], Number.MAX_SAFE_INTEGER),
+    lockInode: count(observed["lockInode"], Number.MAX_SAFE_INTEGER) } };
+}
+export function nativeDispositionComplete(value: NativeDisposition): boolean {
+  return value.captureSettled && value.assetReleased && value.stagingCleared
+    && (value.neverLaunched ? !value.processExited && value.observed === undefined : value.processExited && value.observed !== undefined);
+}
 export function parseCleanup(value: unknown): AcquisitionCleanup {
   bytes(value, 2560);
   const r = record(value); const names = ["complete", "settled", "assetReleased", "stagingCleared"];
-  fields(r, r["stagingDebt"] === undefined ? names : [...names, "stagingDebt"]);
-  const selected = { complete: flag(r["complete"]), settled: flag(r["settled"]), assetReleased: flag(r["assetReleased"]), stagingCleared: flag(r["stagingCleared"]) };
+  fields(r, [...names, ...(r["stagingDebt"] === undefined ? [] : ["stagingDebt"]), ...(r["native"] === undefined ? [] : ["native"])]);
+  const selected = { complete: flag(r["complete"]), settled: flag(r["settled"]), assetReleased: flag(r["assetReleased"]), stagingCleared: flag(r["stagingCleared"]),
+    ...(r["native"] === undefined ? {} : { native: parseNativeDisposition(r["native"]) }) };
   if (r["stagingDebt"] === undefined) { return selected; }
   const debt = fields(r["stagingDebt"], ["path", "reason"]); const path = text(debt["path"], 1024);
   assert.ok(path.startsWith("/") && !path.includes("\0")); assert.equal(selected.stagingCleared, false);
   return { ...selected, stagingDebt: { path, reason: text(debt["reason"], 1024) } };
 }
 function acquisitionRecord(value: unknown): AcquisitionRecord {
-  const r = fields(value, ["acquisitionId", "purpose", "artifactId", "sourceId", "generation", "commandId", "path", "ownerEpoch", "disposition", "description", "originalCleanup", "currentCleanup"]);
-  const { ownerEpoch, disposition, description, originalCleanup, currentCleanup, ...selection } = r;
+  const r = fields(value, ["acquisitionId", "purpose", "artifactId", "sourceId", "generation", "commandId", "path", "ownerEpoch", "nativeBinding", "disposition", "description", "originalCleanup", "currentCleanup"]);
+  const { ownerEpoch, nativeBinding, disposition, description, originalCleanup, currentCleanup, ...selection } = r;
   const epoch = string(ownerEpoch); assert.match(epoch, /^[1-9]\d*$/u);
   assert.ok(disposition === "held" || disposition === "ready" || disposition === "active" || disposition === "retained" || disposition === "disposed");
-  return { ...parseAcquisition(selection), ownerEpoch: epoch, disposition, description: description === null ? null : parseDescription(description),
+  return { ...parseAcquisition(selection), ownerEpoch: epoch, nativeBinding: nativeBinding === null ? null : parseNativeBinding(nativeBinding),
+    disposition, description: description === null ? null : parseDescription(description),
     originalCleanup: originalCleanup === null ? null : parseCleanup(originalCleanup), currentCleanup: currentCleanup === null ? null : parseCleanup(currentCleanup) };
 }
 export function parseInstalledState(value: unknown): InstalledState {

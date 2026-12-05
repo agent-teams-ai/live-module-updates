@@ -9,10 +9,11 @@ import { artifactEvaluationCount, openArtifactGeneration,
   type ArtifactDescription, type ArtifactEnvironment } from "./artifact-generation.ts";
 import { createFiniteArtifactLoader, defaultLoaderLimits } from "./artifact-loader.ts";
 import { PostgresAuthority } from "./authority.ts";
-import { parsePublicationInstallation, type AcquisitionCleanup, type AcquisitionResult, type AcquisitionSelection,
+import { CohortProxy, invokeCohortDocument } from "./cohort-proxy.ts";
+import { nativeDispositionComplete, parsePublicationInstallation, type AcquisitionCleanup, type AcquisitionResult, type AcquisitionSelection,
   type InstallationRecord, type InstallationSelection, type ManagementRequest, type ManagementResult,
-  type PublicationInstallation } from "./installed-contract.ts";
-import { parseRequest, record, string, type DocumentCall, type Emit, type HostConfig } from "./protocol.ts";
+  type NativeDisposition, type PublicationInstallation } from "./installed-contract.ts";
+import { parseRequest, record, string, type CohortIdentity, type CohortReadiness, type DocumentCall, type Emit, type HostConfig } from "./protocol.ts";
 
 export { parseManagement as parseManagementRequest } from "./installed-contract.ts";
 
@@ -22,6 +23,12 @@ interface Baseline { readonly head: PublicationRequest["expectedHead"]; readonly
 interface Owners {
   readonly config: HostConfig; readonly authority: PostgresAuthority; readonly emit: Emit;
   readonly gates: Map<string, PromiseWithResolvers<void>>; readonly accepting: () => boolean;
+  readonly cohorts?: CohortProxy;
+}
+interface CohortClaim extends CohortIdentity {
+  bindingState: "unbound" | "unknown" | "bound";
+  ready?: CohortReadiness;
+  disposition?: NativeDisposition;
 }
 interface GenerationOptions {
   readonly acquisition: AcquisitionSelection; readonly baseline: Baseline;
@@ -54,6 +61,7 @@ class InstalledGeneration {
   readonly #scope = createScope({ name: "installed-generation" });
   readonly #admissionSignal: AbortSignal | undefined;
   #native: NativeOwner | undefined;
+  #cohort: CohortClaim | undefined;
   #reservation: "none" | "unknown" | "accepted" = "none";
   #directory = false;
   #retainFirstClose: boolean;
@@ -106,26 +114,72 @@ class InstalledGeneration {
     this.#preparation ??= this.#scope.resources.setup({ name: "original-preparation", setup: async () => {
       await this.verify(); this.#requireOpen(); assert.ok(this.#native);
       const installed = this.#owners.config.installed; assert.ok(installed);
-      await this.#native.prepare({ read: () => readDocument(installed.document) });
+      if (this.#owners.cohorts === undefined) { await this.#native.prepare({ read: () => readDocument(installed.document) }); }
+      else { await this.#prepareCohort(); }
       this.#requireOpen();
       this.#owners.emit({ type: "installed-asset", generation: this.#selection.generation,
-        acquisitionId: this.#acquisition.acquisitionId, ...this.#native.inspect() });
+        acquisitionId: this.#acquisition.acquisitionId, ...this.#inspect() });
       if (this.#acquisition.purpose === "prepare" && this.#owners.config.failInstalledPreparation === true) {
         throw new Error("installed.preparation-after-asset-failure");
       }
     }, cleanup: () => {} });
     return this.#preparation;
   }
+  async #prepareCohort(): Promise<void> {
+    const native = this.#native; const proxy = this.#owners.cohorts; assert.ok(native && proxy);
+    const key = { domainId: this.#owners.config.domain, ownerEpoch: this.#owners.authority.inspect().ownerEpoch,
+      acquisitionId: this.#acquisition.acquisitionId, generation: this.#acquisition.generation };
+    const reserved = await proxy.request({ action: "reserve", key, selection: this.#acquisition });
+    assert.ok(reserved.status === "reserved", "cohort.native-reservation-not-admitted");
+    const claim: CohortClaim = { key, binding: reserved.binding, bindingState: "unbound" }; this.#cohort = claim;
+    // Reserve inert native capacity before allocating transferred bytes. The
+    // durable binding still follows complete original verifier/staging cleanup.
+    const captured = await native.captureForCohort(); this.#requireOpen();
+    // Finish the original Host verifier/pull and staging before the durable
+    // binding. A successor may then recover only the separate native child.
+    const verified = await this.#disposeVerification();
+    assert.equal(verified.disposition.complete, true, "cohort.host-verification-custody-retained");
+    this.#requireOpen();
+    this.#requireOpen(); claim.bindingState = "unknown";
+    const bound = await this.#owners.authority.bindNativeAcquisition(key.acquisitionId, claim.binding);
+    if (bound.status === "refused") { claim.bindingState = "unbound"; }
+    else if (bound.status === "accepted" || bound.status === "replayed") {
+      assert.deepEqual(bound.acquisition.nativeBinding, claim.binding); claim.bindingState = "bound";
+    }
+    if (claim.bindingState === "unknown") { await this.#resolveNativeBinding(); }
+    assert.equal(claim.bindingState, "bound", "cohort.original-binding-not-confirmed");
+    this.#requireOpen(); assert.equal(this.current(), true, "cohort.launch-authority-denied");
+    const ready = await proxy.request({ action: "launch", key, binding: claim.binding, expected: captured.facts,
+      content: { facts: captured.facts, files: captured.files.map(file => ({ path: file.path, base64: Buffer.from(file.bytes).toString("base64") })) } });
+    assert.ok(ready.status === "ready", "cohort.original-readiness-missing");
+    assert.equal(ready.native.asset.path, this.#acquisition.path, "cohort.original-asset-path");
+    claim.ready = ready.native; this.#requireOpen();
+  }
+  #inspect() {
+    const cohort = this.#cohort;
+    if (cohort?.ready === undefined) { return this.#native?.inspect() ?? {}; }
+    return { assetPath: cohort.ready.asset.path, descriptor: cohort.ready.asset.descriptor,
+      pid: cohort.ready.observed.pid, device: cohort.ready.asset.device, inode: cohort.ready.asset.inode,
+      nativeBinding: cohort.binding, acquired: true, released: cohort.disposition?.assetReleased === true };
+  }
   invoke = async (_context: unknown, call: DocumentCall): Promise<string> => {
     const native = this.#native; assert.ok(native);
-    if (call.hold !== undefined) {
+    const hold = async (invocationId?: string): Promise<void> => {
+      if (call.hold === undefined) { return; }
       assert.equal(this.#owners.gates.has(call.hold), false);
       const gate = Promise.withResolvers<void>(); this.#owners.gates.set(call.hold, gate);
       this.#owners.emit({ type: "invoke-held", name: call.hold, generation: this.#selection.generation,
-        acquisitionId: this.#acquisition.acquisitionId, ...native.inspect() });
+        acquisitionId: this.#acquisition.acquisitionId, ...(invocationId === undefined ? {} : { invocationId }), ...this.#inspect() });
       await gate.promise;
       this.#owners.gates.delete(call.hold);
+    };
+    if (this.#cohort !== undefined) {
+      const proxy = this.#owners.cohorts; const installed = this.#owners.config.installed; assert.ok(proxy && installed);
+      assert.ok(this.#cohort.ready, "cohort.unprepared-generation");
+      return invokeCohortDocument({ proxy, identity: { key: this.#cohort.key, binding: this.#cohort.binding },
+        document: readDocument(installed.document), receive: hold });
     }
+    await hold();
     // The existing LMU admission retains the original read-only generation.
     return native.invoke();
   };
@@ -140,7 +194,18 @@ class InstalledGeneration {
     }
     return true;
   }
-  async #disposeNative(): Promise<{ readonly disposition: AcquisitionCleanup; readonly failures: readonly unknown[] }> {
+  async #resolveNativeBinding(): Promise<void> {
+    const claim = this.#cohort;
+    if (claim?.bindingState !== "unknown") { return; }
+    const inventory = await this.#owners.authority.installedState();
+    const found = inventory.acquisitions.find(item => item.acquisitionId === claim.key.acquisitionId);
+    assert.ok(found, "cohort.original-acquisition-missing");
+    // Absence is not noncommit. Only the exact bound row resolves uncertainty.
+    assert.deepEqual(found.nativeBinding, claim.binding, "cohort.original-binding-unknown");
+    assert.equal(found.ownerEpoch, claim.key.ownerEpoch);
+    claim.bindingState = "bound"; await this.#owners.authority.reconcileVisibility();
+  }
+  async #disposeVerification(): Promise<{ readonly disposition: AcquisitionCleanup; readonly failures: readonly unknown[] }> {
     const native = this.#native;
     const report = await native?.close() ?? complete; const actual = native?.inspect();
     const assetReleased = actual === undefined || !actual.acquired || actual.released;
@@ -156,9 +221,25 @@ class InstalledGeneration {
         reason: failureText(this.#verificationFailure ?? "installed.verification-staging-retained") } }) };
     return { disposition, failures: [...(directoryFailure === undefined ? [] : [directoryFailure]), ...report.debts] };
   }
+  async #disposeNative(): Promise<{ readonly disposition: AcquisitionCleanup; readonly failures: readonly unknown[] }> {
+    const verification = await this.#disposeVerification(); const claim = this.#cohort;
+    if (claim === undefined) { return verification; }
+    await this.#resolveNativeBinding();
+    const proxy = this.#owners.cohorts; assert.ok(proxy);
+    const native = await proxy.stop({ key: claim.key, binding: claim.binding }); claim.disposition = native;
+    const disposed = nativeDispositionComplete(native);
+    if (claim.bindingState !== "bound") {
+      assert.ok(native.neverLaunched && disposed, "cohort.unbound-physical-custody");
+      return verification;
+    }
+    return { disposition: { ...verification.disposition, complete: verification.disposition.complete && disposed,
+      settled: verification.disposition.settled && native.captureSettled,
+      assetReleased: verification.disposition.assetReleased && native.assetReleased,
+      stagingCleared: verification.disposition.stagingCleared && native.stagingCleared, native }, failures: verification.failures };
+  }
   async #cleanup(): Promise<void> {
     if (!await this.#resolveReservation()) { return; }
-    if (this.#retainFirstClose && this.#native?.inspect().descriptor !== undefined) {
+    if (this.#cohort === undefined && this.#retainFirstClose && this.#native?.inspect().descriptor !== undefined) {
       this.#retainFirstClose = false;
       const retained: AcquisitionCleanup = { complete: false, settled: true, assetReleased: false, stagingCleared: true };
       requireAcquisition(await this.#owners.authority.cleanupAcquisition(this.#acquisition.acquisitionId, retained));
@@ -198,7 +279,21 @@ export function installedDocuments(owners: Owners) {
     assert.ok(selected, "installed.generation-not-installed"); return selected;
   }
   async function bootstrap(): Promise<BootstrapResult> {
-    const state = owners.authority.inspect(); const inventory = await owners.authority.installedState();
+    const state = owners.authority.inspect(); let inventory = await owners.authority.installedState();
+    if (owners.cohorts !== undefined) {
+      for (const prior of inventory.acquisitions.filter(item => item.ownerEpoch !== state.ownerEpoch && item.disposition !== "disposed")) {
+        assert.ok(prior.nativeBinding !== null, "cohort.prior-host-verification-unresolved");
+        const identity = { key: { domainId: state.domainId, ownerEpoch: prior.ownerEpoch,
+          acquisitionId: prior.acquisitionId, generation: prior.generation }, binding: prior.nativeBinding };
+        const known = await owners.cohorts.request({ action: "lookup", ...identity });
+        assert.ok(known.status === "observed", "cohort.prior-native-owner-unknown");
+        const native = await owners.cohorts.stop(identity);
+        assert.equal(nativeDispositionComplete(native), true, "cohort.prior-native-custody-unresolved");
+        requireAcquisition(await owners.authority.recoverNativeCleanup(prior.ownerEpoch, prior.acquisitionId, prior.nativeBinding,
+          { complete: true, settled: true, assetReleased: true, stagingCleared: true, native }));
+      }
+      inventory = await owners.authority.installedState();
+    }
     if (inventory.acquisitions.some(item => item.ownerEpoch !== state.ownerEpoch && item.disposition !== "disposed")) {
       throw new Error("installed.bootstrap-retained-acquisition");
     }

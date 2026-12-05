@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "kind": "hosted-source-fixture-regression-repair",
+  "baseCommit": "cc3afc41123fa72835238bdaf86ae2908a7c4748",
+  "changedPath": "scripts/check-feature-module.test.ts",
+  "originalSha256": "54a6219f0f7eb10cee0710ee7cfc6be8255f4f6683c9942e0c4051ad979e31e8",
+  "originalGitBlob": "2e1617ef42b53e40a627ccf4175c06c83a53c80a",
+  "correctedSha256": "7f21dfa2955c7c5aa9f7ac869b2e25d96d32057d28508b7d4cb69273c195fe5e",
+  "correctedGitBlob": "1da2167f559ce078bebd251a9a9f10c51de929fc",
+  "change": "Add the two existing governed document-stream contract and use-case directories to the disposable Foundation test source-copy list.",
+  "copiedDirectories": [
+    "tests/qualification/composed-document/src/features/document-runtime/application/ports/document-stream",
+    "tests/qualification/composed-document/src/features/document-runtime/application/use-cases"
+  ],
+  "sourceDependencyPolicySha256Unchanged": "d31a86af70150f431fecf2ed203e6fdd8229533a3508ae3d27f3d2881b1c01bb",
+  "before": {
+    "command": "node --test scripts/check-feature-module.test.ts",
+    "exitCode": 1,
+    "tests": 12,
+    "pass": 11,
+    "fail": 1,
+    "skipped": 0,
+    "reason": "Foundation baseline invalid-input SOURCE_DIRECTORY_UNAVAILABLE for the absent governed document-stream directory"
+  },
+  "after": {
+    "command": "node --test scripts/check-feature-module.test.ts",
+    "exitCode": 0,
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "skipped": 0,
+    "existingNegativeOracles": [
+      "forbidden-package-dependency",
+      "runtime-boundary-imports-development-boundary from application",
+      "runtime-boundary-imports-development-boundary from public export"
+    ]
+  },
+  "otherChecks": [
+    {
+      "command": "stock typed oxlint with unchanged .oxlintrc.json and --threads 1",
+      "exitCode": 0,
+      "files": 1,
+      "diagnostics": 0
+    },
+    {
+      "command": "./node_modules/.bin/tsc --noEmit -p tsconfig.tools.json",
+      "exitCode": 0,
+      "compiler": "7.0.2"
+    }
+  ],
+  "logs": {
+    "pr24-feature-module-before.log": {
+      "sha256": "30825248e729919d31a5c3b136fa4afb022732868c00fc6b20e27b9b61794bc3",
+      "bytes": 2982
+    },
+    "pr24-feature-module-after.log": {
+      "sha256": "274e498354a9f55040a812a5a0f660fab3c4591ac6f9c18571a7446c0b2a530d",
+      "bytes": 1105
+    },
+    "pr24-feature-module-lint.json": {
+      "sha256": "40138360c3366c0fa2149a917e3c3c99a93dde0a725c8eb9ab35b2a1ddf61e9e",
+      "bytes": 195
+    },
+    "pr24-feature-module-tools-types.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "limits": "Only the assigned feature-module fixture failure was reproduced and repaired. No full hosted suite success or other failures are claimed here; source policy, workflow gates and production source were not modified.",
+  "originalOutputs": {
+    "pr24-feature-module-before.log": "✔ the adopted platform-library topology has a substantive valid feature (101.201945ms)\n✔ FMS observes the shared standard's positive and negative source descriptions (91.827766ms)\n▶ the local topology gate rejects unowned behavior and ceremonial layers\n  ✔ behavior outside features (13.909268ms)\n  ✔ undeclared feature (9.170852ms)\n  ✔ empty layer (11.830529ms)\n  ✔ undeclared production module (32.513234ms)\n✔ the local topology gate rejects unowned behavior and ceremonial layers (69.765979ms)\n▶ cross-feature private access and an undeclared public dependency are distinct refusals\n  ✔ private deep import (34.791984ms)\n  ✔ undeclared public use (26.527369ms)\n✔ cross-feature private access and an undeclared public dependency are distinct refusals (62.478119ms)\n✔ FMS keeps the public testing role out of production application code (23.751242ms)\n✖ Foundation enforces the ordinary runtime, optional testing and external package boundaries (1558.841012ms)\nℹ tests 12\nℹ suites 0\nℹ pass 11\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2331.376396\n\n✖ failing tests:\n\ntest at scripts/check-feature-module.test.ts:135:7\n✖ Foundation enforces the ordinary runtime, optional testing and external package boundaries (1558.841012ms)\n  AssertionError [ERR_ASSERTION]: {\n    \"reportSchemaVersion\": 1,\n    \"foundationVersion\": \"4.0.3\",\n    \"coverage\": \"selected\",\n    \"outcome\": \"invalid-input\",\n    \"summary\": {\n      \"errors\": 0,\n      \"warnings\": 0,\n      \"infos\": 0\n    },\n    \"capabilities\": [\n      {\n        \"capabilityId\": \"architecture.source-dependencies\",\n        \"capabilityConfigSchemaVersion\": 3,\n        \"outcome\": \"invalid-input\",\n        \"summary\": {\n          \"errors\": 0,\n          \"warnings\": 0,\n          \"infos\": 0\n        },\n        \"diagnostics\": [],\n        \"problem\": {\n          \"code\": \"SOURCE_DIRECTORY_UNAVAILABLE\",\n          \"message\": \"Required schema v2 source path is unavailable: tests/qualification/composed-document/src/features/document-runtime/application/ports/document-stream.\",\n          \"phase\": \"source-workspace-topology\",\n          \"retryable\": false\n        }\n      }\n    ]\n  }\n  \n  \n  2 !== 0\n  \n      at file:///workspace/scratch/8441fee0867a/lmu-process-cohort/scripts/check-feature-module.test.ts:162:12\n      at async fixture (file:///workspace/scratch/8441fee0867a/lmu-process-cohort/scripts/check-feature-module.test.ts:63:5)\n      at async TestContext.<anonymous> (file:///workspace/scratch/8441fee0867a/lmu-process-cohort/scripts/check-feature-module.test.ts:136:3)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n      at async file:///workspace/scratch/8441fee0867a/lmu-process-cohort/scripts/check-feature-module.test.ts:135:1 {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 2,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+    "pr24-feature-module-after.log": "✔ the adopted platform-library topology has a substantive valid feature (56.894802ms)\n✔ FMS observes the shared standard's positive and negative source descriptions (57.253964ms)\n▶ the local topology gate rejects unowned behavior and ceremonial layers\n  ✔ behavior outside features (12.892458ms)\n  ✔ undeclared feature (9.244427ms)\n  ✔ empty layer (12.724847ms)\n  ✔ undeclared production module (8.798199ms)\n✔ the local topology gate rejects unowned behavior and ceremonial layers (44.704471ms)\n▶ cross-feature private access and an undeclared public dependency are distinct refusals\n  ✔ private deep import (27.896008ms)\n  ✔ undeclared public use (28.016032ms)\n✔ cross-feature private access and an undeclared public dependency are distinct refusals (56.758642ms)\n✔ FMS keeps the public testing role out of production application code (25.109716ms)\n✔ Foundation enforces the ordinary runtime, optional testing and external package boundaries (5104.236446ms)\nℹ tests 12\nℹ suites 0\nℹ pass 12\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 5576.879979\n",
+    "pr24-feature-module-lint.json": "{ \"diagnostics\": [],\n              \"number_of_files\": 1,\n              \"number_of_rules\": 200,\n              \"threads_count\": 1,\n              \"start_time\": 0.454484204\n            }\n            ",
+    "pr24-feature-module-tools-types.log": ""
+  }
+}

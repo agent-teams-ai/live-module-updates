@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent source review of the two corrections after original native run 46264685787/1 failed. Tests are reported separately.",
+  "baseCommit": "cc3afc41123fa72835238bdaf86ae2908a7c4748",
+  "verdict": "APPROVED",
+  "files": [
+    {
+      "path": "scripts/check-feature-module.test.ts",
+      "blob": "1da2167f559ce078bebd251a9a9f10c51de929fc",
+      "sha256": "7f21dfa2955c7c5aa9f7ac869b2e25d96d32057d28508b7d4cb69273c195fe5e",
+      "author": "recover_scope",
+      "reviewer": "root",
+      "findings": "Copies the two already governed stream-contract directories into the existing disposable Foundation fixture. No source policy, rules, oracles or workflow changes."
+    },
+    {
+      "path": "tests/qualification/postgres-authority/artifact-loader.ts",
+      "blob": "716e233eecedea8b25bd42b6eb1a0ed9283f2a44",
+      "sha256": "fd4ecb94535e1ef332f0d9a255504eb0709dd6d8ee28a22b8e74a52f95cc22c9",
+      "author": "cohort_native_owner",
+      "reviewers": [
+        "root",
+        "recover_scope"
+      ],
+      "findings": "Factors the identical evaluation request into one pure helper. Cohort authority still short-circuits before one all-dimensions reservation and copy. Evaluation rechecks original authority before its unchanged charged latch. Reservation validates every dimension before committing any debit; errors and retirement do not refund it. No partial debit or second charge is introduced."
+    }
+  ],
+  "unchangedMutationContract": {
+    "path": "tests/module/ef-e2e.test.ts",
+    "sha256": "3dbff0b81fb65159da7d895da40c1abaffb13a145a04adb5c844f5bb0c991373",
+    "anchor": "evaluations: 1, ...cost(facts)",
+    "sourceOccurrences": 1,
+    "requiredOracle": "e.no-evaluation-at-capacity",
+    "selectorAndUniqueSiteCheckUnchanged": true
+  },
+  "hostedQualification": "The corrected source still requires its own unchanged original workflow run. Prior cc3afc4 PostgreSQL campaign PASS does not turn its encompassing failed job into PASS.",
+  "remainingFindings": []
+}

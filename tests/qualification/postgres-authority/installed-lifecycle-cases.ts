@@ -85,7 +85,7 @@ async function paths(campaign: Campaign, input: InstalledCaseInputs, domain: str
   await writeFile(path, bytes, { flag: "wx", mode: 0o600 });
   return { domain, installed: { ...input.config, stagingRoot, document: path }, bytes };
 }
-async function boot(campaign: Campaign, setup: Setup, options: Partial<Pick<HostConfig, "incompleteInitialRelease" | "failInstalledPreparation">> = {}) {
+async function boot(campaign: Campaign, setup: Setup, options: Partial<Pick<HostConfig, "incompleteInitialRelease" | "failInstalledPreparation" | "processCohort" | "maxAttempts">> = {}) {
   const owner = await launch(campaign, setup.domain, { installed: setup.installed, ...options });
   const initial = await owner.ready(); assert.equal(initial.profile, "signed-document"); return { owner, initial };
 }
@@ -483,3 +483,6 @@ export async function runInstalledCases(campaign: Campaign, input: InstalledCase
   await controls(campaign, input, rows, report);
   return rows;
 }
+
+/** Shared installed TEST setup; each native profile keeps its own physical oracles. */
+export const installedCaseSupport = { seed, boot, inventory, request, management, formatted, signed, userBytes, selection };

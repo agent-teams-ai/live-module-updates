@@ -42,7 +42,7 @@ CREATE TABLE test_lmu_authority.acquisitions (
   acquisition_id text NOT NULL, owner_epoch bigint NOT NULL, selection jsonb NOT NULL,
   basis_revision bigint NOT NULL, head jsonb NOT NULL,
   disposition text NOT NULL CHECK (disposition IN ('held','ready','active','retained','disposed')),
-  description jsonb, original_cleanup jsonb, current_cleanup jsonb,
+  description jsonb, native_binding jsonb, original_cleanup jsonb, current_cleanup jsonb,
   PRIMARY KEY(domain_id,acquisition_id)
 );
 ALTER TABLE test_lmu_authority.domains ADD FOREIGN KEY(domain_id,current_source_id)
@@ -67,7 +67,7 @@ $$;
 CREATE FUNCTION test_lmu_authority.acquisition_snapshot(a test_lmu_authority.acquisitions)
 RETURNS jsonb LANGUAGE sql IMMUTABLE AS $$
   SELECT a.selection || jsonb_build_object('ownerEpoch',a.owner_epoch::text,'disposition',a.disposition,
-    'description',a.description,'originalCleanup',a.original_cleanup,'currentCleanup',a.current_cleanup);
+    'description',a.description,'nativeBinding',a.native_binding,'originalCleanup',a.original_cleanup,'currentCleanup',a.current_cleanup);
 $$;
 CREATE FUNCTION test_lmu_authority.installed_state(id text) RETURNS jsonb LANGUAGE sql STABLE AS $$
   SELECT jsonb_build_object('installations',coalesce((SELECT jsonb_agg(installation||jsonb_build_object('description',description,'removed',removed)
@@ -173,16 +173,62 @@ CREATE FUNCTION test_lmu_authority.valid_acquisition(r jsonb) RETURNS boolean LA
     AND ((r->>'purpose'='bootstrap' AND r->'commandId'='null'::jsonb)
       OR (r->>'purpose' IN ('install','prepare') AND test_lmu_authority.valid_id(r->'commandId')));
 $$;
+CREATE FUNCTION test_lmu_authority.valid_native_binding(r jsonb) RETURNS boolean LANGUAGE sql IMMUTABLE AS $$
+  SELECT octet_length(r::text)<=512 AND jsonb_typeof(r)='object' AND r ?& ARRAY['campaignId','launchId','stopId']
+    AND r-ARRAY['campaignId','launchId','stopId']='{}'::jsonb AND test_lmu_authority.valid_id(r->'campaignId')
+    AND test_lmu_authority.valid_id(r->'launchId') AND test_lmu_authority.valid_id(r->'stopId');
+$$;
+CREATE FUNCTION test_lmu_authority.valid_native_disposition(r jsonb) RETURNS boolean LANGUAGE plpgsql IMMUTABLE AS $$
+DECLARE k jsonb; observed jsonb; field text;
+BEGIN
+  IF jsonb_typeof(r) IS DISTINCT FROM 'object' OR NOT r ?& ARRAY['key','binding','neverLaunched','processExited','captureSettled','assetReleased','stagingCleared']
+    OR r-ARRAY['key','binding','neverLaunched','processExited','captureSettled','assetReleased','stagingCleared','observed'] <> '{}'::jsonb
+    OR test_lmu_authority.valid_native_binding(r->'binding') IS NOT TRUE THEN RETURN false; END IF;
+  k := r->'key';
+  IF jsonb_typeof(k) IS DISTINCT FROM 'object' OR NOT k ?& ARRAY['domainId','ownerEpoch','acquisitionId','generation']
+    OR k-ARRAY['domainId','ownerEpoch','acquisitionId','generation'] <> '{}'::jsonb
+    OR test_lmu_authority.valid_id(k->'domainId') IS NOT TRUE OR test_lmu_authority.valid_id(k->'acquisitionId') IS NOT TRUE
+    OR jsonb_typeof(k->'ownerEpoch') IS DISTINCT FROM 'string' OR (k->>'ownerEpoch') !~ '^[1-9][0-9]*$'
+    OR jsonb_typeof(k->'generation') IS DISTINCT FROM 'string' OR (k->>'generation') !~ '^[A-Z][A-Z0-9_-]{0,31}$' THEN RETURN false; END IF;
+  FOREACH field IN ARRAY ARRAY['neverLaunched','processExited','captureSettled','assetReleased','stagingCleared'] LOOP
+    IF jsonb_typeof(r->field) IS DISTINCT FROM 'boolean' THEN RETURN false; END IF;
+  END LOOP;
+  IF NOT r ? 'observed' THEN RETURN true; END IF;
+  observed := r->'observed';
+  IF r->'neverLaunched' <> 'false'::jsonb OR jsonb_typeof(observed) IS DISTINCT FROM 'object'
+    OR NOT observed ?& ARRAY['pid','lockDevice','lockInode'] OR observed-ARRAY['pid','lockDevice','lockInode'] <> '{}'::jsonb THEN RETURN false; END IF;
+  FOREACH field IN ARRAY ARRAY['pid','lockDevice','lockInode'] LOOP
+    IF jsonb_typeof(observed->field) IS DISTINCT FROM 'number' OR (observed->>field) !~ '^[0-9]+$' THEN RETURN false; END IF;
+    IF (observed->>field)::numeric > 9007199254740991 THEN RETURN false; END IF;
+  END LOOP;
+  RETURN (observed->>'pid')::numeric BETWEEN 1 AND 2147483647;
+END;
+$$;
+CREATE FUNCTION test_lmu_authority.native_disposition_complete(r jsonb) RETURNS boolean LANGUAGE sql IMMUTABLE AS $$
+  SELECT r->'captureSettled'='true'::jsonb AND r->'assetReleased'='true'::jsonb AND r->'stagingCleared'='true'::jsonb
+    AND ((r->'neverLaunched'='true'::jsonb AND r->'processExited'='false'::jsonb AND NOT r ? 'observed')
+      OR (r->'neverLaunched'='false'::jsonb AND r->'processExited'='true'::jsonb AND r ? 'observed'));
+$$;
+CREATE FUNCTION test_lmu_authority.native_disposition_matches(a test_lmu_authority.acquisitions, r jsonb) RETURNS boolean LANGUAGE sql IMMUTABLE AS $$
+  SELECT a.native_binding IS NOT NULL AND r->'binding'=a.native_binding
+    AND r->'key'=jsonb_build_object('domainId',a.domain_id,'ownerEpoch',a.owner_epoch::text,
+      'acquisitionId',a.acquisition_id,'generation',a.selection->>'generation');
+$$;
 CREATE FUNCTION test_lmu_authority.valid_cleanup(r jsonb) RETURNS boolean LANGUAGE sql IMMUTABLE AS $$
   SELECT octet_length(r::text)<=2560 AND jsonb_typeof(r)='object' AND r ?& ARRAY['complete','settled','assetReleased','stagingCleared']
-    AND r-ARRAY['complete','settled','assetReleased','stagingCleared','stagingDebt']='{}'::jsonb
+    AND r-ARRAY['complete','settled','assetReleased','stagingCleared','stagingDebt','native']='{}'::jsonb
     AND jsonb_typeof(r->'complete')='boolean' AND jsonb_typeof(r->'settled')='boolean'
     AND jsonb_typeof(r->'assetReleased')='boolean' AND jsonb_typeof(r->'stagingCleared')='boolean'
+    AND (NOT r ? 'native' OR test_lmu_authority.valid_native_disposition(r->'native'))
     AND (NOT r ? 'stagingDebt' OR (r->'stagingCleared'='false'::jsonb AND jsonb_typeof(r->'stagingDebt')='object'
       AND (r->'stagingDebt') ?& ARRAY['path','reason'] AND (r->'stagingDebt')-ARRAY['path','reason']='{}'::jsonb
       AND jsonb_typeof(r#>'{stagingDebt,path}')='string' AND length(r#>>'{stagingDebt,path}') BETWEEN 1 AND 1024
       AND left(r#>>'{stagingDebt,path}',1)='/' AND jsonb_typeof(r#>'{stagingDebt,reason}')='string'
       AND length(r#>>'{stagingDebt,reason}') BETWEEN 1 AND 1024));
+$$;
+CREATE FUNCTION test_lmu_authority.cleanup_complete(r jsonb) RETURNS boolean LANGUAGE sql IMMUTABLE AS $$
+  SELECT r-ARRAY['native']='{"complete":true,"settled":true,"assetReleased":true,"stagingCleared":true}'::jsonb
+    AND (NOT r ? 'native' OR test_lmu_authority.native_disposition_complete(r->'native'));
 $$;
 CREATE FUNCTION test_lmu_authority.valid_description(r jsonb, reference jsonb) RETURNS boolean LANGUAGE plpgsql IMMUTABLE AS $$
 DECLARE f jsonb; item jsonb; a jsonb;
@@ -499,6 +545,33 @@ BEGIN
 END;
 $$;
 
+-- The trusted Host calls this only after captured verification and its original
+-- staging cleanup have joined. It binds an inert Campaign reservation, before
+-- any cohort filesystem setup or launch. This is not an additional grant.
+CREATE FUNCTION test_lmu_authority.bind_native_acquisition(id text, epoch bigint, acquisition text, binding jsonb) RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE d test_lmu_authority.domains; a test_lmu_authority.acquisitions; reason text;
+BEGIN
+  SELECT * INTO STRICT d FROM test_lmu_authority.domains WHERE domain_id=id FOR UPDATE;
+  SELECT * INTO a FROM test_lmu_authority.acquisitions WHERE domain_id=id AND acquisition_id=acquisition;
+  IF a.native_binding IS NOT NULL THEN
+    IF a.native_binding <> binding THEN RETURN jsonb_build_object('status','refused','reason','native-binding-mismatch'); END IF;
+    RETURN jsonb_build_object('status','replayed','acquisition',test_lmu_authority.acquisition_snapshot(a));
+  END IF;
+  IF d.owner_epoch IS DISTINCT FROM epoch OR a.owner_epoch IS DISTINCT FROM epoch THEN reason := 'stale-owner';
+  ELSIF test_lmu_authority.valid_native_binding(binding) IS NOT TRUE THEN reason := 'invalid-native-binding';
+  ELSIF a.selection->>'purpose' NOT IN ('bootstrap','prepare') OR a.description IS NULL
+    OR a.disposition NOT IN ('ready','active') OR a.original_cleanup IS NOT NULL OR a.current_cleanup IS NOT NULL THEN reason := 'native-acquisition-not-ready';
+  ELSIF a.basis_revision <> d.basis_revision OR a.head <> test_lmu_authority.snapshot(d)->'head' THEN reason := 'acquisition-basis-changed';
+  ELSIF NOT d.enabled THEN reason := 'disabled';
+  END IF;
+  IF reason IS NOT NULL THEN RETURN jsonb_build_object('status','refused','reason',reason); END IF;
+  UPDATE test_lmu_authority.acquisitions SET native_binding=binding
+    WHERE domain_id=id AND acquisition_id=acquisition RETURNING * INTO a;
+  UPDATE test_lmu_authority.domains SET state_revision=state_revision+1 WHERE domain_id=id;
+  RETURN jsonb_build_object('status','accepted','acquisition',test_lmu_authority.acquisition_snapshot(a));
+END;
+$$;
+
 CREATE FUNCTION test_lmu_authority.cleanup_acquisition(id text, epoch bigint, acquisition text, cleanup jsonb) RETURNS jsonb LANGUAGE plpgsql AS $$
 DECLARE d test_lmu_authority.domains; a test_lmu_authority.acquisitions; disposed boolean;
 BEGIN
@@ -509,10 +582,38 @@ BEGIN
   END IF;
   IF d.owner_epoch IS DISTINCT FROM epoch OR a.owner_epoch IS DISTINCT FROM epoch THEN RETURN jsonb_build_object('status','refused','reason','stale-owner'); END IF;
   IF test_lmu_authority.valid_cleanup(cleanup) IS NOT TRUE THEN RETURN jsonb_build_object('status','refused','reason','invalid-cleanup'); END IF;
+  IF (a.native_binding IS NULL AND cleanup ? 'native') OR (a.native_binding IS NOT NULL
+    AND test_lmu_authority.native_disposition_matches(a,cleanup->'native') IS NOT TRUE) THEN
+    RETURN jsonb_build_object('status','refused','reason','native-cleanup-mismatch'); END IF;
   IF a.disposition='disposed' THEN RETURN jsonb_build_object('status','refused','reason','cleanup-already-complete'); END IF;
-  disposed := cleanup='{"complete":true,"settled":true,"assetReleased":true,"stagingCleared":true}'::jsonb;
+  disposed := test_lmu_authority.cleanup_complete(cleanup);
   UPDATE test_lmu_authority.acquisitions SET original_cleanup=coalesce(original_cleanup,cleanup),current_cleanup=cleanup,
     disposition=CASE WHEN disposed THEN 'disposed' ELSE disposition END WHERE domain_id=id AND acquisition_id=acquisition RETURNING * INTO a;
+  UPDATE test_lmu_authority.domains SET state_revision=state_revision+1 WHERE domain_id=id;
+  RETURN jsonb_build_object('status','accepted','acquisition',test_lmu_authority.acquisition_snapshot(a));
+END;
+$$;
+
+-- Current authority may join private cleanup of the exact prior operation.
+-- Nothing here changes its original epoch, callable, head or command receipt.
+CREATE FUNCTION test_lmu_authority.recover_native_cleanup(id text, epoch bigint, prior_epoch bigint, acquisition text, binding jsonb, cleanup jsonb) RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE d test_lmu_authority.domains; a test_lmu_authority.acquisitions;
+BEGIN
+  SELECT * INTO STRICT d FROM test_lmu_authority.domains WHERE domain_id=id FOR UPDATE;
+  SELECT * INTO a FROM test_lmu_authority.acquisitions WHERE domain_id=id AND acquisition_id=acquisition;
+  IF d.owner_epoch IS DISTINCT FROM epoch OR a.owner_epoch IS DISTINCT FROM prior_epoch OR prior_epoch >= epoch THEN
+    RETURN jsonb_build_object('status','refused','reason','stale-recovery-owner'); END IF;
+  IF a.native_binding IS NULL OR a.native_binding IS DISTINCT FROM binding THEN
+    RETURN jsonb_build_object('status','refused','reason','native-binding-mismatch'); END IF;
+  IF test_lmu_authority.valid_cleanup(cleanup) IS NOT TRUE
+    OR test_lmu_authority.native_disposition_matches(a,cleanup->'native') IS NOT TRUE
+    OR test_lmu_authority.cleanup_complete(cleanup) IS NOT TRUE THEN
+    RETURN jsonb_build_object('status','refused','reason','native-recovery-incomplete'); END IF;
+  IF a.current_cleanup=cleanup OR a.original_cleanup=cleanup THEN
+    RETURN jsonb_build_object('status','replayed','acquisition',test_lmu_authority.acquisition_snapshot(a)); END IF;
+  IF a.disposition='disposed' THEN RETURN jsonb_build_object('status','refused','reason','cleanup-already-complete'); END IF;
+  UPDATE test_lmu_authority.acquisitions SET original_cleanup=coalesce(original_cleanup,cleanup),current_cleanup=cleanup,disposition='disposed'
+    WHERE domain_id=id AND acquisition_id=acquisition RETURNING * INTO a;
   UPDATE test_lmu_authority.domains SET state_revision=state_revision+1 WHERE domain_id=id;
   RETURN jsonb_build_object('status','accepted','acquisition',test_lmu_authority.acquisition_snapshot(a));
 END;

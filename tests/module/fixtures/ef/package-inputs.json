@@ -2,34 +2,35 @@
   "schemaVersion": 1,
   "producer": {
     "repository": "agent-teams-ai/extension-foundation",
-    "sourceSha": "c0a8f2733b54323e2f85322b86167491a169af1d",
+    "sourceSha": "d1a711d8772c2c7498c1710d7837552ef3fc0975",
+    "sourceTree": "3071d0ba497d821fb5b44a9b0c005188b7eef75e",
     "workflow": ".github/workflows/package-conformance.yml",
-    "workflowBlobSha": "d8864f5a15e498031cc587eefc8d587422347aaa",
-    "runId": "45914561543",
+    "workflowBlobSha": "a9c6465c42652e707c468f3037c7d3ac88d66ad9",
+    "runId": "47558416170",
     "runAttempt": 1,
-    "jobId": "140230571298",
+    "jobId": "145793862349",
     "proofStep": "Artifact conformance proof",
-    "proofStepNumber": 17,
-    "artifactId": "15161472710",
-    "artifactDigest": "sha256:407f177a3d6fe369d2c02e8fadae2b0b8804e3c3acae3de9ea69a66311279db1",
-    "collectorJobId": "140230964273",
+    "proofStepNumber": 18,
+    "artifactId": "15948896521",
+    "artifactDigest": "sha256:e1b29e144c0739371d0056146eac2d90af3ca1c2dac0f14782e1910f9f45e1ad",
+    "collectorJobId": "145794992684",
     "collectedEvidence": {
-      "evidence_reference": "https://api.github.com/repos/agent-teams-ai/extension-foundation/actions/jobs/140230571298/steps/17/logs#sha256=4d592a86eb5928cc4bea9cdaaea6d157f8c40e7b33cd27c69acfb961d3a96c2b",
-      "source_revision": "c0a8f2733b54323e2f85322b86167491a169af1d",
+      "evidence_reference": "https://api.github.com/repos/agent-teams-ai/extension-foundation/actions/jobs/145793862349/steps/18/logs#sha256=8febaa4879999f3fa5e02b76305918d96d82c54a8e46883bc9c2882d5d262784",
+      "source_revision": "d1a711d8772c2c7498c1710d7837552ef3fc0975",
       "proof": {
         "schemaVersion": 1,
         "packageId": "extension.node-artifact",
         "repositoryId": 1333298097,
-        "sourceRevision": "c0a8f2733b54323e2f85322b86167491a169af1d",
-        "runId": 45914561543,
+        "sourceRevision": "d1a711d8772c2c7498c1710d7837552ef3fc0975",
+        "runId": 47558416170,
         "runAttempt": 1,
         "consumerId": "qualification.signed-artifact-host",
         "implementationId": "extension.node-artifact.verified-artifact",
         "conformanceVersion": "0.1.0",
-        "conformanceSha256": "sha256:9e0e168479f056a9454e1fd140b10a0cf80a21413a48f57464f64850a60ea624",
-        "sourceInputsSha256": "sha256:bb1f93a57518c316855d640833739b7733ee85e604ff4ee9342a4c76fad38524",
+        "conformanceSha256": "sha256:a23a9792de08ed4a0f95bb0f8906d79552d3dbdd3dc443bf6d466a5936acca56",
+        "sourceInputsSha256": "sha256:959045631dce232d9f78feb994f193301982237842bfdd2d8e451c00d47c02b0",
         "artifactName": "extension-foundation-node-artifact-0.0.0.tgz",
-        "artifactSha256": "sha256:151890f5a69798d4098cd557f03c249678c18f4feb77cdff7563202b935882f9"
+        "artifactSha256": "sha256:4731b6cdff8c33b2d133c9ffdb1b1f25d2ecb690a7daf11eecbc90416cb4e537"
       }
     }
   },
@@ -44,9 +45,9 @@
     {
       "name": "@extension-foundation/node-artifact",
       "version": "0.0.0",
-      "file": "c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-node-artifact-0.0.0.tgz",
-      "sha256": "151890f5a69798d4098cd557f03c249678c18f4feb77cdff7563202b935882f9",
-      "integrity": "sha512-H1Jdm4oT3+8MOn4wZWrLTaasskZc34qgSNO+OOWKQmWq5co7WPY5gS4pr+zqpAELqZ2GOidrLdC1eea4mZpyuA=="
+      "file": "d1a711d8772c2c7498c1710d7837552ef3fc0975/extension-foundation-node-artifact-0.0.0.tgz",
+      "sha256": "4731b6cdff8c33b2d133c9ffdb1b1f25d2ecb690a7daf11eecbc90416cb4e537",
+      "integrity": "sha512-k2d5/3Fn8fj2IVM80JlXWHM0sCgjZm/nJQjbBr/JdLT85dCHkcN3xZjNsAcY/WtReosxU0I2GPE/9EFSvYW9HA=="
     },
     {
       "name": "es-module-lexer",
@@ -57,32 +58,34 @@
     }
   ],
   "admission": {
-    "claim": "qualified conformance input for a development-only joint fixture",
-    "onlinePackageAdmission": "not inferred from this receipt",
-    "observation": "The producing push intentionally skips package-admission; its native package-conformance and collect-evidence jobs succeeded. Owner package-admission, full repository gates and product adoption remain separately observed."
+    "claim": "qualified accepted-main producer conformance input for the private trusted TEST G consumer campaign",
+    "onlinePackageAdmission": "Original final EF75 PR online verification at eb3a46fe878b85cb5a3feebed7504c0e24b0e5ad satisfied both phase-3-package-admission gates in run 47555959735, job 145786120937. The accepted main has the same reviewed tree; its unchanged push workflow intentionally skips the PR-only admission job.",
+    "observation": "EF #70 and #75 are accepted on protected main. Original resulting-main producer run 47558416170/1 and authenticated collector 145794992684 passed on source d1a711d8772c2c7498c1710d7837552ef3fc0975; all four resulting-main qualification workflows succeeded. This record binds the actual new Node archive and byte-identical retained Core archive to those original proofs. It does not turn the scoped LMU repository configuration check into package or runtime authority.",
+    "acceptancePrerequisite": "LMU's own fresh native, packed, repository configuration and independent source review must qualify this consumer join before its ordinary merge. EF's accepted ordinary portable Docs 0.7.1 route is separate from the proposed Central managed-cohort transition."
   },
   "delivery": {
     "kind": "immutable-https-mirror-of-qualified-test-archive",
     "repository": "agent-teams-ai/live-module-updates",
-    "retentionCommit": "f966e204c61e8f4474073449d879501769fc835e",
-    "developmentDependencyUrl": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/f966e204c61e8f4474073449d879501769fc835e/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-node-artifact-0.0.0.tgz",
-    "history": "Retain this commit in main ancestry by ordinary merge. The mirror preserves producer bytes and is not an npm release or package-admission verdict."
+    "retentionCommit": "2d1c54c0cbcb9624e6c294598a6b0104c746e735",
+    "developmentDependencyUrl": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/2d1c54c0cbcb9624e6c294598a6b0104c746e735/tests/module/fixtures/ef/d1a711d8772c2c7498c1710d7837552ef3fc0975/extension-foundation-node-artifact-0.0.0.tgz",
+    "history": "The source-specific d1a711d archive retains original accepted-main artifact 15948896521 from run 47558416170/1. The preceding a57167cd preparation archive and aa2cf77c mirror remain unchanged, with the original provisional receipt preserved at LMU commit d59cf54c0fba6b996bdd1ab14b545cfad5e14f47. This mirror remains private TEST input, not an npm release or independent online admission."
   },
   "coreConformance": {
     "proofStep": "Core conformance proof",
-    "proofStepNumber": 16,
+    "proofStepNumber": 17,
+    "evidence_reference": "https://api.github.com/repos/agent-teams-ai/extension-foundation/actions/jobs/145793862349/steps/17/logs#sha256=57d62a7c383c48f52e5c6919151979d4cce3e9e2175e08e9cb0f0764634146f4",
     "proof": {
       "schemaVersion": 1,
       "packageId": "extension.core",
       "repositoryId": 1333298097,
-      "sourceRevision": "c0a8f2733b54323e2f85322b86167491a169af1d",
-      "runId": 45914561543,
+      "sourceRevision": "d1a711d8772c2c7498c1710d7837552ef3fc0975",
+      "runId": 47558416170,
       "runAttempt": 1,
       "consumerId": "qualification.headline-and-quota",
       "implementationId": "extension.core.contributions",
       "conformanceVersion": "0.1.0",
       "conformanceSha256": "sha256:18064d33a88ca73973bf58851f6a51b76a602a930128f06b7c2a5b5705bf473b",
-      "sourceInputsSha256": "sha256:bb1f93a57518c316855d640833739b7733ee85e604ff4ee9342a4c76fad38524",
+      "sourceInputsSha256": "sha256:959045631dce232d9f78feb994f193301982237842bfdd2d8e451c00d47c02b0",
       "artifactName": "extension-foundation-core-0.0.0.tgz",
       "artifactSha256": "sha256:69e28e28eb7e134598903cbc09edd637599f69a4681581b2e93d4af388ef6802"
     }
@@ -92,6 +95,6 @@
     "repository": "agent-teams-ai/live-module-updates",
     "retentionCommit": "736f6aa2124f824e411f5a412bef214ce579eff9",
     "developmentDependencyUrl": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz",
-    "history": "The normally merged retention preserves the original producer bytes and proof; it is not an npm release or online package-admission verdict."
+    "history": "The original core archive path and 736f6aa2 retention identity remain unchanged. Its bytes match the original accepted-main producer d1a711d and authenticated core proof in run 47558416170/1. The preceding provisional receipt is preserved at LMU commit d59cf54c0fba6b996bdd1ab14b545cfad5e14f47. No public npm release is inferred."
   }
 }

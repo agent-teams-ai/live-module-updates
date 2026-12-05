@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
-import { execFile } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import { openSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { nativeDescriptors } from "./process-fixture.ts";
+import { nativeDescriptors, observeProcess } from "./process-fixture.ts";
 
 const [mode, lockFile, document] = process.argv.slice(2);
 assert.ok(lockFile !== undefined && lockFile.length > 0 && document !== undefined && document.length > 0,
@@ -13,8 +13,21 @@ const descriptor = {
   lock: await nativeDescriptors(process.pid, lockFile),
   document: await nativeDescriptors(process.pid, document),
 };
-if (mode === "child") {
+if (mode === "child" || mode === "held-child") {
   process.stdout.write(JSON.stringify(descriptor) + "\n");
+  if (mode === "held-child") { process.stdin.resume(); }
+} else if (mode === "parent") {
+  const child = await observeProcess(spawn(process.execPath, [fileURLToPath(import.meta.url), "held-child", lockFile, document],
+    { stdio: ["pipe", "pipe", "pipe"] }));
+  try {
+    const observed: unknown = JSON.parse(await child.nextLine());
+    process.stdout.write(JSON.stringify({ type: "census-ready", pid: process.pid, child: child.pid, observed }) + "\n");
+    await new Promise<void>(resolve => { process.stdin.once("data", () => { resolve(); }); process.stdin.resume(); });
+  } finally {
+    await child.close(); await child.captured;
+    process.stdout.write(JSON.stringify({ type: "census-closed", child: child.pid, exit: await child.exited }) + "\n");
+    process.stdin.pause();
+  }
 } else {
   assert.equal(mode, "owner");
   assert.ok(documentDescriptor !== undefined);

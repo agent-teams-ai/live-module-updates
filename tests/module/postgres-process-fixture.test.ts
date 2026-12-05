@@ -6,7 +6,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { setImmediate } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
-import { startOwner, type OwnedProcess } from "../qualification/postgres-authority/process-fixture.ts";
+import { NativeProcessClosedError, nativeChildren, startOwner, type OwnedProcess } from "../qualification/postgres-authority/process-fixture.ts";
 import { processState } from "../qualification/postgres-authority/scenario-support.ts";
 
 const probe = fileURLToPath(new URL("../qualification/postgres-authority/process-probe.ts", import.meta.url));
@@ -92,4 +92,34 @@ await test("actual Node PID retains flock while paused, releases on death, and e
   }
   if (failures.length === 1) { throw new Error("native owner test failed; custody directory: " + directory, { cause: failures[0] }); }
   if (failures.length > 1) { throw new AggregateError(failures, "native owner failures; custody directory: " + directory); }
+});
+
+await test("native child census retains the actual child when procfs omits the optional children file", { timeout: 20_000 }, async context => {
+  const directory = await mkdtemp(join(tmpdir(), "lmu-native-census-"));
+  const lockFile = join(directory, "domain.lock"); const document = join(directory, "document.txt");
+  await writeFile(document, "native child census");
+  const owner = await startOwner({ lockFile, script: probe, args: ["parent", lockFile, document] });
+  try {
+    const value = await owner.nextMessage();
+    assert.ok(typeof value === "object" && value !== null && "type" in value && "pid" in value && "child" in value && "observed" in value);
+    assert.equal(value.type, "census-ready"); assert.equal(value.pid, owner.pid);
+    assert.ok(typeof value.child === "number" && Number.isSafeInteger(value.child) && value.child > 0);
+    const observed = value.observed; assert.ok(typeof observed === "object" && observed !== null && "pid" in observed);
+    assert.equal(observed.pid, value.child, "parent did not retain its original captured native child");
+    const optional = await readFile("/proc/" + owner.pid + "/task/" + owner.pid + "/children", "utf8").then(() => true, (cause: unknown) => {
+      if (cause instanceof Error && "code" in cause && cause.code === "ENOENT") { return false; } throw cause;
+    });
+    assert.deepEqual(await nativeChildren(owner.pid), [value.child], "actual native child missing from census");
+    await stopped(owner);
+    assert.deepEqual(await nativeChildren(owner.pid), [value.child], "quiesced parent lost its live original child");
+    context.diagnostic(optional ? "actual children file census observed" : "actual live-parent PPid fallback observed: optional children file absent");
+    owner.signal("SIGCONT"); await owner.send({ command: "close-original-child" });
+    assert.deepEqual(await owner.nextMessage(), { type: "census-closed", child: value.child, exit: { code: null, signal: "SIGKILL" } });
+    assert.deepEqual(await owner.exited, { code: 0, signal: null });
+    await assert.rejects(nativeChildren(owner.pid), NativeProcessClosedError, "gone parent must not produce a false empty census");
+  } finally {
+    owner.signal("SIGCONT");
+    if (owner.running()) { await owner.send({ command: "close-original-child" }); await owner.exited; }
+    await owner.close(); await rm(directory, { recursive: true, force: true });
+  }
 });

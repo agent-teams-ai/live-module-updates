@@ -1,0 +1,294 @@
+{
+  "kind": "provisional-G-source-feedback",
+  "complete": false,
+  "producerSourceRevision": "a57167cd5ec067ad8f7c6379ba15937ef25fe698",
+  "producerSourceTree": "1b86c627a6429893bbb96420ca385376b03e1597",
+  "producerConformanceRunId": "46261229994",
+  "producerArchiveSha256": "9f86a7464506a5532f5d9df7f54a58339f6d2b98d3bb264fe86c51f44cd70ab9",
+  "fixtureIdentities": {
+    "source": "local-unpublished",
+    "installedSource": "25679d10ddc6d24f5ba31aefc93fe61875f72060",
+    "archiveSha256": "334cb34a4ed477b2187441cb379508aa80ececbfe803eba8ae9a1672906b6db0",
+    "archiveIntegrity": "sha512-E/2G3jdoQ6YUdFa2kqoYpZvpl2cECDhbtq+90awDXONX8fkc+dFaW+GmlxkAXtWaTIF4KLgKH9LfhrA5uASIWg==",
+    "node": "v24.22.3",
+    "compiler": "7.0.2",
+    "lockSha256": "389a8f4350338527f267f3ae66cdbbac10034b77e099d3b58d46c5604e348aaa",
+    "rootLockSha256": "d903418073e2bd01fce025c85b0b4cb79a0a663a658e64b55d05bc6ab8f8ae0f",
+    "library": {
+      "dist/index.js": "b197676055e880ad0db46c2673a1812053f27702683a419301dbd3d32568c4f0",
+      "dist/resources.js": "00052b61f02344173f59a5007098f0ab115c317f933d8bd03594dc7a4b7d7e26",
+      "dist/testing.js": "50f2b660f79d7d02d12bd282207af7a574d06ff2440e12cdef25fbefdc541a26",
+      "dist/features/update-operation/testing/authority-contract.js": "5493b39c20ec039518d5ac8e1772a4f1e9ce4781929749c5b4e871da6f623783",
+      "dist/features/update-operation/testing/authority-evidence.js": "f2f5485012d6725beac6c544202c29e195c33b2d5370513e089f4b3d5a52c1e8",
+      "dist/features/update-operation/testing/authority-laws.js": "78fc617f79d9854daecfed31b6682933257493201b80c44b20584ebe2a886dca",
+      "dist/features/update-operation/composition/create-update-runtime.js": "e3e4b07fcfcbb385860ef8feb0b5f0c779abf753650ca726144a1c51d0eb3e7c",
+      "dist/features/update-operation/application/cleanup-report.js": "6bbe0cafc4d1156ce7b30c6075e26c66d595b901f91694126c80511d9b4eb381",
+      "dist/features/update-operation/application/generation.js": "aaf64e8e3a14490383a0dc62501f61b8ca419791c4139447706d80a01390d5ef",
+      "dist/features/update-operation/application/invocation.js": "4cc4ccc8983cc8bafef7e2674b02a04c58b7ec2fa33c76b38604e9c9d5eba498",
+      "dist/features/update-operation/application/models.js": "47c6a62d3f23781e32bfe24227960903fc8624d128d7e5e4103b89f225f6ec06",
+      "dist/features/update-operation/application/operation-state.js": "2482e02210f5dd8145f30e31ea590030c2d05de53e53a02b5b13a17c2b69286f",
+      "dist/features/update-operation/application/update-operation.js": "a3735ac6faef38fc0a2a7807735f5b84d302383ad357aa9b044f1f0dc2c24ed6",
+      "dist/features/update-operation/application/ports/adoption.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/features/update-operation/application/ports/authority.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/features/update-operation/application/ports/invocation.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/features/update-operation/application/ports/lifetime.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/features/update-operation/application/ports/preparation.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/features/update-operation/adapters/resources.js": "218a080c91c4ca54e3a0420258b25a162ff624ca5c05a4479c4be71785ee57bb"
+    },
+    "consumer": {
+      "artifact-generation.js": "b85f0d568cd2d941f5f8ed599c40d1a89bac442d3afc199d39517c2de71c7d10",
+      "artifact-loader.js": "67e91f19afef7972b8820c7d1670a3ff01e16a4bb2d5d6f4bcb785a52655b82c",
+      "authority.js": "4c0c41bf49b1d5c9744ce0afebcd279150cf425d1c4651dab8dd5c5277e503f0",
+      "cohort-child.js": "be342b72e2fdc52d21e9437f7af46d66d522c9ca0d827d7a011cc774e39d5d8a",
+      "cohort-content.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "cohort-generation.js": "da9379921678e6fb9164c6f76ff358976781fcad044c1c5380ab5ba01f0265b6",
+      "cohort-owner-check.js": "1f03374feb8757f73a65042ee738569c754c691853a735f950751644c85ce47c",
+      "cohort-owner-probe.js": "ce26553935b420463f68704bce3b8ce7f7ca4185f8fd7a9095598292f4d91fa4",
+      "cohort-owner.js": "df85ab671b60eb79c121335603eb6bf3d0bf2a3b80b290be82c3eee5bd1794e0",
+      "cohort-proxy.js": "3630c798000473cc43a8b21d7529f00c93ab8ae473d3fadc51bebda0efedba98",
+      "cohort-wire.js": "b39b5a214d0b2b32db7df5fbde6b30cc0b0d1a1ed8632532535cf320aa9f8297",
+      "consume-document-stream.js": "a00c1fb78662355059982110bf32ee1c6bad5147e62420b6ce14d1bc3690c504",
+      "document-stream.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "exclusive-ingress.js": "00c91a7ad939e770b2104839b9e70d5b3e35fd9bdf2d8b76cfdf139b189a40d9",
+      "host.js": "37e669bb72044d425baa338089b407ebbfe19bade23212dde5c71523dff7002b",
+      "infrastructure.js": "8d71c554135418ab80b3d3a090f22d5c66b736dc843bb513c9f81b7009cfbb86",
+      "installed-contract.js": "cfd852f8b4117aeb6066ee5647c963ea04140cf7adc7134636fe8f9ef92783b8",
+      "installed-owner.js": "bba09b832612ac240455df62590e68899fb7327424de78bd588c97d96ed1c7fd",
+      "laws.js": "a4a290c82f034ef2ffab25df795fe74c7e8d8abe53a2d9494d84d1fe82266f76",
+      "management-ingress.js": "9a1a94120c039025ff07f409eb3b81123beec9af2ba8859d2ad9e4e3e0495c95",
+      "management-wire.js": "980fd5c949251a509109722975ad845a692d92c8564fddcc4314d53c4df4063a",
+      "management.js": "5297af737ee5e1e91c205ca8363bfb586f418c4d9f217bab458897c9d014d7e8",
+      "ordinary-author-probe.js": "73a61762eff2333b2b7be1e4a4058b42b27db735de875d4536d602343b304e62",
+      "process-fixture.js": "8182135dfc00ca6799c0dc445a9a4d1248febe73f2af29d25998e75db70b100a",
+      "protocol.js": "7b3847c7469edd3a273ae40902cf22151559c719ad41dec3c5b05183c605fb27"
+    },
+    "archives": {
+      "@extension-foundation/core": {
+        "version": "0.0.0",
+        "sha256": "69e28e28eb7e134598903cbc09edd637599f69a4681581b2e93d4af388ef6802",
+        "integrity": "sha512-eBkOdLYWdxTHLUZVq+dIgXuhffnD8maMQkx+U/xX6D12Vv+4lpKyULt+PnedwnZgg39T5ZUyB0wsJ23DOtlX9g=="
+      },
+      "@extension-foundation/node-artifact": {
+        "version": "0.0.0",
+        "sha256": "9f86a7464506a5532f5d9df7f54a58339f6d2b98d3bb264fe86c51f44cd70ab9",
+        "integrity": "sha512-xtxyslaiqDp7GmItakG8sphxQmOfpqigGc24C9jJqJvoJXIf5nX+uLE6OsU2s6wIdUwNAKhWKmxb2C23On0jCQ=="
+      },
+      "es-module-lexer": {
+        "version": "3.0.5",
+        "sha256": "a445e4f01c03194fc6957f7d83d05fb091f86534bebdf0aea3799866048e212e",
+        "integrity": "sha512-RNq2lKJw53c7z9QRHeiKeA6Ez0oikOqiBGdmxQhKDxEiOX1g5QJR4IoFVwicn8uCZcRWNrXC3NZaJihgK7aEbg=="
+      },
+      "@fixture/author-document": {
+        "version": "0.0.0",
+        "sha256": "b5e5a8f64729652e30737d27c3c7a4b22be52100e160e004334b89d33ee353c6",
+        "integrity": "sha512-FvPfE1l+0me0RYsjN8QWVZqj5XwecNWtlGIpZpZu2hBzylzCM+uLE2heWxiPRZ2F2mCpdv3/AYpGXtA1fMh36A=="
+      },
+      "@get-modular/resources": {
+        "version": "0.2.2",
+        "sha256": "1752fe321b8f816933ad0bdd07d8b27511449e9fa98d88a318378a45dc227381",
+        "integrity": "sha512-jzlxsuZRak8C25oSO7DFIDPiFMnDKT1dcgfONUmvFWIP4pyqiJj9wQRnvYJtJ+SbDwYm7M8n9SWFCjrIjWvfAA=="
+      }
+    },
+    "efProducerInputsSha256": "2b92ff9e49ddcda62674165c6c18c92c7cbd238e901b870cbb3e4e131b5d264a",
+    "author": {
+      "sourceSha256": "840f5405415e350880cd56300645c241c325c987ec24542ccee4807a456e11ca",
+      "implementationSha256": "ed341e55f9a206fab3b5f5f1d26f931ace516baee90617bab5ed262df31fbba9"
+    }
+  },
+  "compiledFixtureReuse": {
+    "originalResultPath": "/workspace/scratch/d8838da6524f/cohort-provisional/attempt-6/provisional-native-result.json",
+    "originalResultSha256": "2f608dff5904954f79ddfa100f1b7558e7a27bcb54b5902c9033404bb7f086c4",
+    "originalOwnerRows": [
+      {
+        "name": "cohort-original-stop-before-ready-and-protocol-debt",
+        "outcome": "passed",
+        "evidence": {
+          "report": {
+            "scenario": "lifecycle",
+            "passed": true,
+            "originalIdentities": 3,
+            "expectedProtocolDebt": true,
+            "cleanupComplete": true,
+            "failureCount": 0,
+            "firstFailure": null
+          },
+          "stdoutSha256": "0f778d13080738b98dc8f222488fc71bbfed9a627ac8bf26fe3bfd258a1645a5",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "originalSha256": "df85ab671b60eb79c121335603eb6bf3d0bf2a3b80b290be82c3eee5bd1794e0"
+        }
+      },
+      {
+        "name": "cohort-original-native-debit-through-stop",
+        "outcome": "passed",
+        "evidence": {
+          "report": {
+            "scenario": "debit",
+            "passed": true,
+            "originalIdentities": 2,
+            "expectedProtocolDebt": false,
+            "cleanupComplete": true,
+            "failureCount": 0,
+            "firstFailure": null
+          },
+          "stdoutSha256": "896708a99244c01fb013835b3fd72e67583ba02cb034477a6a79885d5e8a9325",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "originalSha256": "df85ab671b60eb79c121335603eb6bf3d0bf2a3b80b290be82c3eee5bd1794e0"
+        }
+      },
+      {
+        "name": "cohort-reserved-control-with-four-data-flights",
+        "outcome": "passed",
+        "evidence": {
+          "report": {
+            "scenario": "controls",
+            "passed": true,
+            "originalIdentities": 1,
+            "expectedProtocolDebt": false,
+            "cleanupComplete": true,
+            "failureCount": 0,
+            "firstFailure": null
+          },
+          "stdoutSha256": "500c7e314d0c7bc12d7708f72046420ae674170004c84e7522aa8c99cc7f9e7c",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "originalSha256": "df85ab671b60eb79c121335603eb6bf3d0bf2a3b80b290be82c3eee5bd1794e0"
+        }
+      },
+      {
+        "name": "cohort-bounded-replay-history-terminal-demand",
+        "outcome": "passed",
+        "evidence": {
+          "report": {
+            "scenario": "history",
+            "passed": true,
+            "originalIdentities": 1,
+            "expectedProtocolDebt": false,
+            "cleanupComplete": true,
+            "failureCount": 0,
+            "firstFailure": null
+          },
+          "stdoutSha256": "abfd4191248ef396765c0cbe7156b9efb9aa357f44bbfda9395ad555942f777f",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "originalSha256": "df85ab671b60eb79c121335603eb6bf3d0bf2a3b80b290be82c3eee5bd1794e0"
+        }
+      },
+      {
+        "name": "cohort-original-outcomes-after-lost-replies",
+        "outcome": "passed",
+        "evidence": {
+          "report": {
+            "scenario": "observations",
+            "passed": true,
+            "originalIdentities": 8,
+            "expectedProtocolDebt": true,
+            "cleanupComplete": true,
+            "failureCount": 0,
+            "firstFailure": null
+          },
+          "stdoutSha256": "c08a95bd67d6c17ecf81101ca9ba391295347f213aedd71d350f13f6923abbbb",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "originalSha256": "df85ab671b60eb79c121335603eb6bf3d0bf2a3b80b290be82c3eee5bd1794e0"
+        }
+      },
+      {
+        "name": "cohort-bounded-original-reservation-receipts",
+        "outcome": "passed",
+        "evidence": {
+          "report": {
+            "scenario": "reservation-history",
+            "passed": true,
+            "originalIdentities": 2,
+            "expectedProtocolDebt": false,
+            "cleanupComplete": true,
+            "failureCount": 0,
+            "firstFailure": null
+          },
+          "stdoutSha256": "e49e4063aab2c550602034617c0567875cca972fa73ba34afced0c70fc5b70ca",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "originalSha256": "df85ab671b60eb79c121335603eb6bf3d0bf2a3b80b290be82c3eee5bd1794e0"
+        }
+      },
+      {
+        "name": "cohort-release-native-debit-before-exit-rejected",
+        "outcome": "rejected",
+        "evidence": {
+          "report": {
+            "scenario": "debit",
+            "passed": false,
+            "originalIdentities": 3,
+            "expectedProtocolDebt": false,
+            "cleanupComplete": true,
+            "failureCount": 1,
+            "firstFailure": "cohort.original-native-debit-retained"
+          },
+          "stdoutSha256": "639d97ed57568fba7a83ff375b1945df293527895d5667724a2da4edf37ee93a",
+          "stderrSha256": "2e1eb80ebd12fcd0737c0b1b82a211f35171de86a0bea71ac937ee96ffc7df3a",
+          "originalSha256": "df85ab671b60eb79c121335603eb6bf3d0bf2a3b80b290be82c3eee5bd1794e0",
+          "mutatedSha256": "f9f8f73074f819722a0acac225405c500145f0f0e7012fe24dff2490dd493e16",
+          "oracle": "cohort.original-native-debit-retained",
+          "restored": true
+        }
+      },
+      {
+        "name": "cohort-data-consumes-cancellation-reserve-rejected",
+        "outcome": "rejected",
+        "evidence": {
+          "report": {
+            "scenario": "controls",
+            "passed": false,
+            "originalIdentities": 1,
+            "expectedProtocolDebt": false,
+            "cleanupComplete": true,
+            "failureCount": 1,
+            "firstFailure": "cohort.reserved-cancellation-under-data-pressure\n+ actual - expected\n\n+ 'refused'\n- 'cancelled'\n"
+          },
+          "stdoutSha256": "17380ad45629f6530758a836bf85ddc9675019ff20daf0a15b38ded9b97cf1a8",
+          "stderrSha256": "e9a488ae98693391003b5ae957e46d4ceba5e17b01066cb1b71cbce7c7171d6a",
+          "originalSha256": "df85ab671b60eb79c121335603eb6bf3d0bf2a3b80b290be82c3eee5bd1794e0",
+          "mutatedSha256": "8c7e1588e1be02284fc0d990d4d18a5ee7719c349694479b78d4371bb890ef1d",
+          "oracle": "cohort.reserved-cancellation-under-data-pressure",
+          "restored": true
+        }
+      }
+    ],
+    "emittedAndLibraryHashesVerified": true,
+    "baselineNativeSourceAndRetainedArchivesUnchanged": true,
+    "retainedConsumer": "/tmp/lmu-pg-consumer-vzpLRp/consumer"
+  },
+  "postgres": {
+    "postgres": "postgres (PostgreSQL) 19.0 (Debian 19.0-2.pgdg13+1)",
+    "psql": "psql (PostgreSQL) 19.0 (Debian 19.0-2.pgdg13+1)",
+    "initdb": "initdb (PostgreSQL) 19.0 (Debian 19.0-2.pgdg13+1)",
+    "pg_ctl": "pg_ctl (PostgreSQL) 19.0 (Debian 19.0-2.pgdg13+1)",
+    "serverVersionNumber": "190000",
+    "server": "PostgreSQL 19.0 (Debian 19.0-2.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "sourceFeedbackTransport": "private-loopback-TCP-only:34945; no Unix-profile qualification"
+  },
+  "tools": {
+    "oras": {
+      "version": "1.4.0",
+      "digest": "sha256:d1aea546c0f929151358925ff7b9693ea9c5ec9c13881ce13bcc71484a561ecd"
+    },
+    "cosign": {
+      "version": "3.1.6",
+      "digest": "sha256:318a99ade4156a0c4113aa983b46c0a0830fa7896a096c63121ee47b610a94c6"
+    },
+    "registry": {
+      "version": "3.1.2",
+      "digest": "sha256:7f9e0df42bd028efb1a11eb7f92ef494156bf308770303a256d3acdcadb378cd"
+    }
+  },
+  "rows": [],
+  "cleanup": {
+    "hosts": true,
+    "nativeCohorts": true,
+    "nativeBridges": true,
+    "postgres": true,
+    "orphanSql": true,
+    "registry": true,
+    "fixture": false
+  },
+  "retainedFixture": "/tmp/lmu-g-replay-ZzTlmO",
+  "failures": [
+    "AssertionError [ERR_ASSERTION]: cohort.bridge-independent-stop-reserve\n    at independentServingHostStops (file:///workspace/scratch/d8838da6524f/cohort-provisional/attempt-bridge/source/tests/qualification/postgres-authority/cohort-scenarios.ts:262:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///workspace/scratch/d8838da6524f/cohort-provisional/attempt-bridge/source/provisional-cohort-runner.ts:102:17"
+  ]
+}

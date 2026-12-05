@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-narrow-source-rereview",
+  "date": "2026-11-29",
+  "verdict": "APPROVED",
+  "repository": "agent-teams-ai/live-module-updates",
+  "scope": [
+    "Original first authorized launch refusal after an inert stop",
+    "HostClient native operation and observing query capacity alignment"
+  ],
+  "sourceSha256": {
+    "tests/qualification/postgres-authority/cohort-owner.ts": "68c0852275d266858c69b0d7a65c262cb2c5705514a21029d24e90b4c08fe48b",
+    "tests/qualification/postgres-authority/cohort-owner-check.ts": "bb9d7d932376c742ce1956d43f55c15dc4b9fa092d20dc6a98e22db31deae311",
+    "tests/qualification/postgres-authority/scenario-support.ts": "262cf0cbeefcf923335143ef088ac7827db1f98cddb4906863a14f105555ec1c"
+  },
+  "findings": [
+    {
+      "case": "first-authorized-launch-after-inert-stop",
+      "result": "APPROVED",
+      "reason": "After exact identity and current connection authorization, the one existing launch slot now retains the invalid-state digest and original refusal. Its acquisition promise is already resolved, with native phase, disposition and resource custody unchanged. Exact replay returns the same refusal; a conflicting payload is rejected."
+    },
+    {
+      "case": "bridge-cross-child-capacity",
+      "result": "APPROVED",
+      "reason": "HostClient now matches proxy effect limits: per child data4 and control1; per Host data8, initialization1, cancel2, stop2. Lookup has independent per-child1 and per-Host4 credits. Actual reply write callbacks serialize by bounded lane, while native operations dispatch independently."
+    }
+  ],
+  "existingNativeTest": "The inspected inertLaunch case checks lost original refusal observation, same-payload replay, conflicting replay, unchanged native disposition/custody, and pending0.",
+  "nativeExecutionAttribution": "The separate cohort_native_owner agent reported a restored Node24.22.3 observations run PASS, eight entries, expected protocol debt and cleanupComplete. This source reviewer did not claim that independent agent's execution as its own.",
+  "relationship": "Closes the two adjacent source concerns listed outside the earlier four focused recovery probe approval. Full hosted G qualification remains separate.",
+  "limits": [
+    "No security isolation claim for trusted native children.",
+    "The bounded 64-reservation history exhaustion remains explicit unknown if its unretained refusal is lost.",
+    "No accepted EF delivery or production adoption is asserted."
+  ]
+}

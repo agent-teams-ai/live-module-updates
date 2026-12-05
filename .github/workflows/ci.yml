@@ -25,7 +25,7 @@ jobs:
           node-version: 24.22.3
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
         with:
-          version: 11.25.0
+          version: 11.28.10
           run_install: false
       - name: Install the exact development graph
         run: pnpm install --frozen-lockfile --ignore-scripts --engine-strict --strict-peer-dependencies
@@ -33,7 +33,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: agent-teams-ai/extension-foundation
-          ref: c0a8f2733b54323e2f85322b86167491a169af1d
+          ref: d1a711d8772c2c7498c1710d7837552ef3fc0975
           path: .qualification/ef-native-source
           sparse-checkout: tests/qualification/artifact
           persist-credentials: false

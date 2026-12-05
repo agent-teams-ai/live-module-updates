@@ -548,6 +548,28 @@ Those are historical synthetic, non-production measurements, not current
 GM cost or a reason to reverse accepted GM adoption. The lesson is to
 reject additional authoring layers unless the actual task becomes simpler.
 
+Executed ordinary-path supplement, 2026-12-02: a fresh-context agent authored
+WordStatistics from the README and public-package surfaces at `75a59d33`,
+without reading the maintained author implementation or earlier reproduction.
+Its [retained source and observations](../research/evidence/a1-cold-agent-author-20261202.json)
+cover useful read-only output, exact missing-state preparation refusal, denied
+write/publication and complete Resources cleanup. The application has 28
+nonblank lines plus 8 entry/composition lines; the separate probe has 78.
+The [copyable route](../../tests/qualification/portable-document/README.md#add-an-ordinary-read-only-function)
+now includes archive paths, public input records and the pinned compiler/type
+inputs. This is an ordinary function connected by its Host to an existing
+Document root, not a newly admitted GM sole-root module, human usability result
+or completion of the selected signed-artifact task below.
+
+The corresponding ordinary-author navigation is now accepted in
+[GM #261](https://github.com/agent-teams-ai/get-modular/pull/261), main
+[`9a715222`](https://github.com/agent-teams-ai/get-modular/commit/9a71522292d69d7af7221355412ed50ec55f8176).
+Use its maintained [consumer quickstart](https://github.com/agent-teams-ai/get-modular/blob/9a71522292d69d7af7221355412ed50ec55f8176/docs/guides/consumer-quickstart.md)
+alongside the LMU example. The original [resulting-main run](https://github.com/agent-teams-ai/get-modular/actions/runs/46781107044)
+completed all 67 jobs, 54 native lanes and nine OS/runtime aggregates.
+Existing platform-specific conditional skips and the C0 comparison without
+operator input remain explicit; this is no C0 operator campaign or package release.
+
 Choose one author task: extend the existing Document/Format/Export
 reference with an independently authored headless useful formatting or
 export capability, with one required narrow Host port and one optional
@@ -1759,9 +1781,10 @@ static composition unchanged.
 | [Runtime native ownership contract](https://github.com/agent-teams-ai/agent-runtime/blob/9655a4d5ccd97f1dee823fe7bc1660f72a58648c/docs/architecture/agent-runtime-architecture-program-plan.md#native-team-coordination-contract-native-integration) and [S2 storage/native integration](https://github.com/agent-teams-ai/agent-runtime/blob/9655a4d5ccd97f1dee823fe7bc1660f72a58648c/docs/architecture/agent-runtime-architecture-program-s2-operations-storage.md) | Runtime already selects a native-owned keeper/init/client lane and existing consumer-owned execution ports. It forbids another TS Docker wrapper, custody journal and local spawn/lock fallback. Actual working repository names custody-keeper/custody-init were not accessible by the GitHub reads in this round; this does not prove nonexistence. The admitted native artifact, contract fixture, supported launch/enforcement/stop profile and release identity must be obtained from their owner before implementing the native-dependent join. |
 
 The repository-availability observation above is historical. The
-[December 1 native-owner inventory](agent-handoff-qualification-plan.md#native-execution-prerequisite-refreshed-2026-12-01)
-identifies custody-keeper #1 and its executed trusted fixture, then names the
-remaining init, keeper, generic-client and Runtime joins. It does not qualify
+[current native-owner inventory](agent-handoff-qualification-plan.md#native-execution-prerequisite)
+identifies custody-keeper #1 and its executed init/keeper journal-recovery TEST,
+then orders the versioned consumer contract, generic client, production tuple,
+native bootstrap and Runtime joins. It does not qualify
 the selected I isolation profile or replace the existing native owner.
 
 Select the **first bounded I experiment**: one self-contained verified
@@ -2362,10 +2385,10 @@ native positive/negative E2E, actual review dispositions, final-head checks,
 ordinary merge and applicable resulting-main/release/consumer verification.
 The plan is not a release gate or permission to weaken existing protections.
 
-Navigation checked **2026-12-01** against main
-[`1cec6a1b`](https://github.com/agent-teams-ai/live-module-updates/tree/1cec6a1b93016d3ae92fe0b2c03764b4e5a770d4)
+Navigation checked **2026-12-02** against main
+[`8026557c`](https://github.com/agent-teams-ai/live-module-updates/tree/8026557c135105115a8381fd50ed11f1d5b2f63f)
 and the live PR records below. Its
-[native workflow](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46728188510)
+[native workflow](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46765144741)
 succeeded. This table routes current work; it does not rename historical runs,
 turn a proposed refinement into a selected decision or replace an owner receipt.
 Re-read the actual main, PR head and owner state before the next edit or merge.
@@ -2376,19 +2399,30 @@ remain separate. No public npm release or product adoption is established here.
 | --- | --- | --- |
 | Planning review v1–v7 | 7/7; the documentation refinement in [#30](https://github.com/agent-teams-ai/live-module-updates/pull/30) is in main | Use the selected D7 profiles and their owning decisions. The December 1 supplement remains a proposed refinement, not new implementation authority. |
 | Owner preimplementation review | Completed; bounded D7-1–4 defaults authorized on 2026-11-28 | Record each applicable selected profile in its owning decision before dependent implementation; escalate only a material change to the accepted promise |
-| Shared foundation A–F and external authoring | D delivered in #17; B.1 in #18; actual-plan impact, finite loader accounting and quiescent renewal in #19; original EF Core archive retained in #20. The signed installed-document reference under ADR-0005 is in main through [#21](https://github.com/agent-teams-ai/live-module-updates/pull/21); its original [native run](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46191934735) passed 119/119. [#26](https://github.com/agent-teams-ai/live-module-updates/pull/26) merged the author-source/machine timings, detailed §13 continuation and bounded external-agent reproduction into main at [`a2aa8ec`](https://github.com/agent-teams-ai/live-module-updates/commit/a2aa8ecdb5bce0cd58ff3e6ce5ee8015cbcf7ea4). Its original actual-main [native qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46761827532) passed 129/129 and [packed qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46761827331) passed 46/46. | Follow [A.1](#a1--external-author-journey-with-a-measured-deletion-rule-round-6) and [F](#f--one-integrated-reference-and-adoption-handoff). Reuse the ordinary/signed author and full installed journey. One agent reproduction and machine timings do not prove human usability or complete product delivery. |
-| G — trusted recyclable cohort | [#24](https://github.com/agent-teams-ai/live-module-updates/pull/24) remains an open private TEST preparation. [EF #75](https://github.com/agent-teams-ai/extension-foundation/pull/75) producer `592344ee` passed [push conformance and collection](https://github.com/agent-teams-ai/extension-foundation/actions/runs/46743433913); its record-only successor `04f44f82` received [two satisfied online package-admission receipts](https://github.com/agent-teams-ai/extension-foundation/actions/runs/46745689439/job/142994658931). Both archives retain their original bytes. This does not accept the upstream producer. | Finish the provisional joined G/H1.0/J2 campaign through #24's existing native/packed gates. Final accepted-source delivery still follows EF #70 → EF #75 → LMU #24. Keep proof-only preparation distinct from accepted rebind; preserve historical archives and never resolve a source conflict by selecting stale admission JSON. |
-| H1.0 / H1 / H2 — agent continuation | [#28](https://github.com/agent-teams-ai/live-module-updates/pull/28) merged the H1.0 TEST discriminator, procfs regression and [owner handoff plan](agent-handoff-qualification-plan.md) into main at [`3b9201a`](https://github.com/agent-teams-ai/live-module-updates/commit/3b9201a34af2083d032f59281a2ccab9e75e5d02). Its original actual-main [native qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46759312161) passed 129/129 and [packed qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46759312210) passed 46/46. H1/H2 product/provider continuation is not delivered. | Follow the plan's H1a–H1c and H2 packets. Runtime's historical implementation, ADR-0091's additive feature, an admitted provider/Host and product Run/ResumeGate are distinct prerequisites. Missing Run/storage/model-loop owners stay explicit; no substitute engine in LMU. These H labels are unrelated to managed Docs enrollment. |
-| I — isolated execution | A separate selected execution profile. [custody-keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1) has trusted synthetic native evidence, not production containment or an admitted release tuple. | Follow the [native-owner prerequisite](agent-handoff-qualification-plan.md#native-execution-prerequisite-refreshed-2026-12-01), then [I](#i--actual-isolation-for-untrusted-code): actual init/keeper/client tuple and Runtime port, verified bytes in the selected worker, useful mediated capability and enforced refusal/stop. |
-| J — native management and custom UI | J0/E3 TEST and finite-history corrections are in main through [#22](https://github.com/agent-teams-ai/live-module-updates/pull/22) and [#23](https://github.com/agent-teams-ai/live-module-updates/pull/23). Bounded fixed-content Browser/Desktop J2 source and qualification are maintained in [#27](https://github.com/agent-teams-ai/live-module-updates/pull/27). Read that PR for acceptance and exact resulting-main evidence. | Start with the [maintained native reference](../../tests/qualification/desktop-document/README.md) and [headless/UI guide](../architecture/headless-plugins-and-ui.md). Preserve the J0 receiver; qualify the selected J2 boundary separately. The fixed-content TEST profile does not qualify the full J2 threat model, arbitrary third-party UI or all-OS product support. |
+| Shared foundation A–F and external authoring | D delivered in #17; B.1 in #18; actual-plan impact, finite loader accounting and quiescent renewal in #19; original EF Core archive retained in #20. The signed installed-document reference under ADR-0005 is in main through [#21](https://github.com/agent-teams-ai/live-module-updates/pull/21); its original [native run](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46191934735) passed 119/119. [#26](https://github.com/agent-teams-ai/live-module-updates/pull/26) merged the author-source/machine timings, detailed §13 continuation and bounded external-agent reproduction into main at [`a2aa8ec`](https://github.com/agent-teams-ai/live-module-updates/commit/a2aa8ecdb5bce0cd58ff3e6ce5ee8015cbcf7ea4). Its original actual-main [native qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46761827532) passed 129/129 and [packed qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46761827331) passed 46/46. | Follow [A.1](#a1--external-author-journey-with-a-measured-deletion-rule-round-6) and [F](#f--one-integrated-reference-and-adoption-handoff). Reuse the ordinary/signed author and full installed journey. The [December 2 ordinary-function check](../research/evidence/a1-cold-agent-author-20261202.json) adds a fresh-context agent and a verified README route. The two differently scoped agent checks and machine timings do not prove human usability or complete product delivery. |
+| G — trusted recyclable cohort | [#24](https://github.com/agent-teams-ai/live-module-updates/pull/24) retains its private TEST preparation and original [native 131/131](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46795945177), [packed 49/49](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46795945266) and [configuration admission](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46795945560) at their stated historical source. [EF #70](https://github.com/agent-teams-ai/extension-foundation/pull/70) is accepted at protected main [`e9f8871`](https://github.com/agent-teams-ai/extension-foundation/commit/e9f8871fe0505f2312a8c4e18a48e2035f0c700f), with successful resulting-main [Docs qualification](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47551028905). [EF #75](https://github.com/agent-teams-ai/extension-foundation/pull/75) is accepted at protected main [`d1a711d`](https://github.com/agent-teams-ai/extension-foundation/commit/d1a711d8772c2c7498c1710d7837552ef3fc0975); its original resulting-main [CI](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47558416188), [Docs](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47558416549) and [producer/collector](https://github.com/agent-teams-ai/extension-foundation/actions/runs/47558416170) passed. The [source-specific producer record](../../tests/module/fixtures/ef/d1a711d8772c2c7498c1710d7837552ef3fc0975/producer-qualification.json) retains the actual archive and collector bindings; both final-PR package-admission receipts were satisfied on the same accepted tree. | Qualify #24's immutable accepted-main input through fresh native, packed and repository configuration routes on this consumer source, with independent review and resulting-main verification after its ordinary merge. EF uses the accepted ordinary portable Docs 0.7.1 route; the separate managed-cohort stable38/V15 proposals are not prerequisites for this join. Preserve all historical archives and distinguish configuration admission from package and runtime qualification. |
+| H1.0 / H1 / H2 — agent continuation | [#28](https://github.com/agent-teams-ai/live-module-updates/pull/28) merged the H1.0 TEST discriminator, procfs regression and [owner handoff plan](agent-handoff-qualification-plan.md) into main at [`3b9201a`](https://github.com/agent-teams-ai/live-module-updates/commit/3b9201a34af2083d032f59281a2ccab9e75e5d02). Its original actual-main [native qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46759312161) passed 129/129 and [packed qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46759312210) passed 46/46. [Runtime preparation `c8aa8e13`](https://github.com/agent-teams-ai/agent-runtime/commit/c8aa8e135c630f5f21cdfbf2269a6777e60745eb) passes two actual SDK tests, including the public Host's terminal-persistence/concurrent-dispatch barrier, 19 Host cases and 26 cold-built experiment cases. Parent `568db629` retains the separately executed packed 24-case result. Full H1/H2 product continuation remains unfinished. | Follow the plan's updated H1a–H1c and H2 packets. Preserve the executed public Host boundary and its original native/cleanup observations; qualify production receiver, PostgreSQL, Run/ResumeGate and complete accepted tooling/source delivery at their actual owners. An in-memory Host TEST does not supply missing product authority. These H labels are unrelated to managed Docs enrollment. |
+| I — isolated execution | A separate selected execution profile. [custody-keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1) source `d39225e2` passed its [original 69-test campaign](https://github.com/agent-teams-ai/custody-keeper/actions/runs/46824688924/attempts/1), including 30 original host attempts across carrier and all six journal/recovery functions, eight real process/IO controls, eight relay controls and the six retained Docker/Tini init cases. Both 76-file source manifests, original artifacts, actual late Create/partial input/crash/EACCES/read-only outcomes and separate removal/wait/init facts were independently checked. This closes the declared native TEST continuation. | Follow the [ordered native-owner continuation](agent-handoff-qualification-plan.md#next-native-increment-and-activation-prerequisites): small versioned consumer contract, generic client and real TS→keeper→init→Docker E2E, exact artifact/image tuple, native bootstrap and accepted Linux profile/Runtime port; then I's verified bytes in the selected worker and actual receiver allow/refuse/stop. Keep unknown receipts and cleanup-only recovery semantics. Production I is still unfinished. |
+| J — native management and custom UI | J0/E3 TEST and finite-history corrections are in main through [#22](https://github.com/agent-teams-ai/live-module-updates/pull/22) and [#23](https://github.com/agent-teams-ai/live-module-updates/pull/23). The bounded fixed-content Browser/Desktop J2 source was merged through [#27](https://github.com/agent-teams-ai/live-module-updates/pull/27) at [`8026557`](https://github.com/agent-teams-ai/live-module-updates/commit/8026557c135105115a8381fd50ed11f1d5b2f63f). Its original actual-main [native qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46765144741) passed 129/129 and [packed qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46765144786) passed 49/49. | Start with the [maintained native reference](../../tests/qualification/desktop-document/README.md) and [headless/UI guide](../architecture/headless-plugins-and-ui.md). Preserve the J0 receiver; qualify the selected J2 boundary separately. The fixed-content TEST profile does not qualify the full J2 threat model, arbitrary third-party UI or all-OS product support. |
 | Runtime C0–C3 and applicable product adoption | Not delivered by this planning PR | Actual scoped capacity, control, recovery and relevant integration proof; no automatic larger fleet claim |
 | Overall goal | In progress | All selected implementation scopes complete with actual evidence and existing delivery gates; planning completion alone is insufficient |
 
-The shared procfs/H1.0 increment **#28** and author increment **#26** are in main.
-Their original actual-main native/packed qualification is complete. Retain
-**#27**'s own exact-head and resulting-main qualification before **#24**.
-Final **#24** delivery still requires accepted
-**EF #70 → EF #75**, followed by its accepted-source consumer qualification.
+The shared procfs/H1.0 **#28**, author **#26** and bounded UI **#27** increments
+are in main with their original actual-main native/packed qualification
+recorded above.
+Final **#24** delivery follows accepted **EF #70 → EF #75**, then the exact
+accepted-source consumer rebind and qualification. EF #70 is accepted at
+`e9f8871fe0505f2312a8c4e18a48e2035f0c700f`; #75 is accepted at
+`d1a711d8772c2c7498c1710d7837552ef3fc0975` with all four resulting-main
+qualification workflows successful. Its original producer run `47558416170/1`,
+job `145793862349` and collector `145794992684` bind the retained Node archive
+`sha256:4731b6cdff8c33b2d133c9ffdb1b1f25d2ecb690a7daf11eecbc90416cb4e537`.
+LMU's fresh consumer results remain scoped to its owning PR. EF's ordinary portable Docs 0.7.1
+qualification uses its accepted caller contract, including the
+[Source22 binding](https://github.com/agent-teams-ai/.github/blob/7bcfb8a94cf3ff0f35cb962c3a26bbc856a4cc13/scripts/docs-portable-consumer.ts#L653-L704).
+The separate Central managed-cohort and reader transition does not gate this
+ordinary route. LMU's own repository bootstrap result retains its scoped meaning;
+this producer join does not install a managed Docs projection into LMU.
 Preserve current-head evidence and resulting-main verification after each
 ordinary merge. The earlier #26/#27/#28 heads
 `d8eb5a71`, `1094febe` and `868f4bb5` passed native 128/128;
@@ -2404,6 +2438,18 @@ non-review gate. An additional `APPROVED` is not required for that verified
 route; COMMENTED reviews remain comments. Do not assign a reviewer without the
 owner's instruction. A queued native job is still running work, not a failed
 prerequisite. Re-read the PR for the next exact source/run.
+
+The external owner chain below preserves the **2026-12-02 historical
+observations** and their original refusals. Its managed-cohort dependency is
+superseded for the current EF ordinary portable Docs route by the G row above;
+it must not be carried forward as a new prerequisite for the accepted-producer
+join. Runtime's separately owned requirements retain their own current evidence:
+
+| Existing owner route | Observed blocking evidence on December 2 | Disposition recorded at that checkpoint |
+| --- | --- | --- |
+| [Central #501](https://github.com/agent-teams-ai/.github/pull/501), head `77bdf8a3`, main `5a6f97e4` | Original [V4 run 46766987732/1](https://github.com/agent-teams-ai/.github/actions/runs/46766987732/job/143070228459) first refuses `Required main scope drift`; the historical toolchain-file refusal is not this run's current cause. [Authority evolution 46766987624/1](https://github.com/agent-teams-ai/.github/actions/runs/46766987624/job/143070228816) refuses the nonmatching reviewed forward/rollback blob. V16 prep `3fd009bc` passes its [two original lanes](https://github.com/agent-teams-ai/.github/actions/runs/46773316944/attempts/1) and binds the current base/head, but its defining ref is absent and its immutable source rule is not installed. | Continue the existing V16 owner installation and defining-source qualification, ordered real canaries and proof that the accepted gate is required and blocking; then accept the reviewed Central transition. Preparation PASS is not protected authority. |
+| [EF #70](https://github.com/agent-teams-ai/extension-foundation/pull/70) `8e267427` → [#75](https://github.com/agent-teams-ai/extension-foundation/pull/75) `04f44f82` | Native/package gates pass; original Docs [46678588332/1](https://github.com/agent-teams-ai/extension-foundation/actions/runs/46678588332/attempts/1) and [46745689882/1](https://github.com/agent-teams-ai/extension-foundation/actions/runs/46745689882/attempts/1) refuse the cohort-generation mismatch before consumer execution. The [accepted Central policy](https://github.com/agent-teams-ai/.github/blob/5a6f97e4caac1bf16ef6360298ed0047be10ece5/governance/docs-protocol-policy-v2.json) still binds EF/Runtime to stable31 generation 2. EF75's identity refusal is its intentional stacked base, not an author mismatch. | After protected generation acceptance, qualify EF's actual compatible cohort, fresh immutable preflight/H1 and H2/H3. Adapter `0.10.1` has no registered cohort in the inspected registry; stable37 contains `0.8.0`. Accept EF70, then reconcile/qualify EF75 on that real main and only then rebind LMU's producer. |
+| [Runtime #239](https://github.com/agent-teams-ai/agent-runtime/pull/239), PR `7805dbf4`, reviewed prep `c8aa8e13`, live main `be8a55df` | The old PR still conflicts with live main and its original quick gate fails public-import build ordering. The prep fixes that local source/build boundary and adds the executed Host tests recorded above; its push Docs event is skipped, with no complete hosted qualification. Existing runtime-token-v3 is QUALIFIED, not yet CANARY/RECOMMENDED or accepted consumer generation. | Continue the selected tooling/compiler/source-coverage migration on that prep, reconcile the existing PR, obtain protected generation acceptance, then run its actual full Foundation/native/PostgreSQL/Darwin/Docs gates. Preserve the native terminal and packed-artifact evidence; do not replace it with old-head CI. |
 
 For a handoff, name the assigned row, accepted ADR/profile, actual source and
 candidate head, one missing owner seam, existing acceptance command/oracle and
@@ -2430,6 +2476,10 @@ within §10; shared work is counted once. R/U/C = reliability/confidence/complex
 
 ### 13.1 Actual baseline and delivery order
 
+The following November 30 source observations retain their original scope.
+Use the maintained [completion ledger](#implementation-continuation-and-completion-ledger)
+and owning PRs above for current heads, checks and delivery order.
+
 | Existing owner | Exact source / observation | Disposition |
 | --- | --- | --- |
 | LMU main | [cd73875d](https://github.com/agent-teams-ai/live-module-updates/tree/cd73875d970c1e7ecfbe9fd6f89aa2b69420e84d), #25 merged; [native actual-main run 46459993508](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46459993508) 128/128, zero skips/failures; admission and actions analysis succeeded | A/F's bounded signed reference, J0/native Linux TEST, finite-history corrections are delivered. Package remains private; admission is configured_not_qualified. |
@@ -2440,8 +2490,9 @@ within §10; shared work is counted once. R/U/C = reliability/confidence/complex
 | GM | [e5bed69b](https://github.com/agent-teams-ai/get-modular/tree/e5bed69b096949346b9c2ffeed24850f86abd406) | Use public composition and Resources; no new graph compiler, resolver, package manager or lifecycle engine. |
 
 G acceptance sequence (one existing PR per owner, no duplicate implementation):
-1. Complete EF #70's actual managed campaign, authorization/qualification, ordinary
-   merge and resulting-main receipts. Preserve the failed originals.
+1. Complete EF #70 through its accepted ordinary Docs and package contracts,
+   ordinary merge and resulting-main receipts. That producer foundation is now
+   accepted at `e9f8871`; preserve its earlier failed managed-cohort attempts.
 2. Reconcile EF #75 onto accepted EF main. Compare the actual closed public
    contract, exact captured source/companion bytes, producer proof coordinates,
    archive identities and unchanged rejection controls. Run the existing
@@ -2478,23 +2529,19 @@ make this agent-path evidence, not a blind human trial. It found and corrected
 the maintained README's stale lock hash and missing targeted Node command;
 no new SDK, runner or production abstraction was added.
 
-The remaining A.1 gap is **measured author usability**, not the existence of a
-formatter or another dependency graph. Execute in this order:
+The M5 source-size and machine-timing increment in
+[installed-feature-cases.ts](../../tests/qualification/portable-document/installed-feature-cases.ts)
+was delivered through #26; its accepted-source and resulting-main evidence is in
+the [completion ledger](#implementation-continuation-and-completion-ledger).
+It preserves source/lock/package identities, strict TS7, public-root parity,
+transitive conflicts, deep-import rejection and zero remaining leases. Its
+application, entry/composition and probe sizes and install/compile/native timings
+are machine evidence, without timing thresholds or claims of human effort.
+Do not repeat that completed increment as new implementation work.
 
-- Extend the existing M5 independent packed consumer evidence in
-  [installed-feature-cases.ts](../../tests/qualification/portable-document/installed-feature-cases.ts).
-  Preserve its exact source/lock/package hashes, strict TS7, public-root
-  parity, transitive conflicts, deep-import rejection and useful result with
-  zero remaining leases. Record actual per-file bytes and nonblank source lines,
-  separately classify application, entry/composition and qualification probe;
-  record elapsed install, compile, negative compiler cases and complete native
-  process duration using the existing execution boundaries. No pass threshold on
-  these timings; no claim of human effort, first-action latency or cross-machine
-  benchmark. This independent increment is TEST-only and does not overlap G.
-- Run the existing packed headless and normal native routes, review retained
-  evidence and exact artifact. Check the original result and rejecting controls
-  remain unchanged. Do not add a new workflow, dependency, separate benchmark
-  runner or redundant assertion framework.
+The remaining A.1 work is the external signed author journey and measured author
+usability. Continue in this order:
+
 - Reuse the existing signed author pack/publisher and full installed journey
   after G's accepted producer is available. Document one actual external
   reproduction: ordinary public root, required read port, optional inert
@@ -2508,7 +2555,8 @@ formatter or another dependency graph. Execute in this order:
   it if it offers no material simplification. No template DSL, generic SDK,
   npm resolver, second package manager or new product.
 
-Current evidence increment: 0 production / 15–35 TEST lines, R/U/C 9/9/2.
+Delivered M5 increment (original estimate): 0 production / 15–35 TEST lines,
+R/U/C 9/9/2.
 Remaining author workflow measurement and documentation: 0–100 P / 50–200 T,
 8/8/3, within the existing A budget. Do not declare all of A/F complete from
 this metric change; actual native signed and external author outcomes own that
@@ -2693,3 +2741,81 @@ provider/containment/product contract is an explicit owner prerequisite, not
 permission to invent another platform. Publication and product adoption remain
 separate acceptance decisions; no overall readiness percentage or new release
 gate is introduced by this continuation.
+
+### E1 scoped stream reference — 2026-12-04
+
+The selected E1 discriminator from accepted [ADR-0004](../decisions/0004-scoped-document-stream-reference.md)
+is now implemented in the private composed-document qualification reference,
+not in the public LMU package API.
+
+- One admitted LMU Promise owns stream iteration, delivery acknowledgement,
+  cancellation and the original finalizer. The iterator does not escape the
+  admitted operation; no new public stream/session API or second lifecycle
+  owner was introduced.
+- The exact native test source is
+  `tests/module/composed-e2e.test.ts` plus the
+  `tests/qualification/composed-document` reference. Its independent census
+  includes 15 stream cases: ordinary and Unicode documents, backpressure during
+  update, cancellation before producer/pull/delivery, ignored cancellation,
+  held finalizer/shutdown, capacity and bounded delivery, producer/consumer
+  failure, native cleanup debt, child-capacity refusal and unsubscribe cleanup.
+- Exact PR-head [Native library checks 47395985175](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47395985175)
+  on `15bb7b48fe0b2eb4a1707cba984c885d38404d53` passed **131/131** with zero
+  failures, cancellations, skips or TODOs. The original log confirms both
+  `native Node qualifies the whole closure and all eleven independent controls`
+  and `native Chromium loads the same archives and rejects all eleven controls`.
+  Both execute the exact composed-document case census, including the 15
+  stream cases. The full original native job also passed the actual Electron,
+  PostgreSQL, signed EF fixture, authority and cleanup suites.
+- The separate [Packed headless fixture qualification 47395985165](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47395985165)
+  passed **49/49** on the same exact head. Repository admission
+  [47395985698](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47395985698)
+  reported `configured_not_qualified` with `issues: []`. Its original bounded
+  configuration output does not authenticate an EF producer or issue runtime
+  qualification; it contains no `acceptedProducer`, `missing_accepted_producer`
+  or `runtimeQualified` fields.
+
+This closes the **bounded E1 reference discriminator only**. It does not
+qualify cross-process streams, reconnect/replay, an arbitrary async iterator,
+a public LMU stream API, production Host adoption, EF admission or a product
+plugin lifecycle. Keep the existing finite Promise API and its ownership
+contract unchanged until a separate accepted product requirement demonstrates
+that a public stream surface is necessary.
+
+### Central producer compatibility checkpoint — 2026-12-04
+
+This dated managed-cohort observation is retained as historical counterevidence
+for that proposal. Use the maintained G row above for the accepted ordinary
+portable Docs route and the current EF → LMU producer join. The stable38/V15
+reader transition is not an ordinary Docs 0.7.1 prerequisite.
+
+At this checkpoint, the central EF stable38 candidate was source-bound to protected-main
+base `0a6fe97888879398f227dc92bff5938b86c62342` on
+[Central #508](https://github.com/agent-teams-ai/.github/pull/508), current PR
+head `ea10715083ae099c7c2b7f58a986a10d0741c939`. Its append-only registry
+merge preserves the prior 54 cohort / 216 event prefix and appends the
+stable38 candidate as cohort 55 with events 217–219. Current exact-head
+Trusted Docs Admission Authority Evolution V1, Trusted Docs Admission Evidence,
+Qualified Docs Cohort Trusted Validation, CI and Node 24 compatibility pass.
+The candidate is qualified **on that Draft PR branch**, not present on
+protected main and not a consumer admission.
+
+Do not merge or select stable38 yet. Central #510 documents a concrete
+backward-compatibility defect: the observed Runtime/Token B304 reader
+`1abb3d62e359b93920360b664bbcc43975954ca1` rejects registry policy 3.2,
+which stable38 introduces. The strict reader-compatibility preflight remains
+Draft, and the current V22 source-successor run is still executing after an
+earlier provider GET returned HTTP 502. Qualify and observe a compatible reader
+before publishing policy 3.2 to shared consumers; do not bypass the reader
+guard or treat the stable38 cohort validation as fleet compatibility.
+
+The observed EF #70 head `e3b66fe0bfc07a037c5912f1670ca1e87f8dcdd7` had passing
+package conformance and ordinary CI, while its Docs Protocol gate rejected
+the producer invocation/eligibility tuple because it did not match one
+complete reviewed central contract. EF #75 was then Draft and stacked.
+LMU #24 retained its source-bound native 131/131 and packed 49/49 TEST results;
+its repository configuration result was `configured_not_qualified`.
+Those original observations remain historical. The former instruction to wait
+for Central reader compatibility is superseded for the ordinary EF Docs route:
+current delivery requires the accepted EF #70/#75 source, authentic resulting-main
+producer artifacts and fresh LMU consumer qualification, as recorded above.
