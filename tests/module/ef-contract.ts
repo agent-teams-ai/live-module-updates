@@ -13,6 +13,18 @@ export interface EfFixtureInput {
 
 export interface RegistryTools extends NodeArtifactTools { readonly registry: NativeExecutable }
 
+/** Private Linux Node binding of the existing consumer-owned fixture/format revision. */
+export const composedFormatContract = Object.freeze({ target: "node/linux/x64", scope: "lmu/composed-document",
+  contract: "fixture/format", revision: 1, loader: "lmu-composed-format-v1" });
+
+export interface SignedFormatInput {
+  readonly tools: NodeArtifactTools;
+  readonly initial: SignedArtifact;
+  readonly candidate: SignedArtifact;
+  readonly stagingRoot: string;
+  readonly packageCohort: string;
+}
+
 /** This export contract belongs to the document Host, not to EF or LMU. */
 export interface DocumentFormatter { readonly format: (text: string) => string }
 

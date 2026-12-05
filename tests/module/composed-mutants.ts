@@ -61,7 +61,7 @@ export const composedByteDefects = Object.freeze([
   Object.freeze({
     id: "plan-only-factory-reuse", target: "emitted-test-consumer",
     file: "out/<target>/generation-owner.js", browserPath: "/out/generation-owner.js",
-    edits: [{ marker: "const port = binding.provider.create();", replacement: "const port = bindings[0].provider.create();" }],
+    edits: [{ marker: "const port = create();", replacement: "const port = bindings[0].provider.create();" }],
     caseName: "same-plan-distinct-factories", oracle: "c.original-factory-binding", baselineCase: "construction-plain",
   }),
   Object.freeze({

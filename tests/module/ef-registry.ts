@@ -8,7 +8,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { promisify } from "node:util";
 import type { Sha256 } from "@extension-foundation/node-artifact";
 import { installedDocumentContract } from "../qualification/postgres-authority/artifact-generation.ts";
-import { artifactContract, type RegistryTools, type SignedArtifact } from "./ef-contract.ts";
+import { artifactContract, composedFormatContract, type RegistryTools, type SignedArtifact } from "./ef-contract.ts";
 
 export const runNative = promisify(execFile);
 export const sha256 = (value: Uint8Array | string): Sha256 => `sha256:${createHash("sha256").update(value).digest("hex")}`;
@@ -114,14 +114,14 @@ export async function createEfRegistry(directory: string, tools: RegistryTools) 
       const hex = digest.slice(7);
       return join(registry.storage, "docker/registry/v2/blobs/sha256", hex.slice(0, 2), hex, "data");
     };
-    const publish = async (name: string, source: string, asset?: string, contributions?: readonly unknown[]): Promise<SignedArtifact> => {
+    const push = async (name: string, source: string, expected: SignedArtifact["expected"],
+      asset?: string, contributions?: readonly unknown[]): Promise<SignedArtifact> => {
       assert.match(name, /^[a-z][a-z0-9-]*$/u);
       const candidate = join(directory, name);
       await mkdir(candidate);
       await writeFile(join(candidate, "entry.mjs"), source);
       if (asset !== undefined) { await writeFile(join(candidate, "note.txt"), asset); }
       if (contributions !== undefined) { await writeFile(join(candidate, "contributions.json"), JSON.stringify(contributions)); }
-      const expected = contributions === undefined ? artifactContract : installedDocumentContract;
       const annotations = { ...expected, revision: String(expected.revision),
         publisher: publisher.trustedPublisher.id, entry: "entry.mjs" };
       await runNative(tools.oras.path, ["push", ...flags, "--artifact-type", "application/vnd.extension-foundation.esm-bundle.v1",
@@ -141,6 +141,10 @@ export async function createEfRegistry(directory: string, tools: RegistryTools) 
       return { repository: registry.repository, digest, transport: "loopback-http", registryConfig: registry.registryConfig,
         signatureBytes: [...await readFile(bundle)], trustedPublisher: publisher.trustedPublisher, expected };
     };
+    const publish = (name: string, source: string, asset?: string, contributions?: readonly unknown[]): Promise<SignedArtifact> =>
+      push(name, source, contributions === undefined ? artifactContract : installedDocumentContract, asset, contributions);
+    const publishFormat = (name: string, compiledFactory: string): Promise<SignedArtifact> =>
+      push(name, compiledFactory, composedFormatContract);
     const publishDocument = (name: string, compiledAuthorSource: string, options: {
       readonly variant: "plain" | "marked"; readonly note: string; readonly contributions?: readonly unknown[];
     }): Promise<SignedArtifact> => {
@@ -163,7 +167,7 @@ export async function createEfRegistry(directory: string, tools: RegistryTools) 
       assert.ok(isRecord(entry) && typeof entry["digest"] === "string");
       return blobPath(entry["digest"]);
     };
-    return { publish, publishDocument, moduleBlob, close: registry.close };
+    return { publish, publishDocument, publishFormat, moduleBlob, close: registry.close };
   } catch (cause) {
     const failures = [cause];
     try { await registry.close(); } catch (cleanup) { failures.push(cleanup); }

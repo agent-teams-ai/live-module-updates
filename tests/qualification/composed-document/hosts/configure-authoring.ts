@@ -1,12 +1,8 @@
-import type { FormatPort } from "@fixture/portable-document";
 import type { CandidateDescription, CompatibilityResult, StartUpdateResult } from "live-module-updates";
 import type { HostImpact, HostImpactResult } from "./runtime-host.js";
+import { createConfiguredFormat, type ConfigureValue } from "./configured-format.js";
 
-export interface ConfigureValue {
-  readonly version: 1;
-  readonly titlePrefix: string;
-  readonly bodyPrefix: string;
-}
+export type { ConfigureValue } from "./configured-format.js";
 export interface ConfigureOrigin {
   readonly implementation: string;
   readonly contract: "fixture/format";
@@ -73,11 +69,6 @@ function parse(source: string): ConfigureValue | ConfigureRefusal {
     }
   }
   return config;
-}
-
-/** Known trusted code; illustrative preview and actual generation use these functions. */
-export function createConfiguredFormat(config: ConfigureValue): FormatPort {
-  return { title: revision => config.titlePrefix + String(revision), body: text => config.bodyPrefix + text };
 }
 
 /** Session-only author interaction; canonical authority and original operations remain elsewhere. */
