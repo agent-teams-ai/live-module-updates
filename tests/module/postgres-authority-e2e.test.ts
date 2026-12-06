@@ -5,7 +5,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { installedDocumentContract, type ArtifactReference } from "../qualification/postgres-authority/artifact-generation.ts";
 import { startPostgres, sql, type PostgresCluster } from "../qualification/postgres-authority/infrastructure.ts";
-import { runExternalAuthorCases, runInstalledCases, type InstalledCaseInputs } from "../qualification/postgres-authority/installed-lifecycle-cases.ts";
+import { installedCaseSupport, runInstalledCases, type InstalledCaseInputs } from "../qualification/postgres-authority/installed-lifecycle-cases.ts";
 import { cohortControls, cohortNames, runCohortCases } from "../qualification/postgres-authority/cohort-scenarios.ts";
 import { runManagementCases } from "../qualification/postgres-authority/management-cases.ts";
 import { runCampaign, type EvidenceRow } from "../qualification/postgres-authority/scenarios.ts";
@@ -220,13 +220,16 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
     rows = [...ordinaryRows, ...installedRows];
     const beforeExternal = rows;
     const externalInput = await installedInputs(fixture, registry, tools, true);
-    const externalRows = await runExternalAuthorCases(campaign, externalInput, async progress => {
-      context.diagnostic(progress.at(-1)?.name ?? "external signed author");
-      await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows: [...beforeExternal, ...progress] }, null, 2) + "\n");
-    });
-    assert.deepEqual(externalRows.map(row => [row.name, row.outcome]), [
-      ["external-signed-author-whole-journey", "passed"], ["external-signed-author-cold-negotiation", "passed"]]);
-    rows = [...beforeExternal, ...externalRows];
+    const authorStarted = performance.now();
+    const journey = await installedCaseSupport.fullJourney(campaign, externalInput, "external-author-journey", "external-author-sibling");
+    rows = [...beforeExternal, { name: "external-signed-author-whole-journey", outcome: "passed", evidence: { journey, machineMs: performance.now() - authorStarted } }];
+    await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows }, null, 2) + "\n");
+    context.diagnostic("external-signed-author-whole-journey");
+    const coldStarted = performance.now();
+    const cold = await installedCaseSupport.coldBoundaries(campaign, externalInput, "external-author-cold");
+    rows = [...rows, { name: "external-signed-author-cold-negotiation", outcome: "passed", evidence: { cold, machineMs: performance.now() - coldStarted } }];
+    await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows }, null, 2) + "\n");
+    context.diagnostic("external-signed-author-cold-negotiation");
     const installedHistory = rows;
     const capacityRows = await runCapacityCases(campaign, input, async progress => {
       context.diagnostic(progress.at(-1)?.name ?? "finite durable history campaign");

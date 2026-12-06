@@ -511,19 +511,5 @@ export async function runInstalledCases(campaign: Campaign, input: InstalledCase
   return rows;
 }
 
-/** One alternate author, the existing lifecycle and cold-negotiation oracles, no second Host. */
-export async function runExternalAuthorCases(campaign: Campaign, input: InstalledCaseInputs,
-  report: (rows: readonly EvidenceRow[]) => Promise<void>): Promise<readonly EvidenceRow[]> {
-  const rows: EvidenceRow[] = [];
-  const started = performance.now();
-  const journey = await fullJourney(campaign, input, "external-author-journey", "external-author-sibling");
-  rows.push({ name: "external-signed-author-whole-journey", outcome: "passed", evidence: { journey, machineMs: performance.now() - started } });
-  await report(rows);
-  const negotiating = performance.now();
-  const cold = await coldBoundaries(campaign, input, "external-author-cold");
-  rows.push({ name: "external-signed-author-cold-negotiation", outcome: "passed", evidence: { cold, machineMs: performance.now() - negotiating } });
-  await report(rows); return rows;
-}
-
 /** Shared installed TEST setup; each native profile keeps its own physical oracles. */
-export const installedCaseSupport = { seed, boot, inventory, request, management, formatted, signed, userBytes, selection };
+export const installedCaseSupport = { seed, boot, inventory, request, management, formatted, signed, userBytes, selection, fullJourney, coldBoundaries };
