@@ -5,16 +5,15 @@ import { isDeepStrictEqual } from "node:util";
 import { matchContributions } from "@extension-foundation/core";
 import { createScope } from "@get-modular/resources";
 import type { CohortLaunchContent } from "./cohort-content.ts";
+import { composeSignedDocument } from "./signed-document-composition.ts";
 
 type Launch = CohortLaunchContent;
 interface Document { readonly revision: number; readonly text: string }
 interface Factory { readonly createDocumentView: (port: { readonly read: () => Document }, note: string) => unknown }
-interface View { readonly render: () => unknown }
 interface Asset { descriptor: number | undefined; readonly device: number; readonly inode: number }
 const record = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 const isFactory = (value: unknown): value is Factory => record(value) && typeof value["createDocumentView"] === "function";
-const isView = (value: unknown): value is View => record(value) && typeof value["render"] === "function";
 const sha256 = (bytes: Uint8Array): string => "sha256:" + createHash("sha256").update(bytes).digest("hex");
 
 /** Compare captured bytes with separately trusted facts before the first evaluation or asset effect. */
@@ -57,7 +56,7 @@ export function openCohortGeneration(assetPath: string, accepting: () => boolean
   let asset: Asset | undefined;
   let noteDigest: string | undefined;
   let noteSize = 0;
-  let factory: Factory | undefined;
+  let composed: Awaited<ReturnType<typeof composeSignedDocument>> | undefined;
   let released = false;
   let evaluations = 0;
   function requireCurrent(): void {
@@ -88,22 +87,22 @@ export function openCohortGeneration(assetPath: string, accepting: () => boolean
       // cooperating child is not a hostile-code containment boundary.
       const loaded: unknown = await import("data:text/javascript;base64," + Buffer.from(content.entry).toString("base64"));
       assert.ok(isFactory(loaded), "cohort.document-factory"); requireCurrent(); return loaded;
-    }, cleanup: () => { factory = undefined; } });
-    requireCurrent(); factory = captured;
+    }, cleanup: () => { composed = undefined; } });
+    requireCurrent();
+    const built = await composeSignedDocument(captured, operation.expected.digest, scope.resources);
+    requireCurrent(); composed = built;
   }
   return {
     prepare: (operation: Launch): Promise<void> => { original ??= prepareOnce(operation); return original; },
     render: (document: Document): string => {
-      requireCurrent(); assert.ok(asset?.descriptor !== undefined && factory !== undefined);
+      requireCurrent(); assert.ok(asset?.descriptor !== undefined && composed !== undefined);
       const actual = fstatSync(asset.descriptor);
       assert.ok(actual.dev === asset.device && actual.ino === asset.inode && actual.size === noteSize, "cohort.asset-identity");
       const note = Buffer.alloc(noteSize); assert.equal(readSync(asset.descriptor, note, 0, note.length, 0), note.length);
       assert.equal(sha256(note), noteDigest, "cohort.asset-content");
-      const view = factory.createDocumentView({ read: () => structuredClone(document) }, note.toString("utf8"));
-      assert.ok(isView(view), "cohort.document-view");
-      const value: unknown = view.render(); assert.equal(typeof value, "string"); assert.ok(typeof value === "string"); return value;
+      return composed.render({ read: () => structuredClone(document) }, note.toString("utf8"));
     },
-    inspect: () => ({ assetPath, descriptor: asset?.descriptor, device: asset?.device, inode: asset?.inode, evaluations, released }),
+    inspect: () => ({ assetPath, descriptor: asset?.descriptor, device: asset?.device, inode: asset?.inode, evaluations, released, composition: composed?.binding }),
     close: () => scope.control.close(),
   };
 }

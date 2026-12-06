@@ -5,6 +5,7 @@ import { ArtifactCleanupError, createNodeArtifactVerifier, type ArtifactRequest,
   type Sha256, type VerifiedArtifactFacts, type VerifiedNodeArtifact } from "@extension-foundation/node-artifact";
 import { createScope } from "@get-modular/resources";
 import { createFiniteArtifactLoader } from "./artifact-loader.ts";
+import { composeSignedDocument } from "./signed-document-composition.ts";
 
 export interface ArtifactReference {
   readonly repository: string; readonly digest: Sha256; readonly transport: "https" | "loopback-http";
@@ -98,7 +99,7 @@ export function openArtifactGeneration(input: {
   let verification: Promise<ArtifactDescription> | undefined;
   let preparation: Promise<void> | undefined;
   let capture: Promise<CapturedArtifactContent> | undefined;
-  let factory: DocumentFactory | undefined;
+  let composed: Awaited<ReturnType<typeof composeSignedDocument>> | undefined;
   let port: DocumentReadPort | undefined;
   let asset: AssetOwner | undefined;
   let released = false;
@@ -151,8 +152,10 @@ export function openArtifactGeneration(input: {
     const evaluated = await scope.resources.setup({ name: "evaluated-factory",
       setup: () => environment.loader.evaluate(captured, { contract: installedDocumentContract.contract,
         revision: installedDocumentContract.revision, loader: installedDocumentContract.loader, validate: isFactory, authorize: current }),
-      cleanup: () => { factory = undefined; } });
-    requireCurrent(); factory = evaluated.value; port = document;
+      cleanup: () => { composed = undefined; port = undefined; } });
+    requireCurrent();
+    const built = await composeSignedDocument(evaluated.value, admitted.facts.digest, scope.resources);
+    requireCurrent(); composed = built; port = document;
   }
   return {
     verify,
@@ -169,7 +172,7 @@ export function openArtifactGeneration(input: {
       preparation = prepareOnce(document); return preparation;
     },
     invoke: (): string => {
-      if (closed || factory === undefined || port === undefined || asset?.descriptor === undefined || description === undefined) {
+      if (closed || composed === undefined || port === undefined || asset?.descriptor === undefined || description === undefined) {
         throw new Error("installed.generation-unavailable");
       }
       const actual = fstatSync(asset.descriptor);
@@ -177,14 +180,10 @@ export function openArtifactGeneration(input: {
       const bytes = Buffer.alloc(description.asset.size);
       if (readSync(asset.descriptor, bytes, 0, bytes.length, 0) !== bytes.length
         || "sha256:" + createHash("sha256").update(bytes).digest("hex") !== description.asset.digest) { throw new Error("installed.asset-content-changed"); }
-      const view = factory.createDocumentView(port, bytes.toString("utf8"));
-      if (!isRecord(view) || typeof view["render"] !== "function") { throw new Error("installed.invalid-document-view"); }
-      const result: unknown = view.render();
-      if (typeof result !== "string") { throw new Error("installed.invalid-document-result"); }
-      return result;
+      return composed.render(port, bytes.toString("utf8"));
     },
     close: () => { closed = true; return scope.control.close(); },
     inspect: () => ({ assetPath, descriptor: asset?.descriptor, acquired: asset !== undefined, released,
-      stagingDebt: recovery.debt?.stagingDirectory }),
+      stagingDebt: recovery.debt?.stagingDirectory, composition: composed?.binding }),
   };
 }

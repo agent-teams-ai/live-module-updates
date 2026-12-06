@@ -155,7 +155,10 @@ async function fullJourney(campaign: Campaign, input: InstalledCaseInputs): Prom
   const { owner } = await boot(campaign, setup); const sibling = await launch(campaign, "installed-sibling"); await sibling.ready();
   const parity = await ordinary(input, setup); await signed(owner, "A", input, "plain");
   const first = active(await inventory(owner)); const asset = await liveAsset(owner, first);
-  const held = owner.call("invoke", { text: "retained original document", hold: "held-A" }); await owner.event("invoke-held", { name: "held-A" });
+  const held = owner.call("invoke", { text: "retained original document", hold: "held-A" });
+  const heldEvent = await owner.event("invoke-held", { name: "held-A" });
+  const composedA = record(heldEvent["composition"]);
+  assert.equal(composedA["artifactDigest"], input.artifacts.plain.digest); assert.ok(string(composedA["planDigest"]));
   // Exercise the refused signed successor while A actually owns admitted work.
   const beforeRefusal = await inventory(owner); const beforeHead = await state(campaign.connection, setup.domain);
   const denied = await request(owner, "install/rejected-B", { action: "install", installation: selection(input.artifacts.revisionMismatch, "X") });
@@ -178,6 +181,9 @@ async function fullJourney(campaign: Campaign, input: InstalledCaseInputs): Prom
   await eventually("signed B is actually admitted after original publication readback", () => owner.call("invoke", { text: "B readback witness" }),
     value => record(value)["status"] === "returned" && record(value)["generationId"] === "B");
   await signed(owner, "B", input, "marked"); await liveAsset(owner, first); await useful(sibling, "A");
+  const composedB = record((await owner.event("installed-asset", { generation: "B" }))["composition"]);
+  assert.equal(composedB["artifactDigest"], input.artifacts.marked.digest);
+  assert.ok(string(composedB["planDigest"])); assert.notEqual(composedA["planDigest"], composedB["planDigest"]);
   const beforeDisable = await inventory(owner); assert.equal(active(beforeDisable)["sourceId"], "source/B");
   assert.equal(beforeDisable.acquisitions.find(item => item["acquisitionId"] === first["acquisitionId"])?.["disposition"], "retained");
   const edited: Document = { revision: 8, text: "  user edit while A is retained  \nтретья строка" };
@@ -211,7 +217,8 @@ async function fullJourney(campaign: Campaign, input: InstalledCaseInputs): Prom
   assert.deepEqual(await lookupManagement(removedBoot.owner, removal), removed);
   assert.equal(record(await removedBoot.owner.call("invoke", { text: "removed source" }))["status"], "refused");
   await removedBoot.owner.finish(); await useful(sibling, "A"); await sibling.finish(); await userBytes(setup, editedBytes);
-  return { parity: [parity, editedParity], heldAcquisition: first, nativeAsset: asset, rejectedSuccessor: rejected,
+  return { parity: [parity, editedParity], composition: { A: composedA, B: composedB },
+    heldAcquisition: first, nativeAsset: asset, rejectedSuccessor: rejected,
     rejectedAcquisition: refusedAsset, acceptedSuccessor: acceptedB.receipt, publication: completion, refusedRemoval: refusal,
     removal: removed, sourceTombstones: tombstones.installations, userBytesPreserved: true };
 }

@@ -134,11 +134,25 @@ async function overlapCapacityAndRenewal(campaign: Campaign, input: InstalledCas
 }
 
 async function hostCrashRecovery(campaign: Campaign, input: InstalledCaseInputs): Promise<unknown> {
-  const { setup } = await installed.seed(campaign, input, "cohort-host-crash"); const { owner } = await boot(campaign, setup);
+  const { setup } = await installed.seed(campaign, input, "cohort-host-crash", false); const { owner } = await boot(campaign, setup);
   const sibling = await launch(campaign, "cohort-crash-sibling"); await sibling.ready();
   await installed.signed(owner, "A", input, "plain"); const held = await heldA(owner);
+  const originalA = liveEntry(campaign, setup.domain, "A"); await actualLive(originalA);
+  const before = await state(campaign.connection, setup.domain);
+  const rejectedInstall = await installed.request(owner, "install/rejected-B",
+    { action: "install", installation: installed.selection(input.artifacts.revisionMismatch, "X") });
+  const rejection = await installed.management(owner, rejectedInstall, "rejected");
+  assert.equal(rejection["reason"], "installed.cold.unsupported-required-revision");
+  assert.deepEqual((await state(campaign.connection, setup.domain)).head, before.head);
+  assert.deepEqual(domainEntries(campaign, setup.domain).map(entry => entry.key), [originalA.key]);
+  await actualLive(originalA); await installed.signed(owner, "A", input, "plain");
+  const installB = await installed.request(owner, "install/B", { action: "install", installation: installed.selection(input.artifacts.marked, "B") });
+  const installedB = await installed.management(owner, installB);
   const started = await publishB(campaign, owner, setup.domain, input);
   const originals = [liveEntry(campaign, setup.domain, "A"), liveEntry(campaign, setup.domain, "B")];
+  const composedA = originalA.ready?.composition; const composedB = originals[1]?.ready?.composition;
+  assert.ok(composedA && composedB); assert.equal(composedA.artifactDigest, input.artifacts.plain.digest);
+  assert.equal(composedB.artifactDigest, input.artifacts.marked.digest); assert.notEqual(composedA.planDigest, composedB.planDigest);
   const canonical = await state(campaign.connection, setup.domain); const history = await originalIntent(campaign.connection, setup.domain, "publish/B");
   assert.ok(history); assert.notEqual(history["receipt"], null); await owner.kill(); await Promise.allSettled([held.original]);
   for (const original of originals) { await actualLive(original); }
@@ -177,8 +191,29 @@ async function hostCrashRecovery(campaign: Campaign, input: InstalledCaseInputs)
   await installed.signed(successor.owner, "B", input, "marked"); await noHostEvaluation(successor.owner, fresh); await useful(sibling, "A");
   assert.deepEqual(await successor.owner.call("lookup", { request: started["request"] }), { status: "known", receipt: history["receipt"] });
   assert.deepEqual(await originalIntent(campaign.connection, setup.domain, "publish/B"), history);
-  await successor.owner.finish(); await actualDisposed(campaign, fresh); await sibling.finish(); await installed.userBytes(setup);
+  assert.deepEqual(fresh.ready?.composition, composedB, "reconstruction must select the original verified GM composition");
+  assert.deepEqual(await successor.owner.call("management-lookup", { request: rejectedInstall }), { status: "known", receipt: rejection });
+  assert.deepEqual(await successor.owner.call("management-lookup", { request: installB }), { status: "known", receipt: installedB });
+  const disable = await installed.request(successor.owner, "disable", { action: "disable" });
+  const disabled = await installed.management(successor.owner, disable);
+  assert.equal(record(await successor.owner.call("invoke", { text: "disabled" }))["status"], "refused");
+  const heldRemove = await installed.request(successor.owner, "remove-held", { action: "remove", sourceIds: ["source/A", "source/B"] });
+  const refusedRemove = await installed.management(successor.owner, heldRemove, "rejected"); assert.equal(refusedRemove["reason"], "source-held");
+  await successor.owner.finish(); await actualDisposed(campaign, fresh);
+  const disabledBoot = await boot(campaign, setup); assert.equal(disabledBoot.initial.enabled, false);
+  assert.deepEqual(await installed.management(disabledBoot.owner, heldRemove, "rejected"), refusedRemove);
+  const remove = await installed.request(disabledBoot.owner, "remove", { action: "remove", sourceIds: ["source/A", "source/B"] });
+  const removed = await installed.management(disabledBoot.owner, remove);
+  await disabledBoot.owner.finish(); const removedBoot = await boot(campaign, setup);
+  assert.equal(removedBoot.initial.enabled, false); assert.equal(record(await removedBoot.owner.call("invoke", { text: "removed" }))["status"], "refused");
+  const tombstones = (await installed.inventory(removedBoot.owner)).installations;
+  assert.equal(tombstones.length, 2); assert.ok(tombstones.every(row => row["removed"] === true));
+  assert.deepEqual(await removedBoot.owner.call("management-lookup", { request: remove }), { status: "known", receipt: removed });
+  assert.deepEqual(await removedBoot.owner.call("lookup", { request: started["request"] }), { status: "known", receipt: history["receipt"] });
+  assert.ok(domainEntries(campaign, setup.domain).every(entry => !entry.charged && entry.disposition !== null && nativeDispositionComplete(entry.disposition)));
+  await removedBoot.owner.finish(); await useful(sibling, "A"); await sibling.finish(); await installed.userBytes(setup);
   return { killedServingPid: owner.native.pid, retainedOriginals: originals, refusedReplacementIncarnation: replacement.campaignId,
+    rejection, installedB, composition: { A: composedA, B: composedB }, disabled, refusedRemove, removed, tombstones,
     survivorCampaign: originalOwner.campaignId, fresh, canonicalHead: canonical.head, originalPublication: history["receipt"],
     exactPriorEpochCleanup: true, userBytesPreserved: true };
 }

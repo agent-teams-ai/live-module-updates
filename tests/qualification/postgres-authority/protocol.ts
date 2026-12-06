@@ -49,6 +49,7 @@ export interface CohortReadiness {
   readonly observed: { readonly pid: number; readonly lockDevice: number; readonly lockInode: number };
   readonly asset: { readonly path: string; readonly descriptor: number; readonly device: number; readonly inode: number };
   readonly evaluations: number;
+  readonly composition: { readonly artifactDigest: Sha256; readonly planDigest: string } | null;
 }
 export type CohortOperation =
   | { readonly action: "reserve"; readonly key: NativeAcquisitionKey; readonly selection: AcquisitionSelection }
