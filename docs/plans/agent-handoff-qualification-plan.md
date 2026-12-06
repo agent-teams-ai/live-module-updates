@@ -72,9 +72,11 @@ preparation and proposed product implementation.
 | Foundation / artifact | EF main remains accepted producer `d1a711d8772c2c7498c1710d7837552ef3fc0975` (#75). [EF #76](https://github.com/agent-teams-ai/extension-foundation/pull/76) remains an open proposal, not an admitted public SPI. | Continue using the already-qualified signed artifact path for the private TEST profile. Do not infer stable public SPI or add a second verifier/registry. |
 | LMU B/C/G and A.1 | LMU main `bf359e460e7b1c3ebf753b8e476389e8a36319b2` contains #24/#34/#36/#37/#38/#39. The original LMU operation, PostgreSQL management receipts, native generation custody and actual GM plan/artifact binding remain the owners. | H1 may reference the exact B receipt and generation; it must not duplicate those records or business permissions. #39 closes the agent-authored external reproduction only. The timed blind human author task remains open because the agent had prior example exposure. |
 
-**Current implementation decision:** H1a/H1b cannot be implemented in LMU alone
-until Runtime's provider/Host delivery and Orchestrator's Run/ResumeGate
-implementation are accepted and expose the exact owner ports. H2 additionally
+**Current implementation decision:** H1a is a Runtime-owner provider
+discriminator; LMU must not implement that provider. H1b/H1c need both the
+accepted Runtime provider/Host delivery and Orchestrator Run/ResumeGate
+implementation before an LMU integration can be admitted. No LMU-only H1
+state machine or scheduler is justified. H2 additionally
 requires an actual application-owned model-step/context-application path; the
 current Runtime interactive API and ADR-0119 design do not supply it. I requires
 the accepted native Keeper and Runtime execution adapter. J1/J2 remain
