@@ -92,7 +92,7 @@ technical turn does not complete product Work.
 
 ### Native execution prerequisite
 
-Owner source and repository state rechecked 2026-12-02.
+Historical native evidence retained; live owner status rechecked 2026-12-07 in §2 above.
 
 For the parent plan's selected I profile, the native owner is concrete:
 [custody-keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1).
