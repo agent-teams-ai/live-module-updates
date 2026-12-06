@@ -2854,8 +2854,8 @@ expected rejecting controls) includes these E2 witnesses:
 - `quiescent-renewal-preserves-canonical-head-and-history`: after two accepted
   attempts, a third refuses at capacity before preparation; the original
   in-flight request and ingress are joined; the successor opens at epoch 2
-  with the exact canonical C/head/2, all four durable intents/original receipts,
-  independent sibling progress and byte-identical user document.
+  with the exact canonical C/head/2, both original update receipts and all four
+durable intents, independent sibling progress and byte-identical user document.
 - `quiescent-renewal-joins-original-pending-publication`: an actual PostgreSQL
   advisory-lock wait holds the original publication while close drains; after
   that same original SQL operation settles and the old Node process exits
