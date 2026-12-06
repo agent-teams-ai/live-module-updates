@@ -132,10 +132,12 @@ function readiness(value: unknown): CohortReadiness {
   const asset = fields(row["asset"], ["path", "descriptor", "device", "inode"]);
   const pid = count(observed["pid"]); assert.ok(pid > 0);
   const composition = row["composition"] === null ? null : fields(row["composition"], ["artifactDigest", "planDigest"]);
+  const planDigest = composition === null ? null : string(composition["planDigest"]);
+  if (planDigest !== null) { assert.match(planDigest, /^gm-plan:v1:sha-256:[a-f0-9]{64}$/u); }
   return { observed: { pid, lockDevice: count(observed["lockDevice"]), lockInode: count(observed["lockInode"]) },
     asset: { path: bounded(asset["path"], 512), descriptor: count(asset["descriptor"]), device: count(asset["device"]), inode: count(asset["inode"]) },
-    evaluations: count(row["evaluations"], 1), composition: composition === null ? null : {
-      artifactDigest: digest(composition["artifactDigest"]), planDigest: bounded(composition["planDigest"], 128) } };
+    evaluations: count(row["evaluations"], 1), composition: composition === null || planDigest === null ? null : {
+      artifactDigest: digest(composition["artifactDigest"]), planDigest } };
 }
 function knownOutcome(row: Record<string, unknown>, key: CohortOperation["key"]): CohortOutcome {
   const binding = parseNativeBinding(row["binding"]); const status = row["status"];

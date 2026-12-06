@@ -1,4 +1,3 @@
-import assert from "node:assert/strict";
 import { assemblyFor, declareModule, defineContract, group, implement, input, type CapabilitiesOf } from "@get-modular/assembly";
 import { required } from "@get-modular/core";
 import type { Resources } from "@get-modular/resources";
@@ -6,6 +5,10 @@ import type { Sha256 } from "@extension-foundation/node-artifact";
 
 interface ReadPort { readonly read: () => { readonly revision: number; readonly text: string } }
 interface Factory { readonly createDocumentView: (port: ReadPort, note: string) => unknown }
+interface View { readonly render: () => unknown }
+function isView(value: unknown): value is View {
+  return typeof value === "object" && value !== null && !Array.isArray(value) && "render" in value && typeof value.render === "function";
+}
 const SignedFactory = defineContract<Factory>()({ id: "fixture/signed-document/factory", revision: 1 });
 interface Capabilities extends CapabilitiesOf<typeof SignedFactory> {}
 
@@ -16,9 +19,10 @@ const renderModule = implement<Capabilities>()(declareModule({
 }), async dependencies => ({
   instance: { render: (port: ReadPort, note: string): string => {
     const view = dependencies.factory.createDocumentView(port, note);
-    assert.ok(typeof view === "object" && view !== null && "render" in view && typeof view.render === "function",
-      "installed.invalid-document-view");
-    const result: unknown = view.render(); assert.ok(typeof result === "string", "installed.invalid-document-result"); return result;
+    if (!isView(view)) { throw new Error("installed.invalid-document-view"); }
+    const result: unknown = view.render();
+    if (typeof result !== "string") { throw new Error("installed.invalid-document-result"); }
+    return result;
   } },
   capabilities: {},
 }));
