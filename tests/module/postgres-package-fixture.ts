@@ -47,7 +47,7 @@ async function reproduceExternalAuthor(temporary: string, baselineConsumer: stri
   const sourceFile = join(root, "tests/module/fixtures/author/document-view.ts.txt");
   const started = performance.now();
   const author = await prepareDocumentAuthorPackage(workspace, sourceFile);
-  const packMs = performance.now() - started;
+  const authorSetupCompilePackMs = performance.now() - started;
   const consumer = join(workspace, "consumer"); await mkdir(consumer);
   const { name, version, path, sha256, integrity } = author.archive;
   await writeFile(join(consumer, "package.json"), JSON.stringify({ name: "external-document-consumer", private: true, type: "module",
@@ -72,6 +72,8 @@ async function reproduceExternalAuthor(temporary: string, baselineConsumer: stri
   const project = join(workspace, "document-author");
   for (const file of ["index.ts", "package.json", "tsconfig.json"]) { await cp(join(project, file), join(output, file)); }
   await cp(path, join(output, "author-document.tgz")); await cp(join(consumer, "package-lock.json"), join(output, "consumer-lock.json"));
+  const consumerOutput = join(output, "ordinary-consumer"); await mkdir(consumerOutput);
+  for (const file of ["package.json", "tsconfig.json", "ordinary-author-probe.ts"]) { await cp(join(consumer, file), join(consumerOutput, file)); }
   const generated = ["package.json", "tsconfig.json", "dist/index.js", "dist/index.d.ts"];
   const authored = await readFile(join(project, "index.ts"), "utf8");
   const identity = { sourceSha256: author.sourceSha256, implementationSha256: author.implementationSha256 };
@@ -82,9 +84,13 @@ async function reproduceExternalAuthor(temporary: string, baselineConsumer: stri
     generatedAuthorFiles: generated, separateTestProbe: "ordinary-author-probe.ts", authorRuntimeDependencies: [],
     identity, archive, sourcePath: "tests/module/fixtures/author/document-view.ts.txt", source: process.env["QUALIFICATION_SOURCE_SHA"] ?? "local-unpublished",
     tools: { node: process.version, compiler: compilerVersion(), npm: run("npm", ["--version"], consumer).trim() },
-    commands: ["tsc -p tsconfig.json --listFiles (author workspace)", "npm pack --ignore-scripts --json --pack-destination <workspace>",
-      "npm install --offline --ignore-scripts --no-audit --no-fund (separate consumer)", "tsc -p tsconfig.json --listFiles (consumer)"],
-    machineMs: { pack: packMs, install: installMs, compileConsumer: compileMs }, consumerLockSha256: digest(lock) }, null, 2) + "\n");
+    commands: [
+      { cwd: project, executable: compiler, args: ["-p", "tsconfig.json", "--listFiles"] },
+      { cwd: project, executable: "npm", args: ["pack", "--ignore-scripts", "--json", "--pack-destination", workspace] },
+      { cwd: consumer, executable: "npm", args: ["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund"] },
+      { cwd: consumer, executable: compiler, args: ["-p", "tsconfig.json", "--listFiles"] }],
+    machineMs: { authorSetupCompilePack: authorSetupCompilePackMs, install: installMs, compileConsumer: compileMs },
+    consumerLockSha256: digest(lock) }, null, 2) + "\n");
   return { consumer, source: author.source, identity, archive };
 }
 
@@ -184,6 +190,8 @@ export async function preparePostgresFixture() {
       efProducerInputsSha256: digest(ef.bytes), author: { sourceSha256: author.sourceSha256, implementationSha256: author.implementationSha256 } };
     await writeFile(join(destination, "identities.json"), JSON.stringify(identities, null, 2) + "\n");
     const externalAuthor = await reproduceExternalAuthor(temporary, consumer, destination);
+    assert.notEqual(externalAuthor.identity.sourceSha256, author.sourceSha256, "external source must not be a copy of the maintained author");
+    assert.notEqual(externalAuthor.identity.implementationSha256, author.implementationSha256, "external source must produce its own implementation");
     return { externalAuthor, temporary, consumer, script: join(consumer, "out/host.js"), destination, identities, authorSource: author.source,
       dispose: () => rm(temporary, { recursive: true, force: true }) };
   } catch (cause) { await rm(temporary, { recursive: true, force: true }); throw cause; }

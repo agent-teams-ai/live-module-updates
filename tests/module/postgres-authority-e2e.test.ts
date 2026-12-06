@@ -51,7 +51,7 @@ function reference(artifact: SignedArtifact): ArtifactReference {
 async function installedInputs(fixture: Fixture, registry: NativeRegistry, tools: RegistryTools, external = false): Promise<InstalledCaseInputs> {
   const prefix = external ? "external-author-" : "installed-";
   const author = external ? fixture.externalAuthor : { source: fixture.authorSource, consumer: fixture.consumer, identity: fixture.identities.author };
-  const archives = external ? { ...fixture.identities.archives, "@fixture/author-document": fixture.externalAuthor.archive } : fixture.identities.archives;
+  const ordinaryArchives = external ? { "@fixture/author-document": fixture.externalAuthor.archive } : fixture.identities.archives;
   const notes = { plain: "Plain author note — α🌿", marked: "Marked author note — β🌿" };
   const required = { id: "document.view", contract: installedDocumentContract.contract, revision: 1, required: true,
     payload: { capability: "read-document", asset: "note.txt" } };
@@ -82,7 +82,8 @@ async function installedInputs(fixture: Fixture, registry: NativeRegistry, tools
       publisherId: canonical.publisherId, publisherKeyDigest: canonical.publisherKeyDigest };
   }
   await writeFile(join(fixture.destination, external ? "external-author/installed-fixtures.json" : "installed-fixtures.json"), JSON.stringify({ author: author.identity,
-    archives, tools: nativeReleases, artifacts: identities }, null, 2) + "\n");
+    archives: fixture.identities.archives, ...(external ? { ordinaryConsumerArchives: ordinaryArchives } : {}),
+    tools: nativeReleases, artifacts: identities }, null, 2) + "\n");
   assert.ok(plain.registryConfig !== undefined);
   return { config: { tools: { oras: tools.oras, cosign: tools.cosign }, trustedPublisher: plain.trustedPublisher, registryConfig: plain.registryConfig },
     artifacts, notes, consumer: author.consumer, authorSource: source };
