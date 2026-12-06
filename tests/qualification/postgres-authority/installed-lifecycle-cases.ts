@@ -150,9 +150,9 @@ async function committed(owner: HostClient, attempt = "publish/B") {
   assert.equal(publication["status"], "committed"); return record(publication["receipt"]);
 }
 
-async function fullJourney(campaign: Campaign, input: InstalledCaseInputs): Promise<unknown> {
-  const prepared = await seed(campaign, input, "installed-journey", false); const { setup } = prepared;
-  const { owner } = await boot(campaign, setup); const sibling = await launch(campaign, "installed-sibling"); await sibling.ready();
+async function fullJourney(campaign: Campaign, input: InstalledCaseInputs, domain = "installed-journey", siblingDomain = "installed-sibling"): Promise<unknown> {
+  const prepared = await seed(campaign, input, domain, false); const { setup } = prepared;
+  const { owner } = await boot(campaign, setup); const sibling = await launch(campaign, siblingDomain); await sibling.ready();
   const parity = await ordinary(input, setup); await signed(owner, "A", input, "plain");
   const first = active(await inventory(owner)); const asset = await liveAsset(owner, first);
   const held = owner.call("invoke", { text: "retained original document", hold: "held-A" });
@@ -512,4 +512,4 @@ export async function runInstalledCases(campaign: Campaign, input: InstalledCase
 }
 
 /** Shared installed TEST setup; each native profile keeps its own physical oracles. */
-export const installedCaseSupport = { seed, boot, inventory, request, management, formatted, signed, userBytes, selection };
+export const installedCaseSupport = { seed, boot, inventory, request, management, formatted, signed, userBytes, selection, fullJourney, coldBoundaries };

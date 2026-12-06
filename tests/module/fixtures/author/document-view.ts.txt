@@ -1,0 +1,17 @@
+interface DocumentPort {
+  readonly read: () => { readonly revision: number; readonly text: string };
+}
+interface DocumentView { readonly render: () => string }
+function view(port: DocumentPort, note: string, marked: boolean): DocumentView {
+  return { render() {
+    const { revision, text } = port.read();
+    const title = marked ? `[Document r${revision}]` : `Document r${revision}`;
+    return [note, title, marked ? "> " + text : text].join("\n");
+  } };
+}
+export function createPlainDocumentView(port: DocumentPort, note: string): DocumentView {
+  return view(port, note, false);
+}
+export function createMarkedDocumentView(port: DocumentPort, note: string): DocumentView {
+  return view(port, note, true);
+}

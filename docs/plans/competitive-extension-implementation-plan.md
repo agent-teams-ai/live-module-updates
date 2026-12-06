@@ -2424,6 +2424,21 @@ active-head store. Read #38's exact-head and resulting-main evidence before
 claiming that stronger joined profile. External author usability, production
 Host integration and real provider/isolated-executor adoption remain separate.
 
+LMU ownership recheck on December 6: H1.0, the cooperative stream and the selected
+trusted recyclable-process paths are separate delivered TEST profiles. The
+remaining provider/Run join is conditional on the accepted Runtime owner
+([#239](https://github.com/agent-teams-ai/agent-runtime/pull/239), still open,
+with its original H1a preparation retained) and the actual Orchestrator receiver
+and Run/ResumeGate. Its latest [main `3c33e07b`](https://github.com/agent-teams-ai/agent-teams-orchestrator/commit/3c33e07bae733236aa2f2e14836bebffd5fd78bb)
+does not by itself supply that join. The selected I lane still needs the
+accepted [custody-keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1)
+native owner (open draft) and Runtime execution port. EF's public-contract
+[#76](https://github.com/agent-teams-ai/extension-foundation/pull/76)
+is a separate open proposal, not an admitted public SPI. Do not create
+replacement owners inside LMU. J's qualified native management/fixed-content
+profile does not establish arbitrary UI or product admission. Continue
+the independent A.1 author reproduction below.
+
 The shared procfs/H1.0 **#28**, author **#26** and bounded UI **#27** increments
 are in main with their original actual-main native/packed qualification
 recorded above.
@@ -2567,6 +2582,12 @@ usability. Continue in this order:
   inputs, useful outcomes, author-created files vs generated/fixture files and
   failed first attempts. A hands-on timed author task needs an actual author;
   machine execution time does not substitute for it.
+- The [external author reproduction continuation](https://github.com/agent-teams-ai/live-module-updates/pull/39)
+  reuses the selected signed author pack/publisher and the exact existing
+  lifecycle/cold-negotiation oracles with a separate authored input and
+  independently staged ordinary consumer. Read its actual native proof and
+  machine measurements before claiming that reproduction. This author agent
+  had prior example exposure; the timed independent human task remains open.
 - Only if a measured repeated packaging/diagnostic problem remains, add one
   thin command over the existing native producer route in EF's owner. Delete
   it if it offers no material simplification. No template DSL, generic SDK,

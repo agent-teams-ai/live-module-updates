@@ -231,6 +231,19 @@ management/publication receipts distinguish verification, activation and
 useful serving. A complete passing report is required; a fixture reproduction
 is not a timed external human author trial or a public plugin SPI.
 
+The same campaign also reproduces the existing author task from a separate
+[agent-authored source input](../../module/fixtures/author/document-view.ts.txt).
+It uses only the read port, with an alternative implementation of the same
+plain/marked formatting contract. The existing packer stages it outside the
+reference checkout, installs its ordinary package into an independent consumer,
+and publishes its exact compiled bytes through the existing signed publisher.
+The same lifecycle and cold-negotiation oracles run without a second Host.
+The `postgres-authority/external-author/` evidence retains the authored file,
+generated manifest/config, archive, consumer lock, actual machine timings and
+signed identities; two separately named result rows retain useful A/B output,
+required/optional/refusal behavior and original removal/restart. The author
+agent had prior example exposure; human hands-on usability remains unmeasured.
+
 ## Add or select a Format provider
 
 [consumer/author-format.ts](consumer/author-format.ts) is provider C, authored

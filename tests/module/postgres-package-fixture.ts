@@ -39,6 +39,61 @@ async function checkPostgresSource() {
   return { inputs, report, configSha256: digest(await readFile(join(root, ".oxlintrc.json"))) };
 }
 
+/** Reproduce the same author task outside the maintained reference checkout.
+ * Only the author file is authored; the existing packer and ordinary probe remain TEST tooling.
+ */
+async function reproduceExternalAuthor(temporary: string, baselineConsumer: string, destination: string) {
+  const workspace = join(temporary, "external-author"); await mkdir(workspace);
+  const sourceFile = join(root, "tests/module/fixtures/author/document-view.ts.txt");
+  const started = performance.now();
+  const author = await prepareDocumentAuthorPackage(workspace, sourceFile);
+  const authorSetupCompilePackMs = performance.now() - started;
+  const consumer = join(workspace, "consumer"); await mkdir(consumer);
+  const { name, version, path, sha256, integrity } = author.archive;
+  await writeFile(join(consumer, "package.json"), JSON.stringify({ name: "external-document-consumer", private: true, type: "module",
+    dependencies: { [name]: "file:" + path } }));
+  const installing = performance.now();
+  run("npm", ["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund"], consumer);
+  const installMs = performance.now() - installing;
+  const lock = await readFile(join(consumer, "package-lock.json"));
+  const packages = object(object(JSON.parse(lock.toString("utf8")))["packages"]);
+  assert.deepEqual(Object.keys(packages).toSorted(), ["", "node_modules/" + name].toSorted());
+  assert.equal(object(packages["node_modules/" + name])["integrity"], integrity);
+  assert.equal(digest(await readFile(join(consumer, "node_modules", name, "dist/index.js"))), author.implementationSha256);
+  await cp(join(baselineConsumer, "ordinary-author-probe.ts"), join(consumer, "ordinary-author-probe.ts"));
+  await cp(join(baselineConsumer, "tsconfig.json"), join(consumer, "tsconfig.json"));
+  const compiling = performance.now();
+  const inputs = run(compiler, ["-p", "tsconfig.json", "--listFiles"], consumer).trim().split(/\r?\n/u);
+  const compileMs = performance.now() - compiling;
+  assert.ok(inputs.includes(join(consumer, "node_modules", name, "dist/index.d.ts")));
+  assert.ok(inputs.every(input => /\.d\.[cm]?ts$/u.test(input) || input === join(consumer, "ordinary-author-probe.ts")),
+    "external author probe must import only its installed public root");
+  const output = join(destination, "external-author"); await mkdir(output);
+  const project = join(workspace, "document-author");
+  for (const file of ["index.ts", "package.json", "tsconfig.json"]) { await cp(join(project, file), join(output, file)); }
+  await cp(path, join(output, "author-document.tgz")); await cp(join(consumer, "package-lock.json"), join(output, "consumer-lock.json"));
+  const consumerOutput = join(output, "ordinary-consumer"); await mkdir(consumerOutput);
+  for (const file of ["package.json", "tsconfig.json", "ordinary-author-probe.ts"]) { await cp(join(consumer, file), join(consumerOutput, file)); }
+  const generated = ["package.json", "tsconfig.json", "dist/index.js", "dist/index.d.ts"];
+  const authored = await readFile(join(project, "index.ts"), "utf8");
+  const identity = { sourceSha256: author.sourceSha256, implementationSha256: author.implementationSha256 };
+  const archive = { version, sha256, integrity };
+  await writeFile(join(output, "author-reproduction.json"), JSON.stringify({ kind: "agent-authored-reproduction-of-existing-document-contract",
+    priorExampleExposure: true, humanTrial: false, handsOnTimeMeasured: false,
+    authoredFiles: ["index.ts"], authoredNonblankLines: authored.split(/\r?\n/u).filter(line => line.trim().length > 0).length,
+    generatedAuthorFiles: generated, separateTestProbe: "ordinary-author-probe.ts", authorRuntimeDependencies: [],
+    identity, archive, sourcePath: "tests/module/fixtures/author/document-view.ts.txt", source: process.env["QUALIFICATION_SOURCE_SHA"] ?? "local-unpublished",
+    tools: { node: process.version, compiler: compilerVersion(), npm: run("npm", ["--version"], consumer).trim() },
+    commands: [
+      { cwd: project, executable: compiler, args: ["-p", "tsconfig.json", "--listFiles"] },
+      { cwd: project, executable: "npm", args: ["pack", "--ignore-scripts", "--json", "--pack-destination", workspace] },
+      { cwd: consumer, executable: "npm", args: ["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund"] },
+      { cwd: consumer, executable: compiler, args: ["-p", "tsconfig.json", "--listFiles"] }],
+    machineMs: { authorSetupCompilePack: authorSetupCompilePackMs, install: installMs, compileConsumer: compileMs },
+    consumerLockSha256: digest(lock) }, null, 2) + "\n");
+  return { consumer, source: author.source, identity, archive };
+}
+
 /** Exact retained TEST artifact, public exports, strict emitted consumer. */
 export async function preparePostgresFixture() {
   const quality = await checkPostgresSource();
@@ -134,7 +189,10 @@ export async function preparePostgresFixture() {
       archives: Object.fromEntries(inputs.map(input => [input.name, { version: input.version, sha256: input.sha256, integrity: input.integrity }])),
       efProducerInputsSha256: digest(ef.bytes), author: { sourceSha256: author.sourceSha256, implementationSha256: author.implementationSha256 } };
     await writeFile(join(destination, "identities.json"), JSON.stringify(identities, null, 2) + "\n");
-    return { temporary, consumer, script: join(consumer, "out/host.js"), destination, identities, authorSource: author.source,
+    const externalAuthor = await reproduceExternalAuthor(temporary, consumer, destination);
+    assert.notEqual(externalAuthor.identity.sourceSha256, author.sourceSha256, "external source must not be a copy of the maintained author");
+    assert.notEqual(externalAuthor.identity.implementationSha256, author.implementationSha256, "external source must produce its own implementation");
+    return { externalAuthor, temporary, consumer, script: join(consumer, "out/host.js"), destination, identities, authorSource: author.source,
       dispose: () => rm(temporary, { recursive: true, force: true }) };
   } catch (cause) { await rm(temporary, { recursive: true, force: true }); throw cause; }
 }
