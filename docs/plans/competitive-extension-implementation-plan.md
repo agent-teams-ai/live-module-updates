@@ -2424,20 +2424,27 @@ active-head store. Read #38's exact-head and resulting-main evidence before
 claiming that stronger joined profile. External author usability, production
 Host integration and real provider/isolated-executor adoption remain separate.
 
-LMU ownership recheck on December 6: H1.0, the cooperative stream and the selected
+LMU ownership recheck on December 7: H1.0, the cooperative stream and the selected
 trusted recyclable-process paths are separate delivered TEST profiles. The
-remaining provider/Run join is conditional on the accepted Runtime owner
-([#239](https://github.com/agent-teams-ai/agent-runtime/pull/239), still open,
-with its original H1a preparation retained) and the actual Orchestrator receiver
-and Run/ResumeGate. Its latest [main `3c33e07b`](https://github.com/agent-teams-ai/agent-teams-orchestrator/commit/3c33e07bae733236aa2f2e14836bebffd5fd78bb)
-does not by itself supply that join. The selected I lane still needs the
-accepted [custody-keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1)
-native owner (open draft) and Runtime execution port. EF's public-contract
-[#76](https://github.com/agent-teams-ai/extension-foundation/pull/76)
-is a separate open proposal, not an admitted public SPI. Do not create
-replacement owners inside LMU. J's qualified native management/fixed-content
-profile does not establish arbitrary UI or product admission. Continue
-the independent A.1 author reproduction below.
+[current source/owner inventory](agent-handoff-qualification-plan.md#live-source-checkpoint--2026-12-07)
+binds the latest external main revisions and accepted boundaries. Runtime main
+`f094a6fa` contains the interactive Host contract, but its provider/Host
+qualification remains synthetic; [Runtime #239](https://github.com/agent-teams-ai/agent-runtime/pull/239)
+is still open at its old PR head, and its `c8aa8e13` preparation is not an
+accepted merge. Orchestrator main `a151c6c` admits only `team-activation`;
+[ADR-0119](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/a151c6c879777f2740d9f502328620c4a7d218b3/docs/decisions/0119-manual-after-turn-portable-continuation-design.md)
+accepts a manual after-turn design, but implementation admission and role
+evidence remain pending. The selected I lane still needs the accepted
+[custody-keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1)
+native owner (open Draft) and Runtime execution port. EF's public-contract
+[#76](https://github.com/agent-teams-ai/extension-foundation/pull/76) remains
+an open proposal, not an admitted public SPI. Therefore do not implement a
+second provider, Run engine, scheduler, native keeper, permission store or
+product lifecycle in LMU. H1/H2/I and conditional J joins continue only when
+their actual owners supply the selected ports and product profile. #39 closes
+the agent-authored A.1 reproduction; the independent human author task remains
+open. Continue only independent LMU-owned evidence and the existing
+A.1 author reproduction below.
 
 The shared procfs/H1.0 **#28**, author **#26** and bounded UI **#27** increments
 are in main with their original actual-main native/packed qualification
@@ -2582,12 +2589,21 @@ usability. Continue in this order:
   inputs, useful outcomes, author-created files vs generated/fixture files and
   failed first attempts. A hands-on timed author task needs an actual author;
   machine execution time does not substitute for it.
-- The [external author reproduction continuation](https://github.com/agent-teams-ai/live-module-updates/pull/39)
-  reuses the selected signed author pack/publisher and the exact existing
-  lifecycle/cold-negotiation oracles with a separate authored input and
-  independently staged ordinary consumer. Read its actual native proof and
-  machine measurements before claiming that reproduction. This author agent
-  had prior example exposure; the timed independent human task remains open.
+- The external author reproduction was delivered in [#39](https://github.com/agent-teams-ai/live-module-updates/pull/39),
+  merged to main as `bf359e460e7b1c3ebf753b8e476389e8a36319b2` from reviewed
+  head `4a43c06a111d89c230e92ca36140aefcb069fd0a`. It uses a separate
+  17-nonblank-line authored source, a separately packed/installed ordinary
+  consumer and the same exact compiled bytes as the signed artifact prefix.
+  The authored package has no runtime dependencies. The ordinary probe actually
+  executes the installed package; the signed Host runs the same A/B, refusal,
+  disable/remove and restart oracles. The exact source/implementation hashes,
+  archive SRI, Node 24.22.3, TypeScript 7.0.2, npm 11.19.1 and machine timings
+  are retained in the native evidence artifact.
+  - PR-head [native 47705438749](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47705438749) 132/132 and [packed 47705438769](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47705438769) 49/49; [admission 47705438956](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47705438956) succeeded as configured-only.
+  - Resulting-main [native 47712691858](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47712691858) 132/132 and [packed 47712691876](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47712691876) 49/49; [admission 47712692273](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47712692273) succeeded as configured-only. Native report is complete (8 authority laws, 50 positive rows, 10 rejecting controls). [Native artifact 16014158439](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47712691858/artifacts/16014158439) SHA-256 `3e60853db54afb359f2f652a2ac568e62cd11c0ca753ec1c5f3b18ad47d4d3e9`; [packed artifact 16014341238](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47712691876/artifacts/16014341238) SHA-256 `cb6c2630ef90673c8976b17492c6b5f93644b28d96ad8748a8e284835ac02161`. Both downloaded, digest-matched and ZIP-CRC verified. Admission remains `configured_not_qualified`, not product admission.
+  This closes the machine/agent reproduction only. The agent had prior example
+  exposure; a blind timed human author task remains open and is not inferred
+  from machine timings. No public SPI, npm release or product adoption is claimed.
 - Only if a measured repeated packaging/diagnostic problem remains, add one
   thin command over the existing native producer route in EF's owner. Delete
   it if it offers no material simplification. No template DSL, generic SDK,
@@ -2819,6 +2835,52 @@ a public LMU stream API, production Host adoption, EF admission or a product
 plugin lifecycle. Keep the existing finite Promise API and its ownership
 contract unchanged until a separate accepted product requirement demonstrates
 that a public stream surface is necessary.
+
+### E2 scoped same-head renewal — 2026-12-07
+
+The selected E.2 protocol in [ADR-0005](../decisions/0005-postgresql-authority-reference.md#quiescent-same-head-renewal)
+is exercised by the existing private PostgreSQL Host campaign, not by a new
+public LMU API or a second coordinator. The exact test path is
+`tests/qualification/postgres-authority/renewal-scenarios.ts`, included by
+`tests/qualification/postgres-authority/scenarios.ts::runCampaign` and invoked
+from `tests/module/postgres-authority-e2e.test.ts`.
+
+The resulting-main [Native library run 47712691858](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47712691858)
+on `bf359e460e7b1c3ebf753b8e476389e8a36319b2` passed **132/132** with zero
+failures, cancellations, skips or TODOs. Its complete PostgreSQL report
+(`complete=true`, eight public authority laws, 50 positive rows and ten
+expected rejecting controls) includes these E2 witnesses:
+
+- `quiescent-renewal-preserves-canonical-head-and-history`: after two accepted
+  attempts, a third refuses at capacity before preparation; the original
+  in-flight request and ingress are joined; the successor opens at epoch 2
+  with the exact canonical C/head/2, both original update receipts and all four
+durable intents, independent sibling progress and byte-identical user document.
+- `quiescent-renewal-joins-original-pending-publication`: an actual PostgreSQL
+  advisory-lock wait holds the original publication while close drains; after
+  that same original SQL operation settles and the old Node process exits
+  normally, the successor reconstructs B/head/1 and reads the original receipt.
+- `incomplete-close-retains-ingress-until-bounded-recovery`: incomplete native
+  close retains the original ingress; finalizing seals new recovery admission
+  before the final joins, then the successor acquires the original path only
+  after current ownership is released.
+- `foreign-exclusive-endpoint-is-preserved-on-bind-failure` and
+  `disabled-restart-preserves-user-data-without-ingress` prove foreign socket
+  preservation and disabled restart without resurrecting ingress.
+- `premature-exclusive-ingress-release-rejected` is the real early-release
+  defect control; the original work is still held when the exclusive-endpoint
+  oracle rejects it.
+
+The original [native evidence artifact 16014158439](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47712691858/artifacts/16014158439)
+was downloaded and SHA-256 verified as
+`3e60853db54afb359f2f652a2ac568e62cd11c0ca753ec1c5f3b18ad47d4d3e9`.
+This closes the selected **quiescent whole-domain same-head renewal TEST
+profile** only. It does not qualify continuous admission during renewal,
+stale-socket recovery after a crashed process, exclusive-resource A→B transfer,
+unbounded history, production Host adoption or product lifecycle. Preserve the
+existing close/receipt/owner boundaries; do not add a force-kill fallback,
+second coordinator or another active-head store.
+
 
 ### Central producer compatibility checkpoint — 2026-12-04
 

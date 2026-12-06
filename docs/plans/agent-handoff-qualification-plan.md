@@ -1,6 +1,6 @@
 # Agent-initiated replacement and provider continuation — qualification plan
 
-Status: bounded H1/H2 implementation follow-through; owner inventory refreshed 2026-12-02.
+Status: bounded H1/H2 implementation follow-through; owner inventory refreshed 2026-12-07.
 Parent: [competitive extension implementation plan](competitive-extension-implementation-plan.md),
 sections 7, 8 and 13.3–13.4 (the section 13 successor is in
 [LMU #26](https://github.com/agent-teams-ai/live-module-updates/pull/26)).
@@ -55,6 +55,35 @@ provider joining, native settlement and deployment still need their own evidence
 | Product installation and effect receiver | [Orchestrator #111's OD-043 handoff](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/853c4820af50fd5a1e4b12713abf6def8c9d5d1d/docs/open-decisions/OD-043-extension-lifecycle-catalog-and-hot-update.md#first-orchestrator-adoption-journey), O3/O4 | The read-only Agent Context summary is reserved, not an admitted contribution port. Host installation/head/attempt storage and its actual Access Control binding remain substantive owner work. LMU's signed PostgreSQL reference supplies qualification evidence, not those product primitives; do not count a missing store inside an adapter estimate. |
 | Update publication and custody | LMU [public operation usage](../architecture/cooperative-operation-usage.md), [ADR-0005](../decisions/0005-postgresql-authority-reference.md), signed reference #21–23, G candidate [#24](https://github.com/agent-teams-ai/live-module-updates/pull/24) | Original update receipt, affected generation and cleanup; accepted EF #70 then #75 and reconciled #24 are the G delivery chain. H1.0 need not wait for G. |
 
+### Live source checkpoint — 2026-12-07
+
+The December 2 table above is retained as historical evidence. The following
+current-main reads supersede its repository pointers, not its original test
+results. They deliberately separate accepted source contracts from open
+preparation and proposed product implementation.
+
+| Owner | Current source and accepted fact | Missing join / LMU decision |
+| --- | --- | --- |
+| Runtime ordinary provider | [Main `f094a6f`](https://github.com/agent-teams-ai/agent-runtime/tree/f094a6fa1632fadc20c0ce421f6977d449968915) contains the accepted [ordinary-session runtime](https://github.com/agent-teams-ai/agent-runtime/blob/f094a6fa1632fadc20c0ce421f6977d449968915/packages/apps/embedded-runtime/src/features/ordinary-session-runtime/README.md) and [ADR-0090](https://github.com/agent-teams-ai/agent-runtime/blob/f094a6fa1632fadc20c0ce421f6977d449968915/docs/decisions/0090-ordinary-user-session-codex-execution-profile.md). The selected Codex profile admits one launch, one new thread and one `turn/start` per durable attempt; it explicitly does not resume or automatically retry. | This is not evidence of same-session successor turns or H1 terminal handoff. Do not relabel the ordinary Codex profile or implement a second provider session in LMU. |
+| Runtime interactive Host | The same main contains the accepted [interactive-session-runtime](https://github.com/agent-teams-ai/agent-runtime/tree/f094a6fa1632fadc20c0ce421f6977d449968915/packages/apps/embedded-runtime/src/features/interactive-session-runtime), its [Host contract](https://github.com/agent-teams-ai/agent-runtime/blob/f094a6fa1632fadc20c0ce421f6977d449968915/packages/apps/embedded-runtime/src/features/interactive-session-runtime/contracts/interactive-session-host.ts), and [generation fence](https://github.com/agent-teams-ai/agent-runtime/blob/f094a6fa1632fadc20c0ce421f6977d449968915/packages/apps/embedded-runtime/src/features/interactive-session-runtime/adapters/outbound/provider-generation-fence.ts). The API shape includes open/read/submit/reply/interrupt/close/restore and Host dispatch/output/recovery/checkpoint operations. Its README explicitly limits evidence to synthetic qualification, not real provider authentication or hostile containment. | The contract shape is not an accepted live provider implementation or product receiver. Reuse only the actual owner-published interface after its provider, Host and native gates pass. |
+| Runtime provider delivery | [Runtime #239](https://github.com/agent-teams-ai/agent-runtime/pull/239) remains open at head `7805dbf49d298f21bbb489faa99fe79a1116c17a` (base `8d89b28f07426846b3ded7c6bd933363d9dc468c`). The separately published [H1a preparation `c8aa8e13`](https://github.com/agent-teams-ai/agent-runtime/commit/c8aa8e135c630f5f21cdfbf2269a6777e60745eb) is not the PR head or an accepted merge. Its synthetic SDK/Host barriers are useful owner evidence; tooling adoption and full owner gates remain pending. | Do not build another Claude/Codex driver, treat the preparation branch as accepted, or claim a real authenticated provider. H1a must use the Runtime owner's final accepted provider and actual terminal/dispatch/stop/cleanup receipts. |
+| Orchestrator Run | [Main `a151c6c`](https://github.com/agent-teams-ai/agent-teams-orchestrator/tree/a151c6c879777f2740d9f502328620c4a7d218b3) keeps the accepted Run Orchestration implementation scope to `team-activation`; its [context README](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/a151c6c879777f2740d9f502328620c4a7d218b3/docs/domain/contexts/run-orchestration/README.md) excludes actual WorkExecution dispatch, Runtime process custody and provider policy. [ADR-0119](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/a151c6c879777f2740d9f502328620c4a7d218b3/docs/decisions/0119-manual-after-turn-portable-continuation-design.md) accepts a manual after-turn design with a fresh technical target, but says implementation admission and role evidence remain pending. Its [RunAuthorityState executable spec](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/a151c6c879777f2740d9f502328620c4a7d218b3/architecture/executable-specs/run-authority-state.json) claims `PARTIAL_EVIDENCE_ONLY` and excludes lifecycle, target fan-out and predecessor-barrier readiness. | No accepted production Run/ResumeGate/continuation executor is available to LMU. ADR-0119 is not that implementation; it explicitly excludes LMU H2 and same-session/in-turn rebinding. Do not create a Run engine, scheduler, grant store or product state here. |
+| Native execution / I | [Custody Keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1) remains Draft; Keeper main is `16cebfbb40983b2030e9a3ad5d88e135996cc03b`. Its 88-test candidate is valuable TEST evidence, not an accepted native owner or production Linux execution profile. | Wait for the native owner's accepted client/contract and Runtime's real `process.reserve/start` and release port. No Docker client, keeper, journal or privileged launch in LMU. |
+| Foundation / artifact | EF main remains accepted producer `d1a711d8772c2c7498c1710d7837552ef3fc0975` (#75). [EF #76](https://github.com/agent-teams-ai/extension-foundation/pull/76) remains an open proposal, not an admitted public SPI. | Continue using the already-qualified signed artifact path for the private TEST profile. Do not infer stable public SPI or add a second verifier/registry. |
+| LMU B/C/E/G and A.1 | LMU main `bf359e460e7b1c3ebf753b8e476389e8a36319b2` contains #24/#34/#36/#37/#38/#39. The original LMU operation, PostgreSQL management receipts, native generation custody and actual GM plan/artifact binding remain the owners. E.2 same-head renewal is exercised by `renewal-scenarios.ts` in the same native campaign: capacity refusal, held-work drain, actual ingress/SQL joins, epoch-2 reconstruction, receipts and user-byte preservation; exact result is 132/132 on resulting main (parent §13 E2). | H1 may reference the exact B receipt and generation; it must not duplicate those records or business permissions. #39 closes the agent-authored external reproduction only. The timed blind human author task remains open because the agent had prior example exposure. |
+
+**Current implementation decision:** H1a is a Runtime-owner provider
+discriminator; LMU must not implement that provider. H1b/H1c need both the
+accepted Runtime provider/Host delivery and Orchestrator Run/ResumeGate
+implementation before an LMU integration can be admitted. No LMU-only H1
+state machine or scheduler is justified. H2 additionally
+requires an actual application-owned model-step/context-application path; the
+current Runtime interactive API and ADR-0119 design do not supply it. I requires
+the accepted native Keeper and Runtime execution adapter. J1/J2 remain
+conditional on an actual selected product UI/consumer and its real Browser and
+Desktop receiver. Continue only independent LMU-owned evidence; do not replace
+these owner prerequisites with fake adapters or synthetic product authority.
+
 The actual Runtime owner refuses checkpoint while active/control-pending or not
 ready. Restore requires closed state, no active/control-pending input, existing
 checkpoint and the same configRevision; it opens a new technical generation.
@@ -65,7 +94,7 @@ technical turn does not complete product Work.
 
 ### Native execution prerequisite
 
-Owner source and repository state rechecked 2026-12-02.
+Historical native evidence retained; live owner status rechecked 2026-12-07 in §2 above.
 
 For the parent plan's selected I profile, the native owner is concrete:
 [custody-keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1).
