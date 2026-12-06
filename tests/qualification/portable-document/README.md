@@ -195,6 +195,42 @@ M5 supplied freshly packed archives and checked the maintained example. This
 is bounded trusted Node evidence, with no human-usability, public-SPI or EF
 adoption claim.
 
+## Follow the existing signed author journey
+
+For the private trusted signed-document profile, start with
+[the ordinary author source](consumer/author-document.ts). It owns only the
+read-port contract and two rendering functions. The existing packer
+[`prepareDocumentAuthorPackage`](../../module/ef-package-fixture.ts) copies
+this source into a separate strict TypeScript project, packs its public
+root and uses the same compiled implementation as the signed source prefix.
+Do not add an author SDK or duplicate the loader/Host.
+
+From the repository root, after the exact native tool setup in
+[CI](../../../.github/workflows/ci.yml), run the existing focused campaign:
+
+```sh
+QUALIFICATION_SOURCE_SHA="$(git rev-parse HEAD)" \
+  node --test tests/module/postgres-process-fixture.test.ts tests/module/postgres-authority-e2e.test.ts
+```
+
+The campaign requires the real signed-artifact tools, PostgreSQL and Electron
+on Linux as configured by that workflow; missing native tools are not a
+successful qualification. The [installed-document profile](../../../docs/decisions/0005-postgresql-authority-reference.md#selected-installed-document-continuation)
+and [existing journey](../postgres-authority/installed-lifecycle-cases.ts)
+own the exact acceptance. Follow the same authored bytes through an ordinary
+public import, cold verification with no evaluation, a refused incompatible
+successor while A is in flight, compatible B, original A drain, disable,
+remove and restart. The separate process-cohort crash case checks recovery
+under its original native owner; in-process loss with unresolved custody must
+refuse reconstruction instead.
+
+Read `.qualification/evidence/postgres-authority/identities.json`,
+`consumer-lock.json`, `ef-producer-inputs.json` and `results.json` together:
+the author source/emit digests, actual installed packages and original
+management/publication receipts distinguish verification, activation and
+useful serving. A complete passing report is required; a fixture reproduction
+is not a timed external human author trial or a public plugin SPI.
+
 ## Add or select a Format provider
 
 [consumer/author-format.ts](consumer/author-format.ts) is provider C, authored
