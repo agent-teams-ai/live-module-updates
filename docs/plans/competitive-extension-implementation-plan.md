@@ -2836,6 +2836,52 @@ plugin lifecycle. Keep the existing finite Promise API and its ownership
 contract unchanged until a separate accepted product requirement demonstrates
 that a public stream surface is necessary.
 
+### E2 scoped same-head renewal — 2026-12-07
+
+The selected E.2 protocol in [ADR-0005](../decisions/0005-postgresql-authority-reference.md#quiescent-same-head-renewal)
+is exercised by the existing private PostgreSQL Host campaign, not by a new
+public LMU API or a second coordinator. The exact test path is
+`tests/qualification/postgres-authority/renewal-scenarios.ts`, included by
+`tests/qualification/postgres-authority/scenarios.ts::runCampaign` and invoked
+from `tests/module/postgres-authority-e2e.test.ts`.
+
+The resulting-main [Native library run 47712691858](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47712691858)
+on `bf359e460e7b1c3ebf753b8e476389e8a36319b2` passed **132/132** with zero
+failures, cancellations, skips or TODOs. Its complete PostgreSQL report
+(`complete=true`, eight public authority laws, 50 positive rows and ten
+expected rejecting controls) includes these E2 witnesses:
+
+- `quiescent-renewal-preserves-canonical-head-and-history`: after two accepted
+  attempts, a third refuses at capacity before preparation; the original
+  in-flight request and ingress are joined; the successor opens at epoch 2
+  with the exact canonical C/head/2, all four durable intents/original receipts,
+  independent sibling progress and byte-identical user document.
+- `quiescent-renewal-joins-original-pending-publication`: an actual PostgreSQL
+  advisory-lock wait holds the original publication while close drains; after
+  that same original SQL operation settles and the old Node process exits
+  normally, the successor reconstructs B/head/1 and reads the original receipt.
+- `incomplete-close-retains-ingress-until-bounded-recovery`: incomplete native
+  close retains the original ingress; finalizing seals new recovery admission
+  before the final joins, then the successor acquires the original path only
+  after current ownership is released.
+- `foreign-exclusive-endpoint-is-preserved-on-bind-failure` and
+  `disabled-restart-preserves-user-data-without-ingress` prove foreign socket
+  preservation and disabled restart without resurrecting ingress.
+- `premature-exclusive-ingress-release-rejected` is the real early-release
+  defect control; the original work is still held when the exclusive-endpoint
+  oracle rejects it.
+
+The original [native evidence artifact 16014158439](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47712691858/artifacts/16014158439)
+was downloaded and SHA-256 verified as
+`3e60853db54afb359f2f652a2ac568e62cd11c0ca753ec1c5f3b18ad47d4d3e9`.
+This closes the selected **quiescent whole-domain same-head renewal TEST
+profile** only. It does not qualify continuous admission during renewal,
+stale-socket recovery after a crashed process, exclusive-resource A→B transfer,
+unbounded history, production Host adoption or product lifecycle. Preserve the
+existing close/receipt/owner boundaries; do not add a force-kill fallback,
+second coordinator or another active-head store.
+
+
 ### Central producer compatibility checkpoint — 2026-12-04
 
 This dated managed-cohort observation is retained as historical counterevidence
