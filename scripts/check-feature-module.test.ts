@@ -168,6 +168,7 @@ await test("Foundation enforces the ordinary runtime, optional testing and exter
     assert.equal(before.status, 0, before.stdout + before.stderr);
     const changes = [
       { path: "tests/module/testing-consumer.ts", content: 'import "node:http";\n', rule: "forbidden-builtin-dependency" },
+      { path: "tests/qualification/postgres-authority/signed-document-composition.ts", content: 'import "node:fs";\n', rule: "forbidden-builtin-dependency" },
       { path: "src/features/update-operation/application/invocation.ts", content: 'import "@get-modular/resources";\n', rule: "forbidden-package-dependency" },
       { path: "src/features/update-operation/application/invocation.ts", content: 'import "../testing/authority-contract.js";\n', rule: "runtime-boundary-imports-development-boundary" },
       { path: "src/index.ts", content: 'export { cases } from "./features/update-operation/testing/authority-contract.js";\n', rule: "runtime-boundary-imports-development-boundary" },

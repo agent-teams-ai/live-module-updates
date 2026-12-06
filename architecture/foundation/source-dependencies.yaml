@@ -152,7 +152,7 @@ boundaries:
       - tests/qualification/postgres-authority/cohort-proxy.ts
       - tests/qualification/postgres-authority/cohort-wire.ts
     allow:
-      boundaries: [module-public, module-testing, document-stream-reference, postgres-cohort-evaluation, postgres-cohort-content]
+      boundaries: [module-public, module-testing, document-stream-reference, postgres-cohort-evaluation, postgres-cohort-content, postgres-signed-composition]
       packages: ["@extension-foundation/core", "@extension-foundation/node-artifact", "@get-modular/resources"]
       builtins: ["node:assert/strict", "node:child_process", "node:crypto", "node:fs", "node:fs/promises", "node:net", "node:os", "node:path", "node:readline", "node:stream", "node:timers/promises", "node:url", "node:util"]
       runtimeReferences: []
@@ -161,10 +161,19 @@ boundaries:
     roots: [tests/qualification/postgres-authority/cohort-generation.ts]
     entrypoints: [tests/qualification/postgres-authority/cohort-generation.ts]
     allow:
-      boundaries: [postgres-cohort-content]
+      boundaries: [postgres-cohort-content, postgres-signed-composition]
       packages: ["@extension-foundation/core", "@get-modular/resources"]
       builtins: ["node:assert/strict", "node:crypto", "node:fs", "node:util"]
       runtimeReferences: [dynamic]
+  - id: postgres-signed-composition
+    dependencyMode: development
+    roots: [tests/qualification/postgres-authority/signed-document-composition.ts]
+    entrypoints: [tests/qualification/postgres-authority/signed-document-composition.ts]
+    allow:
+      boundaries: []
+      packages: ["@extension-foundation/node-artifact", "@get-modular/core", "@get-modular/assembly", "@get-modular/resources"]
+      builtins: []
+      runtimeReferences: []
   - id: postgres-cohort-content
     dependencyMode: development
     roots: [tests/qualification/postgres-authority/cohort-content.ts]
