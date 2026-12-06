@@ -28,7 +28,7 @@ async function acquire(identity: CohortIdentity): Promise<CohortReadiness> {
   const [lock, file] = await Promise.all([stat(lockFile), asset.stat()]);
   selected = identity;
   return { observed: { pid: process.pid, lockDevice: lock.dev, lockInode: lock.ino },
-    asset: { path: assetPath, descriptor: asset.fd, device: file.dev, inode: file.ino }, evaluations: 1 };
+    asset: { path: assetPath, descriptor: asset.fd, device: file.dev, inode: file.ino }, evaluations: 1, composition: null };
 }
 async function dispose(request: CohortRequest, identity: CohortIdentity): Promise<void> {
   stopping = true;

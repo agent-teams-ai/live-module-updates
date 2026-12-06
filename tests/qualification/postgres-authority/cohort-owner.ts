@@ -174,7 +174,12 @@ async function launchOnce(owner: Owner, entry: Entry, acquired: Promise<void>,
   const result = await exchange(entry, operation);
   assert.ok(result.status === "ready" || result.status === "refused" || result.status === "failed", "cohort.original-launch-result");
   if (result.status === "ready") {
-    await verifyReadiness(entry, result.native); entry.readiness = result.native;
+    await verifyReadiness(entry, result.native);
+    if (operation.expected.scope === "lmu/installed-document") {
+      assert.equal(result.native.composition?.artifactDigest, operation.expected.digest, "cohort.signed-composition-artifact");
+      assert.ok(result.native.composition?.planDigest, "cohort.signed-composition-plan");
+    }
+    entry.readiness = result.native;
     if (!stopping(entry)) { entry.phase = "ready"; }
   }
   return result;

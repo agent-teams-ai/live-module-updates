@@ -59,9 +59,9 @@ async function prepare(operation: Extract<CohortOperation, { readonly action: "l
   const result = (async (): Promise<CohortOutcome> => {
     await generation.prepare(operation); assert.equal(sealed, false, "cohort.launch-sealed");
     const asset = generation.inspect();
-    assert.ok(asset.descriptor !== undefined && asset.device !== undefined && asset.inode !== undefined);
+    assert.ok(asset.descriptor !== undefined && asset.device !== undefined && asset.inode !== undefined && asset.composition !== undefined);
     const native: CohortReadiness = { observed: { pid: process.pid, lockDevice: originalLock.dev, lockInode: originalLock.ino },
-      asset: { path: assetPath, descriptor: asset.descriptor, device: asset.device, inode: asset.inode }, evaluations: asset.evaluations };
+      asset: { path: assetPath, descriptor: asset.descriptor, device: asset.device, inode: asset.inode }, evaluations: asset.evaluations, composition: asset.composition };
     ready = true; return { status: "ready", ...bound(), native };
   })();
   launch = { digest: digest(operation), result }; return result;

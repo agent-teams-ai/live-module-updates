@@ -127,13 +127,15 @@ function originalStopOutcome(value: unknown): CohortStopOutcome | null {
 }
 
 function readiness(value: unknown): CohortReadiness {
-  const row = fields(value, ["observed", "asset", "evaluations"]);
+  const row = fields(value, ["observed", "asset", "evaluations", "composition"]);
   const observed = fields(row["observed"], ["pid", "lockDevice", "lockInode"]);
   const asset = fields(row["asset"], ["path", "descriptor", "device", "inode"]);
   const pid = count(observed["pid"]); assert.ok(pid > 0);
+  const composition = row["composition"] === null ? null : fields(row["composition"], ["artifactDigest", "planDigest"]);
   return { observed: { pid, lockDevice: count(observed["lockDevice"]), lockInode: count(observed["lockInode"]) },
     asset: { path: bounded(asset["path"], 512), descriptor: count(asset["descriptor"]), device: count(asset["device"]), inode: count(asset["inode"]) },
-    evaluations: count(row["evaluations"], 1) };
+    evaluations: count(row["evaluations"], 1), composition: composition === null ? null : {
+      artifactDigest: digest(composition["artifactDigest"]), planDigest: bounded(composition["planDigest"], 128) } };
 }
 function knownOutcome(row: Record<string, unknown>, key: CohortOperation["key"]): CohortOutcome {
   const binding = parseNativeBinding(row["binding"]); const status = row["status"];

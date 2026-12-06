@@ -9,7 +9,7 @@ import { compiler, compilerVersion, digest, evidence, object, root, run } from "
 
 const retained = "25679d10ddc6d24f5ba31aefc93fe61875f72060";
 const sources = ["authority.ts", "protocol.ts", "infrastructure.ts", "process-fixture.ts", "host.ts", "laws.ts", "exclusive-ingress.ts",
-  "installed-contract.ts", "installed-owner.ts", "artifact-generation.ts", "artifact-loader.ts", "management.ts", "management-wire.ts", "management-ingress.ts", "cohort-owner.ts", "cohort-wire.ts", "cohort-proxy.ts",
+  "installed-contract.ts", "installed-owner.ts", "artifact-generation.ts", "artifact-loader.ts", "signed-document-composition.ts", "management.ts", "management-wire.ts", "management-ingress.ts", "cohort-owner.ts", "cohort-wire.ts", "cohort-proxy.ts",
   "cohort-child.ts", "cohort-generation.ts", "cohort-content.ts", "cohort-owner-check.ts", "cohort-owner-probe.ts"] as const;
 const streamSources = {
   "consume-document-stream.ts": "tests/qualification/composed-document/src/features/document-runtime/application/use-cases/consume-document-stream.ts",
@@ -55,7 +55,9 @@ export async function preparePostgresFixture() {
     const ef = await readEfRetainedInputs();
     const author = await prepareDocumentAuthorPackage(temporary);
     const resources = await stageRegistryPackage("@get-modular/resources", "0.2.2", temporary);
-    const inputs = [...ef.archives, author.archive, resources];
+    const core = await stageRegistryPackage("@get-modular/core", "0.8.0", temporary);
+    const assembly = await stageRegistryPackage("@get-modular/assembly", "0.8.0", temporary);
+    const inputs = [...ef.archives, author.archive, resources, core, assembly];
     const consumer = join(temporary, "consumer"); await mkdir(consumer);
     await writeFile(join(consumer, "package.json"), JSON.stringify({ name: "postgres-authority-reference", private: true, type: "module",
       dependencies: { "live-module-updates": "file:" + archive,
@@ -110,7 +112,7 @@ export async function preparePostgresFixture() {
     const staged = new Set([...sources, ...Object.keys(streamSources), "ordinary-author-probe.ts"].map(source => join(consumer, source)));
     assert.ok(compilerInputs.every(path => /\.d\.[cm]?ts$/u.test(path) || staged.has(path)),
       "PG compiler implementation inputs escaped the deliberately staged consumer");
-    for (const name of ["live-module-updates", "@extension-foundation/core", "@extension-foundation/node-artifact", "@get-modular/resources", "@fixture/author-document"]) {
+    for (const name of ["live-module-updates", "@extension-foundation/core", "@extension-foundation/node-artifact", "@get-modular/resources", "@get-modular/core", "@get-modular/assembly", "@fixture/author-document"]) {
       assert.ok(compilerInputs.some(path => path.startsWith(join(consumer, "node_modules", name)) && path.endsWith(".d.ts")),
         "actual installed public declarations missing: " + name);
     }
