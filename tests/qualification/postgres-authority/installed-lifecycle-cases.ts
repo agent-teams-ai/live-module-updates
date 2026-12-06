@@ -151,11 +151,28 @@ async function committed(owner: HostClient, attempt = "publish/B") {
 }
 
 async function fullJourney(campaign: Campaign, input: InstalledCaseInputs): Promise<unknown> {
-  const prepared = await seed(campaign, input, "installed-journey"); const { setup } = prepared;
+  const prepared = await seed(campaign, input, "installed-journey", false); const { setup } = prepared;
   const { owner } = await boot(campaign, setup); const sibling = await launch(campaign, "installed-sibling"); await sibling.ready();
   const parity = await ordinary(input, setup); await signed(owner, "A", input, "plain");
   const first = active(await inventory(owner)); const asset = await liveAsset(owner, first);
   const held = owner.call("invoke", { text: "retained original document", hold: "held-A" }); await owner.event("invoke-held", { name: "held-A" });
+  // Exercise the refused signed successor while A actually owns admitted work.
+  const beforeRefusal = await inventory(owner); const beforeHead = await state(campaign.connection, setup.domain);
+  const denied = await request(owner, "install/rejected-B", { action: "install", installation: selection(input.artifacts.revisionMismatch, "X") });
+  const rejected = await management(owner, denied, "rejected");
+  assert.equal(rejected["reason"], "installed.cold.unsupported-required-revision");
+  assert.deepEqual(await lookupManagement(owner, denied), rejected);
+  const afterRefusal = await inventory(owner);
+  assert.deepEqual(afterRefusal.installations, beforeRefusal.installations);
+  assert.equal(afterRefusal.evaluations, beforeRefusal.evaluations);
+  const refusedAsset = acquisition(afterRefusal, "install", "X"); disposed(refusedAsset);
+  await assert.rejects(lstat(string(refusedAsset["path"])), cause => cause instanceof Error && "code" in cause && cause.code === "ENOENT");
+  const afterHead = await state(campaign.connection, setup.domain);
+  assert.deepEqual(afterHead.head, beforeHead.head); assert.equal(afterHead.currentSource, "source/A"); assert.equal(afterHead.enabled, true);
+  await liveAsset(owner, first); await signed(owner, "A", input, "plain");
+  const acceptedB = await install(owner, input.artifacts.marked, "B");
+  const ready = await inventory(owner); assert.equal(ready.evaluations, beforeRefusal.evaluations);
+  disposed(acquisition(ready, "install", "B")); await liveAsset(owner, first);
   const started = await startB(owner);
   await eventually("signed B is canonical while original A is held", () => state(campaign.connection, setup.domain), value => value.head.generationId === "B");
   await eventually("signed B is actually admitted after original publication readback", () => owner.call("invoke", { text: "B readback witness" }),
@@ -184,6 +201,8 @@ async function fullJourney(campaign: Campaign, input: InstalledCaseInputs): Prom
   const tombstones = await inventory(disabledBoot.owner); assert.equal(tombstones.installations.length, 2);
   assert.ok(tombstones.installations.every(item => item["removed"] === true));
   assert.deepEqual(await lookupManagement(disabledBoot.owner, disable), disabled);
+  assert.deepEqual(await lookupManagement(disabledBoot.owner, denied), rejected, "original signed refusal must survive restart");
+  assert.deepEqual(await lookupManagement(disabledBoot.owner, acceptedB.request), acceptedB.receipt);
   const publication = record(await disabledBoot.owner.call("lookup", { request: started["request"] }));
   assert.equal(publication["status"], "known"); assert.deepEqual(publication["receipt"], completion);
   await disabledBoot.owner.finish();
@@ -192,7 +211,8 @@ async function fullJourney(campaign: Campaign, input: InstalledCaseInputs): Prom
   assert.deepEqual(await lookupManagement(removedBoot.owner, removal), removed);
   assert.equal(record(await removedBoot.owner.call("invoke", { text: "removed source" }))["status"], "refused");
   await removedBoot.owner.finish(); await useful(sibling, "A"); await sibling.finish(); await userBytes(setup, editedBytes);
-  return { parity: [parity, editedParity], heldAcquisition: first, nativeAsset: asset, publication: completion, refusedRemoval: refusal,
+  return { parity: [parity, editedParity], heldAcquisition: first, nativeAsset: asset, rejectedSuccessor: rejected,
+    rejectedAcquisition: refusedAsset, acceptedSuccessor: acceptedB.receipt, publication: completion, refusedRemoval: refusal,
     removal: removed, sourceTombstones: tombstones.installations, userBytesPreserved: true };
 }
 
