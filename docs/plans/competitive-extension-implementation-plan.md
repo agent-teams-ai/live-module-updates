@@ -2567,6 +2567,12 @@ usability. Continue in this order:
   inputs, useful outcomes, author-created files vs generated/fixture files and
   failed first attempts. A hands-on timed author task needs an actual author;
   machine execution time does not substitute for it.
+- The [external author reproduction continuation](https://github.com/agent-teams-ai/live-module-updates/pull/39)
+  reuses the selected signed author pack/publisher and the exact existing
+  lifecycle/cold-negotiation oracles with a separate authored input and
+  independently staged ordinary consumer. Read its actual native proof and
+  machine measurements before claiming that reproduction. This author agent
+  had prior example exposure; the timed independent human task remains open.
 - Only if a measured repeated packaging/diagnostic problem remains, add one
   thin command over the existing native producer route in EF's owner. Delete
   it if it offers no material simplification. No template DSL, generic SDK,

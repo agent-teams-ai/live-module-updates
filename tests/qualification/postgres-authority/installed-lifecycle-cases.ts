@@ -150,9 +150,9 @@ async function committed(owner: HostClient, attempt = "publish/B") {
   assert.equal(publication["status"], "committed"); return record(publication["receipt"]);
 }
 
-async function fullJourney(campaign: Campaign, input: InstalledCaseInputs): Promise<unknown> {
-  const prepared = await seed(campaign, input, "installed-journey", false); const { setup } = prepared;
-  const { owner } = await boot(campaign, setup); const sibling = await launch(campaign, "installed-sibling"); await sibling.ready();
+async function fullJourney(campaign: Campaign, input: InstalledCaseInputs, domain = "installed-journey", siblingDomain = "installed-sibling"): Promise<unknown> {
+  const prepared = await seed(campaign, input, domain, false); const { setup } = prepared;
+  const { owner } = await boot(campaign, setup); const sibling = await launch(campaign, siblingDomain); await sibling.ready();
   const parity = await ordinary(input, setup); await signed(owner, "A", input, "plain");
   const first = active(await inventory(owner)); const asset = await liveAsset(owner, first);
   const held = owner.call("invoke", { text: "retained original document", hold: "held-A" });
@@ -509,6 +509,20 @@ export async function runInstalledCases(campaign: Campaign, input: InstalledCase
   for (const [name, run] of cases) { rows.push({ name, outcome: "passed", evidence: await run() }); await report(rows); }
   await controls(campaign, input, rows, report);
   return rows;
+}
+
+/** One alternate author, the existing lifecycle and cold-negotiation oracles, no second Host. */
+export async function runExternalAuthorCases(campaign: Campaign, input: InstalledCaseInputs,
+  report: (rows: readonly EvidenceRow[]) => Promise<void>): Promise<readonly EvidenceRow[]> {
+  const rows: EvidenceRow[] = [];
+  const started = performance.now();
+  const journey = await fullJourney(campaign, input, "external-author-journey", "external-author-sibling");
+  rows.push({ name: "external-signed-author-whole-journey", outcome: "passed", evidence: { journey, machineMs: performance.now() - started } });
+  await report(rows);
+  const negotiating = performance.now();
+  const cold = await coldBoundaries(campaign, input, "external-author-cold");
+  rows.push({ name: "external-signed-author-cold-negotiation", outcome: "passed", evidence: { cold, machineMs: performance.now() - negotiating } });
+  await report(rows); return rows;
 }
 
 /** Shared installed TEST setup; each native profile keeps its own physical oracles. */

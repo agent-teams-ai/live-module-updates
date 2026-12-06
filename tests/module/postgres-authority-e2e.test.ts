@@ -5,7 +5,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { installedDocumentContract, type ArtifactReference } from "../qualification/postgres-authority/artifact-generation.ts";
 import { startPostgres, sql, type PostgresCluster } from "../qualification/postgres-authority/infrastructure.ts";
-import { runInstalledCases, type InstalledCaseInputs } from "../qualification/postgres-authority/installed-lifecycle-cases.ts";
+import { runExternalAuthorCases, runInstalledCases, type InstalledCaseInputs } from "../qualification/postgres-authority/installed-lifecycle-cases.ts";
 import { cohortControls, cohortNames, runCohortCases } from "../qualification/postgres-authority/cohort-scenarios.ts";
 import { runManagementCases } from "../qualification/postgres-authority/management-cases.ts";
 import { runCampaign, type EvidenceRow } from "../qualification/postgres-authority/scenarios.ts";
@@ -48,19 +48,22 @@ function reference(artifact: SignedArtifact): ArtifactReference {
     publisherId: artifact.trustedPublisher.id, publisherKeyDigest: artifact.trustedPublisher.keyDigest, expected: artifact.expected };
 }
 
-async function installedInputs(fixture: Fixture, registry: NativeRegistry, tools: RegistryTools): Promise<InstalledCaseInputs> {
+async function installedInputs(fixture: Fixture, registry: NativeRegistry, tools: RegistryTools, external = false): Promise<InstalledCaseInputs> {
+  const prefix = external ? "external-author-" : "installed-";
+  const author = external ? fixture.externalAuthor : { source: fixture.authorSource, consumer: fixture.consumer, identity: fixture.identities.author };
+  const archives = external ? { ...fixture.identities.archives, "@fixture/author-document": fixture.externalAuthor.archive } : fixture.identities.archives;
   const notes = { plain: "Plain author note — α🌿", marked: "Marked author note — β🌿" };
   const required = { id: "document.view", contract: installedDocumentContract.contract, revision: 1, required: true,
     payload: { capability: "read-document", asset: "note.txt" } };
   const optional = { id: "document.optional-theme", contract: "author/optional-theme", revision: 1, required: false, payload: { theme: "quiet" } };
-  const source = fixture.authorSource;
-  const plain = await registry.publishDocument("installed-plain", source, { variant: "plain", note: notes.plain });
-  const marked = await registry.publishDocument("installed-marked", source, { variant: "marked", note: notes.marked });
-  const requiredUnknown = await registry.publishDocument("installed-required-unknown", source, { variant: "plain", note: notes.plain,
+  const source = author.source;
+  const plain = await registry.publishDocument(prefix + "plain", source, { variant: "plain", note: notes.plain });
+  const marked = await registry.publishDocument(prefix + "marked", source, { variant: "marked", note: notes.marked });
+  const requiredUnknown = await registry.publishDocument(prefix + "required-unknown", source, { variant: "plain", note: notes.plain,
     contributions: [required, optional, { id: "document.required-extra", contract: "author/required-extra", revision: 1, required: true, payload: {} }] });
-  const revisionMismatch = await registry.publishDocument("installed-revision-mismatch", source, { variant: "plain", note: notes.plain,
+  const revisionMismatch = await registry.publishDocument(prefix + "revision-mismatch", source, { variant: "plain", note: notes.plain,
     contributions: [{ ...required, revision: 2 }, optional] });
-  const grantExpansion = await registry.publishDocument("installed-grant-expansion", source, { variant: "plain", note: notes.plain,
+  const grantExpansion = await registry.publishDocument(prefix + "grant-expansion", source, { variant: "plain", note: notes.plain,
     contributions: [{ ...required, payload: { capability: "write-document", asset: "note.txt" } }, optional] });
   const signed = { plain, marked, requiredUnknown, revisionMismatch, grantExpansion };
   const artifacts = { plain: reference(plain), marked: reference(marked), requiredUnknown: reference(requiredUnknown),
@@ -78,11 +81,11 @@ async function installedInputs(fixture: Fixture, registry: NativeRegistry, tools
       signatureBytes: artifact.signatureBytes.length, referenceJsonBytes: Buffer.byteLength(JSON.stringify(canonical), "utf8"),
       publisherId: canonical.publisherId, publisherKeyDigest: canonical.publisherKeyDigest };
   }
-  await writeFile(join(fixture.destination, "installed-fixtures.json"), JSON.stringify({ author: fixture.identities.author,
-    archives: fixture.identities.archives, tools: nativeReleases, artifacts: identities }, null, 2) + "\n");
+  await writeFile(join(fixture.destination, external ? "external-author/installed-fixtures.json" : "installed-fixtures.json"), JSON.stringify({ author: author.identity,
+    archives, tools: nativeReleases, artifacts: identities }, null, 2) + "\n");
   assert.ok(plain.registryConfig !== undefined);
   return { config: { tools: { oras: tools.oras, cosign: tools.cosign }, trustedPublisher: plain.trustedPublisher, registryConfig: plain.registryConfig },
-    artifacts, notes, consumer: fixture.consumer, authorSource: source };
+    artifacts, notes, consumer: author.consumer, authorSource: source };
 }
 
 async function reportCampaignFailure(fixture: Fixture, failures: unknown[],
@@ -179,7 +182,8 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
       "tests/qualification/postgres-authority/artifact-generation.ts", "tests/qualification/postgres-authority/artifact-loader.ts",
       "tests/qualification/postgres-authority/signed-document-composition.ts",
       "tests/module/postgres-authority-e2e.test.ts", "tests/module/postgres-capacity-cases.ts", "tests/module/postgres-package-fixture.ts", "tests/module/ef-registry.ts",
-      "tests/module/ef-package-fixture.ts", "tests/qualification/portable-document/consumer/author-document.ts"]) {
+      "tests/module/ef-package-fixture.ts", "tests/qualification/portable-document/consumer/author-document.ts",
+      "tests/module/fixtures/author/document-view.ts.txt"]) {
       sources[path] = digest(await readFile(join(root, path)));
     }
     await writeFile(join(fixture.destination, "native-identities.json"), JSON.stringify({ ...fixture.identities,
@@ -213,6 +217,15 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
     assert.deepEqual(installedRows.filter(row => row.outcome === "passed").map(row => row.name).toSorted(), installedNames.toSorted());
     assert.deepEqual(installedRows.filter(row => row.outcome === "rejected").map(row => row.name).toSorted(), installedControls.toSorted());
     rows = [...ordinaryRows, ...installedRows];
+    const beforeExternal = rows;
+    const externalInput = await installedInputs(fixture, registry, tools, true);
+    const externalRows = await runExternalAuthorCases(campaign, externalInput, async progress => {
+      context.diagnostic(progress.at(-1)?.name ?? "external signed author");
+      await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows: [...beforeExternal, ...progress] }, null, 2) + "\n");
+    });
+    assert.deepEqual(externalRows.map(row => [row.name, row.outcome]), [
+      ["external-signed-author-whole-journey", "passed"], ["external-signed-author-cold-negotiation", "passed"]]);
+    rows = [...beforeExternal, ...externalRows];
     const installedHistory = rows;
     const capacityRows = await runCapacityCases(campaign, input, async progress => {
       context.diagnostic(progress.at(-1)?.name ?? "finite durable history campaign");
@@ -242,7 +255,7 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
     rows = [...rows, ...ownerRows];
     await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows }, null, 2) + "\n");
     assert.equal(new Set(rows.map(row => row.name)).size, rows.length, "native evidence rows must name distinct executed cases");
-    assert.equal(rows.filter(row => row.outcome === "passed").length, 36 + cohortNames.length + cohortOwnerNames.length);
+    assert.equal(rows.filter(row => row.outcome === "passed").length, 38 + cohortNames.length + cohortOwnerNames.length);
     assert.equal(rows.filter(row => row.outcome === "rejected").length, 7 + cohortControls.length + cohortOwnerControls.length);
     assert.equal(campaign.orphanClients.size, 0, "a deliberately orphaned native SQL client is still unsettled");
     await writeFile(join(fixture.destination, "postgres-server.log"), await cluster.log());

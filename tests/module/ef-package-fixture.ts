@@ -227,10 +227,10 @@ export async function prepareEfPackageFixture(options: { readonly consumerFiles:
 }
 
 /** One exact portable emit becomes both the ordinary public package and the signed source prefix. */
-export async function prepareDocumentAuthorPackage(temporary: string) {
+export async function prepareDocumentAuthorPackage(temporary: string, sourceFile = authorSource) {
   await checkEfSource(["artifact-loader.ts"]);
   const directory = join(temporary, "document-author"); await mkdir(directory);
-  const original = await readFile(authorSource); await writeFile(join(directory, "index.ts"), original);
+  const original = await readFile(sourceFile); await writeFile(join(directory, "index.ts"), original);
   const name = "@fixture/author-document"; const version = "0.0.0";
   await writeFile(join(directory, "package.json"), JSON.stringify({ name, version, private: true, type: "module", files: ["dist"],
     exports: { ".": { types: "./dist/index.d.ts", import: "./dist/index.js" } } }));
