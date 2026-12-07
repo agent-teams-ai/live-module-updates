@@ -227,7 +227,7 @@ export async function staleIngressRecovery(campaign: Campaign): Promise<unknown>
   const canonical = await state(campaign.connection, domain); const original = await receipt(owner, updateResult["request"]);
   await owner.kill(); await assert.rejects(held);
   const stale = await lstat(ingress.path); assert.ok(stale.isSocket(), "SIGKILL must leave the original filesystem socket pathname");
-  let successor: HostClient | undefined;
+  let successor: HostClient | undefined; let result: unknown; let primary: unknown;
   try {
     successor = await launch(campaign, domain, { ingress });
     const boot = await successor.ready();
@@ -236,16 +236,23 @@ export async function staleIngressRecovery(campaign: Campaign): Promise<unknown>
     const next = await update(successor, "after-crash", "C"); await document(ingress.path, "C");
     releasedDescriptors(await successor.finish()); successor = undefined;
     assert.deepEqual(await readFile(ingress.document), documentBytes);
-    return { killedPid: owner.native.pid, staleSocket: { device: stale.dev, inode: stale.ino },
+    result = { killedPid: owner.native.pid, staleSocket: { device: stale.dev, inode: stale.ino },
       canonicalHead: canonical.head, recoveredHead: boot.head, originalReceipt: original,
       nextPublication: next["request"], oldHeldInvocationRejected: true, userBytesPreserved: true };
-  } finally {
-    await successor?.terminate();
-    // Harness-only emergency cleanup after every owner has exited. A successful
-    // recovery removes its own socket through the normal close path.
-    try { const remaining = await lstat(ingress.path); if (remaining.isSocket()) { await unlink(ingress.path); } }
-    catch (cause) { if (!(cause instanceof Error && "code" in cause && cause.code === "ENOENT")) { throw cause; } }
+  } catch (cause) { primary = cause; }
+  const cleanupFailures: unknown[] = [];
+  try { await successor?.terminate(); } catch (cause) { cleanupFailures.push(cause); }
+  // Harness-only emergency cleanup after every owner has exited. A successful
+  // recovery removes its own socket through the normal close path.
+  try { const remaining = await lstat(ingress.path); if (remaining.isSocket()) { await unlink(ingress.path); } }
+  catch (cause) { if (!(cause instanceof Error && "code" in cause && cause.code === "ENOENT")) { cleanupFailures.push(cause); } }
+  if (primary !== undefined) {
+    if (cleanupFailures.length > 0) { throw new AggregateError([primary, ...cleanupFailures], "stale ingress recovery and cleanup failed", { cause: primary }); }
+    throw primary;
   }
+  if (cleanupFailures.length > 0) { throw new AggregateError(cleanupFailures, "stale ingress recovery cleanup failed"); }
+  assert.ok(result !== undefined);
+  return result;
 }
 
 /** A different listener replacing the old pathname must never be unlinked. */
