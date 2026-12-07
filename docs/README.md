@@ -6,6 +6,8 @@ release, stable plugin SDK or product admission is established by this index.
 
 ## Choose a task
 
+**Agent starting point:** use the [module authoring and live-replacement reference](architecture/agent-module-reference.md) to choose the maintained example and understand its exact qualified limits. It is a navigation guide, not a universal production template.
+
 **IMPORTANT implementation TODO:** the [competitive extension and live-evolution implementation plan](plans/competitive-extension-implementation-plan.md)
 coordinates the installed plugin journey and later recyclable process, agent
 handoff, isolation, management UX and fleet seams. Read its critical early
