@@ -136,13 +136,15 @@ export class ExclusiveDocumentIngress {
   }
 
   #openOwnerLock(): void {
+    const uid = process.getuid?.();
+    assert.ok(uid !== undefined, "ingress-owner-requires-unix-uid");
     const directory = lstatSync(dirname(this.#path));
     assert.ok(directory.isDirectory() && !directory.isSymbolicLink(), "ingress-owner-directory");
-    assert.equal(directory.uid, process.getuid(), "ingress-owner-directory-uid");
+    assert.equal(directory.uid, uid, "ingress-owner-directory-uid");
     assert.equal(directory.mode & 0o077, 0, "ingress-owner-directory-private");
     const before = lstatSync(this.#lockFile);
     assert.ok(before.isFile() && !before.isSymbolicLink(), "ingress-owner-lock-file");
-    assert.equal(before.uid, process.getuid(), "ingress-owner-lock-uid");
+    assert.equal(before.uid, uid, "ingress-owner-lock-uid");
     this.#lockFd = openSync(this.#lockFile, "r+");
     const actual = fstatSync(this.#lockFd);
     assert.ok(actual.isFile(), "ingress-owner-lock-open-file");
