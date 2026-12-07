@@ -21,6 +21,7 @@ interface IngressOwnerMarker {
 type EndpointProbe = "live" | "stale" | "missing";
 
 function parseOwnerMarker(raw: string, path: string): IngressOwnerMarker {
+  assert.ok(Buffer.byteLength(raw, "utf8") <= 1_024, "ingress-owner-marker-size");
   const value = record(JSON.parse(raw));
   const phase = string(value["phase"]);
   assert.ok(phase === "binding" || phase === "bound", "ingress-owner-marker-phase");
@@ -151,12 +152,18 @@ export class ExclusiveDocumentIngress {
   }
 
   async #recoverStalePath(): Promise<void> {
+    this.#assertLockPathStable();
     const existing = this.#lstatOrMissing();
     const raw = readFileSync(this.#lockFile, "utf8");
     if (existing === undefined) {
       // A normal close may unlink the socket immediately before a process
-      // crash. With no pathname there is no endpoint to recover or remove.
-      if (raw.length > 0) { this.#clearRawMarker(); }
+      // crash. Clear only a valid record for this exact path and stable lock.
+      if (raw.length > 0) {
+        const marker = parseOwnerMarker(raw, this.#path);
+        assert.equal(marker.lockDevice, this.#requiredLockDevice(), "ingress-owner-lock-device-mismatch");
+        assert.equal(marker.lockInode, this.#requiredLockInode(), "ingress-owner-lock-inode-mismatch");
+        this.#clearRawMarker();
+      }
       return;
     }
     assert.ok(existing.isSocket(), "ingress-existing-path-not-socket");
@@ -178,6 +185,7 @@ export class ExclusiveDocumentIngress {
       if (this.#lstatOrMissing() === undefined) { this.#clearRawMarker(); return; }
       throw new Error("ingress-path-changed-during-owner-probe");
     }
+    this.#assertLockPathStable();
     const after = this.#lstatOrMissing();
     if (after === undefined) { this.#clearRawMarker(); return; }
     assert.ok(after.isSocket(), "ingress-path-replaced-during-probe");
@@ -203,7 +211,15 @@ export class ExclusiveDocumentIngress {
   #requiredLockInode(): string { assert.ok(this.#lockInode !== undefined); return this.#lockInode; }
   #requiredLockFd(): number { assert.ok(this.#lockFd !== undefined); return this.#lockFd; }
 
+  #assertLockPathStable(): void {
+    const fd = this.#requiredLockFd(); const pathStat = lstatSync(this.#lockFile); const fdStat = fstatSync(fd);
+    assert.ok(pathStat.isFile() && !pathStat.isSymbolicLink(), "ingress-owner-lock-path-type");
+    assert.equal(pathStat.dev, fdStat.dev, "ingress-owner-lock-path-device");
+    assert.equal(pathStat.ino, fdStat.ino, "ingress-owner-lock-path-inode");
+  }
+
   #writeMarker(marker: IngressOwnerMarker): void {
+    this.#assertLockPathStable();
     this.#markerNonce = marker.nonce;
     const bytes = Buffer.from(JSON.stringify(marker) + "\n", "utf8");
     const fd = this.#requiredLockFd();
@@ -218,6 +234,7 @@ export class ExclusiveDocumentIngress {
   }
 
   #clearRawMarker(): void {
+    this.#assertLockPathStable();
     const fd = this.#requiredLockFd();
     ftruncateSync(fd, 0); fsyncSync(fd); this.#markerNonce = undefined;
   }
