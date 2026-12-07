@@ -225,7 +225,7 @@ export async function staleIngressRecovery(campaign: Campaign): Promise<unknown>
   const held = exchange(ingress.path, "crash-held"); await owner.event("invoke-held", { name: "crash-held" });
   const updateResult = await update(owner, "before-crash", "B");
   const canonical = await state(campaign.connection, domain); const original = await receipt(owner, updateResult["request"]);
-  await owner.kill(); await assert.rejects(held, "an admitted response cannot be fabricated after Host SIGKILL");
+  await owner.kill(); await assert.rejects(held);
   const stale = await lstat(ingress.path); assert.ok(stale.isSocket(), "SIGKILL must leave the original filesystem socket pathname");
   let successor: HostClient | undefined;
   try {
