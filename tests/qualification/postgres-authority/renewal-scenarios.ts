@@ -221,20 +221,33 @@ export async function disabledIngressRestart(campaign: Campaign): Promise<unknow
 export async function staleIngressRecovery(campaign: Campaign): Promise<unknown> {
   const domain = "renewal-crash-ingress"; const ingress = await paths(campaign, domain);
   const owner = await launch(campaign, domain, { ingress }); const initial = await owner.ready();
+  const lockIdentity = await lstat(owner.lockFile);
+  const ownerMarker = record(JSON.parse(await readFile(owner.lockFile, "utf8")));
+  assert.equal(ownerMarker["phase"], "bound"); assert.equal(ownerMarker["path"], ingress.path);
+  assert.equal(ownerMarker["ownerEpoch"], initial.ownerEpoch);
+  assert.equal(ownerMarker["lockDevice"], String(lockIdentity.dev)); assert.equal(ownerMarker["lockInode"], String(lockIdentity.ino));
   await document(ingress.path, "A");
   const updateResult = await update(owner, "before-crash", "B");
   const canonical = await state(campaign.connection, domain); const original = await receipt(owner, updateResult["request"]);
   const held = exchange(ingress.path, "crash-held"); await owner.event("invoke-held", { name: "crash-held" });
   await owner.kill(); await assert.rejects(held);
   const stale = await lstat(ingress.path); assert.ok(stale.isSocket(), "SIGKILL must leave the original filesystem socket pathname");
+  assert.equal(ownerMarker["socketDevice"], String(stale.dev)); assert.equal(ownerMarker["socketInode"], String(stale.ino));
+  assert.deepEqual(record(JSON.parse(await readFile(owner.lockFile, "utf8"))), ownerMarker, "the stable lock inode retains the exact crashed owner marker");
   let successor: HostClient | undefined; let result: unknown; let primary: unknown;
   try {
     successor = await launch(campaign, domain, { ingress });
     const boot = await successor.ready();
     assert.deepEqual(boot.head, canonical.head); assert.ok(BigInt(boot.ownerEpoch) > BigInt(initial.ownerEpoch));
+    const successorMarker = record(JSON.parse(await readFile(successor.lockFile, "utf8")));
+    assert.notEqual(successorMarker["nonce"], ownerMarker["nonce"]); assert.equal(successorMarker["ownerEpoch"], boot.ownerEpoch);
+    const successorSocket = await lstat(ingress.path);
+    assert.equal(successorMarker["socketDevice"], String(successorSocket.dev)); assert.equal(successorMarker["socketInode"], String(successorSocket.ino));
+    assert.equal(successorMarker["lockDevice"], String(lockIdentity.dev)); assert.equal(successorMarker["lockInode"], String(lockIdentity.ino));
     await document(ingress.path, "B"); assert.deepEqual(await receipt(successor, updateResult["request"]), original);
     const next = await update(successor, "after-crash", "C"); await document(ingress.path, "C");
     releasedDescriptors(await successor.finish()); successor = undefined;
+    assert.equal(await readFile(owner.lockFile, "utf8"), "", "normal close clears only the ingress owner record");
     assert.deepEqual(await readFile(ingress.document), documentBytes);
     result = { killedPid: owner.native.pid, staleSocket: { device: stale.dev, inode: stale.ino },
       canonicalHead: canonical.head, recoveredHead: boot.head, originalReceipt: original,
