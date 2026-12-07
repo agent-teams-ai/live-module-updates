@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { lstat, mkdir, readFile, writeFile } from "node:fs/promises";
+import { lstat, mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import { createConnection, createServer, type Server, type Socket } from "node:net";
 import { join } from "node:path";
 import { openSqlSession, sql } from "./infrastructure.ts";
@@ -215,6 +215,70 @@ export async function disabledIngressRestart(campaign: Campaign): Promise<unknow
   await assert.rejects(exchange(ingress.path), cause => cause instanceof Error && "code" in cause && cause.code === "ENOENT");
   assert.deepEqual(await receipt(successor, start["request"]), original); await successor.finish(); assert.deepEqual(await readFile(ingress.document), documentBytes);
   return { boot, ingressAcquisitionsAfterDisabledRestart: 0, originalReceipt: original, userBytesPreserved: true };
+}
+
+/** SIGKILL leaves the owned pathname behind even though the kernel listener is gone. */
+export async function staleIngressRecovery(campaign: Campaign): Promise<unknown> {
+  const domain = "renewal-crash-ingress"; const ingress = await paths(campaign, domain);
+  const owner = await launch(campaign, domain, { ingress }); const initial = await owner.ready();
+  await document(ingress.path, "A");
+  const held = exchange(ingress.path, "crash-held"); await owner.event("invoke-held", { name: "crash-held" });
+  const updateResult = await update(owner, "before-crash", "B");
+  const canonical = await state(campaign.connection, domain); const original = await receipt(owner, updateResult["request"]);
+  await owner.kill(); await assert.rejects(held, "an admitted response cannot be fabricated after Host SIGKILL");
+  const stale = await lstat(ingress.path); assert.ok(stale.isSocket(), "SIGKILL must leave the original filesystem socket pathname");
+  let successor: HostClient | undefined;
+  try {
+    successor = await launch(campaign, domain, { ingress });
+    const boot = await successor.ready();
+    assert.deepEqual(boot.head, canonical.head); assert.ok(BigInt(boot.ownerEpoch) > BigInt(initial.ownerEpoch));
+    await document(ingress.path, "B"); assert.deepEqual(await receipt(successor, updateResult["request"]), original);
+    const next = await update(successor, "after-crash", "C"); await document(ingress.path, "C");
+    releasedDescriptors(await successor.finish()); successor = undefined;
+    assert.deepEqual(await readFile(ingress.document), documentBytes);
+    return { killedPid: owner.native.pid, staleSocket: { device: stale.dev, inode: stale.ino },
+      canonicalHead: canonical.head, recoveredHead: boot.head, originalReceipt: original,
+      nextPublication: next["request"], oldHeldInvocationRejected: true, userBytesPreserved: true };
+  } finally {
+    await successor?.terminate();
+    // Harness-only emergency cleanup after every owner has exited. A successful
+    // recovery removes its own socket through the normal close path.
+    try { const remaining = await lstat(ingress.path); if (remaining.isSocket()) { await unlink(ingress.path); } }
+    catch (cause) { if (!(cause instanceof Error && "code" in cause && cause.code === "ENOENT")) { throw cause; } }
+  }
+}
+
+/** A different listener replacing the old pathname must never be unlinked. */
+export async function staleIngressForeignReplacement(campaign: Campaign): Promise<unknown> {
+  const domain = "renewal-crash-foreign"; const ingress = await paths(campaign, domain);
+  const owner = await launch(campaign, domain, { ingress }); const initial = await owner.ready(); await document(ingress.path, "A");
+  await owner.kill(); const original = await lstat(ingress.path); assert.ok(original.isSocket());
+  await unlink(ingress.path);
+  const sockets = new Set<Socket>();
+  const foreign = createServer(socket => {
+    sockets.add(socket); socket.on("error", () => null); socket.once("close", () => { sockets.delete(socket); });
+    socket.once("data", () => { socket.end('{"status":"foreign"}\\n'); });
+  });
+  await listen(foreign, ingress.path);
+  const replacement = await lstat(ingress.path);
+  assert.ok(replacement.isSocket()); assert.ok(replacement.ino !== original.ino || replacement.dev !== original.dev,
+    "foreign replacement must have a distinct native filesystem identity");
+  const close = async () => { for (const socket of sockets) { socket.destroy(); } await closeServer(foreign); };
+  let rejected: HostClient | undefined;
+  try {
+    rejected = await launch(campaign, domain, { ingress });
+    await assert.rejects(rejected.ready(), /EADDRINUSE|ingress.*owner/iu);
+    assert.deepEqual(await rejected.native.exited, { code: 1, signal: null });
+    const preserved = await lstat(ingress.path); assert.equal(preserved.dev, replacement.dev); assert.equal(preserved.ino, replacement.ino);
+    assert.deepEqual(await exchange(ingress.path), { status: "foreign" });
+  } finally {
+    await close(); await rejected?.terminate();
+  }
+  const successor = await launch(campaign, domain, { ingress }); const boot = await successor.ready();
+  assert.deepEqual(boot.head, initial.head); await document(ingress.path, "A"); releasedDescriptors(await successor.finish());
+  assert.deepEqual(await readFile(ingress.document), documentBytes);
+  return { original: { device: original.dev, inode: original.ino }, foreign: { device: replacement.dev, inode: replacement.ino },
+    foreignEndpointPreserved: true, successorHead: boot.head, userBytesPreserved: true };
 }
 
 export async function prematureIngressRelease(campaign: Campaign): Promise<unknown> {
