@@ -58,7 +58,7 @@ quality profile.
   compatible dependency closure; do not create a second resolver or registry.
 - At the real live seam, the Host owns one LMU runtime per activation domain,
   canonical authority, compatibility, preparation, publication, receiver-side
-  effects and cleanup. Use the public operation and its `BoundInvocation`
+  effects and cleanup. Use the implemented operation contract and its `BoundInvocation`
   contract; do not copy the coordinator into each product.
 - Use Extension Foundation for verified artifacts and declared contributions
   when independent installation is needed. A valid signature is not a grant,
