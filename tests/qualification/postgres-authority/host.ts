@@ -176,7 +176,7 @@ async function createCallableHost(owners: DocumentOwners, authority: PostgresAut
       });
       if (config.ingress !== undefined) {
         const current = runtime;
-        ingress = new ExclusiveDocumentIngress(config.ingress.path, call => current.invoke(call), emit);
+        ingress = new ExclusiveDocumentIngress(config.ingress.path, join(config.directory, "owner.lock"), owners.epoch, call => current.invoke(call), emit);
         await ingress.open();
       }
     } catch (cause) {
