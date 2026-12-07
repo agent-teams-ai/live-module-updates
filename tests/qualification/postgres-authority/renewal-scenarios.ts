@@ -247,8 +247,9 @@ export async function staleIngressRecovery(campaign: Campaign): Promise<unknown>
   try { const remaining = await lstat(ingress.path); if (remaining.isSocket()) { await unlink(ingress.path); } }
   catch (cause) { if (!(cause instanceof Error && "code" in cause && cause.code === "ENOENT")) { cleanupFailures.push(cause); } }
   if (primary !== undefined) {
-    if (cleanupFailures.length > 0) { throw new AggregateError([primary, ...cleanupFailures], "stale ingress recovery and cleanup failed", { cause: primary }); }
-    throw primary;
+    const failure = primary instanceof Error ? primary : new Error("stale ingress recovery failed", { cause: primary });
+    if (cleanupFailures.length > 0) { throw new AggregateError([failure, ...cleanupFailures], "stale ingress recovery and cleanup failed", { cause: failure }); }
+    throw failure;
   }
   if (cleanupFailures.length > 0) { throw new AggregateError(cleanupFailures, "stale ingress recovery cleanup failed"); }
   assert.ok(result !== undefined);
