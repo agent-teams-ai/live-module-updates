@@ -1,5 +1,7 @@
 # Agent navigation
 
+**Live-update-first:** before applicable module design, implementation or review, read the [organization rule and maintained executable examples](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md#live-update-first-start-here) and this repository's [agent module reference](docs/architecture/agent-module-reference.md). Check current source, contracts and qualification; do not copy stale fixture internals.
+
 Read [README](README.md) and the [task-oriented documentation map](docs/README.md)
 first. For application foundation and reusable plugins, read the
 [application guide](docs/architecture/application-foundation.md),
