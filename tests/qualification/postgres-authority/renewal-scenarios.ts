@@ -222,9 +222,9 @@ export async function staleIngressRecovery(campaign: Campaign): Promise<unknown>
   const domain = "renewal-crash-ingress"; const ingress = await paths(campaign, domain);
   const owner = await launch(campaign, domain, { ingress }); const initial = await owner.ready();
   await document(ingress.path, "A");
-  const held = exchange(ingress.path, "crash-held"); await owner.event("invoke-held", { name: "crash-held" });
   const updateResult = await update(owner, "before-crash", "B");
   const canonical = await state(campaign.connection, domain); const original = await receipt(owner, updateResult["request"]);
+  const held = exchange(ingress.path, "crash-held"); await owner.event("invoke-held", { name: "crash-held" });
   await owner.kill(); await assert.rejects(held);
   const stale = await lstat(ingress.path); assert.ok(stale.isSocket(), "SIGKILL must leave the original filesystem socket pathname");
   let successor: HostClient | undefined; let result: unknown; let primary: unknown;
