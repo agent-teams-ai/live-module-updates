@@ -272,8 +272,11 @@ export async function staleIngressRecovery(campaign: Campaign): Promise<unknown>
 /** A different listener replacing the old pathname must never be unlinked. */
 export async function staleIngressForeignReplacement(campaign: Campaign): Promise<unknown> {
   const domain = "renewal-crash-foreign"; const ingress = await paths(campaign, domain);
-  const owner = await launch(campaign, domain, { ingress }); const initial = await owner.ready(); await document(ingress.path, "A");
+  const owner = await launch(campaign, domain, { ingress }); const initial = await owner.ready();
+  const lockIdentity = await lstat(owner.lockFile); const originalMarker = record(JSON.parse(await readFile(owner.lockFile, "utf8")));
+  await document(ingress.path, "A");
   await owner.kill(); const original = await lstat(ingress.path); assert.ok(original.isSocket());
+  assert.equal(originalMarker["phase"], "bound"); assert.equal(originalMarker["socketDevice"], String(original.dev)); assert.equal(originalMarker["socketInode"], String(original.ino));
   await unlink(ingress.path);
   const sockets = new Set<Socket>();
   const foreign = createServer(socket => {
@@ -291,12 +294,17 @@ export async function staleIngressForeignReplacement(campaign: Campaign): Promis
     await assert.rejects(rejected.ready(), /EADDRINUSE|ingress.*owner/iu);
     assert.deepEqual(await rejected.native.exited, { code: 1, signal: null });
     const preserved = await lstat(ingress.path); assert.equal(preserved.dev, replacement.dev); assert.equal(preserved.ino, replacement.ino);
+    assert.equal(record(JSON.parse(await readFile(owner.lockFile, "utf8")))["nonce"], originalMarker["nonce"], "foreign mismatch must not clear the previous owner record");
     assert.deepEqual(await exchange(ingress.path), { status: "foreign" });
   } finally {
     await close(); await rejected?.terminate();
   }
   const successor = await launch(campaign, domain, { ingress }); const boot = await successor.ready();
+  const successorMarker = record(JSON.parse(await readFile(successor.lockFile, "utf8")));
+  assert.notEqual(successorMarker["nonce"], originalMarker["nonce"]); assert.equal(successorMarker["ownerEpoch"], boot.ownerEpoch);
+  assert.equal(successorMarker["lockDevice"], String(lockIdentity.dev)); assert.equal(successorMarker["lockInode"], String(lockIdentity.ino));
   assert.deepEqual(boot.head, initial.head); await document(ingress.path, "A"); releasedDescriptors(await successor.finish());
+  assert.equal(await readFile(successor.lockFile, "utf8"), "");
   assert.deepEqual(await readFile(ingress.document), documentBytes);
   return { original: { device: original.dev, inode: original.ino }, foreign: { device: replacement.dev, inode: replacement.ino },
     foreignEndpointPreserved: true, successorHead: boot.head, userBytesPreserved: true };
