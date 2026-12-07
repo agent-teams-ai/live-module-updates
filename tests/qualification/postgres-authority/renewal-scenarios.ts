@@ -257,7 +257,7 @@ export async function staleIngressForeignReplacement(campaign: Campaign): Promis
   const sockets = new Set<Socket>();
   const foreign = createServer(socket => {
     sockets.add(socket); socket.on("error", () => null); socket.once("close", () => { sockets.delete(socket); });
-    socket.once("data", () => { socket.end('{"status":"foreign"}\\n'); });
+    socket.once("data", () => { socket.end('{"status":"foreign"}\n'); });
   });
   await listen(foreign, ingress.path);
   const replacement = await lstat(ingress.path);
