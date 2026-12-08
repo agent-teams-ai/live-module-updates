@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import { lstat, mkdir, readFile, unlink, writeFile } from "node:fs/promises";
+import { lstat, mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import { createConnection, createServer, type Server, type Socket } from "node:net";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { openSqlSession, sql } from "./infrastructure.ts";
 import { nativeDescriptors } from "./process-fixture.ts";
 import { record, string } from "./protocol.ts";
@@ -289,39 +289,87 @@ export async function staleIngressForeignReplacement(campaign: Campaign): Promis
   const owner = await launch(campaign, domain, { ingress }); const initial = await owner.ready();
   const lockIdentity = await lstat(owner.lockFile); const originalMarker = record(JSON.parse(await readFile(owner.lockFile, "utf8")));
   await document(ingress.path, "A");
-  await owner.kill(); const original = await lstat(ingress.path); assert.ok(original.isSocket());
-  assert.equal(originalMarker["phase"], "bound"); assert.equal(originalMarker["socketDevice"], String(original.dev)); assert.equal(originalMarker["socketInode"], String(original.ino));
-  await unlink(ingress.path);
+  await owner.kill();
+  const original = await lstat(ingress.path);
+  assert.ok(original.isSocket());
+  assert.equal(originalMarker["phase"], "bound");
+  assert.equal(originalMarker["socketDevice"], String(original.dev));
+  assert.equal(originalMarker["socketInode"], String(original.ino));
+
+  // Keep the old inode allocated while the foreign listener binds. Linux may
+  // immediately recycle an unlinked socket inode, which would invalidate this
+  // test's distinct-identity premise rather than test the recovery guard.
+  const displacedPath = join(dirname(ingress.path), "previous-owner.sock");
+  await rename(ingress.path, displacedPath);
+  const displaced = await lstat(displacedPath);
+  assert.equal(displaced.dev, original.dev);
+  assert.equal(displaced.ino, original.ino);
+
   const sockets = new Set<Socket>();
   const foreign = createServer(socket => {
     sockets.add(socket); socket.on("error", () => null); socket.once("close", () => { sockets.delete(socket); });
-    socket.once("data", () => { socket.end('{"status":"foreign"}\n'); });
+    socket.once("data", () => { socket.end('{"status":"foreign"}\\n'); });
   });
-  await listen(foreign, ingress.path);
-  const replacement = await lstat(ingress.path);
-  assert.ok(replacement.isSocket()); assert.ok(replacement.ino !== original.ino || replacement.dev !== original.dev,
-    "foreign replacement must have a distinct native filesystem identity");
-  const close = async () => { for (const socket of sockets) { socket.destroy(); } await closeServer(foreign); };
+  let foreignListening = false;
   let rejected: HostClient | undefined;
+  const closeForeign = async (): Promise<void> => {
+    for (const socket of sockets) { socket.destroy(); }
+    if (foreignListening) { await closeServer(foreign); foreignListening = false; }
+  };
   try {
+    await listen(foreign, ingress.path);
+    foreignListening = true;
+    const replacement = await lstat(ingress.path);
+    assert.ok(replacement.isSocket());
+    assert.ok(
+      replacement.dev !== original.dev || replacement.ino !== original.ino,
+      "foreign replacement must have a distinct native filesystem identity",
+    );
+    await unlink(displacedPath);
+
     rejected = await launch(campaign, domain, { ingress });
     await assert.rejects(rejected.ready(), /EADDRINUSE|ingress.*owner/iu);
     assert.deepEqual(await rejected.native.exited, { code: 1, signal: null });
-    const preserved = await lstat(ingress.path); assert.equal(preserved.dev, replacement.dev); assert.equal(preserved.ino, replacement.ino);
-    assert.equal(record(JSON.parse(await readFile(owner.lockFile, "utf8")))["nonce"], originalMarker["nonce"], "foreign mismatch must not clear the previous owner record");
+    const preserved = await lstat(ingress.path);
+    assert.equal(preserved.dev, replacement.dev);
+    assert.equal(preserved.ino, replacement.ino);
+    assert.equal(
+      record(JSON.parse(await readFile(owner.lockFile, "utf8")))["nonce"],
+      originalMarker["nonce"],
+      "foreign mismatch must not clear the previous owner record",
+    );
     assert.deepEqual(await exchange(ingress.path), { status: "foreign" });
   } finally {
-    await close(); await rejected?.terminate();
+    await closeForeign();
+    await rejected?.terminate();
+    try {
+      const remaining = await lstat(displacedPath);
+      assert.equal(remaining.dev, original.dev, "test cleanup must retain displaced socket identity");
+      assert.equal(remaining.ino, original.ino, "test cleanup must retain displaced socket identity");
+      await unlink(displacedPath);
+    } catch (cause) {
+      if (!(cause instanceof Error && "code" in cause && cause.code === "ENOENT")) { throw cause; }
+    }
   }
+
   const successor = await launch(campaign, domain, { ingress }); const boot = await successor.ready();
   const successorMarker = record(JSON.parse(await readFile(successor.lockFile, "utf8")));
-  assert.notEqual(successorMarker["nonce"], originalMarker["nonce"]); assert.equal(successorMarker["ownerEpoch"], boot.ownerEpoch);
-  assert.equal(successorMarker["lockDevice"], String(lockIdentity.dev)); assert.equal(successorMarker["lockInode"], String(lockIdentity.ino));
-  assert.deepEqual(boot.head, initial.head); await document(ingress.path, "A"); releasedDescriptors(await successor.finish());
+  assert.notEqual(successorMarker["nonce"], originalMarker["nonce"]);
+  assert.equal(successorMarker["ownerEpoch"], boot.ownerEpoch);
+  assert.equal(successorMarker["lockDevice"], String(lockIdentity.dev));
+  assert.equal(successorMarker["lockInode"], String(lockIdentity.ino));
+  assert.deepEqual(boot.head, initial.head);
+  await document(ingress.path, "A");
+  releasedDescriptors(await successor.finish());
   assert.equal(await readFile(successor.lockFile, "utf8"), "");
   assert.deepEqual(await readFile(ingress.document), documentBytes);
-  return { original: { device: original.dev, inode: original.ino }, foreign: { device: replacement.dev, inode: replacement.ino },
-    foreignEndpointPreserved: true, successorHead: boot.head, userBytesPreserved: true };
+  return {
+    original: { device: original.dev, inode: original.ino },
+    foreign: "live listener with distinct native inode",
+    foreignEndpointPreserved: true,
+    successorHead: boot.head,
+    userBytesPreserved: true,
+  };
 }
 
 export async function prematureIngressRelease(campaign: Campaign): Promise<unknown> {
