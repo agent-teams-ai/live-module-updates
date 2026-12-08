@@ -191,14 +191,14 @@ export async function foreignEndpoint(campaign: Campaign): Promise<unknown> {
   const failures: unknown[] = []; let result: unknown;
   try {
     const originalNode = await lstat(ingress.path);
-    const failed = await launch(campaign, domain, { ingress }); assert.deepEqual(await failed.native.exited, { code: 1, signal: null }); assert.match(failed.native.stderr(), /EADDRINUSE/u);
+    const failed = await launch(campaign, domain, { ingress }); assert.deepEqual(await failed.native.exited, { code: 1, signal: null }); assert.match(failed.native.stderr(), /ingress-existing-path-unowned/u);
     assert.equal((await failed.event("descriptor-open", { generation: "B" }))["opened"], 1); assert.equal((await failed.event("descriptor-closed", { generation: "B" }))["closed"], 1);
     const retainedNode = await lstat(ingress.path); assert.equal(retainedNode.ino, originalNode.ino); assert.equal(retainedNode.dev, originalNode.dev);
     assert.deepEqual(await exchange(ingress.path), { status: "foreign" }); assert.equal((await state(campaign.connection, domain)).head.generationId, "B");
     await close();
     const successor = await launch(campaign, domain, { ingress }); const boot = await successor.ready(); assert.equal(boot.head.generationId, "B"); await document(ingress.path, "B");
     assert.deepEqual(await receipt(successor, start["request"]), original); releasedDescriptors(await successor.finish()); assert.deepEqual(await readFile(ingress.document), documentBytes);
-    result = { failedExit: 1, refusedBind: "EADDRINUSE", foreignEndpointPreserved: true, canonicalReconstruction: boot.head, originalReceipt: original };
+    result = { failedExit: 1, refusal: "ingress-existing-path-unowned", foreignEndpointPreserved: true, canonicalReconstruction: boot.head, originalReceipt: original };
   } catch (cause) { failures.push(cause); }
   try { await close(); } catch (cause) { failures.push(cause); }
   if (failures.length === 1) { throw failures[0]; }
