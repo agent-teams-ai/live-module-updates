@@ -193,8 +193,6 @@ The rule currently supplies no required native status checks. A passing fixture
 and the maintainer review exception do not satisfy that bootstrap or establish
 a production native tuple, hostile execution, H1/H2 or consumer adoption.
 
-
-
 ### Live source checkpoint — 2026-12-09
 
 This checkpoint supersedes the December 7 live observations below where they conflict; historical test results and exact source identities remain unchanged.
