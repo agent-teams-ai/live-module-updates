@@ -238,10 +238,10 @@ their success cannot qualify stale-path recovery for E.2.
 
 ## E3 — exact stale document-ingress recovery after serving-Host crash
 
-Status: exact-head private TEST qualification passed on the implementation
-source in [LMU #41](https://github.com/agent-teams-ai/live-module-updates/pull/41),
-`2ed8159ba7c52faa5fb983a83f856d9e21f094ae`. The documentation-only final head
-and resulting-main verification are still pending. It extends E2's existing
+Status: exact-head private TEST qualification passed on the final PR head
+[`92868a046d966e8ff8b45c1e03748be669607b59`](https://github.com/agent-teams-ai/live-module-updates/commit/92868a046d966e8ff8b45c1e03748be669607b59)
+in [LMU #41](https://github.com/agent-teams-ai/live-module-updates/pull/41).
+Resulting-main verification remains pending. It extends E2's existing
 single-host PostgreSQL authority reference only; it does not change the public
 LMU operation, database schema, package, permissions or production Host.
 
@@ -268,15 +268,18 @@ The native campaign proves both sides of the boundary:
   old owner marker is not cleared. Only after that endpoint closes and the path
   disappears can a later owner bind and reconstruct the original head.
 
-On exact source `2ed8159ba7c52faa5fb983a83f856d9e21f094ae`, Native library
-[run 48080046576](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48080046576)
-passed 132/132; the complete PostgreSQL report contains eight public authority
-laws, 51 positive rows and 11 expected rejecting controls. The packed
-[run 48080046385](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48080046385)
-passed 49/49. The native evidence artifact
-[16177640524](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48080046576/artifacts/16177640524)
-has SHA-256
-`347f43393b4f81905fc00e406adb2bb85f147e648d747f5996ce0b863bf60afe`.
+On exact final PR head `92868a046d966e8ff8b45c1e03748be669607b59`, Native library
+[run 48083605958 / job 147537969306](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48083605958/job/147537969306)
+passed 132/132 with zero failures, cancellations, skips or TODOs. The complete
+PostgreSQL report has `complete=true`, eight public authority laws and 62 rows
+(51 positive, 11 expected rejecting controls). Packed headless
+[run 48083606094 / job 147537969528](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48083606094/job/147537969528)
+passed 49/49. Repository admission
+[run 48083607082 / job 147537972928](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48083607082/job/147537972928)
+reported `configured_not_qualified`, `issues: []`; this is not product
+admission. The exact-head `commit-author-identity` status also passed. The
+[native evidence artifact 16179680349](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48083605958/artifacts/16179680349)
+has SHA-256 `3c7dd2911b8420c1974cca7aaa3e5db718f30ac3b3e89cac033e9dd2b2ac4532`.
 
 The guarantee is limited to a post-ready process crash in the selected trusted
 Linux Host. A crash during the binding phase remains fail-closed. This does not
