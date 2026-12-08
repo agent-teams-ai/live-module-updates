@@ -2387,15 +2387,16 @@ The plan is not a release gate or permission to weaken existing protections.
 
 Navigation checked **2026-12-08** against main
 [`e11e6404`](https://github.com/agent-teams-ai/live-module-updates/tree/e11e640427d2dc5e35bbe8dcf31c841fbc2338c6)
-and the live PR records below. E3's exact implementation source
-[`2ed8159b`](https://github.com/agent-teams-ai/live-module-updates/tree/2ed8159ba7c52faa5fb983a83f856d9e21f094ae)
-passed its native 132/132 and packed 49/49 qualification; the documentation-only
-final head and resulting-main verification are pending. This table routes current
-work; it does not rename historical runs, turn a proposed refinement into a
-selected decision or replace an owner receipt. Re-read the actual main, PR head
-and owner state before the next edit or merge. Source delivery, exact-profile
-qualification, public release and product adoption remain separate. No public
-npm release or product adoption is established here.
+and the live PR records below. E3's final PR head
+[`92868a04`](https://github.com/agent-teams-ai/live-module-updates/commit/92868a046d966e8ff8b45c1e03748be669607b59)
+passed Native 132/132, Packed Headless 49/49, Repository Admission with
+`issues: []`, and the `commit-author-identity` status. Resulting-main
+verification remains pending. This table routes current work; it does not rename
+historical runs, turn a proposed refinement into a selected decision or replace
+an owner receipt. Re-read the actual main, PR head and owner state before the next
+edit or merge. Source delivery, exact-profile qualification, public release and
+product adoption remain separate. No public npm release or product adoption is
+established here.
 
 | Completion phase / task | Source and qualification state | Next bounded result / existing route |
 | --- | --- | --- |
@@ -2920,20 +2921,20 @@ The exact tests are
   old owner record. After the foreign listener closes and the path disappears,
   a later successor safely binds and reconstructs the unchanged head.
 
-The exact source checkpoint is
-[`2ed8159ba7c52faa5fb983a83f856d9e21f094ae`](https://github.com/agent-teams-ai/live-module-updates/commit/2ed8159ba7c52faa5fb983a83f856d9e21f094ae).
-Its [Native library run 48080046576 / job 147525315327](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48080046576/job/147525315327)
+The exact final PR head is
+[`92868a046d966e8ff8b45c1e03748be669607b59`](https://github.com/agent-teams-ai/live-module-updates/commit/92868a046d966e8ff8b45c1e03748be669607b59).
+Its [Native library run 48083605958 / job 147537969306](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48083605958/job/147537969306)
 passed **132/132** with zero failures, cancellations, skips or TODOs. The
 complete PostgreSQL report has `complete=true`, eight public authority laws,
 62 rows: 51 positive and 11 expected rejecting controls. The
-[packed headless qualification 48080046385 / job 147525315277](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48080046385/job/147525315277)
+[packed headless qualification 48083606094 / job 147537969528](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48083606094/job/147537969528)
 passed **49/49**. Repository admission
-[48080047383 / job 147525321877](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48080047383/job/147525321877)
+[48083607082 / job 147537972928](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48083607082/job/147537972928)
 reported `configured_not_qualified` with `issues: []`; that is not product
-admission. The retained
-[native evidence artifact 16177640524](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48080046576/artifacts/16177640524)
+admission. The exact-head `commit-author-identity` status passed. The retained
+[native evidence artifact 16179680349](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48083605958/artifacts/16179680349)
 has ZIP SHA-256
-`347f43393b4f81905fc00e406adb2bb85f147e648d747f5996ce0b863bf60afe`.
+`3c7dd2911b8420c1974cca7aaa3e5db718f30ac3b3e89cac033e9dd2b2ac4532`.
 The observed tool cohort is Node 24.22.3, TypeScript 7.0.2, PostgreSQL 19.0,
 util-linux flock 2.39.3, Electron 45.5.0 and Chromium 156.0.8078.109.
 
