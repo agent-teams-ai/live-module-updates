@@ -238,12 +238,16 @@ their success cannot qualify stale-path recovery for E.2.
 
 ## E3 — exact stale document-ingress recovery after serving-Host crash
 
-Status: E3 private TEST qualification passed on implementation source
-[`92868a046d966e8ff8b45c1e03748be669607b59`](https://github.com/agent-teams-ai/live-module-updates/commit/92868a046d966e8ff8b45c1e03748be669607b59)
-and documentation-only verification checkpoint
-[`d5dcf2bfe8d47fe9da45099f90a9241095421c2f`](https://github.com/agent-teams-ai/live-module-updates/commit/d5dcf2bfe8d47fe9da45099f90a9241095421c2f)
-in [LMU #41](https://github.com/agent-teams-ai/live-module-updates/pull/41).
-Resulting-main verification remains pending. It extends E2's existing
+Status: E3 private TEST qualification is merged in
+[LMU #41](https://github.com/agent-teams-ai/live-module-updates/pull/41) at
+[`bfb1d370`](https://github.com/agent-teams-ai/live-module-updates/commit/bfb1d3704b42c41a3f14cf27e0e424b135f43225).
+The combined resulting main after security PR #43 is
+[`2c166ff8`](https://github.com/agent-teams-ai/live-module-updates/commit/2c166ff84140daf5c729bd27cafb60664ad6b1a3).
+Its Native 132/132, Packed 49/49, Repository Admission and CodeQL checks passed.
+The resulting-main native artifact [16217170170](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48159611587/artifacts/16217170170)
+has SHA-256 `9a431dbd8ebead0c3f980d6648188ce1ce5377f82255553058647fe020786da1`.
+The report is `complete=true`, eight public authority laws and 62 rows
+(51 passed, 11 expected rejecting controls). This extends E2's existing
 single-host PostgreSQL authority reference only; it does not change the public
 LMU operation, database schema, package, permissions or production Host.
 
