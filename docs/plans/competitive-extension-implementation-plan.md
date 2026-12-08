@@ -2448,13 +2448,16 @@ selected trusted recyclable-process paths remain separate delivered TEST
 profiles. The [current source/owner inventory](agent-handoff-qualification-plan.md#live-source-checkpoint--2026-12-09)
 binds the latest external main revisions and accepted boundaries. Runtime main
 is `7960ced3`. Runtime [PR #239](https://github.com/agent-teams-ai/agent-runtime/pull/239)
-remains open on stale head `7805dbf4`, is not mergeable, and its current PR CI
-fails while Node compatibility and Documentation Protocol pass. The earlier
-`c8aa8e13` public Host/SDK TEST remains useful source-bound evidence, not an
-accepted H1 port. A separate H1 receiver branch is five commits ahead and 44
-behind current main; it is not an accepted PR. A new Runtime steering branch is
-ten commits ahead and two behind main but is incomplete: its factory binds
-`owner.steer` while the owner has no such method. Runtime issue
+remains open on updated head `60d50ddd` against stale base `8d89b28f`; it is
+still not mergeable. Its prior quick CI failure was traced to the isolated
+experiment compiling before the workspace provider/agent-execution dependency
+closure was built. The branch now explicitly builds that closure before the
+consumer, but the new exact head has not been qualified and the old base
+conflicts remain. The earlier `c8aa8e13` public Host/SDK TEST remains useful
+source-bound evidence, not an accepted H1 port. A separate H1 receiver branch
+remains five commits ahead and 44 behind current main; it is not an accepted PR.
+The Runtime steering branch is incomplete: its factory binds `owner.steer`
+while the owner has no such method. Runtime issue
 [#288](https://github.com/agent-teams-ai/agent-runtime/issues/288) records the
 compile-time defect and bounded completion work. Neither branch qualifies H1/H2.
 Orchestrator [PR #159](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/159)
@@ -2463,11 +2466,17 @@ publication whose publisher dies before returning its receipt; current resulting
 Documentation Protocol and Architecture workflows pass. This is useful lost-reply
 evidence, not full H1 continuation or production Host acceptance. Orchestrator
 [PR #163](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/163)
-is now Ready for review and mergeable, not Draft. Its Architecture, Documentation
-Protocol, Dependency Review and Documentation checks pass; OD-035 native workflow
-research remains queued and the required 1000-feature source/compiler/runtime
-qualification is outstanding. It is an FMS consumer dependency, not H2
-implementation. The selected I lane still depends on
+remains Ready for review and mergeable, but its OD-035 native workflow research
+has completed with a macOS Temporal failure: eight of nine matrix jobs passed,
+while the 80-wait control scenario failed with `waiting workflow control starvation`.
+Linux and Windows Temporal passed with 16/32 ms cancellation and 252/363 ms control
+completion. Diagnostic [PR #169](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/169)
+retains stage-level timings without relaxing the 3s/5s thresholds; its checks
+are still pending. The required 1000-feature source/compiler/runtime
+qualification is outstanding. #163 is an FMS consumer dependency, not H2
+implementation. Orchestrator [issue #168](https://github.com/agent-teams-ai/agent-teams-orchestrator/issues/168)
+tracks the missing durable Run/ResumeGate H1 owner implementation; [#167](https://github.com/agent-teams-ai/agent-teams-orchestrator/issues/167)
+tracks the H2/ADR-0119 decision conflict. The selected I lane still depends on
 [custody-keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1),
 which remains Draft with bounded native TEST evidence but no production/bootstrap
 qualification, plus an accepted Runtime execution port. EF public-contract
