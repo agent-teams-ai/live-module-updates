@@ -126,7 +126,7 @@ export class ExclusiveDocumentIngress {
           throw new AggregateError([cause, cleanup], "ingress bind and owner-marker cleanup failed", { cause: cleanup });
         }
       }
-      throw cause;
+      throw cause instanceof Error ? cause : new Error("ingress bind failed", { cause });
     }
   }
 
