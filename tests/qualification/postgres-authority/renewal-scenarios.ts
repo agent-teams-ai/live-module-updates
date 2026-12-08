@@ -235,6 +235,7 @@ export async function staleIngressRecovery(campaign: Campaign): Promise<unknown>
   assert.equal(ownerMarker["socketDevice"], String(stale.dev)); assert.equal(ownerMarker["socketInode"], String(stale.ino));
   assert.deepEqual(record(JSON.parse(await readFile(owner.lockFile, "utf8"))), ownerMarker, "the stable lock inode retains the exact crashed owner marker");
   let successor: HostClient | undefined; let result: unknown; let primary: unknown;
+  let successorSocketIdentity: { readonly dev: number; readonly ino: number } | undefined;
   try {
     successor = await launch(campaign, domain, { ingress });
     const boot = await successor.ready();
@@ -242,6 +243,7 @@ export async function staleIngressRecovery(campaign: Campaign): Promise<unknown>
     const successorMarker = record(JSON.parse(await readFile(successor.lockFile, "utf8")));
     assert.notEqual(successorMarker["nonce"], ownerMarker["nonce"]); assert.equal(successorMarker["ownerEpoch"], boot.ownerEpoch);
     const successorSocket = await lstat(ingress.path);
+    successorSocketIdentity = { dev: successorSocket.dev, ino: successorSocket.ino };
     assert.equal(successorMarker["socketDevice"], String(successorSocket.dev)); assert.equal(successorMarker["socketInode"], String(successorSocket.ino));
     assert.equal(successorMarker["lockDevice"], String(lockIdentity.dev)); assert.equal(successorMarker["lockInode"], String(lockIdentity.ino));
     await document(ingress.path, "B"); assert.deepEqual(await receipt(successor, updateResult["request"]), original);
@@ -254,11 +256,23 @@ export async function staleIngressRecovery(campaign: Campaign): Promise<unknown>
       nextPublication: next["request"], oldHeldInvocationRejected: true, userBytesPreserved: true };
   } catch (cause) { primary = cause; }
   const cleanupFailures: unknown[] = [];
-  try { await successor?.terminate(); } catch (cause) { cleanupFailures.push(cause); }
-  // Harness-only emergency cleanup after every owner has exited. A successful
-  // recovery removes its own socket through the normal close path.
-  try { const remaining = await lstat(ingress.path); if (remaining.isSocket()) { await unlink(ingress.path); } }
-  catch (cause) { if (!(cause instanceof Error && "code" in cause && cause.code === "ENOENT")) { cleanupFailures.push(cause); } }
+  let successorStopped = successor === undefined;
+  try { await successor?.terminate(); successorStopped = true; } catch (cause) { cleanupFailures.push(cause); }
+  // Harness-only cleanup is limited to the exact original or successor socket
+  // inode, and only after every owner process has exited. Never unlink a foreign
+  // replacement just because it occupies this fixture pathname.
+  if (successorStopped) {
+    try {
+      const remaining = await lstat(ingress.path);
+      assert.ok(remaining.isSocket(), "stale-ingress-cleanup-path-is-socket");
+      const originalSocket = remaining.dev === stale.dev && remaining.ino === stale.ino;
+      const successorSocket = successorSocketIdentity !== undefined && remaining.dev === successorSocketIdentity.dev && remaining.ino === successorSocketIdentity.ino;
+      assert.ok(originalSocket || successorSocket, "stale-ingress-cleanup-refuses-unowned-path");
+      await unlink(ingress.path);
+    } catch (cause) {
+      if (!(cause instanceof Error && "code" in cause && cause.code === "ENOENT")) { cleanupFailures.push(cause); }
+    }
+  }
   if (primary !== undefined) {
     const failure = primary instanceof Error ? primary : new Error("stale ingress recovery failed", { cause: primary });
     if (cleanupFailures.length > 0) { throw new AggregateError([failure, ...cleanupFailures], "stale ingress recovery and cleanup failed", { cause: failure }); }
