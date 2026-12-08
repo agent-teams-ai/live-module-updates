@@ -46,7 +46,9 @@ function probeEndpoint(path: string): Promise<EndpointProbe> {
   return new Promise((resolve, reject) => {
     const socket = createConnection(path);
     let settled = false;
-    const timer = setTimeout(() => finish(undefined, new Error("ingress-owner-probe-timeout")), 1_000);
+    const timer = setTimeout(() => {
+      finish(undefined, new Error("ingress-owner-probe-timeout"));
+    }, 1_000);
     timer.unref();
     const finish = (result?: EndpointProbe, cause?: unknown): void => {
       if (settled) { return; }
@@ -54,7 +56,9 @@ function probeEndpoint(path: string): Promise<EndpointProbe> {
       if (cause !== undefined) { reject(cause); return; }
       assert.ok(result !== undefined); resolve(result);
     };
-    socket.once("connect", () => finish("live"));
+    socket.once("connect", () => {
+      finish("live");
+    });
     socket.once("error", (cause: NodeJS.ErrnoException) => {
       if (cause.code === "ECONNREFUSED") { finish("stale"); }
       else if (cause.code === "ENOENT") { finish("missing"); }
@@ -118,7 +122,9 @@ export class ExclusiveDocumentIngress {
     } catch (cause) {
       if (!this.#owned && this.#markerNonce !== undefined) {
         try { this.#clearRawMarker(); }
-        catch (cleanup) { throw new AggregateError([cause, cleanup], "ingress bind and owner-marker cleanup failed", { cause }); }
+        catch (cleanup) {
+          throw new AggregateError([cause, cleanup], "ingress bind and owner-marker cleanup failed", { cause: cleanup });
+        }
       }
       throw cause;
     }
