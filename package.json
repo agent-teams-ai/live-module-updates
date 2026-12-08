@@ -74,10 +74,5 @@
     "@get-modular/resources": {
       "optional": true
     }
-  },
-  "pnpm": {
-    "overrides": {
-      "minimatch": "11.0.11"
-    }
   }
 }
