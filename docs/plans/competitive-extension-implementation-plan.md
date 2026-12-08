@@ -2399,9 +2399,15 @@ passed, and CodeQL passed. The resulting-main native evidence artifact
 has SHA-256 `9a431dbd8ebead0c3f980d6648188ce1ce5377f82255553058647fe020786da1`;
 its PostgreSQL report is `complete=true`, eight public authority laws, 62 rows
 (51 passed, 11 expected rejecting controls), including both E3 recovery and
-foreign-endpoint preservation witnesses. The separate Dependabot check reports
-an unresolved transitive `minimatch@10.2.6` security update; a narrow override
-to patched 11.0.11 is under qualification and is not yet claimed fixed.
+foreign-endpoint preservation witnesses. The transitive `minimatch@10.2.6` Dependabot failure was corrected in
+[PR #44](https://github.com/agent-teams-ai/live-module-updates/pull/44), merged
+at `01870cfa`: the workspace now pins all minimatch copies to patched 11.0.11.
+Exact PR-head Native 132/132, Packed 49/49, Admission, CodeQL and Identity
+passed. Resulting-main Native, Packed and Admission also passed; the resulting
+main native artifact [16218123029](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48164035416/artifacts/16218123029)
+has SHA-256 `1a22d6c18d64624297fc2fba1ffcf65af707970ed295a9056043099fde3298e2`
+and contains `complete=true`, eight authority laws, 62 rows (51 positive,
+11 expected rejects).
 This table routes current work; it does not rename historical runs, turn a
 proposed refinement into a selected decision or replace an owner receipt.
 Source delivery, exact-profile qualification, public release and product
@@ -2437,26 +2443,31 @@ active-head store. Read #38's exact-head and resulting-main evidence before
 claiming that stronger joined profile. External author usability, production
 Host integration and real provider/isolated-executor adoption remain separate.
 
-LMU ownership recheck on December 7: H1.0, the cooperative stream and the selected
-trusted recyclable-process paths are separate delivered TEST profiles. The
-[current source/owner inventory](agent-handoff-qualification-plan.md#live-source-checkpoint--2026-12-07)
-binds the latest external main revisions and accepted boundaries. Runtime main
-`f094a6fa` contains the interactive Host contract, but its provider/Host
-qualification remains synthetic; [Runtime #239](https://github.com/agent-teams-ai/agent-runtime/pull/239)
-is still open at its old PR head, and its `c8aa8e13` preparation is not an
-accepted merge. Orchestrator main `a151c6c` admits only `team-activation`;
-[ADR-0119](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/a151c6c879777f2740d9f502328620c4a7d218b3/docs/decisions/0119-manual-after-turn-portable-continuation-design.md)
-accepts a manual after-turn design, but implementation admission and role
-evidence remain pending. The selected I lane still needs the accepted
-[custody-keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1)
-native owner (open Draft) and Runtime execution port. EF's public-contract
-[#76](https://github.com/agent-teams-ai/extension-foundation/pull/76) remains
-an open proposal, not an admitted public SPI. Therefore do not implement a
-second provider, Run engine, scheduler, native keeper, permission store or
-product lifecycle in LMU. H1/H2/I and conditional J joins continue only when
-their actual owners supply the selected ports and product profile. #39 closes
-the agent-authored A.1 reproduction; the independent human author task remains
-open. Continue only independent LMU-owned evidence and the existing
+LMU ownership recheck on December 8: H1.0, the cooperative stream and the
+selected trusted recyclable-process paths remain separate delivered TEST
+profiles. The [current source/owner inventory](agent-handoff-qualification-plan.md#live-source-checkpoint--2026-12-07)
+binds the latest external main revisions and accepted boundaries. Runtime
+[PR #239](https://github.com/agent-teams-ai/agent-runtime/pull/239) remains open
+at head `7805dbf4` against base `8d89b28f`; its CI fails and its provider/Host
+qualification is not an accepted H1 port. Orchestrator [PR #159](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/159)
+merged as `ccfb93e0`, adding a real PostgreSQL TEST witness for a committed
+publication whose publisher dies before returning its receipt; resulting-main
+Node24 and Nested Growth checks are still running. This is useful lost-reply
+evidence, not full H1 continuation or production Host acceptance. Orchestrator
+[PR #163](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/163)
+remains Draft while its FMS 0.4.10 adoption awaits the required nested-growth
+and 1000-case qualification; it is not H2 implementation. The selected I lane
+still depends on [custody-keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1),
+which remains a native TEST candidate in Draft with production/bootstrap not
+qualified, plus an accepted Runtime execution port. EF public-contract
+[PR #76](https://github.com/agent-teams-ai/extension-foundation/pull/76) has
+merged at `83cdb3f4`; the public SPI contract is now accepted, but this alone
+does not qualify a hostile executor or product adoption. Therefore do not
+implement a second provider, Run engine, scheduler, native keeper, permission
+store or product lifecycle in LMU. H1/H2/I and conditional J joins continue only
+when their actual owners supply the selected ports and product profile. #39
+closes the agent-authored A.1 reproduction; the independent blind human author
+task remains open. Continue only independent LMU-owned evidence and the existing
 A.1 author reproduction below.
 
 The shared procfs/H1.0 **#28**, author **#26** and bounded UI **#27** increments
