@@ -2385,30 +2385,28 @@ native positive/negative E2E, actual review dispositions, final-head checks,
 ordinary merge and applicable resulting-main/release/consumer verification.
 The plan is not a release gate or permission to weaken existing protections.
 
-Navigation checked **2026-12-08** against main
-[`e11e6404`](https://github.com/agent-teams-ai/live-module-updates/tree/e11e640427d2dc5e35bbe8dcf31c841fbc2338c6)
-and the live PR records below. E3's private PostgreSQL/Linux Host implementation
-is carried by the source changes in [PR #41](https://github.com/agent-teams-ai/live-module-updates/pull/41):
-the source integration at
-[`775f8e84`](https://github.com/agent-teams-ai/live-module-updates/commit/775f8e8496fad1e90ebf98bd4b7f8beb34154fcb)
-and subsequent inode/foreign-endpoint/cleanup hardening in that PR's history.
-The commits [`92868a04`](https://github.com/agent-teams-ai/live-module-updates/commit/92868a046d966e8ff8b45c1e03748be669607b59)
-and [`d5dcf2bf`](https://github.com/agent-teams-ai/live-module-updates/commit/d5dcf2bfe8d47fe9da45099f90a9241095421c2f)
-are documentation-only navigation and evidence checkpoints, not implementation
-source. The latest exact PR head
-[`bf7bb94a`](https://github.com/agent-teams-ai/live-module-updates/commit/bf7bb94aa5156616bbe68555946143a8d21c96f6)
-passed Native 132/132, Packed Headless 49/49, Repository Admission with
-`issues: []` (configured-only), CodeQL and commit-author identity. Native
-evidence artifact
-[`16202410808`](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48135117100/artifacts/16202410808)
-has SHA-256 `0bafc4d18ff4601dce3ee43c215337af6f5899dfddefcde189a9878b9b784889`.
-Resulting-main verification remains pending until the requested independent
-`main-maintainer` approval and authorized merge. This table routes current
-work; it does not rename historical runs, turn a proposed refinement into a
-selected decision or replace an owner receipt. Re-read the actual main, PR head
-and owner state before the next edit or merge. Source delivery, exact-profile
-qualification, public release and product adoption remain separate. No public
-npm release or product adoption is established here.
+Navigation checked **2026-12-08** against resulting main
+[`2c166ff8`](https://github.com/agent-teams-ai/live-module-updates/commit/2c166ff84140daf5c729bd27cafb60664ad6b1a3).
+[PR #41](https://github.com/agent-teams-ai/live-module-updates/pull/41) merged as
+[`bfb1d370`](https://github.com/agent-teams-ai/live-module-updates/commit/bfb1d3704b42c41a3f14cf27e0e424b135f43225);
+[PR #43](https://github.com/agent-teams-ai/live-module-updates/pull/43) merged as
+[`2c166ff8`](https://github.com/agent-teams-ai/live-module-updates/commit/2c166ff84140daf5c729bd27cafb60664ad6b1a3).
+The resulting-main Native Library run [48159611587](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48159611587)
+passed, Packed Headless [48159611720](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48159611720)
+passed, Repository Admission [48159612878](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48159612878)
+passed, and CodeQL passed. The resulting-main native evidence artifact
+[16217170170](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48159611587/artifacts/16217170170)
+has SHA-256 `9a431dbd8ebead0c3f980d6648188ce1ce5377f82255553058647fe020786da1`;
+its PostgreSQL report is `complete=true`, eight public authority laws, 62 rows
+(51 passed, 11 expected rejecting controls), including both E3 recovery and
+foreign-endpoint preservation witnesses. The separate Dependabot check reports
+an unresolved transitive `minimatch@10.2.6` security update; a narrow override
+to patched 11.0.11 is under qualification and is not yet claimed fixed.
+This table routes current work; it does not rename historical runs, turn a
+proposed refinement into a selected decision or replace an owner receipt.
+Source delivery, exact-profile qualification, public release and product
+adoption remain separate. No public npm release or product adoption is
+established here.
 
 | Completion phase / task | Source and qualification state | Next bounded result / existing route |
 | --- | --- | --- |
