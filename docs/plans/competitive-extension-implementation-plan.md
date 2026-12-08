@@ -2385,15 +2385,30 @@ native positive/negative E2E, actual review dispositions, final-head checks,
 ordinary merge and applicable resulting-main/release/consumer verification.
 The plan is not a release gate or permission to weaken existing protections.
 
-Navigation checked **2026-12-02** against main
-[`8026557c`](https://github.com/agent-teams-ai/live-module-updates/tree/8026557c135105115a8381fd50ed11f1d5b2f63f)
-and the live PR records below. Its
-[native workflow](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46765144741)
-succeeded. This table routes current work; it does not rename historical runs,
-turn a proposed refinement into a selected decision or replace an owner receipt.
-Re-read the actual main, PR head and owner state before the next edit or merge.
-Source delivery, exact-profile qualification, public release and product adoption
-remain separate. No public npm release or product adoption is established here.
+Navigation checked **2026-12-08** against main
+[`e11e6404`](https://github.com/agent-teams-ai/live-module-updates/tree/e11e640427d2dc5e35bbe8dcf31c841fbc2338c6)
+and the live PR records below. E3's private PostgreSQL/Linux Host implementation
+is carried by the source changes in [PR #41](https://github.com/agent-teams-ai/live-module-updates/pull/41):
+the source integration at
+[`775f8e84`](https://github.com/agent-teams-ai/live-module-updates/commit/775f8e8496fad1e90ebf98bd4b7f8beb34154fcb)
+and subsequent inode/foreign-endpoint/cleanup hardening in that PR's history.
+The commits [`92868a04`](https://github.com/agent-teams-ai/live-module-updates/commit/92868a046d966e8ff8b45c1e03748be669607b59)
+and [`d5dcf2bf`](https://github.com/agent-teams-ai/live-module-updates/commit/d5dcf2bfe8d47fe9da45099f90a9241095421c2f)
+are documentation-only navigation and evidence checkpoints, not implementation
+source. The latest exact PR head
+[`bf7bb94a`](https://github.com/agent-teams-ai/live-module-updates/commit/bf7bb94aa5156616bbe68555946143a8d21c96f6)
+passed Native 132/132, Packed Headless 49/49, Repository Admission with
+`issues: []` (configured-only), CodeQL and commit-author identity. Native
+evidence artifact
+[`16202410808`](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48135117100/artifacts/16202410808)
+has SHA-256 `0bafc4d18ff4601dce3ee43c215337af6f5899dfddefcde189a9878b9b784889`.
+Resulting-main verification remains pending until the requested independent
+`main-maintainer` approval and authorized merge. This table routes current
+work; it does not rename historical runs, turn a proposed refinement into a
+selected decision or replace an owner receipt. Re-read the actual main, PR head
+and owner state before the next edit or merge. Source delivery, exact-profile
+qualification, public release and product adoption remain separate. No public
+npm release or product adoption is established here.
 
 | Completion phase / task | Source and qualification state | Next bounded result / existing route |
 | --- | --- | --- |
@@ -2881,6 +2896,67 @@ unbounded history, production Host adoption or product lifecycle. Preserve the
 existing close/receipt/owner boundaries; do not add a force-kill fallback,
 second coordinator or another active-head store.
 
+
+### E3 — owned stale document-ingress recovery after serving-Host crash, 2026-12-08
+
+E3 extends only the private PostgreSQL/Linux Host reference from E2. It does
+not add a public LMU API, another coordinator, a second lifecycle owner or a
+new durable store. The implementation remains in the existing
+`tests/qualification/postgres-authority` fixture and reuses the stable
+`owner.lock` inode already held by the serving Host.
+
+Before binding, the Host records a bounded `binding` marker in that existing
+lock file; after the socket is actually listening, it records the exact socket
+device/inode and only then emits ready. The marker binds the exact socket path,
+owner epoch, PID/nonce and lock device/inode. On successor startup, recovery
+requires the same stable lock inode, an older owner epoch, a `bound` marker
+and an exact socket identity match. The successor probes the path and requires
+`ECONNREFUSED`, then rechecks the marker and socket inode before unlinking
+only that proven stale socket. Live, unknown, malformed, binding-phase,
+mismatched or foreign endpoints fail closed and remain untouched. Normal close
+clears the marker only after the original server has closed.
+
+The exact tests are
+`staleIngressRecovery` and `staleIngressForeignReplacement` in
+`tests/qualification/postgres-authority/renewal-scenarios.ts`, registered in
+`scenarios.ts::runCampaign` and exercised by
+`tests/module/postgres-authority-e2e.test.ts`.
+
+- `crashed-host-recovers-owned-stale-document-ingress`: the test commits B,
+  holds real B ingress work, SIGKILLs the serving Host, observes the old socket
+  pathname and rejected old invocation, then starts a successor on the same
+  path. The successor reconstructs the exact B/head/1 and original receipt,
+  successfully publishes C and preserves user document bytes.
+- `stale-ingress-foreign-replacement-preserved`: a live foreign listener is
+  installed with a distinct native inode while the old marker remains. The
+  successor refuses without unlinking the foreign endpoint or clearing the
+  old owner record. After the foreign listener closes and the path disappears,
+  a later successor safely binds and reconstructs the unchanged head.
+
+The implementation source is
+[`92868a046d966e8ff8b45c1e03748be669607b59`](https://github.com/agent-teams-ai/live-module-updates/commit/92868a046d966e8ff8b45c1e03748be669607b59);
+the documentation-only verification checkpoint is
+[`d5dcf2bfe8d47fe9da45099f90a9241095421c2f`](https://github.com/agent-teams-ai/live-module-updates/commit/d5dcf2bfe8d47fe9da45099f90a9241095421c2f).
+At that checkpoint, [Native library run 48113374748 / job 147644142134](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48113374748/job/147644142134)
+passed **132/132** with zero failures, cancellations, skips or TODOs. The
+complete PostgreSQL report has `complete=true`, eight public authority laws,
+62 rows: 51 positive and 11 expected rejecting controls. The
+[packed headless qualification 48113374756 / job 147644142379](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48113374756/job/147644142379)
+passed **49/49**. Repository admission
+[48113375018 / job 147644143729](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48113375018/job/147644143729)
+reported `configured_not_qualified` with `issues: []`; that is not product
+admission. The exact-head `commit-author-identity` status passed. The retained
+[native evidence artifact 16193501081](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48113374748/artifacts/16193501081)
+has ZIP SHA-256 `cda4d463c50445213c62e9da2f98ac398708e3947a8ba03adf409bfb221c0bf8`.
+The observed tool cohort is Node 24.22.3, TypeScript 7.0.2, PostgreSQL 19.0,
+util-linux flock 2.39.3, Electron 45.5.0 and Chromium 156.0.8078.109.
+
+This qualifies only the selected **post-ready serving-Host process-crash
+recovery** on one Linux host. The binding-phase crash window intentionally
+remains fail-closed; this is not power-loss durability, hostile same-UID
+containment, native-owner restart, distributed/multi-host failover, public
+Host adoption, npm release or production product adoption. The existing E2
+quiescent-renewal limits and all original receipts remain unchanged.
 
 ### Central producer compatibility checkpoint — 2026-12-04
 

@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # Agent instructions
 
 Read [AGENTS.md](AGENTS.md) and follow its repository-owned profile, current

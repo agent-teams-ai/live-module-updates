@@ -236,6 +236,60 @@ An ingress socket left behind by a crashed process is not repaired by this
 profile. Existing B.1 SIGKILL recovery cases do not enable this new ingress;
 their success cannot qualify stale-path recovery for E.2.
 
+## E3 — exact stale document-ingress recovery after serving-Host crash
+
+Status: E3 private TEST qualification passed on implementation source
+[`92868a046d966e8ff8b45c1e03748be669607b59`](https://github.com/agent-teams-ai/live-module-updates/commit/92868a046d966e8ff8b45c1e03748be669607b59)
+and documentation-only verification checkpoint
+[`d5dcf2bfe8d47fe9da45099f90a9241095421c2f`](https://github.com/agent-teams-ai/live-module-updates/commit/d5dcf2bfe8d47fe9da45099f90a9241095421c2f)
+in [LMU #41](https://github.com/agent-teams-ai/live-module-updates/pull/41).
+Resulting-main verification remains pending. It extends E2's existing
+single-host PostgreSQL authority reference only; it does not change the public
+LMU operation, database schema, package, permissions or production Host.
+
+The existing stable `owner.lock` inode remains the one process-exclusion and
+marker owner. The same Host writes a bounded intent marker before binding and
+records the exact bound socket device/inode before it reports ready. The marker
+binds the path, phase, owner epoch, PID/nonce and stable lock device/inode. A
+successor may remove an existing path only when the marker is complete and
+bound, the lock identity matches, the previous epoch is older, the path is the
+same socket inode, a real probe returns `ECONNREFUSED`, and a second marker and
+inode check still match. A live endpoint, unknown probe, missing/malformed
+marker, binding-phase ambiguity, changed lock identity or foreign socket is
+preserved and startup fails closed. Normal close clears the marker after native
+server close. No sidecar, database row, second journal, second lifecycle or
+active-head store is introduced.
+
+The native campaign proves both sides of the boundary:
+
+- After durable B publication and a real held B ingress invocation, SIGKILL
+  leaves the exact old socket pathname. The original invocation is rejected;
+  a successor binds the same path, reconstructs B/head/1 and its original
+  receipt, publishes C and preserves the document bytes.
+- A foreign live endpoint with a distinct device/inode is not unlinked and the
+  old owner marker is not cleared. Only after that endpoint closes and the path
+  disappears can a later owner bind and reconstruct the original head.
+
+On documentation-only verification checkpoint `d5dcf2bfe8d47fe9da45099f90a9241095421c2f`, Native library
+[run 48113374748 / job 147644142134](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48113374748/job/147644142134)
+passed 132/132 with zero failures, cancellations, skips or TODOs. The complete
+PostgreSQL report has `complete=true`, eight public authority laws and 62 rows
+(51 positive, 11 expected rejecting controls). Packed headless
+[run 48113374756 / job 147644142379](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48113374756/job/147644142379)
+passed 49/49. Repository admission
+[run 48113375018 / job 147644143729](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48113375018/job/147644143729)
+reported `configured_not_qualified`, `issues: []`; this is not product
+admission. The exact-head `commit-author-identity` status also passed. The
+[native evidence artifact 16193501081](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48113374748/artifacts/16193501081)
+has SHA-256 `cda4d463c50445213c62e9da2f98ac398708e3947a8ba03adf409bfb221c0bf8`.
+
+The guarantee is limited to a post-ready process crash in the selected trusted
+Linux Host. A crash during the binding phase remains fail-closed. This does not
+claim power-loss durability, hostile same-UID protection, recovery after native
+owner loss, distributed/multi-host failover, production adoption or a public
+LMU release. The earlier E2 result remains separately scoped to quiescent
+same-head renewal; E3 adds only the exact stale-ingress recovery case.
+
 ## Selected installed-document continuation
 
 The owner's 2026-11-28 A/B/F continuation selects the same sole PostgreSQL
