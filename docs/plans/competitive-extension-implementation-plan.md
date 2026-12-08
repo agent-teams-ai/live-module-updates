@@ -2387,8 +2387,10 @@ The plan is not a release gate or permission to weaken existing protections.
 
 Navigation checked **2026-12-08** against main
 [`e11e6404`](https://github.com/agent-teams-ai/live-module-updates/tree/e11e640427d2dc5e35bbe8dcf31c841fbc2338c6)
-and the live PR records below. E3's final PR head
+and the live PR records below. E3 implementation source
 [`92868a04`](https://github.com/agent-teams-ai/live-module-updates/commit/92868a046d966e8ff8b45c1e03748be669607b59)
+and documentation-only verification checkpoint
+[`d5dcf2bf`](https://github.com/agent-teams-ai/live-module-updates/commit/d5dcf2bfe8d47fe9da45099f90a9241095421c2f)
 passed Native 132/132, Packed Headless 49/49, Repository Admission with
 `issues: []`, and the `commit-author-identity` status. Resulting-main
 verification remains pending. This table routes current work; it does not rename
@@ -2921,20 +2923,21 @@ The exact tests are
   old owner record. After the foreign listener closes and the path disappears,
   a later successor safely binds and reconstructs the unchanged head.
 
-The exact final PR head is
-[`92868a046d966e8ff8b45c1e03748be669607b59`](https://github.com/agent-teams-ai/live-module-updates/commit/92868a046d966e8ff8b45c1e03748be669607b59).
-Its [Native library run 48083605958 / job 147537969306](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48083605958/job/147537969306)
+The implementation source is
+[`92868a046d966e8ff8b45c1e03748be669607b59`](https://github.com/agent-teams-ai/live-module-updates/commit/92868a046d966e8ff8b45c1e03748be669607b59);
+the documentation-only verification checkpoint is
+[`d5dcf2bfe8d47fe9da45099f90a9241095421c2f`](https://github.com/agent-teams-ai/live-module-updates/commit/d5dcf2bfe8d47fe9da45099f90a9241095421c2f).
+At that checkpoint, [Native library run 48113374748 / job 147644142134](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48113374748/job/147644142134)
 passed **132/132** with zero failures, cancellations, skips or TODOs. The
 complete PostgreSQL report has `complete=true`, eight public authority laws,
 62 rows: 51 positive and 11 expected rejecting controls. The
-[packed headless qualification 48083606094 / job 147537969528](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48083606094/job/147537969528)
+[packed headless qualification 48113374756 / job 147644142379](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48113374756/job/147644142379)
 passed **49/49**. Repository admission
-[48083607082 / job 147537972928](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48083607082/job/147537972928)
+[48113375018 / job 147644143729](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48113375018/job/147644143729)
 reported `configured_not_qualified` with `issues: []`; that is not product
 admission. The exact-head `commit-author-identity` status passed. The retained
-[native evidence artifact 16179680349](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48083605958/artifacts/16179680349)
-has ZIP SHA-256
-`3c7dd2911b8420c1974cca7aaa3e5db718f30ac3b3e89cac033e9dd2b2ac4532`.
+[native evidence artifact 16193501081](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48113374748/artifacts/16193501081)
+has ZIP SHA-256 `cda4d463c50445213c62e9da2f98ac398708e3947a8ba03adf409bfb221c0bf8`.
 The observed tool cohort is Node 24.22.3, TypeScript 7.0.2, PostgreSQL 19.0,
 util-linux flock 2.39.3, Electron 45.5.0 and Chromium 156.0.8078.109.
 
