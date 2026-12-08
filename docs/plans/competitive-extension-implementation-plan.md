@@ -2387,18 +2387,28 @@ The plan is not a release gate or permission to weaken existing protections.
 
 Navigation checked **2026-12-08** against main
 [`e11e6404`](https://github.com/agent-teams-ai/live-module-updates/tree/e11e640427d2dc5e35bbe8dcf31c841fbc2338c6)
-and the live PR records below. E3 implementation source
-[`92868a04`](https://github.com/agent-teams-ai/live-module-updates/commit/92868a046d966e8ff8b45c1e03748be669607b59)
-and documentation-only verification checkpoint
-[`d5dcf2bf`](https://github.com/agent-teams-ai/live-module-updates/commit/d5dcf2bfe8d47fe9da45099f90a9241095421c2f)
+and the live PR records below. E3's private PostgreSQL/Linux Host implementation
+is carried by the source changes in [PR #41](https://github.com/agent-teams-ai/live-module-updates/pull/41):
+the source integration at
+[`775f8e84`](https://github.com/agent-teams-ai/live-module-updates/commit/775f8e8496fad1e90ebf98bd4b7f8beb34154fcb)
+and subsequent inode/foreign-endpoint/cleanup hardening in that PR's history.
+The commits [`92868a04`](https://github.com/agent-teams-ai/live-module-updates/commit/92868a046d966e8ff8b45c1e03748be669607b59)
+and [`d5dcf2bf`](https://github.com/agent-teams-ai/live-module-updates/commit/d5dcf2bfe8d47fe9da45099f90a9241095421c2f)
+are documentation-only navigation and evidence checkpoints, not implementation
+source. The latest exact PR head
+[`bf7bb94a`](https://github.com/agent-teams-ai/live-module-updates/commit/bf7bb94aa5156616bbe68555946143a8d21c96f6)
 passed Native 132/132, Packed Headless 49/49, Repository Admission with
-`issues: []`, and the `commit-author-identity` status. Resulting-main
-verification remains pending. This table routes current work; it does not rename
-historical runs, turn a proposed refinement into a selected decision or replace
-an owner receipt. Re-read the actual main, PR head and owner state before the next
-edit or merge. Source delivery, exact-profile qualification, public release and
-product adoption remain separate. No public npm release or product adoption is
-established here.
+`issues: []` (configured-only), CodeQL and commit-author identity. Native
+evidence artifact
+[`16202410808`](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48135117100/artifacts/16202410808)
+has SHA-256 `0bafc4d18ff4601dce3ee43c215337af6f5899dfddefcde189a9878b9b784889`.
+Resulting-main verification remains pending until the requested independent
+`main-maintainer` approval and authorized merge. This table routes current
+work; it does not rename historical runs, turn a proposed refinement into a
+selected decision or replace an owner receipt. Re-read the actual main, PR head
+and owner state before the next edit or merge. Source delivery, exact-profile
+qualification, public release and product adoption remain separate. No public
+npm release or product adoption is established here.
 
 | Completion phase / task | Source and qualification state | Next bounded result / existing route |
 | --- | --- | --- |
