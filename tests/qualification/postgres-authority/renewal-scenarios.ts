@@ -312,6 +312,8 @@ export async function staleIngressForeignReplacement(campaign: Campaign): Promis
   });
   let foreignListening = false;
   let rejected: HostClient | undefined;
+  let foreignIdentity: { readonly dev: number; readonly ino: number } | undefined;
+  let primary: unknown;
   const closeForeign = async (): Promise<void> => {
     for (const socket of sockets) { socket.destroy(); }
     if (foreignListening) { await closeServer(foreign); foreignListening = false; }
@@ -325,6 +327,7 @@ export async function staleIngressForeignReplacement(campaign: Campaign): Promis
       replacement.dev !== original.dev || replacement.ino !== original.ino,
       "foreign replacement must have a distinct native filesystem identity",
     );
+    foreignIdentity = { dev: replacement.dev, ino: replacement.ino };
     await unlink(displacedPath);
 
     rejected = await launch(campaign, domain, { ingress });
@@ -339,18 +342,28 @@ export async function staleIngressForeignReplacement(campaign: Campaign): Promis
       "foreign mismatch must not clear the previous owner record",
     );
     assert.deepEqual(await exchange(ingress.path), { status: "foreign" });
-  } finally {
-    await closeForeign();
-    await rejected?.terminate();
-    try {
-      const remaining = await lstat(displacedPath);
-      assert.equal(remaining.dev, original.dev, "test cleanup must retain displaced socket identity");
-      assert.equal(remaining.ino, original.ino, "test cleanup must retain displaced socket identity");
-      await unlink(displacedPath);
-    } catch (cause) {
-      if (!(cause instanceof Error && "code" in cause && cause.code === "ENOENT")) { throw cause; }
-    }
+  } catch (cause) {
+    primary = cause;
   }
+  const cleanupFailures: unknown[] = [];
+  try { await closeForeign(); } catch (cause) { cleanupFailures.push(cause); }
+  try { await rejected?.terminate(); } catch (cause) { cleanupFailures.push(cause); }
+  try {
+    const remaining = await lstat(displacedPath);
+    assert.equal(remaining.dev, original.dev, "test cleanup must retain displaced socket identity");
+    assert.equal(remaining.ino, original.ino, "test cleanup must retain displaced socket identity");
+    await unlink(displacedPath);
+  } catch (cause) {
+    if (!(cause instanceof Error && "code" in cause && cause.code === "ENOENT")) { cleanupFailures.push(cause); }
+  }
+  if (primary !== undefined) {
+    const failure = primary instanceof Error ? primary : new Error("foreign ingress replacement failed", { cause: primary });
+    if (cleanupFailures.length > 0) {
+      throw new AggregateError([failure, ...cleanupFailures], "foreign ingress replacement and cleanup failed", { cause: failure });
+    }
+    throw failure;
+  }
+  if (cleanupFailures.length > 0) { throw new AggregateError(cleanupFailures, "foreign ingress replacement cleanup failed"); }
 
   const successor = await launch(campaign, domain, { ingress }); const boot = await successor.ready();
   const successorMarker = record(JSON.parse(await readFile(successor.lockFile, "utf8")));
@@ -365,7 +378,7 @@ export async function staleIngressForeignReplacement(campaign: Campaign): Promis
   assert.deepEqual(await readFile(ingress.document), documentBytes);
   return {
     original: { device: original.dev, inode: original.ino },
-    foreign: "live listener with distinct native inode",
+    foreign: foreignIdentity,
     foreignEndpointPreserved: true,
     successorHead: boot.head,
     userBytesPreserved: true,
