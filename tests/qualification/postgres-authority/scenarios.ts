@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { openSqlSession } from "./infrastructure.ts";
 import { nativeDescriptors } from "./process-fixture.ts";
 import { record, requestFor, string } from "./protocol.ts";
-import { disabledIngressRestart, foreignEndpoint, historyRenewal, incompleteCloseRecovery, pendingPublicationRenewal, prematureIngressRelease } from "./renewal-scenarios.ts";
+import { disabledIngressRestart, foreignEndpoint, historyRenewal, incompleteCloseRecovery, pendingPublicationRenewal, prematureIngressRelease, staleIngressForeignReplacement, staleIngressRecovery } from "./renewal-scenarios.ts";
 import { backend, closed, eventually, launch, number, originalIntent, processState, state, update, useful,
   type Campaign, type HostClient } from "./scenario-support.ts";
 
@@ -256,8 +256,9 @@ export async function runCampaign(campaign: Campaign, report: (rows: readonly Ev
     ["reconciliation-visibility-admission-gate", () => visibilityWitness(campaign, "reconciliation", false)],
     ["quiescent-renewal-preserves-canonical-head-and-history", () => historyRenewal(campaign)],
     ["quiescent-renewal-joins-original-pending-publication", () => pendingPublicationRenewal(campaign)],
+    ["crashed-host-recovers-owned-stale-document-ingress", () => staleIngressRecovery(campaign)],
     ["incomplete-close-retains-ingress-until-bounded-recovery", () => incompleteCloseRecovery(campaign)],
-    ["foreign-exclusive-endpoint-is-preserved-on-bind-failure", () => foreignEndpoint(campaign)],
+    ["unowned-foreign-endpoint-is-preserved-before-bind", () => foreignEndpoint(campaign)],
     ["disabled-restart-preserves-user-data-without-ingress", () => disabledIngressRestart(campaign)],
   ];
   for (const [name, run] of cases) { rows.push({ name, outcome: "passed", evidence: await run() }); await report(rows); }
@@ -266,6 +267,7 @@ export async function runCampaign(campaign: Campaign, report: (rows: readonly Ev
     await report(rows);
   }
   rows.push({ name: "premature-exclusive-ingress-release-rejected", outcome: "rejected", evidence: await prematureIngressRelease(campaign) });
+  rows.push({ name: "stale-ingress-foreign-replacement-preserved", outcome: "rejected", evidence: await staleIngressForeignReplacement(campaign) });
   await report(rows);
   return rows;
 }

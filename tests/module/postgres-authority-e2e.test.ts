@@ -196,8 +196,8 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
       context.diagnostic(progress.at(-1)?.name ?? "native campaign");
       await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows: progress }, null, 2) + "\n");
     });
-    assert.equal(rows.filter(row => row.outcome === "passed").length, 17);
-    assert.equal(rows.filter(row => row.outcome === "rejected").length, 3);
+    assert.equal(rows.filter(row => row.outcome === "passed").length, 18);
+    assert.equal(rows.filter(row => row.outcome === "rejected").length, 4);
     const authorityRows = rows;
     const managementRows = await runManagementCases(campaign, async progress => {
       context.diagnostic(progress.at(-1)?.name ?? "management reference campaign");
@@ -259,8 +259,8 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
     rows = [...rows, ...ownerRows];
     await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows }, null, 2) + "\n");
     assert.equal(new Set(rows.map(row => row.name)).size, rows.length, "native evidence rows must name distinct executed cases");
-    assert.equal(rows.filter(row => row.outcome === "passed").length, 38 + cohortNames.length + cohortOwnerNames.length);
-    assert.equal(rows.filter(row => row.outcome === "rejected").length, 7 + cohortControls.length + cohortOwnerControls.length);
+    assert.equal(rows.filter(row => row.outcome === "passed").length, 39 + cohortNames.length + cohortOwnerNames.length);
+    assert.equal(rows.filter(row => row.outcome === "rejected").length, 8 + cohortControls.length + cohortOwnerControls.length);
     assert.equal(campaign.orphanClients.size, 0, "a deliberately orphaned native SQL client is still unsettled");
     await writeFile(join(fixture.destination, "postgres-server.log"), await cluster.log());
   } catch (cause) {
