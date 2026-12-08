@@ -2443,31 +2443,42 @@ active-head store. Read #38's exact-head and resulting-main evidence before
 claiming that stronger joined profile. External author usability, production
 Host integration and real provider/isolated-executor adoption remain separate.
 
-LMU ownership recheck on December 8: H1.0, the cooperative stream and the
+LMU ownership recheck on December 9: H1.0, the cooperative stream and the
 selected trusted recyclable-process paths remain separate delivered TEST
-profiles. The [current source/owner inventory](agent-handoff-qualification-plan.md#live-source-checkpoint--2026-12-07)
-binds the latest external main revisions and accepted boundaries. Runtime
-[PR #239](https://github.com/agent-teams-ai/agent-runtime/pull/239) remains open
-at head `7805dbf4` against base `8d89b28f`; its CI fails and its provider/Host
-qualification is not an accepted H1 port. Orchestrator [PR #159](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/159)
+profiles. The [current source/owner inventory](agent-handoff-qualification-plan.md#live-source-checkpoint--2026-12-09)
+binds the latest external main revisions and accepted boundaries. Runtime main
+is `7960ced3`. Runtime [PR #239](https://github.com/agent-teams-ai/agent-runtime/pull/239)
+remains open on stale head `7805dbf4`, is not mergeable, and its current PR CI
+fails while Node compatibility and Documentation Protocol pass. The earlier
+`c8aa8e13` public Host/SDK TEST remains useful source-bound evidence, not an
+accepted H1 port. A separate H1 receiver branch is five commits ahead and 44
+behind current main; it is not an accepted PR. A new Runtime steering branch is
+ten commits ahead and two behind main but is incomplete: its factory binds
+`owner.steer` while the owner has no such method. Runtime issue
+[#288](https://github.com/agent-teams-ai/agent-runtime/issues/288) records the
+compile-time defect and bounded completion work. Neither branch qualifies H1/H2.
+Orchestrator [PR #159](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/159)
 merged as `ccfb93e0`, adding a real PostgreSQL TEST witness for a committed
-publication whose publisher dies before returning its receipt; resulting-main
-Node24 and Nested Growth checks are still running. This is useful lost-reply
+publication whose publisher dies before returning its receipt; current resulting-main
+Documentation Protocol and Architecture workflows pass. This is useful lost-reply
 evidence, not full H1 continuation or production Host acceptance. Orchestrator
 [PR #163](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/163)
-remains Draft while its FMS 0.4.10 adoption awaits the required nested-growth
-and 1000-case qualification; it is not H2 implementation. The selected I lane
-still depends on [custody-keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1),
-which remains a native TEST candidate in Draft with production/bootstrap not
-qualified, plus an accepted Runtime execution port. EF public-contract
+is now Ready for review and mergeable, not Draft. Its Architecture, Documentation
+Protocol, Dependency Review and Documentation checks pass; OD-035 native workflow
+research remains queued and the required 1000-feature source/compiler/runtime
+qualification is outstanding. It is an FMS consumer dependency, not H2
+implementation. The selected I lane still depends on
+[custody-keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1),
+which remains Draft with bounded native TEST evidence but no production/bootstrap
+qualification, plus an accepted Runtime execution port. EF public-contract
 [PR #76](https://github.com/agent-teams-ai/extension-foundation/pull/76) has
-merged at `83cdb3f4`; the public SPI contract is now accepted, but this alone
-does not qualify a hostile executor or product adoption. Therefore do not
-implement a second provider, Run engine, scheduler, native keeper, permission
-store or product lifecycle in LMU. H1/H2/I and conditional J joins continue only
-when their actual owners supply the selected ports and product profile. #39
-closes the agent-authored A.1 reproduction; the independent blind human author
-task remains open. Continue only independent LMU-owned evidence and the existing
+merged at `83cdb3f4`; the public SPI contract is accepted, but this alone does
+not qualify a hostile executor or product adoption. Therefore do not implement
+a second provider, Run engine, scheduler, native keeper, permission store or
+product lifecycle in LMU. H1/H2/I and conditional J joins continue only when
+their actual owners supply the selected ports and product profile. #39 closes
+the agent-authored A.1 reproduction; the independent blind human author task
+remains open. Continue only independent LMU-owned evidence and the existing
 A.1 author reproduction below.
 
 The shared procfs/H1.0 **#28**, author **#26** and bounded UI **#27** increments
