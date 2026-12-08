@@ -2882,6 +2882,66 @@ existing close/receipt/owner boundaries; do not add a force-kill fallback,
 second coordinator or another active-head store.
 
 
+### E3 — owned stale document-ingress recovery after serving-Host crash, 2026-12-08
+
+E3 extends only the private PostgreSQL/Linux Host reference from E2. It does
+not add a public LMU API, another coordinator, a second lifecycle owner or a
+new durable store. The implementation remains in the existing
+`tests/qualification/postgres-authority` fixture and reuses the stable
+`owner.lock` inode already held by the serving Host.
+
+Before binding, the Host records a bounded `binding` marker in that existing
+lock file; after the socket is actually listening, it records the exact socket
+device/inode and only then emits ready. The marker binds the exact socket path,
+owner epoch, PID/nonce and lock device/inode. On successor startup, recovery
+requires the same stable lock inode, an older owner epoch, a `bound` marker
+and an exact socket identity match. The successor probes the path and requires
+`ECONNREFUSED`, then rechecks the marker and socket inode before unlinking
+only that proven stale socket. Live, unknown, malformed, binding-phase,
+mismatched or foreign endpoints fail closed and remain untouched. Normal close
+clears the marker only after the original server has closed.
+
+The exact tests are
+`staleIngressRecovery` and `staleIngressForeignReplacement` in
+`tests/qualification/postgres-authority/renewal-scenarios.ts`, registered in
+`scenarios.ts::runCampaign` and exercised by
+`tests/module/postgres-authority-e2e.test.ts`.
+
+- `crashed-host-recovers-owned-stale-document-ingress`: the test commits B,
+  holds real B ingress work, SIGKILLs the serving Host, observes the old socket
+  pathname and rejected old invocation, then starts a successor on the same
+  path. The successor reconstructs the exact B/head/1 and original receipt,
+  successfully publishes C and preserves user document bytes.
+- `stale-ingress-foreign-replacement-preserved`: a live foreign listener is
+  installed with a distinct native inode while the old marker remains. The
+  successor refuses without unlinking the foreign endpoint or clearing the
+  old owner record. After the foreign listener closes and the path disappears,
+  a later successor safely binds and reconstructs the unchanged head.
+
+The exact source checkpoint is
+[`2ed8159ba7c52faa5fb983a83f856d9e21f094ae`](https://github.com/agent-teams-ai/live-module-updates/commit/2ed8159ba7c52faa5fb983a83f856d9e21f094ae).
+Its [Native library run 48080046576 / job 147525315327](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48080046576/job/147525315327)
+passed **132/132** with zero failures, cancellations, skips or TODOs. The
+complete PostgreSQL report has `complete=true`, eight public authority laws,
+62 rows: 51 positive and 11 expected rejecting controls. The
+[packed headless qualification 48080046385 / job 147525315277](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48080046385/job/147525315277)
+passed **49/49**. Repository admission
+[48080047383 / job 147525321877](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48080047383/job/147525321877)
+reported `configured_not_qualified` with `issues: []`; that is not product
+admission. The retained
+[native evidence artifact 16177640524](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48080046576/artifacts/16177640524)
+has ZIP SHA-256
+`347f43393b4f81905fc00e406adb2bb85f147e648d747f5996ce0b863bf60afe`.
+The observed tool cohort is Node 24.22.3, TypeScript 7.0.2, PostgreSQL 19.0,
+util-linux flock 2.39.3, Electron 45.5.0 and Chromium 156.0.8078.109.
+
+This qualifies only the selected **post-ready serving-Host process-crash
+recovery** on one Linux host. The binding-phase crash window intentionally
+remains fail-closed; this is not power-loss durability, hostile same-UID
+containment, native-owner restart, distributed/multi-host failover, public
+Host adoption, npm release or production product adoption. The existing E2
+quiescent-renewal limits and all original receipts remain unchanged.
+
 ### Central producer compatibility checkpoint — 2026-12-04
 
 This dated managed-cohort observation is retained as historical counterevidence

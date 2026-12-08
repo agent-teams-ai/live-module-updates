@@ -841,3 +841,52 @@ accounting uncovered by review. It is charged to this TEST profile; no new
 production abstraction or hidden second cleanup owner is introduced to fit the
 estimate. Final source and execution evidence, not the planning range, determine
 the qualification claim.
+
+
+## E3 — exact stale document-ingress recovery after serving-Host crash
+
+Status: implemented and qualified as a private TEST Host extension through
+[LMU #41](https://github.com/agent-teams-ai/live-module-updates/pull/41), exact
+source `2ed8159ba7c52faa5fb983a83f856d9e21f094ae`. It extends E2's existing
+single-host PostgreSQL authority reference only; it does not change the public
+LMU operation, database schema, package, permissions or production Host.
+
+The existing stable `owner.lock` inode remains the one process-exclusion and
+marker owner. The same Host writes a bounded intent marker before binding and
+records the exact bound socket device/inode before it reports ready. The marker
+binds the path, phase, owner epoch, PID/nonce and stable lock device/inode. A
+successor may remove an existing path only when the marker is complete and
+bound, the lock identity matches, the previous epoch is older, the path is the
+same socket inode, a real probe returns `ECONNREFUSED`, and a second marker and
+inode check still match. A live endpoint, unknown probe, missing/malformed
+marker, binding-phase ambiguity, changed lock identity or foreign socket is
+preserved and startup fails closed. Normal close clears the marker after native
+server close. No sidecar, database row, second journal, second lifecycle or
+active-head store is introduced.
+
+The native campaign proves both sides of the boundary:
+
+- After durable B publication and a real held B ingress invocation, SIGKILL
+  leaves the exact old socket pathname. The original invocation is rejected;
+  a successor binds the same path, reconstructs B/head/1 and its original
+  receipt, publishes C and preserves the document bytes.
+- A foreign live endpoint with a distinct device/inode is not unlinked and the
+  old owner marker is not cleared. Only after that endpoint closes and the path
+  disappears can a later owner bind and reconstruct the original head.
+
+On exact source `2ed8159ba7c52faa5fb983a83f856d9e21f094ae`, Native library
+[run 48080046576](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48080046576)
+passed 132/132; the complete PostgreSQL report contains eight public authority
+laws, 51 positive rows and 11 expected rejecting controls. The packed
+[run 48080046385](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48080046385)
+passed 49/49. The native evidence artifact
+[16177640524](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48080046576/artifacts/16177640524)
+has SHA-256
+`347f43393b4f81905fc00e406adb2bb85f147e648d747f5996ce0b863bf60afe`.
+
+The guarantee is limited to a post-ready process crash in the selected trusted
+Linux Host. A crash during the binding phase remains fail-closed. This does not
+claim power-loss durability, hostile same-UID protection, recovery after native
+owner loss, distributed/multi-host failover, production adoption or a public
+LMU release. The earlier E2 result remains separately scoped to quiescent
+same-head renewal; E3 adds only the exact stale-ingress recovery case.

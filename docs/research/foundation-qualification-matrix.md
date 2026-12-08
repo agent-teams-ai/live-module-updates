@@ -51,7 +51,7 @@ does not erase that requirement or block unrelated qualified static work.
 | Desktop — selected shell and privileged receiver | Actual renderer/main or native boundary, versioned IPC, malformed/denied calls, native resources, recovery and observed shutdown on selected OS | Required design boundary; exact shell/profile and native qualification remain open. Node plus browser tests do not qualify Desktop. |
 | Untrusted code — selected executor/authority | Denied file/network/IPC and privilege access, current grants at the real effect receiver, quotas and actual termination under adversarial behavior | Required design boundary; selected enforceable mechanism and native evidence remain open. A grant toggle, Worker, process label or signed artifact does not prove containment. |
 | Optional portable UI — semantic owner and presentation adapters | One declared interaction through independent presentations; unsupported required contribution, action identity, stale results, keyboard/focus and accessible behavior | Current raw DOM interaction is one bounded presentation. No shared UI vocabulary, renderer, vendor library or cross-presentation/a11y qualification is selected. |
-| Durable recovery / broader load — actual state and execution owners | Real transaction/receiver recovery, interruption schedule, declared concurrency and retention budgets, bounded long-lived work | Historical SQLite/file/order witnesses remain limited to their inputs. No distributed exactly-once, multi-tab CAS, crash-durable write or thousand-concurrent-operation result. |
+| Durable recovery / broader load — actual state and execution owners | Real transaction/receiver recovery, interruption schedule, declared concurrency and retention budgets, bounded long-lived work | The private PostgreSQL/Linux Host now qualifies selected single-host process-crash recovery of its exact owned stale document-ingress socket (section 3f). This does not establish power-loss durability, hostile same-UID protection, distributed exactly-once, multi-tab CAS or thousand-concurrent-operation behavior. |
 
 An ordinary library may qualify without a public extension SPI. Stable SPI
 publication retains its independently authored implementations and conformance
@@ -530,6 +530,44 @@ does not freeze borrowed business data, qualify hostile plugins or add durable
 recovery. A measured factory set is not a signature-verification result; the
 existing signed EF join above retains that separate boundary. Managed Docs,
 public release and product adoption keep their own owner routes.
+
+## 3f. PostgreSQL authority and crashed-Host ingress recovery
+
+The private PostgreSQL authority reference reuses one disposable PostgreSQL
+19.0 database and one cooperating serving Node process per domain on one Linux
+host. The accepted E2 campaign qualifies quiescent same-head renewal and its
+original publication/receipt joins; see the exact E2 source-bound evidence in
+[the execution plan](../plans/competitive-extension-implementation-plan.md#e2-scoped-same-head-renewal--2026-12-07).
+
+E3 adds a separate, narrow post-ready process-crash witness without changing
+the public LMU package or adding another coordinator. On exact source
+[`2ed8159ba7c52faa5fb983a83f856d9e21f094ae`](https://github.com/agent-teams-ai/live-module-updates/commit/2ed8159ba7c52faa5fb983a83f856d9e21f094ae), the
+[Native library run 48080046576 / job 147525315327](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48080046576/job/147525315327)
+passed 132/132, with zero failures/cancellations/skips/TODOs. Its complete
+PostgreSQL report records eight public authority laws, 62 rows (51 positive,
+11 expected rejecting controls). The [packed run 48080046385 / job 147525315277](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48080046385/job/147525315277)
+passed 49/49. Repository admission [48080047383](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48080047383/job/147525321877)
+reported `configured_not_qualified`, `issues: []`; this is configuration
+observation, not product admission. The downloaded [native artifact 16177640524](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48080046576/artifacts/16177640524)
+has SHA-256 `347f43393b4f81905fc00e406adb2bb85f147e648d747f5996ce0b863bf60afe`.
+
+- Positive `crashed-host-recovers-owned-stale-document-ingress`: a real held B
+  ingress request is present when the Host is SIGKILLed after B is durable.
+  The old invocation is rejected; a successor safely recovers the same socket
+  path, reconstructs the same B/head/1 and original receipt, publishes C and
+  preserves user bytes.
+- Expected rejecting control `stale-ingress-foreign-replacement-preserved`:
+  a live foreign listener with a distinct inode is preserved, and the previous
+  owner marker remains intact. Recovery is possible only after the foreign
+  endpoint closes and the path disappears.
+
+The stable lock inode stores a bounded binding/bound marker. Recovery requires
+exact lock/path/epoch/socket identity, a refused endpoint probe and a second
+identity check before unlink. Live, unknown, malformed, binding-phase or
+foreign cases fail closed. The binding-phase crash window remains intentionally
+unrecovered. This is a private trusted Linux TEST Host result, not power-loss
+recovery, hostile same-UID containment, native-owner restart, multi-host
+failover, production adoption or public package release.
 
 ## 4. Independent oracles, negative controls and reset
 

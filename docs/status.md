@@ -1,10 +1,12 @@
 # Foundation status and source map
 
-Navigation refreshed: 2026-12-01. For current implementation, use the existing
+Navigation refreshed: 2026-12-08. For current implementation, use the existing
 [execution handoff and completion table](plans/competitive-extension-implementation-plan.md#implementation-continuation-and-completion-ledger),
 which distinguishes accepted main from the open candidate lanes. The checkpoints
-below retain their original 2026-11-28 and earlier evidence; the original source
-table retains the 2026-11-24 consolidation observation. This is a
+below retain their original exact-source evidence; the original source table
+retains the 2026-11-24 consolidation observation. E2 and E3 PostgreSQL/Linux
+Host renewal/recovery results are now recorded in the owning plan, ADR and
+qualification matrix. This is a
 dated navigation snapshot, not a second package, admission or required-check
 registry. Re-read the linked owner before implementation, adoption or merge.
 The [delivery plan](plans/foundation-delivery-plan.md) records proposed work;
