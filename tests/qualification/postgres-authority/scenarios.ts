@@ -258,7 +258,7 @@ export async function runCampaign(campaign: Campaign, report: (rows: readonly Ev
     ["quiescent-renewal-joins-original-pending-publication", () => pendingPublicationRenewal(campaign)],
     ["crashed-host-recovers-owned-stale-document-ingress", () => staleIngressRecovery(campaign)],
     ["incomplete-close-retains-ingress-until-bounded-recovery", () => incompleteCloseRecovery(campaign)],
-    ["foreign-exclusive-endpoint-is-preserved-on-bind-failure", () => foreignEndpoint(campaign)],
+    ["unowned-foreign-endpoint-is-preserved-before-bind", () => foreignEndpoint(campaign)],
     ["disabled-restart-preserves-user-data-without-ingress", () => disabledIngressRestart(campaign)],
   ];
   for (const [name, run] of cases) { rows.push({ name, outcome: "passed", evidence: await run() }); await report(rows); }
