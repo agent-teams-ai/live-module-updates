@@ -2385,15 +2385,17 @@ native positive/negative E2E, actual review dispositions, final-head checks,
 ordinary merge and applicable resulting-main/release/consumer verification.
 The plan is not a release gate or permission to weaken existing protections.
 
-Navigation checked **2026-12-02** against main
-[`8026557c`](https://github.com/agent-teams-ai/live-module-updates/tree/8026557c135105115a8381fd50ed11f1d5b2f63f)
-and the live PR records below. Its
-[native workflow](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46765144741)
-succeeded. This table routes current work; it does not rename historical runs,
-turn a proposed refinement into a selected decision or replace an owner receipt.
-Re-read the actual main, PR head and owner state before the next edit or merge.
-Source delivery, exact-profile qualification, public release and product adoption
-remain separate. No public npm release or product adoption is established here.
+Navigation checked **2026-12-08** against main
+[`e11e6404`](https://github.com/agent-teams-ai/live-module-updates/tree/e11e640427d2dc5e35bbe8dcf31c841fbc2338c6)
+and the live PR records below. E3's exact implementation source
+[`2ed8159b`](https://github.com/agent-teams-ai/live-module-updates/tree/2ed8159ba7c52faa5fb983a83f856d9e21f094ae)
+passed its native 132/132 and packed 49/49 qualification; the documentation-only
+final head and resulting-main verification are pending. This table routes current
+work; it does not rename historical runs, turn a proposed refinement into a
+selected decision or replace an owner receipt. Re-read the actual main, PR head
+and owner state before the next edit or merge. Source delivery, exact-profile
+qualification, public release and product adoption remain separate. No public
+npm release or product adoption is established here.
 
 | Completion phase / task | Source and qualification state | Next bounded result / existing route |
 | --- | --- | --- |
