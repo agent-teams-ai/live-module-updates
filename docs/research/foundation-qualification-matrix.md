@@ -540,20 +540,22 @@ original publication/receipt joins; see the exact E2 source-bound evidence in
 [the execution plan](../plans/competitive-extension-implementation-plan.md).
 
 E3 adds a separate, narrow post-ready process-crash witness without changing
-the public LMU package or adding another coordinator. On exact final PR head
-[`92868a046d966e8ff8b45c1e03748be669607b59`](https://github.com/agent-teams-ai/live-module-updates/commit/92868a046d966e8ff8b45c1e03748be669607b59), the
-[Native library run 48083605958 / job 147537969306](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48083605958/job/147537969306)
+the public LMU package or adding another coordinator. The implementation source is
+[`92868a046d966e8ff8b45c1e03748be669607b59`](https://github.com/agent-teams-ai/live-module-updates/commit/92868a046d966e8ff8b45c1e03748be669607b59); the
+documentation-only verification checkpoint is
+[`d5dcf2bfe8d47fe9da45099f90a9241095421c2f`](https://github.com/agent-teams-ai/live-module-updates/commit/d5dcf2bfe8d47fe9da45099f90a9241095421c2f).
+At that checkpoint, [Native library run 48113374748 / job 147644142134](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48113374748/job/147644142134)
 passed 132/132, with zero failures/cancellations/skips/TODOs. Its complete
 PostgreSQL report records `complete=true`, eight public authority laws, 62
 rows (51 positive, 11 expected rejecting controls). The
-[packed run 48083606094 / job 147537969528](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48083606094/job/147537969528)
+[packed run 48113374756 / job 147644142379](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48113374756/job/147644142379)
 passed 49/49. Repository admission
-[48083607082 / job 147537972928](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48083607082/job/147537972928)
+[48113375018 / job 147644143729](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48113375018/job/147644143729)
 reported `configured_not_qualified`, `issues: []`; this is configuration
 observation, not product admission. The exact-head `commit-author-identity`
 status passed. The downloaded
-[native artifact 16179680349](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48083605958/artifacts/16179680349)
-has SHA-256 `3c7dd2911b8420c1974cca7aaa3e5db718f30ac3b3e89cac033e9dd2b2ac4532`.
+[native artifact 16193501081](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48113374748/artifacts/16193501081)
+has SHA-256 `cda4d463c50445213c62e9da2f98ac398708e3947a8ba03adf409bfb221c0bf8`.
 
 - Positive `crashed-host-recovers-owned-stale-document-ingress`: a real held B
   ingress request is present when the Host is SIGKILLed after B is durable.
