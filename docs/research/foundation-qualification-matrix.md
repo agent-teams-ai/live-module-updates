@@ -537,7 +537,7 @@ The private PostgreSQL authority reference reuses one disposable PostgreSQL
 19.0 database and one cooperating serving Node process per domain on one Linux
 host. The accepted E2 campaign qualifies quiescent same-head renewal and its
 original publication/receipt joins; see the exact E2 source-bound evidence in
-[the execution plan](../plans/competitive-extension-implementation-plan.md#e2-scoped-same-head-renewal--2026-12-07).
+[the execution plan](../plans/competitive-extension-implementation-plan.md).
 
 E3 adds a separate, narrow post-ready process-crash witness without changing
 the public LMU package or adding another coordinator. On exact source
