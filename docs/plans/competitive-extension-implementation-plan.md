@@ -3085,6 +3085,10 @@ into production acceptance.
   TEST evidence, not accepted production adoption. Do not blindly rebase or
   transplant this 183-file change; reconcile the overlaps against current main
   before running the complete owner gate.
+
+  For this LMU ledger PR itself, exact-head Repository Admission completed
+  successfully and Native Library remained in progress at the last observation;
+  no merge or resulting-main claim is made until Native Library succeeds.
 - **H1 Run authority:** Orchestrator [#168](https://github.com/agent-teams-ai/agent-teams-orchestrator/issues/168)
   remains an implementation-admission request. The accepted Run dossier admits
   only `team-activation`; ADR-0119 continuation implementation is not admitted,
@@ -3151,15 +3155,17 @@ December 9 checkpoint; the earlier observations remain historical evidence.
   the required manual fixed index `docs/decisions/README.md`. That index entry
   is now added on the Runtime PR head; it has not yet been established that
   this is the only cause or that the retry passes. New exact-head CI
-  [48206214942](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48206214942),
-  Documentation Protocol [48206215254](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48206215254)
-  and Node 24/26 [48206215006](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48206215006)
-  were queued/in progress at this follow-up; none is counted as PASS.
-- **EF #531 resulting main:** Release completed successfully and the release
-  attestation plus main CI still had outstanding work at this checkpoint. The
-  already completed Linux, Windows, macOS and Node compatibility jobs are
-  recorded as successful individually; the overall main CI is not called PASS
-  while a Windows test and attestation remain in progress.
+  [48206214942](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48206214942)
+  remained pending; Documentation Protocol [48206215254](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48206215254)
+  had authorization and structural checks PASS with qualification queued; Node
+  26 in [48206215006](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48206215006)
+  was in progress and Node 24 queued. None is counted as overall PASS.
+- **EF #531 resulting main:** resulting-main CI run
+  [48200510551](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48200510551)
+  is now fully successful across all jobs. Release job in
+  [48200510327](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48200510327)
+  completed successfully; its separate release-attestation job remains in
+  progress. Do not infer attestation completion from the successful release job.
 - **H1 Run authority:** A bounded implementation-admission proposal has been
   added to Orchestrator [#168](https://github.com/agent-teams-ai/agent-teams-orchestrator/issues/168).
   It preserves ADR-0119's manual after-turn/fresh-target profile, ADR-0101
