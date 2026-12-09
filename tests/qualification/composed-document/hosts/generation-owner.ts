@@ -9,6 +9,7 @@ import { requireFact, type ArtifactInputs, type FormatObservation, type NativeEn
 import { createDocumentStreams } from "./document-stream-source.js";
 import type { PlanOccurrence } from "./cohort-preview.js";
 import { createConfiguredFormat, type ConfigureValue } from "./configured-format.js";
+import { decorateEntry, type DecorationFactory } from "./decorated-entry.js";
 
 /** Private TEST construction input; no library or browser artifact contract is exported. */
 export interface ArtifactFormatSource {
@@ -18,6 +19,12 @@ export interface ArtifactFormatSource {
 export interface ArtifactFormats {
   readonly initial: ArtifactFormatSource;
   readonly candidate: ArtifactFormatSource;
+}
+
+export interface GenerationOptions {
+  readonly samePlan?: boolean;
+  readonly artifactFormats?: ArtifactFormats;
+  readonly decorators?: DecorationFactory;
 }
 
 interface FactoryBinding {
@@ -47,8 +54,8 @@ function catalog(artifacts: ArtifactInputs, samePlan: boolean): FactoryBinding[]
 }
 
 /** The catalog binds actual imported factories; no prepared-plan cache or second resolver exists. */
-export function createGenerationOwner(environment: NativeEnvironment, artifacts: ArtifactInputs, samePlan = false,
-  artifactFormats?: ArtifactFormats) {
+export function createGenerationOwner(environment: NativeEnvironment, artifacts: ArtifactInputs, options: GenerationOptions = {}) {
+  const { samePlan = false, artifactFormats, decorators } = options;
   function artifactBinding(generationId: string, source: ArtifactFormatSource, input: ConfigureValue): FactoryBinding {
     const config = Object.freeze({ version: input.version, titlePrefix: input.titlePrefix, bodyPrefix: input.bodyPrefix });
     return { candidate: Object.freeze({ generationId,
@@ -109,8 +116,9 @@ export function createGenerationOwner(environment: NativeEnvironment, artifacts:
     const gate = gates.get(generation);
     if (gate !== undefined) { await environment.wait(gate); }
     if (failures.has(generation)) { throw new Error("deliberate failure after actual GM native acquisition"); }
-    return { invoke: createDocumentEntry({ document: built.roots.document, publication: built.roots.publication,
-      summary: built.roots.summary, wait: environment.wait, use: () => { environment.use(generation); }, stream: streams.port(generation) }) };
+    const entry = createDocumentEntry({ document: built.roots.document, publication: built.roots.publication,
+      summary: built.roots.summary, wait: environment.wait, use: () => { environment.use(generation); }, stream: streams.port(generation) });
+    return { invoke: decorators === undefined ? entry : decorateEntry(entry, decorators(generation)) };
   });
   function projection(generation: string, occurrence: string, role: PlanOccurrence["role"],
     composition: Admitted): PlanOccurrence {
