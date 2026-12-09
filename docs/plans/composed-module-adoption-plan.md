@@ -450,3 +450,28 @@ Done means implemented selected phases, independent review without unresolved
 critical/material findings, meaningful rejecting controls, actual external
 Node/Chromium evidence, required checks, one merged PR and verified actual main.
 A plan, typecheck, two copies of one Host or unrelated green workflow is not done.
+
+## Private decoration qualification candidate, 2026-12-09
+
+The plugin-contract task adds a bounded TEST successor inside the existing
+composed Host. It exercises an explicit immutable decorator chain around the
+already prepared Document entry, retaining the same LMU root operation and
+Resources owner. No ordinary package export, dependency or production behavior
+changes. Observe delivery and a public four-operation SPI remain separate work.
+
+The owned paths are the `hosts/decorated-entry.ts` composition helper,
+`hosts/decoration-cases.ts`, their existing Host wiring and the exact composed
+runner census. The eight cases cover ordered A/B overlap with real FD/DOM
+probes, missing/double/retained `next`, early return/throw with original downstream
+retention, declared error identity and refusal of implicit provider fallback.
+`next` enters the chain suffix; only a semantic nested operation uses LMU's
+`BoundInvocation.invoke`. Existing construction, native cleanup and authority
+cases continue unchanged.
+
+Estimated addition: zero production LOC and 200–300 TEST LOC, complexity 4/10,
+expected reliability for this trusted finite fixture 8/10, confidence 8/10.
+The falsifying case holds the real A operation while its decorator finishes
+early and B is published: A's native owner must survive until the original
+downstream work settles. Run the existing installed Node/Chromium route
+`node --test tests/module/composed-e2e.test.ts`, its strict staged source gates
+and normal repository typecheck. Source presence is not an executed receipt.

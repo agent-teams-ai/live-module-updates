@@ -5,7 +5,7 @@ import type { ComposedRuntime, RuntimeOptions } from "./runtime-host.js";
 
 export interface LiveCase {
   readonly name: string;
-  readonly options?: Pick<RuntimeOptions, "samePlan" | "limits" | "receiverCustody" | "failDependent">;
+  readonly options?: Pick<RuntimeOptions, "samePlan" | "limits" | "receiverCustody" | "failDependent" | "decorators">;
   readonly deferConstruction?: boolean;
   readonly run: (host: ComposedRuntime) => Promise<object>;
 }

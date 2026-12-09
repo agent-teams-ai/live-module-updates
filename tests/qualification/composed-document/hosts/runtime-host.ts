@@ -6,19 +6,17 @@ import type { CleanupReport, CloseSnapshot, InvocationOutcome, ModuleEntry, Prep
   PreparedGeneration, UpdateHandle, UpdateLimits, UpdateRuntime } from "live-module-updates";
 import { Invocation, prepareRuntime, runtimeComposition, type DocumentCommand, type DocumentInvocation,
   type DocumentReply, type DocumentRuntimeRecovery, type RuntimeCapabilities } from "@fixture/composed-document";
-import { createGenerationOwner, type ArtifactFormats } from "./generation-owner.js";
+import { createGenerationOwner, type GenerationOptions } from "./generation-owner.js";
 import { requireFact, type ArtifactInputs, type NativeEnvironment } from "./environment.js";
 import { previewCohort, scopedModule, type BorrowedCensus, type CohortImpact, type ImpactResult, type PlanOccurrence } from "./cohort-preview.js";
 import { createConfigureAuthoring } from "./configure-authoring.js";
 
-export interface RuntimeOptions {
+export interface RuntimeOptions extends GenerationOptions {
   readonly artifacts: ArtifactInputs;
-  readonly samePlan?: boolean;
   readonly limits?: UpdateLimits;
   readonly unsafeParentFirst?: boolean;
   readonly receiverCustody?: boolean;
   readonly failDependent?: boolean;
-  readonly artifactFormats?: ArtifactFormats;
 }
 
 interface NativeOwnerFact {
@@ -77,7 +75,7 @@ function composition(failDependent: boolean) {
 export function createComposedRuntime(environment: NativeEnvironment, options: RuntimeOptions) {
   const parent = createScope({ name: "composed-document-host" });
   const artifacts = Object.freeze({ ...options.artifacts });
-  const generations = createGenerationOwner(environment, artifacts, options.samePlan, options.artifactFormats);
+  const generations = createGenerationOwner(environment, artifacts, options);
   let document: DocumentInvocation | undefined;
   let runtime: UpdateRuntime<readonly [DocumentCommand], DocumentReply> | undefined;
   let recovery: DocumentRuntimeRecovery | undefined;
