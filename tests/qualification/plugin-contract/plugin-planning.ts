@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { ArtifactError, type VerifiedArtifactFacts } from "@extension-foundation/node-artifact";
 import { createEngine, plan, policy, readReleaseManifest, releaseManifest, type LockEntry, type PlanResult, type Release } from "@private/c6a-resolver-spike";
-import { admitPluginPoints, pluginPoints } from "./plugin-points.js";
+import { admitPluginPoints, pluginPoints } from "./plugin-points.ts";
 
 export interface PluginCatalog {
   readonly snapshot: string;
