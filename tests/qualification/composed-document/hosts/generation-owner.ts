@@ -14,7 +14,7 @@ import { decorateEntry, type DecorationFactory } from "./decorated-entry.js";
 /** Private TEST construction input; no library or browser artifact contract is exported. */
 export interface ArtifactFormatSource {
   readonly identity: string;
-  readonly prepare: (resources: Resources, config: ConfigureValue) => Promise<() => FormatPort>;
+  readonly prepare: (resources: Resources, config: ConfigureValue, generation: string) => Promise<() => FormatPort>;
 }
 export interface ArtifactFormats {
   readonly initial: ArtifactFormatSource;
@@ -64,7 +64,7 @@ export function createGenerationOwner(environment: NativeEnvironment, artifacts:
         artifacts.authorSource, artifacts.hostSource, "verified-configured-format", source.identity, config]),
       contract: Object.freeze({ id: "reference/document-operation", revision: "1" }), profile: "cooperative-operation-v1" }),
       provider: { implementationId: "fixture/format/configured", create: () => { throw new Error("c.artifact-factory-before-custody"); } },
-      prepare: resources => source.prepare(resources, config) };
+      prepare: resources => source.prepare(resources, config, generationId) };
   }
   const initialConfig = { version: 1, titlePrefix: "Document r", bodyPrefix: "" } as const;
   const bindings = artifactFormats === undefined ? catalog(artifacts, samePlan)

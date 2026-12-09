@@ -6,6 +6,8 @@ import { createFiniteArtifactLoader } from "../../postgres-authority/artifact-lo
 import type { ConfigureValue } from "../hosts/configured-format.js";
 import type { ArtifactFormatSource, ArtifactFormats } from "../hosts/generation-owner.js";
 import { requireFact, type NativeEnvironment } from "../hosts/environment.js";
+import { knownPluginHooks } from "./plugin-points.js";
+import type { createPluginAdmission } from "./plugin-admission.js";
 
 interface FormatExports { readonly createConfiguredFormat: (config: ConfigureValue) => FormatPort }
 interface Evaluation {
@@ -20,7 +22,8 @@ function knownExports(value: unknown): value is FormatExports {
 }
 
 /** The outer Node fixture supplies facts/factory only; existing GM and LMU retain construction/custody. */
-export function createArtifactFormats(input: SignedFormatInput, environment: NativeEnvironment, open: () => boolean) {
+export function createArtifactFormats(input: SignedFormatInput, environment: NativeEnvironment, open: () => boolean,
+  plugins?: Awaited<ReturnType<typeof createPluginAdmission>>) {
   const tools = Object.freeze({ oras: Object.freeze({ ...input.tools.oras }), cosign: Object.freeze({ ...input.tools.cosign }) });
   const verifier = createNodeArtifactVerifier({ tools, stagingRoot: input.stagingRoot });
   const loader = createFiniteArtifactLoader();
@@ -32,20 +35,26 @@ export function createArtifactFormats(input: SignedFormatInput, environment: Nat
     const identity = JSON.stringify({ repository: request.repository, digest: request.digest,
       publisher: request.trustedPublisher.id, keyDigest: request.trustedPublisher.keyDigest, expected: composedFormatContract,
       recipe: "existing-composed-document/configured-format-v1", packageCohort: input.packageCohort });
-    return Object.freeze({ identity, prepare: async (resources: Resources, config: ConfigureValue) => {
+    return Object.freeze({ identity, prepare: async (resources: Resources, config: ConfigureValue, generation: string) => {
       const recovery = await resources.setup<{ debt: ArtifactCleanupError | undefined }>({ name: "signed-format-verification",
         setup: () => ({ debt: undefined }), cleanup: owned => { if (owned.debt !== undefined) { throw owned.debt; } } });
       try {
         const verified = await verifier.verify(request);
         requireFact(verified.facts.digest === request.digest && verified.facts.repository === request.repository,
           "c.signed-exact-verified-artifact");
+        const admitted = plugins?.admit(verified, generation, loader);
         const evaluated = await loader.evaluate(verified, { contract: composedFormatContract.contract,
-          revision: composedFormatContract.revision, loader: composedFormatContract.loader, validate: knownExports,
+          revision: composedFormatContract.revision, loader: composedFormatContract.loader,
+          validate: (exports): exports is FormatExports => knownExports(exports) && (plugins === undefined || knownPluginHooks(exports)),
           authorize: facts => {
             const current = environment.authority.read();
             return facts === verified.facts && open() && !resources.signal.aborted
               && environment.authority.checkEffect(current.head.generationId, environment.authority.document().revision).status === "allowed";
           } });
+        if (plugins !== undefined && admitted !== undefined) {
+          requireFact(knownPluginHooks(evaluated.value), "c.signed-plugin-literal-exports");
+          plugins.bind(generation, admitted, evaluated.value);
+        }
         const factory = evaluated.value.createConfiguredFormat;
         evaluations.push(Object.freeze({ identity, evaluationId: evaluated.evaluationId, facts: evaluated.facts, config }));
         return () => { calls.push(identity); return factory(config); };

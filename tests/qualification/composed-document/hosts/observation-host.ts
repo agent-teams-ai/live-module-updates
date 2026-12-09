@@ -1,7 +1,7 @@
 import type { DocumentCommand, DocumentInvocation, DocumentOperationPorts } from "@fixture/composed-document";
-import { createObservationPolicy } from "./observation-policy.js";
+import { createObservationPolicy } from "./observation/policy.js";
 import type { NativeEnvironment } from "./environment.js";
-export type { ObservedInvocation, ObserverDefinition } from "./observation-policy.js";
+export type { ObservedInvocation, ObserverDefinition } from "./observation/policy.js";
 
 /** The composed Host maps its real capability, grant owner and native generation into the one policy. */
 export function createDocumentObservers(environment: NativeEnvironment, native: DocumentInvocation["invoke"], maxActiveWork: number) {

@@ -23,6 +23,11 @@ export interface SignedFormatInput {
   readonly candidate: SignedArtifact;
   readonly stagingRoot: string;
   readonly packageCohort: string;
+  /** Private complete windows: install A, then update within the captured A/B pair. */
+  readonly pluginCatalog?: {
+    readonly snapshot: string;
+    readonly entries: readonly { readonly digest: string; readonly metadata: string }[];
+  };
 }
 
 /** This export contract belongs to the document Host, not to EF or LMU. */

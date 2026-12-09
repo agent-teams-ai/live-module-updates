@@ -4,7 +4,7 @@ workspace:
   manifest: pnpm-workspace.yaml
 rootPackage: true
 packageRoots: []
-governedRoots: [src, scripts, tests/features, tests/module, tests/qualification/postgres-authority, tests/qualification/desktop-document, tests/qualification/composed-document/src/features/document-runtime/application/ports/document-stream, tests/qualification/composed-document/src/features/document-runtime/application/use-cases, tests/qualification/desktop-guest]
+governedRoots: [src, scripts, tests/features, tests/module, tests/qualification/postgres-authority, tests/qualification/desktop-document, tests/qualification/composed-document/src/features/document-runtime/application/ports/document-stream, tests/qualification/composed-document/src/features/document-runtime/application/use-cases, tests/qualification/composed-document/hosts/observation, tests/qualification/desktop-guest]
 boundaries:
   - id: update-application
     roots: [src/features/update-operation/application]
@@ -128,6 +128,8 @@ boundaries:
       - tests/qualification/postgres-authority/management-ingress.ts
       - tests/qualification/postgres-authority/management-wire.ts
       - tests/qualification/postgres-authority/management.ts
+      - tests/qualification/postgres-authority/observation-bridge.ts
+      - tests/qualification/postgres-authority/observation-recovery.ts
       - tests/qualification/postgres-authority/process-fixture.ts
       - tests/qualification/postgres-authority/process-probe.ts
       - tests/qualification/postgres-authority/protocol.ts
@@ -152,7 +154,7 @@ boundaries:
       - tests/qualification/postgres-authority/cohort-proxy.ts
       - tests/qualification/postgres-authority/cohort-wire.ts
     allow:
-      boundaries: [module-public, module-testing, document-stream-reference, postgres-cohort-evaluation, postgres-cohort-content, postgres-signed-composition]
+      boundaries: [module-public, module-testing, document-stream-reference, document-observation-reference, postgres-cohort-evaluation, postgres-cohort-content, postgres-signed-composition]
       packages: ["@extension-foundation/core", "@extension-foundation/node-artifact", "@get-modular/resources"]
       builtins: ["node:assert/strict", "node:child_process", "node:crypto", "node:fs", "node:fs/promises", "node:net", "node:os", "node:path", "node:readline", "node:stream", "node:timers/promises", "node:url", "node:util"]
       runtimeReferences: []
@@ -191,6 +193,15 @@ boundaries:
     entrypoints:
       - tests/qualification/composed-document/src/features/document-runtime/application/ports/document-stream/contract.ts
       - tests/qualification/composed-document/src/features/document-runtime/application/use-cases/consume-document-stream.ts
+    allow:
+      boundaries: []
+      packages: []
+      builtins: []
+      runtimeReferences: []
+  - id: document-observation-reference
+    dependencyMode: development
+    roots: [tests/qualification/composed-document/hosts/observation]
+    entrypoints: [tests/qualification/composed-document/hosts/observation/policy.ts]
     allow:
       boundaries: []
       packages: []

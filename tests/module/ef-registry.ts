@@ -143,8 +143,9 @@ export async function createEfRegistry(directory: string, tools: RegistryTools) 
     };
     const publish = (name: string, source: string, asset?: string, contributions?: readonly unknown[]): Promise<SignedArtifact> =>
       push(name, source, contributions === undefined ? artifactContract : installedDocumentContract, asset, contributions);
-    const publishFormat = (name: string, compiledFactory: string): Promise<SignedArtifact> =>
-      push(name, compiledFactory, composedFormatContract);
+    const publishFormat = (name: string, compiledFactory: string, metadata?: string,
+      contributions?: readonly unknown[]): Promise<SignedArtifact> =>
+      push(name, compiledFactory, composedFormatContract, metadata, contributions);
     const publishDocument = (name: string, compiledAuthorSource: string, options: {
       readonly variant: "plain" | "marked"; readonly note: string; readonly contributions?: readonly unknown[];
     }): Promise<SignedArtifact> => {

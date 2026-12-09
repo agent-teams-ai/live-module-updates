@@ -14,7 +14,7 @@ const sources = ["authority.ts", "protocol.ts", "infrastructure.ts", "process-fi
 const streamSources = {
   "consume-document-stream.ts": "tests/qualification/composed-document/src/features/document-runtime/application/use-cases/consume-document-stream.ts",
   "document-stream.ts": "tests/qualification/composed-document/src/features/document-runtime/application/ports/document-stream/contract.ts",
-  "observation-policy.ts": "tests/qualification/composed-document/hosts/observation-policy.ts",
+  "observation-policy.ts": "tests/qualification/composed-document/hosts/observation/policy.ts",
 } as const;
 
 /** Foundation's production census deliberately leaves development fixtures to their owner. */
@@ -141,7 +141,7 @@ export async function preparePostgresFixture() {
       const source = original.replaceAll("../../../src/index.ts", "live-module-updates").replaceAll("../../../src/testing.ts", "live-module-updates/testing")
         .replaceAll("../composed-document/src/features/document-runtime/application/use-cases/consume-document-stream.ts", "./consume-document-stream.ts")
         .replaceAll("../composed-document/src/features/document-runtime/application/ports/document-stream/contract.ts", "./document-stream.ts")
-        .replaceAll("../composed-document/hosts/observation-policy.ts", "./observation-policy.ts");
+        .replaceAll("../composed-document/hosts/observation/policy.ts", "./observation-policy.ts");
       assert.equal(source.includes("../../../src/"), false); await writeFile(join(consumer, sourceName), source);
     }
     for (const [streamFilename, path] of Object.entries(streamSources)) {

@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "profile": "private-c6a-candidate",
+  "producer": {
+    "repository": "agent-teams-ai/extension-foundation",
+    "sourceRevision": "ae4f6f56c708b1fa1bb15543c419df71dcdbe17e",
+    "sourceInputsSha256": "859de5bd1b7f148502951840db18c1cb8d249782d4e6db028376e898bd4ecc2d",
+    "sourceInputs": [
+      {
+        "path": "docs/qualification/candidate-extension-contribution-v2.schema.json",
+        "sha256": "4c680bedd9317c0bd52c3ea62f07e7baa60983b86490f706c794b6990a939b87"
+      },
+      {
+        "path": "docs/qualification/candidate-extension-contribution-v2.vectors.json",
+        "sha256": "0864fa090d46176014a7489e5dbe814028761027442be0baa421e2eeb8b0a550"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/.gitignore",
+        "sha256": "0a80224b9dae3fc4d1e93533f44562a7890345eb75993ccdc40414c3017e51eb"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/Cargo.lock",
+        "sha256": "4d119076ac70c8ae8343ff61456ef7369f4f26e50cb8775b74626077a07c50b3"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/Cargo.toml",
+        "sha256": "015ae823a5b0a00b2549dba3895269c94b08ca76c4157e4fb7a4e4b079680fa6"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/LICENSE.pubgrub",
+        "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/LICENSE.semver",
+        "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/NOTICE",
+        "sha256": "f2582360b3538f118e72974a01b58dbed2c7cc3b6024a255d3c6d34eebe38e9d"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/README.md",
+        "sha256": "f45e52288c9b1674812eeeb6842abe71ae0e96e377f2bc2375c0b2803609f502"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/package-lock.json",
+        "sha256": "46a808a611e78799459997653b738f86a041b133b111859cdcd3fd74f49742e3"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/package.json",
+        "sha256": "c5c96c2134a20e63176c0aed02a8d9ac73cf12aeb78cdc74e0ba4616be5f6ecb"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/rust-toolchain.toml",
+        "sha256": "47e90ba6e128bc4b323b6569a9142af3b1382fde230268f602a7be6ac9adb18c"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/src/lib.rs",
+        "sha256": "f556cb168b228ca8fa626af58a3fba7058f979d1adef2847f6650ddee037f4a9"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/ts/browser.ts",
+        "sha256": "1330dd3defb0b93217f1e6baca86a4df5258ba61ca3563b552d6d9a8d413f121"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/ts/build.ts",
+        "sha256": "538704e47341e3ae3945c03cb4672c9a365d25f4c4be366218c1983f91fe2552"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/ts/corpus.ts",
+        "sha256": "60e150a95a9b3341230080ea710649ff1ed525f669af64d2a5998d84cc50df18"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/ts/engine.ts",
+        "sha256": "0faf3001138d100e40515f46c8e1e7ae17383f15511d29bb4fbd702f4e6fb29e"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/ts/index.ts",
+        "sha256": "2ec2af289e8856b36a2c87a588b7c9ddaf725b9754cbc54b2f54123592a0ad6b"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/ts/measurements.ts",
+        "sha256": "ddcfea29b7bafa0b89f84c8ad8ec911d651fb74efb183cc04022886b3b918999"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/ts/model.ts",
+        "sha256": "a4880be3cc44afb6f6d80b2f97e27e06099d6601209b95ea26ed50b2f1dad1ec"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/ts/packed-browser.ts",
+        "sha256": "f92c5b0f53f7494aa65a55940682a15c408d87c6bcbc784ac79ad51b4e65269a"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/ts/packed-node.ts",
+        "sha256": "492f5591d83e444bd7a74748e67b40c8de8e7dcd5d5f520438b38d1e64cc1c77"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/ts/planner.ts",
+        "sha256": "1f7906512d789fa7912b386139d24a26e457cc77ccdb0e14f9d0ad869d209977"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/ts/qualify.ts",
+        "sha256": "991c70a193a93582935de5d5377a193c136870dc9843255ceb6e0eb5aef50365"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/ts/run-corpus.ts",
+        "sha256": "911dcf08599df584f8dfbc6ff4e142d41279e65494e1f6977e6a81c237c03c10"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/ts/smoke.ts",
+        "sha256": "76d6702e34535a64057aaad901323d911bf8189f158fa9d9b2384341d12f0c04"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/ts/worker-browser.ts",
+        "sha256": "c8d8d1857a4b87eae51b2fdddb49ad1f1a30688822b58fe5d6bb676fd306bca4"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/ts/worker-node.ts",
+        "sha256": "b34780ad314cd87fd3ba6cc8cecbf5f0b0c5b8996c43bd2bdb781fcb453cfaac"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/tsconfig.json",
+        "sha256": "4bcb0fbc3d151509808ca0ff68433dffcd1313ab4b3f2a5df0b8ee3c861c92f1"
+      },
+      {
+        "path": "fixtures/pubgrub-wasm-spike/tsconfig.types.json",
+        "sha256": "4db962366ede862125d3bc980a81224378239f6c5b95102c23ee770f2608b837"
+      },
+      {
+        "path": "package.json",
+        "sha256": "8e2be177d7e2eeb50fe0465263c93c35177d8188893bcd5da410bbde9b720dd5"
+      },
+      {
+        "path": "packages/core/README.md",
+        "sha256": "dc6d3590398565dd5f053f7999afdd3f3a4bb86dbe72d1cd5b4b8be241211b7d"
+      },
+      {
+        "path": "packages/core/package.json",
+        "sha256": "e2ba07bece960cefffefa1ac77fbc381a2f70888251785c693b434258eff0167"
+      },
+      {
+        "path": "packages/core/src/features/contributions/contracts.ts",
+        "sha256": "486109dec72e8126f40ac5b03081d682f06a0d873da19969e8e05ff02062b1e9"
+      },
+      {
+        "path": "packages/core/src/features/contributions/index.ts",
+        "sha256": "72dc8f9fa4497ed24a7ae13917c4d1d5fa066a6c56a4eb44c03597fb67082d56"
+      },
+      {
+        "path": "packages/core/src/features/contributions/inert-metadata.ts",
+        "sha256": "368f4ab403ab902fa8d14002aee652b3b4ae5a541c7e02a94701def52f256666"
+      },
+      {
+        "path": "packages/core/src/features/contributions/match-contributions.ts",
+        "sha256": "6c8ca52ece6f7a94f7578ac0ce6a7a5bb7a6689e577d524a1105d0d505647a24"
+      },
+      {
+        "path": "packages/core/src/index.ts",
+        "sha256": "8941658f1c4386668d115a00a123957f07a41d56e0e231f3371f3fe160d89f7d"
+      },
+      {
+        "path": "packages/core/test/features/contributions/carrier.test.ts",
+        "sha256": "a008e37f95b87a98d791b5440902a706e37208eac74250493fa7f3ef2626fd79"
+      },
+      {
+        "path": "packages/core/test/features/contributions/match.test.ts",
+        "sha256": "95c684f4872f322441d0e03260cb6041106c18da7b73452ab4008b321620a8c6"
+      },
+      {
+        "path": "packages/core/tsconfig.json",
+        "sha256": "59202f3ec2a9117a6c05762edece1d97cf71086c5472fa06ff80d348a10a0100"
+      },
+      {
+        "path": "packages/node-artifact/README.md",
+        "sha256": "1819716f280b660ca0d2fd81d8c6634c58a1e6361b961cccb98751739617a3a9"
+      },
+      {
+        "path": "packages/node-artifact/package.json",
+        "sha256": "8cc1a670357b9e79b649cd56a785819aa33b6ac659492aef2b08c2dd78b3b2f5"
+      },
+      {
+        "path": "packages/node-artifact/qualification/native-process.qualification.ts",
+        "sha256": "55f0a70df0961efd3b2227fdf3faa541c2e39b090a0bb7bae6c3425b36d65bf5"
+      },
+      {
+        "path": "packages/node-artifact/qualification/staging.qualification.ts",
+        "sha256": "6fd73527ab59e64c41c497486e9f039aac45b95faf4ea5f974f7f4f1850a9943"
+      },
+      {
+        "path": "packages/node-artifact/src/features/verified-artifact/contracts.ts",
+        "sha256": "4f2dbc40c4cca3327a2ecafe5f7a392690c1fca6c4e6658ca6d8ac5d8aff8088"
+      },
+      {
+        "path": "packages/node-artifact/src/features/verified-artifact/evaluate.ts",
+        "sha256": "d4214dbb42f49f2e6c703232e3b09a47a5a8e5e75b7cde988cf12853c2656a90"
+      },
+      {
+        "path": "packages/node-artifact/src/features/verified-artifact/index.ts",
+        "sha256": "92ab3d4b73b9dedb5eb3dfb363180be9d02effe6718053eba9d78fdd66b9a095"
+      },
+      {
+        "path": "packages/node-artifact/src/features/verified-artifact/manifest.ts",
+        "sha256": "1a401b93ea21a8a29cdef4fff11051861d1cb46dd586d8e3d0546ceab550fecd"
+      },
+      {
+        "path": "packages/node-artifact/src/features/verified-artifact/native.ts",
+        "sha256": "07a6dc1dd160259bfd07ee0d894bd90b42bbdfbfebd1ccbc3ecea0d90a6bf325"
+      },
+      {
+        "path": "packages/node-artifact/src/features/verified-artifact/staging.ts",
+        "sha256": "35376945748d8abaa58c2a0231657acce8f89743ef54667d467faa16cec0d123"
+      },
+      {
+        "path": "packages/node-artifact/src/features/verified-artifact/verify.ts",
+        "sha256": "a80416b75f9c7d2a32de798dbdd94dcba531be1c0b6416453718f39916080bdf"
+      },
+      {
+        "path": "packages/node-artifact/src/index.ts",
+        "sha256": "4ca84abc7cb4528e36e206f53a438a2da917e3eb55efc04b46a3f2ef89e0acd5"
+      },
+      {
+        "path": "packages/node-artifact/test/features/verified-artifact/manifest.test.ts",
+        "sha256": "6d403bdac2aa22f56889ec54fc383e2217bcf8c2243f4142dc0e644f59ae004d"
+      },
+      {
+        "path": "packages/node-artifact/test/features/verified-artifact/public-profile.test.ts",
+        "sha256": "d841d3b71fe7a43cc5ed780fd7481016934ed869f18bb4640c12106803d97de5"
+      },
+      {
+        "path": "packages/node-artifact/tsconfig.json",
+        "sha256": "a0dd2275b22606549b3627498c15b25719e69ace7c294d993f638127a847e5f4"
+      },
+      {
+        "path": "pnpm-lock.yaml",
+        "sha256": "ab4cb7860344db50cfca92259457cd5949356385714b985f647e0009ede01094"
+      },
+      {
+        "path": "pnpm-workspace.yaml",
+        "sha256": "6ebdad016342fc2fb407e0b150130a44c89fcb4fca43b7be0b6556e777d1d368"
+      },
+      {
+        "path": "tests/fixtures/packaged-artifact/candidate-admission.ts",
+        "sha256": "bc30be986256d888e6ff7f378bea44d60dd1ac58a301aee4ee660e327bac22d1"
+      },
+      {
+        "path": "tests/fixtures/packaged-artifact/candidate-envelope-v2-contract.ts",
+        "sha256": "01f88d82a35b3c4d3bdcc4aba78ac6b5c24e99220ec203e999fef0ac3e942968"
+      },
+      {
+        "path": "tests/fixtures/packaged-artifact/candidate-schema-consumer.ts",
+        "sha256": "872f57d5c871092ae93acb0d4d1024a1b7ae0e60fa48cdeee8a1bdb625521b15"
+      },
+      {
+        "path": "tests/fixtures/packaged-artifact/consumer.ts",
+        "sha256": "61d6e58a62de8c8e3e92f62586651b04ec86a4ffdef64c4f467d920767599b15"
+      },
+      {
+        "path": "tests/fixtures/packaged-artifact/content-copy.ts",
+        "sha256": "f2c38fb9b29d2db8090170cf92acc562eba4341af8fbe8609af69953baf0f07e"
+      },
+      {
+        "path": "tests/fixtures/packaged-artifact/review-author.ts",
+        "sha256": "7c093cd03480342f153e0b91ad6d601f93a9de645c8925e5c4fce923c5049c9a"
+      },
+      {
+        "path": "tests/fixtures/packaged-artifact/review-contract-types.ts",
+        "sha256": "79e0bbdf7713272dbf682ffa45ed07f036a204fadc039de59232eb339f6a2715"
+      },
+      {
+        "path": "tests/fixtures/packaged-artifact/review-contract.ts",
+        "sha256": "7791c103adf9e5a7e4712a04e5c09327d2c60ceeee90ca33764acacb8385d111"
+      },
+      {
+        "path": "tests/fixtures/packaged-artifact/review-declarations.ts",
+        "sha256": "915f00b0ef85f2e556c449198e236e6d544b5e760e4cfe0b0c82494339e6cc79"
+      },
+      {
+        "path": "tests/fixtures/packaged-artifact/review-host.ts",
+        "sha256": "ddf536f7a9709cba724aa00e6c9aa6a9e8b69aef4fafa23c0c7af931926db9cc"
+      },
+      {
+        "path": "tests/qualification/artifact/author-host.ts",
+        "sha256": "80b02ad72c01776862d91a16486c34f86cd546eb1c6f84dbe778f52a3f54bcf6"
+      },
+      {
+        "path": "tests/qualification/artifact/content-recipient.ts",
+        "sha256": "703c3eb27cedcafb12a375e78a894a56042bd1227328d1bdae677c32dd134ede"
+      },
+      {
+        "path": "tests/qualification/artifact/content-transfer.ts",
+        "sha256": "29709cd83b7e6c49bf606bd578ea2a11bc7cb9c1451cd6e1159b8d17d18c3c72"
+      },
+      {
+        "path": "tests/qualification/artifact/install-consumer.ts",
+        "sha256": "8c7f092860e0ce7f06ec3ed287285571ec6c56a895ebb300e5bac141a7b7e304"
+      },
+      {
+        "path": "tests/qualification/artifact/install-native-tools.ts",
+        "sha256": "ce3878c8914e52a57c4f7d38710339d87f743a4f6ad0e3274ff4298df0d955ab"
+      },
+      {
+        "path": "tests/qualification/artifact/native-tools.ts",
+        "sha256": "7235609d7c9bff3ff73c928dfa51ba182cc80e6e1309ae821b346e9a2983f13a"
+      },
+      {
+        "path": "tests/qualification/artifact/packed.qualification.ts",
+        "sha256": "27cf03ba58534dca2eaa14c654846c74e7a2892fbade530a40a15bbe111cfb2e"
+      },
+      {
+        "path": "tests/qualification/artifact/registry-fixture.ts",
+        "sha256": "9eb083846b725ea83095c1f922fe62125ae69653ab31c3e84c4c838b9c52cf0b"
+      },
+      {
+        "path": "tests/qualification/candidate-envelope-v2-contract.ts",
+        "sha256": "d1a906299ea27e8fe45cfdd6a8a89a91258c7e89d9bae88ff904be9548a18808"
+      },
+      {
+        "path": "tests/qualification/candidate-envelope-v2.ts",
+        "sha256": "c1ca9afc727834b9a32c08664a947d1ebb9442c0eba21d904f69f14be0c0a0db"
+      }
+    ],
+    "evidenceKind": "local-built-private-fixtures",
+    "publicAdmission": false
+  },
+  "archives": [
+    {
+      "name": "@ef-qualification/document-review-contract",
+      "file": "ef-qualification-document-review-contract-0.0.0.tgz",
+      "sha256": "3f673cfb7417634caf5ed988a8931baf8e6a2103b04950247e12348f367745a8",
+      "integrity": "sha512-rir2rgXWUauOc6oQk4/QEhBH7qfPAwF01bgC/1UvJSeOa/VnvXaQ+MIkG2rr6wxI4CMUDmhZfJRavPr7S4c/ww=="
+    },
+    {
+      "name": "@ef-qualification/candidate-admission",
+      "file": "ef-qualification-candidate-admission-0.0.0.tgz",
+      "sha256": "bb225a6556887a4ead6ec84bb026401fc224249dd944236e449c93f31724e5cd",
+      "integrity": "sha512-nZhTZ8nkUGf61tN4rCaCwgwPG7+knCPhWeuk3k4IijYhL0sk3Q6R8LzBs3Im7kyrZUFYbvcvEmJXRAth21f2mA=="
+    },
+    {
+      "name": "@private/c6a-resolver-spike",
+      "file": "private-c6a-resolver-spike-0.0.0.tgz",
+      "sha256": "5a022bdd1274d843bc0c2160ce023268c1e1eb2c72759e97e2a9e1d703375941",
+      "integrity": "sha512-a7Uu1vb7szyp8BdhwJaroT+5em9tE11zhljNXD58HFithugnMMzx5wln4cnSLt3Az1vvLxtI6LlXU9A0F+yjrw=="
+    }
+  ]
+}

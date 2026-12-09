@@ -4,6 +4,7 @@ import { liveCases, summary } from "../hosts/live-cases.js";
 import { requireFact } from "../hosts/environment.js";
 import type { ComposedRuntime } from "../hosts/runtime-host.js";
 import type { createArtifactFormats } from "./format-source.js";
+import { pluginCases } from "./plugin-cases.js";
 
 type Formats = ReturnType<typeof createArtifactFormats>;
 export const inheritedCases = [
@@ -12,7 +13,7 @@ export const inheritedCases = [
   "configure-held-original-config", "configure-finite-bindings-current-schema", "receiver-grant",
 ] as const;
 export const signedCases = ["signed-initial-useful", "signed-artifact-identity", "signed-signature-refusal", "signed-bytes-refusal",
-  "signed-contract-refusal", "signed-current-evaluation-denial", ...inheritedCases] as const;
+  "signed-contract-refusal", "signed-current-evaluation-denial", ...inheritedCases, ...pluginCases] as const;
 
 async function artifactIdentity(host: ComposedRuntime, formats: Formats, modules: readonly string[]): Promise<object> {
   await summary(host, "A", "Document r0\nseed");

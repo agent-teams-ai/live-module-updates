@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import type { ModuleEntry, UpdateRuntime } from "../../../src/index.ts";
-import { createObservationPolicy } from "../composed-document/hosts/observation-policy.ts";
+import { createObservationPolicy } from "../composed-document/hosts/observation/policy.ts";
 import type { PostgresAuthority } from "./authority.ts";
 import { identifier, type DocumentCall, type Emit } from "./protocol.ts";
 
