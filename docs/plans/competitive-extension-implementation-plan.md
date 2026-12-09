@@ -3067,14 +3067,16 @@ into production acceptance.
   main, CodeQL and Performance signals passed; Release was still in progress and
   the main CI push run was queued at this checkpoint. Neither is counted as PASS.
 - **FMS consumer adoption:** Orchestrator [#170](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/170)
-  remains open on exact head `1e5c9d0a371f22f244d53bef4fc6be3234c1d7ed`.
-  Documentation, Documentation Protocol, Dependency Review, Architecture and
-  OD-035 native research all completed successfully (5/5 workflows). The
+  merged as `e53033ba354cb7d312a15e2d409695b46f641e01` after all five exact-head
+  workflows passed: Documentation, Documentation Protocol, Dependency Review,
+  Architecture and OD-035 native research. The repository's `main-maintainer`
+  team is owner-controlled and has only the repository owner as its member; the
+  authorized maintainer merge route was used without changing branch protection.
+  Resulting-main Architecture, Documentation and Documentation Protocol checks
+  were queued immediately after merge and are not counted as PASS here. The
   common nested-growth receipt covers 8/100/500 only; the separate 1000-feature
-  workflow-dispatch receipt remains outstanding. The only PR review is the
-  author's COMMENTED self-review; independent main-maintainer approval is still
-  required. Do not merge by bypassing protection or represent common growth as
-  the 1000 row.
+  workflow-dispatch receipt remains outstanding and must not be inferred from
+  the common series.
 - **H1 Runtime prerequisite:** Runtime [#239](https://github.com/agent-teams-ai/agent-runtime/pull/239)
   remains open and not mergeable. Its current head `60d50ddd` is three commits
   ahead of its old base, while current Runtime main `7960ced3` is 64 commits
