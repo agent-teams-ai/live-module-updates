@@ -3232,8 +3232,9 @@ the earlier source-bound CI failures remain historical observations.
   produces and retains its native artifact.
 - **LMU own main:** LMU #51 is merged as `fe13d54fd121ea8419965670045e187557c657ff`;
   exact-head Native/Admission and resulting-main Native/Admission all passed.
-  There are no open LMU PRs. The only open LMU issue is the independent blind
-  A.1 author trial (#46).
+  At this checkpoint the only remaining LMU-local implementation acceptance is
+  the independent blind A.1 author trial (#46); this PR #52 is a docs-only ledger
+  refresh and does not change that implementation state.
 - **H2:** Orchestrator #167 remains unresolved. Accepted ADR-0119 excludes
   same-turn/live-step H2; the recorded LMU D7 profile conflicts with it. No
   H2 implementation or acceptance is claimed pending an explicit owner decision.
