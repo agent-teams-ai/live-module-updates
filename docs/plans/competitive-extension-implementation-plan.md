@@ -2487,7 +2487,7 @@ The latest LMU documentation/status refresh [#48](https://github.com/agent-teams
 merged as `6256ddb023e4e27e70352d19953cf76f3661f57d`; its exact-head Native
 Library and Repository Admission passed, and the resulting-main Native Library,
 Repository Admission and Push on main all passed. The merge tree was identical
-to the reviewed PR tree. No LMU PR remains open. The only LMU-local acceptance
+to the reviewed PR tree. At the post-#48 checkpoint, no LMU PR remained open. The only LMU-local acceptance
 that still needs a person is [A.1 issue #46](https://github.com/agent-teams-ai/live-module-updates/issues/46):
 one independent author must complete the blind signed-author journey and provide
 real hands-on timing and friction evidence. Agent reproduction and machine
