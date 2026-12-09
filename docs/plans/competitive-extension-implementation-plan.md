@@ -3044,3 +3044,72 @@ Those original observations remain historical. The former instruction to wait
 for Central reader compatibility is superseded for the ordinary EF Docs route:
 current delivery requires the accepted EF #70/#75 source, authentic resulting-main
 producer artifacts and fresh LMU consumer qualification, as recorded above.
+
+
+### Cross-owner continuation checkpoint — 2026-12-09
+
+This checkpoint refreshes the live owner state after LMU #49 and the Engineering
+Foundation release-workflow repair. It records evidence and dependencies; it
+does not expand LMU's implementation authority or turn external TEST profiles
+into production acceptance.
+
+- **LMU own main:** [#49](https://github.com/agent-teams-ai/live-module-updates/pull/49)
+  is merged at `905c68c8d337d5e827771bc4f4cdef8e5c4668a9`. Resulting-main
+  Native Library [48198430160](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48198430160),
+  Repository Admission [48198430580](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48198430580)
+  and Push on main [48198430565](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48198430565)
+  succeeded. The retained native artifact is complete: eight public authority
+  laws, 62 rows (51 passed, 11 expected rejecting controls), zero other outcomes.
+  This closes the LMU-local G/ledger refresh only; the TEST profile limits remain.
+- **Engineering Foundation release repair:** [EF #531](https://github.com/agent-teams-ai/engineering-foundation/pull/531)
+  merged as `89a71d547d4e11f3f06f37ae44e3503b0906991e`, removing the empty invalid
+  Changesets placeholder without introducing a package release. On resulting
+  main, CodeQL and Performance signals passed; Release was still in progress and
+  the main CI push run was queued at this checkpoint. Neither is counted as PASS.
+- **FMS consumer adoption:** Orchestrator [#170](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/170)
+  merged as `e53033ba354cb7d312a15e2d409695b46f641e01` after all five exact-head
+  workflows passed: Documentation, Documentation Protocol, Dependency Review,
+  Architecture and OD-035 native research. The repository's `main-maintainer`
+  team is owner-controlled and has only the repository owner as its member; the
+  authorized maintainer merge route was used without changing branch protection.
+  Resulting-main Architecture, Documentation and Documentation Protocol checks
+  were queued immediately after merge and are not counted as PASS here. The
+  common nested-growth receipt covers 8/100/500 only; the separate 1000-feature
+  workflow-dispatch receipt remains outstanding and must not be inferred from
+  the common series.
+- **H1 Runtime prerequisite:** Runtime [#239](https://github.com/agent-teams-ai/agent-runtime/pull/239)
+  remains open and not mergeable. Its current head `60d50ddd` is three commits
+  ahead of its old base, while current Runtime main `7960ced3` is 64 commits
+  ahead of that base; a comparison identifies 13 overlapping paths, including
+  CI, CMS and consumer-governance files. The public Host/SDK preparation is
+  TEST evidence, not accepted production adoption. Do not blindly rebase or
+  transplant this 183-file change; reconcile the overlaps against current main
+  before running the complete owner gate.
+- **H1 Run authority:** Orchestrator [#168](https://github.com/agent-teams-ai/agent-teams-orchestrator/issues/168)
+  remains an implementation-admission request. The accepted Run dossier admits
+  only `team-activation`; ADR-0119 continuation implementation is not admitted,
+  and the five broad implementation-readiness gates remain In review. Contract
+  inventory, deterministic conformance fixtures and a bounded admission proposal
+  may proceed; production Run/ResumeGate code may not silently widen scope.
+- **H2:** Orchestrator [#167](https://github.com/agent-teams-ai/agent-teams-orchestrator/issues/167)
+  remains an unresolved product decision. ADR-0119 excludes live step switching
+  and H2. No H2 implementation or same-turn acceptance is claimed until the
+  product decision is reconciled by its owner.
+- **I:** [Custody Keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1)
+  remains Draft. Its native client/keeper/init evidence is a bounded development
+  TEST fixture, not production bootstrap, isolation or Runtime adoption.
+- **J:** Frontend [#8](https://github.com/agent-teams-ai/agent-teams-frontend/issues/8)
+  now tracks selection of the first real UI consumer and renderer profile. The
+  Frontend README still states that no production frontend, chosen renderer,
+  published package or supported native profile is qualified. J1/J2 Browser and
+  Desktop receiver evidence therefore remains open.
+- **A.1:** LMU [#46](https://github.com/agent-teams-ai/live-module-updates/issues/46)
+  still requires one independent developer who has not seen the example or agent
+  reproduction. The existing author artifact remains explicitly
+  `humanTrial=false` and `handsOnTimeMeasured=false`; machine timings are not a
+  substitute.
+
+The independently executable work continues within each owner's accepted
+scope. A missing approval, product choice, participant or implementation
+admission is not converted into a fabricated PASS; nor does it stop unrelated
+review, documentation, diagnostics and already-running qualification.
