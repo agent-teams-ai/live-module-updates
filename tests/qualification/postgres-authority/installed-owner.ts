@@ -39,7 +39,8 @@ interface GenerationOptions {
   readonly planning?: PluginPlanReceipt;
 }
 function requireAcquisition(result: AcquisitionResult): void {
-  assert.ok(result.status === "accepted" || result.status === "replayed", "installed.acquisition-not-admitted: " + result.status);
+  assert.ok(result.status === "accepted" || result.status === "replayed", "installed.acquisition-not-admitted: "
+    + (result.status === "refused" ? result.reason : result.status));
 }
 function failureText(cause: unknown): string { return (cause instanceof Error ? cause.message : String(cause)).slice(0, 256); }
 function readDocument(path: string): { readonly revision: number; readonly text: string } {

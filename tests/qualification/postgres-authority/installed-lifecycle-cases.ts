@@ -44,7 +44,7 @@ async function request(owner: HostClient, attemptId: string, action: Action): Pr
 }
 async function management(owner: HostClient, original: ManagementRequest, status: "applied" | "rejected" = "applied") {
   const result = record(await owner.call("manage", { request: original }));
-  assert.equal(result["kind"], "management"); assert.equal(result["status"], status); assert.deepEqual(result["request"], original);
+  assert.equal(result["kind"], "management"); assert.equal(result["status"], status, JSON.stringify(result)); assert.deepEqual(result["request"], original);
   return result;
 }
 async function lookupManagement(owner: HostClient, original: ManagementRequest) {
