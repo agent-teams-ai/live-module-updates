@@ -2421,7 +2421,7 @@ established here.
 | Shared foundation A–F and external authoring | D delivered in #17; B.1 in #18; actual-plan impact, finite loader accounting and quiescent renewal in #19; original EF Core archive retained in #20. The signed installed-document reference under ADR-0005 is in main through [#21](https://github.com/agent-teams-ai/live-module-updates/pull/21); its original [native run](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46191934735) passed 119/119. [#26](https://github.com/agent-teams-ai/live-module-updates/pull/26) merged the author-source/machine timings, detailed §13 continuation and bounded external-agent reproduction into main at [`a2aa8ec`](https://github.com/agent-teams-ai/live-module-updates/commit/a2aa8ecdb5bce0cd58ff3e6ce5ee8015cbcf7ea4). Its original actual-main [native qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46761827532) passed 129/129 and [packed qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46761827331) passed 46/46. | Follow [A.1](#a1--external-author-journey-with-a-measured-deletion-rule-round-6) and [F](#f--one-integrated-reference-and-adoption-handoff). Reuse the ordinary/signed author and full installed journey. The [December 2 ordinary-function check](../research/evidence/a1-cold-agent-author-20261202.json) adds a fresh-context agent and a verified README route. The two differently scoped agent checks and machine timings do not prove human usability or complete product delivery. |
 | G — trusted recyclable cohort | The initial scoped G profile in [#24](https://github.com/agent-teams-ai/live-module-updates/pull/24) retains its historical native 131/131, packed 49/49 and configuration-admission receipts. The stronger F/G join is delivered in [#38](https://github.com/agent-teams-ai/live-module-updates/pull/38), merged as [`6debd177`](https://github.com/agent-teams-ai/live-module-updates/commit/6debd177c4289b5a98f05480f021e4f3df66515a), consuming accepted EF #70/#75 source. Its exact-head [Native 132/132](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47704040706), [Packed 49/49](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47704040731), admission, identity and analysis checks passed. | Resulting protected main [Native 132/132](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47704725176), [Packed 49/49](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47704725193) and [Repository Admission](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47704725458) passed. The retained PostgreSQL report is complete with 48 positive and 10 rejecting rows. The joined TEST exercises signed EF artifact → GM composition, exact artifact/plan identity, useful B, held A, incompatible-install refusal preserving A, original receipts, removal/tombstones and a fresh physical owner after crash; native owner shutdown was observed. This qualifies the selected trusted TEST cohort, not a production Product Host, hostile-code containment, arbitrary Node ESM unloading or a universal OS process-group service. Keep those claims separate. |
 | H1.0 / H1 / H2 — agent continuation | [#28](https://github.com/agent-teams-ai/live-module-updates/pull/28) merged the H1.0 TEST discriminator, procfs regression and [owner handoff plan](agent-handoff-qualification-plan.md) into main at [`3b9201a`](https://github.com/agent-teams-ai/live-module-updates/commit/3b9201a34af2083d032f59281a2ccab9e75e5d02). Its original actual-main [native qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46759312161) passed 129/129 and [packed qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46759312210) passed 46/46. [Runtime preparation `c8aa8e13`](https://github.com/agent-teams-ai/agent-runtime/commit/c8aa8e135c630f5f21cdfbf2269a6777e60745eb) passes two actual SDK tests, including the public Host's terminal-persistence/concurrent-dispatch barrier, 19 Host cases and 26 cold-built experiment cases. Parent `568db629` retains the separately executed packed 24-case result. Full H1/H2 product continuation remains unfinished. | Follow the plan's updated H1a–H1c and H2 packets. Preserve the executed public Host boundary and its original native/cleanup observations; qualify production receiver, PostgreSQL, Run/ResumeGate and complete accepted tooling/source delivery at their actual owners. An in-memory Host TEST does not supply missing product authority. These H labels are unrelated to managed Docs enrollment. |
-| I — isolated execution | A separate selected execution profile. [custody-keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1) source `d39225e2` passed its [original 69-test campaign](https://github.com/agent-teams-ai/custody-keeper/actions/runs/46824688924/attempts/1), including 30 original host attempts across carrier and all six journal/recovery functions, eight real process/IO controls, eight relay controls and the six retained Docker/Tini init cases. Both 76-file source manifests, original artifacts, actual late Create/partial input/crash/EACCES/read-only outcomes and separate removal/wait/init facts were independently checked. This closes the declared native TEST continuation. | Use the [current owner checkpoint](agent-handoff-qualification-plan.md#live-source-checkpoint--2026-12-09): the versioned development client and real TS→keeper→init→Docker campaign, including the signed-byte Node join, are now qualified. The exact nine-member native export and fresh consumer are now qualified at the linked checkpoint. Complete the shared finite-runner release/adoption and the owning Runtime/LMU join, followed by the applicable accepted Linux profile/Runtime port. Reuse the verified-byte and receiver allow/refuse/stop evidence; preserve unknown receipts and cleanup-only recovery. Keep the explicit Draft gate. Production I is still unfinished. |
+| I — isolated execution | A separate selected execution profile. [custody-keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1) source `d39225e2` passed its [original 69-test campaign](https://github.com/agent-teams-ai/custody-keeper/actions/runs/46824688924/attempts/1), including 30 original host attempts across carrier and all six journal/recovery functions, eight real process/IO controls, eight relay controls and the six retained Docker/Tini init cases. Both 76-file source manifests, original artifacts, actual late Create/partial input/crash/EACCES/read-only outcomes and separate removal/wait/init facts were independently checked. This closes the declared native TEST continuation. | Use the [current owner checkpoint](agent-handoff-qualification-plan.md#live-source-checkpoint--2026-12-09): node-or-bun 0.3.0 release, exact seven-control adoption, packed development observer and the Runtime #292 native/PostgreSQL TEST join are complete. The exact nine-member native export and fresh consumer remain qualified. The accepted Linux production profile, product closure mapping, native admission and actual public Host/LMU useful-capability join remain unfinished. Reuse the verified-byte and receiver allow/refuse/stop evidence; preserve unknown receipts and cleanup-only recovery. Keep the explicit Draft gate. Production I is still unfinished. |
 | J — native management and custom UI | J0/E3 TEST and finite-history corrections are in main through [#22](https://github.com/agent-teams-ai/live-module-updates/pull/22) and [#23](https://github.com/agent-teams-ai/live-module-updates/pull/23). The bounded fixed-content Browser/Desktop J2 source was merged through [#27](https://github.com/agent-teams-ai/live-module-updates/pull/27) at [`8026557`](https://github.com/agent-teams-ai/live-module-updates/commit/8026557c135105115a8381fd50ed11f1d5b2f63f). Its original actual-main [native qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46765144741) passed 129/129 and [packed qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46765144786) passed 49/49. | Start with the [maintained native reference](../../tests/qualification/desktop-document/README.md) and [headless/UI guide](../architecture/headless-plugins-and-ui.md). Preserve the J0 receiver; qualify the selected J2 boundary separately. The fixed-content TEST profile does not qualify the full J2 threat model, arbitrary third-party UI or all-OS product support. |
 | Runtime C0–C3 and applicable product adoption | Runtime #291 delivered the concrete C0 inventory and passed resulting-main CI; production policy and C1–C3 remain unfinished | Follow the [current owner checkpoint](agent-handoff-qualification-plan.md#live-source-checkpoint--2026-12-09) for actual scoped capacity, control, recovery and relevant integration proof; no automatic larger fleet claim |
 | Overall goal | In progress | All selected implementation scopes complete with actual evidence and existing delivery gates; planning completion alone is insufficient |
@@ -3265,9 +3265,9 @@ the preceding December 9 entries. Historical runs retain their original
 outcomes. Qualified TEST profiles, product implementation and human acceptance
 remain separate.
 
-- **LMU main:** the owner-steering checkpoint `75cd863383ecc4ff9c17905d2e784189f5bbce71`
-  passed [Native Library](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48353375810)
-  and [Repository Admission](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48353376329).
+- **LMU main:** the current checkpoint `086a8a06a3722a320544d046e493972821959599`
+  passed [Native Library](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48368455548)
+  and [Repository Admission](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48368456891).
   The preceding `d5c65541ab1363d1740772a089e6e07964c56ad0` checkpoint retained
   [native artifact](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48346676763)
   `16305489642`, SHA-256
@@ -3291,6 +3291,22 @@ remain separate.
   qualification of the deferred #257 broker work or global zero-skip census is
   claimed. The concrete charge/release inventory is complete, while first-pool,
   quota/retention/control policy and production C1–C3 remain unfinished.
+  The later development integration [#292](https://github.com/agent-teams-ai/agent-runtime/pull/292)
+  merged as `4207e99e8a61e3a590cbdbef7b234a6727f57c03`, tree
+  `6c2e52dfaca238c3338f2262cecfe2deabb7955b`, identical to reviewed source
+  `df9be89b2d8c300035257e5a9c7f57f12fff6bfb`. Its exact-head
+  [CI](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48397989835),
+  [Node 24/26](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48397989483)
+  and [Documentation Protocol](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48397989917)
+  passed. The CI route completed all 20 selected jobs, with the planned
+  unselected `foundation/full` lane skipped. Resulting-main
+  [CI 48402771261](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48402771261),
+  [Node 48402771436](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48402771436)
+  and [Docs 48402771950](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48402771950)
+  passed at the exact resulting-main source. That main CI completed all 24
+  selected jobs, with the unselected `foundation/pr` lane skipped. The
+  native/PostgreSQL TEST described under I does not implement capacity admission
+  or qualify H1/H2 or a production profile.
 - **Runtime #239 historical auxiliary checks (not product CI gates):** the separate ReviewRouter
   workflow failed with upstream Account Gateway HTTP 503 / `relay_saturated`,
   ending `required_work_exhausted`; no independent AI review was produced.
@@ -3314,11 +3330,26 @@ remain separate.
   [Full CI 48348509556, attempt 3](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48348509556/attempts/3)
   passed all 35 jobs. Earlier pre-execution macOS cancellations and their failed
   aggregates remain failed attempts. The measured source-only result was
-  27,624 ms with all 8,019 retained inputs unchanged. Existing Changesets
+  27,624 ms with all 8,019 retained inputs unchanged. Generated Changesets
   [#524](https://github.com/agent-teams-ai/engineering-foundation/pull/524)
-  has regenerated as `1645452b5a47298aeb110f815455a7f807690379` from that merge,
-  containing the correction in FMS 0.4.11. Its source review passed; actual
-  release qualification, publication and consumer adoption remain pending.
+  merged as `13a48361f7a24fd21bac9171d3f52aaf14ccfa58`, tree
+  `41a04e68fa7afa2e2a92a3fc90777cf5919c035a`, after all 35 jobs in
+  [CI 48388478613](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48388478613),
+  [CodeQL 48388484218](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48388484218)
+  and [release attestation 48365221763/3](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48365221763/attempts/3)
+  passed. Actual [publication 48395981310](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48395981310)
+  failed at the prepublish integrity guard: Docs Protocol 0.7.2's packaged
+  README changed without a new version. Independent archive comparison found
+  that sole changed member; the other 356 members and all six other reused
+  package identities match. The existing guard stays fail-closed.
+  The minimal fix is ready in [#532](https://github.com/agent-teams-ai/engineering-foundation/pull/532),
+  head `0784f976b44db2f404561e718f123dedb2af0b37`, with one patch Changeset.
+  The actual plan selects Docs Protocol 0.7.3, its organization adapter 0.11.2
+  and MCP adapter 0.2.16; Foundation 4.2.4, FMS 0.4.11 and Stack 0.6.0 remain
+  unchanged in that plan. Its [full CI 48402997533](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48402997533)
+  has started and remains pending. FMS 0.4.11 has not been published. Complete
+  ordinary repair/release qualification, actual registry verification and exact
+  consumer adoption before claiming the installed 1000-feature result.
 - **Orchestrator #170:** merged as `e53033ba354cb7d312a15e2d409695b46f641e01`;
   resulting-main Architecture and Documentation passed, and Documentation
   Protocol passed on the exact merged main. Its actual separate
@@ -3360,43 +3391,82 @@ remain separate.
   and H2. An explicit owner decision is still required; no H2 implementation
   or acceptance is claimed.
 - **I:** [Custody Keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1)
-  remains Draft and unmerged per owner direction. The native export increment
-  is qualified at `5a4ca56f0dd2c546288313ab50933ad81f6e1488`, tree
-  `bdb0ef17714d18c22d80be82ca5266e85d4c18cb`.
-  [Native run 48352506921](https://github.com/agent-teams-ai/custody-keeper/actions/runs/48352506921)
-  passed all five jobs and 96 cases: 36 Guardian, 37 Rust, seven TypeScript
-  boundary, one contract, eleven packed producer and four fresh packed-consumer
-  cases. That census contains zero failures, skips, ignored, filtered, cancelled
-  or todo cases. The separate bootstrap refusals are not counted as TAP tests.
-  Export artifact `16309686560`, SHA-256
-  `5d59cdb97a35e9d24292f97f91d8e63bd59b8511d1e380ec3d4a70a0f50d8a13`,
-  contains exactly nine members. The fresh bootstrap first verifies the
-  externally supplied artifact identity and ZIP digest, then the closed
-  manifest/member/source/run/attempt and binary/image tuple before extraction
-  or native acquisition. The archive does not authenticate its own ZIP digest.
-  Fresh-consumer artifact `16309326143`, SHA-256
-  `f1aeadd1f99d19ce23e06a93e934060f657a78f2c7069ab9d7cad57863dcbd52`,
-  records useful signed-byte execution, changed-byte refusal, current receiver
-  refusal and original cleanup in a relocated workspace. Three original
-  attempts ended with child exit 0, both EOFs, init settlement, exact container
-  removal and journal acknowledgement, with no recovery/rescue or cleanup debt.
-  Positive/revocation terminals still retain `output_delivery_incomplete=true`
-  and all observed low-level writes retain `effect_outcome="unknown"`.
-  Producer/fresh-host loader-cache hashes happen to match in this run; this is
-  not evidence of different cache contents. The earlier export ABI refusal and
-  failed gate in run 48348060588 remain preserved.
-  The central finite-process rule exposed a concrete shared-runner gap:
-  [node-or-bun #23](https://github.com/agent-teams-ai/node-or-bun/pull/23) adds a
-  per-run aggregate capture limit without changing default limits or cleanup.
-  Finish its ordinary release and seven bounded Keeper call-site adoption,
-  then qualify the changed consumer. The public `BootstrapClose` proves original
-  child/EOF/error facts; full resource-removal/init/journal facts are owner-local
-  support and are not a portable cleanup contract in this archive. Runtime's
-  accepted ordinary profile remains macOS/Codex and needs its own product join;
-  private-journal parsing or invented process-group closure is not that join.
-  A prospective fault-only PostgreSQL lost-ack TEST remains unimplemented pending
-  concrete native-owner support. D7-3 already selects dedicated Linux/no-network;
-  this checkpoint adds no production profile or Keeper merge admission.
+  remains intentionally Draft and unmerged. The earlier export source
+  `5a4ca56f0dd2c546288313ab50933ad81f6e1488`, tree
+  `bdb0ef17714d18c22d80be82ca5266e85d4c18cb`, retains its
+  [five-job, 96-case qualification](https://github.com/agent-teams-ai/custody-keeper/actions/runs/48352506921).
+  Its nine-member export `16309686560` has ZIP SHA-256
+  `5d59cdb97a35e9d24292f97f91d8e63bd59b8511d1e380ec3d4a70a0f50d8a13`;
+  fresh-consumer artifact `16309326143` has SHA-256
+  `f1aeadd1f99d19ce23e06a93e934060f657a78f2c7069ab9d7cad57863dcbd52`.
+  That native census had zero skipped cases; the earlier export ABI refusal and
+  failed gate in run 48348060588 remain failed evidence.
+
+  The original [node-or-bun 0.3.0 release](https://github.com/agent-teams-ai/node-or-bun/actions/runs/48381545995)
+  completed publication, verification that registry bytes match the original
+  archive, and promotion.
+  Keeper's root development adoption at `a06656066d27bded685a72c86262ca2d4d1f5d77`
+  passed [96 cases and all seven changed finite controls](https://github.com/agent-teams-ai/custody-keeper/actions/runs/48385023076),
+  retaining explicit limits, strict UTF-8 and expected exits. Shared support
+  `dd0850a07c7d9c295b418f455049c63676c65258`, tree
+  `a346b33138809f4c703399d4d7ae8ada20309e4c`, passed
+  [100 cases](https://github.com/agent-teams-ai/custody-keeper/actions/runs/48389802938)
+  and eleven actual packed-helper observations. Its private development subpath
+  now exports bounded configuration and typed observation of the original
+  close/report inside the existing `client.tgz`; it performs no stop, recovery
+  or cleanup. Root SDK entrypoint, its contract-only runtime dependency and nine
+  outer archive members remain unchanged.
+
+  Current caller `7c590cb9ad42a887d0e430494ed7924c2739d37e`, tree
+  `49a3457e1afe27c6833f49e453c38d817ada469a`, pins immutable Runtime
+  `df9be89b2d8c300035257e5a9c7f57f12fff6bfb`. The original
+  [joined run 48398297254/1](https://github.com/agent-teams-ai/custody-keeper/actions/runs/48398297254/attempts/1)
+  passed all six jobs and 73 steps: 100 native cases (36 Guardian, 37 Rust,
+  eleven TypeScript boundary, one contract, eleven packed producer and four
+  fresh packed-consumer), four repeated owner relocation cases on the Runtime
+  host, and two real PostgreSQL/native fault cases. These are 106 executions,
+  not 106 distinct cases; separate bootstrap refusals are not TAP tests.
+  The retained census has zero failures, skips, ignored, filtered, cancelled or
+  todo cases. Producer/Guardian source censuses each match 118 current files;
+  producer/fresh client censuses each match 37. All seven actual finite controls
+  and eleven original typed observations pass. The fresh consumer retains three
+  original attempts, zero recovery, exact removal/init/journal settlement and
+  original staging removal.
+
+  Current export artifact `16330977708` is 247,645,930 bytes, ZIP SHA-256
+  `ccce263a35346be5a157001c234c03903b595d0ea11415c274b1a5fb75031cce`.
+  Original `manifest.json` SHA-256 is
+  `c570724ecd9f6b8b59faf92450c911bce071c4f233b489686f9b57446d04a465`;
+  actual checkout is `11700f278fdd7294da941dd6a078b9e3eb0eb93c` at the current
+  caller tree. The exact current image ID is
+  `sha256:04ebe1680f708794193581ea14b86e48382732494e2ca7d0cf659f0baa68e173`;
+  its 241,443,840-byte `node-image.tar` has SHA-256
+  `066a305a4a4a1d705cbdf944e4433b4c6d2a2dfd29e997fb22bfff207bd51a21`.
+  Combined Runtime evidence artifact `16332778229` is 1,229,824 bytes, SHA-256
+  `6955b10a948eb51eb3ef2c71719a6c185ed8ffb3541ae17a6ac6c1fa6d699bd7`.
+  External artifact/ZIP identity, current source/run/attempt and unchanged
+  owner-extractor checkout bind the export before extraction or acquisition.
+  Stable SDK/native/payload/bootstrap bytes match the qualified support export;
+  the current image and archive tuple are frozen before original owner load and
+  Runtime acquisition. No equality with an earlier rebuilt image is asserted.
+
+  Lost start acknowledgement follows an actual correlated original `init_result`
+  and stops/joins one original acquired handle. Lost claim acknowledgement
+  follows a real PostgreSQL commit and acquires no native resource. Both remain
+  durably `reconcile_required`, with zero provider calls, workspace closes,
+  snapshots and publications. Successful physical cleanup does not mint Runtime
+  product output-drain/process-group closure receipts. Final and latest init
+  observations remain distinct; incomplete output and unknown write effects
+  remain explicit. Runtime consumes the typed development projection without
+  parsing private journals or reports. The preceding
+  [joined run 48393535095](https://github.com/agent-teams-ai/custody-keeper/actions/runs/48393535095)
+  remains successful; its Runtime source's two governance assertion failures
+  remain retained and were corrected in the reviewed current successor.
+  Runtime #292 source delivery and its successful resulting-main checks are
+  recorded above. The accepted ordinary product profile remains macOS/Codex;
+  the selected dedicated Linux/no-network target still needs its production
+  profile, native admission and actual product join. This TEST does not admit
+  Keeper merge or production I.
 - **J:** the concrete missing receiver/receipt bindings and joined acceptance
   are now recorded in [Orchestrator Draft #172](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/172),
   head `ce18512249c1fa6bc12ee015fed14574117ebe86`, tree
@@ -3408,9 +3478,15 @@ remain separate.
   MikroORM persistence, without another grant or lifecycle store. Final
   Docs/changed/fast checks passed; local full check failed at the explicit native
   PostgreSQL precondition after earlier mandatory/package/type checks passed.
-  The ordinary exact-head [Architecture run](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/48366492554)
-  prepares real PostgreSQL and remains pending. This is a proposed record, not
-  implementation admission or actual product UI acceptance. Frontend #8 still
+  The exact-head [Architecture run 48366492554](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/48366492554)
+  passed all five jobs; [Documentation Protocol](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/48366493186)
+  and [Documentation](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/48366492232)
+  also passed. Actual package PostgreSQL tests ran. The unchanged trusted selector
+  omitted installed Manifest, OD-043 native and eight-feature installed-growth
+  suites as `complete-change-has-no-native-input`, bound to the exact one-file
+  documentation change. This is qualified proposed documentation, not a new
+  native campaign, implementation admission or actual product UI acceptance.
+  The proposal remains Draft. Frontend #8 still
   needs the real management join and separate Browser/Desktop receiver evidence;
   the legacy shell and fixed-content TEST are reference evidence only.
 - **A.1:** LMU #46 remains open. The current blind author trial still requires
@@ -3421,14 +3497,19 @@ remain separate.
 **Completed engineering/code path:** LMU #49/#51/#52 and factual owner-state
 checkpoints passed resulting-main Native/Admission; Orchestrator #170 and #160
 passed their exact/current-main qualification; EF #531 completed its original
-release path and #523 completed source merge after all 35 exact-head CI jobs;
-Runtime #239 and #291 passed exact-head and resulting-main qualification.
+release path and #523 completed source merge after all 35 exact-head CI jobs.
+Generated EF #524 merged after its qualification, but publication failed as
+recorded above. Runtime #239 and #291 passed exact-head and resulting-main
+qualification; #292 passed exact-head and resulting-main qualification.
+Node-or-bun 0.3.0 publication, seven-call Keeper adoption,
+exported development support and the exact native/PostgreSQL TEST join completed.
 
-**Remaining end-to-end work includes implementation and qualification:** publish
-and adopt the corrected FMS package, then complete actual installed
-1000-feature source/compiler/runtime qualification; release/adopt the shared
-process capture budget and qualify Keeper's changed call sites; complete the
-owning Runtime native join and real J management integration. The separate
+**Remaining end-to-end work includes implementation and qualification:** finish
+EF #532's ordinary repair/release gates, publish and verify the corrected FMS
+package, adopt its exact public bytes and complete actual installed 1000-feature
+source/compiler/runtime qualification. Production-native profile/admission and
+the real J management integration
+remain unfinished beyond the completed native/PostgreSQL development TEST. The separate
 [Runtime C0–C3 capacity lane](https://github.com/agent-teams-ai/agent-runtime/blob/20e3802eac5432fae008d95c8adea16a86113038/docs/architecture/capacity-admission-delivery-plan.md)
 and applicable product §9 seams remain in scope beyond the completed inventory.
 The owner has explicitly deferred the H1/H2 production choice; the
