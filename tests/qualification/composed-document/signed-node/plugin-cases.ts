@@ -4,7 +4,7 @@ import { published, summary } from "../hosts/live-cases.js";
 import type { ComposedRuntime } from "../hosts/runtime-host.js";
 import type { createArtifactFormats } from "./format-source.js";
 import type { createPluginAdmission } from "./plugin-admission.js";
-import type { PluginWitness } from "./plugin-contract.js";
+import type { PluginWitness } from "../../plugin-contract/plugin-contract.ts";
 
 type Plugins = NonNullable<Awaited<ReturnType<typeof createPluginAdmission>>>;
 type Formats = ReturnType<typeof createArtifactFormats>;

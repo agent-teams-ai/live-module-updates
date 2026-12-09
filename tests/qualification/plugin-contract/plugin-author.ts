@@ -36,9 +36,12 @@ export const createInvocationDecorator: PluginHooks["createInvocationDecorator"]
   return reply;
 };
 
-export const createObserver: PluginHooks["createObserver"] = (settings: AuditDeclaration) => async event => {
-  const witness = pluginWitness();
-  witness?.observed.push({ tag: settings.tag, event });
-  await witness?.observerWork(settings.tag, event);
-  witness?.observerCompleted.push(settings.tag + ":" + event.occurrence);
+export const createObserver: PluginHooks["createObserver"] = (settings: AuditDeclaration) => {
+  pluginWitness()?.observerFactories?.push(settings.tag);
+  return async event => {
+    const witness = pluginWitness();
+    witness?.observed.push({ tag: settings.tag, event });
+    await witness?.observerWork(settings.tag, event);
+    witness?.observerCompleted.push(settings.tag + ":" + event.occurrence);
+  };
 };

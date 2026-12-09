@@ -8,6 +8,8 @@ import { createScope } from "@get-modular/resources";
 import { artifactEvaluationCount, openArtifactGeneration,
   type ArtifactDescription, type ArtifactEnvironment } from "./artifact-generation.ts";
 import { createFiniteArtifactLoader, defaultLoaderLimits } from "./artifact-loader.ts";
+import { createPluginPlanner, readPluginPlan, type PluginPlanReceipt, type PluginPlanner } from "../plugin-contract/plugin-planning.ts";
+import type { Observation, PluginWitness } from "../plugin-contract/plugin-contract.ts";
 import { PostgresAuthority } from "./authority.ts";
 import { CohortProxy, invokeCohortDocument } from "./cohort-proxy.ts";
 import { nativeDispositionComplete, parsePublicationInstallation, type AcquisitionCleanup, type AcquisitionResult, type AcquisitionSelection,
@@ -24,6 +26,7 @@ interface Owners {
   readonly config: HostConfig; readonly authority: PostgresAuthority; readonly emit: Emit;
   readonly gates: Map<string, PromiseWithResolvers<void>>; readonly accepting: () => boolean;
   readonly cohorts?: CohortProxy;
+  readonly pluginBindings?: Map<string, NativeOwner>;
 }
 interface CohortClaim extends CohortIdentity {
   bindingState: "unbound" | "unknown" | "bound";
@@ -33,6 +36,7 @@ interface CohortClaim extends CohortIdentity {
 interface GenerationOptions {
   readonly acquisition: AcquisitionSelection; readonly baseline: Baseline;
   readonly retainFirstClose: boolean; readonly admissionSignal?: AbortSignal;
+  readonly planning?: PluginPlanReceipt;
 }
 function requireAcquisition(result: AcquisitionResult): void {
   assert.ok(result.status === "accepted" || result.status === "replayed", "installed.acquisition-not-admitted: " + result.status);
@@ -60,6 +64,7 @@ class InstalledGeneration {
   readonly #baseline: Baseline;
   readonly #scope = createScope({ name: "installed-generation" });
   readonly #admissionSignal: AbortSignal | undefined;
+  readonly #planning: PluginPlanReceipt | undefined;
   #native: NativeOwner | undefined;
   #cohort: CohortClaim | undefined;
   #reservation: "none" | "unknown" | "accepted" = "none";
@@ -72,7 +77,7 @@ class InstalledGeneration {
   constructor(owners: Owners, environment: ArtifactEnvironment, installation: InstallationSelection, options: GenerationOptions) {
     this.#owners = owners; this.#environment = environment; this.#selection = installation;
     this.#acquisition = options.acquisition; this.#baseline = options.baseline; this.#retainFirstClose = options.retainFirstClose;
-    this.#admissionSignal = options.admissionSignal;
+    this.#admissionSignal = options.admissionSignal; this.#planning = options.planning;
     // Registered synchronously before the first SQL/native acquisition. Resources
     // joins the original pending setups before releasing this canonical custody.
     this.#scope.resources.use({ [Symbol.asyncDispose]: () => this.#cleanup() }, "canonical-acquisition");
@@ -99,8 +104,13 @@ class InstalledGeneration {
         }
         requireAcquisition(admitted); this.#reservation = "accepted"; this.#requireOpen();
         await mkdir(dirname(this.#acquisition.path), { mode: 0o700 }); this.#directory = true; this.#requireOpen();
+        const state = this.#environment.plugins === undefined ? undefined : await this.#owners.authority.installedState();
+        const previous = state?.installations.find(item => item.generation === this.#baseline.head.generationId && !item.removed)?.description.planning;
         this.#native = openArtifactGeneration({ environment: this.#environment, reference: this.#selection.reference,
-          assetPath: this.#acquisition.path, authorize: this.current });
+          assetPath: this.#acquisition.path, authorize: this.current,
+          ...(this.#environment.plugins === undefined ? {} : { planning: { scope: this.#owners.config.domain, revision: this.#baseline.basis,
+            ...(previous === undefined ? {} : { prior: readPluginPlan(previous).entries }),
+            ...(this.#planning === undefined ? {} : { receipt: this.#planning }) } }) });
         const description = await this.#native.verify(); this.#requireOpen();
         requireAcquisition(await this.#owners.authority.readyAcquisition(this.#acquisition.acquisitionId, description));
         this.#requireOpen();
@@ -117,6 +127,14 @@ class InstalledGeneration {
       if (this.#owners.cohorts === undefined) { await this.#native.prepare({ read: () => readDocument(installed.document) }); }
       else { await this.#prepareCohort(); }
       this.#requireOpen();
+      const bindings = this.#owners.pluginBindings; const native = this.#native;
+      if (bindings !== undefined && this.#cohort === undefined) {
+        assert.equal(bindings.has(this.#selection.generation), false, "installed.duplicate-plugin-binding");
+        bindings.set(this.#selection.generation, native);
+        this.#scope.resources.use({ [Symbol.dispose]: () => {
+          if (bindings.get(this.#selection.generation) === native) { bindings.delete(this.#selection.generation); }
+        } }, "original-plugin-binding");
+      }
       this.#owners.emit({ type: "installed-asset", generation: this.#selection.generation,
         acquisitionId: this.#acquisition.acquisitionId, ...this.#inspect() });
       if (this.#acquisition.purpose === "prepare" && this.#owners.config.failInstalledPreparation === true) {
@@ -179,9 +197,9 @@ class InstalledGeneration {
       return invokeCohortDocument({ proxy, identity: { key: this.#cohort.key, binding: this.#cohort.binding },
         document: readDocument(installed.document), receive: hold });
     }
-    await hold();
-    // The existing LMU admission retains the original read-only generation.
-    return native.invoke();
+    // The guard wraps the actual held downstream Promise. Disable closes fresh
+    // admission, not this already-admitted read-only generation's authority.
+    return native.invoke(hold);
   };
   async #resolveReservation(): Promise<boolean> {
     if (this.#reservation === "none") { return false; }
@@ -251,6 +269,7 @@ class InstalledGeneration {
       throw new AggregateError(failures, "installed-original-cleanup-incomplete: " + this.#acquisition.path);
     }
   }
+  observationProbe = (): void => { assert.ok(this.#native && this.#cohort === undefined); this.#native.probe(); };
   release = (): Promise<CleanupReport> => this.#scope.control.close();
   preEffectCapacityRefused(): boolean {
     return this.#preEffectCapacityRefused && this.#reservation === "none" && !this.#directory && this.#native === undefined;
@@ -264,7 +283,26 @@ export type BootstrapResult = { readonly status: "ready"; readonly owner: Instal
 export function installedDocuments(owners: Owners) {
   const config = owners.config.installed; assert.ok(config);
   const loader = createFiniteArtifactLoader({ ...defaultLoaderLimits, evaluations: 16, assetCopies: 64, assetCopyBytes: 128 * 1024 });
-  const environment: ArtifactEnvironment = { ...config, loader };
+  const pluginBindings = config.pluginCatalog === undefined ? undefined : new Map<string, NativeOwner>();
+  if (pluginBindings !== undefined) { assert.notEqual(owners.config.processCohort, true, "installed.plugin-direct-profile"); }
+  const generationOwners: Owners = { ...owners, ...(pluginBindings === undefined ? {} : { pluginBindings }) };
+  let planner: PluginPlanner | undefined; let creating: Promise<PluginPlanner> | undefined;
+  const plugins = (): Promise<PluginPlanner> => {
+    assert.ok(config.pluginCatalog);
+    creating ??= createPluginPlanner(config.pluginCatalog).then(value => { planner = value; return value; }); return creating;
+  };
+  const environment: ArtifactEnvironment = { ...config, loader, ...(pluginBindings === undefined ? {} : { plugins }) };
+  const observerHolds = new Map<string, string>();
+  const observerFactories: string[] = [];
+  const witness: PluginWitness = { modules: [], decorated: [], validated: [], observed: [], observerCompleted: [], observerFactories,
+    observerWork: async (tag, _event) => {
+      const name = observerHolds.get(tag); if (name === undefined) { return; }
+      assert.equal(owners.gates.has(name), false);
+      const gate = Promise.withResolvers<void>(); owners.gates.set(name, gate);
+      owners.emit({ type: "observer-work-held", name, generation: tag });
+      try { await gate.promise; } finally { owners.gates.delete(name); }
+    } };
+  if (pluginBindings !== undefined) { Object.defineProperty(globalThis, "__lmuSignedFormatEvaluation", { value: witness, configurable: true }); }
   // Only cold/startup owners outside LMU custody live here; SQL bounds their
   // original acquisition IDs. Failed cleanup never drops its concrete owner.
   const coldOwners = new Map<string, InstalledGeneration>();
@@ -300,8 +338,9 @@ export function installedDocuments(owners: Owners) {
     const selected = await byGeneration(state.head.generationId);
     assert.equal(selected.sourceId, state.currentSource, "installed.bootstrap-current-source");
     const original = acquisition(selected, "bootstrap", null);
-    const owner = new InstalledGeneration(owners, environment, selected, { acquisition: original, baseline: state,
-      retainFirstClose: owners.config.incompleteInitialRelease === true });
+    const owner = new InstalledGeneration(generationOwners, environment, selected, { acquisition: original, baseline: state,
+      retainFirstClose: owners.config.incompleteInitialRelease === true,
+      ...(selected.description.planning === undefined ? {} : { planning: selected.description.planning }) });
     assert.ok(coldOwners.size < 64); coldOwners.set(original.acquisitionId, owner);
     try { await owner.prepare(); coldOwners.delete(original.acquisitionId); return { status: "ready", owner }; }
     catch (cause) {
@@ -336,10 +375,12 @@ export function installedDocuments(owners: Owners) {
       assert.ok(selected, "installed.original-source-missing"); assert.equal(selected.generation, request.candidate.generationId);
       assert.ok(!scope.resources.signal.aborted && owners.accepting(), "installed.owner-closed");
       assert.deepEqual(owners.authority.read(), { domainId: request.domainId, head: request.expectedHead, basis: request.basis });
-      owner = new InstalledGeneration(owners, environment, selected, {
+      owner = new InstalledGeneration(generationOwners, environment, selected, {
         acquisition: acquisition(selected, "prepare", request.attemptId, binding.acquisitionId),
-        baseline: { head: request.expectedHead, basis: request.basis }, retainFirstClose: false, admissionSignal: scope.resources.signal });
-      await owner.prepare(); return { invoke: owner.invoke };
+        baseline: { head: request.expectedHead, basis: request.basis }, retainFirstClose: false, admissionSignal: scope.resources.signal,
+        ...(selected.description.planning === undefined ? {} : { planning: selected.description.planning }) });
+      await owner.prepare(); return { invoke: owner.invoke,
+        ...(pluginBindings === undefined ? {} : { observationProbe: owner.observationProbe }) };
     }, cleanup: () => {} }), close: () => scope.control.close() };
   }
   async function manage(request: ManagementRequest): Promise<ManagementResult> {
@@ -347,7 +388,7 @@ export function installedDocuments(owners: Owners) {
     if (admission.status === "replayed") { return admission.receipt ?? admission; }
     if (request.action !== "install" || admission.status !== "accepted") { return admission; }
     const selected = acquisition(request.installation, "install", request.attemptId);
-    const owner = new InstalledGeneration(owners, environment, request.installation, { acquisition: selected,
+    const owner = new InstalledGeneration(generationOwners, environment, request.installation, { acquisition: selected,
       baseline: { head: request.expectedHead, basis: request.basis }, retainFirstClose: false });
     assert.ok(coldOwners.size < 64); coldOwners.set(selected.acquisitionId, owner);
     let description: ArtifactDescription | undefined; let failure: string | undefined;
@@ -372,5 +413,15 @@ export function installedDocuments(owners: Owners) {
       debts: reports.flatMap(report => report.debts) };
   }
   return { bootstrap, publication, preparation, manage, closeCold,
-    inspect: async () => ({ state: await owners.authority.installedState(), evaluations: artifactEvaluationCount(), loader: loader.inspect() }) };
+    observer: (generation: string, hold?: string): ((event: Observation) => void | Promise<void>) | undefined => {
+      const selected = pluginBindings?.get(generation)?.observer();
+      if (selected === undefined) { return undefined; }
+      if (hold === undefined) { observerHolds.delete(selected.tag); } else { observerHolds.set(selected.tag, hold); }
+      return selected.receive;
+    },
+    inspect: async () => ({ state: await owners.authority.installedState(), evaluations: artifactEvaluationCount(), loader: loader.inspect(),
+      ...(pluginBindings === undefined ? {} : { plugins: { calls: planner?.calls() ?? 0, modules: [...witness.modules],
+        decorated: [...witness.decorated], validated: [...witness.validated], observed: structuredClone(witness.observed),
+        observerCompleted: [...witness.observerCompleted], observerFactories: [...observerFactories] } }) }) };
+
 }

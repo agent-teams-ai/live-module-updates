@@ -3,6 +3,7 @@ import type { ArtifactFile, Sha256, VerifiedArtifactFacts } from "@extension-fou
 import type { AuthoritySnapshot, PublicationRequest } from "../../../src/index.ts";
 import type { ArtifactDescription, ArtifactReference } from "./artifact-generation.ts";
 import { identifier, record, string } from "./protocol.ts";
+import { readPluginPlan } from "../plugin-contract/plugin-planning.ts";
 
 export type InstalledProfile = "pure-document" | "signed-document";
 export interface InstallationSelection {
@@ -146,10 +147,18 @@ function facts(value: unknown): VerifiedArtifactFacts {
     ...selected.expected, entry: text(r["entry"], 512), files: list(r["files"], 64).map(file), signatureProfile: "cosign-direct-key", executableProfile: "self-contained-esm-v1" };
 }
 export function parseDescription(value: unknown): ArtifactDescription {
-  bytes(value, 2 * 1024);
-  const r = fields(value, ["facts", "contributionId", "capability", "asset", "omitted"]); const asset = fields(r["asset"], ["path", "digest", "size"]);
+  const raw = record(value); const retained = Object.hasOwn(raw, "planning") ? readPluginPlan(raw["planning"]) : undefined;
+  bytes(value, retained === undefined ? 2 * 1024 : 6 * 1024);
+  const r = fields(value, ["facts", "contributionId", "capability", "asset", "omitted", ...(retained === undefined ? [] : ["planning"])]);
+  const asset = fields(r["asset"], ["path", "digest", "size"]);
+  const captured = facts(r["facts"]);
+  if (retained !== undefined) {
+    const entry = retained.entries[0]; assert.ok(entry);
+    assert.equal(entry.digest, captured.digest); assert.equal(entry.publisher, captured.publisher); assert.equal(entry.target, captured.target);
+    assert.ok(captured.files.some(item => item.kind === "asset" && item.path === "release.json"));
+  }
   assert.equal(r["capability"], "read-document"); assert.equal(asset["path"], "note.txt");
-  return { facts: facts(r["facts"]), contributionId: identifier(r["contributionId"]), capability: "read-document",
+  return { facts: captured, ...(retained === undefined ? {} : { planning: { canonical: retained.canonical } }), contributionId: identifier(r["contributionId"]), capability: "read-document",
     asset: { path: "note.txt", digest: digest(asset["digest"]), size: count(asset["size"], 1048576) },
     omitted: list(r["omitted"], 64).map(item => {
       const omitted = fields(item, ["id", "contract", "revision", "reason"]); const reason = omitted["reason"];

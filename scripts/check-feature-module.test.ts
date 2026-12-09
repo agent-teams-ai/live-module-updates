@@ -137,6 +137,8 @@ await test("Foundation enforces the ordinary runtime, optional testing and exter
     for (const path of ["package.json", "pnpm-workspace.yaml", "foundation.config.yaml", "architecture/foundation",
       "tests/qualification/composed-document/src/features/document-runtime/application/ports/document-stream",
       "tests/qualification/composed-document/hosts/observation",
+      "tests/qualification/composed-document/hosts/decoration",
+      "tests/qualification/plugin-contract",
       "tests/qualification/composed-document/src/features/document-runtime/application/use-cases"]) {
       await mkdir(dirname(join(root, path)), { recursive: true });
       await cp(join(repositoryRoot, path), join(root, path), { recursive: true });

@@ -6,7 +6,8 @@ import { createFiniteArtifactLoader } from "../../postgres-authority/artifact-lo
 import type { ConfigureValue } from "../hosts/configured-format.js";
 import type { ArtifactFormatSource, ArtifactFormats } from "../hosts/generation-owner.js";
 import { requireFact, type NativeEnvironment } from "../hosts/environment.js";
-import { knownPluginHooks } from "./plugin-points.js";
+import { knownPluginHooks } from "../../plugin-contract/plugin-points.ts";
+import type { DocumentReply } from "@fixture/composed-document";
 import type { createPluginAdmission } from "./plugin-admission.js";
 
 interface FormatExports { readonly createConfiguredFormat: (config: ConfigureValue) => FormatPort }
@@ -52,7 +53,7 @@ export function createArtifactFormats(input: SignedFormatInput, environment: Nat
               && environment.authority.checkEffect(current.head.generationId, environment.authority.document().revision).status === "allowed";
           } });
         if (plugins !== undefined && admitted !== undefined) {
-          requireFact(knownPluginHooks(evaluated.value), "c.signed-plugin-literal-exports");
+          requireFact(knownPluginHooks<DocumentReply>(evaluated.value), "c.signed-plugin-literal-exports");
           plugins.bind(generation, admitted, evaluated.value);
         }
         const factory = evaluated.value.createConfiguredFormat;

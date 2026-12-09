@@ -7,8 +7,8 @@ import { readEfRetainedInputs } from "./ef-package-fixture.ts";
 import { readCandidateInputs } from "./ef-candidate-inputs.ts";
 import { compiler, digest, object, root, run } from "./pack-operation.ts";
 
-const maintained = ["cases.ts", "format-source.ts", "runner.ts", "plugin-contract.ts", "plugin-author.ts",
-  "plugin-points.ts", "plugin-admission.ts", "plugin-cases.ts"] as const;
+const maintained = ["cases.ts", "format-source.ts", "runner.ts", "plugin-admission.ts", "plugin-cases.ts"] as const;
+const shared = ["plugin-contract.ts", "plugin-points.ts", "plugin-planning.ts", "plugin-author.ts"] as const;
 
 /** Reuses both existing archive installers; the joined consumer imports public roots only. */
 export async function prepareSignedComposedFixture() {
@@ -37,11 +37,13 @@ export async function prepareSignedComposedFixture() {
     assert.ok(entries.every(entry => !entry.isSymbolicLink()));
     const staged = join(consumer, "signed-node"); await mkdir(staged);
     const sources: { source: string; staged: string; sha256: string; stagedSha256: string }[] = [];
-    for (const filename of maintained) {
-      const source = join(reference, "signed-node", filename);
+    for (const filename of [...maintained, ...shared]) {
+      const source = shared.some(value => value === filename)
+        ? join("tests/qualification/plugin-contract", filename) : join(reference, "signed-node", filename);
       const original = await readFile(join(root, source), "utf8");
       const content = original.replaceAll("../../../module/ef-contract.ts", "./ef-contract.ts")
-        .replaceAll("../../postgres-authority/artifact-loader.ts", "./artifact-loader.ts");
+        .replaceAll("../../postgres-authority/artifact-loader.ts", "./artifact-loader.ts")
+        .replaceAll("../../plugin-contract/", "./");
       const target = join(staged, filename); await writeFile(target, content, { flag: "wx" });
       sources.push({ source, staged: target, sha256: digest(original), stagedSha256: digest(content) });
     }
@@ -74,7 +76,7 @@ export async function prepareSignedComposedFixture() {
     }
     const typedProject = object(JSON.parse(await readFile(join(consumer, "tsconfig.json"), "utf8")));
     await writeFile(join(consumer, "tsconfig.json"), JSON.stringify({ ...typedProject, include: ["hosts/**/*.ts", "signed-node/**/*.ts"] }));
-    const quality = await checkComposedConsumers(consumer, maintained.map(filename => join(staged, filename)), run);
+    const quality = await checkComposedConsumers(consumer, [...maintained, ...shared].map(filename => join(staged, filename)), run);
     const compiledFactory = await readFile(join(consumer, "out/joined/hosts/configured-format.js"), "utf8");
     const compiledPlugin = await readFile(join(consumer, "out/joined/signed-node/plugin-author.js"), "utf8");
     assert.equal(compiledFactory, await readFile(join(consumer, "out/node/configured-format.js"), "utf8"),

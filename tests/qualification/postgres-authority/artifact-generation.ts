@@ -6,6 +6,10 @@ import { ArtifactCleanupError, createNodeArtifactVerifier, type ArtifactRequest,
 import { createScope } from "@get-modular/resources";
 import { createFiniteArtifactLoader } from "./artifact-loader.ts";
 import { composeSignedDocument } from "./signed-document-composition.ts";
+import { decorateEntry } from "../composed-document/hosts/decoration/policy.ts";
+import { knownPluginHooks } from "../plugin-contract/plugin-points.ts";
+import type { PluginCommand, PluginDocument, PluginHooks } from "../plugin-contract/plugin-contract.ts";
+import type { PluginPlanBasis, PluginPlanReceipt, PluginPlanner } from "../plugin-contract/plugin-planning.ts";
 
 export interface ArtifactReference {
   readonly repository: string; readonly digest: Sha256; readonly transport: "https" | "loopback-http";
@@ -16,17 +20,20 @@ export interface ArtifactEnvironment {
   readonly tools: NodeArtifactTools; readonly trustedPublisher: ArtifactRequest["trustedPublisher"];
   readonly registryConfig?: string; readonly stagingRoot: string;
   readonly loader: ReturnType<typeof createFiniteArtifactLoader>;
+  readonly plugins?: () => Promise<PluginPlanner>;
 }
 export interface DocumentReadPort { readonly read: () => { readonly revision: number; readonly text: string } }
 export interface ArtifactDescription {
   readonly facts: VerifiedArtifactFacts; readonly contributionId: string; readonly capability: "read-document";
   readonly asset: { readonly path: "note.txt"; readonly digest: Sha256; readonly size: number };
   readonly omitted: readonly OmittedContribution[];
+  readonly planning?: PluginPlanReceipt;
 }
 interface DocumentView { readonly render: () => string }
 interface DocumentFactory { readonly createDocumentView: (port: DocumentReadPort, note: string) => DocumentView }
 interface Payload { readonly capability: "read-document"; readonly asset: "note.txt" }
 interface AssetOwner { descriptor: number | undefined; device: number | undefined; inode: number | undefined }
+type PluginSettings = ReturnType<PluginPlanner["restore"]>["settings"];
 
 export const installedDocumentContract = Object.freeze({ target: "node/linux/x64", scope: "lmu/installed-document",
   contract: "lmu/document-view", revision: 1, loader: "lmu-document-view-v1" });
@@ -54,6 +61,28 @@ function isPayload(value: unknown): value is Payload {
 }
 function isFactory(value: unknown): value is DocumentFactory {
   return isRecord(value) && typeof value["createDocumentView"] === "function";
+}
+function isDocument(value: unknown): value is PluginDocument {
+  if (!isRecord(value) || value["kind"] !== "document" || !isRecord(value["snapshot"])) { return false; }
+  const snapshot = value["snapshot"];
+  return typeof snapshot["revision"] === "number" && Number.isSafeInteger(snapshot["revision"]) && snapshot["revision"] >= 0
+    && typeof snapshot["text"] === "string";
+}
+function protectedInvocation(hooks: PluginHooks<PluginDocument>, settings: PluginSettings, render: () => PluginDocument) {
+  const validate = hooks.createOutputValidator(settings.output);
+  const decorate = hooks.createInvocationDecorator(settings.decorator);
+  return decorateEntry(async (wait: () => Promise<void>, _command: PluginCommand) => {
+    await wait(); return render();
+  }, [{ id: "installed-document-plugin", invoke: async (original, next) => {
+    const result: unknown = await decorate(original, requested => {
+      if (!isRecord(requested) || requested["kind"] !== "view" || Object.keys(requested).length !== 1) {
+        throw new Error("installed.plugin-request-refused");
+      }
+      return next(original);
+    });
+    if (!isDocument(result) || !validate(original, result)) { throw new Error("installed.plugin-output-refused"); }
+    return result;
+  } }]);
 }
 function artifactRequest(reference: ArtifactReference, environment: ArtifactEnvironment): ArtifactRequest {
   if (reference.publisherId !== environment.trustedPublisher.id || reference.publisherKeyDigest !== environment.trustedPublisher.keyDigest) {
@@ -87,6 +116,7 @@ function describe(verified: VerifiedNodeArtifact, loader: ArtifactEnvironment["l
 export function openArtifactGeneration(input: {
   readonly environment: ArtifactEnvironment; readonly reference: ArtifactReference;
   readonly assetPath: string; readonly authorize: () => boolean;
+  readonly planning?: PluginPlanBasis & { readonly receipt?: PluginPlanReceipt };
 }) {
   const scope = createScope({ name: "installed-artifact" });
   const { environment, assetPath, authorize } = input;
@@ -102,6 +132,9 @@ export function openArtifactGeneration(input: {
   let composed: Awaited<ReturnType<typeof composeSignedDocument>> | undefined;
   let port: DocumentReadPort | undefined;
   let asset: AssetOwner | undefined;
+  let settings: PluginSettings | undefined;
+  let hooks: PluginHooks<PluginDocument> | undefined;
+  let invokeProtected: ((wait: () => Promise<void>, command: PluginCommand) => PluginDocument | PromiseLike<PluginDocument>) | undefined;
   let released = false;
   let closed = false;
   function current(): boolean { return !closed && !scope.resources.signal.aborted && authorize(); }
@@ -115,7 +148,26 @@ export function openArtifactGeneration(input: {
     }, cleanup: () => { verified = undefined; } });
     if (closed) { throw new Error("installed.owner-closed"); }
     verified = captured;
-    description = describe(verified, environment.loader);
+    if (environment.plugins === undefined) { description = describe(verified, environment.loader); }
+    else {
+      const basis = input.planning;
+      if (basis === undefined) { throw new Error("installed.missing-planning-basis"); }
+      const planner = await environment.plugins(); requireCurrent();
+      const read = (path: string) => environment.loader.readAsset(captured, path);
+      let receipt: PluginPlanReceipt;
+      if (basis.receipt !== undefined) {
+        const restored = planner.restore(captured.facts, read, basis.scope, basis.receipt, "release.json");
+        settings = restored.settings; receipt = restored.receipt;
+      } else {
+        const selected = planner.admit(captured.facts, read, basis, "release.json");
+        if (selected.result.status !== "planned") { throw new Error("c6a.plan:" + selected.result.reason); }
+        settings = selected.settings; receipt = Object.freeze({ canonical: selected.result.canonical });
+      }
+      const note = captured.facts.files.find(file => file.kind === "asset" && file.path === "note.txt");
+      if (note === undefined || settings.omitted.length !== 0) { throw new Error("installed.plugin-profile"); }
+      description = Object.freeze({ facts: captured.facts, contributionId: "document.format", capability: "read-document",
+        asset: Object.freeze({ path: "note.txt", digest: note.digest, size: note.size }), omitted: [], planning: receipt });
+    }
     return description;
   }
   function verify(): Promise<ArtifactDescription> {
@@ -151,11 +203,35 @@ export function openArtifactGeneration(input: {
     writeFileSync(asset.descriptor, bytes); requireCurrent(); ensureEvaluationWitness();
     const evaluated = await scope.resources.setup({ name: "evaluated-factory",
       setup: () => environment.loader.evaluate(captured, { contract: installedDocumentContract.contract,
-        revision: installedDocumentContract.revision, loader: installedDocumentContract.loader, validate: isFactory, authorize: current }),
-      cleanup: () => { composed = undefined; port = undefined; } });
+        revision: installedDocumentContract.revision, loader: installedDocumentContract.loader,
+        validate: (value): value is DocumentFactory => isFactory(value) && (settings === undefined || knownPluginHooks<PluginDocument>(value)), authorize: current }),
+      cleanup: () => { composed = undefined; port = undefined; hooks = undefined; invokeProtected = undefined; } });
     requireCurrent();
     const built = await composeSignedDocument(evaluated.value, admitted.facts.digest, scope.resources);
     requireCurrent(); composed = built; port = document;
+    if (settings !== undefined) {
+      if (!knownPluginHooks<PluginDocument>(evaluated.value)) { throw new Error("installed.plugin-exports"); }
+      hooks = evaluated.value;
+      invokeProtected = protectedInvocation(hooks, settings, render);
+    }
+  }
+  function readNote(): string {
+    if (closed || composed === undefined || port === undefined || asset?.descriptor === undefined || description === undefined) {
+      throw new Error("installed.generation-unavailable");
+    }
+    const actual = fstatSync(asset.descriptor);
+    if (actual.size !== description.asset.size || actual.dev !== asset.device || actual.ino !== asset.inode) { throw new Error("installed.asset-owner-changed"); }
+    const bytes = Buffer.alloc(description.asset.size);
+    if (readSync(asset.descriptor, bytes, 0, bytes.length, 0) !== bytes.length
+      || "sha256:" + createHash("sha256").update(bytes).digest("hex") !== description.asset.digest) { throw new Error("installed.asset-content-changed"); }
+    return bytes.toString("utf8");
+  }
+  function render(): PluginDocument {
+    const note = readNote();
+    if (port === undefined || composed === undefined) { throw new Error("installed.generation-unavailable"); }
+    const snapshot = port.read();
+    return { kind: "document", snapshot: { revision: snapshot.revision,
+      text: composed.render({ read: () => structuredClone(snapshot) }, note) } };
   }
   return {
     verify,
@@ -171,17 +247,17 @@ export function openArtifactGeneration(input: {
       if (preparation !== undefined) { return Promise.reject(new Error("installed.preparation-already-started")); }
       preparation = prepareOnce(document); return preparation;
     },
-    invoke: (): string => {
-      if (closed || composed === undefined || port === undefined || asset?.descriptor === undefined || description === undefined) {
-        throw new Error("installed.generation-unavailable");
+    invoke: async (wait: () => Promise<void> = async () => {}): Promise<string> => {
+      if (invokeProtected !== undefined) {
+        return (await invokeProtected(wait, Object.freeze({ kind: "view" }))).snapshot.text;
       }
-      const actual = fstatSync(asset.descriptor);
-      if (actual.size !== description.asset.size || actual.dev !== asset.device || actual.ino !== asset.inode) { throw new Error("installed.asset-owner-changed"); }
-      const bytes = Buffer.alloc(description.asset.size);
-      if (readSync(asset.descriptor, bytes, 0, bytes.length, 0) !== bytes.length
-        || "sha256:" + createHash("sha256").update(bytes).digest("hex") !== description.asset.digest) { throw new Error("installed.asset-content-changed"); }
-      return composed.render(port, bytes.toString("utf8"));
+      await wait(); const note = readNote();
+      if (port === undefined || composed === undefined) { throw new Error("installed.generation-unavailable"); }
+      return composed.render(port, note);
     },
+    probe: () => { readNote(); if (port === undefined) { throw new Error("installed.generation-unavailable"); } port.read(); },
+    observer: () => hooks === undefined || settings === undefined ? undefined
+      : { tag: settings.observer.tag, receive: hooks.createObserver(settings.observer) },
     close: () => { closed = true; return scope.control.close(); },
     inspect: () => ({ assetPath, descriptor: asset?.descriptor, acquired: asset !== undefined, released,
       stagingDebt: recovery.debt?.stagingDirectory, composition: composed?.binding }),

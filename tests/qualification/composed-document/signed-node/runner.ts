@@ -7,7 +7,7 @@ import { runSignedCase, signedCases } from "./cases.js";
 import type { SignedFormatInput } from "../../../module/ef-contract.ts";
 import { createPluginAdmission } from "./plugin-admission.js";
 import { runPluginCase } from "./plugin-cases.js";
-import type { PluginWitness } from "./plugin-contract.js";
+import type { PluginWitness } from "../../plugin-contract/plugin-contract.ts";
 
 /** One fresh native process per case; the existing Map owner, GM runtime and Resources obligations remain intact. */
 export async function runSignedFormatCase(artifacts: ArtifactInputs, input: SignedFormatInput, name: string): Promise<readonly object[]> {

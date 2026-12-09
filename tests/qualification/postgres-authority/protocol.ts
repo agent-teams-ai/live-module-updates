@@ -5,6 +5,7 @@ import type { PgConnection } from "./infrastructure.ts";
 import type { ManagementEndpoint } from "./management-wire.ts";
 import type { AcquisitionSelection, NativeAcquisitionKey, NativeBinding, NativeDisposition } from "./installed-contract.ts";
 import type { CohortLaunchContent } from "./cohort-content.ts";
+import type { PluginCatalog } from "../plugin-contract/plugin-planning.ts";
 export type { CohortContent } from "./cohort-content.ts";
 
 export interface State extends AuthoritySnapshot {
@@ -36,6 +37,7 @@ export interface InstalledHostConfig {
   readonly stagingRoot: string;
   readonly document: string;
   readonly registryConfig?: string;
+  readonly pluginCatalog?: PluginCatalog;
 }
 export type DocumentCall = ({ readonly kind: "text"; readonly text: string } | { readonly kind: "document" }) & { readonly hold?: string };
 export type BarrierPhase = "after-commit" | "after-readback" | "after-lookup";
@@ -154,6 +156,16 @@ function sha256(value: unknown): Sha256 {
   assert.ok(typeof value === "string" && /^sha256:[a-f0-9]{64}$/u.test(value));
   return `sha256:${value.slice(7)}`;
 }
+function parsePluginCatalog(value: unknown): PluginCatalog {
+  const row = record(value); assert.deepEqual(Object.keys(row).toSorted(), ["entries", "snapshot"]);
+  const snapshot = string(row["snapshot"]); assert.ok(snapshot.length > 0 && snapshot.length <= 256);
+  const entries = row["entries"]; assert.ok(Array.isArray(entries) && entries.length > 0 && entries.length <= 4);
+  return { snapshot, entries: entries.map((entry: unknown) => {
+    const item = record(entry); assert.deepEqual(Object.keys(item).toSorted(), ["digest", "metadata"]);
+    const metadata = string(item["metadata"]); assert.ok(Buffer.byteLength(metadata) <= 65_536);
+    return { digest: sha256(item["digest"]), metadata };
+  }) };
+}
 function parseInstalledConfig(value: unknown): InstalledHostConfig {
   const r = record(value); const tools = record(r["tools"]); const publisher = record(r["trustedPublisher"]);
   const oras = record(tools["oras"]); const cosign = record(tools["cosign"]);
@@ -162,7 +174,8 @@ function parseInstalledConfig(value: unknown): InstalledHostConfig {
     cosign: { path: string(cosign["path"]), digest: sha256(cosign["digest"]) } },
   trustedPublisher: { id: identifier(publisher["id"]), publicKeyPem, keyDigest: sha256(publisher["keyDigest"]) },
   stagingRoot: string(r["stagingRoot"]), document: string(r["document"]),
-  ...(r["registryConfig"] === undefined ? {} : { registryConfig: string(r["registryConfig"]) }) };
+  ...(r["registryConfig"] === undefined ? {} : { registryConfig: string(r["registryConfig"]) }),
+  ...(r["pluginCatalog"] === undefined ? {} : { pluginCatalog: parsePluginCatalog(r["pluginCatalog"]) }) };
 }
 
 /** Caller purpose-specific SQL, never arbitrary RPC SQL accepted from plugins. */

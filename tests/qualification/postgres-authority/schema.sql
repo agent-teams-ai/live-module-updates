@@ -230,13 +230,40 @@ CREATE FUNCTION test_lmu_authority.cleanup_complete(r jsonb) RETURNS boolean LAN
   SELECT r-ARRAY['native']='{"complete":true,"settled":true,"assetReleased":true,"stagingCleared":true}'::jsonb
     AND (NOT r ? 'native' OR test_lmu_authority.native_disposition_complete(r->'native'));
 $$;
+-- One bounded immutable planner receipt in the existing installation description.
+CREATE FUNCTION test_lmu_authority.valid_plugin_plan(r jsonb, f jsonb) RETURNS boolean LANGUAGE plpgsql IMMUTABLE AS $$
+DECLARE p jsonb; e jsonb; k text;
+BEGIN
+  IF jsonb_typeof(r) IS DISTINCT FROM 'object' OR NOT r ? 'canonical' OR r-'canonical' <> '{}'::jsonb
+    OR jsonb_typeof(r->'canonical') IS DISTINCT FROM 'string' OR octet_length(r->>'canonical')>4096 THEN RETURN false; END IF;
+  BEGIN p := (r->>'canonical')::jsonb; EXCEPTION WHEN invalid_text_representation THEN RETURN false; END;
+  IF jsonb_typeof(p) IS DISTINCT FROM 'object' OR NOT p ?& ARRAY['policy','snapshot','window','scope','target','expectedRevision','roots','peerBindings','entries','optional']
+    OR p-ARRAY['policy','snapshot','window','scope','target','expectedRevision','roots','peerBindings','entries','optional'] <> '{}'::jsonb
+    OR p->'policy' IS DISTINCT FROM '{"engine":"pubgrub/65355b4a1192c5a0fadb81f301e6dea713ae78d8","semver":"7.8.5","adapter":"c3-private-spike-v1"}'::jsonb
+    OR p->'peerBindings' IS DISTINCT FROM '{}'::jsonb OR p->'optional' IS DISTINCT FROM '[]'::jsonb
+    OR jsonb_typeof(p->'entries') IS DISTINCT FROM 'array' OR jsonb_typeof(p->'roots') IS DISTINCT FROM 'array' THEN RETURN false; END IF;
+  IF jsonb_array_length(p->'entries')<>1 OR jsonb_array_length(p->'roots')<>1 THEN RETURN false; END IF;
+  FOREACH k IN ARRAY ARRAY['snapshot','window','scope','target','expectedRevision'] LOOP
+    IF jsonb_typeof(p->k) IS DISTINCT FROM 'string' OR length(p->>k) NOT BETWEEN 1 AND 256 THEN RETURN false; END IF;
+  END LOOP;
+  e := p#>'{entries,0}';
+  IF jsonb_typeof(e) IS DISTINCT FROM 'object' OR NOT e ?& ARRAY['publisher','id','version','target','digest']
+    OR e-ARRAY['publisher','id','version','target','digest'] <> '{}'::jsonb THEN RETURN false; END IF;
+  FOREACH k IN ARRAY ARRAY['publisher','id','version','target','digest'] LOOP
+    IF jsonb_typeof(e->k) IS DISTINCT FROM 'string' OR length(e->>k) NOT BETWEEN 1 AND 256 THEN RETURN false; END IF;
+  END LOOP;
+  RETURN e->'publisher'=f->'publisher' AND e->'digest'=f->'digest' AND e->'target'=f->'target' AND p->'target'=f->'target'
+    AND p#>'{roots,0}'=jsonb_build_object('id',e->'id','range','^1.0.0');
+END $$;
+
 CREATE FUNCTION test_lmu_authority.valid_description(r jsonb, reference jsonb) RETURNS boolean LANGUAGE plpgsql IMMUTABLE AS $$
 DECLARE f jsonb; item jsonb; a jsonb;
 BEGIN
-  IF octet_length(r::text)>2048 OR jsonb_typeof(r) IS DISTINCT FROM 'object' OR NOT r ?& ARRAY['facts','contributionId','capability','asset','omitted']
-    OR r-ARRAY['facts','contributionId','capability','asset','omitted'] <> '{}'::jsonb
+  IF octet_length(r::text)>CASE WHEN r ? 'planning' THEN 6144 ELSE 2048 END OR jsonb_typeof(r) IS DISTINCT FROM 'object' OR NOT r ?& ARRAY['facts','contributionId','capability','asset','omitted']
+    OR r-ARRAY['facts','contributionId','capability','asset','omitted','planning'] <> '{}'::jsonb
     OR test_lmu_authority.valid_id(r->'contributionId') IS NOT TRUE OR r->'capability' IS DISTINCT FROM '"read-document"'::jsonb THEN RETURN false; END IF;
   f := r->'facts'; a := r->'asset';
+  IF r ? 'planning' AND test_lmu_authority.valid_plugin_plan(r->'planning',f) IS NOT TRUE THEN RETURN false; END IF;
   IF jsonb_typeof(f) IS DISTINCT FROM 'object' OR NOT f ?& ARRAY['repository','digest','publisher','publisherKeyDigest','target','scope','contract','revision','loader','entry','files','signatureProfile','executableProfile']
     OR f-ARRAY['repository','digest','publisher','publisherKeyDigest','target','scope','contract','revision','loader','entry','files','signatureProfile','executableProfile'] <> '{}'::jsonb
     OR (f-ARRAY['entry','files','signatureProfile','executableProfile','publisher']) IS DISTINCT FROM
@@ -263,6 +290,7 @@ BEGIN
   END LOOP;
   RETURN jsonb_typeof(a)='object' AND a ?& ARRAY['path','digest','size'] AND a-ARRAY['path','digest','size']='{}'::jsonb
     AND a->'path'='"note.txt"'::jsonb AND (f->'files') @> jsonb_build_array(a||'{"kind":"asset"}'::jsonb)
+    AND (NOT r ? 'planning' OR (f->'files') @> '[{"path":"release.json","kind":"asset"}]'::jsonb)
     AND EXISTS(SELECT 1 FROM jsonb_array_elements(f->'files') value WHERE value->'path'=f->'entry' AND value->>'kind'='module');
 END;
 $$;
@@ -535,7 +563,12 @@ BEGIN
     reference := installed.installation->'reference';
     IF description IS DISTINCT FROM installed.description THEN reason := 'verified-description-changed'; END IF;
   END IF;
-  IF test_lmu_authority.valid_description(description,reference) IS NOT TRUE THEN reason := 'invalid-verified-description'; END IF;
+  IF test_lmu_authority.valid_description(description,reference) IS NOT TRUE THEN reason := 'invalid-verified-description';
+  ELSIF description ? 'planning' THEN
+    IF ((description#>>'{planning,canonical}')::jsonb)->>'scope' IS DISTINCT FROM id
+      OR (purpose='install' AND ((description#>>'{planning,canonical}')::jsonb)->>'expectedRevision' IS DISTINCT FROM 'basis/'||a.basis_revision::text)
+    THEN reason := 'planning-basis-mismatch'; END IF;
+  END IF;
   IF reason IS NOT NULL THEN RETURN jsonb_build_object('status','refused','reason',reason); END IF;
   UPDATE test_lmu_authority.acquisitions SET description=ready_acquisition.description,
     disposition=CASE WHEN purpose='bootstrap' THEN 'active' ELSE 'ready' END WHERE domain_id=id AND acquisition_id=acquisition RETURNING * INTO a;

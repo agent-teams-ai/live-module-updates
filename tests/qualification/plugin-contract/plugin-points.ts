@@ -41,7 +41,7 @@ export function admitPluginPoints(encoded: string) {
 }
 
 /** Literal export names belong to this Host; no declaration can supply an import path. */
-export function knownPluginHooks(value: unknown): value is PluginHooks {
+export function knownPluginHooks<Reply>(value: unknown): value is PluginHooks<Reply> {
   return record(value) && typeof value["createOutputValidator"] === "function"
     && typeof value["createInvocationDecorator"] === "function" && typeof value["createObserver"] === "function";
 }

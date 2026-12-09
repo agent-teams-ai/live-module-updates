@@ -4,7 +4,7 @@ workspace:
   manifest: pnpm-workspace.yaml
 rootPackage: true
 packageRoots: []
-governedRoots: [src, scripts, tests/features, tests/module, tests/qualification/postgres-authority, tests/qualification/desktop-document, tests/qualification/composed-document/src/features/document-runtime/application/ports/document-stream, tests/qualification/composed-document/src/features/document-runtime/application/use-cases, tests/qualification/composed-document/hosts/observation, tests/qualification/desktop-guest]
+governedRoots: [src, scripts, tests/features, tests/module, tests/qualification/postgres-authority, tests/qualification/desktop-document, tests/qualification/composed-document/src/features/document-runtime/application/ports/document-stream, tests/qualification/composed-document/src/features/document-runtime/application/use-cases, tests/qualification/composed-document/hosts/observation, tests/qualification/composed-document/hosts/decoration, tests/qualification/plugin-contract, tests/qualification/desktop-guest]
 boundaries:
   - id: update-application
     roots: [src/features/update-operation/application]
@@ -122,6 +122,7 @@ boundaries:
       - tests/qualification/postgres-authority/infrastructure.ts
       - tests/qualification/postgres-authority/installed-contract.ts
       - tests/qualification/postgres-authority/installed-lifecycle-cases.ts
+      - tests/qualification/postgres-authority/installed-plugin-assertions.ts
       - tests/qualification/postgres-authority/installed-owner.ts
       - tests/qualification/postgres-authority/laws.ts
       - tests/qualification/postgres-authority/management-cases.ts
@@ -154,7 +155,7 @@ boundaries:
       - tests/qualification/postgres-authority/cohort-proxy.ts
       - tests/qualification/postgres-authority/cohort-wire.ts
     allow:
-      boundaries: [module-public, module-testing, document-stream-reference, document-observation-reference, postgres-cohort-evaluation, postgres-cohort-content, postgres-signed-composition]
+      boundaries: [module-public, module-testing, document-stream-reference, document-observation-reference, document-decoration-reference, plugin-contract-reference, postgres-cohort-evaluation, postgres-cohort-content, postgres-signed-composition]
       packages: ["@extension-foundation/core", "@extension-foundation/node-artifact", "@get-modular/resources"]
       builtins: ["node:assert/strict", "node:child_process", "node:crypto", "node:fs", "node:fs/promises", "node:net", "node:os", "node:path", "node:readline", "node:stream", "node:timers/promises", "node:url", "node:util"]
       runtimeReferences: []
@@ -206,6 +207,27 @@ boundaries:
       boundaries: []
       packages: []
       builtins: []
+      runtimeReferences: []
+  - id: document-decoration-reference
+    dependencyMode: development
+    roots: [tests/qualification/composed-document/hosts/decoration]
+    entrypoints: [tests/qualification/composed-document/hosts/decoration/policy.ts]
+    allow:
+      boundaries: []
+      packages: []
+      builtins: []
+      runtimeReferences: []
+  - id: plugin-contract-reference
+    dependencyMode: development
+    roots: [tests/qualification/plugin-contract]
+    entrypoints:
+      - tests/qualification/plugin-contract/plugin-contract.ts
+      - tests/qualification/plugin-contract/plugin-points.ts
+      - tests/qualification/plugin-contract/plugin-planning.ts
+    allow:
+      boundaries: []
+      packages: ["@ef-qualification/document-review-contract", "@ef-qualification/candidate-admission", "@private/c6a-resolver-spike", "@extension-foundation/node-artifact"]
+      builtins: ["node:fs/promises"]
       runtimeReferences: []
   - id: desktop-document-reference
     dependencyMode: development

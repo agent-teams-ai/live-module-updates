@@ -1,4 +1,3 @@
-import type { DocumentReply } from "@fixture/composed-document";
 import type { CandidateEnvelope } from "@ef-qualification/document-review-contract";
 
 /** These finite application ports belong to this private Document Host. */
@@ -13,10 +12,12 @@ export interface Observation {
   readonly operation?: string;
 }
 export type PluginCommand = { readonly kind: "view" | "summary" } | { readonly kind: "held-view"; readonly barrier: string };
-export type NextDocument = (command: PluginCommand) => Promise<DocumentReply>;
-export interface PluginHooks {
-  readonly createOutputValidator: (settings: OutputDeclaration) => (command: PluginCommand, reply: DocumentReply) => boolean;
-  readonly createInvocationDecorator: (settings: AuditDeclaration) => (command: PluginCommand, next: NextDocument) => Promise<DocumentReply>;
+export interface PluginDocument { readonly kind: "document"; readonly snapshot: { readonly revision: number; readonly text: string } }
+export type PluginReply = PluginDocument | { readonly kind: "summary"; readonly result: unknown };
+export type NextDocument<Reply> = (command: PluginCommand) => Promise<Reply>;
+export interface PluginHooks<Reply = PluginReply> {
+  readonly createOutputValidator: (settings: OutputDeclaration) => (command: PluginCommand, reply: Reply) => boolean;
+  readonly createInvocationDecorator: (settings: AuditDeclaration) => (command: PluginCommand, next: NextDocument<Reply>) => Promise<Reply>;
   readonly createObserver: (settings: AuditDeclaration) => (event: Observation) => void | Promise<void>;
 }
 
@@ -28,4 +29,5 @@ export interface PluginWitness {
   readonly observed: { readonly tag: string; readonly event: Observation }[];
   readonly observerWork: (tag: string, event: Observation) => Promise<void>;
   readonly observerCompleted: string[];
+  readonly observerFactories?: string[];
 }

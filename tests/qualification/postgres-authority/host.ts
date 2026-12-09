@@ -142,11 +142,12 @@ async function createCallableHost(owners: DocumentOwners, authority: PostgresAut
   let ingress: ExclusiveDocumentIngress | undefined;
   const maxActiveWork = 8;
   const observation = createHostObservation({ domain: config.domain, processCohort: config.processCohort === true,
-    authority, runtime: () => runtime, emit, gates: owners.gates, maxActiveWork });
+    authority, runtime: () => runtime, emit, gates: owners.gates, maxActiveWork,
+    ...(installed === undefined ? {} : { authoredObserver: installed.observer }) });
   const initial = authority.inspect();
   if (initial.enabled) {
     let owner: { readonly invoke: (context: unknown, call: DocumentCall) => Promise<string>;
-      readonly release: () => Promise<CleanupReport> } | undefined;
+      readonly release: () => Promise<CleanupReport>; readonly observationProbe?: () => void } | undefined;
     try {
       if (installed === undefined) {
         const ordinary = new DocumentGeneration(initial.head.generationId, owners, config.incompleteInitialRelease);
@@ -158,7 +159,8 @@ async function createCallableHost(owners: DocumentOwners, authority: PostgresAut
       }
       runtime = createUpdateRuntime<readonly [HostCall], string>({
         domainId: config.domain, authority,
-        initial: { candidate: candidate(initial.head.generationId), invoke: observation.wrap(owner.invoke.bind(owner)), release: owner.release },
+        initial: { candidate: candidate(initial.head.generationId), invoke: observation.wrap(owner.invoke.bind(owner),
+          config.installed?.pluginCatalog === undefined ? undefined : owner.observationProbe), release: owner.release },
         compatibility: { check: () => ({ status: "compatible" }) },
         limits: { maxAttempts: config.maxAttempts ?? 32, maxCandidates: 2, maxRetainedPredecessors: 2, maxActiveWork },
         adoption: { args: [{ kind: "text", text: "adoption" }],
@@ -170,7 +172,7 @@ async function createCallableHost(owners: DocumentOwners, authority: PostgresAut
             const custody = installed.preparation(original);
             const close = custody.close.bind(custody);
             return { close, prepare: async () => {
-              const prepared = await custody.prepare(); return { invoke: observation.wrap(prepared.invoke.bind(prepared)) };
+              const prepared = await custody.prepare(); return { invoke: observation.wrap(prepared.invoke.bind(prepared), prepared.observationProbe) };
             } };
           }
           const prepared = new DocumentGeneration(context.request.candidate.generationId, owners);
