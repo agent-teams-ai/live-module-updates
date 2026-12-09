@@ -3132,7 +3132,7 @@ December 9 checkpoint; the earlier observations remain historical evidence.
 - **Runtime H1 prerequisite / PR #239:** reconciled against current Runtime main
   `7960ced3c4bd3d7d367ea42e311045c677c01ba4` using a normal two-parent merge
   commit, not a force-push. Current PR head is
-  `ff98d2a3acbf40455fabf8d7d24ab7acfbe49704`; the PR base is now that current
+  `cd0f179ac25db6f0c36c060a92e54b2c17b61775`; the PR base is now that current
   main and the diff is 183 files. The 13 overlapping paths were reconciled
   individually. Current main's serial macOS Darwin package route was preserved
   and extended with the provider-implementations ninth shard and exact artifact
@@ -3141,11 +3141,20 @@ December 9 checkpoint; the earlier observations remain historical evidence.
   product-root refusal because the CI policy still expected the pre-provider
   experiment build command. The policy now checks the provider dependency build
   order and packed-consumer command on the new head. New exact-head CI
-  [48205420249](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48205420249)
+  [48206214942](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48206214942)
   was pending at this checkpoint; Documentation Protocol authorization and
   structural checks passed while qualification was queued, and Node 24/26
   compatibility checks were queued. None of these queued/in-progress checks is
   counted as PASS. This source integration is not production H1 acceptance.
+  A subsequent Docs Protocol run exposed a qualification failure. A concrete
+  reachability omission was found: the accepted ADR-0092 was not linked from
+  the required manual fixed index `docs/decisions/README.md`. That index entry
+  is now added on the Runtime PR head; it has not yet been established that
+  this is the only cause or that the retry passes. New exact-head CI
+  [48206214942](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48206214942),
+  Documentation Protocol [48206215254](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48206215254)
+  and Node 24/26 [48206215006](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48206215006)
+  were queued/in progress at this follow-up; none is counted as PASS.
 - **EF #531 resulting main:** Release completed successfully and the release
   attestation plus main CI still had outstanding work at this checkpoint. The
   already completed Linux, Windows, macOS and Node compatibility jobs are
