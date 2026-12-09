@@ -239,6 +239,33 @@ installation/head/attempt store. Materialize and qualify the selected owner
 boundary before attaching the native management journey; do not invent a
 replacement grant authority or another product to stand in for that work.
 
+### Owner steering and recommended sequence — 2026-12-09
+
+The owner has deferred the H1/H2 production choice and asked to continue the
+already defined engineering work while recording a recommendation for later
+selection. This leaves the existing implementation-admission and ADR-0119
+boundaries in effect. No new H1/H2 production admission has been granted.
+
+**Recommendation for that later decision:** deliver H1's manual after-turn,
+fresh-target continuation first, preserving the logical Run/Participant/
+Conversation identities and reusing the existing Operation, outbox and selected
+Coordination/Temporal owner contracts. The durable Run/ResumeGate join remains
+implementation work under [Orchestrator #168](https://github.com/agent-teams-ai/agent-teams-orchestrator/issues/168).
+This follows the accepted terminal boundary and has a concrete original-command,
+authority, predecessor-settlement and recovery contract to qualify.
+
+Keep H2 as a separately proposed successor stage, after selecting and qualifying
+the actual application-owned completed-response/next-request loop, immutable
+offered-tool identity and settlement of every old call. The current opaque CLI
+turn and steering paths do not establish that capability. [Orchestrator #167](https://github.com/agent-teams-ai/agent-teams-orchestrator/issues/167)
+remains the explicit ADR-0119 successor decision. This recommendation is not an
+accepted deferral or removal of H2 from the overall A–J acceptance.
+
+Proceed independently with the bounded native artifact/bootstrap join, FMS
+release and installed 1000-feature qualification, Runtime C0 source inventory
+and current-source/resulting-main receipts. Preserve the separate native,
+product-authority, UI and real-human acceptance requirements.
+
 ## 3. H1.0 — concrete independent native discriminator
 
 Delivered through [#28](https://github.com/agent-teams-ai/live-module-updates/pull/28);
