@@ -3256,3 +3256,82 @@ LMU-local library and admission work is complete. The cross-owner Runtime
 provider package has merged and passed exact PR CI; resulting-main Runtime CI
 must still be observed. The remaining H1/H2/I/J/A.1 and FMS-1000 rows retain
 their precise owner and evidence boundaries above.
+
+### Resulting-main qualification checkpoint — 2026-12-09 (final code/CI state)
+
+This checkpoint supersedes only the queued/in-progress resulting-main statements
+in the previous December 9 entry. It does not close owner decisions or human
+acceptance that require evidence not yet available.
+
+- **LMU main:** [#52](https://github.com/agent-teams-ai/live-module-updates/pull/52)
+  merged as `c942dad7ee12a67ebd1637a477df2d15342cdb16`. Exact-head Native
+  Library and Repository Admission both passed. Resulting-main Native Library
+  and Repository Admission also both passed on `c942dad7`. This is a
+  documentation-only ledger update; no LMU source or authority changed.
+- **Runtime main:** [#239](https://github.com/agent-teams-ai/agent-runtime/pull/239)
+  merged as `fd4c9b7d16a9363303c6f32fe188970d61c8cd6a`. Resulting-main full CI
+  completed successfully, including PostgreSQL durability, Quick, Product root,
+  all nine Linux product shards, all nine serial macOS product shards, the
+  same-run `runtime-macos` evidence consumer, Docs lane, Architecture, Foundation
+  full fixtures/aggregate, Product aggregate, Foundation aggregate and final
+  `check`. Resulting-main Documentation Protocol passed and Node 24/26
+  compatibility both passed. The exact PR head had the same full green
+  qualification. The Runtime `main` SHA remains the merge commit above.
+- **Runtime auxiliary checks (not product CI gates):** the separate ReviewRouter
+  workflow failed with upstream Account Gateway HTTP 503 / `relay_saturated`,
+  ending `required_work_exhausted`; no independent AI review was produced.
+  This is an external review-provider outage, not a product test failure. The
+  PR had a COMMENTED maintainer review and used the authorized main-maintainer
+  merge route; no self-approval was claimed. Separate Dependabot security-update
+  workflows could not resolve fixed versions for nine existing advisories:
+  body-parser 2.4.0 (resolver max 2.3.0), fast-uri 3.1.9 (max 3.1.5),
+  qs 6.16.1 (max 6.15.3), js-yaml 4.3.2 (max 4.3.1), brace-expansion 5.0.12
+  (max 5.0.9), proxy-addr 2.0.8 (max 2.0.7), cross-spawn 7.1.1 (max 7.0.6),
+  ip-address 10.7.4 (max 10.5.0), minimatch 11.0.10 (max 10.2.3). These are
+  separate dependency-update work items, not required CI failures. They remain
+  visible and are not represented as resolved.
+- **Engineering Foundation #531:** resulting-main CI, all Linux/Windows/macOS
+  and Node compatibility jobs, CodeQL, Performance, Release and release
+  attestation all completed successfully on `89a71d547d4e11f3f06f37ae44e3503b0906991e`.
+- **Orchestrator #170:** merged as `e53033ba354cb7d312a15e2d409695b46f641e01`;
+  resulting-main Architecture and Documentation passed, and Documentation
+  Protocol passed on the exact merged main. The separate 1000-feature
+  `workflow_dispatch` receipt remains absent. No matching workflow-dispatch run
+  exists for `nested_growth_target=1000`; 8/100/500 common-series evidence
+  remains insufficient. The available GitHub connector is read-only for
+  workflow dispatch, so it cannot initiate this required event.
+- **H1:** Runtime provider package adoption is now merged and resulting-main
+  qualified, but this does not implement the Run/ResumeGate. Orchestrator #168
+  remains open. The bounded implementation-admission proposal is submitted but
+  not accepted; ADR-0103 still admits only `team-activation`, ADR-0119 selects
+  design only, and the five broader readiness gates plus first-materialization
+  role/placement evidence remain in review. Production H1 cannot be implemented
+  or claimed without the owning admission and gate evidence.
+- **H2:** Orchestrator #167 remains open. The recorded LMU D7 same-turn H2
+  selection conflicts with accepted ADR-0119, which excludes live-step switching
+  and H2. An explicit owner decision is still required; no H2 implementation
+  or acceptance is claimed.
+- **I:** Custody Keeper #1 remains intentionally Draft and unmerged per the
+  owner direction. Its 88-case packed TS-to-native evidence is a development
+  TEST fixture, not production bootstrap/isolation or Runtime adoption.
+- **J:** Frontend #8 remains open. Frontend is the intended Web/Desktop/Mobile
+  Workspace consumer, but no production renderer or supported Browser/Desktop
+  profile is selected/qualified in Frontend or UI Foundation. The evidence
+  comment on #8 records that research; no UI acceptance is claimed.
+- **A.1:** LMU #46 remains open. The current blind author trial still requires
+  an independent developer who has not seen the example, agent reproduction or
+  implementation plan. The retained artifact remains `humanTrial=false` and
+  `handsOnTimeMeasured=false`; machine timings cannot satisfy the trial.
+
+**Completed engineering/code path:** LMU #49/#51/#52 merged and resulting-main
+Native/Admission passed; Orchestrator #170 merged and resulting-main checks
+passed; EF #531 merged and resulting-main CI/release/attestation passed; Runtime
+#239 merged and resulting-main full CI, Docs Protocol, Node 24/26 and macOS
+consumer qualification passed.
+
+**Remaining acceptance is owner-/human-controlled rather than unimplemented
+code in the current LMU repository:** H1 admission and broad readiness/role
+gates; H2 disposition; real Custody Keeper production admission; Frontend
+consumer/renderer selection and Browser/Desktop implementation; independent
+A.1 author trial; and the exact Orchestrator 1000-feature workflow dispatch.
+These must not be relabeled as PASS or replaced by TEST evidence.
