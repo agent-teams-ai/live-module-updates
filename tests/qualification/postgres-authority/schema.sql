@@ -259,7 +259,7 @@ END $$;
 CREATE FUNCTION test_lmu_authority.valid_description(r jsonb, reference jsonb) RETURNS boolean LANGUAGE plpgsql IMMUTABLE AS $$
 DECLARE f jsonb; item jsonb; a jsonb;
 BEGIN
-  IF octet_length(r::text)>CASE WHEN r ? 'planning' THEN 6144 ELSE 2048 END OR jsonb_typeof(r) IS DISTINCT FROM 'object' OR NOT r ?& ARRAY['facts','contributionId','capability','asset','omitted']
+  IF octet_length(r::text)>(CASE WHEN r ? 'planning' THEN 6144 ELSE 2048 END) OR jsonb_typeof(r) IS DISTINCT FROM 'object' OR NOT r ?& ARRAY['facts','contributionId','capability','asset','omitted']
     OR r-ARRAY['facts','contributionId','capability','asset','omitted','planning'] <> '{}'::jsonb
     OR test_lmu_authority.valid_id(r->'contributionId') IS NOT TRUE OR r->'capability' IS DISTINCT FROM '"read-document"'::jsonb THEN RETURN false; END IF;
   f := r->'facts'; a := r->'asset';
