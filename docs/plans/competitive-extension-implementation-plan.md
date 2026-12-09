@@ -3342,14 +3342,43 @@ remain separate.
   README changed without a new version. Independent archive comparison found
   that sole changed member; the other 356 members and all six other reused
   package identities match. The existing guard stays fail-closed.
-  The minimal fix is ready in [#532](https://github.com/agent-teams-ai/engineering-foundation/pull/532),
-  head `0784f976b44db2f404561e718f123dedb2af0b37`, with one patch Changeset.
+  The minimal fix [#532](https://github.com/agent-teams-ai/engineering-foundation/pull/532),
+  reviewed head `0784f976b44db2f404561e718f123dedb2af0b37`, merged as
+  `4e3299cd726fe772dce3b1600403127f3867c51c`, with the same reviewed tree
+  `cf27109991bfd4d2adcf64dc040fe1dafa0851c9` and one patch Changeset.
   The actual plan selects Docs Protocol 0.7.3, its organization adapter 0.11.2
   and MCP adapter 0.2.16; Foundation 4.2.4, FMS 0.4.11 and Stack 0.6.0 remain
   unchanged in that plan. Its [full CI 48402997533](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48402997533)
-  has started and remains pending. FMS 0.4.11 has not been published. Complete
-  ordinary repair/release qualification, actual registry verification and exact
-  consumer adoption before claiming the installed 1000-feature result.
+  passed all 35 jobs. The external merge occurred while that CI was still
+  running; its later success is retained without relabeling the merge-time state.
+  Resulting-main [CI 48407481284/2](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48407481284/attempts/2)
+  passed the complete 35-job union: one actual macOS native retry and two
+  dependent aggregates, with the other 32 successful executions retained from
+  attempt 1. The original native job was cancelled before receiving a runner;
+  that cancellation and failed aggregates remain failed evidence.
+  Resulting-main [CodeQL 48407481247](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48407481247)
+  passed. Generated [#533](https://github.com/agent-teams-ai/engineering-foundation/pull/533)
+  has independently reviewed head `d65ca1eb53afc7ef89ba8474a35e84cff5c1bc95`, tree
+  `e3a20c87e0df3f788d1ab65736eab3c51dd04610`. Its first
+  [full CI 48411459655](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48411459655)
+  passed all 35 jobs, and the ordinary PR
+  [CodeQL 48418895561](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48418895561)
+  and GitHub Security check passed. Release attestation attempt 2 failed at its
+  exact dispatched-analysis timing check; the source tests did not fail. The
+  subsequent externally initiated attestation attempt 3 passed after its own
+  [35-job matrix 48420442345](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48420442345)
+  and [bound CodeQL 48420447159](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48420447159).
+  The existing GitHub Security receipt satisfied the unchanged preexisting
+  timing rule. A separately appended bot summary was moved intact before
+  `# Releases`, preserving the exact canonical package sections. The original
+  failed attempt remains retained. #533 merged as
+  `839ac1be3839717a6068de5cdda58fdad91ca0a9`, with the same reviewed tree
+  `e3a20c87e0df3f788d1ab65736eab3c51dd04610` and parent
+  `4e3299cd726fe772dce3b1600403127f3867c51c`. Actual resulting-main
+  [CI 48425884148](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48425884148)
+  and [publication 48425884095](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48425884095)
+  remain pending. Finish actual registry verification and exact consumer adoption
+  before claiming the installed 1000-feature result.
 - **Orchestrator #170:** merged as `e53033ba354cb7d312a15e2d409695b46f641e01`;
   resulting-main Architecture and Documentation passed, and Documentation
   Protocol passed on the exact merged main. Its actual separate
@@ -3365,7 +3394,11 @@ remain separate.
   A separate local compiler diagnostic on the unchanged retained source ended
   with `SIGKILL` after 34,676 ms, before emitted compiler output or runtime
   execution. The cause is unproved; that failed diagnostic is not full native
-  evidence. The actual published successor must pass the existing hosted
+  evidence. One later controlled attempt with exact Node 26.12.1 and TypeScript
+  7.0.2, the same 8,019 inputs and four root configurations, ended with `SIGKILL`
+  after 29,551 ms and no compiler output. A concurrent increment of the global
+  OOM-kill counter does not identify the victim or explain the older failure.
+  Runtime remained unexecuted. The actual published successor must pass the existing hosted
   source/compiler/runtime workflow with all original limits unchanged.
 - **Orchestrator #160:** merged as
   `bf8b5f672dbf5723d411753d03d587039a962201` after independent review and exact
@@ -3417,7 +3450,7 @@ remain separate.
   or cleanup. Root SDK entrypoint, its contract-only runtime dependency and nine
   outer archive members remain unchanged.
 
-  Current caller `7c590cb9ad42a887d0e430494ed7924c2739d37e`, tree
+  The qualified two-case caller `7c590cb9ad42a887d0e430494ed7924c2739d37e`, tree
   `49a3457e1afe27c6833f49e453c38d817ada469a`, pins immutable Runtime
   `df9be89b2d8c300035257e5a9c7f57f12fff6bfb`. The original
   [joined run 48398297254/1](https://github.com/agent-teams-ai/custody-keeper/actions/runs/48398297254/attempts/1)
@@ -3433,7 +3466,7 @@ remain separate.
   original attempts, zero recovery, exact removal/init/journal settlement and
   original staging removal.
 
-  Current export artifact `16330977708` is 247,645,930 bytes, ZIP SHA-256
+  Its export artifact `16330977708` is 247,645,930 bytes, ZIP SHA-256
   `ccce263a35346be5a157001c234c03903b595d0ea11415c274b1a5fb75031cce`.
   Original `manifest.json` SHA-256 is
   `c570724ecd9f6b8b59faf92450c911bce071c4f233b489686f9b57446d04a465`;
@@ -3467,6 +3500,80 @@ remain separate.
   the selected dedicated Linux/no-network target still needs its production
   profile, native admission and actual product join. This TEST does not admit
   Keeper merge or production I.
+
+  The next development fault case in [Runtime #293](https://github.com/agent-teams-ai/agent-runtime/pull/293),
+  head `a2a4fbeee7c8f995a9cf0469308402738df76537`, requires the original native
+  close while all four actual PostgreSQL clients remain retained, before Runtime
+  stop or abort and with positive remaining Runtime budget. Its ordinary
+  [CI](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48410066113),
+  [Node](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48410065991)
+  and [Docs](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48410066988)
+  passed. Caller `f3f521228f5614f3c345f4ab0aa41c784096da63` pins that exact
+  Runtime source. Both [joined attempts 48410782950/1 and /2](https://github.com/agent-teams-ai/custody-keeper/actions/runs/48410782950)
+  failed repeated owner relocation case `t08` at the original 3,000 ms Docker
+  create deadline, before prepared/init or any PostgreSQL case. Three other
+  repeated owner cases passed; PostgreSQL cases were not executed.
+  Each original CLI child was joined during cleanup, while its create outcome
+  and daemon generation remained unknown with a separate retained cleanup debt.
+  Attempt 2's native producer union combines the 36 original Guardian executions
+  retained from attempt 1 and 64 actually rerun cases. It does not qualify the
+  failed callee. Combined failed evidence artifacts `16337073438` and
+  `16340330493` retain SHA-256
+  `8146870eedde43f1719bef309de65dbaae5bcbef229f50fe8a7b747cbf551683`
+  and `37bc94ac6f6449e90513280bad0fdeb2bd7803c40243890713a893a14cf813a9`.
+  These failures do not erase the qualified two-case baseline or qualify #293
+  for merge on their own. Their cause remains unproved: PostgreSQL and Runtime build steps had
+  not started, and the original SDK/native Docker launch clears inherited
+  Docker context/API variables. Further diagnosis remains in the native owner;
+  Runtime does not acquire a Docker wrapper or parse private reports.
+  Keeper's diagnostic successor `9a73ce37217e67de8f9db7aea0a4e873e31ffe52`, tree
+  `281accf432f4cfb20f396877daf718c939199cea`, adds only native-owner TEST
+  observation after the existing cleanup attempt. Four strict TypeScript
+  projects and all 15 boundary tests passed locally; its
+  [joined run 48422459322/1](https://github.com/agent-teams-ai/custody-keeper/actions/runs/48422459322/attempts/1)
+  passed all five original native jobs and 104 distinct native cases, but its
+  Runtime callee again failed owner relocation `t08`; the three PostgreSQL cases
+  did not run. The original create capture observed 3,001 ms, joined its original
+  CLI child, and retained a third separate unknown-create cleanup debt. The
+  diagnostic's equality check rejected that valid elapsed-time overshoot before
+  requesting any Docker events; `candidate_unavailable` is not an empty-events
+  observation. Combined artifact `16343738562` has SHA-256
+  `4f2ef6fbe498788361fb87ca3c3a5f533818b6bd788b5d240137c6ff835e6022`.
+  The two-file correction `be596fc9d39ad992b05fadf18f412efc78e55a52`, tree
+  `af9f7041eda0363aebf3b96afde137bfe1e80572`, accepts a safe-integer elapsed time
+  at or beyond the unchanged 3,000 ms deadline and reports one of eight fixed
+  selector stages. Its exact source passed independent review, strict TS7 and
+  all four diagnostic boundary tests. Its one new original
+  [joined run 48427318076/1](https://github.com/agent-teams-ai/custody-keeper/actions/runs/48427318076/attempts/1)
+  passed all six jobs and 73 actual steps: 104 distinct native cases, four
+  repeated owner relocation cases and all three real PostgreSQL/native cases,
+  with zero skipped fault cases. Combined artifact `16347025267` has 119 verified
+  members and SHA-256 `808ebf3ceddf55663c86d526f65fb9ab4d1969f454a331d09a5aa24f6ee2b5da`.
+  The exact current image `sha256:505c824964524f44872d8e16d0b75735db26a6a00a98ea45e205bbbca7b49c3a`
+  and archive SHA-256 `e30486d3f42b244370083de3b18ef352722a57546d6d6ad35c881f6f499ceeb1`
+  were frozen before native load and Runtime acquisition. In the third case,
+  all four actual PostgreSQL clients remained held through original native close
+  at 5,691.59 ms, with zero Runtime Stop requests and an unaborted Runtime signal
+  retaining 39.31 seconds. The native report records the original five-second
+  deadline as the cause; the later Stop precedes pool release and does not cause
+  the earlier exit. The three durable outcomes remain `reconcile_required`,
+  with zero provider/workspace/snapshot/publication effects and no product
+  closure receipt. Independent Runtime, native-owner and integration reviews
+  verified the original source, image, physical cleanup and causal evidence.
+  This success does not clear any of the three old unknown-create debts or prove
+  their original cause. The bounded read-only diagnostic still changes no
+  create/stop operation, budget, SDK or native payload. Runtime #293 merged as
+  `f231c4df4950e46bcd716cc65f9e8bf8b65a9fe3`, preserving the reviewed tree
+  `71941bf6e1573d2ec20c9597bd7bfdafad73a178` and parent
+  `4207e99e8a61e3a590cbdbef7b234a6727f57c03`. Resulting-main
+  [CI](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48429119843),
+  [Node](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48429119983)
+  and [Docs](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48429120501)
+  passed at that exact main source on their first attempts. CI executed all 24
+  selected jobs successfully, including the full Foundation route, real
+  PostgreSQL and macOS; the unselected `foundation/pr` route was skipped.
+  Keeper stays Draft/unmerged, with production profile/admission and product
+  joining open.
 - **J:** the concrete missing receiver/receipt bindings and joined acceptance
   are now recorded in [Orchestrator Draft #172](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/172),
   head `ce18512249c1fa6bc12ee015fed14574117ebe86`, tree
@@ -3499,15 +3606,20 @@ checkpoints passed resulting-main Native/Admission; Orchestrator #170 and #160
 passed their exact/current-main qualification; EF #531 completed its original
 release path and #523 completed source merge after all 35 exact-head CI jobs.
 Generated EF #524 merged after its qualification, but publication failed as
-recorded above. Runtime #239 and #291 passed exact-head and resulting-main
-qualification; #292 passed exact-head and resulting-main qualification.
+recorded above. The #532 repair subsequently passed source and resulting-main
+qualification; generated #533 merged after its own complete matrix, CodeQL and
+exact release attestation. Actual publication and resulting-main checks remain
+separate. Runtime #239 and #291 passed exact-head and resulting-main
+qualification; #292 and #293 passed exact-head and resulting-main qualification.
 Node-or-bun 0.3.0 publication, seven-call Keeper adoption,
 exported development support and the exact native/PostgreSQL TEST join completed.
 
 **Remaining end-to-end work includes implementation and qualification:** finish
-EF #532's ordinary repair/release gates, publish and verify the corrected FMS
+EF #533's actual publication/resulting-main verification and verify the corrected FMS
 package, adopt its exact public bytes and complete actual installed 1000-feature
-source/compiler/runtime qualification. Production-native profile/admission and
+source/compiler/runtime qualification. Runtime #293's three-case native/PostgreSQL
+increment and resulting-main verification are complete.
+Production-native profile/admission and
 the real J management integration
 remain unfinished beyond the completed native/PostgreSQL development TEST. The separate
 [Runtime C0–C3 capacity lane](https://github.com/agent-teams-ai/agent-runtime/blob/20e3802eac5432fae008d95c8adea16a86113038/docs/architecture/capacity-admission-delivery-plan.md)
