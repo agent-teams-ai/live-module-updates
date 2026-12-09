@@ -132,11 +132,12 @@ then exercises the following newly implemented discriminators:
 | Receiver/refusal | Stale signed preview, canonical disable after review, unsupported preview version, malformed IPC, wrong native credential/domain and an actual sandboxed Electron window with the exact URL but unapproved webContents |
 | Defect controls | Baseline refresh actually admits forbidden successor work; removing the actual main receiver check allows the foreign window to change canonical enabled state. Only those independent effect oracles may reject the mutants |
 
-The current combined report must contain **36 positive rows, seven rejected
-defect controls and eight unchanged authority laws**, as enforced by the
-[existing native campaign](../../module/postgres-authority-e2e.test.ts).
-These are current acceptance totals, not a claim that an unexecuted run passed
-or a replacement for the original totals in historical reports. Evidence under
+The complete combined report must satisfy the distinct positive and rejecting
+case census enforced by the
+[existing native campaign](../../module/postgres-authority-e2e.test.ts), together
+with its eight public authority laws. Use that maintained census and the exact
+run's retained report; do not reuse an earlier campaign's totals as current
+acceptance or replace the original counts in historical reports. Evidence under
 `.qualification/evidence/postgres-authority/` includes installed/input/source
 identities, actual runtime versions/argv/sandbox and bounded stdout/stderr per process,
 original observations, an Electron screenshot,
