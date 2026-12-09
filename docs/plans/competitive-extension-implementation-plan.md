@@ -2466,15 +2466,20 @@ publication whose publisher dies before returning its receipt; current resulting
 Documentation Protocol and Architecture workflows pass. This is useful lost-reply
 evidence, not full H1 continuation or production Host acceptance. Orchestrator
 [PR #163](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/163)
-remains Ready for review and mergeable, but its OD-035 native workflow research
-has completed with a macOS Temporal failure: eight of nine matrix jobs passed,
-while the 80-wait control scenario failed with `waiting workflow control starvation`.
-Linux and Windows Temporal passed with 16/32 ms cancellation and 252/363 ms control
-completion. Diagnostic [PR #169](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/169)
-retains stage-level timings without relaxing the 3s/5s thresholds; its checks
-are still pending. The required 1000-feature source/compiler/runtime
-qualification is outstanding. #163 is an FMS consumer dependency, not H2
-implementation. Orchestrator [issue #168](https://github.com/agent-teams-ai/agent-teams-orchestrator/issues/168)
+was the initial FMS 0.4.10 adoption candidate; its original OD-035 matrix had
+eight of nine jobs pass and macOS Temporal fail the 80-wait control scenario.
+Diagnostic [PR #169](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/169)
+is now merged at `94620257`. Its exact-head OD-035 matrix passed all nine
+engine/platform jobs (Temporal, DBOS and OpenWorkflow on macOS, Windows and
+Ubuntu). The inspected macOS arm64 Temporal evidence records business cancel
+1 ms, Temporal cancel 13 ms, cancel total 14 ms, control start 14 ms, approval
+18 ms, result 336 ms and control total 382 ms, inside unchanged 3s/5s limits;
+all scenarios passed and PostgreSQL stopped. The six-file FMS 0.4.10 adoption
+has been reapplied on current main as [PR #170](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/170),
+which independently reruns the full OD-035 matrix on the diagnostic source.
+The required 1000-feature source/compiler/runtime qualification remains
+outstanding. #170 is an FMS dependency adoption, not H1/H2 implementation.
+Orchestrator [issue #168](https://github.com/agent-teams-ai/agent-teams-orchestrator/issues/168)
 tracks the missing durable Run/ResumeGate H1 owner implementation; [#167](https://github.com/agent-teams-ai/agent-teams-orchestrator/issues/167)
 tracks the H2/ADR-0119 decision conflict. The selected I lane still depends on
 [custody-keeper #1](https://github.com/agent-teams-ai/custody-keeper/pull/1),
