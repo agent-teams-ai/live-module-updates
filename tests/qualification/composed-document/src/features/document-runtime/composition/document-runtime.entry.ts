@@ -12,6 +12,7 @@ export function createDocumentEntry(ports: DocumentOperationPorts): ModuleEntry<
       case "export": return { kind: "export", result: await ports.publication.publish() };
       case "summary": return { kind: "summary", result: await ports.summary.publishSummary() };
       case "stream": return { kind: "stream", result: await consumeDocumentStream(ports.stream, command, context) };
+      case "observe-delivery": return { kind: "observation", status: await ports.observe(context.generationId, command) };
       case "held-view": {
         await ports.wait(command.barrier);
         ports.use();
