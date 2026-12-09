@@ -3197,3 +3197,61 @@ The code, owner review and qualification work continues within admitted scope.
 The A.1 participant, H2 disposition, H1 implementation admission, and J
 consumer/renderer selection are real external owner actions; they do not
 invalidate completed work or stop unrelated engineering and queued checks.
+
+
+### Cross-owner continuation checkpoint — 2026-12-09 (Runtime provider adoption)
+
+This checkpoint supersedes only the Runtime #239 current-state statements above;
+the earlier source-bound CI failures remain historical observations.
+
+- **Runtime provider implementation adoption:** Runtime [#239](https://github.com/agent-teams-ai/agent-runtime/pull/239)
+  merged to Runtime main as `fd4c9b7d16a9363303c6f32fe188970d61c8cd6a`
+  (squash). It reconciles ADR-0092's private `@agent-teams/provider-implementations`
+  workspace package with current main, keeps Agent Execution's canonical
+  interactive SPI type-only, preserves the accepted ADR-0092 bytes/digest and
+  adds the ninth provider-implementations shard to the serial macOS qualification.
+  Exact PR head `c116e5e574804175442d7e706bc672504cc6eeb3` passed full CI, including
+  PostgreSQL durability, quick and product root, all nine Linux package shards,
+  Product aggregate, Architecture, Foundation PR regressions and aggregate,
+  Docs lane, Documentation Protocol, Node 24 and 26, all nine serial macOS
+  product shards and the resulting same-run `runtime-macos` evidence consumer.
+  No review threads remained. The authorized main-maintainer merge route was
+  used after a COMMENTED maintainer review; no self-approval was represented.
+  Runtime resulting-main CI for `fd4c9b7d` was queued immediately after merge
+  and is not counted as PASS until it completes.
+- **H1 boundary:** Runtime provider workspace adoption is only a prerequisite;
+  it does not implement Run/ResumeGate or satisfy H1. Orchestrator #168 still
+  requires the scoped successor admission and broad readiness/role gates.
+  The H1 bounded implementation-admission proposal remains submitted, not
+  accepted; no production continuation code is claimed.
+- **FMS 1000:** Orchestrator #170 remains merged and its exact/resulting-main
+  Architecture, Documentation and Documentation Protocol checks passed. The
+  separately required `workflow_dispatch` input `nested_growth_target=1000`
+  still has no retained run/receipt; 8/100/500 common-series evidence does not
+  substitute. Do not claim the 1000 row until the exact main workflow dispatch
+  produces and retains its native artifact.
+- **LMU own main:** LMU #51 is merged as `fe13d54fd121ea8419965670045e187557c657ff`;
+  exact-head Native/Admission and resulting-main Native/Admission all passed.
+  There are no open LMU PRs. The only open LMU issue is the independent blind
+  A.1 author trial (#46).
+- **H2:** Orchestrator #167 remains unresolved. Accepted ADR-0119 excludes
+  same-turn/live-step H2; the recorded LMU D7 profile conflicts with it. No
+  H2 implementation or acceptance is claimed pending an explicit owner decision.
+- **I:** Custody Keeper #1 remains intentionally Draft and unmerged per the
+  owner instruction. Its 88-case packed TS-to-native fixture is development
+  TEST evidence only; production keeper bootstrap/isolation and Runtime
+  adoption remain unqualified.
+- **J:** Frontend #8 remains a product decision/consumer gap. The Frontend repo
+  is the intended Web/Desktop/Mobile Workspace consumer, but neither Frontend
+  nor UI Foundation has a production renderer or supported profile selected.
+  Cross-owner evidence was added to #8; no renderer or product screen is
+  selected by this checkpoint.
+- **A.1:** LMU #46 remains open. The author artifact still records
+  `humanTrial=false` and `handsOnTimeMeasured=false`; an independent developer
+  who has not seen the example must perform the blind author journey. Agent
+  simulation and machine timings remain invalid substitutes.
+
+LMU-local library and admission work is complete. The cross-owner Runtime
+provider package has merged and passed exact PR CI; resulting-main Runtime CI
+must still be observed. The remaining H1/H2/I/J/A.1 and FMS-1000 rows retain
+their precise owner and evidence boundaries above.
