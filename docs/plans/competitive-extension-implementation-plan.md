@@ -3046,7 +3046,7 @@ current delivery requires the accepted EF #70/#75 source, authentic resulting-ma
 producer artifacts and fresh LMU consumer qualification, as recorded above.
 
 
-### Cross-owner continuation checkpoint — 2026-12-09 02:xx UTC
+### Cross-owner continuation checkpoint — 2026-12-09
 
 This checkpoint refreshes the live owner state after LMU #49 and the Engineering
 Foundation release-workflow repair. It records evidence and dependencies; it
