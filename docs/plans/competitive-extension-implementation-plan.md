@@ -3113,3 +3113,72 @@ The independently executable work continues within each owner's accepted
 scope. A missing approval, product choice, participant or implementation
 admission is not converted into a fabricated PASS; nor does it stop unrelated
 review, documentation, diagnostics and already-running qualification.
+
+
+### Cross-owner continuation checkpoint — 2026-12-09 (follow-up)
+
+This checkpoint supersedes only the current-state statements in the earlier
+December 9 checkpoint; the earlier observations remain historical evidence.
+
+- **LMU #50:** merged to LMU main as `33f25436df447fd3b492a339ee13eea14cc8ee88`.
+  Exact-head Repository Admission and Native Library both passed, and all
+  resulting-main Repository Admission and Native Library checks passed on this
+  merge. No open LMU PR remains. The change is documentation-only.
+- **Orchestrator #170:** merged as `e53033ba354cb7d312a15e2d409695b46f641e01`.
+  Its resulting-main Architecture, Documentation and Documentation Protocol
+  checks are now all complete and successful. The separate 1000-feature
+  qualification is still outstanding; the common 8/100/500 receipt does not
+  satisfy it.
+- **Runtime H1 prerequisite / PR #239:** reconciled against current Runtime main
+  `7960ced3c4bd3d7d367ea42e311045c677c01ba4` using a normal two-parent merge
+  commit, not a force-push. Current PR head is
+  `ff98d2a3acbf40455fabf8d7d24ab7acfbe49704`; the PR base is now that current
+  main and the diff is 183 files. The 13 overlapping paths were reconciled
+  individually. Current main's serial macOS Darwin package route was preserved
+  and extended with the provider-implementations ninth shard and exact artifact
+  retention; its platform-contract digest was recalculated. Main's ADR-0104 and
+  PR ADR-0092 are both retained. An initial exact-head run exposed a real
+  product-root refusal because the CI policy still expected the pre-provider
+  experiment build command. The policy now checks the provider dependency build
+  order and packed-consumer command on the new head. New exact-head CI
+  [48205420249](https://github.com/agent-teams-ai/agent-runtime/actions/runs/48205420249)
+  was pending at this checkpoint; Documentation Protocol authorization and
+  structural checks passed while qualification was queued, and Node 24/26
+  compatibility checks were queued. None of these queued/in-progress checks is
+  counted as PASS. This source integration is not production H1 acceptance.
+- **EF #531 resulting main:** Release completed successfully and the release
+  attestation plus main CI still had outstanding work at this checkpoint. The
+  already completed Linux, Windows, macOS and Node compatibility jobs are
+  recorded as successful individually; the overall main CI is not called PASS
+  while a Windows test and attestation remain in progress.
+- **H1 Run authority:** A bounded implementation-admission proposal has been
+  added to Orchestrator [#168](https://github.com/agent-teams-ai/agent-teams-orchestrator/issues/168).
+  It preserves ADR-0119's manual after-turn/fresh-target profile, ADR-0101
+  occupancy and ADR-0079 cutoff, uses the existing Run Operation/process,
+  Coordination worker, owner-local transactions and selected Temporal adapter,
+  and explicitly requires broad readiness gates and first-materialization role
+  evidence. This is a proposal only; no production Run/ResumeGate code is
+  admitted or claimed.
+- **H2:** Orchestrator [#167](https://github.com/agent-teams-ai/agent-teams-orchestrator/issues/167)
+  remains a product decision conflict: the recorded LMU D7 same-turn profile
+  conflicts with accepted ADR-0119, which excludes live-step switching/H2.
+  No implementation is permitted until the owner resolves the disposition.
+- **I:** Custody Keeper [#1](https://github.com/agent-teams-ai/custody-keeper/pull/1)
+  remains Draft and qualifies only the bounded native development TEST fixture,
+  not production bootstrap or Runtime adoption.
+- **J:** Frontend [#8](https://github.com/agent-teams-ai/agent-teams-frontend/issues/8)
+  remains open. Management README describes Agent Teams Frontend as the intended
+  Web/Desktop/Mobile product consumer, but Frontend main still declares no
+  production frontend, chosen renderer, published package or supported native
+  profile. No product consumer or renderer is selected by this checkpoint.
+- **A.1:** LMU [#46](https://github.com/agent-teams-ai/live-module-updates/issues/46)
+  remains the only LMU-local acceptance needing an independent human. The current
+  main `905c68c8d337d5e827771bc4f4cdef8e5c4668a9` trial baseline is unchanged in
+  author source and entrypoint; the retained artifact remains
+  `humanTrial=false` and `handsOnTimeMeasured=false`. An independent developer
+  who has not seen the example or implementation must perform the blind journey.
+
+The code, owner review and qualification work continues within admitted scope.
+The A.1 participant, H2 disposition, H1 implementation admission, and J
+consumer/renderer selection are real external owner actions; they do not
+invalidate completed work or stop unrelated engineering and queued checks.
