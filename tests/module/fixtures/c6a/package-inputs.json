@@ -3,8 +3,8 @@
   "profile": "private-c6a-candidate",
   "producer": {
     "repository": "agent-teams-ai/extension-foundation",
-    "sourceRevision": "ae4f6f56c708b1fa1bb15543c419df71dcdbe17e",
-    "sourceInputsSha256": "859de5bd1b7f148502951840db18c1cb8d249782d4e6db028376e898bd4ecc2d",
+    "sourceRevision": "c7add1a6b4149e26742b4e1752a8dd40c0d60ffa",
+    "sourceInputsSha256": "4f382a4f1566689e13ce8abb5ec2b1895f784b45e588568378b3458a7312eb92",
     "sourceInputs": [
       {
         "path": "docs/qualification/candidate-extension-contribution-v2.schema.json",
@@ -68,7 +68,7 @@
       },
       {
         "path": "fixtures/pubgrub-wasm-spike/ts/corpus.ts",
-        "sha256": "60e150a95a9b3341230080ea710649ff1ed525f669af64d2a5998d84cc50df18"
+        "sha256": "3c9c2fca49fc415b0d6bc6409153ef2e1a38ab1ddf891ba1a9759bbe5e2047be"
       },
       {
         "path": "fixtures/pubgrub-wasm-spike/ts/engine.ts",
@@ -96,7 +96,7 @@
       },
       {
         "path": "fixtures/pubgrub-wasm-spike/ts/planner.ts",
-        "sha256": "1f7906512d789fa7912b386139d24a26e457cc77ccdb0e14f9d0ad869d209977"
+        "sha256": "b2cad842d28a0c19e5100e0e7d18a2a9f561535f7429aa6cb8005283015fe4f6"
       },
       {
         "path": "fixtures/pubgrub-wasm-spike/ts/qualify.ts",
@@ -319,8 +319,26 @@
         "sha256": "c1ca9afc727834b9a32c08664a947d1ebb9442c0eba21d904f69f14be0c0a0db"
       }
     ],
-    "evidenceKind": "local-built-private-fixtures",
-    "publicAdmission": false
+    "evidenceKind": "retained-hosted-private-fixtures",
+    "publicAdmission": false,
+    "qualification": {
+      "candidatePackages": {
+        "runId": 48425833729,
+        "jobId": 148739085464,
+        "artifactId": 16344717690,
+        "artifactDigest": "sha256:c36ed7cd25f61b4de40ae9a0747525b8676c87019dfdc3878b1e30a5af540eba",
+        "jobConclusion": "success"
+      },
+      "resolver": {
+        "runId": 48425837433,
+        "jobId": 148739283869,
+        "step": 10,
+        "stepConclusion": "success",
+        "artifactId": 16344664993,
+        "artifactDigest": "sha256:4b2fba5fbe3c1c17679ba6753a508530a046e5fc6c644bca9270123507546f7f",
+        "aggregateJobConclusion": "success"
+      }
+    }
   },
   "archives": [
     {
@@ -338,8 +356,8 @@
     {
       "name": "@private/c6a-resolver-spike",
       "file": "private-c6a-resolver-spike-0.0.0.tgz",
-      "sha256": "5a022bdd1274d843bc0c2160ce023268c1e1eb2c72759e97e2a9e1d703375941",
-      "integrity": "sha512-a7Uu1vb7szyp8BdhwJaroT+5em9tE11zhljNXD58HFithugnMMzx5wln4cnSLt3Az1vvLxtI6LlXU9A0F+yjrw=="
+      "sha256": "9c5920f32a4c5cc1c106b1f53d6b0698fb491f6ec050725d157bbf67276a2198",
+      "integrity": "sha512-d0g95E+VxuzLHUH5SfcmL78xC2mPllVG7TqwLOpkmK8OleRr7x55T9lFcJo5C8ApDzWxBvQvGeAvb7yf+0A89A=="
     }
   ]
 }
