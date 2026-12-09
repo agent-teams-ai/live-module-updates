@@ -10,10 +10,11 @@ import { compiler, compilerVersion, digest, evidence, object, root, run } from "
 const retained = "25679d10ddc6d24f5ba31aefc93fe61875f72060";
 const sources = ["authority.ts", "protocol.ts", "infrastructure.ts", "process-fixture.ts", "host.ts", "laws.ts", "exclusive-ingress.ts",
   "installed-contract.ts", "installed-owner.ts", "artifact-generation.ts", "artifact-loader.ts", "signed-document-composition.ts", "management.ts", "management-wire.ts", "management-ingress.ts", "cohort-owner.ts", "cohort-wire.ts", "cohort-proxy.ts",
-  "cohort-child.ts", "cohort-generation.ts", "cohort-content.ts", "cohort-owner-check.ts", "cohort-owner-probe.ts"] as const;
+  "cohort-child.ts", "cohort-generation.ts", "cohort-content.ts", "cohort-owner-check.ts", "cohort-owner-probe.ts", "observation-bridge.ts"] as const;
 const streamSources = {
   "consume-document-stream.ts": "tests/qualification/composed-document/src/features/document-runtime/application/use-cases/consume-document-stream.ts",
   "document-stream.ts": "tests/qualification/composed-document/src/features/document-runtime/application/ports/document-stream/contract.ts",
+  "observation-policy.ts": "tests/qualification/composed-document/hosts/observation-policy.ts",
 } as const;
 
 /** Foundation's production census deliberately leaves development fixtures to their owner. */
@@ -139,7 +140,8 @@ export async function preparePostgresFixture() {
       const original = await readFile(join(root, "tests/qualification/postgres-authority", sourceName), "utf8");
       const source = original.replaceAll("../../../src/index.ts", "live-module-updates").replaceAll("../../../src/testing.ts", "live-module-updates/testing")
         .replaceAll("../composed-document/src/features/document-runtime/application/use-cases/consume-document-stream.ts", "./consume-document-stream.ts")
-        .replaceAll("../composed-document/src/features/document-runtime/application/ports/document-stream/contract.ts", "./document-stream.ts");
+        .replaceAll("../composed-document/src/features/document-runtime/application/ports/document-stream/contract.ts", "./document-stream.ts")
+        .replaceAll("../composed-document/hosts/observation-policy.ts", "./observation-policy.ts");
       assert.equal(source.includes("../../../src/"), false); await writeFile(join(consumer, sourceName), source);
     }
     for (const [streamFilename, path] of Object.entries(streamSources)) {
