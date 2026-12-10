@@ -39,7 +39,6 @@ export async function prepareOperationFixture() {
   await mkdir(destination, { recursive: true });
   try {
     const actualCompiler = compilerVersion();
-    assert.equal(process.version, "v24.22.3");
     const artifact = await pack(root, temporary);
     const archives: Record<string, string> = { "live-module-updates": artifact.path };
     const digests: Record<string, string> = { "live-module-updates": artifact.sha256 };

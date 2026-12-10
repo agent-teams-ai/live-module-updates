@@ -17,6 +17,15 @@ through the [task-oriented documentation map](docs/README.md). It distinguishes
 delivered source, open candidates, qualified profiles and remaining owner joins.
 The exact-source checkpoints below retain their original evidence limits.
 
+The [Node26 private-consumer continuation](docs/decisions/0007-dual-node-private-qualification.md)
+selects exact Node 24.22.3 and 26.12.1 qualification for the existing operation.
+Its candidate runs the complete native campaign on each selected runtime and
+uses the current packed library in the PostgreSQL/desktop consumer. Historical
+Node24 archives remain unchanged. The
+[owning continuation](docs/plans/competitive-extension-implementation-plan.md#node26-private-consumer-continuation-2026-12-10)
+keeps new runtime proof, resulting-main artifact retention and downstream
+adoption explicit; the older results below do not qualify Node26.
+
 **Qualified private implementation delivered through [PR #9](https://github.com/agent-teams-ai/live-module-updates/pull/9).
 No npm release or product adoption is claimed.** The selected
 [cooperative operation profile](docs/decisions/0001-cooperative-update-profile.md)

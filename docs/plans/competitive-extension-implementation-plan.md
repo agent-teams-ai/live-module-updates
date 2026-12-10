@@ -2355,6 +2355,29 @@ Proposed review lenses (not completed work and not a fixed artificial checklist)
 | v6 | Completed, 6/7 | Rechecked GM/EF and portable-document authoring, historical 23-versus-917 LOC rejected experiment, OpenClaw/Paperclip source and mature VS Code/Grafana/Backstage/JetBrains references. Selected a bounded external author journey, evidence-based deletion rule, truthful native management projection, comparable campaigns and nonduplicated test ownership. Added the owner's explicit preimplementation presentation/review checkpoint after v7. A/J estimates retained; no new runtime code or matched competitor benchmark claimed. |
 | v7 | Completed, 7/7 | Rechecked live owner PRs and exact competitor source (OpenClaw 2a800582, Paperclip c5747145), consolidated duplicated A/B/C/G/J introductory rules, fixed historical receipt versus serving visibility, explicit exclusivity/refusal versus overlap, common EF transfer cost moved from I into G, disclosed Desktop E3 and step-loop contingencies, mapped existing E0–E5 and test reuse and recomputed combined budget. Presented the integrated owner decision brief with evidence-classified competitive targets and material choices. No production implementation, native/competitor benchmark or independent engineering signoff claimed. |
 
+### Node26 private-consumer continuation, 2026-12-10
+
+The remaining C6b manifest-summary join needs the existing LMU facade under
+Orchestrator's qualified Node26 toolchain. [ADR-0007](../decisions/0007-dual-node-private-qualification.md)
+selects this bounded upstream extension. The current candidate declares exactly
+Node 24.22.3 and 26.12.1, preserves the full native route, and updates the
+maintained PostgreSQL/desktop fixture to install the current built package.
+Its original retained archive, accepted authority obligations and sealed results
+remain unchanged.
+
+The new Node26 classifier uses the trusted base, complete PR file observations
+and explicit ownership; uncertain input executes the full campaign. Node24
+continues to run. Each runtime retains its own source-bound archive and receipt.
+The first adoption must execute both complete campaigns. Six focused classifier
+cases passed locally on exact Node26.12.1; this is not the native/packed campaign.
+Full dual-runtime CI, review, resulting-main checks, immutable archive retention
+and the downstream installed-summary join remain outstanding until executed.
+No Node26 archive or product adoption is claimed by this preparation record.
+
+Continue with the same complete campaign and current package owner; do not add
+a nested Node24 environment, relax engine checks or make Orchestrator import
+LMU checkout source to bypass this missing target qualification.
+
 ### Implementation continuation and completion ledger
 
 The integrated [owner decision brief](#owner-decision-brief--round-7)
