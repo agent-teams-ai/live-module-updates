@@ -111,6 +111,9 @@ function describe(verified: VerifiedNodeArtifact, loader: ArtifactEnvironment["l
   return Object.freeze({ facts: verified.facts, contributionId: contribution.id, capability: "read-document",
     asset: Object.freeze({ path: "note.txt", digest: asset.digest, size: asset.size }), omitted: matched.omitted });
 }
+function requireOpenArtifact(closed: boolean, signal: AbortSignal): void {
+  if (closed || signal.aborted) { throw new Error("installed.owner-closed"); }
+}
 
 /** Synchronous inert owner. The PG owner reserves its original acquisition before verify/prepare. */
 export function openArtifactGeneration(input: {
@@ -152,7 +155,7 @@ export function openArtifactGeneration(input: {
     else {
       const basis = input.planning;
       if (basis === undefined) { throw new Error("installed.missing-planning-basis"); }
-      const planner = await environment.plugins(); requireCurrent();
+      const planner = await environment.plugins(); requireOpenArtifact(closed, scope.resources.signal);
       const read = (path: string) => environment.loader.readAsset(captured, path);
       let receipt: PluginPlanReceipt;
       if (basis.receipt !== undefined) {
