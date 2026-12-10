@@ -191,7 +191,6 @@ async function compileConsumer(consumer: string, filenames: readonly string[]): 
 export async function prepareEfPackageFixture(options: { readonly consumerFiles: readonly string[] }): Promise<EfPackageFixture> {
   const quality = await checkEfSource(options.consumerFiles);
   const inputs = await readEfRetainedInputs();
-  assert.equal(process.version, "v24.22.3");
   const actualCompiler = compilerVersion();
   const temporary = await mkdtemp(join(tmpdir(), "lmu-ef-operation-"));
   const destination = join(evidence, "ef-operation");

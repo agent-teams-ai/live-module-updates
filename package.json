@@ -12,7 +12,7 @@
   "repositoryAdmission": 1,
   "packageManager": "pnpm@11.28.10",
   "engines": {
-    "node": "24.22.3"
+    "node": "24.22.3 || 26.12.1"
   },
   "exports": {
     ".": {

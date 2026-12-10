@@ -172,7 +172,6 @@ export async function prepareComposedFixture(evidenceName: "composed-document" |
   await mkdir(destination, { recursive: true });
   try {
     const actualCompiler = compilerVersion();
-    assert.equal(process.version, "v24.22.3");
     const library = join(temporary, "lmu"); await mkdir(library);
     for (const filename of ["package.json", "README.md", "LICENSE"]) { await cp(join(root, filename), join(library, filename)); }
     const libraryCompiler = ["-p", join(root, "tsconfig.build.json"), "--outDir", join(library, "dist")];

@@ -6,9 +6,54 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  pull-requests: read
 jobs:
+  selection:
+    name: node26-input-selection
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      node26: ${{ steps.select.outputs.node26 }}
+      runtimes: ${{ steps.select.outputs.runtimes }}
+    steps:
+      - name: Read the selector from the trusted base
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24.22.3
+      - name: Classify the complete change or execute both runtimes
+        id: select
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          QUALIFICATION_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          QUALIFICATION_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if test -f scripts/select-node26.ts; then
+            node scripts/select-node26.ts
+          else
+            mkdir -p .qualification/evidence
+            printf '{"selected":true,"reason":"trusted-base-has-no-selector","base":"%s","candidate":"%s"}\n' "$QUALIFICATION_BASE_SHA" "$QUALIFICATION_SOURCE_SHA" > .qualification/evidence/node26-selection.json
+            printf '%s\n' 'node26=true' 'runtimes=[{"node":"24.22.3","name":"native-library","artifact":"native-library-evidence"},{"node":"26.12.1","name":"native-library-node26","artifact":"native-library-evidence-node26"}]' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Retain the selection observation
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: node26-selection
+          path: .qualification/evidence/node26-selection.json
+          if-no-files-found: error
   check:
-    name: native-library
+    name: ${{ matrix.name }}
+    needs: selection
+    if: ${{ always() && !cancelled() }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.selection.outputs.runtimes || '[{"node":"24.22.3","name":"native-library","artifact":"native-library-evidence"},{"node":"26.12.1","name":"native-library-node26","artifact":"native-library-evidence-node26"}]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -22,7 +67,11 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
-          node-version: 24.22.3
+          node-version: ${{ matrix.node }}
+      - name: Verify the actual selected runtime
+        env:
+          SELECTED_NODE_VERSION: ${{ matrix.node }}
+        run: test "$(node --version)" = "v$SELECTED_NODE_VERSION"
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
         with:
           version: 11.28.10
@@ -136,6 +185,25 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: native-library-evidence
+          name: ${{ matrix.artifact }}
           path: .qualification/evidence
           if-no-files-found: ignore
+  qualification:
+    name: native-qualification-gate
+    needs: [selection, check]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require classification and every selected runtime
+        env:
+          SELECTION_RESULT: ${{ needs.selection.result }}
+          NATIVE_RESULT: ${{ needs.check.result }}
+          NODE26_SELECTED: ${{ needs.selection.outputs.node26 }}
+        run: |
+          test "$SELECTION_RESULT" = success
+          test "$NATIVE_RESULT" = success
+          case "$NODE26_SELECTED" in
+            true) printf '%s\n' 'Both selected native runtime campaigns completed successfully.' ;;
+            false) printf '%s\n' 'Node24 completed; Node26 was not affected, as recorded in the selection receipt.' ;;
+            *) exit 1 ;;
+          esac

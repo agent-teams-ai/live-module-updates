@@ -2,13 +2,12 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, relative } from "node:path";
+import { basename, join, relative } from "node:path";
 import { javascriptInventory } from "./operation-fixture.ts";
 import { prepareDocumentAuthorPackage, readEfRetainedInputs, stageRegistryPackage } from "./ef-package-fixture.ts";
 import { readCandidateInputs } from "./ef-candidate-inputs.ts";
-import { compiler, compilerVersion, digest, evidence, object, root, run } from "./pack-operation.ts";
+import { compiler, compilerVersion, digest, evidence, object, pack, root, run } from "./pack-operation.ts";
 
-const retained = "25679d10ddc6d24f5ba31aefc93fe61875f72060";
 const sources = ["authority.ts", "protocol.ts", "infrastructure.ts", "process-fixture.ts", "host.ts", "laws.ts", "exclusive-ingress.ts",
   "installed-contract.ts", "installed-owner.ts", "artifact-generation.ts", "artifact-loader.ts", "signed-document-composition.ts", "management.ts", "management-wire.ts", "management-ingress.ts", "cohort-owner.ts", "cohort-wire.ts", "cohort-proxy.ts",
   "cohort-child.ts", "cohort-generation.ts", "cohort-content.ts", "cohort-owner-check.ts", "cohort-owner-probe.ts", "observation-bridge.ts"] as const;
@@ -101,19 +100,20 @@ async function reproduceExternalAuthor(temporary: string, baselineConsumer: stri
   return { consumer, source: author.source, identity, archive };
 }
 
-/** Exact retained TEST artifact, public exports, strict emitted consumer. */
+/** Current built TEST artifact, public exports, strict emitted consumer. */
 export async function preparePostgresFixture() {
   const quality = await checkPostgresSource();
   const temporary = await mkdtemp(join(tmpdir(), "lmu-pg-consumer-"));
   try {
-    assert.equal(process.version, "v24.22.3"); const actualCompiler = compilerVersion();
-    const origin = join(root, "tests/module/fixtures/lmu", retained);
-    const provenance = object(JSON.parse(await readFile(join(origin, "provenance.json"), "utf8")));
-    assert.equal(provenance["sourceCommit"], retained);
-    const filename = "live-module-updates-0.1.0.tgz"; const archive = join(origin, filename);
-    const archiveSha256 = digest(await readFile(archive));
-    assert.equal(archiveSha256, "334cb34a4ed477b2187441cb379508aa80ececbfe803eba8ae9a1672906b6db0");
-    assert.equal(archiveSha256, provenance["archiveSha256"]);
+    const actualCompiler = compilerVersion();
+    const currentSource = process.env["QUALIFICATION_SOURCE_SHA"] ?? "local-unpublished";
+    const library = await pack(root, temporary);
+    const archive = library.path; const filename = basename(archive); const archiveSha256 = library.sha256;
+    const packed = Object.fromEntries(await Promise.all(library.files.map(async path =>
+      ["package/" + path, digest(await readFile(join(root, path)))] as const)));
+    const provenance = { schemaVersion: 1, kind: "current-source-packed-test", sourceCommit: currentSource,
+      archive: filename, archiveSha256, archiveIntegrity: library.integrity,
+      node: process.version, compiler: actualCompiler, packedSha256: packed };
     const ef = await readEfRetainedInputs();
     const candidate = await readCandidateInputs();
     const author = await prepareDocumentAuthorPackage(temporary);
@@ -125,24 +125,23 @@ export async function preparePostgresFixture() {
     await writeFile(join(consumer, "package.json"), JSON.stringify({ name: "postgres-authority-reference", private: true, type: "module",
       dependencies: { "live-module-updates": "file:" + archive,
         ...Object.fromEntries(inputs.map(input => [input.name, "file:" + input.path])) } }));
-    run("npm", ["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund"], consumer);
+    run("npm", ["install", "--offline", "--ignore-scripts", "--engine-strict", "--no-audit", "--no-fund"], consumer);
     const lock = await readFile(join(consumer, "package-lock.json")); const packages = object(object(JSON.parse(lock.toString("utf8")))["packages"]);
     assert.deepEqual(Object.keys(packages).toSorted(), ["", "node_modules/live-module-updates",
       ...inputs.map(input => "node_modules/" + input.name)].toSorted());
-    assert.equal(object(packages["node_modules/live-module-updates"])["integrity"], provenance["archiveIntegrity"]);
+    assert.equal(object(packages["node_modules/live-module-updates"])["integrity"], library.integrity);
     for (const input of inputs) {
       const installedInput = object(packages["node_modules/" + input.name]);
       assert.equal(installedInput["integrity"], input.integrity);
       assert.equal(installedInput["version"], input.version);
     }
     const installed = join(consumer, "node_modules/live-module-updates");
-    const packed = object(provenance["packedSha256"]);
     const inventory: Record<string, string> = {};
     for (const entry of await readdir(installed, { recursive: true, withFileTypes: true })) {
       assert.equal(entry.isSymbolicLink(), false, "installed archive contains source links");
       if (entry.isFile()) { const path = join(entry.parentPath, entry.name); inventory["package/" + path.slice(installed.length + 1)] = digest(await readFile(path)); }
     }
-    assert.deepEqual(inventory, packed, "installed archive bytes differ from retained evidence");
+    assert.deepEqual(inventory, packed, "installed archive bytes differ from the current producer build");
     for (const sourceName of sources) {
       const original = await readFile(join(root, "tests/qualification/postgres-authority", sourceName), "utf8");
       const source = original.replaceAll("../../../src/index.ts", "live-module-updates").replaceAll("../../../src/testing.ts", "live-module-updates/testing")
@@ -184,7 +183,8 @@ export async function preparePostgresFixture() {
     }
     const destination = join(evidence, "postgres-authority"); await mkdir(destination, { recursive: true });
     await writeFile(join(destination, "source-quality.json"), JSON.stringify(quality, null, 2) + "\n");
-    await cp(archive, join(destination, filename)); await cp(join(origin, "provenance.json"), join(destination, "archive-provenance.json"));
+    await cp(archive, join(destination, filename));
+    await writeFile(join(destination, "archive-provenance.json"), JSON.stringify(provenance, null, 2) + "\n");
     await cp(join(consumer, "package-lock.json"), join(destination, "consumer-lock.json"));
     await writeFile(join(destination, "ef-producer-inputs.json"), ef.bytes);
     await writeFile(join(destination, "candidate-inputs.json"), candidate.bytes);
@@ -194,8 +194,8 @@ export async function preparePostgresFixture() {
     }
     assert.equal(digest(await readFile(join(consumer, "node_modules/@fixture/author-document/dist/index.js"))), author.implementationSha256,
       "ordinary public package must use exactly the signed semantic source prefix");
-    const identities = { source: process.env["QUALIFICATION_SOURCE_SHA"] ?? "local-unpublished", installedSource: retained,
-      archiveSha256, archiveIntegrity: provenance["archiveIntegrity"], node: process.version, compiler: actualCompiler,
+    const identities = { source: currentSource, installedSource: currentSource,
+      archiveSha256, archiveIntegrity: library.integrity, node: process.version, compiler: actualCompiler,
       lockSha256: digest(lock), rootLockSha256: digest(await readFile(join(root, "pnpm-lock.yaml"))),
       library: Object.fromEntries(await javascriptInventory(installed)), consumer: Object.fromEntries(await javascriptInventory(join(consumer, "out"))),
       archives: Object.fromEntries(inputs.map(input => [input.name, { version: input.version, sha256: input.sha256, integrity: input.integrity }])),

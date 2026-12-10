@@ -53,10 +53,12 @@ gate requires the shipped `chrome-sandbox` helper owned by root with mode 4755,
 checks the trusted preload's actual sandbox flag and records runtime versions.
 No browser-only substitution, AppArmor/sysctl bypass or `--no-sandbox` is allowed.
 
-The existing retained LMU archive is source
-`25679d10ddc6d24f5ba31aefc93fe61875f72060`, SHA-256
-`334cb34a4ed477b2187441cb379508aa80ececbfe803eba8ae9a1672906b6db0`.
-The existing PostgreSQL staging verifies the real EF/Resources and ordinary
+Under [ADR-0007](../../../docs/decisions/0007-dual-node-private-qualification.md),
+the maintained campaign installs the current built and packed LMU library,
+recording its actual source, archive integrity and complete member inventory.
+The historical retained source `25679d10ddc6d24f5ba31aefc93fe61875f72060` and
+SHA-256 `334cb34a4ed477b2187441cb379508aa80ececbfe803eba8ae9a1672906b6db0`
+remain unchanged historical evidence. The PostgreSQL staging verifies the real EF/Resources and ordinary
 author archives, their complete leaf inventories and public declaration inputs.
 Desktop compiles against those staged sources and the exact official Electron
 declarations. The preload alone is staged with a `.cts` extension for Electron's
