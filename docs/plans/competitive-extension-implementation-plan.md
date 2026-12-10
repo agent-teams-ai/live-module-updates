@@ -3460,17 +3460,60 @@ remain separate.
   Whole-row times were 8,039.869 / 11,751.843 / 40,825.806 ms. F7 common
   acceptance requires 8/100/500 and keeps 1000 separate; the merge and these
   resulting-main results do not claim that distinct growth row.
-  The next practical route is the existing Architecture `workflow_dispatch`
-  on actual resulting `main`, input `nested_growth_target=1000`. Its complete installed
-  source/compiler/runtime result and original custody artifact must satisfy
-  the same limits. The documented complete local series command,
-  `pnpm qualification:nested-growth:series /fresh/absolute/output 1000`, is also
-  an owning route on an adequately provisioned executor. It must bind the clean
-  actual-main source and all the same stages/custody; it does not create a hosted
-  run or status. This executor has not established improved resources after the
-  two recorded compiler `SIGKILL` failures, so a blind local repetition is not
-  a qualified substitute. This is unfinished original scale acceptance, not H1/H2,
-  production capacity or isolation evidence.
+- **Installed 1000-feature qualification — 2026-12-10 UTC:** after executor
+  recovery, observed available memory before launch was 8,929,648 KiB, materially
+  above the retained failed-attempt observations. One complete attempt used the
+  existing command
+  `pnpm qualification:nested-growth:series /var/tmp/fms-1000-2526-20261210/campaign 1000`
+  on clean actual Orchestrator main `2526abd0080782a2ff9627cfbf0624ee7396af76`,
+  tree `de3c5270566cf13603ceedce363cd45d5e80c357`. Source, helper, profile, heap
+  flags and all budgets were unchanged. Exact installed inputs were FMS 0.4.11,
+  Foundation 4.2.2, TypeScript 7.0.2, Node 26.12.1 and pnpm 11.28.10.
+  The [sealed local qualification record](../research/evidence/fms-installed-1000-20261210.json),
+  17,648 bytes, SHA-256
+  `132ee67535692ddc1a3face9b26fe6990deb5891536bc8c5366d86cac8d19d3d`,
+  retains original inputs, selection, generated compiler configuration,
+  stage results and archive/member identities. It records inherited root
+  `noEmit: true` separately from the actual generated `tsconfig.growth.json`
+  override `noEmit: false`; that exact configuration was passed to `tsc -p`.
+  The complete row passed in 148,034.493 ms against the original 600,000 ms cap.
+
+  | Executed stage | Supervised wall time, ms | Unchanged cap, ms |
+  | --- | ---: | ---: |
+  | Source enforcement | 21,423.291 | 60,000 |
+  | Cold compile | 37,077.814 | 180,000 |
+  | Baseline runtime | 13,675.272 | 120,000 |
+  | Unchanged incremental compile | 2,027.282 | 180,000 |
+  | Leaf-edit compile | 2,397.391 | 180,000 |
+  | Leaf runtime | 2,191.284 | 120,000 |
+  | Baseline rewarm | 2,040.750 | 180,000 |
+  | Shared-contract compile | 40,516.834 | 180,000 |
+  | Shared-contract runtime | 2,324.962 | 120,000 |
+
+  All nine stages completed, the worker exited 0 and native custody qualified.
+  The guard's `SIGKILL` was its recorded self-process-group cleanup after worker
+  completion. Original archive `original-fms-1000-main-2526.zip`, 35,397,713 bytes,
+  SHA-256 `33827f6e31571b33ad6dc4ecfacb931fe9f1da1602dee82fd5d79841bc1d56e2`,
+  contains 32,186 files with valid CRC and hashes matching the original full
+  archive index. Independent review verified all 8,019 source/test hashes and
+  24,057 final emitted files against original bytes, plus cold/unchanged/rewarm
+  source, output and build-info equality. Leaf and shared-contract variants
+  produced the expected results for both runtime seeds. Source was restored;
+  the final retained emitted variant is `shared-contract`, not baseline.
+  Actual baseline runtime smoke recorded 2,001 outcomes: one success, 1,000
+  intended failures and 1,000 cancellations, all with original close complete
+  and settled. The common eight-entry source/compiler/wrong-provider controls
+  and standalone worker-death witness were not rerun at 1000.
+  The independent original-evidence review receipt has SHA-256
+  `b892ca9a0ad4582f39c624654da95d7af019a7ee4e8f2fbd7d50fc93b291590c`.
+  All 84 public FMS archive member hashes match the original runtime report;
+  two observed pnpm peer executable shims are recorded separately. The private
+  fixture retains GM Core/Assembly 0.8.0 and its exact artifact identities;
+  this does not change accepted production pins or ADR-0118 admission.
+  This closes the separate original installed 1000 scale acceptance through its
+  existing local route. No hosted 1000 workflow, H1/H2, production capacity or
+  isolation is claimed. Prior source-deadline, compiler `SIGKILL` and local
+  Foundation exit-137 failures remain retained; their causes are unproved.
 - **Orchestrator #160:** merged as
   `bf8b5f672dbf5723d411753d03d587039a962201` after independent review and exact
   [native qualification](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/48325949801).
@@ -3684,17 +3727,16 @@ provenance verification and all 35 resulting-main CI jobs are complete.
 Orchestrator #173's exact public-package adoption, frozen install, ordinary
 source checks and original common 8/100/500 qualification are complete; it is
 merged with the same reviewed tree. All 10 resulting-main jobs and the new
-original common artifact passed on that exact source.
+original common artifact passed on that exact source. The subsequent complete
+local installed 1000-feature series and independent original-artifact review
+also passed on that same clean main, with all original budgets unchanged.
 Runtime #239 and #291 passed exact-head and resulting-main qualification;
 #292 and #293 passed exact-head and resulting-main qualification.
 Node-or-bun 0.3.0 publication, seven-call Keeper adoption,
 exported development support and the exact native/PostgreSQL TEST join completed.
 
-**Remaining end-to-end work includes implementation and qualification:** complete
-the separate actual installed 1000-feature source/compiler/runtime qualification.
-Runtime #293's three-case native/PostgreSQL
-increment and resulting-main verification are complete.
-Production-native profile/admission and
+**Remaining end-to-end work includes implementation and qualification:**
+production-native profile/admission and
 the real J management integration
 remain unfinished beyond the completed native/PostgreSQL development TEST. The separate
 [Runtime C0–C3 capacity lane](https://github.com/agent-teams-ai/agent-runtime/blob/20e3802eac5432fae008d95c8adea16a86113038/docs/architecture/capacity-admission-delivery-plan.md)

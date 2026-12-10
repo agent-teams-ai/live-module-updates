@@ -1,0 +1,517 @@
+{
+  "schemaVersion": 1,
+  "kind": "orchestrator-private-nested-growth-local-qualification",
+  "recordedAt": "2026-12-10T00:46:42.059879+00:00",
+  "result": "passed",
+  "executionKind": "local-native",
+  "hostedWorkflowRun": null,
+  "target": 1000,
+  "attemptCount": 1,
+  "source": {
+    "repository": "https://github.com/agent-teams-ai/agent-teams-orchestrator",
+    "head": "2526abd0080782a2ff9627cfbf0624ee7396af76",
+    "tree": "de3c5270566cf13603ceedce363cd45d5e80c357",
+    "sourceUrl": "https://github.com/agent-teams-ai/agent-teams-orchestrator/tree/2526abd0080782a2ff9627cfbf0624ee7396af76",
+    "workingStatusBefore": "",
+    "workingStatusAfter": "",
+    "maintainedFixture": {
+      "sha256": "984e6fa805744f3bf6faea9ba2ab258c0bd49bdc8802b15dc618d31151721ce7",
+      "files": 18,
+      "bytes": 85467
+    },
+    "nativeHelperSha256": "b16f98ec05f7abc166deee41feb419b7f17cdcb4bd6dab6edaf8b4aa707bfb68",
+    "sourceCheckerSha256": "df60c6682c5933c9b8cf198447b982a3e2249ceee3d5b78315e2ebe47070f390",
+    "rootLockSha256": "a9b77e76aeaf124945297fd51ff70b63f7cffa2207a37fafd294ed7b8bf61d0d"
+  },
+  "invocation": {
+    "owningCommand": "pnpm qualification:nested-growth:series /absolute/new-output 1000",
+    "actualCommand": [
+      "/workspace/scratch/874e88b80928/ef-tools/node_modules/node/bin/node",
+      "/var/tmp/fms-1000-2526-20261210/corepack/v1/pnpm/11.28.10/bin/pnpm.cjs",
+      "qualification:nested-growth:series",
+      "/var/tmp/fms-1000-2526-20261210/campaign",
+      "1000"
+    ],
+    "cwd": "/workspace/scratch/0817e245300e/orchestrator-fms",
+    "outputRoot": "/var/tmp/fms-1000-2526-20261210/campaign",
+    "startedAt": "2026-12-10T00:37:11.662923+00:00",
+    "completedAt": "2026-12-10T00:39:42.120286+00:00",
+    "exitCode": 0,
+    "outerElapsedMs": 150457.37038899824,
+    "selection": {
+      "automatic": false,
+      "selected": true,
+      "reason": "explicit-complete-series",
+      "completedSizes": [
+        1000
+      ]
+    },
+    "manualRunsForExactHeadBeforeLaunch": 0,
+    "profileOrHeapFlagsChanged": false
+  },
+  "environment": {
+    "node": "v26.12.1",
+    "platform": "linux",
+    "arch": "x64",
+    "pnpm": "11.28.10",
+    "typescript": "7.0.2",
+    "compilerCliSha256": "2219f428a7e55aaf1f7ad85b9b0f0cf5078aeb76ccc9a7c6036c92d48f492ffd",
+    "compilerArguments": [
+      "/workspace/scratch/0817e245300e/orchestrator-fms/node_modules/typescript/bin/tsc",
+      "-p",
+      "tsconfig.growth.json",
+      "--singleThreaded",
+      "--extendedDiagnostics",
+      "--pretty",
+      "false"
+    ],
+    "compilerConfigSha256": "e6c6ba8166e9be46a41b51e89adb6ac9865e16b897d8b35b9f1ee92b5c120ecb",
+    "memoryAvailableKiBBefore": 8929648,
+    "globalOomKillBefore": 259,
+    "globalOomKillAfter": 259,
+    "rssScope": "not-collected; compiler diagnostics are not process RSS",
+    "cacheScope": "fresh own emitted output/build info; native tool/store caches are not claimed cold",
+    "inheritedCompilerOptions": {
+      "allowJs": false,
+      "allowImportingTsExtensions": true,
+      "allowUnreachableCode": false,
+      "allowUnusedLabels": false,
+      "checkJs": false,
+      "composite": false,
+      "declaration": true,
+      "declarationMap": true,
+      "exactOptionalPropertyTypes": true,
+      "forceConsistentCasingInFileNames": true,
+      "jsx": "preserve",
+      "lib": [
+        "es2024",
+        "esnext.temporal",
+        "dom"
+      ],
+      "module": "nodenext",
+      "moduleResolution": "nodenext",
+      "moduleDetection": "force",
+      "noEmit": true,
+      "noFallthroughCasesInSwitch": true,
+      "noImplicitReturns": true,
+      "noUncheckedIndexedAccess": true,
+      "noImplicitOverride": true,
+      "noUncheckedSideEffectImports": true,
+      "outDir": "./dist",
+      "rewriteRelativeImportExtensions": true,
+      "rootDir": ".",
+      "strict": true,
+      "target": "es2024",
+      "tsBuildInfoFile": "./.cache/tsconfig.tsbuildinfo",
+      "types": [
+        "node"
+      ],
+      "useUnknownInCatchVariables": true,
+      "verbatimModuleSyntax": true,
+      "isolatedModules": true,
+      "preserveConstEnums": true
+    },
+    "generatedCaseConfig": {
+      "archiveMember": "series/orchestrator-f7-1000-Yj7FVF/subject/tsconfig.growth.json",
+      "sha256": "e6c6ba8166e9be46a41b51e89adb6ac9865e16b897d8b35b9f1ee92b5c120ecb",
+      "bytes": 335,
+      "contents": {
+        "extends": "./tsconfig.json",
+        "compilerOptions": {
+          "noEmit": false,
+          "noEmitOnError": true,
+          "rootDir": ".",
+          "outDir": "out",
+          "declaration": true,
+          "incremental": true,
+          "tsBuildInfoFile": "build-info/current.tsbuildinfo"
+        },
+        "include": [
+          "src/**/*.ts",
+          "tests/features/manifest/**/*.ts"
+        ]
+      },
+      "scope": "Exact configuration passed to -p; it extends the recorded inherited options and enables emitted incremental output with these explicit overrides."
+    }
+  },
+  "sourceTools": {
+    "installed": [
+      {
+        "name": "@agent-teams/engineering-foundation",
+        "version": "4.2.2",
+        "observedPackageTree": {
+          "sha256": "a4c85e1e7d70e3e6b45e665d5a68c76ad70c5e560bc49833c1aae1aeaa427b7e",
+          "files": 2994,
+          "bytes": 5760808
+        }
+      },
+      {
+        "name": "@agent-teams/feature-module-standard",
+        "version": "0.4.11",
+        "observedPackageTree": {
+          "sha256": "f147750230b905e5b02147446f22810a2dcb6f1e0617e9ea2856574267f8ffc8",
+          "files": 86,
+          "bytes": 263593
+        }
+      }
+    ],
+    "fmsFoundationIdentityEqual": true,
+    "embeddedParserVersion": "7.0.2",
+    "fmsPublicArtifact": {
+      "version": "0.4.11",
+      "sha256": "8bdf27e72b1e54829b8aebda8e775972461fb5f89fc72c12b751712706e6cf10",
+      "integrity": "sha512-EjLXP7vnJrgxuWN4lKLSrazZW1CmSrHnyxovfAR6lCzNO6a0wY+VuAwtkUHIftWza0Cjj7ZvYYsejZH8/GwFOg==",
+      "provenanceSource": "839ac1be3839717a6068de5cdda58fdad91ca0a9",
+      "provenanceRun": "https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48425884095/attempts/1",
+      "all84PublishedMemberHashesMatchOriginalRuntimeReport": true,
+      "additionalObservedFiles": [
+        {
+          "path": "node_modules/.bin/agent-teams-foundation",
+          "sha256": "b4ef29bd29348fb87f2eacdb5b19c808f65c21c050cb212edcbb1500c532e828",
+          "bytes": 4952
+        },
+        {
+          "path": "node_modules/.bin/agent-teams-node-test",
+          "sha256": "284b37db7c4de4074a676abdfe7b0cdf16f430cd9e32307c72c41b7fc829c693",
+          "bytes": 5022
+        }
+      ],
+      "additionalFilesScope": "Two pnpm-generated peer executable shims are observed separately from the 84 public archive members."
+    }
+  },
+  "installedFixture": {
+    "manifestArtifactSha256": "7ad389e21957a418a36c0a15efd613b552699bb193e60abb6eabff5aa7fb91fb",
+    "frozenLockSha256": "16889d363eaed6143c1114671abcf92a08a07e705fb2d92412d32723b00d428e",
+    "coreAssemblyIdentityEqual": true,
+    "artifactReceiptSha256": "a4e374169648a6e2e7c58ce9b23ef75a6f6ab1af4a0408d51396eacc0e3bcfd0",
+    "selectedMembersReceiptSha256": "f9b892056ab6dce2e50e4d9da54e82580c6a646279391c98685a963f0945c3df",
+    "memberVerificationScope": "Archive-derived manifest and public root runtime/declaration bytes; full installed trees below are observations, not independent archive-closure verification.",
+    "selectedPackages": [
+      {
+        "package": "@get-modular/core",
+        "version": "0.8.0",
+        "sha256": "39a20572753b73713b9af8dc52946ed14cef3554e69b489e86956b90578bf419",
+        "integrity": "sha512-c2zLxvmvSAZPtHXbURkT4LNydqVY2YGRbcoF58hc2tvNe/JzH/6cVZbpO3XEQZXJ2z4W3eBPK9vpN8U9wmXMMQ=="
+      },
+      {
+        "package": "@get-modular/assembly",
+        "version": "0.8.0",
+        "sha256": "3720cacffc00385e5dbcba86423e643351dc3b971839279a77b0ace2a911a479",
+        "integrity": "sha512-UJjGxv+sXY6BzKXm+ffGAFC9gBK1CehDKQwz24LeLthUdhKT6WkZCjRPj8/Gr8XbFVx83pxdhxNtAXAdN/G5DQ=="
+      },
+      {
+        "package": "@get-modular/resources",
+        "version": "0.2.2",
+        "sha256": "1851b36614f4a7f7ff896dba25754e6b5b053db725bb58f6f68c1173c6041707",
+        "integrity": "sha512-gqBT2h3hz33hpKxuP21kqoP+JgMpAp735nWFqnNgCkkCxwtTE3rZdGzS2a5Oxlj0loo9t3R+2J0cODQ4ZX7D7w=="
+      },
+      {
+        "package": "@get-modular/observation",
+        "version": "0.2.1",
+        "sha256": "b3da996eef13034b3f814f17da078749091d6baf5a87bc8756aa9e7333306837",
+        "integrity": "sha512-84zVj+ZMLHZZIw6a3CJhgKlDKZygcBxwVTlmXk8NT9OyOPP3HRqNMva0S3rmVhTH6sCA8wV6+AoxX10RFXVVRw=="
+      },
+      {
+        "package": "@get-modular/conformance",
+        "version": "0.5.2",
+        "sha256": "5203f6b71083e536fb24fea53fd09289b7a5243800599146d712fbfe30c5e608",
+        "integrity": "sha512-phBRU1FLri+nd/mkrity16d20el7doKA9oO8aomcGQcJnhdVkygcBOdNdlPB1BFLkAphONJSu2tCuzZkXsKN4Q=="
+      },
+      {
+        "package": "@get-modular/effect",
+        "version": "0.1.1",
+        "sha256": "42b6950b41230686335f1ae072a2d3326a03c4e10235460415d794984c05e29e",
+        "integrity": "sha512-4aXowsB0rhJXS3xnDzbdUdvC7gnKK0vuK1/ItVmaDkI3N/9ybZnSDbJpTDjixd0a7tnuACCKSBNHaw8zNtRxjQ=="
+      },
+      {
+        "package": "effect",
+        "version": "4.1.4",
+        "sha256": "e140e6a59cd40cc34d761ca72c66d9df32af1bd7c9988286fab93ee2c46ddd44",
+        "integrity": "sha512-Tgrv/9FN+TZYyOn8XSli+fVqAfwDrDAkiX5Uu9vztINb675VTQdhD0gWI5Kzvhlh9QqzjZvw72iugqw5pwoghQ=="
+      }
+    ]
+  },
+  "nativeResult": {
+    "status": "passed",
+    "reportStatus": "passed",
+    "completeStages": true,
+    "expectedStages": [
+      "nested-source",
+      "cold",
+      "runtime-baseline",
+      "unchanged-incremental",
+      "leaf-edit",
+      "runtime-leaf",
+      "baseline-rewarm",
+      "shared-contract-edit",
+      "runtime-shared-contract"
+    ],
+    "observedStages": [
+      {
+        "stage": "nested-source",
+        "kind": "source",
+        "capMs": 60000,
+        "wallMs": 21423.290581999998
+      },
+      {
+        "stage": "cold",
+        "kind": "compiler",
+        "capMs": 180000,
+        "wallMs": 37077.814115
+      },
+      {
+        "stage": "runtime-baseline",
+        "kind": "runtime",
+        "capMs": 120000,
+        "wallMs": 13675.271735999995
+      },
+      {
+        "stage": "unchanged-incremental",
+        "kind": "compiler",
+        "capMs": 180000,
+        "wallMs": 2027.2819900000031
+      },
+      {
+        "stage": "leaf-edit",
+        "kind": "compiler",
+        "capMs": 180000,
+        "wallMs": 2397.39091799999
+      },
+      {
+        "stage": "runtime-leaf",
+        "kind": "runtime",
+        "capMs": 120000,
+        "wallMs": 2191.2839429999876
+      },
+      {
+        "stage": "baseline-rewarm",
+        "kind": "compiler",
+        "capMs": 180000,
+        "wallMs": 2040.7495110000018
+      },
+      {
+        "stage": "shared-contract-edit",
+        "kind": "compiler",
+        "capMs": 180000,
+        "wallMs": 40516.833610000016
+      },
+      {
+        "stage": "runtime-shared-contract",
+        "kind": "runtime",
+        "capMs": 120000,
+        "wallMs": 2324.961677000014
+      }
+    ],
+    "capsMs": {
+      "compiler": 180000,
+      "runtime": 120000,
+      "source": 60000,
+      "whole": 600000
+    },
+    "wholeRowMs": 148034.492805,
+    "workerExitCode": 0,
+    "workerSignal": null,
+    "guardExit": {
+      "code": null,
+      "signal": "SIGKILL"
+    },
+    "custodyQualified": true,
+    "termination": {
+      "method": "live-guard-self-process-group",
+      "guardPid": 59,
+      "reason": "worker completed"
+    },
+    "resultSha256": "9ecda5d0aac4ce84212bb850ab9ef2498506d4575e84c95590b7ca92829c3aff"
+  },
+  "workload": {
+    "initialSource": {
+      "sha256": "8fe297ecd1976b3c84c9b8ee7ce33bac0cc4b07727e8e43473699a5138a2f4ef",
+      "files": 7013,
+      "bytes": 2895157
+    },
+    "generatedTests": {
+      "sha256": "3ec8b62f5460b52794987f88e4488f388a74506b88dd8ff777c24675d59a4f67",
+      "files": 1006,
+      "bytes": 1436234
+    },
+    "finalOutput": {
+      "sha256": "93e75ed933675a2948ed753d10360be50a55ec823f6571fc3f2b2781699f6f5b",
+      "files": 24057,
+      "bytes": 16450858
+    },
+    "sourceEnforcement": {
+      "status": "passed",
+      "size": 1000,
+      "wallMs": 20274.736458,
+      "stageTimings": {
+        "fmsWallMs": 10975.911738,
+        "graphWallMs": 9283.699830000001
+      }
+    },
+    "runtimeGraph": {
+      "groups": 1002,
+      "entries": 1000,
+      "bindings": 1997,
+      "providerOccurrences": 1997,
+      "graphPathNodes": 1001,
+      "declarationCount": 1001,
+      "reachableDeclarations": 1001
+    }
+  },
+  "executedControls": {
+    "coldAndUnchangedSourceByteEqual": true,
+    "coldAndUnchangedOutputByteEqual": true,
+    "baselineRewarmOutputByteEqual": true,
+    "leafPatchCount": 1,
+    "sharedContractPatchCount": 6,
+    "restoredSource": true,
+    "finalEmittedVariant": "shared-contract",
+    "runtimeSeeds": {
+      "baseline": [
+        {
+          "seed": 17,
+          "root": 869439,
+          "valueCount": 1000
+        },
+        {
+          "seed": 23,
+          "root": 632838,
+          "valueCount": 1000
+        }
+      ],
+      "leaf": [
+        {
+          "seed": 17,
+          "root": 869440,
+          "valueCount": 1000
+        },
+        {
+          "seed": 23,
+          "root": 632839,
+          "valueCount": 1000
+        }
+      ],
+      "sharedContract": [
+        {
+          "seed": 17,
+          "root": 869439,
+          "valueCount": 1000
+        },
+        {
+          "seed": 23,
+          "root": 632838,
+          "valueCount": 1000
+        }
+      ]
+    },
+    "baselineSmoke": {
+      "attempts": 2001,
+      "outcomes": {
+        "cancelled": 1000,
+        "failed": 1000,
+        "succeeded": 1
+      },
+      "factoryCalls": 1002000,
+      "factoryReads": 1996002,
+      "inputReads": 2001,
+      "allCloseComplete": true,
+      "allCloseSettled": true
+    }
+  },
+  "archive": {
+    "filename": "original-fms-1000-main-2526.zip",
+    "format": "zip",
+    "bytes": 35397713,
+    "sha256": "33827f6e31571b33ad6dc4ecfacb931fe9f1da1602dee82fd5d79841bc1d56e2",
+    "fileCount": 32186,
+    "uncompressedBytes": 159650867,
+    "manifestFilename": "original-archive.manifest.json",
+    "manifestBytes": 8381066,
+    "manifestSha256": "dd8f7d6ffd03ab86058eee7d53a46cdbd6bc09130b893d76630c6b7c041f2cba",
+    "excludedDirectories": [
+      "series/orchestrator-f7-1000-Yj7FVF/subject/node_modules"
+    ],
+    "logicalSymlinkTraversal": "One original subject package dist symlink followed to its original target inside output; link provenance retained in full archive manifest.",
+    "originalMembers": [
+      {
+        "path": "selection.json",
+        "bytes": 527,
+        "sha256": "c86cfd34d4bb021f5573b147809d60bd217ddabe0b6104717b04cc7cb6dc1960"
+      },
+      {
+        "path": "execution.json",
+        "bytes": 1046,
+        "sha256": "a10ed8b2a3d0f64a28104ac58dab86a74b76b72f6a37cc532dd061024efe772b"
+      },
+      {
+        "path": "series/series.json",
+        "bytes": 391,
+        "sha256": "d0eb77d3a57d8cabd735e90ddddb3dab15f291558e523c991045c886d7bdecd6"
+      },
+      {
+        "path": "series/orchestrator-f7-1000-Yj7FVF/result.json",
+        "bytes": 63070840,
+        "sha256": "9ecda5d0aac4ce84212bb850ab9ef2498506d4575e84c95590b7ca92829c3aff"
+      },
+      {
+        "path": "series/orchestrator-f7-1000-Yj7FVF/report.json",
+        "bytes": 60386339,
+        "sha256": "4fc28cad167845a0d17de34c06dcc67f79e729e93894917dcf1fd727f204e919"
+      },
+      {
+        "path": "series/orchestrator-f7-1000-Yj7FVF/supervision.json",
+        "bytes": 1595,
+        "sha256": "b68ac70ebbfb3e0a55099a438ec591b955042cf229203a74aea569ab33920b4b"
+      },
+      {
+        "path": "series/orchestrator-f7-1000-Yj7FVF/worker.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "series/orchestrator-f7-1000-Yj7FVF/worker.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "localEvidenceFiles": [
+    {
+      "filename": "campaign.receipt.json",
+      "bytes": 2916,
+      "sha256": "78fa79deae2de7864afbf44e371b6af64aa2a88971ea85fd8e7eb5daa7a6b0ee"
+    },
+    {
+      "filename": "preflight-source-tools.json",
+      "bytes": 1989,
+      "sha256": "1191af6ddf0c5d5196f717ffb38deca983acc13d4ec128ac3cd36efb8a82c577"
+    },
+    {
+      "filename": "prelaunch-remote-guard.json",
+      "bytes": 600,
+      "sha256": "5c8f01d88cf4f0134a357696af8abec584974858d3b5b1c9b605aecf25b3d350"
+    },
+    {
+      "filename": "pnpm-restore.receipt.json",
+      "bytes": 544,
+      "sha256": "87f0692d00e728640c9bda96be814952c296a2709e65e113cea7d6d29560f0a2"
+    },
+    {
+      "filename": "post-campaign-observation.json",
+      "bytes": 278,
+      "sha256": "bf0c2f99a9c9ee2fd0d4c4f22b0ba15276233d657f47bb37d1c53b8d6d79ade7"
+    }
+  ],
+  "scope": {
+    "claim": "Complete 1000-entry local private nested TEST qualification on actual adopted main, with original budgets and original native custody.",
+    "notClaimed": [
+      "Hosted 1000 job or workflow status",
+      "Product throughput or production capacity/admission",
+      "Eight-entry rejecting source/compiler/wrong-provider controls rerun at 1000",
+      "Standalone worker-death witness rerun at 1000",
+      "Complete third-party archive closure beyond the recorded member-verification scope",
+      "Cause of earlier SIGKILL or individual-process OOM attribution"
+    ],
+    "priorFailedAttempts": "Retained separately; this one subsequent complete attempt does not relabel prior failures."
+  }
+}
