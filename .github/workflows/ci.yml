@@ -49,7 +49,6 @@ jobs:
   check:
     name: ${{ matrix.name }}
     needs: selection
-    if: ${{ always() && !cancelled() }}
     strategy:
       fail-fast: false
       matrix:

@@ -9,8 +9,11 @@ export interface ChangeInput {
   readonly candidate: string;
 }
 type ReadJson = (route: string) => Promise<unknown>;
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
 function record(value: unknown): Record<string, unknown> | undefined {
-  return typeof value === "object" && value !== null && !Array.isArray(value) ? value : undefined;
+  return isRecord(value) ? value : undefined;
 }
 function text(value: unknown): string { return typeof value === "string" ? value : ""; }
 

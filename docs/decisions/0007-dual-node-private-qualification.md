@@ -46,8 +46,8 @@ update coordinator or product Host. The cooperative scope and ownership in
 
 ## Bounded CI selection
 
-The existing Node24 `native-library` result remains required and runs for every
-workflow event. The additional Node26 run uses one small repository-owned
+The existing Node24 `native-library` result remains required and is selected for
+every workflow event. The additional Node26 run uses one small repository-owned
 complete-change classifier, executed from the trusted PR base. The first
 adoption, pushes and explicit qualification select both runtimes.
 
@@ -59,6 +59,10 @@ the original base/head identities and total count again after observation.
 Unavailable or incomplete input and the provider's 3,000-file boundary select
 execution. The always-evaluated final gate requires successful classification
 and every selected runtime; a recorded omission is not executed test evidence.
+An infrastructure failure before classification prevents the dependent native
+jobs from running and fails the final gate. It is neither a permitted omission
+nor a successful native qualification. The native job and its setup dependency
+remain unconditional for the existing repository-admission route.
 
 This follows the existing
 [CI selection rule](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md#ci-selection-and-project-boundaries)
