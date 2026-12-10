@@ -3375,10 +3375,22 @@ remain separate.
   `839ac1be3839717a6068de5cdda58fdad91ca0a9`, with the same reviewed tree
   `e3a20c87e0df3f788d1ab65736eab3c51dd04610` and parent
   `4e3299cd726fe772dce3b1600403127f3867c51c`. Actual resulting-main
-  [CI 48425884148](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48425884148)
-  and [publication 48425884095](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48425884095)
-  remain pending. Finish actual registry verification and exact consumer adoption
-  before claiming the installed 1000-feature result.
+  [CI 48425884148/1](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48425884148/attempts/1)
+  passed all 35 executed jobs; resulting-main CodeQL and performance checks also
+  passed. [Publication 48425884095/1](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48425884095/attempts/1)
+  completed successfully. Its actual release job passed 18 executed steps; the
+  conditional release-PR binding step and new-PR attestation job were unselected,
+  not additional attestation successes. Public FMS 0.4.11 has 84 members,
+  60,183 archive bytes and SHA-256
+  `8bdf27e72b1e54829b8aebda8e775972461fb5f89fc72c12b751712706e6cf10`.
+  The public bytes match the original ordered candidate exactly. Official npm
+  11.21.3 signature/attestation verification and Sigstore verification confirmed
+  both registry signatures, both attestations, transparency, the explicit
+  GitHub OIDC workflow signer and the signed source/run binding to `839ac1be`
+  and that release attempt. The optional Foundation peer, runtime dependencies,
+  exports and engines remain unchanged from 0.4.10 and admit the retained
+  Foundation 4.2.2 consumer. Orchestrator #173 adopts that exact public package
+  as recorded below; installed 1000-feature qualification remains separate.
 - **Orchestrator #170:** merged as `e53033ba354cb7d312a15e2d409695b46f641e01`;
   resulting-main Architecture and Documentation passed, and Documentation
   Protocol passed on the exact merged main. Its actual separate
@@ -3398,8 +3410,67 @@ remain separate.
   7.0.2, the same 8,019 inputs and four root configurations, ended with `SIGKILL`
   after 29,551 ms and no compiler output. A concurrent increment of the global
   OOM-kill counter does not identify the victim or explain the older failure.
-  Runtime remained unexecuted. The actual published successor must pass the existing hosted
-  source/compiler/runtime workflow with all original limits unchanged.
+  Runtime remained unexecuted. The actual published successor must pass the full
+  owning source/compiler/runtime contract with all original limits unchanged.
+- **Orchestrator #173:** the independently generated six-file adoption
+  (+10/-10) exactly matches head `54c5349b8086199a3e787990f8049a272983bdc5`
+  on base `bf8b5f672dbf5723d411753d03d587039a962201`. Its reviewed tree is
+  `de3c5270566cf13603ceedce363cd45d5e80c357`; Foundation 4.2.2, other pins,
+  catalog settings, workflows and all qualification limits remain unchanged.
+  Exact pnpm 11.28.10 generated the lock through ordinary `install --lockfile-only`;
+  the actual strict frozen install passed in 50.103 seconds without changing
+  that lock. All 84 installed regular package files match the signed public
+  archive byte-for-byte. Root and the independent custody reviewer found no
+  actionable issue in the complete patch or package/provenance/peer binding.
+  This is engineering review, not a separate GitHub `APPROVED` submission.
+  [Architecture 48433881407/1](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/48433881407/attempts/1)
+  passed all five selected jobs: full Node 26/24 checks with real PostgreSQL
+  preparation, Windows/macOS Host Control and actual nested growth 8/100/500.
+  Documentation, Docs Protocol, all nine OD-035 engine/platform jobs,
+  dependency review and current source identity also passed.
+  Original common artifact `16348763075`, 23,185,253 bytes, SHA-256
+  `032a1d2542ea54d62370749ef5e5c7c31997b6e3ba767a341da0afeb891f2304`,
+  has 20,000 members with valid CRC. Its clean test merge
+  `055dd24dfd1413c2b68696b2968d03c8d884b9b0` binds the exact base/head pair and
+  the reviewed tree. Independent original-artifact review verified all three
+  complete source/compiler/runtime rows, input/result/stream hashes, seven
+  rejected source controls, three rejected compiler controls, wrong-provider
+  rejection, mutation/restoration, output/build-info equality and qualified
+  native custody and worker exit code 0. Whole-row times were
+  7,346.714 / 11,079.590 / 37,445.054 ms under the unchanged 60/180/120/600-second
+  limits. Cold compiler output/build info is distinct from tool/store caches.
+  The artifact expressly records that 1000 did not execute.
+  Local `check:changed` selected the correct six paths and `fast-full`, but its
+  actual Foundation child was killed with exit 137; Docs was not reached and
+  local full was not run. The cause is unproved. The actual hosted full checks
+  above passed; the local failed attempt is retained without relabeling it.
+  The authorized ordinary expected-SHA squash merged #173 as
+  `2526abd0080782a2ff9627cfbf0624ee7396af76`, preserving the exact reviewed tree
+  with parent `bf8b5f6`. Resulting-main [Architecture 48436243538](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/48436243538),
+  [Documentation 48436243367](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/48436243367)
+  and [Docs Protocol 48436244189](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/48436244189)
+  all passed on their first attempts: 10 executed jobs and 130 selected steps
+  succeeded. The two PR-only documentation-impact steps and two failure-only
+  Docs Protocol guards were unselected on this successful push route, not
+  additional successes. Original resulting-main common artifact `16350450889`,
+  23,185,306 bytes, SHA-256
+  `297b8a8212ee7fd3962f86718817cbf847c309b726c708cd76b13455ffce1f79`,
+  independently passed the same complete 8/100/500 contract with a clean
+  `2526abd0` checkout, exact input/result bindings and qualified custody.
+  Whole-row times were 8,039.869 / 11,751.843 / 40,825.806 ms. F7 common
+  acceptance requires 8/100/500 and keeps 1000 separate; the merge and these
+  resulting-main results do not claim that distinct growth row.
+  The next practical route is the existing Architecture `workflow_dispatch`
+  on actual resulting `main`, input `nested_growth_target=1000`. Its complete installed
+  source/compiler/runtime result and original custody artifact must satisfy
+  the same limits. The documented complete local series command,
+  `pnpm qualification:nested-growth:series /fresh/absolute/output 1000`, is also
+  an owning route on an adequately provisioned executor. It must bind the clean
+  actual-main source and all the same stages/custody; it does not create a hosted
+  run or status. This executor has not established improved resources after the
+  two recorded compiler `SIGKILL` failures, so a blind local repetition is not
+  a qualified substitute. This is unfinished original scale acceptance, not H1/H2,
+  production capacity or isolation evidence.
 - **Orchestrator #160:** merged as
   `bf8b5f672dbf5723d411753d03d587039a962201` after independent review and exact
   [native qualification](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/48325949801).
@@ -3608,16 +3679,20 @@ release path and #523 completed source merge after all 35 exact-head CI jobs.
 Generated EF #524 merged after its qualification, but publication failed as
 recorded above. The #532 repair subsequently passed source and resulting-main
 qualification; generated #533 merged after its own complete matrix, CodeQL and
-exact release attestation. Actual publication and resulting-main checks remain
-separate. Runtime #239 and #291 passed exact-head and resulting-main
-qualification; #292 and #293 passed exact-head and resulting-main qualification.
+exact release attestation. Its actual publication, public FMS archive/signature/
+provenance verification and all 35 resulting-main CI jobs are complete.
+Orchestrator #173's exact public-package adoption, frozen install, ordinary
+source checks and original common 8/100/500 qualification are complete; it is
+merged with the same reviewed tree. All 10 resulting-main jobs and the new
+original common artifact passed on that exact source.
+Runtime #239 and #291 passed exact-head and resulting-main qualification;
+#292 and #293 passed exact-head and resulting-main qualification.
 Node-or-bun 0.3.0 publication, seven-call Keeper adoption,
 exported development support and the exact native/PostgreSQL TEST join completed.
 
-**Remaining end-to-end work includes implementation and qualification:** finish
-EF #533's actual publication/resulting-main verification and verify the corrected FMS
-package, adopt its exact public bytes and complete actual installed 1000-feature
-source/compiler/runtime qualification. Runtime #293's three-case native/PostgreSQL
+**Remaining end-to-end work includes implementation and qualification:** complete
+the separate actual installed 1000-feature source/compiler/runtime qualification.
+Runtime #293's three-case native/PostgreSQL
 increment and resulting-main verification are complete.
 Production-native profile/admission and
 the real J management integration
