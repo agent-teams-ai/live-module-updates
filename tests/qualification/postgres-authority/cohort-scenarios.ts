@@ -10,6 +10,7 @@ import { record, type CohortResult } from "./protocol.ts";
 import { eventually, launch, originalIntent, processState, state, useful,
   type Campaign, type CohortBridgeProbe, type HostClient } from "./scenario-support.ts";
 import type { EvidenceRow } from "./scenarios.ts";
+import { holdObserverBeforeCrash, inspectObserverSoleHold, observeAfterRealReconstruction } from "./observation-recovery.ts";
 
 type NativeEntry = ReturnType<CohortOwner["inspect"]>[number];
 type Setup = Awaited<ReturnType<typeof installed.seed>>["setup"];
@@ -138,6 +139,7 @@ async function hostCrashRecovery(campaign: Campaign, input: InstalledCaseInputs)
   const sibling = await launch(campaign, "cohort-crash-sibling"); await sibling.ready();
   await installed.signed(owner, "A", input, "plain"); const held = await heldA(owner);
   const originalA = liveEntry(campaign, setup.domain, "A"); await actualLive(originalA);
+  const observedA = await holdObserverBeforeCrash(owner);
   const before = await state(campaign.connection, setup.domain);
   const rejectedInstall = await installed.request(owner, "install/rejected-B",
     { action: "install", installation: installed.selection(input.artifacts.revisionMismatch, "X") });
@@ -153,6 +155,8 @@ async function hostCrashRecovery(campaign: Campaign, input: InstalledCaseInputs)
   const composedA = originalA.ready?.composition; const composedB = originals[1]?.ready?.composition;
   assert.ok(composedA && composedB); assert.equal(composedA.artifactDigest, input.artifacts.plain.digest);
   assert.equal(composedB.artifactDigest, input.artifacts.marked.digest); assert.notEqual(composedA.planDigest, composedB.planDigest);
+  await releaseA(owner, held.original, input);
+  const heldObservation = await inspectObserverSoleHold(owner); await actualLive(originalA);
   const canonical = await state(campaign.connection, setup.domain); const history = await originalIntent(campaign.connection, setup.domain, "publish/B");
   assert.ok(history); assert.notEqual(history["receipt"], null); await owner.kill(); await Promise.allSettled([held.original]);
   for (const original of originals) { await actualLive(original); }
@@ -178,6 +182,7 @@ async function hostCrashRecovery(campaign: Campaign, input: InstalledCaseInputs)
   const successor = await boot(campaign, setup);
   assert.deepEqual(successor.initial.head, canonical.head); assert.ok(BigInt(successor.initial.ownerEpoch) > BigInt(canonical.ownerEpoch));
   for (const original of originals) { await actualDisposed(campaign, original); }
+  const freshObservation = await observeAfterRealReconstruction(successor.owner, observedA);
   const recovered = await installed.inventory(successor.owner);
   for (const original of originals) {
     const row = recovered.acquisitions.find(item => item["acquisitionId"] === original.key.acquisitionId); assert.ok(row);
@@ -212,7 +217,7 @@ async function hostCrashRecovery(campaign: Campaign, input: InstalledCaseInputs)
   assert.deepEqual(await removedBoot.owner.call("lookup", { request: started["request"] }), { status: "known", receipt: history["receipt"] });
   assert.ok(domainEntries(campaign, setup.domain).every(entry => !entry.charged && entry.disposition !== null && nativeDispositionComplete(entry.disposition)));
   await removedBoot.owner.finish(); await useful(sibling, "A"); await sibling.finish(); await installed.userBytes(setup);
-  return { killedServingPid: owner.native.pid, retainedOriginals: originals, refusedReplacementIncarnation: replacement.campaignId,
+  return { observedA, heldObservation, freshObservation, killedServingPid: owner.native.pid, retainedOriginals: originals, refusedReplacementIncarnation: replacement.campaignId,
     rejection, installedB, composition: { A: composedA, B: composedB }, disabled, refusedRemove, removed, tombstones,
     survivorCampaign: originalOwner.campaignId, fresh, canonicalHead: canonical.head, originalPublication: history["receipt"],
     exactPriorEpochCleanup: true, userBytesPreserved: true };

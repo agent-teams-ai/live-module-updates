@@ -3,14 +3,14 @@ import { execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
-import { installedDocumentContract, type ArtifactReference } from "../qualification/postgres-authority/artifact-generation.ts";
+import { installedDocumentContract } from "../qualification/postgres-authority/artifact-generation.ts";
 import { startPostgres, sql, type PostgresCluster } from "../qualification/postgres-authority/infrastructure.ts";
-import { installedCaseSupport, runInstalledCases, type InstalledCaseInputs } from "../qualification/postgres-authority/installed-lifecycle-cases.ts";
+import { installedCaseSupport, runInstalledCases, runPluginCases, type InstalledCaseInputs } from "../qualification/postgres-authority/installed-lifecycle-cases.ts";
 import { cohortControls, cohortNames, runCohortCases } from "../qualification/postgres-authority/cohort-scenarios.ts";
 import { runManagementCases } from "../qualification/postgres-authority/management-cases.ts";
 import { runCampaign, type EvidenceRow } from "../qualification/postgres-authority/scenarios.ts";
 import { eventually, processState, type Campaign } from "../qualification/postgres-authority/scenario-support.ts";
-import type { RegistryTools, SignedArtifact } from "./ef-contract.ts";
+import type { RegistryTools } from "./ef-contract.ts";
 import { desktopCases, runDesktopCases } from "./desktop-cases.ts";
 import { prepareDesktopFixture } from "./desktop-package-fixture.ts";
 import { joinDesktop, type DesktopCampaign } from "./desktop-support.ts";
@@ -19,6 +19,7 @@ import { digest, root } from "./pack-operation.ts";
 import { cohortOwnerControls, cohortOwnerNames, runCohortOwnerCases } from "./postgres-cohort-owner-cases.ts";
 import { capacityNames, runCapacityCases } from "./postgres-capacity-cases.ts";
 import { preparePostgresFixture } from "./postgres-package-fixture.ts";
+import { installedArtifactReference as reference, installedPluginInputs } from "./postgres-plugin-inputs.ts";
 
 type NativeRegistry = Awaited<ReturnType<typeof createEfRegistry>>;
 type Fixture = Awaited<ReturnType<typeof preparePostgresFixture>>;
@@ -40,13 +41,6 @@ const installedNames = [
   "installed-close-joins-pending-physical-acquisition",
 ] as const;
 const installedControls = ["installed-drop-required-cold-contribution-rejected", "installed-premature-held-native-asset-release-rejected"] as const;
-
-function reference(artifact: SignedArtifact): ArtifactReference {
-  assert.equal(artifact.transport, "loopback-http");
-  assert.deepEqual(artifact.expected, installedDocumentContract);
-  return { repository: artifact.repository, digest: artifact.digest, transport: "loopback-http", signatureBytes: artifact.signatureBytes,
-    publisherId: artifact.trustedPublisher.id, publisherKeyDigest: artifact.trustedPublisher.keyDigest, expected: artifact.expected };
-}
 
 async function installedInputs(fixture: Fixture, registry: NativeRegistry, tools: RegistryTools, external = false): Promise<InstalledCaseInputs> {
   const prefix = external ? "external-author-" : "installed-";
@@ -165,12 +159,17 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
     const sources: Record<string, string> = { "schema.sql": digest(schema) };
     for (const path of ["tests/qualification/postgres-authority/scenarios.ts", "tests/qualification/postgres-authority/renewal-scenarios.ts",
       "tests/qualification/postgres-authority/scenario-support.ts", "tests/qualification/postgres-authority/installed-lifecycle-cases.ts",
+      "tests/qualification/postgres-authority/installed-plugin-assertions.ts",
       "tests/qualification/postgres-authority/cohort-scenarios.ts", "tests/qualification/postgres-authority/cohort-owner.ts",
       "tests/qualification/postgres-authority/cohort-owner-check.ts", "tests/qualification/postgres-authority/cohort-owner-probe.ts",
       "tests/qualification/postgres-authority/cohort-proxy.ts", "tests/qualification/postgres-authority/cohort-wire.ts",
       "tests/qualification/postgres-authority/cohort-child.ts", "tests/qualification/postgres-authority/cohort-generation.ts",
       "tests/qualification/composed-document/src/features/document-runtime/application/use-cases/consume-document-stream.ts",
       "tests/qualification/composed-document/src/features/document-runtime/application/ports/document-stream/contract.ts",
+      "tests/qualification/composed-document/hosts/observation/policy.ts", "tests/qualification/composed-document/hosts/decoration/policy.ts",
+      "tests/qualification/plugin-contract/plugin-contract.ts", "tests/qualification/plugin-contract/plugin-points.ts",
+      "tests/qualification/plugin-contract/plugin-planning.ts", "tests/qualification/plugin-contract/plugin-author.ts",
+      "tests/qualification/postgres-authority/observation-bridge.ts", "tests/module/postgres-plugin-inputs.ts",
       "tests/module/postgres-cohort-owner-cases.ts",
       "tests/qualification/postgres-authority/installed-owner.ts", "tests/qualification/postgres-authority/installed-contract.ts",
       "tests/qualification/postgres-authority/management.ts", "tests/qualification/postgres-authority/management-cases.ts",
@@ -218,6 +217,15 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
     assert.deepEqual(installedRows.filter(row => row.outcome === "passed").map(row => row.name).toSorted(), installedNames.toSorted());
     assert.deepEqual(installedRows.filter(row => row.outcome === "rejected").map(row => row.name).toSorted(), installedControls.toSorted());
     rows = [...ordinaryRows, ...installedRows];
+    const beforePlugins = rows;
+    const pluginInput = await installedPluginInputs(fixture, registry, input);
+    const pluginRows = await runPluginCases(campaign, pluginInput, async progress => {
+      context.diagnostic(progress.at(-1)?.name ?? "installed four-mode lifecycle campaign");
+      await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows: [...beforePlugins, ...progress] }, null, 2) + "\n");
+    });
+    assert.deepEqual(pluginRows.map(row => row.name), ["installed-four-mode-exact-lock-whole-journey", "installed-four-mode-output-validator-no-fallback"]);
+    assert.ok(pluginRows.every(row => row.outcome === "passed"));
+    rows = [...beforePlugins, ...pluginRows];
     const beforeExternal = rows;
     const externalInput = await installedInputs(fixture, registry, tools, true);
     const authorStarted = performance.now();
@@ -259,7 +267,7 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
     rows = [...rows, ...ownerRows];
     await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows }, null, 2) + "\n");
     assert.equal(new Set(rows.map(row => row.name)).size, rows.length, "native evidence rows must name distinct executed cases");
-    assert.equal(rows.filter(row => row.outcome === "passed").length, 39 + cohortNames.length + cohortOwnerNames.length);
+    assert.equal(rows.filter(row => row.outcome === "passed").length, 41 + cohortNames.length + cohortOwnerNames.length);
     assert.equal(rows.filter(row => row.outcome === "rejected").length, 8 + cohortControls.length + cohortOwnerControls.length);
     assert.equal(campaign.orphanClients.size, 0, "a deliberately orphaned native SQL client is still unsettled");
     await writeFile(join(fixture.destination, "postgres-server.log"), await cluster.log());

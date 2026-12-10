@@ -17,6 +17,12 @@ importers:
       '@agent-teams/feature-module-standard':
         specifier: 0.4.4
         version: 0.4.4(@agent-teams/engineering-foundation@4.0.3(@types/node@24.19.1))
+      '@ef-qualification/candidate-admission':
+        specifier: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-candidate-admission-0.0.0.tgz
+        version: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-candidate-admission-0.0.0.tgz(@ef-qualification/document-review-contract@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-document-review-contract-0.0.0.tgz)(@extension-foundation/core@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz)
+      '@ef-qualification/document-review-contract':
+        specifier: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-document-review-contract-0.0.0.tgz
+        version: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-document-review-contract-0.0.0.tgz
       '@extension-foundation/core':
         specifier: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz
         version: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz
@@ -35,6 +41,9 @@ importers:
       '@get-modular/resources':
         specifier: 0.2.2
         version: 0.2.2
+      '@private/c6a-resolver-spike':
+        specifier: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/private-c6a-resolver-spike-0.0.0.tgz
+        version: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/private-c6a-resolver-spike-0.0.0.tgz
       '@types/node':
         specifier: 24.19.1
         version: 24.19.1
@@ -83,6 +92,17 @@ packages:
   '@agent-teams/repository-mutation@0.5.2':
     resolution: {integrity: sha512-eK/HsE/1qt+TXzrrbggXykZJXloFZfZD0ZlwdGbm2Jc9O6lAlhu7+w9BdSeryX/vCyMYWeRLv38S/7V717RPMg==}
     engines: {node: ^24.18.0 || ^26.0.0, pnpm: '>=11.17.0 <12'}
+
+  '@ef-qualification/candidate-admission@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-candidate-admission-0.0.0.tgz':
+    resolution: {integrity: sha512-nZhTZ8nkUGf61tN4rCaCwgwPG7+knCPhWeuk3k4IijYhL0sk3Q6R8LzBs3Im7kyrZUFYbvcvEmJXRAth21f2mA==, tarball: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-candidate-admission-0.0.0.tgz}
+    version: 0.0.0
+    peerDependencies:
+      '@ef-qualification/document-review-contract': 0.0.0
+      '@extension-foundation/core': 0.0.0
+
+  '@ef-qualification/document-review-contract@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-document-review-contract-0.0.0.tgz':
+    resolution: {integrity: sha512-rir2rgXWUauOc6oQk4/QEhBH7qfPAwF01bgC/1UvJSeOa/VnvXaQ+MIkG2rr6wxI4CMUDmhZfJRavPr7S4c/ww==, tarball: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-document-review-contract-0.0.0.tgz}
+    version: 0.0.0
 
   '@electron-internal/extract-zip@1.0.10':
     resolution: {integrity: sha512-3ZpfrVbqRKZ1/K0BjUfziapy3aZQzDeJX70SbsO8tc+gGlzJYnFAgZGE8LtxMV19RsoF8+Uwvd04FtIiMD4KyA==}
@@ -794,6 +814,10 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@private/c6a-resolver-spike@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/private-c6a-resolver-spike-0.0.0.tgz':
+    resolution: {integrity: sha512-d0g95E+VxuzLHUH5SfcmL78xC2mPllVG7TqwLOpkmK8OleRr7x55T9lFcJo5C8ApDzWxBvQvGeAvb7yf+0A89A==, tarball: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/private-c6a-resolver-spike-0.0.0.tgz}
+    version: 0.0.0
+
   '@rushstack/node-core-library@5.23.3':
     resolution: {integrity: sha512-f6uuza7Um65bwsIJgf0MRs7IPA5IG+A+zs1AYGQvpZmLjtTGdfHowhQw4kwF0pPhJCrU4UHNhK8Qa6tLygYZCA==}
     peerDependencies:
@@ -1454,6 +1478,13 @@ snapshots:
 
   '@agent-teams/repository-mutation@0.5.2': {}
 
+  '@ef-qualification/candidate-admission@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-candidate-admission-0.0.0.tgz(@ef-qualification/document-review-contract@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-document-review-contract-0.0.0.tgz)(@extension-foundation/core@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz)':
+    dependencies:
+      '@ef-qualification/document-review-contract': https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-document-review-contract-0.0.0.tgz
+      '@extension-foundation/core': https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz
+
+  '@ef-qualification/document-review-contract@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-document-review-contract-0.0.0.tgz': {}
+
   '@electron-internal/extract-zip@1.0.10': {}
 
   '@electron/get@5.1.0':
@@ -1871,6 +1902,8 @@ snapshots:
 
   '@oxlint/binding-win32-x64-msvc@1.83.0':
     optional: true
+
+  '@private/c6a-resolver-spike@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/private-c6a-resolver-spike-0.0.0.tgz': {}
 
   '@rushstack/node-core-library@5.23.3(@types/node@24.19.1)':
     dependencies:

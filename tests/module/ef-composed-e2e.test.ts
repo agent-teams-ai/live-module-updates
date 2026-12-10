@@ -8,6 +8,7 @@ import { prepareSignedComposedFixture } from "./ef-composed-fixture.ts";
 import { changeSignature, createEfRegistry, nativeReleases, runNative, selectedRegistryTools } from "./ef-registry.ts";
 import { javascriptInventory } from "./operation-fixture.ts";
 import { digest, object } from "./pack-operation.ts";
+import { pluginCases, runPluginCampaign } from "./ef-plugin-campaign.ts";
 
 type Fixture = Awaited<ReturnType<typeof prepareSignedComposedFixture>>;
 const inherited = ["configure-invalid-repair-useful", "configure-immutable-config-equal-plan",
@@ -15,7 +16,7 @@ const inherited = ["configure-invalid-repair-useful", "configure-immutable-confi
   "configure-original-failure-and-manual-repair", "configure-held-original-config",
   "configure-finite-bindings-current-schema", "receiver-grant"] as const;
 const expectedCases = ["signed-initial-useful", "signed-artifact-identity", "signed-signature-refusal", "signed-bytes-refusal",
-  "signed-contract-refusal", "signed-current-evaluation-denial", ...inherited] as const;
+  "signed-contract-refusal", "signed-current-evaluation-denial", ...inherited, ...pluginCases] as const;
 
 async function execute(fixture: Fixture, input: SignedFormatInput, name: string): Promise<Record<string, unknown>> {
   const program = 'import { runSignedFormatCase } from "./out/joined/signed-node/runner.js";\n'
@@ -114,6 +115,7 @@ await test("signed Format joins EF, GM composition, LMU and bounded Configure in
         const report = await execute(fixture, input, "signed-bytes-refusal"); passed(report, "signed-bytes-refusal");
         rows.push({ name: "signed-bytes-refusal", report });
       } finally { await writeFile(blob, original); }
+      rows.push(...await runPluginCampaign(fixture, input, nativeRegistry, execute, passed));
       assert.deepEqual(rows.map(row => row.name).toSorted(), [...expectedCases].toSorted());
       controls.push(...await negativeControls(fixture, input, nativeRegistry));
       for (const archive of fixture.archives) { assert.equal(digest(await readFile(archive.path)), archive.sha256); }

@@ -1,37 +1,22 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
-import { lstat, mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
+import { lstat, mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import type { ArtifactReference } from "./artifact-generation.ts";
 import type { InstallationSelection, ManagementRequest } from "./installed-contract.ts";
+import { assertInvalidPluginOutput, assertPluginDisabled, assertPluginPublished, assertPluginReboot, assertPluginRoots,
+  assertUsefulPlugin, heldPluginObserver, hooks, inventory, liveAsset, plans, pluginBootstrap, queuedPluginObservers,
+  releasedAsset, settlePluginObservers, type InstalledCaseInputs, type Inventory } from "./installed-plugin-assertions.ts";
 import { sql } from "./infrastructure.ts";
-import { nativeDescriptors } from "./process-fixture.ts";
 import { parseState, record, string, type HostConfig, type InstalledHostConfig } from "./protocol.ts";
 import { eventually, launch, number, originalIntent, processState, state, useful, type Campaign, type HostClient } from "./scenario-support.ts";
 import type { EvidenceRow } from "./scenarios.ts";
 
-export interface InstalledCaseInputs {
-  readonly config: Omit<InstalledHostConfig, "document" | "stagingRoot">;
-  readonly artifacts: {
-    readonly plain: ArtifactReference; readonly marked: ArtifactReference;
-    readonly requiredUnknown: ArtifactReference; readonly revisionMismatch: ArtifactReference;
-    readonly grantExpansion: ArtifactReference;
-  };
-  readonly notes: { readonly plain: string; readonly marked: string };
-  readonly consumer: string;
-  readonly authorSource: string;
-}
+export type { InstalledCaseInputs } from "./installed-plugin-assertions.ts";
 interface Document { readonly revision: number; readonly text: string }
 interface Setup { readonly domain: string; readonly installed: InstalledHostConfig; readonly bytes: Buffer }
-interface Inventory {
-  readonly installations: readonly Record<string, unknown>[];
-  readonly acquisitions: readonly Record<string, unknown>[];
-  readonly evaluations: number;
-  readonly loader: unknown;
-}
-interface NativeAsset { readonly path: string; readonly device: string; readonly inode: string; readonly descriptors: readonly number[] }
 type Action = { readonly action: "install"; readonly installation: InstallationSelection }
   | { readonly action: "enable"; readonly sourceId: string } | { readonly action: "disable" }
   | { readonly action: "remove"; readonly sourceIds: readonly string[] };
@@ -42,11 +27,6 @@ const hash = (bytes: string | Buffer): string => createHash("sha256").update(byt
 function records(value: unknown): readonly Record<string, unknown>[] { assert.ok(Array.isArray(value)); return value.map(record); }
 function only(values: readonly Record<string, unknown>[], description: string): Record<string, unknown> {
   assert.equal(values.length, 1, description); const selected = values[0]; assert.ok(selected); return selected;
-}
-async function inventory(owner: HostClient): Promise<Inventory> {
-  const result = record(await owner.call("installed")); const installed = record(result["state"]);
-  return { installations: records(installed["installations"]), acquisitions: records(installed["acquisitions"]),
-    evaluations: number(result["evaluations"]), loader: result["loader"] };
 }
 function acquisition(view: Inventory, purpose: string, generation: string): Record<string, unknown> {
   return only(view.acquisitions.filter(item => item["purpose"] === purpose && item["generation"] === generation), "one exact physical acquisition");
@@ -64,7 +44,7 @@ async function request(owner: HostClient, attemptId: string, action: Action): Pr
 }
 async function management(owner: HostClient, original: ManagementRequest, status: "applied" | "rejected" = "applied") {
   const result = record(await owner.call("manage", { request: original }));
-  assert.equal(result["kind"], "management"); assert.equal(result["status"], status); assert.deepEqual(result["request"], original);
+  assert.equal(result["kind"], "management"); assert.equal(result["status"], status, JSON.stringify(result)); assert.deepEqual(result["request"], original);
   return result;
 }
 async function lookupManagement(owner: HostClient, original: ManagementRequest) {
@@ -117,29 +97,7 @@ async function seed(campaign: Campaign, input: InstalledCaseInputs, domain: stri
   const enabled = await request(owner, "enable/A", { action: "enable", sourceId: "source/A" });
   const receipt = await management(owner, enabled);
   assert.equal(record(await owner.call("invoke", { text: "enable is not bootstrap" }))["status"], "refused");
-  await owner.finish(); return { setup, installed, enabled, enableReceipt: receipt };
-}
-async function liveAsset(owner: HostClient, item: Record<string, unknown>, oracle = "installed.held-asset-retained"): Promise<NativeAsset> {
-  const path = string(item["path"]);
-  const info = await lstat(path, { bigint: true }).catch((cause: unknown) => {
-    if (cause instanceof Error && "code" in cause && cause.code === "ENOENT") { assert.fail(oracle); }
-    throw cause;
-  });
-  if (!info.isFile() || info.isSymbolicLink()) { assert.fail(oracle); }
-  const descriptors = await nativeDescriptors(owner.native.pid, path); if (descriptors.length === 0) { assert.fail(oracle); }
-  return { path, device: String(info.dev), inode: String(info.ino), descriptors };
-}
-async function releasedAsset(owner: HostClient, asset: NativeAsset): Promise<void> {
-  const matches = await Promise.all((await readdir("/proc/" + owner.native.pid + "/fd")).map(async name => {
-    try {
-      const descriptor = await stat("/proc/" + owner.native.pid + "/fd/" + name, { bigint: true });
-      return String(descriptor.dev) === asset.device && String(descriptor.ino) === asset.inode;
-    } catch (cause) {
-      if (cause instanceof Error && "code" in cause && cause.code === "ENOENT") { return false; } throw cause;
-    }
-  }));
-  assert.equal(matches.some(Boolean), false, "disposed acquisition retained its original native descriptor");
-  await assert.rejects(lstat(asset.path), cause => cause instanceof Error && "code" in cause && cause.code === "ENOENT");
+  await owner.finish(); return { setup, installed, enabled, enableReceipt: receipt, cold };
 }
 async function userBytes(setup: Setup, expected = setup.bytes): Promise<void> { assert.deepEqual(await readFile(setup.installed.document), expected); }
 async function startB(owner: HostClient, attempt = "publish/B") {
@@ -151,23 +109,29 @@ async function committed(owner: HostClient, attempt = "publish/B") {
 }
 
 async function fullJourney(campaign: Campaign, input: InstalledCaseInputs, domain = "installed-journey", siblingDomain = "installed-sibling"): Promise<unknown> {
+  const pluginProfile = input.config.pluginCatalog !== undefined;
   const prepared = await seed(campaign, input, domain, false); const { setup } = prepared;
   const { owner } = await boot(campaign, setup); const sibling = await launch(campaign, siblingDomain); await sibling.ready();
+  const booted = await pluginBootstrap(pluginProfile, owner, prepared.cold);
   const parity = await ordinary(input, setup); await signed(owner, "A", input, "plain");
+  await assertUsefulPlugin(owner, booted);
   const first = active(await inventory(owner)); const asset = await liveAsset(owner, first);
+  const observerA = await heldPluginObserver(pluginProfile, owner, "A");
   const held = owner.call("invoke", { text: "retained original document", hold: "held-A" });
   const heldEvent = await owner.event("invoke-held", { name: "held-A" });
+  await assertPluginRoots(pluginProfile, owner, 2);
   const composedA = record(heldEvent["composition"]);
   assert.equal(composedA["artifactDigest"], input.artifacts.plain.digest); assert.ok(string(composedA["planDigest"]));
   // Exercise the refused signed successor while A actually owns admitted work.
   const beforeRefusal = await inventory(owner); const beforeHead = await state(campaign.connection, setup.domain);
   const denied = await request(owner, "install/rejected-B", { action: "install", installation: selection(input.artifacts.revisionMismatch, "X") });
   const rejected = await management(owner, denied, "rejected");
-  assert.equal(rejected["reason"], "installed.cold.unsupported-required-revision");
+  assert.equal(rejected["reason"], pluginProfile ? "c6a.metadata:unsupported-required-revision" : "installed.cold.unsupported-required-revision");
   assert.deepEqual(await lookupManagement(owner, denied), rejected);
   const afterRefusal = await inventory(owner);
   assert.deepEqual(afterRefusal.installations, beforeRefusal.installations);
   assert.equal(afterRefusal.evaluations, beforeRefusal.evaluations);
+  if (pluginProfile) { assert.deepEqual(hooks(afterRefusal), hooks(beforeRefusal), "rejected whole metadata batch must neither solve nor execute authored hooks"); }
   const refusedAsset = acquisition(afterRefusal, "install", "X"); disposed(refusedAsset);
   await assert.rejects(lstat(string(refusedAsset["path"])), cause => cause instanceof Error && "code" in cause && cause.code === "ENOENT");
   const afterHead = await state(campaign.connection, setup.domain);
@@ -175,6 +139,7 @@ async function fullJourney(campaign: Campaign, input: InstalledCaseInputs, domai
   await liveAsset(owner, first); await signed(owner, "A", input, "plain");
   const acceptedB = await install(owner, input.artifacts.marked, "B");
   const ready = await inventory(owner); assert.equal(ready.evaluations, beforeRefusal.evaluations);
+  if (pluginProfile) { assert.equal(hooks(ready).calls, hooks(beforeRefusal).calls + 1, "only cold B planning starts another solver call"); }
   disposed(acquisition(ready, "install", "B")); await liveAsset(owner, first);
   const started = await startB(owner);
   await eventually("signed B is canonical while original A is held", () => state(campaign.connection, setup.domain), value => value.head.generationId === "B");
@@ -185,22 +150,33 @@ async function fullJourney(campaign: Campaign, input: InstalledCaseInputs, domai
   assert.equal(composedB["artifactDigest"], input.artifacts.marked.digest);
   assert.ok(string(composedB["planDigest"])); assert.notEqual(composedA["planDigest"], composedB["planDigest"]);
   const beforeDisable = await inventory(owner); assert.equal(active(beforeDisable)["sourceId"], "source/B");
+  await assertPluginPublished(pluginProfile, owner, ready, beforeDisable);
+  const observerB = await heldPluginObserver(pluginProfile, owner, "B");
   assert.equal(beforeDisable.acquisitions.find(item => item["acquisitionId"] === first["acquisitionId"])?.["disposition"], "retained");
   const edited: Document = { revision: 8, text: "  user edit while A is retained  \nтретья строка" };
   const editedBytes = Buffer.from(JSON.stringify(edited) + "\n"); await writeFile(setup.installed.document, editedBytes);
   const editedParity = await ordinary(input, setup, edited);
   await signed(owner, "B", input, "marked", edited);
+  const queued = await queuedPluginObservers(pluginProfile, owner);
   const disable = await request(owner, "disable", { action: "disable" }); const disabled = await management(owner, disable);
   assert.equal(record(await owner.call("invoke", { text: "fresh work after disable" }))["status"], "refused");
+  const sealed = await assertPluginDisabled(owner, queued);
   const remove = await request(owner, "remove-held", { action: "remove", sourceIds: ["source/A", "source/B"] });
   const refusal = await management(owner, remove, "rejected");
   await owner.call("release", { name: "held-A" });
   assert.deepEqual(await held, { status: "returned", generationId: "A", value: formatted(input, "plain", edited) });
+  if (observerA !== undefined) {
+    await assertPluginRoots(pluginProfile, owner, 1);
+    await liveAsset(owner, first); assert.equal(hooks(await inventory(owner)).observerCompleted.length, 0);
+    await owner.call("release", { name: observerA.name });
+  }
   const completion = await committed(owner); await releasedAsset(owner, asset);
+  await settlePluginObservers(owner, observerB);
   const afterDrain = await inventory(owner); disposed(only(afterDrain.acquisitions.filter(item => item["acquisitionId"] === first["acquisitionId"]), "original A disposition"));
   await useful(sibling, "A"); await owner.finish();
   const disabledBoot = await boot(campaign, setup); assert.equal(disabledBoot.initial.enabled, false);
-  assert.equal((await inventory(disabledBoot.owner)).evaluations, 0);
+  const disabledInventory = await inventory(disabledBoot.owner); assert.equal(disabledInventory.evaluations, 0);
+  await assertPluginReboot(pluginProfile, disabledBoot.owner, disabledInventory, ready);
   assert.deepEqual(await management(disabledBoot.owner, remove, "rejected"), refusal, "refused removal was rewritten after drain");
   const removal = await request(disabledBoot.owner, "remove-after-drain", { action: "remove", sourceIds: ["source/A", "source/B"] });
   const removed = await management(disabledBoot.owner, removal);
@@ -213,14 +189,44 @@ async function fullJourney(campaign: Campaign, input: InstalledCaseInputs, domai
   assert.equal(publication["status"], "known"); assert.deepEqual(publication["receipt"], completion);
   await disabledBoot.owner.finish();
   const removedBoot = await boot(campaign, setup); assert.equal(removedBoot.initial.enabled, false);
-  assert.equal((await inventory(removedBoot.owner)).evaluations, 0);
+  const removedInventory = await inventory(removedBoot.owner); assert.equal(removedInventory.evaluations, 0);
+  await assertPluginReboot(pluginProfile, removedBoot.owner, removedInventory, ready);
   assert.deepEqual(await lookupManagement(removedBoot.owner, removal), removed);
   assert.equal(record(await removedBoot.owner.call("invoke", { text: "removed source" }))["status"], "refused");
   await removedBoot.owner.finish(); await useful(sibling, "A"); await sibling.finish(); await userBytes(setup, editedBytes);
   return { parity: [parity, editedParity], composition: { A: composedA, B: composedB },
+    ...(pluginProfile ? { plugins: { originalA: plans(prepared.cold), admitted: plans(ready), restored: plans(removedInventory),
+      observerA, observerB, beforeDisable: queued, afterDisable: sealed, settled: hooks(afterDrain) } } : {}),
     heldAcquisition: first, nativeAsset: asset, rejectedSuccessor: rejected,
     rejectedAcquisition: refusedAsset, acceptedSuccessor: acceptedB.receipt, publication: completion, refusedRemoval: refusal,
     removal: removed, sourceTombstones: tombstones.installations, userBytesPreserved: true };
+}
+
+async function invalidPluginOutput(campaign: Campaign, input: InstalledCaseInputs): Promise<unknown> {
+  assert.ok(input.config.pluginCatalog !== undefined && input.artifacts.invalidOutput !== undefined);
+  const { setup } = await seed(campaign, input, "installed-plugin-output", false);
+  const { owner } = await boot(campaign, setup); const sibling = await launch(campaign, "installed-plugin-output-sibling"); await sibling.ready();
+  await signed(owner, "A", input, "plain"); const before = await inventory(owner);
+  const installed = await install(owner, input.artifacts.invalidOutput, "B");
+  const cold = await inventory(owner); assert.equal(cold.evaluations, before.evaluations);
+  assert.equal(hooks(cold).calls, hooks(before).calls + 1);
+  await startB(owner); await committed(owner);
+  const current = await state(campaign.connection, setup.domain); assert.equal(current.head.generationId, "B");
+  const outcome = await assertInvalidPluginOutput(owner, cold, await inventory(owner));
+  assert.deepEqual((await state(campaign.connection, setup.domain)).head, current.head, "failed invocation must not choose an implicit A fallback");
+  await useful(sibling, "A"); await owner.finish(); await useful(sibling, "A"); await sibling.finish(); await userBytes(setup);
+  return { installed: installed.receipt, ...outcome, selectedHead: current.head, implicitFallback: false, userBytesPreserved: true };
+}
+
+/** The four-mode candidate traverses the existing direct PG owner and lifecycle, with its exact saved lock. */
+export async function runPluginCases(campaign: Campaign, input: InstalledCaseInputs,
+  report: (rows: readonly EvidenceRow[]) => Promise<void>): Promise<readonly EvidenceRow[]> {
+  const rows: EvidenceRow[] = [];
+  rows.push({ name: "installed-four-mode-exact-lock-whole-journey", outcome: "passed",
+    evidence: await fullJourney(campaign, input, "installed-plugin-journey", "installed-plugin-sibling") }); await report(rows);
+  rows.push({ name: "installed-four-mode-output-validator-no-fallback", outcome: "passed",
+    evidence: await invalidPluginOutput(campaign, input) }); await report(rows);
+  return rows;
 }
 
 async function coldBoundaries(campaign: Campaign, input: InstalledCaseInputs, domain = "installed-cold"): Promise<unknown> {

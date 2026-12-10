@@ -1,6 +1,6 @@
 import { createResourcesPreparation } from "live-module-updates/resources";
 import type { CandidateDescription, CompatibilityPort } from "live-module-updates";
-import { createDocumentEntry, prepareClosure, type DocumentCommand, type DocumentReply } from "@fixture/composed-document";
+import { createDocumentEntry, prepareClosure, type DocumentCommand, type DocumentOperationPorts, type DocumentReply } from "@fixture/composed-document";
 import { plainFormatProvider, markedFormatProvider, type FormatProvider } from "@fixture/portable-document-gm";
 import type { FormatPort } from "@fixture/portable-document";
 import type { Resources } from "@get-modular/resources";
@@ -14,7 +14,7 @@ import { decorateEntry, type DecorationFactory } from "./decorated-entry.js";
 /** Private TEST construction input; no library or browser artifact contract is exported. */
 export interface ArtifactFormatSource {
   readonly identity: string;
-  readonly prepare: (resources: Resources, config: ConfigureValue) => Promise<() => FormatPort>;
+  readonly prepare: (resources: Resources, config: ConfigureValue, generation: string) => Promise<() => FormatPort>;
 }
 export interface ArtifactFormats {
   readonly initial: ArtifactFormatSource;
@@ -54,7 +54,8 @@ function catalog(artifacts: ArtifactInputs, samePlan: boolean): FactoryBinding[]
 }
 
 /** The catalog binds actual imported factories; no prepared-plan cache or second resolver exists. */
-export function createGenerationOwner(environment: NativeEnvironment, artifacts: ArtifactInputs, options: GenerationOptions = {}) {
+export function createGenerationOwner(environment: NativeEnvironment, artifacts: ArtifactInputs,
+  observe: DocumentOperationPorts["observe"], options: GenerationOptions = {}) {
   const { samePlan = false, artifactFormats, decorators } = options;
   function artifactBinding(generationId: string, source: ArtifactFormatSource, input: ConfigureValue): FactoryBinding {
     const config = Object.freeze({ version: input.version, titlePrefix: input.titlePrefix, bodyPrefix: input.bodyPrefix });
@@ -63,7 +64,7 @@ export function createGenerationOwner(environment: NativeEnvironment, artifacts:
         artifacts.authorSource, artifacts.hostSource, "verified-configured-format", source.identity, config]),
       contract: Object.freeze({ id: "reference/document-operation", revision: "1" }), profile: "cooperative-operation-v1" }),
       provider: { implementationId: "fixture/format/configured", create: () => { throw new Error("c.artifact-factory-before-custody"); } },
-      prepare: resources => source.prepare(resources, config) };
+      prepare: resources => source.prepare(resources, config, generationId) };
   }
   const initialConfig = { version: 1, titlePrefix: "Document r", bodyPrefix: "" } as const;
   const bindings = artifactFormats === undefined ? catalog(artifacts, samePlan)
@@ -117,8 +118,10 @@ export function createGenerationOwner(environment: NativeEnvironment, artifacts:
     if (gate !== undefined) { await environment.wait(gate); }
     if (failures.has(generation)) { throw new Error("deliberate failure after actual GM native acquisition"); }
     const entry = createDocumentEntry({ document: built.roots.document, publication: built.roots.publication,
-      summary: built.roots.summary, wait: environment.wait, use: () => { environment.use(generation); }, stream: streams.port(generation) });
-    return { invoke: decorators === undefined ? entry : decorateEntry(entry, decorators(generation)) };
+      summary: built.roots.summary, wait: environment.wait, use: () => { environment.use(generation); }, stream: streams.port(generation), observe });
+    const invoke = decorators === undefined ? entry : decorateEntry(entry, decorators(generation));
+    // Host notification delivery is its own finite operation, outside the protected point's wrappers.
+    return { invoke: (invocation, command) => command.kind === "observe-delivery" ? entry(invocation, command) : invoke(invocation, command) };
   });
   function projection(generation: string, occurrence: string, role: PlanOccurrence["role"],
     composition: Admitted): PlanOccurrence {

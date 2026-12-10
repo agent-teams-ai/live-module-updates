@@ -10,6 +10,7 @@ import { createGenerationOwner, type GenerationOptions } from "./generation-owne
 import { requireFact, type ArtifactInputs, type NativeEnvironment } from "./environment.js";
 import { previewCohort, scopedModule, type BorrowedCensus, type CohortImpact, type ImpactResult, type PlanOccurrence } from "./cohort-preview.js";
 import { createConfigureAuthoring } from "./configure-authoring.js";
+import { createDocumentObservers } from "./observation-host.js";
 
 export interface RuntimeOptions extends GenerationOptions {
   readonly artifacts: ArtifactInputs;
@@ -71,11 +72,32 @@ function composition(failDependent: boolean) {
   return { definition, prepare: () => assemblyFor<RuntimeCapabilities>().prepare(definition) };
 }
 
+function impactBasis(runtime: UpdateRuntime<readonly [DocumentCommand], DocumentReply> | undefined,
+  environment: NativeEnvironment, generations: ReturnType<typeof createGenerationOwner>): string {
+  requireFact(runtime !== undefined, "c.runtime-root-not-published");
+  const snapshot = runtime.inspect();
+  return JSON.stringify({ authority: environment.authority.read(), plans: generations.plans(), closed: snapshot.closed,
+    candidates: snapshot.candidates, retainedPredecessors: snapshot.retainedPredecessors,
+    reservations: snapshot.reservedPredecessors, registered: environment.registered(),
+    generations: snapshot.generations.map(value => ({ generation: value.generationId, installed: value.installed,
+      sealed: value.sealed, retained: value.retained, work: value.pendingWork,
+      nativeAlive: environment.alive(value.generationId), cleanup: [value.cleanup.requested,
+        value.cleanup.original.status, value.cleanup.latest.status, value.cleanup.retryCount] })),
+    attempts: snapshot.attempts.map(value => [value.attemptId, value.candidate.closureId, value.planning.status,
+      value.preparation.status, value.publication.status, value.adoption.status, value.holds]),
+  });
+}
+
 /** An inert Host owns its parent before any construction or acquisition can fail. */
 export function createComposedRuntime(environment: NativeEnvironment, options: RuntimeOptions) {
   const parent = createScope({ name: "composed-document-host" });
   const artifacts = Object.freeze({ ...options.artifacts });
-  const generations = createGenerationOwner(environment, artifacts, options);
+  const limits = options.limits ?? { maxActiveWork: 16, maxAttempts: 32, maxCandidates: 2, maxRetainedPredecessors: 2 };
+  let nativeDocument: DocumentInvocation | undefined;
+  const observers = createDocumentObservers(environment, command => {
+    requireFact(nativeDocument !== undefined, "c.invocation-root-not-published"); return nativeDocument.invoke(command);
+  }, limits.maxActiveWork);
+  const generations = createGenerationOwner(environment, artifacts, observers.deliver, options);
   let document: DocumentInvocation | undefined;
   let runtime: UpdateRuntime<readonly [DocumentCommand], DocumentReply> | undefined;
   let recovery: DocumentRuntimeRecovery | undefined;
@@ -104,37 +126,25 @@ export function createComposedRuntime(environment: NativeEnvironment, options: R
       compatibility: { "reference/document-runtime/compatibility": generations.compatibility },
       preparation: { "reference/document-runtime/preparation": options.receiverCustody === true ? receiverSensitive(generations.preparation) : generations.preparation },
       settings: { "reference/document-runtime/settings": { domainId: environment.authority.read().domainId, initialCandidate: generations.candidate("A"),
-        limits: options.limits ?? { maxActiveWork: 16, maxAttempts: 32, maxCandidates: 2, maxRetainedPredecessors: 2 },
+        limits,
         captureOwner: owner => { requireFact(recovery === undefined, "c.one-runtime-owner"); recovery = owner; } } },
     } });
     if (built.status !== "succeeded") { throw new Error("actual GM runtime construction failed", { cause: built }); }
-    runtime = built.roots.owner; document = built.roots.document;
+    runtime = built.roots.owner; nativeDocument = built.roots.document;
+    document = Object.freeze({ invoke: observers.invoke });
     requireFact(recovery !== undefined && recovery.close === runtime.close, "c.original-runtime-owner-captured");
   }
   let construction: Promise<void> | undefined;
   function closeParent() {
+    observers.close();
     if (options.unsafeParentFirst !== true && recovery !== undefined) { originalClose ??= recovery.close(); }
     const closing = parent.control.close();
     if (options.unsafeParentFirst === true && recovery !== undefined) { originalClose ??= recovery.close(); }
     return closing;
   }
-  function impactBasis(): string {
-    requireFact(runtime !== undefined, "c.runtime-root-not-published");
-    const snapshot = runtime.inspect();
-    return JSON.stringify({ authority: environment.authority.read(), plans: generations.plans(), closed: snapshot.closed,
-      candidates: snapshot.candidates, retainedPredecessors: snapshot.retainedPredecessors,
-      reservations: snapshot.reservedPredecessors, registered: environment.registered(),
-      generations: snapshot.generations.map(value => ({ generation: value.generationId, installed: value.installed,
-        sealed: value.sealed, retained: value.retained, work: value.pendingWork,
-        nativeAlive: environment.alive(value.generationId), cleanup: [value.cleanup.requested,
-          value.cleanup.original.status, value.cleanup.latest.status, value.cleanup.retryCount] })),
-      attempts: snapshot.attempts.map(value => [value.attemptId, value.candidate.closureId, value.planning.status,
-        value.preparation.status, value.publication.status, value.adoption.status, value.holds]),
-    });
-  }
   async function preview(generation: string): Promise<HostImpactResult> {
     requireFact(runtime !== undefined, "c.runtime-root-not-published");
-    const stamp = impactBasis();
+    const stamp = impactBasis(runtime, environment, generations);
     const authority = environment.authority.read();
     const snapshot = runtime.inspect();
     if (snapshot.closed || snapshot.candidates > 0
@@ -162,7 +172,7 @@ export function createComposedRuntime(environment: NativeEnvironment, options: R
     }
     const census: readonly BorrowedCensus[] = [...borrowed].map(([ownerUnit, borrowers]) => ({ ownerUnit, borrowers }));
     const impact = previewCohort({ old, next: [next, ...retained], borrowedCensus: census });
-    if (impactBasis() !== stamp) { return { status: "refused", reason: "stale-preview" }; }
+    if (impactBasis(runtime, environment, generations) !== stamp) { return { status: "refused", reason: "stale-preview" }; }
     if (impact.status === "refused") { return impact; }
     if (impact.domains.length === 0) { return { status: "refused", reason: "no-material-change" }; }
     const currentOwners = snapshot.generations.filter(value => value.retained).map(value => Object.freeze({
@@ -179,7 +189,7 @@ export function createComposedRuntime(environment: NativeEnvironment, options: R
     requireFact(runtime !== undefined, "c.runtime-root-not-published");
     const original = previews.get(impact);
     if (original === undefined) { return { status: "refused", reason: "unknown-preview" } as const; }
-    if (original.stamp !== impactBasis() || original.candidate !== JSON.stringify(generations.candidate(original.generation))) {
+    if (original.stamp !== impactBasis(runtime, environment, generations) || original.candidate !== JSON.stringify(generations.candidate(original.generation))) {
       return { status: "refused", reason: "stale-preview" } as const;
     }
     // Same synchronous turn: no new admission can race between revalidation and LMU reservation.
@@ -196,7 +206,7 @@ export function createComposedRuntime(environment: NativeEnvironment, options: R
     register: generations.registerConfigure, preview, apply: applyPreview,
   });
   return {
-    environment, generations, configure, abortInvocation: abortInvocation.promise, preview, applyPreview,
+    environment, generations, configure, observers, abortInvocation: abortInvocation.promise, preview, applyPreview,
     construct: () => { construction ??= construct(); return construction; },
     get runtime() { requireFact(runtime !== undefined, "c.runtime-root-not-published"); return runtime; },
     get document() { requireFact(document !== undefined, "c.invocation-root-not-published"); return document; },
@@ -209,12 +219,14 @@ export function createComposedRuntime(environment: NativeEnvironment, options: R
       requireFact(started.status !== "refused", "c.update-admission"); attempts.push(started.handle); return started.handle;
     },
     dispose: async () => {
+      observers.close();
       environment.releaseBarriers();
       for (const generation of environment.acquired()) { environment.failCleanup(generation, false); }
       environment.authority.finishPending();
       await construction?.catch(() => {});
       for (const attempt of attempts) { await attempt.reconcile(); await attempt.retryCleanup(); }
       await closeParent(); await recovery?.retryCleanup();
+      await observers.drain();
       const native = await parent.control.close();
       requireFact(native.complete && native.settled && (recovery === undefined || recovery.inspect().ownershipReleased), "c.external-owner-final-cleanup");
       requireFact(environment.foreignIntact(), "c.foreign-survival");

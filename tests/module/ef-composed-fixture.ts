@@ -4,16 +4,19 @@ import { basename, join, resolve } from "node:path";
 import { checkComposedConsumers } from "../../scripts/check-composed-source.ts";
 import { prepareComposedFixture, reference } from "./composed-fixture.ts";
 import { readEfRetainedInputs } from "./ef-package-fixture.ts";
+import { readCandidateInputs } from "./ef-candidate-inputs.ts";
 import { compiler, digest, object, root, run } from "./pack-operation.ts";
 
-const maintained = ["cases.ts", "format-source.ts", "runner.ts"] as const;
+const maintained = ["cases.ts", "format-source.ts", "runner.ts", "plugin-admission.ts", "plugin-cases.ts"] as const;
+const shared = ["plugin-contract.ts", "plugin-points.ts", "plugin-planning.ts", "plugin-author.ts"] as const;
 
 /** Reuses both existing archive installers; the joined consumer imports public roots only. */
 export async function prepareSignedComposedFixture() {
   const fixture = await prepareComposedFixture("signed-composed-document");
   try {
     const retained = await readEfRetainedInputs();
-    const archives = [...fixture.archives, ...retained.archives];
+    const candidate = await readCandidateInputs();
+    const archives = [...fixture.archives, ...retained.archives, ...candidate.archives];
     const { consumer, destination, temporary } = fixture;
     const manifest = object(JSON.parse(await readFile(join(consumer, "package.json"), "utf8")));
     await writeFile(join(consumer, "package.json"), JSON.stringify({ ...manifest,
@@ -34,11 +37,13 @@ export async function prepareSignedComposedFixture() {
     assert.ok(entries.every(entry => !entry.isSymbolicLink()));
     const staged = join(consumer, "signed-node"); await mkdir(staged);
     const sources: { source: string; staged: string; sha256: string; stagedSha256: string }[] = [];
-    for (const filename of maintained) {
-      const source = join(reference, "signed-node", filename);
+    for (const filename of [...maintained, ...shared]) {
+      const source = shared.some(value => value === filename)
+        ? join("tests/qualification/plugin-contract", filename) : join(reference, "signed-node", filename);
       const original = await readFile(join(root, source), "utf8");
       const content = original.replaceAll("../../../module/ef-contract.ts", "./ef-contract.ts")
-        .replaceAll("../../postgres-authority/artifact-loader.ts", "./artifact-loader.ts");
+        .replaceAll("../../postgres-authority/artifact-loader.ts", "./artifact-loader.ts")
+        .replaceAll("../../plugin-contract/", "./");
       const target = join(staged, filename); await writeFile(target, content, { flag: "wx" });
       sources.push({ source, staged: target, sha256: digest(original), stagedSha256: digest(content) });
     }
@@ -58,7 +63,7 @@ export async function prepareSignedComposedFixture() {
       exactOptionalPropertyTypes: true, verbatimModuleSyntax: true, erasableSyntaxOnly: true,
       rewriteRelativeImportExtensions: true, skipLibCheck: false, noEmitOnError: true, declaration: true,
       rootDir: ".", outDir: "out/joined",
-    }, files: ["signed-node/runner.ts"] }));
+    }, files: ["signed-node/runner.ts", "signed-node/plugin-author.ts"] }));
     run(compiler, ["-p", config], consumer);
     const compilerInputs = run(compiler, ["-p", config, "--listFilesOnly"], consumer).trim().split(/\r?\n/u);
     const allowed = new Set([...sources.map(value => value.staged), ...fixture.identities.sources
@@ -71,21 +76,24 @@ export async function prepareSignedComposedFixture() {
     }
     const typedProject = object(JSON.parse(await readFile(join(consumer, "tsconfig.json"), "utf8")));
     await writeFile(join(consumer, "tsconfig.json"), JSON.stringify({ ...typedProject, include: ["hosts/**/*.ts", "signed-node/**/*.ts"] }));
-    const quality = await checkComposedConsumers(consumer, maintained.map(filename => join(staged, filename)), run);
+    const quality = await checkComposedConsumers(consumer, [...maintained, ...shared].map(filename => join(staged, filename)), run);
     const compiledFactory = await readFile(join(consumer, "out/joined/hosts/configured-format.js"), "utf8");
+    const compiledPlugin = await readFile(join(consumer, "out/joined/signed-node/plugin-author.js"), "utf8");
     assert.equal(compiledFactory, await readFile(join(consumer, "out/node/configured-format.js"), "utf8"),
       "ordinary preview and signed bundle use the same actual strict compiler emit");
     const cohortInputs = { archives: archives.map(({ name, version, sha256 }) => ({ name, version, sha256 })),
       recipeSources: sources.map(({ source, sha256, stagedSha256 }) => ({ source, sha256, stagedSha256 })),
-      factorySha256: digest(compiledFactory) };
+      factorySha256: digest(compiledFactory), pluginSha256: digest(compiledPlugin) };
     const packageCohort = "sha256:" + digest(JSON.stringify(cohortInputs));
     const identities = { ...fixture.identities, profile: "private-signed-linux-node-format-join", producerInputs: retained.record,
+      candidateInputs: candidate.record, candidateInputsSha256: digest(candidate.bytes),
       joinedConsumerLockSha256: digest(lock), packageCohort, cohortInputs, joinedCompilerInputs: compilerInputs, joinedQuality: quality,
       joinedSources: sources.map(value => ({ ...value, staged: value.staged.slice(temporary.length + 1) })) };
-    for (const archive of retained.archives) { await cp(archive.path, join(destination, basename(archive.path))); }
+    for (const archive of [...retained.archives, ...candidate.archives]) { await cp(archive.path, join(destination, basename(archive.path))); }
     await writeFile(join(destination, "joined-consumer-lock.json"), lock);
     await writeFile(join(destination, "producer-inputs.json"), retained.bytes);
     await writeFile(join(destination, "joined-identities.json"), JSON.stringify(identities, null, 2) + "\n");
-    return { ...fixture, identities, packageCohort, compiledFactory, archives };
+    await writeFile(join(destination, "candidate-inputs.json"), candidate.bytes);
+    return { ...fixture, identities, packageCohort, compiledFactory, compiledPlugin, archives };
   } catch (cause) { await fixture.dispose(); throw cause; }
 }

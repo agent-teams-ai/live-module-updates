@@ -9,6 +9,7 @@ export type DocumentCommand =
   | { readonly kind: "view" | "export" | "summary" }
   | { readonly kind: "edit"; readonly expected: number; readonly text: string }
   | { readonly kind: "nested-summary" | "held-view"; readonly barrier: string }
+  | { readonly kind: "observe-delivery"; readonly activation: object; readonly occurrence: number }
   | DocumentStreamCommand;
 
 /** Preserve the existing authored operation's exact invocation context. */
@@ -19,6 +20,7 @@ export type DocumentReply =
   | { readonly kind: "edit"; readonly result: EditResult }
   | { readonly kind: "export"; readonly result: ExportResult }
   | { readonly kind: "summary"; readonly result: SummaryOutcome }
+  | { readonly kind: "observation"; readonly status: "delivered" | "dropped" }
   | { readonly kind: "stream"; readonly result: DocumentStreamResult };
 
 /** This descriptor's semantic owner fixes the complete command and result union. */
@@ -31,4 +33,6 @@ export interface DocumentOperationPorts {
   readonly wait: (name: string) => Promise<void>;
   readonly use: () => void;
   readonly stream: DocumentStreamPort;
+  /** Private finite delivery seam; the Host owns subscription policy, LMU owns its work. */
+  readonly observe: (generation: string, command: Extract<DocumentCommand, { readonly kind: "observe-delivery" }>) => Promise<"delivered" | "dropped">;
 }

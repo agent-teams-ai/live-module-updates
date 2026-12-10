@@ -115,19 +115,22 @@ export async function createEfRegistry(directory: string, tools: RegistryTools) 
       return join(registry.storage, "docker/registry/v2/blobs/sha256", hex.slice(0, 2), hex, "data");
     };
     const push = async (name: string, source: string, expected: SignedArtifact["expected"],
-      asset?: string, contributions?: readonly unknown[]): Promise<SignedArtifact> => {
+      asset?: string, metadata: { readonly contributions?: readonly unknown[]; readonly release?: string } = {}): Promise<SignedArtifact> => {
+      const { contributions, release } = metadata;
       assert.match(name, /^[a-z][a-z0-9-]*$/u);
       const candidate = join(directory, name);
       await mkdir(candidate);
       await writeFile(join(candidate, "entry.mjs"), source);
       if (asset !== undefined) { await writeFile(join(candidate, "note.txt"), asset); }
       if (contributions !== undefined) { await writeFile(join(candidate, "contributions.json"), JSON.stringify(contributions)); }
+      if (release !== undefined) { await writeFile(join(candidate, "release.json"), release); }
       const annotations = { ...expected, revision: String(expected.revision),
         publisher: publisher.trustedPublisher.id, entry: "entry.mjs" };
       await runNative(tools.oras.path, ["push", ...flags, "--artifact-type", "application/vnd.extension-foundation.esm-bundle.v1",
         ...Object.entries(annotations).flatMap(([key, value]) => ["--annotation", "dev.extension-foundation." + key + "=" + value]),
         registry.repository + ":" + name, "entry.mjs:text/javascript", ...(asset === undefined ? [] : ["note.txt:application/octet-stream"]),
-        ...(contributions === undefined ? [] : ["contributions.json:application/octet-stream"])],
+        ...(contributions === undefined ? [] : ["contributions.json:application/octet-stream"]),
+        ...(release === undefined ? [] : ["release.json:application/octet-stream"])],
       { cwd: candidate, timeout: 30_000, maxBuffer: 1024 * 1024 });
       const resolved = await runNative(tools.oras.path, ["resolve", ...flags, registry.repository + ":" + name], { timeout: 30_000 });
       const identity = resolved.stdout.trim(); assert.match(identity, /^sha256:[a-f0-9]{64}$/u);
@@ -142,11 +145,13 @@ export async function createEfRegistry(directory: string, tools: RegistryTools) 
         signatureBytes: [...await readFile(bundle)], trustedPublisher: publisher.trustedPublisher, expected };
     };
     const publish = (name: string, source: string, asset?: string, contributions?: readonly unknown[]): Promise<SignedArtifact> =>
-      push(name, source, contributions === undefined ? artifactContract : installedDocumentContract, asset, contributions);
-    const publishFormat = (name: string, compiledFactory: string): Promise<SignedArtifact> =>
-      push(name, compiledFactory, composedFormatContract);
+      push(name, source, contributions === undefined ? artifactContract : installedDocumentContract, asset,
+        contributions === undefined ? {} : { contributions });
+    const publishFormat = (name: string, compiledFactory: string, metadata?: string,
+      contributions?: readonly unknown[]): Promise<SignedArtifact> =>
+      push(name, compiledFactory, composedFormatContract, metadata, contributions === undefined ? {} : { contributions });
     const publishDocument = (name: string, compiledAuthorSource: string, options: {
-      readonly variant: "plain" | "marked"; readonly note: string; readonly contributions?: readonly unknown[];
+      readonly variant: "plain" | "marked"; readonly note: string; readonly contributions?: readonly unknown[]; readonly release?: string;
     }): Promise<SignedArtifact> => {
       const source = compiledAuthorSource + '\nconst witness = globalThis["__lmuInstalledDocumentEvaluation"];\n'
         + 'if (witness !== undefined) { witness.evaluations += 1; }\nexport const createDocumentView = '
@@ -156,7 +161,8 @@ export async function createEfRegistry(directory: string, tools: RegistryTools) 
           payload: { capability: "read-document", asset: "note.txt" } },
         { id: "document.optional-theme", contract: "author/optional-theme", revision: 1, required: false, payload: { theme: "quiet" } },
       ];
-      return publish(name, source, options.note, contributions);
+      return push(name, source, installedDocumentContract, options.note,
+        { contributions, ...(options.release === undefined ? {} : { release: options.release }) });
     };
     const moduleBlob = async (artifact: SignedArtifact): Promise<string> => {
       const parsed: unknown = JSON.parse(await readFile(blobPath(artifact.digest), "utf8"));
