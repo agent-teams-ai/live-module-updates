@@ -1,0 +1,147 @@
+{
+  "source": "31e19fb825d8652bd709a30ec292fe281bf1edb9",
+  "node": "v26.12.1",
+  "compiler": "7.0.2",
+  "artifact": {
+    "filename": "live-module-updates-0.1.0.tgz",
+    "sha256": "031ce6ed83d25c95807117948642dc38aace357f96faeed42950d4fbcbe1a8c8",
+    "integrity": "sha512-c9q17K3gO4DZH3hbX1qDUXMcBEoXe5izhnhe/qNLHYOb/EHK/yGRye7gK+4URBfVmbJolq1IjqQYszXMbIhGng==",
+    "files": [
+      "LICENSE",
+      "README.md",
+      "dist/features/update-operation/adapters/resources.d.ts",
+      "dist/features/update-operation/adapters/resources.js",
+      "dist/features/update-operation/application/cleanup-report.d.ts",
+      "dist/features/update-operation/application/cleanup-report.js",
+      "dist/features/update-operation/application/generation.d.ts",
+      "dist/features/update-operation/application/generation.js",
+      "dist/features/update-operation/application/invocation.d.ts",
+      "dist/features/update-operation/application/invocation.js",
+      "dist/features/update-operation/application/models.d.ts",
+      "dist/features/update-operation/application/models.js",
+      "dist/features/update-operation/application/operation-state.d.ts",
+      "dist/features/update-operation/application/operation-state.js",
+      "dist/features/update-operation/application/ports/adoption.d.ts",
+      "dist/features/update-operation/application/ports/adoption.js",
+      "dist/features/update-operation/application/ports/authority.d.ts",
+      "dist/features/update-operation/application/ports/authority.js",
+      "dist/features/update-operation/application/ports/invocation.d.ts",
+      "dist/features/update-operation/application/ports/invocation.js",
+      "dist/features/update-operation/application/ports/lifetime.d.ts",
+      "dist/features/update-operation/application/ports/lifetime.js",
+      "dist/features/update-operation/application/ports/preparation.d.ts",
+      "dist/features/update-operation/application/ports/preparation.js",
+      "dist/features/update-operation/application/update-operation.d.ts",
+      "dist/features/update-operation/application/update-operation.js",
+      "dist/features/update-operation/composition/create-update-runtime.d.ts",
+      "dist/features/update-operation/composition/create-update-runtime.js",
+      "dist/features/update-operation/testing/authority-contract.d.ts",
+      "dist/features/update-operation/testing/authority-contract.js",
+      "dist/features/update-operation/testing/authority-evidence.d.ts",
+      "dist/features/update-operation/testing/authority-evidence.js",
+      "dist/features/update-operation/testing/authority-laws.d.ts",
+      "dist/features/update-operation/testing/authority-laws.js",
+      "dist/index.d.ts",
+      "dist/index.js",
+      "dist/resources.d.ts",
+      "dist/resources.js",
+      "dist/testing.d.ts",
+      "dist/testing.js",
+      "package.json"
+    ]
+  },
+  "peer": {
+    "package": "@get-modular/resources",
+    "version": "0.2.2",
+    "filename": "get-modular-resources-0.2.2.tgz",
+    "sha256": "1752fe321b8f816933ad0bdd07d8b27511449e9fa98d88a318378a45dc227381"
+  },
+  "rootLockSha256": "2eb96a6113b1f0e2d42cd5ad5dc0cce786533935384020b4e9041ba8599c5815",
+  "observations": {
+    "ordinary": {
+      "value": 42,
+      "refusedAfterClose": true,
+      "releases": 1
+    },
+    "contracts": {
+      "positive": "passed",
+      "rejecting": [
+        {
+          "filename": "admission-outcome-is-not-semantic-result.ts",
+          "line": 7,
+          "code": "TS2339"
+        },
+        {
+          "filename": "entry-continuation-invariance.ts",
+          "line": 7,
+          "code": "TS2322"
+        },
+        {
+          "filename": "facade-callable-is-readonly.ts",
+          "line": 7,
+          "code": "TS2540"
+        },
+        {
+          "filename": "narrow-continuation.ts",
+          "line": 7,
+          "code": "TS2322"
+        },
+        {
+          "filename": "narrow-entry.ts",
+          "line": 7,
+          "code": "TS2322"
+        },
+        {
+          "filename": "narrow-facade.ts",
+          "line": 7,
+          "code": "TS2322"
+        },
+        {
+          "filename": "narrow-runtime.ts",
+          "line": 7,
+          "code": "TS2322"
+        },
+        {
+          "filename": "owner-action-is-readonly.ts",
+          "line": 7,
+          "code": "TS2540"
+        },
+        {
+          "filename": "preparation-continuation-invariance.ts",
+          "line": 7,
+          "code": "TS2322"
+        },
+        {
+          "filename": "semantic-denial-is-preserved.ts",
+          "line": 7,
+          "code": "TS2322"
+        }
+      ],
+      "semantic": [
+        "saved:7",
+        "denied:read-only",
+        "admission-refused:boundary-closed",
+        "provider-failed"
+      ]
+    },
+    "resources": {
+      "value": 7,
+      "closed": true
+    },
+    "testing": {
+      "names": [
+        "detached-read",
+        "canonical-publication",
+        "original-payload",
+        "stale-head",
+        "stale-basis",
+        "pending-original",
+        "lost-acknowledgement",
+        "immutable-receipt"
+      ],
+      "frozen": true,
+      "acquisitionFailurePreserved": true,
+      "diagnostic": "lmu.testing.authority.detached-read"
+    }
+  }
+}

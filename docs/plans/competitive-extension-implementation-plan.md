@@ -2359,24 +2359,46 @@ Proposed review lenses (not completed work and not a fixed artificial checklist)
 
 The remaining C6b manifest-summary join needs the existing LMU facade under
 Orchestrator's qualified Node26 toolchain. [ADR-0007](../decisions/0007-dual-node-private-qualification.md)
-selects this bounded upstream extension. The current candidate declares exactly
-Node 24.22.3 and 26.12.1, preserves the full native route, and updates the
-maintained PostgreSQL/desktop fixture to install the current built package.
-Its original retained archive, accepted authority obligations and sealed results
-remain unchanged.
+selects this bounded upstream extension. [PR #58](https://github.com/agent-teams-ai/live-module-updates/pull/58)
+delivered it to resulting main
+[`31e19fb825d8652bd709a30ec292fe281bf1edb9`](https://github.com/agent-teams-ai/live-module-updates/tree/31e19fb825d8652bd709a30ec292fe281bf1edb9).
+The package declares exactly Node 24.22.3 and 26.12.1, preserves the full native
+route, and makes the maintained PostgreSQL/desktop fixture install the current
+built package. Its historical retained archive, accepted authority obligations
+and sealed results remain unchanged.
 
 The new Node26 classifier uses the trusted base, complete PR file observations
-and explicit ownership; uncertain input executes the full campaign. Node24
-continues to run. Each runtime retains its own source-bound archive and receipt.
-The first adoption must execute both complete campaigns. Six focused classifier
-cases passed locally on exact Node26.12.1; this is not the native/packed campaign.
-Full dual-runtime CI, review, resulting-main checks, immutable archive retention
-and the downstream installed-summary join remain outstanding until executed.
-No Node26 archive or product adoption is claimed by this preparation record.
+and explicit ownership; uncertain input selects the full campaign. Node24 is
+always selected; a failed setup prerequisite fails the aggregate and supplies
+no native qualification. The initial candidate's [compiler failure](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48573689361)
+and [admission failure](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48573690639)
+remain recorded against that earlier source.
+The corrected reviewed head `a079756faaeaa33cf55e64e29043ea458d2eb499` passed
+both complete campaigns and all applicable PR checks before the authorized
+squash. No separate approval is claimed under the documented maintainer review
+exception.
+
+Resulting-main [run 48577072780, attempt 1](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48577072780)
+passed both exact native runtimes and the final aggregate. Each runtime passed
+**138/138**, with zero failures, cancellations, skips or TODOs. All
+resulting-main checks passed, including the packed reference and repository
+admission. The reviewed and resulting-main source trees are identical.
+
+The [successor retention packet](../../tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/README.md)
+preserves the original main-run archive and both runtimes' unchanged receipts.
+Their TGZ bytes are identical, SHA-256
+`031ce6ed83d25c95807117948642dc38aace357f96faeed42950d4fbcbe1a8c8`;
+all 41 packed members match both producer-build/installed inventories. Consumers
+must pin the later **merged retention commit** and recorded integrity, not
+infer the archive URL from producer source `31e19fb8`.
+
+The downstream installed manifest-summary join remains pending until its
+owning consumer executes it. This source delivery and TEST retention do not
+claim a public SPI release, product authority provider or production Host.
 
 Continue with the same complete campaign and current package owner; do not add
 a nested Node24 environment, relax engine checks or make Orchestrator import
-LMU checkout source to bypass this missing target qualification.
+LMU checkout source in place of the qualified archive.
 
 ### Implementation continuation and completion ledger
 
