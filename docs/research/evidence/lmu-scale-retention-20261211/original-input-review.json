@@ -1,0 +1,322 @@
+{
+  "kind": "independent-static-original-artifact-review-no-execution",
+  "sourceCommit": "67bea1f3b8a914e9fa10e649191bf61c4f86299a",
+  "sourceTree": "7d305281c3359a8b56b358c668f7001392f6226a",
+  "runId": 48892338429,
+  "runAttempt": 1,
+  "fourArchiveCopiesIdentical": true,
+  "runtimes": [
+    {
+      "node": "24.22.3",
+      "npm": "11.19.1",
+      "jobId": 150361936566,
+      "artifactId": 16578767101,
+      "zipSha256": "9b1de01bdf0c9f7109570133df66938c965c18d4d1493bba581550e3bbb506ff",
+      "zipBytes": 2746066,
+      "archiveSha256": "2f1120f039a40f92aff15c9d1857b9772b054a509f17802a93d4bce82ae94e05",
+      "archiveBytes": 32474,
+      "memberCount": 41,
+      "rootLockSha256": "63772db132f0b84382275e75c12f59a1d06dc0869610eecc007d4465c9ef0b73",
+      "pgLockSha256": "963dcf5b2c67c296a2a7054acccc4b855f0fc36e8e9a82e8c542408a81487adc",
+      "pgRows": 64,
+      "pgPassed": 53,
+      "pgRejected": 11,
+      "pgComplete": true,
+      "outerTests": 159,
+      "outerPassed": 159,
+      "outerFailCancelSkipTodo": 0
+    },
+    {
+      "node": "26.12.1",
+      "npm": "11.20.0",
+      "jobId": 150361936786,
+      "artifactId": 16578688415,
+      "zipSha256": "29a1976d9e036a5eed67556cbbc307f4fa6a5638a2b24e3d3ff7f56cc298ced4",
+      "zipBytes": 2729941,
+      "archiveSha256": "2f1120f039a40f92aff15c9d1857b9772b054a509f17802a93d4bce82ae94e05",
+      "archiveBytes": 32474,
+      "memberCount": 41,
+      "rootLockSha256": "63772db132f0b84382275e75c12f59a1d06dc0869610eecc007d4465c9ef0b73",
+      "pgLockSha256": "54a972e8c3e2b176bc7d856b9a5fe9c4ae7029ba54ffcc8c124f8b6722e4776c",
+      "pgRows": 64,
+      "pgPassed": 53,
+      "pgRejected": 11,
+      "pgComplete": true,
+      "outerTests": 159,
+      "outerPassed": 159,
+      "outerFailCancelSkipTodo": 0
+    }
+  ],
+  "oldRetainedInputsUnchanged": [
+    {
+      "path": "tests/module/fixtures/lmu/25679d10ddc6d24f5ba31aefc93fe61875f72060/README.md",
+      "bytes": 2901,
+      "sha256": "4cca8eaa204859cbe0a9a48389d37e00a88ffa361e336f10dff56ba24d43cd76"
+    },
+    {
+      "path": "tests/module/fixtures/lmu/25679d10ddc6d24f5ba31aefc93fe61875f72060/live-module-updates-0.1.0.tgz",
+      "bytes": 29867,
+      "sha256": "334cb34a4ed477b2187441cb379508aa80ececbfe803eba8ae9a1672906b6db0"
+    },
+    {
+      "path": "tests/module/fixtures/lmu/25679d10ddc6d24f5ba31aefc93fe61875f72060/provenance.json",
+      "bytes": 7415,
+      "sha256": "8aeabc3054df5994ecf5301505098374bd07b054c1fcb1e52ee488ffb05ddbe6"
+    },
+    {
+      "path": "tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/README.md",
+      "bytes": 5256,
+      "sha256": "8326e09df44f49d471701885888bc77306ce16fe779a5ff727242b9f0fd1b6a1"
+    },
+    {
+      "path": "tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/live-module-updates-0.1.0.tgz",
+      "bytes": 30580,
+      "sha256": "031ce6ed83d25c95807117948642dc38aace357f96faeed42950d4fbcbe1a8c8"
+    },
+    {
+      "path": "tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/node-24.22.3-archive-provenance.json",
+      "bytes": 5946,
+      "sha256": "692d31b19cf739c8adc40fd4596ce576d75de9da59a6ae4cec8c75c55ada7f50"
+    },
+    {
+      "path": "tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/node-24.22.3-packed-consumers.json",
+      "bytes": 5184,
+      "sha256": "0521106f988891c49b36795c495c3f28d49bb4885805143737c56e3305c10d9b"
+    },
+    {
+      "path": "tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/node-26.12.1-archive-provenance.json",
+      "bytes": 5946,
+      "sha256": "40a66c9e0d7bed97875bdf5be0cf24e36cc45eac67ab6336bdf7544ac7260c69"
+    },
+    {
+      "path": "tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/node-26.12.1-packed-consumers.json",
+      "bytes": 5184,
+      "sha256": "25393494a563ede4604314ceda8ec971fa262eb60d784fc7d1f58b37e4816ecc"
+    },
+    {
+      "path": "tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/provenance.json",
+      "bytes": 10730,
+      "sha256": "80b69a27305113efca573365af6881ac081a075a34d653dc5ace52d95b57f770"
+    }
+  ],
+  "stagedRetentionReview": "pending-root-ready-signal",
+  "inputs": [
+    {
+      "path": "provider-readback.json",
+      "bytes": 66554,
+      "sha256": "41381a85569e07fdd70314e350beee40319908f8cffa12437ba3365c8fa1ed06"
+    },
+    {
+      "path": "postgres-expected-rows.json",
+      "bytes": 10372,
+      "sha256": "6f1ecd90de41b2505d9421b2134026c3d4c410c92be90557332ba37f97847b70"
+    },
+    {
+      "path": "postgres-row-census.md",
+      "bytes": 10246,
+      "sha256": "0debc4a3e534a434aa82ae8ab6ea726c0dc339d80b4ded38d0db5b7a13af39e2"
+    },
+    {
+      "path": "source/tests/module/postgres-authority-e2e.test.ts",
+      "bytes": 24256,
+      "sha256": "bd6d038aface175bf31c187e79443e5dd59329536d6bd92e6fd7d412fbb238e5"
+    },
+    {
+      "path": "source/tests/qualification/postgres-authority/scenarios.ts",
+      "bytes": 22566,
+      "sha256": "58858a4ae172da423fd0b230b8f518f0e9136bed34bf6f9b1fd7dd689dfc7b2d"
+    },
+    {
+      "path": "source/tests/qualification/postgres-authority/renewal-scenarios.ts",
+      "bytes": 30358,
+      "sha256": "681ce666916a864e4b38e1041fd8328301f3cc88a9b50ccbeedb49ec83cc8690"
+    },
+    {
+      "path": "source/tests/qualification/postgres-authority/management-cases.ts",
+      "bytes": 10032,
+      "sha256": "0f4f065baae52584856f2f268446d4d901252dbff475a2e4c29ac901335b346e"
+    },
+    {
+      "path": "source/tests/qualification/postgres-authority/installed-lifecycle-cases.ts",
+      "bytes": 46575,
+      "sha256": "aa1dfef2d2622d38b5187265e0d944a79c9bf2351cd1d386b378bbb0a8506f0b"
+    },
+    {
+      "path": "source/tests/module/postgres-capacity-cases.ts",
+      "bytes": 20083,
+      "sha256": "0c3848c24818e92f843b24ca1d536d35b43405a478d8c687f7bca14fdb43e8ac"
+    },
+    {
+      "path": "source/tests/module/desktop-cases.ts",
+      "bytes": 1708,
+      "sha256": "88b6ac6505a56c23b8fbf4a38ccb7e63565b2f051b0704231458270bc7051045"
+    },
+    {
+      "path": "source/tests/module/desktop-receiver-cases.ts",
+      "bytes": 9075,
+      "sha256": "a80e2401df9bdfb8542957af17960c76d87613ec73259f35208f39e12d0d7e53"
+    },
+    {
+      "path": "source/tests/qualification/postgres-authority/cohort-scenarios.ts",
+      "bytes": 31360,
+      "sha256": "dec0d290214d74a434a02d7e1c5e83525eb5f90747757b37a75ed320ac3d922f"
+    },
+    {
+      "path": "source/tests/module/postgres-cohort-owner-cases.ts",
+      "bytes": 3935,
+      "sha256": "d53d2739a0086544eec26998e3b211a5e633d4882dbd0a1745173aa6397b4ef5"
+    },
+    {
+      "path": "source/tests/qualification/postgres-authority/cohort-owner-check.ts",
+      "bytes": 24497,
+      "sha256": "bb9d7d932376c742ce1956d43f55c15dc4b9fa092d20dc6a98e22db31deae311"
+    },
+    {
+      "path": "/tmp/lmu-scale-main-delivery/native-library-evidence-67bea1f.zip",
+      "bytes": 2746066,
+      "sha256": "9b1de01bdf0c9f7109570133df66938c965c18d4d1493bba581550e3bbb506ff",
+      "providerArtifactId": 16578767101
+    },
+    {
+      "path": "node-24.22.3-job.log",
+      "bytes": 127876,
+      "sha256": "fe7333a69d2970caba5df82ac8e5bfeb30b936dc0c7786ff7978c70e3ef55a42"
+    },
+    {
+      "path": "24.22.3/packed-consumers.json",
+      "bytes": 5749,
+      "sha256": "59fadfab37deda96d0d1dff679dcc0550e030a186af4300d402c78a6d7c860fe"
+    },
+    {
+      "path": "24.22.3/postgres-authority/archive-provenance.json",
+      "bytes": 5946,
+      "sha256": "c5296a0508e6c9a526501ed8ad549e95ec7e35c577d25fc0bdf862b0d7a61094"
+    },
+    {
+      "path": "24.22.3/postgres-authority/identities.json",
+      "bytes": 9241,
+      "sha256": "acae45afbe4dde28519b97a69185e7aeed8b910e93bef6079a78fb8df6c578b5"
+    },
+    {
+      "path": "24.22.3/postgres-authority/native-identities.json",
+      "bytes": 57949,
+      "sha256": "135db6706451e66ccb0b1f7df164987d4db22a07a01b4a76f2742c8e42838086"
+    },
+    {
+      "path": "24.22.3/postgres-authority/results.json",
+      "bytes": 630234,
+      "sha256": "d06816e03fb63fd7edd4a372f034518fbdbe77fb6563aaf20eda2716bf707068"
+    },
+    {
+      "path": "24.22.3/ordinary-consumer-lock.json",
+      "bytes": 840,
+      "sha256": "44fdb1e6934fee27e03f771eade4c761f6a46065aafdc849aec315f1b21283ce"
+    },
+    {
+      "path": "24.22.3/postgres-authority/consumer-lock.json",
+      "bytes": 6349,
+      "sha256": "963dcf5b2c67c296a2a7054acccc4b855f0fc36e8e9a82e8c542408a81487adc"
+    },
+    {
+      "path": "24.22.3/history-workload.json",
+      "bytes": 2051,
+      "sha256": "458f909c83cfa0c206eb6f59e74912613d02072cbdc160db3a0dc650b4256d63"
+    },
+    {
+      "path": "24.22.3/domain-scale-workload.json",
+      "bytes": 3156916,
+      "sha256": "5d8e750101dc649d2f62e7eea2cd4763aed0013cb07325cebd1d1c856daa3852"
+    },
+    {
+      "path": "24.22.3/state-readiness-workload.json",
+      "bytes": 5361,
+      "sha256": "8bc3c588b79703b42a483bd92d5ee536b638a501bff1a32b10c9f205347b54e9"
+    },
+    {
+      "path": "24.22.3/retained-consumer/packed-consumers.json",
+      "bytes": 6081,
+      "sha256": "30c0d90eaa27f64cd1676128941c367789ea11c78af58c1698152be97b409cd7"
+    },
+    {
+      "path": "24.22.3/retained-consumer/publication-property-diagnostics.txt",
+      "bytes": 112,
+      "sha256": "c0856169bc0c1eee8471a6caf783c49388a1bcea44079b68515d74cca717227c"
+    },
+    {
+      "path": "/tmp/lmu-scale-main-delivery/native-library-evidence-node26-67bea1f.zip",
+      "bytes": 2729941,
+      "sha256": "29a1976d9e036a5eed67556cbbc307f4fa6a5638a2b24e3d3ff7f56cc298ced4",
+      "providerArtifactId": 16578688415
+    },
+    {
+      "path": "node-26.12.1-job.log",
+      "bytes": 128027,
+      "sha256": "c61c9ab61ca3cd559fb9ed450b5b0bbbc3bf65f3c78213f37832be173003de6d"
+    },
+    {
+      "path": "26.12.1/packed-consumers.json",
+      "bytes": 5749,
+      "sha256": "e6ffd47b26012a18dea0aae0dcbc54ab1dfaf50fd00cefe9da9c0b3c3c5da92f"
+    },
+    {
+      "path": "26.12.1/postgres-authority/archive-provenance.json",
+      "bytes": 5946,
+      "sha256": "ebe524d4e274b44056885cff1d425ac7be073320f4d2bf59d25b865fcd7c5e01"
+    },
+    {
+      "path": "26.12.1/postgres-authority/identities.json",
+      "bytes": 9241,
+      "sha256": "9524afbeeeb55fad7dc374b7e3930d3509c4fa496adbceee21d29bae8a65c88b"
+    },
+    {
+      "path": "26.12.1/postgres-authority/native-identities.json",
+      "bytes": 57949,
+      "sha256": "ed922a6d56624c2eebdb48a82c9d8c592a00e2c1aef8e55bf22a2373143fd092"
+    },
+    {
+      "path": "26.12.1/postgres-authority/results.json",
+      "bytes": 630034,
+      "sha256": "3764792d2100987054a62da70279fac093c7f040ea2cb67b06101be715351773"
+    },
+    {
+      "path": "26.12.1/ordinary-consumer-lock.json",
+      "bytes": 840,
+      "sha256": "ea75129c9cc27715dc653129f64d29f148d174c9a168142b0ce999087b11ed2b"
+    },
+    {
+      "path": "26.12.1/postgres-authority/consumer-lock.json",
+      "bytes": 6349,
+      "sha256": "54a972e8c3e2b176bc7d856b9a5fe9c4ae7029ba54ffcc8c124f8b6722e4776c"
+    },
+    {
+      "path": "26.12.1/history-workload.json",
+      "bytes": 2051,
+      "sha256": "77c42c778594de890bd96bc4653043eeba45a9fee5ceebb47e3ff88413aef506"
+    },
+    {
+      "path": "26.12.1/domain-scale-workload.json",
+      "bytes": 3151147,
+      "sha256": "c85accd00d693a41bca4ce86f339957c70dc637da7ffa9c332f69befd5dddd31"
+    },
+    {
+      "path": "26.12.1/state-readiness-workload.json",
+      "bytes": 5354,
+      "sha256": "8d1fdf47117cc754eb2758b20c855b9a1b9b0cb358b2372740b1b9d77279a6f8"
+    },
+    {
+      "path": "26.12.1/retained-consumer/packed-consumers.json",
+      "bytes": 6081,
+      "sha256": "581be4dabc6a3b05ce16f6226ff466b1bd31140548f7e1d492f4a8a8d9b6b497"
+    },
+    {
+      "path": "26.12.1/retained-consumer/publication-property-diagnostics.txt",
+      "bytes": 112,
+      "sha256": "c0856169bc0c1eee8471a6caf783c49388a1bcea44079b68515d74cca717227c"
+    },
+    {
+      "path": "node26-selection.json",
+      "bytes": 307,
+      "sha256": "76c090cae0aaa43e1a1a80b3aaba92cadb1aa5124119edc7e797645e5e902544"
+    }
+  ]
+}

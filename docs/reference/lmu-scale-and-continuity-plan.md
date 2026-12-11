@@ -26,9 +26,11 @@ remains historical and immutable. Neither qualifies the new API or scale cases.
 
 Current execution status: research, three planning review rounds and three
 implementation review rounds are complete. S1–S5 source and fixture changes are
-implemented. Reviewed source 48ed7704 passed 159/159 native tests on each exact
-runtime with no remaining P1/P2. Final evidence-head checks, source/main delivery,
-original CI archive retention and the published tutorial install remain pending.
+implemented. Reviewed source, final evidence head and resulting main passed
+159/159 native tests on each exact runtime, with no remaining P1/P2. PR #65 is
+merged. Its original successful-main 0.2 archive is verified and preserved by
+the retention follow-up; that follow-up's merge and the published retained-current
+consumer/tutorial install remain delivery work.
 Update the ledger in section 11 with actual commit/run inputs.
 Do not create a second status spreadsheet, issue tracker or mutable rule copy.
 
@@ -675,10 +677,10 @@ with exact inputs, findings/corrections and evidence links as work happens.
 | S2 first observation | Exact contract and complete adverse observation coverage | Implemented and qualified on reviewed source 48ed7704; original observation, actual authority-flight and primary/cleanup controls passed |
 | S3 selected scale | Installed 100/500-domain useful/isolated/native teardown rows; H64/128/256/512 | Final source passed installed 100/500 with 44/284 attempts and 111/551 plateaus; actual acquisition/disposal corrections reviewed and qualified |
 | S4 readiness/state | Concrete useful before/after readiness and selected retained access/effect policy | Final source passed all three installed cases and preserves final-disposal/compound-acquisition failures and actual custody |
-| S5 DX/version | Three entry paths; actual consumer simplification; 0.2 versus 0.1 public declaration/package proof | Source/version/routes and local installed current0.2/legacy0.1 proof implemented; new archive retention/tutorial pin pending |
+| S5 DX/version | Three entry paths; actual consumer simplification; 0.2 versus 0.1 public declaration/package proof | Source/version/routes and installed current0.2/legacy0.1 proof qualified on final head and main; original 0.2 archive verified; retained-current consumer/tutorial pending |
 | Code review rounds | Independent initial review, correction review, final installed-consumer audit | Completed R1/R2/R3; all material findings corrected; fresh independent final source audit: 0 remaining P1/P2, see section 11.5 |
-| Source PR / main | Exact reviewed head merged, both native runtimes and required checks passed on result | Pending |
-| Artifact retention / tutorial | Original successful CI-produced 0.2 archive retained; published install and final main verified | Pending |
+| Source PR / main | Exact reviewed head merged, both native runtimes and required checks passed on result | Delivered: PR #65, main 67bea1f3, both runtimes 159/159 and all applicable checks passed; see section 11.6 |
+| Artifact retention / tutorial | Original successful CI-produced 0.2 archive retained; published install and final main verified | Original successful-main bytes and all four archive joins verified; retention follow-up merge, new retained-current harness and published install remain pending |
 
 ### 11.1 Completion criteria
 
@@ -830,6 +832,39 @@ the aggregate native gate, portable reference, admission, identity and CodeQL
 also passed. Local Docs Protocol (61 documents), compiler-floor, FMS, topology,
 source-scope and all four strict compiler projects passed on that same source.
 
-Final evidence-head/main checks, original successful-main archive retention and
-the published tutorial install remain delivery work. Agent review does not
-complete the separate human trial #46. The original 0.1 inputs remain unchanged.
+Final evidence-head/main checks were subsequent delivery gates; section 11.6
+records their result. The R3 source verdict does not by itself establish archive
+retention or a published tutorial installation. Agent review does not complete
+the separate human trial #46. The original 0.1 inputs remain unchanged.
+
+### 11.6 Source merge and original successful-main archive
+
+[PR #65](https://github.com/agent-teams-ai/live-module-updates/pull/65) merged the
+reviewed final head `6645ca4bc73a0898a90e1a00776a22b423448c0a` as
+`67bea1f3b8a914e9fa10e649191bf61c4f86299a`. Its actual tree
+`7d305281c3359a8b56b358c668f7001392f6226a` equals the reviewed tree. Final-head
+[run 48890998677](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48890998677)
+and resulting-main
+[run 48892338429](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48892338429)
+each passed 159/159 on both exact runtimes, with zero failure/cancel/skip/TODO;
+the native aggregate, portable reference, admission and Actions CodeQL passed.
+The original source commits and final author match the canonical owner; the
+merge used the verified existing maintainer review exception, with no separate
+GitHub approval claimed. An initial merge request waited for the identity
+check retriggered by a PR-description edit; it was retried only after success.
+Optional Cubic returned neutral for its quota and is not counted as a review.
+
+The [retained original 0.2 archive](../../tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/README.md)
+contains 32,474 bytes, SHA-256
+`2f1120f039a40f92aff15c9d1857b9772b054a509f17802a93d4bce82ae94e05`.
+Both original provider ZIP digests matched. All four ordinary/PostgreSQL/runtime
+TGZ copies are byte-identical; all 41 members, actual package/source/lock inputs,
+first-publication declarations and exact 64 PostgreSQL rows were checked.
+The raw source receipts remain unchanged beside the archive. The provenance is
+an unsigned verification record; no local pack supplies the retained bytes.
+
+This narrow retention follow-up still needs its own reviewed merge and main
+checks. Its actual merged SHA will then pin the retained-current ordinary,
+publication and public-testing consumers and the updated published tutorial.
+The final clean installation and delivery checks remain required. There is no
+guessed retention SHA, self-referential placeholder or public npm release.
