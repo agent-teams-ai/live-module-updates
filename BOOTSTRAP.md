@@ -7,7 +7,7 @@ governs this continuation. The older sections retain their original dates,
 toolchain identities and admission observations; they are not the current
 instructions for selecting a Docs profile or remote protections.
 
-The continuation starts from LMU main `e525b13352b2f17c3e04750797ec4fe899eacd5b`.
+The continuation's original checkpoint was LMU main `e525b13352b2f17c3e04750797ec4fe899eacd5b`.
 Its [native](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48583365598),
 [packed](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48583365474)
 and [source-admission](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48583366065)
@@ -17,8 +17,9 @@ admission.
 
 ### Portable documentation and native validation
 
-[LMU PR #60](https://github.com/agent-teams-ai/live-module-updates/pull/60)
-adopts the published portable `@agent-teams/docs-protocol@0.6.2` as an exact
+[LMU PR #60](https://github.com/agent-teams-ai/live-module-updates/pull/60),
+merged as [`0716fed281fcffacd10e3dce9973a9aca903ed0e`](https://github.com/agent-teams-ai/live-module-updates/commit/0716fed281fcffacd10e3dce9973a9aca903ed0e),
+delivered the published portable `@agent-teams/docs-protocol@0.6.2` as an exact
 development dependency in the existing pnpm lock. The package's official
 [portable guide](https://github.com/agent-teams-ai/engineering-foundation/blob/main/docs/reference/open-source-docs-protocol.md)
 owns its support and recovery contract. Foundation 4.0.3, FMS 0.4.4 and Stack
@@ -47,14 +48,27 @@ a disposable copy; and rejection of a duplicated ADR identity and an
 unclassified new Markdown file. The real repository receives no probe ADR.
 The [local onboarding archive](docs/research/evidence/docs-portable-onboarding-20261211/manifest.json)
 retains original outputs and the limits of their local source binding.
-PR #60 owns candidate and resulting-main check receipts; earlier main results
-do not certify a new head.
+PR #60's reviewed head `b9d337290240904c2933a914ead0a0e63437ed9a` has a successful
+`commit-author-identity` status. Resulting main `0716fed281fcffacd10e3dce9973a9aca903ed0e`
+passed [Native 48806164858/2](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48806164858/attempts/2),
+[Packed 48806164660/2](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48806164660/attempts/2)
+and [source admission 48806165160/1](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48806165160/attempts/1).
+The original failed [Native attempt 1](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48806164858/attempts/1)
+and [Packed attempt 1](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48806164660/attempts/1)
+remain failures; the successful later attempts do not rewrite them. Identity
+reports on PR heads, so no identity status or four-context success is claimed
+on the squash main SHA. Earlier results do not certify a new head.
 
 ### Central registration and enforcement remain separate
 
-The supported individual-registration route can record this repository only
-as pending; it does not turn the dated complete inventory or a configuration check into
-positive qualification. The Central source inspected at
+[Central PR #595](https://github.com/agent-teams-ai/.github/pull/595) merged the
+individual LMU registration as `pending_classification` at
+[`196356a0f1f1d7fddcede5afcbb9d6fa4ee2c7c8`](https://github.com/agent-teams-ai/.github/commit/196356a0f1f1d7fddcede5afcbb9d6fa4ee2c7c8).
+Its two selected push workflows passed:
+[CI 48806620523/1](https://github.com/agent-teams-ai/.github/actions/runs/48806620523/attempts/1)
+and [Node24 compatibility 48806620815/1](https://github.com/agent-teams-ai/.github/actions/runs/48806620815/attempts/1).
+This is a pending registration observation; it does not turn the dated complete
+inventory or a configuration check into positive qualification. The Central source inspected at
 `cfa60f1a3e9b2d55cfc1c0b5279bdb78c22c46b1` has no ordinary first-admission
 variant for a newly registered repository: its portable authorizer reads only
 already-admitted historical policy rows, while its individual supplement
@@ -70,27 +84,41 @@ and retain the existing trusted artifact/caller checks and all historical
 managed records. It is separate Central implementation work, not a replacement
 registry or hidden LMU runtime dependency.
 
-The existing identity caller already pins the accepted alias-aware Central
-revision `77a0f46cbfc7688cbabbe12ee819e50ba6f64234`; no replacement identity
-mechanism is needed. The visible main ruleset `28503084` protects history and
-review but contains no required-status-check rule. The public effective branch
-rules endpoint likewise returned no required-status-check rule; the branch's
-legacy summary has no enforced contexts. The authoritative administrative
-protection read returned HTTP 403 to the integration. The available browser
-session was signed out, so owner-full administrative readback remains absent.
-No protection or permission setting was changed.
+### Required checks installed; live qualification remains separate
 
-Any additive enforcement needs explicit owner settings authority, preserving
-existing rules. Use the canonical
-[identity onboarding route](https://github.com/agent-teams-ai/.github/blob/main/docs/repository-admission.md#commit-identity-onboarding)
-for its dedicated strict `commit-author-identity` rule and Actions permission
-readback. Keep native checks in a separate rule: actual GitHub Actions
-integration `15368`, contexts `native-library`, `native-qualification-gate`
-and `admission / repository-admission`. Do not unconditionally require the
-selectively emitted `native-library-node26` or path-filtered
-`portable-document` job. The aggregate already enforces all selected native
-lanes. Require the central Docs context only after its actual supported
-adoption. Successful CI alone does not establish remote enforcement.
+The [installation readback](docs/research/evidence/lmu-required-checks-20261211/readback.json)
+records the owner-authenticated Settings installation on 2026-12-11 at main
+`0716fed281fcffacd10e3dce9973a9aca903ed0e`, followed by GitHub plugin API reads
+of the actual ruleset IDs. Its result is **`configured_not_live_qualification`**.
+The existing identity caller retains the accepted alias-aware Central revision
+`77a0f46cbfc7688cbabbe12ee819e50ba6f64234`.
+
+| Installed active ruleset | Required contexts |
+| --- | --- |
+| [29291406 — Commit author identity](https://github.com/agent-teams-ai/live-module-updates/rules/29291406) | `commit-author-identity` |
+| [29291958 — LMU native quality and admission](https://github.com/agent-teams-ai/live-module-updates/rules/29291958) | `native-library`, `native-qualification-gate`, `admission / repository-admission` |
+
+Both new rules target the default branch, use strict required status checks
+bound to GitHub Actions integration `15368`, and have no bypass actors. The
+authenticated installation actor's readback is `current_user_can_bypass: never`
+for both. Existing history/review ruleset `28503084` and its settings remain
+unchanged. The three native/admission contexts succeeded on resulting main;
+the identity success belongs to the reviewed PR head identified above.
+
+The owner-authenticated organization and repository Actions Settings UI showed
+`default_workflow_permissions: read` and
+`can_approve_pull_request_reviews: false`, unchanged. The repository approval
+control was disabled. These are visible Settings observations, not administrative
+API responses. Administrative API reads still return HTTP 403 to the integration;
+that capability limitation no longer prevents recording the installed rules and
+their actual readback through the available owner route.
+
+No new PR-specific merge-denial experiment or all-organization administrative
+API audit is claimed. The selectively emitted `native-library-node26` and
+path-filtered `portable-document` job are not unconditionally required; the
+aggregate enforces every selected native lane. The central Docs context is not
+installed while ordinary first-admission remains pending. Configuration readback,
+successful source checks and live enforcement qualification remain distinct.
 
 Source implementation, ordinary Docs adoption, Central registration, effective
 remote enforcement, exact private artifact qualification and product admission

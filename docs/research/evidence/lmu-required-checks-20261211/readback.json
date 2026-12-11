@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "kind": "owner_authenticated_installation_observation",
+  "qualificationResult": "configured_not_live_qualification",
+  "observedAtUtc": "2026-12-11 15:28:52 UTC",
+  "repository": "agent-teams-ai/live-module-updates",
+  "repositoryId": 1469193941,
+  "sourceHeadAtInstallation": "0716fed281fcffacd10e3dce9973a9aca903ed0e",
+  "installationActor": {
+    "login": "777genius",
+    "id": 13103045,
+    "route": "GitHub Settings through the connected Chrome extension; account independently observed in its user menu"
+  },
+  "rulesets": [
+    {
+      "id": 28503084,
+      "name": "Main changes - owner approval",
+      "target": "branch",
+      "source_type": "Repository",
+      "source": "agent-teams-ai/live-module-updates",
+      "enforcement": "active",
+      "conditions": {
+        "ref_name": {
+          "exclude": [],
+          "include": [
+            "~DEFAULT_BRANCH",
+            "refs/heads/main"
+          ]
+        }
+      },
+      "rules": [
+        {
+          "type": "deletion"
+        },
+        {
+          "type": "non_fast_forward"
+        },
+        {
+          "type": "creation"
+        },
+        {
+          "type": "pull_request",
+          "parameters": {
+            "required_approving_review_count": 1,
+            "dismiss_stale_reviews_on_push": true,
+            "required_reviewers": [
+              {
+                "minimum_approvals": 1,
+                "file_patterns": [
+                  "*",
+                  "**/*"
+                ],
+                "reviewer": {
+                  "id": 20957627,
+                  "type": "Team"
+                }
+              }
+            ],
+            "require_code_owner_review": false,
+            "dismissal_restriction": {
+              "enabled": true,
+              "allowed_actors": [
+                {
+                  "id": 13103045,
+                  "type": "User"
+                }
+              ]
+            },
+            "require_last_push_approval": false,
+            "required_review_thread_resolution": true,
+            "require_extra_approval_for_unattributed_changes": true,
+            "allowed_merge_methods": [
+              "merge",
+              "squash",
+              "rebase"
+            ]
+          }
+        }
+      ],
+      "node_id": "RRS_lACqUmVwb3NpdG9yec5Xkh7VzgGy7Cw",
+      "created_at": "2026-12-01T20:38:54.297+02:00",
+      "updated_at": "2026-12-01T22:40:37.898+02:00",
+      "bypass_actors": [
+        {
+          "actor_id": 20957627,
+          "actor_type": "Team",
+          "bypass_mode": "always"
+        }
+      ],
+      "current_user_can_bypass": "always",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/agent-teams-ai/live-module-updates/rulesets/28503084"
+        },
+        "html": {
+          "href": "https://github.com/agent-teams-ai/live-module-updates/rules/28503084"
+        }
+      }
+    },
+    {
+      "id": 29291406,
+      "name": "Commit author identity",
+      "target": "branch",
+      "source_type": "Repository",
+      "source": "agent-teams-ai/live-module-updates",
+      "enforcement": "active",
+      "conditions": {
+        "ref_name": {
+          "exclude": [],
+          "include": [
+            "~DEFAULT_BRANCH"
+          ]
+        }
+      },
+      "rules": [
+        {
+          "type": "required_status_checks",
+          "parameters": {
+            "strict_required_status_checks_policy": true,
+            "do_not_enforce_on_create": false,
+            "required_status_checks": [
+              {
+                "context": "commit-author-identity",
+                "integration_id": 15368
+              }
+            ]
+          }
+        }
+      ],
+      "node_id": "RRS_lACqUmVwb3NpdG9yec5Xkh7VzgG-844",
+      "created_at": "2026-12-11T17:23:18.944+02:00",
+      "updated_at": "2026-12-11T17:23:19.034+02:00",
+      "bypass_actors": [],
+      "current_user_can_bypass": "never",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/agent-teams-ai/live-module-updates/rulesets/29291406"
+        },
+        "html": {
+          "href": "https://github.com/agent-teams-ai/live-module-updates/rules/29291406"
+        }
+      }
+    },
+    {
+      "id": 29291958,
+      "name": "LMU native quality and admission",
+      "target": "branch",
+      "source_type": "Repository",
+      "source": "agent-teams-ai/live-module-updates",
+      "enforcement": "active",
+      "conditions": {
+        "ref_name": {
+          "exclude": [],
+          "include": [
+            "~DEFAULT_BRANCH"
+          ]
+        }
+      },
+      "rules": [
+        {
+          "type": "required_status_checks",
+          "parameters": {
+            "strict_required_status_checks_policy": true,
+            "do_not_enforce_on_create": false,
+            "required_status_checks": [
+              {
+                "context": "native-library",
+                "integration_id": 15368
+              },
+              {
+                "context": "native-qualification-gate",
+                "integration_id": 15368
+              },
+              {
+                "context": "admission / repository-admission",
+                "integration_id": 15368
+              }
+            ]
+          }
+        }
+      ],
+      "node_id": "RRS_lACqUmVwb3NpdG9yec5Xkh7VzgG-9bY",
+      "created_at": "2026-12-11T17:28:14.106+02:00",
+      "updated_at": "2026-12-11T17:28:14.165+02:00",
+      "bypass_actors": [],
+      "current_user_can_bypass": "never",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/agent-teams-ai/live-module-updates/rulesets/29291958"
+        },
+        "html": {
+          "href": "https://github.com/agent-teams-ai/live-module-updates/rules/29291958"
+        }
+      }
+    }
+  ],
+  "preservedExistingRuleset": {
+    "id": 28503084,
+    "updatedAtUnchanged": "2026-12-01T22:40:37.898+02:00",
+    "settingsUnchanged": true
+  },
+  "settingsObservations": [
+    {
+      "url": "https://github.com/organizations/agent-teams-ai/settings/actions",
+      "scope": "organization",
+      "method": "owner-authenticated visible Settings DOM",
+      "default_workflow_permissions": "read",
+      "can_approve_pull_request_reviews": false,
+      "modified": false
+    },
+    {
+      "url": "https://github.com/agent-teams-ai/live-module-updates/settings/actions",
+      "scope": "repository",
+      "method": "owner-authenticated visible Settings DOM",
+      "default_workflow_permissions": "read",
+      "can_approve_pull_request_reviews": false,
+      "controlDisabled": true,
+      "modified": false
+    },
+    {
+      "url": "https://github.com/agent-teams-ai/live-module-updates/settings/branches",
+      "scope": "repository",
+      "method": "owner-authenticated visible Settings DOM",
+      "classicBranchProtectionRulesObserved": 0,
+      "modified": false
+    }
+  ],
+  "verification": {
+    "administrativeApiRead": {
+      "available": false,
+      "status": 403,
+      "reason": "Resource not accessible by integration"
+    },
+    "rulesetApiRead": {
+      "available": true,
+      "route": "Connected GitHub plugin GET rulesets by actual installed IDs",
+      "newRulesetCurrentUserBypass": "never"
+    },
+    "observedActualSourceHeadUnchanged": true,
+    "canonicalIdentityCallerPin": "77a0f46cbfc7688cbabbe12ee819e50ba6f64234",
+    "canonicalPolicySource": "196356a0f1f1d7fddcede5afcbb9d6fa4ee2c7c8",
+    "priorQualifiedPr": {
+      "number": 60,
+      "head": "b9d337290240904c2933a914ead0a0e63437ed9a",
+      "commitAuthorIdentity": "success"
+    },
+    "nativeMain": {
+      "head": "0716fed281fcffacd10e3dce9973a9aca903ed0e",
+      "contexts": [
+        "native-library",
+        "native-qualification-gate",
+        "admission / repository-admission"
+      ],
+      "result": "success"
+    },
+    "limitations": [
+      "No newly executed PR-specific merge-denial experiment is claimed.",
+      "No all-organization administrative API audit was run.",
+      "Browser settings observations are not represented as administrative API responses.",
+      "Central ordinary first-admission, product admission and the real independent human trial #46 remain separate.",
+      "The identity workflow reports on PR heads; no identity status is claimed on the squash main SHA."
+    ]
+  }
+}
+
