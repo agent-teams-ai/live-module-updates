@@ -1,0 +1,1 @@
+$ agent-teams-docs new --consumer . --profile docs.config.yaml --type reference --id docs.reference.lmu-scale-and-continuity-plan --title 'LMU scale and continuity plan' --owner live-module-updates/maintainers --summary 'Bounded plan for large-scale LMU adoption, publication observation, finite history cost and cross-project qualification.' --dry-run

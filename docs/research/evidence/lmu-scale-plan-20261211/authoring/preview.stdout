@@ -1,0 +1,37 @@
+[ERR_PNPM_UNSAFE_MODULES_DIR] Refusing to remove the modules directory at "/workspace/scratch/34de708cc2a3/lmu-implementation/node_modules" because its resolved target is not a strict subdirectory of the project root at "/tmp/lmu-scale-20261211".
+[WARN] The install that runs before scripts failed, so your node_modules may be out of sync with your lockfile. Set "verifyDepsBeforeRun: false" to skip this install.
+docs.new: success
+Document: docs/reference/lmu-scale-and-continuity-plan.md
+Plan: sha256:71c5ac26261e882199d37c06acb2388a76c0d1c5dfa3c332c0465f0dda28d38e
+Compiled document:
+---
+id: docs.reference.lmu-scale-and-continuity-plan
+type: reference
+status: proposed
+owner: live-module-updates/maintainers
+summary: Bounded plan for large-scale LMU adoption, publication observation, finite history cost and cross-project qualification.
+---
+
+# LMU scale and continuity plan
+
+## Overview
+
+REPLACE_ME
+
+## Contract
+
+REPLACE_ME
+
+## Examples
+
+REPLACE_ME
+
+Compiled frontmatter:
+id: docs.reference.lmu-scale-and-continuity-plan
+type: reference
+status: proposed
+owner: live-module-updates/maintainers
+summary: Bounded plan for large-scale LMU adoption, publication observation, finite history cost and cross-project qualification.
+Compiled metadata: {"id":"docs.reference.lmu-scale-and-continuity-plan","type":"reference","status":"proposed","owner":"live-module-updates/maintainers","summary":"Bounded plan for large-scale LMU adoption, publication observation, finite history cost and cross-project qualification."}
+Compiled relations: {"blockedBy":[],"related":[]}
+Compiled anchors: []

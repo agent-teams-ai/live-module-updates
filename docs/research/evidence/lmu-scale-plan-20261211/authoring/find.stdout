@@ -1,0 +1,13 @@
+[ERR_PNPM_UNSAFE_MODULES_DIR] Refusing to remove the modules directory at "/workspace/scratch/34de708cc2a3/lmu-implementation/node_modules" because its resolved target is not a strict subdirectory of the project root at "/tmp/lmu-scale-20261211".
+[WARN] The install that runs before scripts failed, so your node_modules may be out of sync with your lockfile. Set "verifyDepsBeforeRun: false" to skip this install.
+docs.find: success
+Matches: 9
+docs.architecture.application-foundation | explanation | proposed | live-module-updates/maintainers | docs/architecture/application-foundation.md | Application foundation: begin with qualified modules, preserve upgrade paths
+docs.architecture.continuous-evolution-vision-2026-11-23 | explanation | active | live-module-updates/maintainers | docs/architecture/continuous-evolution-vision-2026-11-23.md | Continuous evolution as the greenfield architecture objective
+docs.architecture.foundation-strategy-review-2026-11-23 | explanation | proposed | live-module-updates/maintainers | docs/architecture/foundation-strategy-review-2026-11-23.md | A replaceable foundation, not a universal hot-reload framework
+docs.plans.agent-handoff-qualification-plan | reference | active | live-module-updates/maintainers | docs/plans/agent-handoff-qualification-plan.md | Agent-initiated replacement and provider continuation — qualification plan
+docs.plans.competitive-extension-implementation-plan | reference | active | live-module-updates/maintainers | docs/plans/competitive-extension-implementation-plan.md | Competitive extension and live-evolution implementation plan
+docs.plans.first-operation-implementation-plan | reference | active | live-module-updates/maintainers | docs/plans/first-operation-implementation-plan.md | First complete operation: implementation plan
+docs.plans.module-authoring-implementation-plan | reference | active | live-module-updates/maintainers | docs/plans/module-authoring-implementation-plan.md | Modular authoring foundation — implementation plan
+docs.reviews.tooling-and-module-reuse-2026-11-27 | reference | active | live-module-updates/maintainers | docs/reviews/tooling-and-module-reuse-2026-11-27.md | Tooling and module reuse review, 2026-11-27
+docs.status | reference | active | live-module-updates/maintainers | docs/status.md | Foundation status and source map

@@ -1,0 +1,10 @@
+{
+  "schema": "lmu.local-history-diagnostic/v1",
+  "sourceCommit": "43c03c7a66776b80e0348d4fe7b51032e8b97a8c",
+  "evidenceClass": "local-scratch-only-source-comparison",
+  "archive": "history-diagnostic.tar.xz",
+  "bytes": 276088,
+  "sha256": "f4fcdf160909912db1ddcfe053671ed5a904bc0cf94185cd06da8c2de2c80891",
+  "packetManifestSha256": "06d0fccb04d31db90e9dc1a2ec84fe6532241b528198e819b85367225f4bd572",
+  "scope": "Node26.12.1/TypeScript7.0.2; in-memory owners; baseline and two exact scratch variants; original failures retained; no native/SLA/OpenClaw performance claim"
+}
