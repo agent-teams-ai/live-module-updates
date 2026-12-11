@@ -1,0 +1,119 @@
+$ pnpm run docs:check && pnpm run check:fast
+$ agent-teams-docs check
+docs.check: success
+Project: agent-teams-ai/live-module-updates
+Catalog: complete (60 documents)
+Adoption: valid
+$ pnpm run quality:compiler-floor && pnpm run quality:fms && pnpm run quality:topology && pnpm run quality:scope && pnpm run typecheck
+$ node scripts/check-compiler-floor.ts
+Root, Foundation and Stack resolve initialized TypeScript 7.0.2
+$ node scripts/check-feature-module.ts
+{
+  "standard": {
+    "id": "agent-teams.feature-module-standard",
+    "version": "v1.1",
+    "digest": "sha256:cfa088ef7396139554fe5e3bcc839271b23299c6b60c569a3a7f1cd7c9f0bc6c"
+  },
+  "module": "live-module-updates",
+  "files": 19,
+  "tests": 10,
+  "features": [
+    {
+      "id": "update-operation",
+      "name": "update-operation",
+      "root": "src/features/update-operation",
+      "depth": 1
+    }
+  ],
+  "metrics": [
+    {
+      "id": "update-operation",
+      "depth": 1,
+      "sourceFiles": 16,
+      "testFiles": 10,
+      "subFeatures": 0,
+      "groups": {}
+    }
+  ]
+}
+$ node scripts/check-quality-topology.ts --check
+$ agent-teams-foundation quality check --consumer . --scope-only
+Foundation check: passed
+Foundation version: 4.0.3
+Coverage: selected
+Diagnostics: 0 error(s), 0 warning(s), 0 info
+
+quality.source-coverage: passed
+$ stack-toolchain compile --project tsconfig.json && stack-toolchain compile --project tsconfig.portable.json && stack-toolchain compile --project tsconfig.tools.json && stack-toolchain compile --project tsconfig.tests.json
+compile: passed
+{
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "",
+  "stderr": "",
+  "facts": {
+    "initiatingCause": "exit",
+    "completionRequestedBeforeExitObservation": false,
+    "observedExit": {
+      "exitCode": 0,
+      "signal": null
+    },
+    "lateFailureCodes": [],
+    "outputBounded": true,
+    "incompleteCustody": false
+  }
+}
+compile: passed
+{
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "",
+  "stderr": "",
+  "facts": {
+    "initiatingCause": "exit",
+    "completionRequestedBeforeExitObservation": false,
+    "observedExit": {
+      "exitCode": 0,
+      "signal": null
+    },
+    "lateFailureCodes": [],
+    "outputBounded": true,
+    "incompleteCustody": false
+  }
+}
+compile: passed
+{
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "",
+  "stderr": "",
+  "facts": {
+    "initiatingCause": "exit",
+    "completionRequestedBeforeExitObservation": false,
+    "observedExit": {
+      "exitCode": 0,
+      "signal": null
+    },
+    "lateFailureCodes": [],
+    "outputBounded": true,
+    "incompleteCustody": false
+  }
+}
+compile: passed
+{
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "",
+  "stderr": "",
+  "facts": {
+    "initiatingCause": "exit",
+    "completionRequestedBeforeExitObservation": false,
+    "observedExit": {
+      "exitCode": 0,
+      "signal": null
+    },
+    "lateFailureCodes": [],
+    "outputBounded": true,
+    "incompleteCustody": false
+  }
+}

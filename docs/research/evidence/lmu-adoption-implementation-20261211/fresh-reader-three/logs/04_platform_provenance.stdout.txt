@@ -1,0 +1,317 @@
+Linux 89695e5bcd5d 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64 GNU/Linux
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.7
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin/node
+{
+  "version": "v26.12.1",
+  "execPath": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin/node",
+  "platform": "linux",
+  "arch": "x64",
+  "versions": {
+    "node": "26.12.1",
+    "acorn": "8.19.0",
+    "ada": "4.0.0",
+    "amaro": "1.1.11",
+    "ares": "1.34.9",
+    "brotli": "1.2.0",
+    "cldr": "48.0",
+    "icu": "78.3",
+    "libffi": "3.8.0",
+    "lief": "1.0.0",
+    "llhttp": "9.4.3",
+    "merve": "1.2.2",
+    "modules": "147",
+    "napi": "10",
+    "nbytes": "0.1.4",
+    "ncrypto": "0.0.1",
+    "nghttp2": "1.70.0",
+    "nghttp3": "",
+    "ngtcp2": "",
+    "openssl": "3.5.9",
+    "simdjson": "5.0.3",
+    "simdutf": "7.7.0",
+    "sqlite": "3.54.0",
+    "tz": "2026e",
+    "undici": "8.12.2",
+    "unicode": "17.0",
+    "uv": "1.52.1",
+    "uvwasi": "0.0.23",
+    "v8": "14.6.202.34-node.40",
+    "zlib": "1.3.2.1-motley-456ae73",
+    "zstd": "1.5.7"
+  }
+}
+/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/npm
+/opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/bin/npm-cli.js
+npm executable: /opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/bin/npm-cli.js
+npm shebang: #!/usr/bin/env node
+npm package path: /opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/package.json
+npm package: {
+  "version": "11.21.3",
+  "name": "npm",
+  "description": "a package manager for JavaScript",
+  "workspaces": [
+    "docs",
+    "smoke-tests",
+    "mock-globals",
+    "mock-registry",
+    "workspaces/*"
+  ],
+  "files": [
+    "bin/",
+    "lib/",
+    "index.js",
+    "docs/content/",
+    "docs/output/",
+    "man/"
+  ],
+  "keywords": [
+    "install",
+    "modules",
+    "package manager",
+    "package.json"
+  ],
+  "homepage": "https://docs.npmjs.com/",
+  "author": "GitHub Inc.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/npm/cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/npm/cli/issues"
+  },
+  "directories": {
+    "doc": "./doc",
+    "man": "./man"
+  },
+  "main": "./index.js",
+  "bin": {
+    "npm": "bin/npm-cli.js",
+    "npx": "bin/npx-cli.js"
+  },
+  "exports": {
+    ".": [
+      {
+        "default": "./index.js"
+      },
+      "./index.js"
+    ],
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@isaacs/string-locale-compare": "^1.1.0",
+    "@npmcli/arborist": "^9.9.4",
+    "@npmcli/config": "^10.14.1",
+    "@npmcli/fs": "^5.0.0",
+    "@npmcli/map-workspaces": "^5.0.3",
+    "@npmcli/metavuln-calculator": "^9.0.3",
+    "@npmcli/package-json": "^7.0.5",
+    "@npmcli/promise-spawn": "^9.0.2",
+    "@npmcli/redact": "^4.0.0",
+    "@npmcli/run-script": "^10.0.4",
+    "@sigstore/tuf": "^4.0.2",
+    "abbrev": "^4.0.0",
+    "archy": "~1.0.0",
+    "cacache": "^20.0.4",
+    "chalk": "^5.6.2",
+    "ci-info": "^4.4.0",
+    "fastest-levenshtein": "^1.0.16",
+    "fs-minipass": "^3.0.3",
+    "glob": "^13.0.6",
+    "graceful-fs": "^4.2.11",
+    "hosted-git-info": "^9.0.3",
+    "ini": "^6.0.0",
+    "init-package-json": "^8.2.5",
+    "is-cidr": "^6.0.4",
+    "json-parse-even-better-errors": "^5.0.0",
+    "libnpmaccess": "^10.0.3",
+    "libnpmdiff": "^8.1.15",
+    "libnpmexec": "^10.3.6",
+    "libnpmfund": "^7.0.29",
+    "libnpmorg": "^8.0.1",
+    "libnpmpack": "^9.1.16",
+    "libnpmpublish": "^11.2.1",
+    "libnpmsearch": "^9.0.1",
+    "libnpmteam": "^8.0.2",
+    "libnpmversion": "^8.0.4",
+    "make-fetch-happen": "^15.0.6",
+    "minimatch": "^10.2.5",
+    "minipass": "^7.1.3",
+    "minipass-pipeline": "^1.2.4",
+    "ms": "^2.1.2",
+    "node-gyp": "^12.4.0",
+    "nopt": "^9.0.0",
+    "npm-audit-report": "^7.0.0",
+    "npm-install-checks": "^8.0.0",
+    "npm-package-arg": "^13.0.2",
+    "npm-pick-manifest": "^11.0.3",
+    "npm-profile": "^12.0.2",
+    "npm-registry-fetch": "^19.1.1",
+    "npm-user-validate": "^4.0.0",
+    "p-map": "^7.0.4",
+    "pacote": "^21.5.2",
+    "parse-conflict-json": "^5.0.1",
+    "proc-log": "^6.1.0",
+    "qrcode-terminal": "^0.12.0",
+    "read": "^5.0.1",
+    "semver": "^7.8.6",
+    "spdx-expression-parse": "^4.0.0",
+    "ssri": "^13.0.1",
+    "supports-color": "^10.2.2",
+    "tar": "^7.5.22",
+    "text-table": "~0.2.0",
+    "tiny-relative-date": "^2.0.2",
+    "treeverse": "^3.0.0",
+    "validate-npm-package-name": "^7.0.2",
+    "which": "^6.0.1"
+  },
+  "bundleDependencies": [
+    "@isaacs/string-locale-compare",
+    "@npmcli/arborist",
+    "@npmcli/config",
+    "@npmcli/fs",
+    "@npmcli/map-workspaces",
+    "@npmcli/metavuln-calculator",
+    "@npmcli/package-json",
+    "@npmcli/promise-spawn",
+    "@npmcli/redact",
+    "@npmcli/run-script",
+    "@sigstore/tuf",
+    "abbrev",
+    "archy",
+    "cacache",
+    "chalk",
+    "ci-info",
+    "fastest-levenshtein",
+    "fs-minipass",
+    "glob",
+    "graceful-fs",
+    "hosted-git-info",
+    "ini",
+    "init-package-json",
+    "is-cidr",
+    "json-parse-even-better-errors",
+    "libnpmaccess",
+    "libnpmdiff",
+    "libnpmexec",
+    "libnpmfund",
+    "libnpmorg",
+    "libnpmpack",
+    "libnpmpublish",
+    "libnpmsearch",
+    "libnpmteam",
+    "libnpmversion",
+    "make-fetch-happen",
+    "minimatch",
+    "minipass",
+    "minipass-pipeline",
+    "ms",
+    "node-gyp",
+    "nopt",
+    "npm-audit-report",
+    "npm-install-checks",
+    "npm-package-arg",
+    "npm-pick-manifest",
+    "npm-profile",
+    "npm-registry-fetch",
+    "npm-user-validate",
+    "p-map",
+    "pacote",
+    "parse-conflict-json",
+    "proc-log",
+    "qrcode-terminal",
+    "read",
+    "semver",
+    "spdx-expression-parse",
+    "ssri",
+    "supports-color",
+    "tar",
+    "text-table",
+    "tiny-relative-date",
+    "treeverse",
+    "validate-npm-package-name",
+    "which"
+  ],
+  "devDependencies": {
+    "@npmcli/docs": "^1.0.0",
+    "@npmcli/eslint-config": "^5.1.0",
+    "@npmcli/git": "^7.0.2",
+    "@npmcli/mock-globals": "^1.0.0",
+    "@npmcli/mock-registry": "^1.0.0",
+    "@npmcli/template-oss": "4.29.0",
+    "@tufjs/repo-mock": "^4.0.0",
+    "ajv": "^8.12.0",
+    "ajv-formats": "^3.0.1",
+    "ajv-formats-draft2019": "^1.6.1",
+    "cli-table3": "^0.6.4",
+    "diff": "^8.0.4",
+    "nock": "^13.4.0",
+    "npm-packlist": "^10.0.4",
+    "remark": "^15.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-github": "^12.0.0",
+    "rimraf": "^6.0.1",
+    "spawk": "^1.7.1",
+    "tap": "^16.3.9"
+  },
+  "scripts": {
+    "dependencies": "node scripts/bundle-and-gitignore-deps.js && node scripts/dependency-graph.js",
+    "dumpconf": "env | grep npm | sort | uniq",
+    "licenses": "npx licensee --production --errors-only",
+    "test": "tap",
+    "test:nocolor": "CI=true tap -Rclassic",
+    "test-all": "node . run test --workspaces --include-workspace-root --if-present",
+    "snap": "tap",
+    "prepack": "node . run build -w docs",
+    "posttest": "node . run lint",
+    "lint": "node . run eslint",
+    "lintfix": "node . run eslint -- --fix",
+    "lint-all": "node . run lint --workspaces --include-workspace-root --if-present",
+    "resetdeps": "node scripts/resetdeps.js",
+    "rp-pull-request": "node scripts/update-authors.js",
+    "postlint": "template-oss-check",
+    "template-oss-apply": "template-oss-apply --force",
+    "eslint": "eslint \"**/*.{js,cjs,ts,mjs,jsx,tsx}\""
+  },
+  "tap": {
+    "test-env": [
+      "LC_ALL=sk"
+    ],
+    "timeout": 600,
+    "nyc-arg": [
+      "--exclude",
+      "docs/**",
+      "--exclude",
+      "smoke-tests/**",
+      "--exclude",
+      "mock-globals/**",
+      "--exclude",
+      "mock-registry/**",
+      "--exclude",
+      "workspaces/**",
+      "--exclude",
+      "tap-snapshots/**"
+    ],
+    "test-ignore": "^(docs|smoke-tests|mock-globals|mock-registry|workspaces)/"
+  },
+  "templateOSS": {
+    "//@npmcli/template-oss": "This file is partially managed by @npmcli/template-oss. Edits may be overwritten.",
+    "version": "4.29.0",
+    "content": "./scripts/template-oss/root.js",
+    "updateNpm": false
+  },
+  "license": "Artistic-2.0",
+  "engines": {
+    "node": "^20.17.0 || >=22.9.0"
+  }
+}
+cache inventory after npm --version: []
+guide sha256: 6ec68c458199f6e6e65a9e5bad9281432ec3063b6f63487728e14ac277c769d9

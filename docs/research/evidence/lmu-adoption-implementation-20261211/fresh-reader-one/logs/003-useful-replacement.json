@@ -1,0 +1,17 @@
+{
+  "sequence": 3,
+  "kind": "tutorial_shell_block",
+  "label": "useful-replacement",
+  "guide_shell_block_index": 2,
+  "command": "node --input-type=module <<'JS'\nimport assert from 'node:assert/strict';\nimport { readFile } from 'node:fs/promises';\nimport { runOrdinaryConsumer } from './consumer-contract.ts';\nconst inputs = JSON.parse(await readFile('inputs.json', 'utf8'));\nconst lock = JSON.parse(await readFile('package-lock.json', 'utf8'));\nassert.equal(lock.packages['node_modules/live-module-updates'].integrity, inputs.integrity);\nassert.deepEqual(Object.keys(lock.packages).sort(), ['', 'node_modules/live-module-updates']);\nconsole.log(JSON.stringify(await runOrdinaryConsumer(), null, 2));\nJS",
+  "shell": "bash -c",
+  "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-one/consumer/lmu-first-update",
+  "started_at": "2026-12-11T19:26:03.049416+00:00",
+  "finished_at": "2026-12-11T19:26:03.227569+00:00",
+  "elapsed_seconds": 0.17816374500034726,
+  "exit_code": 0,
+  "stdout": "{\n  \"value\": 42,\n  \"next\": 63,\n  \"retained\": 42,\n  \"nestedGeneration\": \"A\",\n  \"incompatibleBeforeEvaluation\": true,\n  \"refusedAfterClose\": true,\n  \"releases\": 2,\n  \"initialFailureReleases\": 1,\n  \"publicationRefusalRecovered\": true\n}\n",
+  "stderr": "",
+  "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/logs/003-useful-replacement.stdout",
+  "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/logs/003-useful-replacement.stderr"
+}

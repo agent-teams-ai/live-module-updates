@@ -1,0 +1,406 @@
+import { createUpdateRuntime, type CleanupReport, type InvocationOutcome, type ModuleEntry, type UpdateAuthority } from "live-module-updates";
+import { consumerCandidate, createConsumerAuthority } from "./consumer-authority.ts";
+
+function equal(actual: unknown, expected: unknown, message: string): void {
+  if (actual !== expected) { throw new Error(message); }
+}
+function returned(outcome: InvocationOutcome<number>, generation: string, expected: number): number {
+  if (outcome.status !== "returned") { throw new Error("useful invocation did not return"); }
+  equal(outcome.generationId, generation, "invocation used the wrong generation");
+  equal(outcome.value, expected, "useful multiplication result differs");
+  return outcome.value;
+}
+function resource() {
+  let alive = true;
+  let releases = 0;
+  let original: Promise<CleanupReport> | undefined;
+  return {
+    alive: () => alive, releases: () => releases,
+    release: () => {
+      original ??= Promise.resolve().then(() => { alive = false; releases += 1; return { complete: true, settled: true, debts: [] }; });
+      return original;
+    },
+  };
+}
+
+/** Construction transfers nothing on failure; the caller still owns its original resource. */
+async function constructionFailure(): Promise<number> {
+  const native = createConsumerAuthority("construction-failure");
+  const initial = resource();
+  let rejected = false;
+  try {
+    const unexpected = createUpdateRuntime<readonly [number], number>({
+      domainId: "construction-failure", authority: native.authority,
+      initial: { candidate: consumerCandidate("different-head"), invoke: (_context, value) => value * 2, release: initial.release },
+      compatibility: { check: () => ({ status: "compatible" }) },
+      preparation: { open: () => { throw new Error("construction cannot prepare a candidate"); } },
+      limits: { maxAttempts: 2, maxCandidates: 1, maxRetainedPredecessors: 1, maxActiveWork: 4 },
+    });
+    await unexpected.close();
+  } catch (cause) { if (!(cause instanceof TypeError)) { throw cause; } rejected = true; }
+  finally { native.dispose(); }
+  equal(rejected, true, "mismatched initial generation was accepted");
+  equal(initial.alive(), true, "failed construction transferred or closed initial ownership");
+  equal(initial.releases(), 0, "failed construction released the caller's resource");
+  await initial.release();
+  equal(initial.alive(), false, "caller could not release its retained initial owner");
+  return initial.releases();
+}
+
+/** A definite policy refusal retires only that candidate; a distinct request can still succeed. */
+async function publicationRefusal(): Promise<boolean> {
+  const native = createConsumerAuthority("publication-refusal");
+  const initial = resource();
+  const owners = new Map<string, ReturnType<typeof resource>>();
+  const authority: UpdateAuthority = { ...native.authority, publish: request => request.attemptId === "policy-refused"
+    ? { status: "refused", request, reason: "consumer-policy" } : native.authority.publish(request) };
+  const runtime = createUpdateRuntime<readonly [number], number>({
+    domainId: "publication-refusal", authority,
+    initial: { candidate: consumerCandidate("A"), invoke: (_context, value) => value * 2, release: initial.release },
+    compatibility: { check: () => ({ status: "compatible" }) },
+    preparation: { open: context => {
+      let acquired: ReturnType<typeof resource> | undefined;
+      return {
+        prepare: () => { acquired = resource(); owners.set(context.request.candidate.generationId, acquired);
+          return { invoke: (_context, value) => value * 3 }; },
+        close: () => acquired?.release() ?? Promise.resolve({ complete: true, settled: true, debts: [] }),
+      };
+    } },
+    limits: { maxAttempts: 3, maxCandidates: 1, maxRetainedPredecessors: 1, maxActiveWork: 4 },
+  });
+  try {
+    const request = { attemptId: "policy-refused", candidate: consumerCandidate("refused-generation") };
+    const refusal = runtime.startUpdate(request);
+    if (refusal.status === "refused") { throw new Error("policy request was not prepared"); }
+    const original = await refusal.handle.completion;
+    equal(original.preparation.status, "ready", "policy refusal did not exercise prepared custody");
+    equal(original.publication.status, "refused", "definite refusal was changed into a receipt or unknown");
+    equal(owners.get("refused-generation")?.alive(), false, "refused candidate was not retired");
+    equal(initial.alive(), true, "refusal disposed the current generation");
+    returned(await runtime.invoke(21), "A", 42);
+    const next = runtime.startUpdate({ attemptId: "new-authorized-attempt", candidate: consumerCandidate("B") });
+    if (next.status === "refused") { throw new Error("distinct authorized attempt was refused"); }
+    equal((await next.handle.completion).publication.status, "committed", "authorized replacement did not commit");
+    returned(await runtime.invoke(21), "B", 63);
+    const replay = runtime.startUpdate(request);
+    if (replay.status !== "replayed") { throw new Error("original refusal history was lost"); }
+    equal(replay.handle, refusal.handle, "refusal replay returned another operation");
+    equal(await replay.handle.completion, original, "later success rewrote the original refusal");
+    equal(refusal.handle.inspect().publication.status, "refused", "current inspect forgot the definite refusal");
+    return true;
+  } finally { await runtime.close(); native.dispose(); }
+}
+
+/** This same consumer runs outside the producer using its installed public declarations. */
+export async function runOrdinaryConsumer() {
+  const native = createConsumerAuthority("ordinary-consumer");
+  const entered = Promise.withResolvers<void>();
+  const resume = Promise.withResolvers<void>();
+  const published = Promise.withResolvers<void>();
+  const initial = resource();
+  const owners = new Map<string, ReturnType<typeof resource>>();
+  let acquisitions = 0;
+  let nestedGeneration = "";
+  const entry = (generation: string, owner: ReturnType<typeof resource>, multiplier: number): ModuleEntry<readonly [number, boolean?], number> => async (context, value, hold = false) => {
+    equal(owner.alive(), true, "provider used its released owner");
+    if (hold) {
+      entered.resolve(); await resume.promise;
+      const child = await context.invoke(value);
+      if (child.status !== "returned") { throw new Error("retained nested work did not return"); }
+      nestedGeneration = child.generationId;
+      return returned(child, generation, value * multiplier);
+    }
+    return value * multiplier;
+  };
+  const authority: UpdateAuthority = { ...native.authority, publish: async request => {
+    const result = await native.authority.publish(request);
+    if (result.status === "committed") { published.resolve(); }
+    return result;
+  } };
+  const runtime = createUpdateRuntime<readonly [number, boolean?], number>({
+    domainId: "ordinary-consumer", authority,
+    initial: { candidate: consumerCandidate("A"), invoke: entry("A", initial, 2), release: initial.release },
+    compatibility: { check: ({ candidate }) => candidate.contract.id === "multiply" && candidate.contract.revision === "1"
+      ? { status: "compatible" } : { status: "refused", reason: "unsupported-contract" } },
+    preparation: { open: context => {
+      let acquired: ReturnType<typeof resource> | undefined;
+      const generation = context.request.candidate.generationId;
+      return {
+        prepare: () => {
+          const owner = resource(); acquired = owner; acquisitions += 1; owners.set(generation, owner);
+          return { invoke: entry(generation, owner, generation === "B" ? 3 : 4) };
+        },
+        close: () => acquired?.release() ?? Promise.resolve({ complete: true, settled: true, debts: [] }),
+      };
+    } },
+    limits: { maxAttempts: 3, maxCandidates: 1, maxRetainedPredecessors: 1, maxActiveWork: 4 },
+  });
+  try {
+    const value = returned(await runtime.invoke(21), "A", 42);
+    const incompatible = runtime.startUpdate({ attemptId: "incompatible", candidate: consumerCandidate("unsupported", "2") });
+    if (incompatible.status === "refused") { throw new Error("compatibility must be observed on the accepted handle"); }
+    const rejected = await incompatible.handle.completion;
+    equal(rejected.planning.status, "refused", "unsupported contract was not refused");
+    equal(rejected.preparation.status, "not-started", "incompatible candidate reached preparation");
+    equal(acquisitions, 0, "incompatible candidate acquired a resource");
+    equal(owners.size, 0, "candidate owner was acquired before compatibility passed");
+    const held = runtime.invoke(21, true);
+    await entered.promise;
+    const update = runtime.startUpdate({ attemptId: "replace-with-b", candidate: consumerCandidate("B") });
+    if (update.status === "refused") { throw new Error("compatible replacement was not admitted"); }
+    // Publication and useful B are observed before releasing A; completion waits for A retirement.
+    await published.promise;
+    const replacementOwner = owners.get("B");
+    if (replacementOwner === undefined) { throw new Error("published B has no actual owner"); }
+    equal(native.observeHead().generationId, "B", "publication did not change canonical routing");
+    const next = returned(await runtime.invoke(21), "B", 63);
+    equal(initial.alive(), true, "A resource was retired while its invocation was held");
+    equal(initial.releases(), 0, "A resource released before actual work settlement");
+    resume.resolve();
+    const retained = returned(await held, "A", 42);
+    const completed = await update.handle.completion;
+    equal(completed.publication.status, "committed", "original publication was not committed");
+    equal(nestedGeneration, "A", "nested work changed generation across await");
+    equal(initial.alive(), false, "retired A resource remains alive");
+    equal(initial.releases(), 1, "A original cleanup did not run exactly once");
+    equal(replacementOwner.alive(), true, "retirement of A disposed B");
+    returned(await runtime.invoke(7), "B", 21);
+    // A second replacement detects a disposer accidentally bound to a shared latest-owner pointer.
+    const repeated = runtime.startUpdate({ attemptId: "replace-with-c", candidate: consumerCandidate("C") });
+    if (repeated.status === "refused") { throw new Error("second replacement was not admitted"); }
+    equal((await repeated.handle.completion).publication.status, "committed", "second replacement did not commit");
+    const successorOwner = owners.get("C");
+    if (successorOwner === undefined) { throw new Error("published C has no actual owner"); }
+    equal(replacementOwner.alive(), false, "retirement did not close B's original owner");
+    equal(replacementOwner.releases(), 1, "B original cleanup did not run exactly once");
+    equal(successorOwner.alive(), true, "B's disposer closed C's owner");
+    const successor = returned(await runtime.invoke(21), "C", 84);
+    const closing = runtime.close();
+    const refused = await runtime.invoke(7);
+    if (refused.status !== "refused" || refused.reason !== "boundary-closed") { throw new Error("closed runtime admitted new work"); }
+    equal(runtime.close(), closing, "close replaced its original promise");
+    const closed = await closing;
+    equal(closed.complete, true, "close was incomplete");
+    equal(runtime.inspect().ownershipReleased, true, "closed runtime retains ownership");
+    equal(successorOwner.alive(), false, "C resource survived its actual close");
+    equal(successorOwner.releases(), 1, "C original cleanup did not run exactly once");
+    return { value, next, retained, nestedGeneration, successor, exactOwnerBinding: true, incompatibleBeforeEvaluation: acquisitions === 2,
+      refusedAfterClose: true, releases: initial.releases() + replacementOwner.releases() + successorOwner.releases(),
+      initialFailureReleases: await constructionFailure(), publicationRefusalRecovered: await publicationRefusal() };
+  } finally {
+    resume.resolve();
+    await runtime.close();
+    native.dispose();
+  }
+}
+{"file": "setup.mjs", "bytes": 2420, "sha256": "b4616a2fd944555c7060bdaa48f1e1206c30d192c9080c6a8fb453f08dfa38c4"}
+{"file": "inputs.json", "bytes": 336, "sha256": "cafecbf9cbce6d14d09ee311875a97dac59f29b9766553816e54e29d160e7cc0"}
+{"file": "package.json", "bytes": 168, "sha256": "670109ca46ac8c29d5db085f61036d90216eb18c1c84a07da767b2d17499435b"}
+{"file": "package-lock.json", "bytes": 800, "sha256": "b50fd40c5a76405a18d30e15b5fc38e6ede83d47ae7344a21a14d5903f0718de"}
+{"file": "consumer-contract.ts", "bytes": 12108, "sha256": "e497223b222a65a823f55ef9b1bc553b894f794f1163a544c9a9af01b33018fc"}
+{"file": "consumer-authority.ts", "bytes": 4651, "sha256": "408820b443fdbd9aec5904ad39030543c9cb891e336f0a2e7914331dc17c2629"}
+{"file": "consumer-testing.ts", "bytes": 1454, "sha256": "ebb56f3dc5d8901ffaa9eefbdfdeb2a4e326802ed344d9c59806145f8c01509b"}
+{"file": "vendor/live-module-updates-0.1.0.tgz", "bytes": 30580, "sha256": "031ce6ed83d25c95807117948642dc38aace357f96faeed42950d4fbcbe1a8c8"}
+inputs: {
+  "retention": "e525b13352b2f17c3e04750797ec4fe899eacd5b",
+  "examples": "400d4d75731ce8df0e367167d328c4a4b2d4919b",
+  "sha256": "031ce6ed83d25c95807117948642dc38aace357f96faeed42950d4fbcbe1a8c8",
+  "integrity": "sha512-c9q17K3gO4DZH3hbX1qDUXMcBEoXe5izhnhe/qNLHYOb/EHK/yGRye7gK+4URBfVmbJolq1IjqQYszXMbIhGng==",
+  "node": "v26.12.1"
+}
+
+lock: {
+  "name": "lmu-first-update",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "lmu-first-update",
+      "dependencies": {
+        "live-module-updates": "file:vendor/live-module-updates-0.1.0.tgz"
+      }
+    },
+    "node_modules/live-module-updates": {
+      "version": "0.1.0",
+      "resolved": "file:vendor/live-module-updates-0.1.0.tgz",
+      "integrity": "sha512-c9q17K3gO4DZH3hbX1qDUXMcBEoXe5izhnhe/qNLHYOb/EHK/yGRye7gK+4URBfVmbJolq1IjqQYszXMbIhGng==",
+      "license": "Apache-2.0",
+      "engines": {
+        "node": "24.22.3 || 26.12.1"
+      },
+      "peerDependencies": {
+        "@get-modular/resources": "^0.2.2"
+      },
+      "peerDependenciesMeta": {
+        "@get-modular/resources": {
+          "optional": true
+        }
+      }
+    }
+  }
+}
+
+installed package: {
+  "name": "live-module-updates",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portable cooperative update operations with explicit Host authority and resource ownership.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agent-teams-ai/live-module-updates.git"
+  },
+  "repositoryAdmission": 1,
+  "packageManager": "pnpm@11.28.10",
+  "engines": {
+    "node": "24.22.3 || 26.12.1"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./resources": {
+      "types": "./dist/resources.d.ts",
+      "import": "./dist/resources.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "stack-toolchain compile --project tsconfig.build.json",
+    "typecheck": "stack-toolchain compile --project tsconfig.json && stack-toolchain compile --project tsconfig.portable.json && stack-toolchain compile --project tsconfig.tools.json && stack-toolchain compile --project tsconfig.tests.json",
+    "quality:compiler-floor": "node scripts/check-compiler-floor.ts",
+    "quality:fms": "node scripts/check-feature-module.ts",
+    "quality:topology": "node scripts/check-quality-topology.ts --check",
+    "quality:scope": "agent-teams-foundation quality check --consumer . --scope-only",
+    "quality:typed": "agent-teams-foundation quality check --consumer .",
+    "foundation:check": "agent-teams-foundation check",
+    "foundation:assert-dev-only": "agent-teams-foundation assert-dev-only",
+    "foundation:assert-registry": "agent-teams-foundation assert-registry",
+    "test": "node scripts/run-tests.ts",
+    "check:fast": "pnpm run quality:compiler-floor && pnpm run quality:fms && pnpm run quality:topology && pnpm run quality:scope && pnpm run typecheck",
+    "check": "pnpm run check:fast && pnpm run quality:typed && pnpm run build && pnpm run test && pnpm run foundation:check && pnpm run foundation:assert-dev-only && pnpm run foundation:assert-registry"
+  },
+  "devDependencies": {
+    "@agent-teams/engineering-foundation": "4.0.3",
+    "@agent-teams/feature-module-standard": "0.4.4",
+    "@ef-qualification/candidate-admission": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-candidate-admission-0.0.0.tgz",
+    "@ef-qualification/document-review-contract": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-document-review-contract-0.0.0.tgz",
+    "@extension-foundation/core": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz",
+    "@extension-foundation/node-artifact": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/2d1c54c0cbcb9624e6c294598a6b0104c746e735/tests/module/fixtures/ef/d1a711d8772c2c7498c1710d7837552ef3fc0975/extension-foundation-node-artifact-0.0.0.tgz",
+    "@get-modular/assembly": "0.8.0",
+    "@get-modular/conformance": "0.5.2",
+    "@get-modular/core": "0.8.0",
+    "@get-modular/resources": "0.2.2",
+    "@private/c6a-resolver-spike": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/private-c6a-resolver-spike-0.0.0.tgz",
+    "@types/node": "24.19.1",
+    "electron": "45.5.0",
+    "oxlint": "1.83.0",
+    "oxlint-tsgolint": "7.0.2001",
+    "playwright": "1.65.1",
+    "stack-toolchain": "0.4.0",
+    "typescript": "7.0.2",
+    "yaml": "2.9.0"
+  },
+  "peerDependencies": {
+    "@get-modular/resources": "^0.2.2"
+  },
+  "peerDependenciesMeta": {
+    "@get-modular/resources": {
+      "optional": true
+    }
+  }
+}
+
+archive package.json: {
+  "name": "live-module-updates",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portable cooperative update operations with explicit Host authority and resource ownership.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agent-teams-ai/live-module-updates.git"
+  },
+  "repositoryAdmission": 1,
+  "packageManager": "pnpm@11.28.10",
+  "engines": {
+    "node": "24.22.3 || 26.12.1"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./resources": {
+      "types": "./dist/resources.d.ts",
+      "import": "./dist/resources.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "stack-toolchain compile --project tsconfig.build.json",
+    "typecheck": "stack-toolchain compile --project tsconfig.json && stack-toolchain compile --project tsconfig.portable.json && stack-toolchain compile --project tsconfig.tools.json && stack-toolchain compile --project tsconfig.tests.json",
+    "quality:compiler-floor": "node scripts/check-compiler-floor.ts",
+    "quality:fms": "node scripts/check-feature-module.ts",
+    "quality:topology": "node scripts/check-quality-topology.ts --check",
+    "quality:scope": "agent-teams-foundation quality check --consumer . --scope-only",
+    "quality:typed": "agent-teams-foundation quality check --consumer .",
+    "foundation:check": "agent-teams-foundation check",
+    "foundation:assert-dev-only": "agent-teams-foundation assert-dev-only",
+    "foundation:assert-registry": "agent-teams-foundation assert-registry",
+    "test": "node scripts/run-tests.ts",
+    "check:fast": "pnpm run quality:compiler-floor && pnpm run quality:fms && pnpm run quality:topology && pnpm run quality:scope && pnpm run typecheck",
+    "check": "pnpm run check:fast && pnpm run quality:typed && pnpm run build && pnpm run test && pnpm run foundation:check && pnpm run foundation:assert-dev-only && pnpm run foundation:assert-registry"
+  },
+  "devDependencies": {
+    "@agent-teams/engineering-foundation": "4.0.3",
+    "@agent-teams/feature-module-standard": "0.4.4",
+    "@ef-qualification/candidate-admission": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-candidate-admission-0.0.0.tgz",
+    "@ef-qualification/document-review-contract": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-document-review-contract-0.0.0.tgz",
+    "@extension-foundation/core": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz",
+    "@extension-foundation/node-artifact": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/2d1c54c0cbcb9624e6c294598a6b0104c746e735/tests/module/fixtures/ef/d1a711d8772c2c7498c1710d7837552ef3fc0975/extension-foundation-node-artifact-0.0.0.tgz",
+    "@get-modular/assembly": "0.8.0",
+    "@get-modular/conformance": "0.5.2",
+    "@get-modular/core": "0.8.0",
+    "@get-modular/resources": "0.2.2",
+    "@private/c6a-resolver-spike": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/private-c6a-resolver-spike-0.0.0.tgz",
+    "@types/node": "24.19.1",
+    "electron": "45.5.0",
+    "oxlint": "1.83.0",
+    "oxlint-tsgolint": "7.0.2001",
+    "playwright": "1.65.1",
+    "stack-toolchain": "0.4.0",
+    "typescript": "7.0.2",
+    "yaml": "2.9.0"
+  },
+  "peerDependencies": {
+    "@get-modular/resources": "^0.2.2"
+  },
+  "peerDependenciesMeta": {
+    "@get-modular/resources": {
+      "optional": true
+    }
+  }
+}
+

@@ -1,7 +1,7 @@
 ---
 id: docs.tutorial.first-live-update
 type: tutorial
-status: proposed
+status: active
 owner: live-module-updates/maintainers
 summary: Install the qualified private artifact, run the maintained first live-update consumer, qualify Host ports and identify the applicable owner recipes.
 ---

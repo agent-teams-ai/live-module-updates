@@ -1,0 +1,36 @@
+{
+  "archive_sha256": "031ce6ed83d25c95807117948642dc38aace357f96faeed42950d4fbcbe1a8c8",
+  "archive_sri": "sha512-c9q17K3gO4DZH3hbX1qDUXMcBEoXe5izhnhe/qNLHYOb/EHK/yGRye7gK+4URBfVmbJolq1IjqQYszXMbIhGng==",
+  "archive_bytes": 30580,
+  "package_lock_sha256": "b50fd40c5a76405a18d30e15b5fc38e6ede83d47ae7344a21a14d5903f0718de",
+  "lock_unchanged_after_ci": true,
+  "matched_file_count": 41,
+  "all_members_match": true,
+  "platform": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "release": "6.18.64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "libc": [
+      "glibc",
+      "2.41"
+    ]
+  },
+  "file_hashes": {
+    "agent-module-reference.md": "c4010debad5e92f19e7b25e745a40f3c6c228e2d9ce2b0bae3f710fd79415ca9",
+    "cooperative-operation-usage.md": "0b0b38b68116f5d4e4d9899f26151683450d9778fe0253622b76aba13598260c",
+    "guide.md": "8c0a0ff7f02c5429dfd1c7cdfa2f4bc7cbeb2b3dbc13f698108b0585804cdcfc"
+  },
+  "inputs_hashes": {
+    "authority-laws.sh": "1d23c39fd68b2b6c42e4b9b44179b62767475b08e53600e59b8c42d8a9269248",
+    "consumer-authority.ts": "408820b443fdbd9aec5904ad39030543c9cb891e336f0a2e7914331dc17c2629",
+    "consumer-contract.ts": "89a1b2b9657ca5d4f6160c8b776479cf4a0dafae7c4d03284b64a6a79f40633d",
+    "consumer-testing.ts": "ebb56f3dc5d8901ffaa9eefbdfdeb2a4e326802ed344d9c59806145f8c01509b",
+    "guide-setup.sh": "6716f0bc156bb61f99d5df262c00c58ddd1263847c4bcc87b3e0c570640ac5d7",
+    "inputs.json": "932d8a30f2c957fb52994dd9b3136d12760a65e6bb4cc0d80780a0d4096cb4cc",
+    "package-lock.json": "b50fd40c5a76405a18d30e15b5fc38e6ede83d47ae7344a21a14d5903f0718de",
+    "package.json": "670109ca46ac8c29d5db085f61036d90216eb18c1c84a07da767b2d17499435b",
+    "setup.mjs": "78bf74badb312c0fc5d395dd79ef3d79369999852fcc0501466da5db38f8fa91",
+    "useful-update.sh": "35d1745d7a9dd058965d7fa90fc61f18568db373ca0e0a4849576ddfa260d37d"
+  }
+}

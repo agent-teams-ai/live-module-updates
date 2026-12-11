@@ -1,0 +1,131 @@
+{
+  "retention": "e525b13352b2f17c3e04750797ec4fe899eacd5b",
+  "examples": "08b547241cbdd67082a2714214b1b0e068f79645",
+  "sha256": "031ce6ed83d25c95807117948642dc38aace357f96faeed42950d4fbcbe1a8c8",
+  "integrity": "sha512-c9q17K3gO4DZH3hbX1qDUXMcBEoXe5izhnhe/qNLHYOb/EHK/yGRye7gK+4URBfVmbJolq1IjqQYszXMbIhGng==",
+  "node": "v26.12.1"
+}
+{
+  "name": "lmu-first-update",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "live-module-updates": "file:vendor/live-module-updates-0.1.0.tgz"
+  }
+}
+{
+  "name": "lmu-first-update",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "lmu-first-update",
+      "dependencies": {
+        "live-module-updates": "file:vendor/live-module-updates-0.1.0.tgz"
+      }
+    },
+    "node_modules/live-module-updates": {
+      "version": "0.1.0",
+      "resolved": "file:vendor/live-module-updates-0.1.0.tgz",
+      "integrity": "sha512-c9q17K3gO4DZH3hbX1qDUXMcBEoXe5izhnhe/qNLHYOb/EHK/yGRye7gK+4URBfVmbJolq1IjqQYszXMbIhGng==",
+      "license": "Apache-2.0",
+      "engines": {
+        "node": "24.22.3 || 26.12.1"
+      },
+      "peerDependencies": {
+        "@get-modular/resources": "^0.2.2"
+      },
+      "peerDependenciesMeta": {
+        "@get-modular/resources": {
+          "optional": true
+        }
+      }
+    }
+  }
+}
+{
+  "name": "live-module-updates",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portable cooperative update operations with explicit Host authority and resource ownership.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agent-teams-ai/live-module-updates.git"
+  },
+  "repositoryAdmission": 1,
+  "packageManager": "pnpm@11.28.10",
+  "engines": {
+    "node": "24.22.3 || 26.12.1"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./resources": {
+      "types": "./dist/resources.d.ts",
+      "import": "./dist/resources.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "stack-toolchain compile --project tsconfig.build.json",
+    "typecheck": "stack-toolchain compile --project tsconfig.json && stack-toolchain compile --project tsconfig.portable.json && stack-toolchain compile --project tsconfig.tools.json && stack-toolchain compile --project tsconfig.tests.json",
+    "quality:compiler-floor": "node scripts/check-compiler-floor.ts",
+    "quality:fms": "node scripts/check-feature-module.ts",
+    "quality:topology": "node scripts/check-quality-topology.ts --check",
+    "quality:scope": "agent-teams-foundation quality check --consumer . --scope-only",
+    "quality:typed": "agent-teams-foundation quality check --consumer .",
+    "foundation:check": "agent-teams-foundation check",
+    "foundation:assert-dev-only": "agent-teams-foundation assert-dev-only",
+    "foundation:assert-registry": "agent-teams-foundation assert-registry",
+    "test": "node scripts/run-tests.ts",
+    "check:fast": "pnpm run quality:compiler-floor && pnpm run quality:fms && pnpm run quality:topology && pnpm run quality:scope && pnpm run typecheck",
+    "check": "pnpm run check:fast && pnpm run quality:typed && pnpm run build && pnpm run test && pnpm run foundation:check && pnpm run foundation:assert-dev-only && pnpm run foundation:assert-registry"
+  },
+  "devDependencies": {
+    "@agent-teams/engineering-foundation": "4.0.3",
+    "@agent-teams/feature-module-standard": "0.4.4",
+    "@ef-qualification/candidate-admission": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-candidate-admission-0.0.0.tgz",
+    "@ef-qualification/document-review-contract": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-document-review-contract-0.0.0.tgz",
+    "@extension-foundation/core": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz",
+    "@extension-foundation/node-artifact": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/2d1c54c0cbcb9624e6c294598a6b0104c746e735/tests/module/fixtures/ef/d1a711d8772c2c7498c1710d7837552ef3fc0975/extension-foundation-node-artifact-0.0.0.tgz",
+    "@get-modular/assembly": "0.8.0",
+    "@get-modular/conformance": "0.5.2",
+    "@get-modular/core": "0.8.0",
+    "@get-modular/resources": "0.2.2",
+    "@private/c6a-resolver-spike": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/private-c6a-resolver-spike-0.0.0.tgz",
+    "@types/node": "24.19.1",
+    "electron": "45.5.0",
+    "oxlint": "1.83.0",
+    "oxlint-tsgolint": "7.0.2001",
+    "playwright": "1.65.1",
+    "stack-toolchain": "0.4.0",
+    "typescript": "7.0.2",
+    "yaml": "2.9.0"
+  },
+  "peerDependencies": {
+    "@get-modular/resources": "^0.2.2"
+  },
+  "peerDependenciesMeta": {
+    "@get-modular/resources": {
+      "optional": true
+    }
+  }
+}
+b50fd40c5a76405a18d30e15b5fc38e6ede83d47ae7344a21a14d5903f0718de  package-lock.json
+031ce6ed83d25c95807117948642dc38aace357f96faeed42950d4fbcbe1a8c8  vendor/live-module-updates-0.1.0.tgz
+89a1b2b9657ca5d4f6160c8b776479cf4a0dafae7c4d03284b64a6a79f40633d  consumer-contract.ts
+408820b443fdbd9aec5904ad39030543c9cb891e336f0a2e7914331dc17c2629  consumer-authority.ts
+ebb56f3dc5d8901ffaa9eefbdfdeb2a4e326802ed344d9c59806145f8c01509b  consumer-testing.ts

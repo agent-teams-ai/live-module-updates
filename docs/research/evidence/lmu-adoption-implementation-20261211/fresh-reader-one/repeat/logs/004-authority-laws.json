@@ -1,0 +1,17 @@
+{
+  "sequence": 4,
+  "kind": "tutorial_shell_block",
+  "label": "authority-laws",
+  "guide_shell_block_index": 3,
+  "command": "node --input-type=module <<'JS'\nimport assert from 'node:assert/strict';\nimport { runTestingConsumer } from './consumer-testing.ts';\nconst result = await runTestingConsumer();\nassert.equal(result.passed, 8);\nassert.equal(result.disposed, 8);\nassert.equal(result.acquisitionFailurePreserved, true);\nconsole.log(JSON.stringify(result, null, 2));\nJS",
+  "shell": "bash -c",
+  "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/consumer/lmu-first-update",
+  "started_at": "2026-12-11T19:29:21.064329+00:00",
+  "finished_at": "2026-12-11T19:29:21.229546+00:00",
+  "elapsed_seconds": 0.16522950799844693,
+  "exit_code": 0,
+  "stdout": "{\n  \"names\": [\n    \"detached-read\",\n    \"canonical-publication\",\n    \"original-payload\",\n    \"stale-head\",\n    \"stale-basis\",\n    \"pending-original\",\n    \"lost-acknowledgement\",\n    \"immutable-receipt\"\n  ],\n  \"frozen\": true,\n  \"passed\": 8,\n  \"disposed\": 8,\n  \"acquisitionFailurePreserved\": true,\n  \"diagnostic\": \"lmu.testing.authority.detached-read\"\n}\n",
+  "stderr": "",
+  "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/004-authority-laws.stdout",
+  "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/004-authority-laws.stderr"
+}

@@ -1,0 +1,284 @@
+{
+  "archive_sha256": "031ce6ed83d25c95807117948642dc38aace357f96faeed42950d4fbcbe1a8c8",
+  "archive_sri": "sha512-c9q17K3gO4DZH3hbX1qDUXMcBEoXe5izhnhe/qNLHYOb/EHK/yGRye7gK+4URBfVmbJolq1IjqQYszXMbIhGng==",
+  "archive_bytes": 30580,
+  "package_lock_sha256": "b50fd40c5a76405a18d30e15b5fc38e6ede83d47ae7344a21a14d5903f0718de",
+  "lock_unchanged_after_ci": true,
+  "archive_installed_files": [
+    {
+      "path": "LICENSE",
+      "archive_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "installed_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/application/ports/adoption.js",
+      "archive_sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "installed_sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/testing/authority-contract.js",
+      "archive_sha256": "5493b39c20ec039518d5ac8e1772a4f1e9ce4781929749c5b4e871da6f623783",
+      "installed_sha256": "5493b39c20ec039518d5ac8e1772a4f1e9ce4781929749c5b4e871da6f623783",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/testing/authority-evidence.js",
+      "archive_sha256": "f2f5485012d6725beac6c544202c29e195c33b2d5370513e089f4b3d5a52c1e8",
+      "installed_sha256": "f2f5485012d6725beac6c544202c29e195c33b2d5370513e089f4b3d5a52c1e8",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/testing/authority-laws.js",
+      "archive_sha256": "78fc617f79d9854daecfed31b6682933257493201b80c44b20584ebe2a886dca",
+      "installed_sha256": "78fc617f79d9854daecfed31b6682933257493201b80c44b20584ebe2a886dca",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/application/ports/authority.js",
+      "archive_sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "installed_sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/application/cleanup-report.js",
+      "archive_sha256": "6bbe0cafc4d1156ce7b30c6075e26c66d595b901f91694126c80511d9b4eb381",
+      "installed_sha256": "6bbe0cafc4d1156ce7b30c6075e26c66d595b901f91694126c80511d9b4eb381",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/composition/create-update-runtime.js",
+      "archive_sha256": "e3e4b07fcfcbb385860ef8feb0b5f0c779abf753650ca726144a1c51d0eb3e7c",
+      "installed_sha256": "e3e4b07fcfcbb385860ef8feb0b5f0c779abf753650ca726144a1c51d0eb3e7c",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/application/generation.js",
+      "archive_sha256": "aaf64e8e3a14490383a0dc62501f61b8ca419791c4139447706d80a01390d5ef",
+      "installed_sha256": "aaf64e8e3a14490383a0dc62501f61b8ca419791c4139447706d80a01390d5ef",
+      "matches": true
+    },
+    {
+      "path": "dist/index.js",
+      "archive_sha256": "b197676055e880ad0db46c2673a1812053f27702683a419301dbd3d32568c4f0",
+      "installed_sha256": "b197676055e880ad0db46c2673a1812053f27702683a419301dbd3d32568c4f0",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/application/invocation.js",
+      "archive_sha256": "4cc4ccc8983cc8bafef7e2674b02a04c58b7ec2fa33c76b38604e9c9d5eba498",
+      "installed_sha256": "4cc4ccc8983cc8bafef7e2674b02a04c58b7ec2fa33c76b38604e9c9d5eba498",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/application/ports/invocation.js",
+      "archive_sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "installed_sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/application/ports/lifetime.js",
+      "archive_sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "installed_sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/application/models.js",
+      "archive_sha256": "47c6a62d3f23781e32bfe24227960903fc8624d128d7e5e4103b89f225f6ec06",
+      "installed_sha256": "47c6a62d3f23781e32bfe24227960903fc8624d128d7e5e4103b89f225f6ec06",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/application/operation-state.js",
+      "archive_sha256": "2482e02210f5dd8145f30e31ea590030c2d05de53e53a02b5b13a17c2b69286f",
+      "installed_sha256": "2482e02210f5dd8145f30e31ea590030c2d05de53e53a02b5b13a17c2b69286f",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/application/ports/preparation.js",
+      "archive_sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "installed_sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/adapters/resources.js",
+      "archive_sha256": "218a080c91c4ca54e3a0420258b25a162ff624ca5c05a4479c4be71785ee57bb",
+      "installed_sha256": "218a080c91c4ca54e3a0420258b25a162ff624ca5c05a4479c4be71785ee57bb",
+      "matches": true
+    },
+    {
+      "path": "dist/resources.js",
+      "archive_sha256": "00052b61f02344173f59a5007098f0ab115c317f933d8bd03594dc7a4b7d7e26",
+      "installed_sha256": "00052b61f02344173f59a5007098f0ab115c317f933d8bd03594dc7a4b7d7e26",
+      "matches": true
+    },
+    {
+      "path": "dist/testing.js",
+      "archive_sha256": "50f2b660f79d7d02d12bd282207af7a574d06ff2440e12cdef25fbefdc541a26",
+      "installed_sha256": "50f2b660f79d7d02d12bd282207af7a574d06ff2440e12cdef25fbefdc541a26",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/application/update-operation.js",
+      "archive_sha256": "a3735ac6faef38fc0a2a7807735f5b84d302383ad357aa9b044f1f0dc2c24ed6",
+      "installed_sha256": "a3735ac6faef38fc0a2a7807735f5b84d302383ad357aa9b044f1f0dc2c24ed6",
+      "matches": true
+    },
+    {
+      "path": "package.json",
+      "archive_sha256": "19e564c6a8674af86ff40edb499d55441602f591ebe420f48364f3f538e50947",
+      "installed_sha256": "19e564c6a8674af86ff40edb499d55441602f591ebe420f48364f3f538e50947",
+      "matches": true
+    },
+    {
+      "path": "README.md",
+      "archive_sha256": "22c5911301c7a2f0f5c1f5dcd7fe11dbea82c7622526bd2d16ea843c418ed2da",
+      "installed_sha256": "22c5911301c7a2f0f5c1f5dcd7fe11dbea82c7622526bd2d16ea843c418ed2da",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/application/ports/adoption.d.ts",
+      "archive_sha256": "680c054f51554a59ecbc9f3f2b63d71918d416893ddeb75da21fc0c06045bb7a",
+      "installed_sha256": "680c054f51554a59ecbc9f3f2b63d71918d416893ddeb75da21fc0c06045bb7a",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/testing/authority-contract.d.ts",
+      "archive_sha256": "2f2bd30be4691361b8136a231313f97bd083a6a125869d9a8e2f8d226f6bbbaf",
+      "installed_sha256": "2f2bd30be4691361b8136a231313f97bd083a6a125869d9a8e2f8d226f6bbbaf",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/testing/authority-evidence.d.ts",
+      "archive_sha256": "a5656dfd488b00d6381a84ea7bd6e3433724f9faa6ee77d856e53f5ffd843632",
+      "installed_sha256": "a5656dfd488b00d6381a84ea7bd6e3433724f9faa6ee77d856e53f5ffd843632",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/testing/authority-laws.d.ts",
+      "archive_sha256": "57d8e3d93645d1af90e045b5669afcd9714f844398809d8298157b062eafe925",
+      "installed_sha256": "57d8e3d93645d1af90e045b5669afcd9714f844398809d8298157b062eafe925",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/application/ports/authority.d.ts",
+      "archive_sha256": "ead3b7bafc04985425ad3069d1fafe1d91da456107af7797921c8f1a178aacac",
+      "installed_sha256": "ead3b7bafc04985425ad3069d1fafe1d91da456107af7797921c8f1a178aacac",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/application/cleanup-report.d.ts",
+      "archive_sha256": "7cc138633eca743d5355218a98f6e12f2a26cc46864903ce0b09859ff3085564",
+      "installed_sha256": "7cc138633eca743d5355218a98f6e12f2a26cc46864903ce0b09859ff3085564",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/composition/create-update-runtime.d.ts",
+      "archive_sha256": "a18c826efbfa91a18b2d32fe0447492156f8cfa386b8d8ea9e11d13d45e50448",
+      "installed_sha256": "a18c826efbfa91a18b2d32fe0447492156f8cfa386b8d8ea9e11d13d45e50448",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/application/generation.d.ts",
+      "archive_sha256": "8b60b5863f3a17099d5ca2df6c855e871945f7ffbad8ecf27687e5d9ccae0a17",
+      "installed_sha256": "8b60b5863f3a17099d5ca2df6c855e871945f7ffbad8ecf27687e5d9ccae0a17",
+      "matches": true
+    },
+    {
+      "path": "dist/index.d.ts",
+      "archive_sha256": "cce2de43d04f3cea79759cd3041aedaa290dc27a294b3523bfc40b50ba195853",
+      "installed_sha256": "cce2de43d04f3cea79759cd3041aedaa290dc27a294b3523bfc40b50ba195853",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/application/invocation.d.ts",
+      "archive_sha256": "41045733d03db63ce5277e8b5a6de5a3b08a3d8798eece48c6a78fe5ba1ade24",
+      "installed_sha256": "41045733d03db63ce5277e8b5a6de5a3b08a3d8798eece48c6a78fe5ba1ade24",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/application/ports/invocation.d.ts",
+      "archive_sha256": "cf0532c0091d3c7ddf7c861a4c433f13ed5114da67338e46e9e47c5eabc762af",
+      "installed_sha256": "cf0532c0091d3c7ddf7c861a4c433f13ed5114da67338e46e9e47c5eabc762af",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/application/ports/lifetime.d.ts",
+      "archive_sha256": "34be0dc31fe93f71945e7c96f0449b86fcd9dd889683b47bb4d7f5d43ddb8813",
+      "installed_sha256": "34be0dc31fe93f71945e7c96f0449b86fcd9dd889683b47bb4d7f5d43ddb8813",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/application/models.d.ts",
+      "archive_sha256": "ef8d2b9aca7300d6cebd6a8b9740373d529b6a1be06ddec1a62083ec838bc765",
+      "installed_sha256": "ef8d2b9aca7300d6cebd6a8b9740373d529b6a1be06ddec1a62083ec838bc765",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/application/operation-state.d.ts",
+      "archive_sha256": "f20a5438a9285dd3e6175ab2aeb6c71dee45f3cfeb42c8f20f60fce6a47495d6",
+      "installed_sha256": "f20a5438a9285dd3e6175ab2aeb6c71dee45f3cfeb42c8f20f60fce6a47495d6",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/application/ports/preparation.d.ts",
+      "archive_sha256": "6b9033cdd738d943a733a6853d9513ef5758306e66e5f0ae042557c60564e302",
+      "installed_sha256": "6b9033cdd738d943a733a6853d9513ef5758306e66e5f0ae042557c60564e302",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/adapters/resources.d.ts",
+      "archive_sha256": "8ec4cf042a256d64e4c177ce4f902b52b43855c9bfd2127d5a713f215252f0a3",
+      "installed_sha256": "8ec4cf042a256d64e4c177ce4f902b52b43855c9bfd2127d5a713f215252f0a3",
+      "matches": true
+    },
+    {
+      "path": "dist/resources.d.ts",
+      "archive_sha256": "f629b3b2557670a984f0a781598c6906da7ec68da3ba1b9f609d82cb94d3afbc",
+      "installed_sha256": "f629b3b2557670a984f0a781598c6906da7ec68da3ba1b9f609d82cb94d3afbc",
+      "matches": true
+    },
+    {
+      "path": "dist/testing.d.ts",
+      "archive_sha256": "9e798491ee9f873fa3158d13ffcaae9c6b14b6db28c94ecdda4f917b02fd4ccb",
+      "installed_sha256": "9e798491ee9f873fa3158d13ffcaae9c6b14b6db28c94ecdda4f917b02fd4ccb",
+      "matches": true
+    },
+    {
+      "path": "dist/features/update-operation/application/update-operation.d.ts",
+      "archive_sha256": "adf510045231e652eb3db9fc66e28316811761866db5f68e0a784bf8cba66f33",
+      "installed_sha256": "adf510045231e652eb3db9fc66e28316811761866db5f68e0a784bf8cba66f33",
+      "matches": true
+    }
+  ],
+  "matched_file_count": 41,
+  "all_members_match": true,
+  "platform": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "release": "6.18.64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "libc": [
+      "glibc",
+      "2.41"
+    ]
+  },
+  "file_hashes": {
+    "agent-module-reference.md": "c4010debad5e92f19e7b25e745a40f3c6c228e2d9ce2b0bae3f710fd79415ca9",
+    "cooperative-operation-usage.md": "0b0b38b68116f5d4e4d9899f26151683450d9778fe0253622b76aba13598260c",
+    "guide.md": "8c0a0ff7f02c5429dfd1c7cdfa2f4bc7cbeb2b3dbc13f698108b0585804cdcfc"
+  },
+  "inputs_hashes": {
+    "authority-laws.sh": "1d23c39fd68b2b6c42e4b9b44179b62767475b08e53600e59b8c42d8a9269248",
+    "consumer-authority.ts": "408820b443fdbd9aec5904ad39030543c9cb891e336f0a2e7914331dc17c2629",
+    "consumer-contract.ts": "89a1b2b9657ca5d4f6160c8b776479cf4a0dafae7c4d03284b64a6a79f40633d",
+    "consumer-testing.ts": "ebb56f3dc5d8901ffaa9eefbdfdeb2a4e326802ed344d9c59806145f8c01509b",
+    "guide-setup.sh": "6716f0bc156bb61f99d5df262c00c58ddd1263847c4bcc87b3e0c570640ac5d7",
+    "inputs.json": "932d8a30f2c957fb52994dd9b3136d12760a65e6bb4cc0d80780a0d4096cb4cc",
+    "package-lock.json": "b50fd40c5a76405a18d30e15b5fc38e6ede83d47ae7344a21a14d5903f0718de",
+    "package.json": "670109ca46ac8c29d5db085f61036d90216eb18c1c84a07da767b2d17499435b",
+    "setup.mjs": "78bf74badb312c0fc5d395dd79ef3d79369999852fcc0501466da5db38f8fa91",
+    "useful-update.sh": "35d1745d7a9dd058965d7fa90fc61f18568db373ca0e0a4849576ddfa260d37d"
+  }
+}

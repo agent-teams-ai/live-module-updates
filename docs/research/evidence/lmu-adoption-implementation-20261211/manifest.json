@@ -1,0 +1,801 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Original agent/read/review/local authoring receipts; CI delivery is linked by PR63 exact-head/main records.",
+  "files": [
+    {
+      "path": "fresh-reader-one/environment.json",
+      "sha256": "e135ebd14ab00e0caf8a8d231f213b26cd08ba956176167ed02d119f78bbe03b",
+      "bytes": 1249
+    },
+    {
+      "path": "fresh-reader-one/evidence-repeat.json",
+      "sha256": "4f7cf51d3f8471e29bdc6ace3da0aa32bd9172777ce25625c7ddc82e9c2118fe",
+      "bytes": 39175
+    },
+    {
+      "path": "fresh-reader-one/evidence.json",
+      "sha256": "aa13722edbb67e82a8e3261c302614835094015f2c1cf3e9f6bb1a4c19e6ba3b",
+      "bytes": 34479
+    },
+    {
+      "path": "fresh-reader-one/guide-shell-blocks.json",
+      "sha256": "04cdd486234b59ca04236492791a1d513be137a32884607a905badcdecb3a7ad",
+      "bytes": 3591
+    },
+    {
+      "path": "fresh-reader-one/guide.md",
+      "sha256": "8c0a0ff7f02c5429dfd1c7cdfa2f4bc7cbeb2b3dbc13f698108b0585804cdcfc",
+      "bytes": 11086
+    },
+    {
+      "path": "fresh-reader-one/logs/000-guide-download.json",
+      "sha256": "5a4328440a69b7158d910514b82d010e6e231102b1205d1b188d8820bba4e4de",
+      "bytes": 1322
+    },
+    {
+      "path": "fresh-reader-one/logs/000-guide-download.stderr",
+      "sha256": "eee32f36d331c49fde4015895e86487b0d4b0f748bc595dc6f66e33a3b63f6b6",
+      "bytes": 712
+    },
+    {
+      "path": "fresh-reader-one/logs/000-guide-download.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-one/logs/001-create-consumer.json",
+      "sha256": "10c132380fe99a06836fcadffc268cc06150b67f7a1d4068b36ef2501882cbc0",
+      "bytes": 715
+    },
+    {
+      "path": "fresh-reader-one/logs/001-create-consumer.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-one/logs/001-create-consumer.stdout",
+      "sha256": "0011cf4827248ba7e78df12cc6a466e0967c7a2792787022da0159ccb8284a73",
+      "bytes": 17
+    },
+    {
+      "path": "fresh-reader-one/logs/002-download-and-install.json",
+      "sha256": "7656f33266ad830bc0f17ed49b5de753a6adfb03bd26b99443ab7e534a15c405",
+      "bytes": 3464
+    },
+    {
+      "path": "fresh-reader-one/logs/002-download-and-install.stderr",
+      "sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829",
+      "bytes": 150
+    },
+    {
+      "path": "fresh-reader-one/logs/002-download-and-install.stdout",
+      "sha256": "de822576e5bf040a27f836d78ce87f0127f2c0a9479cb9cf50f0d0d8ffa2424c",
+      "bytes": 100
+    },
+    {
+      "path": "fresh-reader-one/logs/003-useful-replacement.json",
+      "sha256": "74c5a5e8c54d1c4d377a845c440cd0f39f526874acc0a0a9ec9627f5a4a2ba80",
+      "bytes": 1495
+    },
+    {
+      "path": "fresh-reader-one/logs/003-useful-replacement.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-one/logs/003-useful-replacement.stdout",
+      "sha256": "02289b168bcebab315d77f553da5e8aaef6589c9349aefa8419a94edd6e27690",
+      "bytes": 233
+    },
+    {
+      "path": "fresh-reader-one/logs/004-authority-laws.json",
+      "sha256": "1325f8d79b2b5796f3f4ebf8fa6166bd6c9fc6d59a640c4a01f44207a96e1e1a",
+      "bytes": 1389
+    },
+    {
+      "path": "fresh-reader-one/logs/004-authority-laws.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-one/logs/004-authority-laws.stdout",
+      "sha256": "5d83a9a1b4d5c3a5dc4742be1ac0bb83b9f3628a78a598703a88828c25d13553",
+      "bytes": 352
+    },
+    {
+      "path": "fresh-reader-one/logs/inspection-consumer-contract.json",
+      "sha256": "b6270cb5d30e269d6e0d887b1477db5ea87ae20123607db36a59875280da56e3",
+      "bytes": 11769
+    },
+    {
+      "path": "fresh-reader-one/logs/inspection-consumer-contract.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-one/logs/inspection-consumer-contract.stdout",
+      "sha256": "89a1b2b9657ca5d4f6160c8b776479cf4a0dafae7c4d03284b64a6a79f40633d",
+      "bytes": 10985
+    },
+    {
+      "path": "fresh-reader-one/repeat/environment.json",
+      "sha256": "e6e79b3131f7a15ecf0ddc8fafe19df329da047432d0a18512a8e061d350ea95",
+      "bytes": 1308
+    },
+    {
+      "path": "fresh-reader-one/repeat/guide-shell-blocks.json",
+      "sha256": "24265a4273d89c0a6e93bc27fc8469dc011f9bf626bbfa6d04ea33d27f98c483",
+      "bytes": 3591
+    },
+    {
+      "path": "fresh-reader-one/repeat/guide.md",
+      "sha256": "6ec68c458199f6e6e65a9e5bad9281432ec3063b6f63487728e14ac277c769d9",
+      "bytes": 11917
+    },
+    {
+      "path": "fresh-reader-one/repeat/logs/000-guide-download.json",
+      "sha256": "45b030435548c8e3e5a4654b4f03c887bce51fe6f5208cabfb0d4499df8a7aed",
+      "bytes": 1338
+    },
+    {
+      "path": "fresh-reader-one/repeat/logs/000-guide-download.stderr",
+      "sha256": "8866c804ff91d3ad65cd7002bcd2adabbf093a919d9899454e3283ac98dc5051",
+      "bytes": 712
+    },
+    {
+      "path": "fresh-reader-one/repeat/logs/000-guide-download.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-one/repeat/logs/001-create-consumer.json",
+      "sha256": "173ea10a4506c536e8cf4e26ff8d4d523a604adca632096900c376c2b8db848f",
+      "bytes": 737
+    },
+    {
+      "path": "fresh-reader-one/repeat/logs/001-create-consumer.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-one/repeat/logs/001-create-consumer.stdout",
+      "sha256": "0011cf4827248ba7e78df12cc6a466e0967c7a2792787022da0159ccb8284a73",
+      "bytes": 17
+    },
+    {
+      "path": "fresh-reader-one/repeat/logs/002-download-and-install.json",
+      "sha256": "79ed8a22dcb4a0e577a33de5f7292d08d920f1cef5cd83770842bd6b0d97c2b7",
+      "bytes": 3485
+    },
+    {
+      "path": "fresh-reader-one/repeat/logs/002-download-and-install.stderr",
+      "sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829",
+      "bytes": 150
+    },
+    {
+      "path": "fresh-reader-one/repeat/logs/002-download-and-install.stdout",
+      "sha256": "502c8d724699bfeec5b851e4add434d5204db0bc5c5721e727c3d745986813bb",
+      "bytes": 100
+    },
+    {
+      "path": "fresh-reader-one/repeat/logs/003-useful-replacement.json",
+      "sha256": "ee92699c4008803006ea1da298b50b68e2f2f0d5bfdbd68f5fc6c5aa62900b28",
+      "bytes": 1570
+    },
+    {
+      "path": "fresh-reader-one/repeat/logs/003-useful-replacement.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-one/repeat/logs/003-useful-replacement.stdout",
+      "sha256": "8bd9f77705d51770370278b4ca14707fb10dfeefbb2a5b630ceb0af1967a2103",
+      "bytes": 281
+    },
+    {
+      "path": "fresh-reader-one/repeat/logs/004-authority-laws.json",
+      "sha256": "6004328626abf046f4959c97663b7d56ad670ffeac1039113e9340f231ed4edf",
+      "bytes": 1411
+    },
+    {
+      "path": "fresh-reader-one/repeat/logs/004-authority-laws.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-one/repeat/logs/004-authority-laws.stdout",
+      "sha256": "5d83a9a1b4d5c3a5dc4742be1ac0bb83b9f3628a78a598703a88828c25d13553",
+      "bytes": 352
+    },
+    {
+      "path": "fresh-reader-one/repeat/logs/inspection-consumer-contract.json",
+      "sha256": "6065ec9004e4049efd198c29786c40d7635f63babd261372038f49618d47315c",
+      "bytes": 12928
+    },
+    {
+      "path": "fresh-reader-one/repeat/logs/inspection-consumer-contract.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-one/repeat/logs/inspection-consumer-contract.stdout",
+      "sha256": "e497223b222a65a823f55ef9b1bc553b894f794f1163a544c9a9af01b33018fc",
+      "bytes": 12108
+    },
+    {
+      "path": "fresh-reader-one/repeat/logs/inspection-npm-runtime.json",
+      "sha256": "11494f1604fa41adf6cf20335e1b19e0023b052a40285d0e28ad3a7ff2bebf40",
+      "bytes": 1555
+    },
+    {
+      "path": "fresh-reader-one/repeat/logs/inspection-npm-runtime.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-one/repeat/logs/inspection-npm-runtime.stdout",
+      "sha256": "66127f4aa7fea50f724c98f45d94319edcddda6b7c842379cac16c2fe5f2569a",
+      "bytes": 1060
+    },
+    {
+      "path": "fresh-reader-one/repeat/setup.json",
+      "sha256": "6f29225f6a1a196e676da732312f56639b7377fcf8207f29fc0be756de9a35c9",
+      "bytes": 1245
+    },
+    {
+      "path": "fresh-reader-one/setup.json",
+      "sha256": "8c40fee531cda71ceba80a624c3240970d879e097a60035f3d8fb1dba3f6130e",
+      "bytes": 958
+    },
+    {
+      "path": "fresh-reader-three/commands.jsonl",
+      "sha256": "303309c51e7e9c72639006dbfb20ea7028a5aeeff25747d0792260415b5ae7e5",
+      "bytes": 24594
+    },
+    {
+      "path": "fresh-reader-three/downloads/cooperative-operation-usage.md",
+      "sha256": "0b0b38b68116f5d4e4d9899f26151683450d9778fe0253622b76aba13598260c",
+      "bytes": 36468
+    },
+    {
+      "path": "fresh-reader-three/downloads/first-live-update.md",
+      "sha256": "6ec68c458199f6e6e65a9e5bad9281432ec3063b6f63487728e14ac277c769d9",
+      "bytes": 11917
+    },
+    {
+      "path": "fresh-reader-three/downloads/guide-shell-block-1.sh",
+      "sha256": "2bc9e5d0e7b357cfdac20e01b667544371a96fdcf432336c8b4a57e62ff00550",
+      "bytes": 72
+    },
+    {
+      "path": "fresh-reader-three/downloads/guide-shell-block-2.sh",
+      "sha256": "599edef5263ff733dd2372e511d52bf0620f6fd173a5bd3c2c6061c370337187",
+      "bytes": 2511
+    },
+    {
+      "path": "fresh-reader-three/downloads/guide-shell-block-3.sh",
+      "sha256": "35d1745d7a9dd058965d7fa90fc61f18568db373ca0e0a4849576ddfa260d37d",
+      "bytes": 574
+    },
+    {
+      "path": "fresh-reader-three/downloads/guide-shell-block-4.sh",
+      "sha256": "1d23c39fd68b2b6c42e4b9b44179b62767475b08e53600e59b8c42d8a9269248",
+      "bytes": 347
+    },
+    {
+      "path": "fresh-reader-three/downloads/guide.headers.txt",
+      "sha256": "8374a991c645cfe11af7e49e387a73464d9c933becab92040a11b1c6ef344e3c",
+      "bytes": 993
+    },
+    {
+      "path": "fresh-reader-three/downloads/original-consumer-authority.ts",
+      "sha256": "f37476d45a67e551ab517c2194468a8948538093a4be30909972003733dcd5aa",
+      "bytes": 4650
+    },
+    {
+      "path": "fresh-reader-three/downloads/original-consumer-contract.ts",
+      "sha256": "4ee793ac5546a3df8de46334edce9d9ae2ab51f4ae2831a5ef1e9a9497fd2c63",
+      "bytes": 12107
+    },
+    {
+      "path": "fresh-reader-three/downloads/original-consumer-testing.ts",
+      "sha256": "1ba79c0c076c1a2f84379a88169b604acaf2080e668e10fc81746d53fbc9b64f",
+      "bytes": 1447
+    },
+    {
+      "path": "fresh-reader-three/downloads/runbook.headers.txt",
+      "sha256": "9c1ea48af3fbd0bc012625121fd5d8ec47a03a1bd22c81c72c787230d15af7e6",
+      "bytes": 997
+    },
+    {
+      "path": "fresh-reader-three/evidence.json",
+      "sha256": "0b73912f9821908d47d81aa6845dcc482a83bf4e77f40ab2904467ecab68360d",
+      "bytes": 128802
+    },
+    {
+      "path": "fresh-reader-three/logs/01_download_guide.stderr.txt",
+      "sha256": "995d52cb1236b65a6feab4cdfa43be90777380bbdc246d40799face0db86bc08",
+      "bytes": 1028
+    },
+    {
+      "path": "fresh-reader-three/logs/01_download_guide.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-three/logs/02_read_guide.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-three/logs/02_read_guide.stdout.txt",
+      "sha256": "6ec68c458199f6e6e65a9e5bad9281432ec3063b6f63487728e14ac277c769d9",
+      "bytes": 11917
+    },
+    {
+      "path": "fresh-reader-three/logs/03_guide_create_consumer.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-three/logs/03_guide_create_consumer.stdout.txt",
+      "sha256": "0011cf4827248ba7e78df12cc6a466e0967c7a2792787022da0159ccb8284a73",
+      "bytes": 17
+    },
+    {
+      "path": "fresh-reader-three/logs/04_platform_provenance.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-three/logs/04_platform_provenance.stdout.txt",
+      "sha256": "8713cb21a413be89e681d4439db595147e1b35fa6e2a34eb52e1c01d76e20124",
+      "bytes": 8489
+    },
+    {
+      "path": "fresh-reader-three/logs/05_guide_setup_and_install.stderr.txt",
+      "sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829",
+      "bytes": 150
+    },
+    {
+      "path": "fresh-reader-three/logs/05_guide_setup_and_install.stdout.txt",
+      "sha256": "c7f84218f5da94146192cd9f9d1957d99fdb21b73db73fd3dd6423d38e2dccc9",
+      "bytes": 100
+    },
+    {
+      "path": "fresh-reader-three/logs/06_download_runbook.stderr.txt",
+      "sha256": "a7aa169b99a95f0b9a48c3d3f486f2e999eef3aba7b298420aac8ce4391dd488",
+      "bytes": 633
+    },
+    {
+      "path": "fresh-reader-three/logs/06_download_runbook.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-three/logs/07_guide_useful_replacement.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-three/logs/07_guide_useful_replacement.stdout.txt",
+      "sha256": "8bd9f77705d51770370278b4ca14707fb10dfeefbb2a5b630ceb0af1967a2103",
+      "bytes": 281
+    },
+    {
+      "path": "fresh-reader-three/logs/08_guide_authority_laws.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-three/logs/08_guide_authority_laws.stdout.txt",
+      "sha256": "5d83a9a1b4d5c3a5dc4742be1ac0bb83b9f3628a78a598703a88828c25d13553",
+      "bytes": 352
+    },
+    {
+      "path": "fresh-reader-three/logs/09_read_owner_guidance.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-three/logs/09_read_owner_guidance.stdout.txt",
+      "sha256": "91c67d435fe3431b9ebdcdbfe04a52f6a84c3e3d36d5ca743f0e4435911e8113",
+      "bytes": 28366
+    },
+    {
+      "path": "fresh-reader-three/logs/10_read_example_and_hashes.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-three/logs/10_read_example_and_hashes.stdout.txt",
+      "sha256": "e9ffc460987a2e7ac3519101164a365ada9c1a144738687cb6db8ee009fea774",
+      "bytes": 22373
+    },
+    {
+      "path": "fresh-reader-three/logs/11_runbook_detail.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-three/logs/11_runbook_detail.stdout.txt",
+      "sha256": "72aa4b4dcfa5421e2abb89cf8ad04572a46cc1746e1b450ed3e020c641c91ab4",
+      "bytes": 6498
+    },
+    {
+      "path": "fresh-reader-three/logs/12_npm_invocation_evidence.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-three/logs/12_npm_invocation_evidence.stdout.txt",
+      "sha256": "c9c842e3ebbd6a4b79a5f8b37a09a40fcfe8e56fa85a67d7409de828154dbcf3",
+      "bytes": 630
+    },
+    {
+      "path": "fresh-reader-three/logs/13_preserve_original_source_identity.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-three/logs/13_preserve_original_source_identity.stdout.txt",
+      "sha256": "075e5e01a35e631a5ff63898ef2c2998807062190ac4f85b069ebbece1b55294",
+      "bytes": 1242
+    },
+    {
+      "path": "fresh-reader-three/logs/npm-install.debug.log",
+      "sha256": "e9f33bd8c16e78c66c45c7680eed7d0a12578dbc80da379f3f6a41ad8dd75acc",
+      "bytes": 1809
+    },
+    {
+      "path": "fresh-reader-three/started.json",
+      "sha256": "4d6c3ca32ecc9391439eb76edc64204c245c3c9c8c108b0fa72927837f68a9ce",
+      "bytes": 822
+    },
+    {
+      "path": "fresh-reader-two/audit-inputs.mjs",
+      "sha256": "51eb7921a7397844963345b7551cdc6ea47e2f64de9f26d61036ca4d72e82b05",
+      "bytes": 2116
+    },
+    {
+      "path": "fresh-reader-two/evidence.json",
+      "sha256": "63ceeb484e03566e16e6425722e46dd41753019e4d40a2334efd1d48dea9a03e",
+      "bytes": 45964
+    },
+    {
+      "path": "fresh-reader-two/guide.md",
+      "sha256": "8c0a0ff7f02c5429dfd1c7cdfa2f4bc7cbeb2b3dbc13f698108b0585804cdcfc",
+      "bytes": 11086
+    },
+    {
+      "path": "fresh-reader-two/installed-audit.json",
+      "sha256": "b9554aa4dd19ce3c37d5f59ea3894c7c0384239c629c938514f511fe21ad6c1f",
+      "bytes": 13757
+    },
+    {
+      "path": "fresh-reader-two/logs/01-fetch-guide.stderr.txt",
+      "sha256": "9e1448c1d5fec1e1aa06b3beab1d2462aebbc674f28f670aebf06f0f7b7a6ee9",
+      "bytes": 633
+    },
+    {
+      "path": "fresh-reader-two/logs/01-fetch-guide.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/02-read-guide.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/02-read-guide.stdout.txt",
+      "sha256": "8c0a0ff7f02c5429dfd1c7cdfa2f4bc7cbeb2b3dbc13f698108b0585804cdcfc",
+      "bytes": 11086
+    },
+    {
+      "path": "fresh-reader-two/logs/03-create-consumer.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/03-create-consumer.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/04-node-version.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/04-node-version.stdout.txt",
+      "sha256": "b26441604894a1a4e4cac96bfb464737575d9b6a2e8b9d3e996283005bd67b37",
+      "bytes": 9
+    },
+    {
+      "path": "fresh-reader-two/logs/05-npm-version.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/05-npm-version.stdout.txt",
+      "sha256": "7e4aa9d98050b37cb1b6c15be8025386cf609c8be5b990b91f5385f4cbd53a11",
+      "bytes": 8
+    },
+    {
+      "path": "fresh-reader-two/logs/06-platform.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/06-platform.stdout.txt",
+      "sha256": "56fc5b8934b19e305459a3ba7ae791d2fb22efc142e1b6063b1f344ebe6c6a1e",
+      "bytes": 251
+    },
+    {
+      "path": "fresh-reader-two/logs/07-extract-exact-guide-code.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/07-extract-exact-guide-code.stdout.txt",
+      "sha256": "4bf9773e1c80935f1f4612e932e0516f9dd075fa656184a7040fe550d9920968",
+      "bytes": 172
+    },
+    {
+      "path": "fresh-reader-two/logs/08-download-pinned-inputs.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/08-download-pinned-inputs.stdout.txt",
+      "sha256": "aea51fb3326c65cd54411e67083bbbe9e48f365b09992029efc1f6afc3f6f550",
+      "bytes": 74
+    },
+    {
+      "path": "fresh-reader-two/logs/09-npm-install.stderr.txt",
+      "sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829",
+      "bytes": 150
+    },
+    {
+      "path": "fresh-reader-two/logs/09-npm-install.stdout.txt",
+      "sha256": "a62b9c28b1c7cb5cfaecdb3fcc8a57e73dc130ab04204f87664191b87fa06dc9",
+      "bytes": 26
+    },
+    {
+      "path": "fresh-reader-two/logs/10-useful-live-replacement.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/10-useful-live-replacement.stdout.txt",
+      "sha256": "02289b168bcebab315d77f553da5e8aaef6589c9349aefa8419a94edd6e27690",
+      "bytes": 233
+    },
+    {
+      "path": "fresh-reader-two/logs/11-read-three-port-consumer.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/11-read-three-port-consumer.stdout.txt",
+      "sha256": "89a1b2b9657ca5d4f6160c8b776479cf4a0dafae7c4d03284b64a6a79f40633d",
+      "bytes": 10985
+    },
+    {
+      "path": "fresh-reader-two/logs/12-eight-authority-laws.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/12-eight-authority-laws.stdout.txt",
+      "sha256": "5d83a9a1b4d5c3a5dc4742be1ac0bb83b9f3628a78a598703a88828c25d13553",
+      "bytes": 352
+    },
+    {
+      "path": "fresh-reader-two/logs/13-fetch-usage-runbook.stderr.txt",
+      "sha256": "d95ecec4eec2d34aacfe9998a2408b994eb2af8d835d8c1c96f475c2234b518e",
+      "bytes": 791
+    },
+    {
+      "path": "fresh-reader-two/logs/13-fetch-usage-runbook.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/14-fetch-owner-routes.stderr.txt",
+      "sha256": "a93e8f3c9efe2a385ee16dcd56dedf38c8eeb535b00d99efb7e397faf4df2590",
+      "bytes": 554
+    },
+    {
+      "path": "fresh-reader-two/logs/14-fetch-owner-routes.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/15-read-ownership-runbook.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/15-read-ownership-runbook.stdout.txt",
+      "sha256": "0add6260d2c24626c43fa8833634d183df5cf4a9f9d6879872990eec6a6578a2",
+      "bytes": 49850
+    },
+    {
+      "path": "fresh-reader-two/logs/16-locate-runbook-sections.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/16-locate-runbook-sections.stdout.txt",
+      "sha256": "32244aae39db524f12eec7214cb133277bbafac4a3fb55fc7ae8773043946680",
+      "bytes": 6763
+    },
+    {
+      "path": "fresh-reader-two/logs/17-read-recovery-and-cleanup-sections.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/17-read-recovery-and-cleanup-sections.stdout.txt",
+      "sha256": "ea588a996b8040162948f66cd57fe870e5091b64168c0c5a72ec2e71de4007fb",
+      "bytes": 17191
+    },
+    {
+      "path": "fresh-reader-two/logs/18-read-installed-inputs.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/18-read-installed-inputs.stdout.txt",
+      "sha256": "b3a335a20a58e31cb0c67ec4334f89cbeeb3aa5add30ce28a9c054a1ccddb2c9",
+      "bytes": 5791
+    },
+    {
+      "path": "fresh-reader-two/logs/19-audit-original-https-sources.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/19-audit-original-https-sources.stdout.txt",
+      "sha256": "b85625ef3d0b79a82faddb5137c4d4b0eba6dffeb2268f7a02b168fbce68ad98",
+      "bytes": 2380
+    },
+    {
+      "path": "fresh-reader-two/logs/20-read-artifact-provenance.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/20-read-artifact-provenance.stdout.txt",
+      "sha256": "8326e09df44f49d471701885888bc77306ce16fe779a5ff727242b9f0fd1b6a1",
+      "bytes": 5256
+    },
+    {
+      "path": "fresh-reader-two/logs/21-documented-lock-reinstallation.stderr.txt",
+      "sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829",
+      "bytes": 150
+    },
+    {
+      "path": "fresh-reader-two/logs/21-documented-lock-reinstallation.stdout.txt",
+      "sha256": "a0329fd785e1b3f57befc2976c3a42b50d4ea1343592df3a1cc326453dfef481",
+      "bytes": 26
+    },
+    {
+      "path": "fresh-reader-two/logs/22-useful-result-after-ci.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/22-useful-result-after-ci.stdout.txt",
+      "sha256": "02289b168bcebab315d77f553da5e8aaef6589c9349aefa8419a94edd6e27690",
+      "bytes": 233
+    },
+    {
+      "path": "fresh-reader-two/logs/23-authority-laws-after-ci.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/23-authority-laws-after-ci.stdout.txt",
+      "sha256": "5d83a9a1b4d5c3a5dc4742be1ac0bb83b9f3628a78a598703a88828c25d13553",
+      "bytes": 352
+    },
+    {
+      "path": "fresh-reader-two/logs/24-verify-installed-byte-identities.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/24-verify-installed-byte-identities.stdout.txt",
+      "sha256": "f2364b042e6b8963de636509fc9d3fa54faeba76034bcaa19018d01deb2f0719",
+      "bytes": 1871
+    },
+    {
+      "path": "fresh-reader-two/logs/25-record-shell-version.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fresh-reader-two/logs/25-record-shell-version.stdout.txt",
+      "sha256": "f21766c2171625ffe29bcbd9c8fa9bd89da3014e9ecc6ec15e477e8056e87209",
+      "bytes": 308
+    },
+    {
+      "path": "fresh-reader-two/originals/consumer-authority.ts",
+      "sha256": "f37476d45a67e551ab517c2194468a8948538093a4be30909972003733dcd5aa",
+      "bytes": 4650
+    },
+    {
+      "path": "fresh-reader-two/originals/consumer-contract.ts",
+      "sha256": "08ed3163c1b3e5bb2e95f1083b79100c1806f76fd3743eb45ebf9908de7c6080",
+      "bytes": 10984
+    },
+    {
+      "path": "fresh-reader-two/originals/consumer-testing.ts",
+      "sha256": "1ba79c0c076c1a2f84379a88169b604acaf2080e668e10fc81746d53fbc9b64f",
+      "bytes": 1447
+    },
+    {
+      "path": "fresh-reader-two/originals/retained-artifact-README.md",
+      "sha256": "8326e09df44f49d471701885888bc77306ce16fe779a5ff727242b9f0fd1b6a1",
+      "bytes": 5256
+    },
+    {
+      "path": "fresh-reader-two/source-audit.json",
+      "sha256": "b85625ef3d0b79a82faddb5137c4d4b0eba6dffeb2268f7a02b168fbce68ad98",
+      "bytes": 2380
+    },
+    {
+      "path": "independent-review.json",
+      "sha256": "1aaa85b67de0e813061a85db2835388693c36161a313be93554ee8a831524384",
+      "bytes": 1625
+    },
+    {
+      "path": "local-checks/inside-root-docs-fast.log",
+      "sha256": "a250614cecb038a0e538b48cc2880af931b43acce15422bfac7a8e9a039813ee",
+      "bytes": 2920
+    },
+    {
+      "path": "local-checks/inside-root-typed.log",
+      "sha256": "8d3a0e63adeb4e18bf4f6fd50904575b8ff66be681fc27906f46a7b78efcea37",
+      "bytes": 201
+    },
+    {
+      "path": "local-checks/pnpm-check-a83a787.log",
+      "sha256": "097dfb136195c8096a30c57669758a095ca02266ff53723ee9bbe5d81f20f80e",
+      "bytes": 1717
+    },
+    {
+      "path": "local-checks/review-fixes-installed.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "local-checks/review-fixes-installed.stdout",
+      "sha256": "551d6a2ed2beab41679b73dd646ae0546d8ab06ed08461638a14e6701b5ed1aa",
+      "bytes": 351
+    },
+    {
+      "path": "local-checks/review-fixes-types.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "local-checks/review-fixes-types.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "local-validation.json",
+      "sha256": "69dc72058a9d5747ab5c3aaba1ccb4aed12ddd73e91d8da22a3cb20ea60c11ab",
+      "bytes": 2481
+    },
+    {
+      "path": "tutorial-authoring.json",
+      "sha256": "ebce2a78e6e1a4f36156eb0435b7ae8f4d88fd027ba4cf6b6fb002f08f9bd336",
+      "bytes": 7443
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "trial_started_at": "2026-12-11T19:25:10.507594+00:00",
+  "base_directory": "/workspace/scratch/34de708cc2a3/fresh-reader-one",
+  "consumer_directory": "/workspace/scratch/34de708cc2a3/fresh-reader-one/consumer",
+  "cache_directory": "/workspace/scratch/34de708cc2a3/fresh-reader-one/npm-cache",
+  "consumer_initial_entries": [],
+  "cache_initial_entries": [],
+  "supplied_node": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin/node",
+  "guide_url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/38de8c3cac890b898c7cdbdfb63084cf02125f11/docs/tutorials/first-live-update.md",
+  "guide_commit": "38de8c3cac890b898c7cdbdfb63084cf02125f11",
+  "prior_exposure": "Fresh agent context for trial; no local LMU checkout inspected. Runtime executable supplied by test operator.",
+  "limits": [
+    "Agent trial, not a human trial.",
+    "Existing Node runtime supplied, not a completely unprepared machine."
+  ]
+}

@@ -1,0 +1,5 @@
+../../npm-cache/_logs/2026-12-11T19_29_35_170Z-debug-0.log:1:0 verbose cli /workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin/node /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/npm
+../../npm-cache/_logs/2026-12-11T19_29_35_170Z-debug-0.log:2:1 info using npm@11.21.3
+../../npm-cache/_logs/2026-12-11T19_29_35_170Z-debug-0.log:3:2 info using node@v26.12.1
+../../npm-cache/_logs/2026-12-11T19_29_35_170Z-debug-0.log:21:20 verbose cwd /workspace/scratch/34de708cc2a3/fresh-reader-three/consumer/lmu-first-update
+../../npm-cache/_logs/2026-12-11T19_29_35_170Z-debug-0.log:25:24 verbose exit 0

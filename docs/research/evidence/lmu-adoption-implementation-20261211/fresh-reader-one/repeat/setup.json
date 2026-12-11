@@ -1,0 +1,17 @@
+{
+  "trial_started_at": "2026-12-11T19:28:51.619013+00:00",
+  "base_directory": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat",
+  "consumer_directory": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/consumer",
+  "cache_directory": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/npm-cache",
+  "consumer_initial_entries": [],
+  "cache_initial_entries": [],
+  "supplied_node": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin/node",
+  "guide_url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/a83a7877b63efe7acaca9a68f5cdd407484b1f1d/docs/tutorials/first-live-update.md",
+  "guide_commit": "a83a7877b63efe7acaca9a68f5cdd407484b1f1d",
+  "prior_exposure": "Repeat by the same agent after completing the earlier guide at 38de8c3cac890b898c7cdbdfb63084cf02125f11. This is not a new fresh-context trial and not another human trial. The operator supplied the new guide URL after a reported material fix; no implementation hints or local checkout supplied.",
+  "limits": [
+    "Same-agent repeat after prior guide execution; not a fresh-context trial.",
+    "Agent trial, not a human trial.",
+    "Existing Node runtime supplied, not a completely unprepared machine."
+  ]
+}
