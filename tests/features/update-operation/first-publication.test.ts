@@ -8,6 +8,15 @@ async function pending(promise: Promise<unknown>): Promise<void> {
   assert.equal(await Promise.race([promise, Promise.resolve(unobserved)]), unobserved);
 }
 
+/** A failed close must not replace the assertion that caused teardown. */
+async function withCleanup(body: () => Promise<void>, cleanup: () => Promise<void>): Promise<void> {
+  const failures: unknown[] = [];
+  try { await body(); } catch (cause) { failures.push(cause); }
+  try { await cleanup(); } catch (cause) { failures.push(cause); }
+  if (failures.length === 1) { throw failures[0]; }
+  if (failures.length > 1) { throw new AggregateError(failures, "Scenario and cleanup both failed"); }
+}
+
 await test("first publication waits for actual preparation; pre-publication reconcile and abandoned observers are passive", async () => {
   const entered = Promise.withResolvers<void>();
   const release = Promise.withResolvers<void>();
@@ -20,7 +29,7 @@ await test("first publication waits for actual preparation; pre-publication reco
     publish: (_request, commit) => { publishes += 1; return commit(); },
     lookup: (_request, original) => { lookups += 1; return original(); },
   });
-  try {
+  await withCleanup(async () => {
     const update = host.start("B");
     await entered.promise;
     assert.equal((await host.runtime.invoke()).status, "returned");
@@ -45,7 +54,7 @@ await test("first publication waits for actual preparation; pre-publication reco
     assert.equal(publishes, 1); assert.equal(lookups, 0);
     assert.deepEqual(host.evaluations, ["B"]);
     assert.deepEqual(host.present, new Set(["B"]));
-  } finally { release.resolve(); assert.equal((await host.runtime.close()).complete, true); }
+  }, async () => { release.resolve(); assert.equal((await host.runtime.close()).complete, true); });
 });
 
 await test("first publication does not expose the send-state or invent a close refusal while publish is held", async () => {
@@ -56,7 +65,7 @@ await test("first publication does not expose the send-state or invent a close r
     publish: async (_request, commit) => { entered.resolve(); await release.promise; return commit(); },
     lookup: (_request, original) => { lookups += 1; return original(); },
   });
-  try {
+  await withCleanup(async () => {
     const update = host.start("B");
     await entered.promise;
     assert.equal((await host.runtime.invoke()).status, "returned");
@@ -75,14 +84,14 @@ await test("first publication does not expose the send-state or invent a close r
     assert.equal((await closing).complete, true);
     assert.equal(host.present.size, 0);
     assert.equal(lookups, 0);
-  } finally { release.resolve(); await host.runtime.close(); }
+  }, async () => { release.resolve(); await host.runtime.close(); });
 });
 
 await test("explicit unknown is an actual first observation before the original request commits", async () => {
   let commit: (() => PublicationResult) | undefined;
   const host = await recoveryHost({ publish: (_request, original) => { commit = original; return { status: "unknown" }; } });
   const update = host.start("B");
-  try {
+  await withCleanup(async () => {
     const first = await update.firstPublication;
     assert.deepEqual(first, { status: "unknown" });
     assert.equal(host.state.read().head.generationId, "A");
@@ -94,7 +103,7 @@ await test("explicit unknown is an actual first observation before the original 
     await update.completion;
     assert.equal(await update.firstPublication, first);
     assert.deepEqual(host.present, new Set(["B"]));
-  } finally { commit?.(); await update.reconcile(); await host.runtime.close(); }
+  }, async () => { commit?.(); await update.reconcile(); await host.runtime.close(); });
 });
 
 for (const source of ["planning", "baseline"] as const) {
@@ -105,14 +114,14 @@ for (const source of ["planning", "baseline"] as const) {
       ? { compatibility: { check: () => { throw failure; } } }
       : { read: normal => { if (constructed) { throw failure; } return normal(); } });
     constructed = true;
-    try {
+    await withCleanup(async () => {
       const update = host.start("B");
       assert.deepEqual(await update.firstPublication, { status: "not-requested" });
       assert.deepEqual(update.inspect().planning, { status: "failed", cause: failure });
       assert.equal(update.inspect().preparation.status, "not-started");
       assert.deepEqual(host.evaluations, []);
       assert.deepEqual(host.present, new Set(["A"]));
-    } finally { assert.equal((await host.runtime.close()).complete, true); }
+    }, async () => { assert.equal((await host.runtime.close()).complete, true); });
   });
 }
 
@@ -120,14 +129,14 @@ await test("an asynchronously rejected acknowledgement preserves the first unkno
   const failure = new Error("reply lost after commit");
   const host = await recoveryHost({ publish: async (_request, commit) => { commit(); throw failure; } });
   const update = host.start("B");
-  try {
+  await withCleanup(async () => {
     const first = await update.firstPublication;
     assert.deepEqual(first, { status: "unknown", cause: failure });
     assert.deepEqual(await host.runtime.invoke(), { status: "returned", generationId: "B", value: "B" });
     assert.equal((await update.reconcile()).publication.status, "committed");
     await update.completion;
     assert.equal(await update.firstPublication, first);
-  } finally { await update.reconcile(); await host.runtime.close(); }
+  }, async () => { await update.reconcile(); await host.runtime.close(); });
 });
 
 for (const source of ["publish", "lookup"] as const) {
@@ -149,7 +158,7 @@ for (const source of ["publish", "lookup"] as const) {
       },
     });
     const update = host.start("B");
-    try {
+    await withCleanup(async () => {
       if (source === "lookup") { await entered.promise; await update.reconcile(); }
       const first = await update.firstPublication;
       assert.equal(first.status, "unknown"); assert.ok(first.cause instanceof Error);
@@ -161,7 +170,7 @@ for (const source of ["publish", "lookup"] as const) {
       assert.equal(recovered.publication.receipt.request.attemptId, "update:B");
       release.resolve(); await update.completion;
       assert.equal(await update.firstPublication, first);
-    } finally { unbound = false; release.resolve(); await update.reconcile(); await host.runtime.close(); }
+    }, async () => { unbound = false; release.resolve(); await update.reconcile(); await host.runtime.close(); });
   });
 }
 
@@ -173,7 +182,7 @@ for (const status of ["rejected", "refused"] as const) {
       publish: request => status === "refused" ? { status, request, reason: "policy-refused" }
         : { status, request, previousHead: request.expectedHead, reason: "condition-refused" },
     });
-    try {
+    await withCleanup(async () => {
       const update = host.start("B");
       const first = await update.firstPublication;
       assert.equal(first.status, status);
@@ -186,7 +195,7 @@ for (const status of ["rejected", "refused"] as const) {
       assert.equal(await update.firstPublication, first);
       assert.equal(host.cleanupCalls.get("B"), 1);
       assert.equal(host.runtime.inspect().candidates, 0);
-    } finally { release.resolve(); assert.equal((await host.runtime.close()).complete, true); }
+    }, async () => { release.resolve(); assert.equal((await host.runtime.close()).complete, true); });
   });
 }
 
@@ -198,7 +207,7 @@ await test("first committed observation precedes held useful adoption and stays 
     await normal();
     return { invoke: async () => { entered.resolve(); await release.promise; throw failure; } };
   } });
-  try {
+  await withCleanup(async () => {
     const update = host.start("B");
     await entered.promise;
     const first = await update.firstPublication;
@@ -210,5 +219,5 @@ await test("first committed observation precedes held useful adoption and stays 
     assert.equal(await update.firstPublication, first);
     assert.equal(host.state.read().head.generationId, "B");
     assert.deepEqual(host.present, new Set(["B"]));
-  } finally { release.resolve(); assert.equal((await host.runtime.close()).complete, true); }
+  }, async () => { release.resolve(); assert.equal((await host.runtime.close()).complete, true); });
 });

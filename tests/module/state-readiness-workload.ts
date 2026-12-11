@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
+import { inspect } from "node:util";
 import { createUpdateRuntime, type CleanupReport, type InvocationOutcome, type ModuleEntry, type UpdateRuntime } from "../../src/index.ts";
 import { fileOwner, observeNativeFile, type OwnedFile } from "./adoption-workload-host.ts";
 import { candidate, type DocumentState, type Effect } from "./host-contract.ts";
@@ -18,7 +19,7 @@ interface CaseReport {
 }
 type FileOwner = ReturnType<typeof fileOwner>;
 const complete: CleanupReport = { complete: true, settled: true, debts: [] };
-const failure = (cause: unknown): string => cause instanceof Error ? cause.stack ?? cause.message : String(cause);
+const failure = (cause: unknown): string => inspect(cause, { depth: 8, maxArrayLength: 32, maxStringLength: 16_000, customInspect: false });
 const reportFor = (name: string): CaseReport => ({ name, outcome: "passed", observations: {}, failures: [], nativeFiles: [], ownershipReleased: false });
 function returned<T>(outcome: InvocationOutcome<T>, generation: string): T {
   assert.equal(outcome.status, "returned"); assert.equal(outcome.generationId, generation);
@@ -30,7 +31,7 @@ function identity(files: readonly OwnedFile[], generation: string): OwnedFile {
   return value;
 }
 
-/** These two Node cases share actual file cleanup, not a new Host or state abstraction. */
+/** These Node cases share actual file cleanup, not a new Host or state abstraction. */
 async function finish<Args extends readonly unknown[], Result>(
   report: CaseReport, directory: string, files: readonly OwnedFile[], authority: NodeStateAuthority,
   runtime: UpdateRuntime<Args, Result> | undefined, initial: FileOwner | undefined,
@@ -48,8 +49,17 @@ async function finish<Args extends readonly unknown[], Result>(
   try { report.nativeFiles = files.map(file => ({ ...file, alive: observeNativeFile(file) })); }
   catch (cause) { report.failures.push("native observation: " + failure(cause)); }
   const discharged = report.ownershipReleased && report.nativeFiles.length === files.length && report.nativeFiles.every(file => !file.alive);
-  if (discharged) { authority.dispose(); rmSync(directory, { recursive: true }); }
-  else { report.failures.push("actual native ownership remains"); report.retainedDirectory = directory; }
+  if (discharged) {
+    let action = "authority disposal";
+    try {
+      authority.dispose();
+      action = "path removal";
+      rmSync(directory, { recursive: true });
+    } catch (cause) {
+      report.failures.push(action + ": " + failure(cause));
+      report.retainedDirectory = directory;
+    }
+  } else { report.failures.push("actual native ownership remains"); report.retainedDirectory = directory; }
   if (report.failures.length > 0) { report.outcome = "failed"; }
 }
 
