@@ -1,0 +1,261 @@
+{
+  "review": "/tmp/lmu-final-guide-review.md",
+  "reviewSha256": "e121e256a2dafebb6875559a84f736e79c77ebf0fd999c15004e198cf7fa7dc7",
+  "createdAtUtc": "2026-12-11T23:26:33.301120+00:00",
+  "worktree": "/tmp/lmu-scale-20261211",
+  "baseCommit": "2f02751878869634353806d83ce2420bac1ef6a0",
+  "observedHead": "2f02751878869634353806d83ce2420bac1ef6a0",
+  "sourceCommit": "67bea1f3b8a914e9fa10e649191bf61c4f86299a",
+  "sourceTree": "7d305281c3359a8b56b358c668f7001392f6226a",
+  "retentionCommit": "2f02751878869634353806d83ce2420bac1ef6a0",
+  "retentionTree": "277e66cdea7d48ca45558ab13236be88756fb90b",
+  "verdict": {
+    "P1": 0,
+    "P2": 0,
+    "githubApproval": false,
+    "humanTrial46": false,
+    "tutorialOrTestsExecuted": false
+  },
+  "reviewedInputs": [
+    {
+      "path": "README.md",
+      "sha256": "9e8fc20b5f5cb4bf1ef01f8f870367f422670fd71ee68a360cd9ac818bf48ab0",
+      "bytes": 17731,
+      "snapshot": "/tmp/lmu-final-guide-review-inputs/README.md",
+      "baseSha256": "9cd3d8bfd6e8bf57df2c61b92247fd99942b25db2d83b94700366736e0743115",
+      "baseBytes": 17280,
+      "changedFromBase": true
+    },
+    {
+      "path": "docs/tutorials/first-live-update.md",
+      "sha256": "3ccd710e3236c5eb540b4439f6392f86520feddb06fadb434e966c9ca6007228",
+      "bytes": 16031,
+      "snapshot": "/tmp/lmu-final-guide-review-inputs/docs/tutorials/first-live-update.md",
+      "baseSha256": "c186269ad144c81ccabb532dfedfa9f6025f78fb2cce9be349cce9c5aa1ed527",
+      "baseBytes": 14860,
+      "changedFromBase": true
+    },
+    {
+      "path": "docs/architecture/cooperative-operation-usage.md",
+      "sha256": "c429c6c53132b00b9a8f3e8834111669633134f3a65be9829e2213ea6ca76801",
+      "bytes": 47571,
+      "snapshot": "/tmp/lmu-final-guide-review-inputs/docs/architecture/cooperative-operation-usage.md",
+      "baseSha256": "9a8b29427ffee9e9cd270eeea1f631162cc12149901a99bd93aa10342359f17a",
+      "baseBytes": 46793,
+      "changedFromBase": true
+    },
+    {
+      "path": "docs/reference/lmu-scale-and-continuity-plan.md",
+      "sha256": "1c6f0dc4f4bcddcdf78b9d9024afe75af4d3255ccfd6ec40f5a6bb10674a5a6a",
+      "bytes": 97595,
+      "snapshot": "/tmp/lmu-final-guide-review-inputs/docs/reference/lmu-scale-and-continuity-plan.md",
+      "baseSha256": "4edbd01abc9336696a05eb94ee5642522256a1ac12d70f31c2be2bc6881219c6",
+      "baseBytes": 93745,
+      "changedFromBase": true
+    }
+  ],
+  "supportingInputs": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 10369,
+      "sha256": "832c5011b429484c1320bb00510e2f8b07fbdaed67858f3abde9149d4c56599d"
+    },
+    {
+      "path": ".agents/skills/docs-authoring/SKILL.md",
+      "bytes": 2037,
+      "sha256": "47102ede3c389941d37b7e3b72e46129a320e95cf9d3d5ea75c9ffcfd5a0b9cd"
+    },
+    {
+      "path": "docs.config.yaml",
+      "bytes": 515,
+      "sha256": "a39ebaab25c130b0b3c6c73a9b184dacee0c25a542a109aad2848ffa8152a0a0"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 14025,
+      "sha256": "76c16d9366d0ff7cd7c998d965d4504781b004535f16e08f05f31d3303b28ebb"
+    },
+    {
+      "path": "docs/architecture/agent-module-reference.md",
+      "bytes": 17590,
+      "sha256": "dbaf7042d5d41aaf0c9047953f516beaf91715beebf658efd790031fbf774617"
+    },
+    {
+      "path": "docs/architecture/source-ownership.md",
+      "bytes": 9915,
+      "sha256": "79983e1d9c81d9b0df903bf9c2de7f9ddcf0d89c669d0222dfc808be7364eecc"
+    },
+    {
+      "path": "docs/research/evidence/lmu-scale-implementation-20261211/reviews/external/engineering-quality-standard.md",
+      "bytes": 73257,
+      "sha256": "87aacd6285fde8bdcab4fa6c19ff1c75268e1487ca36666d02e75c3bca93f1f9"
+    },
+    {
+      "path": "tests/module/consumer-contract.ts",
+      "bytes": 12448,
+      "sha256": "983c0cdf3028ed1bc18521c894d36ce229d09da3af40aefc2e4b8f0de537cd71"
+    },
+    {
+      "path": "tests/module/consumer-authority.ts",
+      "bytes": 4650,
+      "sha256": "f37476d45a67e551ab517c2194468a8948538093a4be30909972003733dcd5aa"
+    },
+    {
+      "path": "tests/module/consumer-testing.ts",
+      "bytes": 1447,
+      "sha256": "1ba79c0c076c1a2f84379a88169b604acaf2080e668e10fc81746d53fbc9b64f"
+    },
+    {
+      "path": "tests/module/publication-contract.ts",
+      "bytes": 720,
+      "sha256": "ad7cb7ab003b5d2a810eb89dc2afe1d5a706b1901cdf995421a18f89c43878f6"
+    },
+    {
+      "path": "tests/module/packed-consumer.test.ts",
+      "bytes": 26469,
+      "sha256": "562691032742273d410faa30a3866d760f63dc530ce5fe816abcbb8eeb8c78f3"
+    },
+    {
+      "path": "src/features/update-operation/application/models.ts",
+      "bytes": 11023,
+      "sha256": "276dc1c81f9ef05e97f65c94b20577b52fc969b4d996cb44a7c9ffeb4fa5e0da"
+    },
+    {
+      "path": "src/features/update-operation/application/update-operation.ts",
+      "bytes": 25522,
+      "sha256": "a5c19527f77bb93945387842699d921d4b233c0a2de11d1a60ae7316ae6fad32"
+    },
+    {
+      "path": "tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/README.md",
+      "bytes": 5112,
+      "sha256": "47eff24b9b3091a8d55602a0505f4e7b3b921e2246fa6be532bad0200d915c44"
+    },
+    {
+      "path": "tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/provenance.json",
+      "bytes": 21718,
+      "sha256": "b00997ba02a3c6a97139c61be73200aab92896a4356048752f3da86b69231d31"
+    },
+    {
+      "path": "tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/live-module-updates-0.2.0.tgz",
+      "bytes": 32474,
+      "sha256": "2f1120f039a40f92aff15c9d1857b9772b054a509f17802a93d4bce82ae94e05"
+    },
+    {
+      "path": "tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/live-module-updates-0.1.0.tgz",
+      "bytes": 30580,
+      "sha256": "031ce6ed83d25c95807117948642dc38aace357f96faeed42950d4fbcbe1a8c8"
+    }
+  ],
+  "pinnedExampleComparisons": [
+    {
+      "path": "tests/module/consumer-contract.ts",
+      "sourceCommit": "67bea1f3b8a914e9fa10e649191bf61c4f86299a",
+      "sha256": "983c0cdf3028ed1bc18521c894d36ce229d09da3af40aefc2e4b8f0de537cd71",
+      "worktreeEqualsPinnedSource": true,
+      "publicEntryOccurrences": 1,
+      "importSpecifiers": [
+        "../../src/index.ts",
+        "./consumer-authority.ts"
+      ]
+    },
+    {
+      "path": "tests/module/consumer-authority.ts",
+      "sourceCommit": "67bea1f3b8a914e9fa10e649191bf61c4f86299a",
+      "sha256": "f37476d45a67e551ab517c2194468a8948538093a4be30909972003733dcd5aa",
+      "worktreeEqualsPinnedSource": true,
+      "publicEntryOccurrences": 1,
+      "importSpecifiers": [
+        "../../src/index.ts"
+      ]
+    },
+    {
+      "path": "tests/module/consumer-testing.ts",
+      "sourceCommit": "67bea1f3b8a914e9fa10e649191bf61c4f86299a",
+      "sha256": "1ba79c0c076c1a2f84379a88169b604acaf2080e668e10fc81746d53fbc9b64f",
+      "worktreeEqualsPinnedSource": true,
+      "publicEntryOccurrences": 1,
+      "importSpecifiers": [
+        "../../src/testing.ts",
+        "./consumer-authority.ts"
+      ]
+    },
+    {
+      "path": "tests/module/publication-contract.ts",
+      "sourceCommit": "67bea1f3b8a914e9fa10e649191bf61c4f86299a",
+      "sha256": "ad7cb7ab003b5d2a810eb89dc2afe1d5a706b1901cdf995421a18f89c43878f6",
+      "worktreeEqualsPinnedSource": true,
+      "publicEntryOccurrences": 1,
+      "importSpecifiers": [
+        "../../src/index.ts",
+        "./consumer-contract.ts"
+      ]
+    }
+  ],
+  "historicalTutorial": {
+    "commit": "67bea1f3b8a914e9fa10e649191bf61c4f86299a",
+    "path": "docs/tutorials/first-live-update.md",
+    "sha256": "c186269ad144c81ccabb532dfedfa9f6025f78fb2cce9be349cce9c5aa1ed527",
+    "pins": {
+      "retention": "e525b13352b2f17c3e04750797ec4fe899eacd5b",
+      "examples": "400d4d75731ce8df0e367167d328c4a4b2d4919b",
+      "archivePath": "tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/live-module-updates-0.1.0.tgz",
+      "expectedSha256": "031ce6ed83d25c95807117948642dc38aace357f96faeed42950d4fbcbe1a8c8",
+      "integrity": "sha512-c9q17K3gO4DZH3hbX1qDUXMcBEoXe5izhnhe/qNLHYOb/EHK/yGRye7gK+4URBfVmbJolq1IjqQYszXMbIhGng=="
+    }
+  },
+  "archiveInspection": {
+    "path": "tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/live-module-updates-0.2.0.tgz",
+    "bytes": 32474,
+    "sha256": "2f1120f039a40f92aff15c9d1857b9772b054a509f17802a93d4bce82ae94e05",
+    "integrity": "sha512-9yXSaFDnoZkeqrwfh/LsrhDaRAhvTYBE04QpMuKgV2ne6TW88wW2M1VMP3jd4kw7/TjjMGh/nCBA1mE/sbvr4A==",
+    "equalsRetentionCommit": true,
+    "ordinaryMembers": 41,
+    "allMembersOrdinaryFiles": true,
+    "uniqueMemberNames": true,
+    "membersMatchProvenance": true,
+    "firstPublicationInCurrentDeclarations": true,
+    "firstPublicationInLegacyDeclarations": false,
+    "packageIdentity": {
+      "name": "live-module-updates",
+      "version": "0.2.0",
+      "private": true,
+      "type": "module",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "import": "./dist/index.js"
+        },
+        "./resources": {
+          "types": "./dist/resources.d.ts",
+          "import": "./dist/resources.js"
+        },
+        "./testing": {
+          "types": "./dist/testing.d.ts",
+          "import": "./dist/testing.js"
+        }
+      },
+      "dependencies": null,
+      "peerDependencies": {
+        "@get-modular/resources": "^0.2.2"
+      },
+      "peerDependenciesMeta": {
+        "@get-modular/resources": {
+          "optional": true
+        }
+      },
+      "engines": {
+        "node": "24.22.3 || 26.12.1"
+      }
+    }
+  },
+  "diff": {
+    "path": "/tmp/lmu-final-guide-review-inputs/changes-from-2f027518.diff",
+    "bytes": 24053,
+    "sha256": "e2935352f1cf6530d74c13eba8c8e0e9b3541040c0b6b65dcca94305bd140f8d"
+  },
+  "limits": [
+    "Read-only source and documentation review; no tutorial or tests executed.",
+    "Hosted CI and local campaign completion facts supplied by coordinating owner and read from existing evidence; no independent live GitHub query.",
+    "Not GitHub approval or human trial #46; published installation and final delivery remain pending."
+  ]
+}

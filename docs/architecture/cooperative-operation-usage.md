@@ -11,11 +11,14 @@ The [selected profile](../decisions/0001-cooperative-update-profile.md) and
 [qualification matrix](../research/foundation-qualification-matrix.md) own its
 support limits and executed evidence. The package is not published to npm.
 Installed consumers use an exact qualified tarball and its integrity receipt.
-The current private 0.2.0 source adds `UpdateHandle.firstPublication`; the
-retained 0.1.0 archive does not provide that field. Its existing installed recipe
-remains usable. The [scale and continuity delivery record](../reference/lmu-scale-and-continuity-plan.md#11-acceptance-and-review-ledger)
-owns qualification and retention of the new artifact; a source version alone
-does not establish those results.
+The current private 0.2.0 archive provides `UpdateHandle.firstPublication`.
+Its [original successful-main CI archive and receipts](../../tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/README.md)
+are retained unchanged, and the tutorial pins their merged retention commit
+separately from its example source. The retained 0.1.0 archive does not provide
+that field; its historical installed recipe remains usable. The
+[scale and continuity delivery record](../reference/lmu-scale-and-continuity-plan.md#11-acceptance-and-review-ledger)
+owns source qualification, retention and published-installation results; a
+source version alone does not establish those results.
 
 For the shortest runnable path, follow [your first live update](../tutorials/first-live-update.md).
 It uses the ordinary installed package and the existing consumer example. Return
@@ -604,13 +607,20 @@ according to their owner's policy; diagnostics are not a second authority store.
 
 The supported unit is an exact artifact with its accepted contracts, optional
 peers and executed Host/runtime profile. Use the
-[retained archive and original receipts](../../tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/README.md)
+[retained 0.2 archive and original receipts](../../tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/README.md)
 for immutable install inputs and the [qualification matrix](../research/foundation-qualification-matrix.md)
 for source-bound behavior. The package version alone does not identify its
 bytes. The current accepted Node inputs are exactly **24.22.3** and **26.12.1**
 under [ADR-0007](../decisions/0007-dual-node-private-qualification.md); Electron
 keeps its own embedded runtime. A wider engine range or newer toolchain alone
 does not qualify another profile.
+
+The [legacy 0.1 archive](../../tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/README.md)
+and its original receipts stay unchanged for independent consumer compatibility.
+The installed gate qualifies the retained 0.2 artifact with the shared ordinary,
+direct-publication and public testing consumers; it preserves the existing
+fresh-versus-legacy dependency-pin proof without adding another application or
+duplicating native workload campaigns for the retained artifact label.
 
 | Consumer surface | Maintenance boundary |
 | --- | --- |

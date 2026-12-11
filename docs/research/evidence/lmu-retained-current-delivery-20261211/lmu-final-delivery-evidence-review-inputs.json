@@ -1,0 +1,139 @@
+{
+  "review": "/tmp/lmu-final-delivery-evidence-review.md",
+  "reviewSha256": "86bbb4e9120bda740d3739db68659fe145475299e6870e09af3881af11f179c0",
+  "createdAtUtc": "2026-12-11T23:39:06.426062+00:00",
+  "scope": "Evidence-only ledger and packet join; no implementation or recipe changes",
+  "baseCommit": "7f9f744173bac0d7e276de63e0c572d79890dd4f",
+  "observedHead": "7f9f744173bac0d7e276de63e0c572d79890dd4f",
+  "ledger": {
+    "path": "docs/reference/lmu-scale-and-continuity-plan.md",
+    "bytes": 100570,
+    "sha256": "da1a4a121d8b26bd9d089b8da13518db4804a99b558f7f9ad5c57fc63e14b89f"
+  },
+  "ledgerDiff": {
+    "bytes": 9224,
+    "sha256": "0bb40f0a47dda3d2fd92b3bc1c86df9964b00cd6f12568d42550d330b0446fe4"
+  },
+  "packetInputs": [
+    {
+      "path": "docs/research/evidence/lmu-retained-current-delivery-20261211/README.md",
+      "bytes": 6648,
+      "sha256": "d9759b9f8e5e26dfa1a2cceb7a5f5360c8309d842febcb53266afc756226da7b"
+    },
+    {
+      "path": "docs/research/evidence/lmu-retained-current-delivery-20261211/final-docs-command.json",
+      "bytes": 605,
+      "sha256": "352ece931575202c97af6ccdbf44ab3edfd4763e97fb69e510ea72c81bfd6e4b"
+    },
+    {
+      "path": "docs/research/evidence/lmu-retained-current-delivery-20261211/final-docs-inputs.json",
+      "bytes": 57009,
+      "sha256": "afc1be74000b0a61dfa23f007a95185974fd54b3bc8b0cf5c491824a89fe2af3"
+    },
+    {
+      "path": "docs/research/evidence/lmu-retained-current-delivery-20261211/final-docs.stderr",
+      "bytes": 621,
+      "sha256": "82714ab0d17a07115f87b8bb56dec0bb20cdce1f1f57bb063c4fe5d1b899de04"
+    },
+    {
+      "path": "docs/research/evidence/lmu-retained-current-delivery-20261211/final-docs.stdout",
+      "bytes": 2299,
+      "sha256": "cd47c6f713768b690134204e9da5e7f2b651b2e4fac607c75a9e5ad465e7b57b"
+    },
+    {
+      "path": "docs/research/evidence/lmu-retained-current-delivery-20261211/final-guide-review-inputs.json",
+      "bytes": 9999,
+      "sha256": "981b3991be49c7e6257db4fe91d83b592b6718ab0da58c5b1489be9ca524f19b"
+    },
+    {
+      "path": "docs/research/evidence/lmu-retained-current-delivery-20261211/final-guide-review.md",
+      "bytes": 10836,
+      "sha256": "e121e256a2dafebb6875559a84f736e79c77ebf0fd999c15004e198cf7fa7dc7"
+    },
+    {
+      "path": "docs/research/evidence/lmu-retained-current-delivery-20261211/final-harness-review-inputs.json",
+      "bytes": 23818,
+      "sha256": "ad7ed6d41ecf3ee0fea952d5939da74b59cdfe568340cac1e65885fcd4869eac"
+    },
+    {
+      "path": "docs/research/evidence/lmu-retained-current-delivery-20261211/final-harness-review.md",
+      "bytes": 8902,
+      "sha256": "099f03bba49f15dcd7e5e96cd9a39468b4034115e149cc48aecfa904e7c3ab42"
+    },
+    {
+      "path": "docs/research/evidence/lmu-retained-current-delivery-20261211/local-validation-manifest.json",
+      "bytes": 10094,
+      "sha256": "1e1677fd10cd394134eb3f14ad085284492571013a24db3993d400fb3cff9861"
+    },
+    {
+      "path": "docs/research/evidence/lmu-retained-current-delivery-20261211/local-validation.md",
+      "bytes": 4748,
+      "sha256": "4b4e32c0b8ad82c120a5e0a2f851c921ddcc39ffef0cfa639e4cc23e037f337a"
+    },
+    {
+      "path": "docs/research/evidence/lmu-retained-current-delivery-20261211/local-validation.tar.xz",
+      "bytes": 428100,
+      "sha256": "e887b871277eff8030508acdfee3dee7b4ebc391ae4e32579fae34c57410fea9"
+    },
+    {
+      "path": "docs/research/evidence/lmu-retained-current-delivery-20261211/packet-assembly.json",
+      "bytes": 932,
+      "sha256": "b1e203e884400e78b7e211a6f3b3f78fad70e6cccc7fa83f0913b67ab144884b"
+    },
+    {
+      "path": "docs/research/evidence/lmu-retained-current-delivery-20261211/published-reader-manifest.json",
+      "bytes": 72271,
+      "sha256": "a3d7e06f75cc35f569dee33c1829243381c3c081a0b2da2bddbc7bcfec0aca33"
+    },
+    {
+      "path": "docs/research/evidence/lmu-retained-current-delivery-20261211/published-reader-summary.json",
+      "bytes": 2523,
+      "sha256": "489a2259f74aba10a49a6e12736fb362d02a0e6879c6259fc0efe1223d65b743"
+    },
+    {
+      "path": "docs/research/evidence/lmu-retained-current-delivery-20261211/published-reader.md",
+      "bytes": 14155,
+      "sha256": "e4b480e0b4ea82fdab32dde9d3a4ce95f1343cda18d76b3ac0a25fafd8de84e5"
+    },
+    {
+      "path": "docs/research/evidence/lmu-retained-current-delivery-20261211/published-reader.tar.xz",
+      "bytes": 104140,
+      "sha256": "5d0ab083a92d0d2280a95552739fe99225f56532573dafc6f64ac58a4206ca66"
+    },
+    {
+      "path": "docs/research/evidence/lmu-retained-current-delivery-20261211/published-source-inputs.json",
+      "bytes": 976,
+      "sha256": "05a221ab505760b8201063ab1aa7d5c246c0db48882060f2cb39c05a2edfc9c6"
+    }
+  ],
+  "results": {
+    "P1": 0,
+    "P2": 0,
+    "localManifestFiles": 59,
+    "localArchiveMembers": 60,
+    "readerManifestFiles": 294,
+    "readerArchiveMembers": 296,
+    "allArchiveFileHashesMatch": true,
+    "publishedFiveFileJoinMatches": true,
+    "publishedRecipeUnchanged": true,
+    "usefulFields": 11,
+    "authorityLawsPassed": 8,
+    "authorityDisposals": 8,
+    "strictCallerFiles": 4,
+    "strictInstalledDeclarations": 13,
+    "strictCompilerLibraries": 69,
+    "offlineInstalledFiles": 42,
+    "offlineInventoryAndLockUnchanged": true,
+    "offlineOutputBytesUnchanged": true,
+    "finalDocsTrackedInputs": 438,
+    "finalDocsInputDrift": []
+  },
+  "limits": {
+    "testOrQualificationRerun": false,
+    "repositoryMutation": false,
+    "githubApproval": false,
+    "humanTrial46": false,
+    "finalHostedHeadMergeMainClaims": false
+  },
+  "reviewInputNotice": "Final packet notice from coordinating owner received before reading fresh-reader files."
+}

@@ -1,0 +1,68 @@
+{
+  "result": "passed",
+  "tutorial_sha256": "3ccd710e3236c5eb540b4439f6392f86520feddb06fadb434e966c9ca6007228",
+  "node": "v26.12.1",
+  "npm": "11.21.3",
+  "typescript": "7.0.2",
+  "archive_sha256": "2f1120f039a40f92aff15c9d1857b9772b054a509f17802a93d4bce82ae94e05",
+  "archive_bytes": 32474,
+  "lock_sha256": "6d8ab0c3eabb585d584b43872cc9197ea87a536660947b5ddb740a4a38090bfa",
+  "native_useful": {
+    "value": 42,
+    "next": 63,
+    "retained": 42,
+    "nestedGeneration": "A",
+    "successor": 84,
+    "exactOwnerBinding": true,
+    "incompatibleBeforeEvaluation": true,
+    "refusedAfterClose": true,
+    "releases": 3,
+    "initialFailureReleases": 1,
+    "publicationRefusalRecovered": true
+  },
+  "authority": {
+    "names": [
+      "detached-read",
+      "canonical-publication",
+      "original-payload",
+      "stale-head",
+      "stale-basis",
+      "pending-original",
+      "lost-acknowledgement",
+      "immutable-receipt"
+    ],
+    "frozen": true,
+    "passed": 8,
+    "disposed": 8,
+    "acquisitionFailurePreserved": true,
+    "diagnostic": "lmu.testing.authority.detached-read"
+  },
+  "strict_exit_code": 0,
+  "offline_ci_exit_code": 0,
+  "published_recipe_or_contract_failures": [],
+  "preserved_failures": [
+    {
+      "attempt": "004-npm-version",
+      "exit_code": 1,
+      "kind": "handoff/operator executable path failure",
+      "observation": "The requested npm file did not exist. No npm child process started.",
+      "resolution": "010-locate-default-npm used shutil.which and path resolution; 013-npm-version executed npm 11.21.3 CLI using the qualified Node executable."
+    },
+    {
+      "attempt": "009-locate-runtime-npm",
+      "exit_code": 1,
+      "kind": "read-only discovery no-match",
+      "observation": "rg found no npm-cli.js under the supplied lmu-tools directory.",
+      "resolution": "Default environment npm CLI resolved and used under qualified Node."
+    },
+    {
+      "attempt": "023-runtime-public-exports",
+      "exit_code": 1,
+      "kind": "reader-added probe error",
+      "observation": "The extra probe incorrectly asserted that authorityContractCases itself is an array. The declaration defines a factory returning readonly AuthorityContractCase[]. The tutorial correctly calls the factory and already passed.",
+      "resolution": "024 reads public installed declaration; 027 correctly checks function and installed runtime import resolutions. The failed raw result remains untouched."
+    }
+  ],
+  "human_author_trial": false,
+  "report": "REPORT.md"
+}

@@ -37,23 +37,25 @@ prove that a 500-member coherent composition was qualified. The
 [agent reference](../architecture/agent-module-reference.md) links the portable,
 GM, signed and native paths without making them prerequisites for this exercise.
 
-The exact transcript below retains the qualified **0.1.0** archive and its
-original compatible example pin. Current **0.2.0 source** adds the passive
-`firstPublication` observation; [its maintained caller](../../tests/module/publication-contract.ts)
-is compiled and executed against the providing artifact by the installed gate.
-Do not run that new caller against the old archive. The
+The transcript below installs the qualified private **0.2.0** archive and uses
+its passive `firstPublication` observation through the
+[maintained caller](../../tests/module/publication-contract.ts). The archive is
+the original successful-main CI output, retained with its
+[source receipts](../../tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/README.md).
+The [historical 0.1 tutorial](https://github.com/agent-teams-ai/live-module-updates/blob/67bea1f3b8a914e9fa10e649191bf61c4f86299a/docs/tutorials/first-live-update.md)
+keeps its compatible example and immutable archive; that older artifact does not
+provide the new observation. The
 [current delivery ledger](../reference/lmu-scale-and-continuity-plan.md#11-acceptance-and-review-ledger)
-owns the new archive qualification and final tutorial pin.
+records source qualification, archive retention and published installation separately.
 
 ## Prerequisites
 
 Use **Node 24.22.3 or 26.12.1**, npm executing under that runtime, a writable empty
 directory and HTTPS access to `raw.githubusercontent.com`. Record the actual
 `node --version` and `npm --version`; a Node executable supplied separately
-does not imply a bundled npm. The retained production receipts record npm
-11.19.1 with Node24 and 11.20.0 with Node26. The fresh-agent guide reproductions
-also record the actually used npm 11.21.3 with Node26, separately from those
-historical producer inputs. Run the commands in
+does not imply a bundled npm. The retained producer receipts record npm
+11.19.1 with Node24 and 11.20.0 with Node26. Record the npm actually used for
+your own installation separately from those producer inputs. Run the commands in
 a POSIX shell. No producer checkout, GM, EF, database, browser or registry token
 is needed. Windows readers can execute the same JavaScript files from their
 own shell; this exact shell transcript is the POSIX path.
@@ -95,11 +97,11 @@ if (!['24.22.3', '26.12.1'].includes(process.versions.node)) {
   throw new Error('Use qualified Node 24.22.3 or 26.12.1 for this reproduction.');
 }
 const base = 'https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/';
-const retention = 'e525b13352b2f17c3e04750797ec4fe899eacd5b';
-const examples = '400d4d75731ce8df0e367167d328c4a4b2d4919b';
-const archivePath = 'tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/live-module-updates-0.1.0.tgz';
-const expectedSha256 = '031ce6ed83d25c95807117948642dc38aace357f96faeed42950d4fbcbe1a8c8';
-const integrity = 'sha512-c9q17K3gO4DZH3hbX1qDUXMcBEoXe5izhnhe/qNLHYOb/EHK/yGRye7gK+4URBfVmbJolq1IjqQYszXMbIhGng==';
+const retention = '2f02751878869634353806d83ce2420bac1ef6a0';
+const examples = '67bea1f3b8a914e9fa10e649191bf61c4f86299a';
+const archivePath = 'tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/live-module-updates-0.2.0.tgz';
+const expectedSha256 = '2f1120f039a40f92aff15c9d1857b9772b054a509f17802a93d4bce82ae94e05';
+const integrity = 'sha512-9yXSaFDnoZkeqrwfh/LsrhDaRAhvTYBE04QpMuKgV2ne6TW88wW2M1VMP3jd4kw7/TjjMGh/nCBA1mE/sbvr4A==';
 async function download(url) {
   const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
   if (!response.ok) throw new Error(`Download failed: ${response.status} ${url}`);
@@ -108,13 +110,14 @@ async function download(url) {
 const archive = await download(base + retention + '/' + archivePath);
 const sha256 = createHash('sha256').update(archive).digest('hex');
 const sri = 'sha512-' + createHash('sha512').update(archive).digest('base64');
-if (sha256 !== expectedSha256 || sri !== integrity) throw new Error('Archive identity mismatch.');
+if (archive.length !== 32474 || sha256 !== expectedSha256 || sri !== integrity) throw new Error('Archive identity mismatch.');
 await mkdir('vendor', { recursive: true });
-await writeFile('vendor/live-module-updates-0.1.0.tgz', archive);
+await writeFile('vendor/live-module-updates-0.2.0.tgz', archive);
 for (const [name, oldEntry, entry] of [
   ['consumer-contract.ts', '../../src/index.ts', 'live-module-updates'],
   ['consumer-authority.ts', '../../src/index.ts', 'live-module-updates'],
   ['consumer-testing.ts', '../../src/testing.ts', 'live-module-updates/testing'],
+  ['publication-contract.ts', '../../src/index.ts', 'live-module-updates'],
 ]) {
   const source = (await download(base + examples + '/tests/module/' + name)).toString('utf8');
   if (source.split(oldEntry).length !== 2) throw new Error('Unexpected public entry in ' + name);
@@ -122,12 +125,12 @@ for (const [name, oldEntry, entry] of [
 }
 await writeFile('package.json', JSON.stringify({
   name: 'lmu-first-update', private: true, type: 'module',
-  dependencies: { 'live-module-updates': 'file:vendor/live-module-updates-0.1.0.tgz' },
+  dependencies: { 'live-module-updates': 'file:vendor/live-module-updates-0.2.0.tgz' },
 }, null, 2) + '\n');
 await writeFile('inputs.json', JSON.stringify({
-  retention, examples, sha256, integrity, node: process.version,
+  retention, examples, archivePath, archiveBytes: archive.length, sha256, integrity, node: process.version,
 }, null, 2) + '\n');
-console.log('Verified retained archive and downloaded three maintained consumer files.');
+console.log('Verified retained archive and downloaded four maintained consumer files.');
 JS
 node setup.mjs
 npm install --ignore-scripts --no-audit --no-fund
@@ -147,12 +150,16 @@ harness. Check the installed identity and run it:
 node --input-type=module <<'JS'
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { runOrdinaryConsumer } from './consumer-contract.ts';
+import { runPublicationConsumer } from './publication-contract.ts';
 const inputs = JSON.parse(await readFile('inputs.json', 'utf8'));
 const lock = JSON.parse(await readFile('package-lock.json', 'utf8'));
+const installed = JSON.parse(await readFile('node_modules/live-module-updates/package.json', 'utf8'));
+assert.equal(installed.name, 'live-module-updates');
+assert.equal(installed.version, '0.2.0');
+assert.equal(lock.packages['node_modules/live-module-updates'].version, '0.2.0');
 assert.equal(lock.packages['node_modules/live-module-updates'].integrity, inputs.integrity);
 assert.deepEqual(Object.keys(lock.packages).sort(), ['', 'node_modules/live-module-updates']);
-console.log(JSON.stringify(await runOrdinaryConsumer(), null, 2));
+console.log(JSON.stringify(await runPublicationConsumer(), null, 2));
 JS
 ```
 
@@ -179,9 +186,10 @@ for the entire update's completion before releasing A would deadlock this
 example: predecessor retirement is part of that completion. Publication, useful
 new work and complete retirement are separate observations.
 
-For a providing 0.2.0 artifact, the maintained `publication-contract.ts` caller
-reuses this scenario and awaits `handle.firstPublication` directly. Its expected
-useful result is identical. The Promise observes the first actual publication or
+The executed `publication-contract.ts` caller reuses the ordinary scenario and
+awaits `handle.firstPublication` directly. It checks committed publication before
+invoking useful B and releasing held A; the expected useful result stays the same.
+The Promise observes the first actual publication or
 explicit lookup result; it does not automatically reconcile. An actual `unknown`
 fulfills and remains the first result even if later reconciliation proves
 commitment. A final `not-requested` means that planning/preparation ended without
@@ -255,12 +263,18 @@ Electron/Linux references have their own prerequisites and exact qualification
 limits; they are not prerequisites for this first ordinary path.
 
 For workload and recovery evidence, the installed harness runs
-[`adoption-workload.ts`](../../tests/module/adoption-workload.ts) against current
-and retained archives. It records a pilot and three bounded repetitions, equal
+[`adoption-workload.ts`](../../tests/module/adoption-workload.ts) against the fresh
+current artifact and the retained legacy 0.1 archive. It records a pilot and three bounded repetitions, equal
 useful static/live work, raw timing samples, finite-capacity refusal and actual
 native file observations. Those measurements are observations of the named
 machine/profile, not a universal latency promise or months-long leak claim.
 
-The [single adoption programme ledger](../reference/lmu-adoption-programme.md)
-records source identities, fresh-agent reproductions, final checks and delivery.
+The retained 0.2 delivery profile reuses the ordinary, direct-publication and
+public testing consumers, with exact installed-file, archive and lock checks.
+It does not repeat the native workload merely because the same qualified
+library now has a retained artifact identity.
+
+The [scale and continuity ledger](../reference/lmu-scale-and-continuity-plan.md#11-acceptance-and-review-ledger)
+records this delivery; the [earlier adoption programme](../reference/lmu-adoption-programme.md)
+retains its original source identities, reproductions and qualification.
 The independent human-author trial remains [issue #46](https://github.com/agent-teams-ai/live-module-updates/issues/46).

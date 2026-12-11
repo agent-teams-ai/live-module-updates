@@ -1,0 +1,1779 @@
+{
+  "schema": 1,
+  "root": "/tmp/lmu-published-reader-20261211",
+  "completed_at": "2026-12-11T23:35:42.616201+00:00",
+  "scope": "All regular files under the reader root, including evidence, originals, consumer copies, installed packages, caches and tooling. Paths are relative to root.",
+  "excluded_self_files": [
+    "regular-files.manifest.json",
+    "regular-files.manifest.sha256"
+  ],
+  "regular_file_count": 294,
+  "total_bytes": 851981,
+  "nonregular_nondirectories": [],
+  "files": [
+    {
+      "path": "FINISHED.json",
+      "bytes": 382,
+      "sha256": "37ed15de11eaf120a0209362035a6a17fe36ca57cda9734500c57c6d6a2acdb8",
+      "category": "reader_report_and_tooling"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 14155,
+      "sha256": "e4b480e0b4ea82fdab32dde9d3a4ce95f1343cda18d76b3ac0a25fafd8de84e5",
+      "category": "reader_report_and_tooling"
+    },
+    {
+      "path": "consumer/consumer-authority.ts",
+      "bytes": 4651,
+      "sha256": "408820b443fdbd9aec5904ad39030543c9cb891e336f0a2e7914331dc17c2629",
+      "category": "generated_consumer_recipe"
+    },
+    {
+      "path": "consumer/consumer-contract.ts",
+      "bytes": 12449,
+      "sha256": "be6bb2671721d186355f15ded1c9d7fdcff7c1946172c401c2c742d3217ad83d",
+      "category": "generated_consumer_recipe"
+    },
+    {
+      "path": "consumer/consumer-testing.ts",
+      "bytes": 1454,
+      "sha256": "ebb56f3dc5d8901ffaa9eefbdfdeb2a4e326802ed344d9c59806145f8c01509b",
+      "category": "generated_consumer_recipe"
+    },
+    {
+      "path": "consumer/inputs.json",
+      "bytes": 478,
+      "sha256": "640aa853a1f64b30378384d85ae8cc07426f59b6d840dfc50b3bcf9f29bc28a8",
+      "category": "generated_consumer_recipe"
+    },
+    {
+      "path": "consumer/node_modules/.package-lock.json",
+      "bytes": 642,
+      "sha256": "4a0e2d81b96e4ad5c57892168feb47f89db27a78ecdc98cf792765aa338fe3ff",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/README.md",
+      "bytes": 17280,
+      "sha256": "9cd3d8bfd6e8bf57df2c61b92247fd99942b25db2d83b94700366736e0743115",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/adapters/resources.d.ts",
+      "bytes": 612,
+      "sha256": "8ec4cf042a256d64e4c177ce4f902b52b43855c9bfd2127d5a713f215252f0a3",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/adapters/resources.js",
+      "bytes": 1385,
+      "sha256": "218a080c91c4ca54e3a0420258b25a162ff624ca5c05a4479c4be71785ee57bb",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/application/cleanup-report.d.ts",
+      "bytes": 593,
+      "sha256": "7cc138633eca743d5355218a98f6e12f2a26cc46864903ce0b09859ff3085564",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/application/cleanup-report.js",
+      "bytes": 1757,
+      "sha256": "6bbe0cafc4d1156ce7b30c6075e26c66d595b901f91694126c80511d9b4eb381",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/application/generation.d.ts",
+      "bytes": 947,
+      "sha256": "8b60b5863f3a17099d5ca2df6c855e871945f7ffbad8ecf27687e5d9ccae0a17",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/application/generation.js",
+      "bytes": 8962,
+      "sha256": "aaf64e8e3a14490383a0dc62501f61b8ca419791c4139447706d80a01390d5ef",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/application/invocation.d.ts",
+      "bytes": 1614,
+      "sha256": "41045733d03db63ce5277e8b5a6de5a3b08a3d8798eece48c6a78fe5ba1ade24",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/application/invocation.js",
+      "bytes": 3862,
+      "sha256": "4cc4ccc8983cc8bafef7e2674b02a04c58b7ec2fa33c76b38604e9c9d5eba498",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/application/models.d.ts",
+      "bytes": 7265,
+      "sha256": "358764358d18018e3eb97dc2b704bf854a6027b80b96e878b9160e9f503bd9e9",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/application/models.js",
+      "bytes": 4800,
+      "sha256": "47c6a62d3f23781e32bfe24227960903fc8624d128d7e5e4103b89f225f6ec06",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/application/operation-state.d.ts",
+      "bytes": 3430,
+      "sha256": "ce2a86f5497f7707e313541152a6a75270ec75801f887830c40bc49b9cbcceeb",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/application/operation-state.js",
+      "bytes": 2963,
+      "sha256": "2482e02210f5dd8145f30e31ea590030c2d05de53e53a02b5b13a17c2b69286f",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/application/ports/adoption.d.ts",
+      "bytes": 394,
+      "sha256": "165648044139434abe9c6d9fd30d51148337f0ab272d8b4a70bd4c1b1afa19b2",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/application/ports/adoption.js",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/application/ports/authority.d.ts",
+      "bytes": 1036,
+      "sha256": "ead3b7bafc04985425ad3069d1fafe1d91da456107af7797921c8f1a178aacac",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/application/ports/authority.js",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/application/ports/invocation.d.ts",
+      "bytes": 1697,
+      "sha256": "a16faeaef0b43dd8883218e518839bff8f3715aff9048f59f1c8c82db0cecbc2",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/application/ports/invocation.js",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/application/ports/lifetime.d.ts",
+      "bytes": 2582,
+      "sha256": "34be0dc31fe93f71945e7c96f0449b86fcd9dd889683b47bb4d7f5d43ddb8813",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/application/ports/lifetime.js",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/application/ports/preparation.d.ts",
+      "bytes": 1992,
+      "sha256": "3829deebc48b1d36b7ab37e784feb5ae6261fc337c77dfa8ac21cc0bf4e81e6b",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/application/ports/preparation.js",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/application/update-operation.d.ts",
+      "bytes": 1437,
+      "sha256": "adf510045231e652eb3db9fc66e28316811761866db5f68e0a784bf8cba66f33",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/application/update-operation.js",
+      "bytes": 24122,
+      "sha256": "3691aeb32d3a58509e2b6c16c0094ded9fc7968efcb178004337a1d2c3e756cf",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/composition/create-update-runtime.d.ts",
+      "bytes": 2187,
+      "sha256": "a18c826efbfa91a18b2d32fe0447492156f8cfa386b8d8ea9e11d13d45e50448",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/composition/create-update-runtime.js",
+      "bytes": 4680,
+      "sha256": "e3e4b07fcfcbb385860ef8feb0b5f0c779abf753650ca726144a1c51d0eb3e7c",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/testing/authority-contract.d.ts",
+      "bytes": 2400,
+      "sha256": "2f2bd30be4691361b8136a231313f97bd083a6a125869d9a8e2f8d226f6bbbaf",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/testing/authority-contract.js",
+      "bytes": 1203,
+      "sha256": "5493b39c20ec039518d5ac8e1772a4f1e9ce4781929749c5b4e871da6f623783",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/testing/authority-evidence.d.ts",
+      "bytes": 1392,
+      "sha256": "a5656dfd488b00d6381a84ea7bd6e3433724f9faa6ee77d856e53f5ffd843632",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/testing/authority-evidence.js",
+      "bytes": 2905,
+      "sha256": "f2f5485012d6725beac6c544202c29e195c33b2d5370513e089f4b3d5a52c1e8",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/testing/authority-laws.d.ts",
+      "bytes": 252,
+      "sha256": "57d8e3d93645d1af90e045b5669afcd9714f844398809d8298157b062eafe925",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/features/update-operation/testing/authority-laws.js",
+      "bytes": 9182,
+      "sha256": "78fc617f79d9854daecfed31b6682933257493201b80c44b20584ebe2a886dca",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/index.d.ts",
+      "bytes": 1433,
+      "sha256": "cce2de43d04f3cea79759cd3041aedaa290dc27a294b3523bfc40b50ba195853",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/index.js",
+      "bytes": 193,
+      "sha256": "b197676055e880ad0db46c2673a1812053f27702683a419301dbd3d32568c4f0",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/resources.d.ts",
+      "bytes": 183,
+      "sha256": "f629b3b2557670a984f0a781598c6906da7ec68da3ba1b9f609d82cb94d3afbc",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/resources.js",
+      "bytes": 183,
+      "sha256": "00052b61f02344173f59a5007098f0ab115c317f933d8bd03594dc7a4b7d7e26",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/testing.d.ts",
+      "bytes": 466,
+      "sha256": "9e798491ee9f873fa3158d13ffcaae9c6b14b6db28c94ecdda4f917b02fd4ccb",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/dist/testing.js",
+      "bytes": 291,
+      "sha256": "50f2b660f79d7d02d12bd282207af7a574d06ff2440e12cdef25fbefdc541a26",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/node_modules/live-module-updates/package.json",
+      "bytes": 4436,
+      "sha256": "c94999c7e26829d2cebb87d3b5fb55221a04787b46a31a5e0a9ef74f9ce24388",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "consumer/package-lock.json",
+      "bytes": 800,
+      "sha256": "6d8ab0c3eabb585d584b43872cc9197ea87a536660947b5ddb740a4a38090bfa",
+      "category": "generated_consumer_recipe"
+    },
+    {
+      "path": "consumer/package.json",
+      "bytes": 168,
+      "sha256": "2fb489edfd28c542c3a4a9a3df2b03239193aac70c3bdaf834ff82543b900c14",
+      "category": "generated_consumer_recipe"
+    },
+    {
+      "path": "consumer/publication-contract.ts",
+      "bytes": 721,
+      "sha256": "93432c4ce0663d57f8f4f1f69068ca337e5d8f1d3c5076052396ee9f03b60ebd",
+      "category": "generated_consumer_recipe"
+    },
+    {
+      "path": "consumer/setup.mjs",
+      "bytes": 2566,
+      "sha256": "ee84399af7cdb258113d4d5163d033d93ef267101f6a25ab788acc64218e1582",
+      "category": "generated_consumer_recipe"
+    },
+    {
+      "path": "consumer/tsconfig.public.json",
+      "bytes": 407,
+      "sha256": "42d484dc6653cf6225e752c00c2e4342b2360214336cdec509972c85c218eaee",
+      "category": "generated_consumer_recipe"
+    },
+    {
+      "path": "consumer/vendor/live-module-updates-0.2.0.tgz",
+      "bytes": 32474,
+      "sha256": "2f1120f039a40f92aff15c9d1857b9772b054a509f17802a93d4bce82ae94e05",
+      "category": "original_archive_copy"
+    },
+    {
+      "path": "evidence/001-download-guide/command.json",
+      "bytes": 598,
+      "sha256": "d102572d6649c99af1cb7f5eafecb78539cdf47dcdb536994604a863aa2cd6b8",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/001-download-guide/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/001-download-guide/stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/002-read-guide/command.json",
+      "bytes": 424,
+      "sha256": "69f09e532beb85a67c9634169a6beee123ade1ce44bb81fde419d08f5ec267fe",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/002-read-guide/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/002-read-guide/stdout.txt",
+      "bytes": 16104,
+      "sha256": "3ed1ecbf762ecf3ba8e913b9dd4598e80a73c92a636b6438f834af1ad1a94af4",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/003-node-version/command.json",
+      "bytes": 291,
+      "sha256": "5829ec94259fee1b5765ea279a905d067e61190f9a755eaa3fbecddc19e8a1a0",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/003-node-version/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/003-node-version/stdout.txt",
+      "bytes": 9,
+      "sha256": "b26441604894a1a4e4cac96bfb464737575d9b6a2e8b9d3e996283005bd67b37",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/004-npm-version/command.json",
+      "bytes": 226,
+      "sha256": "68afe3df117ca57948077548fd1f5050c11e1ce6864a477359fc543fce368fde",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/004-npm-version/completion-observation.json",
+      "bytes": 259,
+      "sha256": "2d5fdc992ab5b6c6cb6492d23fa3cc321869044f4feab6c422c0069d0346fa5c",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/004-npm-version/runner-error.txt",
+      "bytes": 314,
+      "sha256": "2c36efb924bc4857f0171167921df3e993e0d10c77dd4a0b8ec90f104583d246",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/004-npm-version/runner-raw-stderr-transcribed.txt",
+      "bytes": 979,
+      "sha256": "acd82316c8371836d8cca0e879bf3ea9d2df71801b494b5ea74d766a78f9f992",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/005-compiler-version/command.json",
+      "bytes": 258,
+      "sha256": "492b43cb11d24a44b4c7831d3542a5ff0c09820fc8ce599d0b1e5fbde3602e96",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/005-compiler-version/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/005-compiler-version/stdout.txt",
+      "bytes": 14,
+      "sha256": "41024334022fa58f9c7337359517de307cbcfc6055c19f2b734245eacc2fe97a",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/006-extract-exact-steps/command.json",
+      "bytes": 212,
+      "sha256": "51811901d9e6410634abd6a521a36ec490e8124ba5aca5e9c9473c42fbb87488",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/006-extract-exact-steps/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/006-extract-exact-steps/stdin-transcribed.txt",
+      "bytes": 623,
+      "sha256": "13681e13c16a370907910361934c658100147119aa2d301af6e501c1a2e6c4a1",
+      "category": "transcribed_prior_command_input"
+    },
+    {
+      "path": "evidence/006-extract-exact-steps/stdout.txt",
+      "bytes": 114,
+      "sha256": "a0aa0e2adad5a519feab40ddda6aa6023b9b6181e9804a8e98f30f38b4912d44",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/007-exact-node-setup/command.json",
+      "bytes": 291,
+      "sha256": "33de06e1b61a27770806d8fbbdb6cd4881b848771cc25e2cb5cfcfeee0ea44b6",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/007-exact-node-setup/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/007-exact-node-setup/stdout.txt",
+      "bytes": 73,
+      "sha256": "b318494d6fa42ab5f016c12ac08d0bf48beaee69184ff70dca9f36f91b87e7cc",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/008-locate-npm/command.json",
+      "bytes": 212,
+      "sha256": "971154a09ede830f98733215adf46fb7636322b7904a28ca3d489d10eebc2a67",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/008-locate-npm/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/008-locate-npm/stdin-transcribed.txt",
+      "bytes": 313,
+      "sha256": "6eea83350ad026347be966ac5f54ecbcbf3df3e43f53123b3070b3748dcfb956",
+      "category": "transcribed_prior_command_input"
+    },
+    {
+      "path": "evidence/008-locate-npm/stdout.txt",
+      "bytes": 205,
+      "sha256": "a93400c7fc3b82a946d9d8dedc1ee1ba38bb52b68fe6b5169d225b90decc395a",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/009-locate-runtime-npm/command.json",
+      "bytes": 290,
+      "sha256": "5d6165aeb001316aec55bd1d681c7dc9ffd181bda544960cc443ef23fa3242a3",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/009-locate-runtime-npm/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/009-locate-runtime-npm/stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/010-locate-default-npm/command.json",
+      "bytes": 345,
+      "sha256": "6154541f0f2289cc8a2f8edf6597eb2bb6d6ddacd9102d03d33580bdd449f140",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/010-locate-default-npm/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/010-locate-default-npm/stdout.txt",
+      "bytes": 164,
+      "sha256": "991a0a87a108a583ba1d9524c9bf3046e8193d4a9872fb582b2f66f843e481ca",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/011-preserve-public-inputs/command.json",
+      "bytes": 212,
+      "sha256": "7a5df628b9d72e0d1fbbd1a3fb33f40f7e7e5a4768d2986c83b83d12e56a6ad1",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/011-preserve-public-inputs/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/011-preserve-public-inputs/stdin-transcribed.txt",
+      "bytes": 965,
+      "sha256": "7b592e732167e935a1136c0e03bdd1ab5888c5a4f29eea5766928e6e63397ce5",
+      "category": "transcribed_prior_command_input"
+    },
+    {
+      "path": "evidence/011-preserve-public-inputs/stdout.txt",
+      "bytes": 1091,
+      "sha256": "0fcddee7670ae042253ac906e15c06ddedbd85302b9c180b8092981d91cc1e2b",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/012-capture-public-http/command.json",
+      "bytes": 212,
+      "sha256": "157d52018846afb37e769809ed443f69ef1e84f742d97e3d4e42b66f04a89172",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/012-capture-public-http/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/012-capture-public-http/stdin-transcribed.txt",
+      "bytes": 1171,
+      "sha256": "c633708617b5f2ac56816d62ea4eae9ab3e934151570e50057e870806d629306",
+      "category": "transcribed_prior_command_input"
+    },
+    {
+      "path": "evidence/012-capture-public-http/stdout.txt",
+      "bytes": 4977,
+      "sha256": "05fb18e128c3972e716952888514f1efc87beb2bde166554b197bdcb0e897fd4",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/013-npm-version/command.json",
+      "bytes": 394,
+      "sha256": "3ec5dc299cb62cd06dfae835d031560ec9f111dd9a3ace7da9415965d523fcbc",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/013-npm-version/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/013-npm-version/stdout.txt",
+      "bytes": 8,
+      "sha256": "7e4aa9d98050b37cb1b6c15be8025386cf609c8be5b990b91f5385f4cbd53a11",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/014-clean-npm-install/command.json",
+      "bytes": 1045,
+      "sha256": "34eaf5c237eaecdcd3767788c82eb32196acd5716a2a99dd1680a3f5aa4144f7",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/014-clean-npm-install/stderr.txt",
+      "bytes": 150,
+      "sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/014-clean-npm-install/stdout.txt",
+      "bytes": 26,
+      "sha256": "3fc59cb36e8fca34c6ffb301925d9529d3126e7421762b68a5a21fcecd2dc3d6",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/015-read-consumer-entry-points/command.json",
+      "bytes": 419,
+      "sha256": "f27104e0494b759d88fdd634645fe93a52ea8632edae73707b624d7d76442ba3",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/015-read-consumer-entry-points/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/015-read-consumer-entry-points/stdout.txt",
+      "bytes": 2253,
+      "sha256": "b73f53bfff6baff5d90eb99e7cba86569f1f843cd28f57c9193790e21f04a203",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/016-useful-publication/command.json",
+      "bytes": 789,
+      "sha256": "ea4c996e6bc6d2314cb160cb6980e7bb38fad7032c6a5ef749aaabd6b22d982d",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/016-useful-publication/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/016-useful-publication/stdout.txt",
+      "bytes": 281,
+      "sha256": "8bd9f77705d51770370278b4ca14707fb10dfeefbb2a5b630ceb0af1967a2103",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/017-eight-authority-laws/command.json",
+      "bytes": 789,
+      "sha256": "67d01c954b7e54082ee46a76282a3e342e5e3f0e44bc7f5f676cb0da6187bd37",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/017-eight-authority-laws/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/017-eight-authority-laws/stdout.txt",
+      "bytes": 352,
+      "sha256": "5d83a9a1b4d5c3a5dc4742be1ac0bb83b9f3628a78a598703a88828c25d13553",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/018-archive-lock-inventory/command.json",
+      "bytes": 212,
+      "sha256": "966dea1d9a07f3ca15b65719507cd1db4089c01b05881d6a5b9739e194bfd42e",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/018-archive-lock-inventory/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/018-archive-lock-inventory/stdin-transcribed.txt",
+      "bytes": 3758,
+      "sha256": "1efcb2cd445d42f944f390c3b82e93ae6d1334f9f44db0490f740d6dfed29c6a",
+      "category": "transcribed_prior_command_input"
+    },
+    {
+      "path": "evidence/018-archive-lock-inventory/stdout.txt",
+      "bytes": 755,
+      "sha256": "3cb942455046267b229ce5b24c44a678d02d082e2717d201cc0658114c842b2d",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/019-create-strict-config/command.json",
+      "bytes": 212,
+      "sha256": "c2723018e8848d2bed12a632c8bbd6386b7c61bbe35b4b3e7dbedcab87a37b8a",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/019-create-strict-config/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/019-create-strict-config/stdin-transcribed.txt",
+      "bytes": 605,
+      "sha256": "62adc16291719de7e56d677195f47f077bfed845be6a89984db1888243886c1b",
+      "category": "transcribed_prior_command_input"
+    },
+    {
+      "path": "evidence/019-create-strict-config/stdout.txt",
+      "bytes": 407,
+      "sha256": "42d484dc6653cf6225e752c00c2e4342b2360214336cdec509972c85c218eaee",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/020-strict-public-typecheck/command.json",
+      "bytes": 851,
+      "sha256": "77876a44659c84b75a9d5a1d456b4fb6b68a4ea0db9eac5c1870275f571b71b1",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/020-strict-public-typecheck/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/020-strict-public-typecheck/stdout.txt",
+      "bytes": 98937,
+      "sha256": "4ddca330e82cc2d3785b4a2b6bb364e853032a4c3d97c9cddbe9f86f0d2f4222",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/021-prepare-offline-copy/command.json",
+      "bytes": 212,
+      "sha256": "efacf91e5d3f640fbfb0ae395d73dc22698551bfcae7812ce81ec2010b8047a8",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/021-prepare-offline-copy/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/021-prepare-offline-copy/stdin-transcribed.txt",
+      "bytes": 1194,
+      "sha256": "757cc8ce55a3ad471b332284b19a89fac7321adb9f130400e202b55f6215cddc",
+      "category": "transcribed_prior_command_input"
+    },
+    {
+      "path": "evidence/021-prepare-offline-copy/stdout.txt",
+      "bytes": 1625,
+      "sha256": "1a91d82f14623851a83aeb7b9df01d1b31e3a4028e222344827ee222b7280289",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/022-offline-npm-ci/command.json",
+      "bytes": 1065,
+      "sha256": "9fc2ff6277143daf604fc2e679cc26f3be0a13e3f8a5bd38e0b7c0b537e72cf1",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/022-offline-npm-ci/stderr.txt",
+      "bytes": 150,
+      "sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/022-offline-npm-ci/stdout.txt",
+      "bytes": 26,
+      "sha256": "dc1110dfae7ef941d8a845c2b12d3429da1bfe3981e7cd2f1fca5ef2eeb98aff",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/023-runtime-public-exports/command.json",
+      "bytes": 301,
+      "sha256": "73fe943e6bd45ec970083790a3e2111ff09cd0955e8aec3125a2105e508e5f69",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/023-runtime-public-exports/stderr.txt",
+      "bytes": 382,
+      "sha256": "3aec5b6f2f1750c58183d5b1d6ae32667f4324fa8c92d89bdfe7ae50adf31c2d",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/023-runtime-public-exports/stdin-transcribed.txt",
+      "bytes": 1078,
+      "sha256": "d015d6b4501308c68db59e741a91b1278cdd9c1eb8279cf4316328f75062d58c",
+      "category": "transcribed_prior_command_input"
+    },
+    {
+      "path": "evidence/023-runtime-public-exports/stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/024-inspect-testing-public-shape/command.json",
+      "bytes": 447,
+      "sha256": "4132a33e7fd8073893110cb87aa3553465aa5d1557158c80ac1d99fb102f8ea1",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/024-inspect-testing-public-shape/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/024-inspect-testing-public-shape/stdout.txt",
+      "bytes": 2009,
+      "sha256": "403988f9a054584ea6a6479455151a158489d054608e796921d902278e1d0da7",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/025-offline-useful-publication/command.json",
+      "bytes": 797,
+      "sha256": "f59546d28508beceebbfe87f5cf0db9c782f70852ed301a8b3c5aed0eb014aff",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/025-offline-useful-publication/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/025-offline-useful-publication/stdout.txt",
+      "bytes": 281,
+      "sha256": "8bd9f77705d51770370278b4ca14707fb10dfeefbb2a5b630ceb0af1967a2103",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/026-offline-authority-laws/command.json",
+      "bytes": 797,
+      "sha256": "068d9d0b059c17fe246ef9e6e7368b2a346a6b703134e895ff554c10431ef9f6",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/026-offline-authority-laws/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/026-offline-authority-laws/stdout.txt",
+      "bytes": 352,
+      "sha256": "5d83a9a1b4d5c3a5dc4742be1ac0bb83b9f3628a78a598703a88828c25d13553",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/027-runtime-public-exports-correct-shape/command.json",
+      "bytes": 301,
+      "sha256": "00650956068ee4cb64a8850dd97eb8ca552e2ae4aeed06b7fc505bd49b9e5fab",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/027-runtime-public-exports-correct-shape/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/027-runtime-public-exports-correct-shape/stdin.bin",
+      "bytes": 1020,
+      "sha256": "c3a74f7ecead9bc183c312157e75f45097a5586dfc9ff6db0da5102f0a789a0d",
+      "category": "contemporaneous_command_input"
+    },
+    {
+      "path": "evidence/027-runtime-public-exports-correct-shape/stdout.txt",
+      "bytes": 806,
+      "sha256": "539e57d57d7f7b0549888eaea298439060b0e1aecc06ae41bea7f457ee92649e",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/028-verify-offline-and-strict-scope/command.json",
+      "bytes": 212,
+      "sha256": "8b072d5cd423c2df047e3907b32d778ec6a4d3d0d7f118c3a68ce607b6749d51",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/028-verify-offline-and-strict-scope/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/028-verify-offline-and-strict-scope/stdin.bin",
+      "bytes": 4158,
+      "sha256": "d4b7bac1b4ee931b73e72c7ac41ad112d96f197d35cca2342d7fdb949452f165",
+      "category": "contemporaneous_command_input"
+    },
+    {
+      "path": "evidence/028-verify-offline-and-strict-scope/stdout.txt",
+      "bytes": 403,
+      "sha256": "59b41f6ea831a748bb66b1338cb90b334d3de424131b163f4ad825498ffea6dc",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/029-installed-dependency-tree/command.json",
+      "bytes": 1008,
+      "sha256": "893a457bc33556616630a5f9393e7d038062a75b42d288acf7cdb5094122d9cd",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/029-installed-dependency-tree/stderr.txt",
+      "bytes": 150,
+      "sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/029-installed-dependency-tree/stdin.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "contemporaneous_command_input"
+    },
+    {
+      "path": "evidence/029-installed-dependency-tree/stdout.txt",
+      "bytes": 322,
+      "sha256": "ed95994f1f4a16336df0cf6165edb5d785e448810e8efcfad8788166e70d14e5",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/030-offline-dependency-tree/command.json",
+      "bytes": 1016,
+      "sha256": "59dd7fd774fc4782691a1267fe5647246c655e32c28f18e479d4c8be3ca37429",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/030-offline-dependency-tree/stderr.txt",
+      "bytes": 150,
+      "sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/030-offline-dependency-tree/stdin.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "contemporaneous_command_input"
+    },
+    {
+      "path": "evidence/030-offline-dependency-tree/stdout.txt",
+      "bytes": 330,
+      "sha256": "771bf893e60a6962a980a290bb27899a6b5400735a0534d9b570d14a90b9aabd",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/031-http-identities/command.json",
+      "bytes": 212,
+      "sha256": "c017f570636b3a51223ed9db2fbca434739f515485fc0366fd49547c551bbdf8",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/031-http-identities/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/031-http-identities/stdin.bin",
+      "bytes": 664,
+      "sha256": "084ff31150f9c10f0e81c5b9ea3769cdddf6c6217a77b0fa55165e4233e78d5c",
+      "category": "contemporaneous_command_input"
+    },
+    {
+      "path": "evidence/031-http-identities/stdout.txt",
+      "bytes": 3481,
+      "sha256": "0443c03eb12d630ad43d2d5cd359fce8cc7e7242b29706c14d75719c59aef066",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/032-review-npm-and-consumer-evidence/command.json",
+      "bytes": 212,
+      "sha256": "fb8319b5582f4755b1a585acc78753f91d9c89a1f43717c7fd61588e9ffbc0f0",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/032-review-npm-and-consumer-evidence/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/032-review-npm-and-consumer-evidence/stdin.bin",
+      "bytes": 337,
+      "sha256": "ff4be5e87b5f4fc5b5441c482d8e0352787759cd7443263a29d08719f298d621",
+      "category": "contemporaneous_command_input"
+    },
+    {
+      "path": "evidence/032-review-npm-and-consumer-evidence/stdout.txt",
+      "bytes": 5438,
+      "sha256": "78852c6781666260f2eebe99c5fa4ebeea1a94b758afc7b96fe27af630ae2df3",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/033-record-preserved-failures/command.json",
+      "bytes": 212,
+      "sha256": "9078a0a666422d8b2e77ac989c6d2b51b443d1f6a0682dc837a25a075914a55f",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/033-record-preserved-failures/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/033-record-preserved-failures/stdin.bin",
+      "bytes": 2707,
+      "sha256": "916d4c3337124d8e9484d172467a90a61c6aaa264340d0b3417b06ae4dfe2a00",
+      "category": "contemporaneous_command_input"
+    },
+    {
+      "path": "evidence/033-record-preserved-failures/stdout.txt",
+      "bytes": 1192,
+      "sha256": "054d83d4a222961595bc86e64663a0aae05f8294e84f2fb745ce6a9bbf4de998",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/034-preserve-prior-command-inputs/command.json",
+      "bytes": 212,
+      "sha256": "01a649c8da3f3e3d4f09bdb885a388eca4e3262062baa8147d01bd7feefd103d",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/034-preserve-prior-command-inputs/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/034-preserve-prior-command-inputs/stdin.bin",
+      "bytes": 11616,
+      "sha256": "0fce5244ff40edff5b062555c59782babad9c4218f13291f19b3ac0a64520f1f",
+      "category": "contemporaneous_command_input"
+    },
+    {
+      "path": "evidence/034-preserve-prior-command-inputs/stdout.txt",
+      "bytes": 80,
+      "sha256": "8925116876add24f9796b31ea05f076c3a8f588d44b7e52576e363a4a23e74af",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/035-write-reader-report/command.json",
+      "bytes": 212,
+      "sha256": "ecb2514b65808c07f493205f4295faf238c318789618bf555459042aea9e76c0",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/035-write-reader-report/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/035-write-reader-report/stdin.bin",
+      "bytes": 14539,
+      "sha256": "b58a5cccdffcdc483be393fc6edcb0e03ba2e1eb0d3128064d92440d7754fcfa",
+      "category": "contemporaneous_command_input"
+    },
+    {
+      "path": "evidence/035-write-reader-report/stdout.txt",
+      "bytes": 161,
+      "sha256": "04662b9df160a7733c42ad7290f2ccc98e56af08d6da9dae5eab87faa1b35a74",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/archive-inventory.json",
+      "bytes": 9172,
+      "sha256": "b163eb067cabb50bff0c29b81c0636222b7ac0744e93624ab3efd1bf5dcc9896",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/failed-attempts.json",
+      "bytes": 1192,
+      "sha256": "054d83d4a222961595bc86e64663a0aae05f8294e84f2fb745ce6a9bbf4de998",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/first-live-update.md",
+      "bytes": 16031,
+      "sha256": "3ccd710e3236c5eb540b4439f6392f86520feddb06fadb434e966c9ca6007228",
+      "category": "original_downloaded_bytes"
+    },
+    {
+      "path": "evidence/http-identities.json",
+      "bytes": 3481,
+      "sha256": "0443c03eb12d630ad43d2d5cd359fce8cc7e7242b29706c14d75719c59aef066",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/initial-install/inputs.json",
+      "bytes": 478,
+      "sha256": "640aa853a1f64b30378384d85ae8cc07426f59b6d840dfc50b3bcf9f29bc28a8",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/initial-install/installed.package.json",
+      "bytes": 4436,
+      "sha256": "c94999c7e26829d2cebb87d3b5fb55221a04787b46a31a5e0a9ef74f9ce24388",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/initial-install/node_modules.package-lock.json",
+      "bytes": 642,
+      "sha256": "4a0e2d81b96e4ad5c57892168feb47f89db27a78ecdc98cf792765aa338fe3ff",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/initial-install/package-lock.json",
+      "bytes": 800,
+      "sha256": "6d8ab0c3eabb585d584b43872cc9197ea87a536660947b5ddb740a4a38090bfa",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/initial-install/package.json",
+      "bytes": 168,
+      "sha256": "2fb489edfd28c542c3a4a9a3df2b03239193aac70c3bdaf834ff82543b900c14",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/installed-inventory.json",
+      "bytes": 11701,
+      "sha256": "7cb9da2c2b10ef735c76d9de488ea6aa0628fdae2930c8f92dc8cba9c3a90b03",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/offline-baseline.json",
+      "bytes": 1625,
+      "sha256": "1a91d82f14623851a83aeb7b9df01d1b31e3a4028e222344827ee222b7280289",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/offline-cache-after.json",
+      "bytes": 812,
+      "sha256": "9fe57776f9c99b3ead232d2193db1e3d480c40e26267a2a4b459a58265ae3e9c",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/offline-install/inputs.json",
+      "bytes": 478,
+      "sha256": "640aa853a1f64b30378384d85ae8cc07426f59b6d840dfc50b3bcf9f29bc28a8",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/offline-install/node_modules.package-lock.json",
+      "bytes": 642,
+      "sha256": "4a0e2d81b96e4ad5c57892168feb47f89db27a78ecdc98cf792765aa338fe3ff",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/offline-install/package-lock.json",
+      "bytes": 800,
+      "sha256": "6d8ab0c3eabb585d584b43872cc9197ea87a536660947b5ddb740a4a38090bfa",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/offline-install/package.json",
+      "bytes": 168,
+      "sha256": "2fb489edfd28c542c3a4a9a3df2b03239193aac70c3bdaf834ff82543b900c14",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/offline-installed-inventory.json",
+      "bytes": 11701,
+      "sha256": "7cb9da2c2b10ef735c76d9de488ea6aa0628fdae2930c8f92dc8cba9c3a90b03",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/public-inputs/consumer-authority.ts",
+      "bytes": 4650,
+      "sha256": "f37476d45a67e551ab517c2194468a8948538093a4be30909972003733dcd5aa",
+      "category": "original_downloaded_bytes"
+    },
+    {
+      "path": "evidence/public-inputs/consumer-authority.ts.headers",
+      "bytes": 996,
+      "sha256": "c40b65c6d8ee7defee45b3b03ce0fc9980544b40972119cf3c7fa754fceabc47",
+      "category": "raw_http_headers"
+    },
+    {
+      "path": "evidence/public-inputs/consumer-authority.ts.http.json",
+      "bytes": 925,
+      "sha256": "e4329731ad1879f5243918d18b715dfee4bc8bbb30b6caa521d040f173cb08af",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/public-inputs/consumer-authority.ts.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/public-inputs/consumer-authority.ts.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/public-inputs/consumer-contract.ts",
+      "bytes": 12448,
+      "sha256": "983c0cdf3028ed1bc18521c894d36ce229d09da3af40aefc2e4b8f0de537cd71",
+      "category": "original_downloaded_bytes"
+    },
+    {
+      "path": "evidence/public-inputs/consumer-contract.ts.headers",
+      "bytes": 998,
+      "sha256": "f1c25cd8511b872b6f42d4bb5329444423fcf483d4a2b5d57aea23a349adfabc",
+      "category": "raw_http_headers"
+    },
+    {
+      "path": "evidence/public-inputs/consumer-contract.ts.http.json",
+      "bytes": 921,
+      "sha256": "2bfaf385bf0b750635bc174166d14d1287dcea9728fc3fba772c755d4531bf5f",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/public-inputs/consumer-contract.ts.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/public-inputs/consumer-contract.ts.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/public-inputs/consumer-testing.ts",
+      "bytes": 1447,
+      "sha256": "1ba79c0c076c1a2f84379a88169b604acaf2080e668e10fc81746d53fbc9b64f",
+      "category": "original_downloaded_bytes"
+    },
+    {
+      "path": "evidence/public-inputs/consumer-testing.ts.headers",
+      "bytes": 997,
+      "sha256": "a73188fd3676def151f1689f4e5552b7715b7bedacdb5daa5d001b240ae7548d",
+      "category": "raw_http_headers"
+    },
+    {
+      "path": "evidence/public-inputs/consumer-testing.ts.http.json",
+      "bytes": 915,
+      "sha256": "e46441a127c556edffcc0c110f7c28a19abd60d5ed6a727c011936373a2e7966",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/public-inputs/consumer-testing.ts.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/public-inputs/consumer-testing.ts.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/public-inputs/live-module-updates-0.2.0.tgz",
+      "bytes": 32474,
+      "sha256": "2f1120f039a40f92aff15c9d1857b9772b054a509f17802a93d4bce82ae94e05",
+      "category": "original_downloaded_bytes"
+    },
+    {
+      "path": "evidence/public-inputs/live-module-updates-0.2.0.tgz.headers",
+      "bytes": 997,
+      "sha256": "e1805354098dd134b113087ada5971d4e0dab0afea8d2b1258e3271c112680dc",
+      "category": "raw_http_headers"
+    },
+    {
+      "path": "evidence/public-inputs/live-module-updates-0.2.0.tgz.http.json",
+      "bytes": 1074,
+      "sha256": "60f13a6c1c36bc7eddad9a0134065699dbf0a8fe1cc1e6ae96a487fb10f5cdab",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/public-inputs/live-module-updates-0.2.0.tgz.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/public-inputs/live-module-updates-0.2.0.tgz.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/public-inputs/publication-contract.ts",
+      "bytes": 720,
+      "sha256": "ad7cb7ab003b5d2a810eb89dc2afe1d5a706b1901cdf995421a18f89c43878f6",
+      "category": "original_downloaded_bytes"
+    },
+    {
+      "path": "evidence/public-inputs/publication-contract.ts.headers",
+      "bytes": 996,
+      "sha256": "eaea911b1b8f3fe127656eae66f1409e0ba0745e3586b359a00c351dc85252a6",
+      "category": "raw_http_headers"
+    },
+    {
+      "path": "evidence/public-inputs/publication-contract.ts.http.json",
+      "bytes": 934,
+      "sha256": "6e381bf1d9228ddc10ff390398cfd3da6e3d5299bac0040dbe05109be47a8e6b",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/public-inputs/publication-contract.ts.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/public-inputs/publication-contract.ts.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "raw_command_output"
+    },
+    {
+      "path": "evidence/public-inputs/setup-downloaded-live-module-updates-0.2.0.tgz",
+      "bytes": 32474,
+      "sha256": "2f1120f039a40f92aff15c9d1857b9772b054a509f17802a93d4bce82ae94e05",
+      "category": "original_downloaded_bytes"
+    },
+    {
+      "path": "evidence/public-inputs/urls.json",
+      "bytes": 1091,
+      "sha256": "0fcddee7670ae042253ac906e15c06ddedbd85302b9c180b8092981d91cc1e2b",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/reader-script-provenance.md",
+      "bytes": 1256,
+      "sha256": "3244ccd4081864791fdee59bd87d0c550a6825cf54f613520225e4889da65752",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/run-start.json",
+      "bytes": 250,
+      "sha256": "a53eae8cbafc069a4f646f05fb41c26486cb80ccd002fc30311cf2f307e4b9f4",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/strict-resolution-scope.json",
+      "bytes": 13507,
+      "sha256": "490de0de13419a1cb60d2866290b558f356ec3995601ad9a7b58d1f426f2a341",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/summary.json",
+      "bytes": 2523,
+      "sha256": "489a2259f74aba10a49a6e12736fb362d02a0e6879c6259fc0efe1223d65b743",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/tsconfig.public.json",
+      "bytes": 407,
+      "sha256": "42d484dc6653cf6225e752c00c2e4342b2360214336cdec509972c85c218eaee",
+      "category": "generated_evidence_metadata_and_reader_tools"
+    },
+    {
+      "path": "evidence/tutorial-step-1.sh",
+      "bytes": 72,
+      "sha256": "2bc9e5d0e7b357cfdac20e01b667544371a96fdcf432336c8b4a57e62ff00550",
+      "category": "exact_recipe_extracted_from_guide"
+    },
+    {
+      "path": "evidence/tutorial-step-2.sh",
+      "bytes": 2657,
+      "sha256": "16068df3a334fd04d3b51bbb0f5cdbb9d8a0f403a67946989d84561e9e8d4413",
+      "category": "exact_recipe_extracted_from_guide"
+    },
+    {
+      "path": "evidence/tutorial-step-3.sh",
+      "bytes": 863,
+      "sha256": "a4fc240021b13c70ef8cc643c26e66414210436c508632fe2a28164e6960a269",
+      "category": "exact_recipe_extracted_from_guide"
+    },
+    {
+      "path": "evidence/tutorial-step-4.sh",
+      "bytes": 347,
+      "sha256": "1d23c39fd68b2b6c42e4b9b44179b62767475b08e53600e59b8c42d8a9269248",
+      "category": "exact_recipe_extracted_from_guide"
+    },
+    {
+      "path": "evidence/tutorial.headers",
+      "bytes": 998,
+      "sha256": "aa2ee7142b7f4aa02cb3c212d59eee92b3a083d36957d9c0cb58e266347da477",
+      "category": "raw_http_headers"
+    },
+    {
+      "path": "finalize_manifest.py",
+      "bytes": 3370,
+      "sha256": "74a9d8dc8f0d4d4fb09983064d0ec6e256e8f9297a7082800fa7a7fd8c56e1cf",
+      "category": "reader_report_and_tooling"
+    },
+    {
+      "path": "install-cache/_cacache/content-v2/sha512/f7/25/d26850e7a1991eaabc1f87f2ecae10da44086f4d8044d3842932e2a05769dee935bcf305b633554c3f78dde24c3bfd38e330687f9c2040d6613fb1bbebe0",
+      "bytes": 32474,
+      "sha256": "2f1120f039a40f92aff15c9d1857b9772b054a509f17802a93d4bce82ae94e05",
+      "category": "npm_cache_and_debug_logs"
+    },
+    {
+      "path": "install-cache/_cacache/index-v5/b1/c1/700d9a691bef5d5730ebc6311d77f8d64e8f803d9f89a6c8375264a33f09",
+      "bytes": 252,
+      "sha256": "2d1de2c85ede39278e406ba645572742d4dc10970d5a62b6cccb5b0fe5abba33",
+      "category": "npm_cache_and_debug_logs"
+    },
+    {
+      "path": "install-cache/_logs/2026-12-11T23_31_40_326Z-debug-0.log",
+      "bytes": 1714,
+      "sha256": "a4f4b8aeac3972a71a6d6ac4d601a392e4ea802a06a5185ef98ac9f7a286e667",
+      "category": "npm_cache_and_debug_logs"
+    },
+    {
+      "path": "install-cache/_logs/2026-12-11T23_33_25_498Z-debug-0.log",
+      "bytes": 1250,
+      "sha256": "6b9bd724ee3568adf5ef2460cf358dac0dcb5712ab51ec04291c7b67efd78192",
+      "category": "npm_cache_and_debug_logs"
+    },
+    {
+      "path": "install-cache/_update-notifier-last-checked",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "npm_cache_and_debug_logs"
+    },
+    {
+      "path": "offline-cache/_cacache/content-v2/sha512/f7/25/d26850e7a1991eaabc1f87f2ecae10da44086f4d8044d3842932e2a05769dee935bcf305b633554c3f78dde24c3bfd38e330687f9c2040d6613fb1bbebe0",
+      "bytes": 32474,
+      "sha256": "2f1120f039a40f92aff15c9d1857b9772b054a509f17802a93d4bce82ae94e05",
+      "category": "npm_cache_and_debug_logs"
+    },
+    {
+      "path": "offline-cache/_cacache/index-v5/5b/de/4c9f6e0703be37070300893008aeec1a2b0df264e940f3d5f5bb0b7a931a",
+      "bytes": 304,
+      "sha256": "c52185ad8e6ffe0fe60f654070be11ab2a989a62e1fd1df289953c2d4355598d",
+      "category": "npm_cache_and_debug_logs"
+    },
+    {
+      "path": "offline-cache/_logs/2026-12-11T23_32_38_923Z-debug-0.log",
+      "bytes": 1803,
+      "sha256": "971ca51c9917818f2371b0379df016636fede15643e3e9848636f475fdb0aa4b",
+      "category": "npm_cache_and_debug_logs"
+    },
+    {
+      "path": "offline-cache/_logs/2026-12-11T23_33_25_508Z-debug-0.log",
+      "bytes": 1266,
+      "sha256": "4df440d65ee1c62e80416677f39457bfe8d6dc7f85d34fb1491ddfb731a097c8",
+      "category": "npm_cache_and_debug_logs"
+    },
+    {
+      "path": "offline-cache/_update-notifier-last-checked",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "npm_cache_and_debug_logs"
+    },
+    {
+      "path": "offline-consumer/consumer-authority.ts",
+      "bytes": 4651,
+      "sha256": "408820b443fdbd9aec5904ad39030543c9cb891e336f0a2e7914331dc17c2629",
+      "category": "generated_consumer_recipe"
+    },
+    {
+      "path": "offline-consumer/consumer-contract.ts",
+      "bytes": 12449,
+      "sha256": "be6bb2671721d186355f15ded1c9d7fdcff7c1946172c401c2c742d3217ad83d",
+      "category": "generated_consumer_recipe"
+    },
+    {
+      "path": "offline-consumer/consumer-testing.ts",
+      "bytes": 1454,
+      "sha256": "ebb56f3dc5d8901ffaa9eefbdfdeb2a4e326802ed344d9c59806145f8c01509b",
+      "category": "generated_consumer_recipe"
+    },
+    {
+      "path": "offline-consumer/inputs.json",
+      "bytes": 478,
+      "sha256": "640aa853a1f64b30378384d85ae8cc07426f59b6d840dfc50b3bcf9f29bc28a8",
+      "category": "generated_consumer_recipe"
+    },
+    {
+      "path": "offline-consumer/node_modules/.package-lock.json",
+      "bytes": 642,
+      "sha256": "4a0e2d81b96e4ad5c57892168feb47f89db27a78ecdc98cf792765aa338fe3ff",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/README.md",
+      "bytes": 17280,
+      "sha256": "9cd3d8bfd6e8bf57df2c61b92247fd99942b25db2d83b94700366736e0743115",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/adapters/resources.d.ts",
+      "bytes": 612,
+      "sha256": "8ec4cf042a256d64e4c177ce4f902b52b43855c9bfd2127d5a713f215252f0a3",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/adapters/resources.js",
+      "bytes": 1385,
+      "sha256": "218a080c91c4ca54e3a0420258b25a162ff624ca5c05a4479c4be71785ee57bb",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/application/cleanup-report.d.ts",
+      "bytes": 593,
+      "sha256": "7cc138633eca743d5355218a98f6e12f2a26cc46864903ce0b09859ff3085564",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/application/cleanup-report.js",
+      "bytes": 1757,
+      "sha256": "6bbe0cafc4d1156ce7b30c6075e26c66d595b901f91694126c80511d9b4eb381",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/application/generation.d.ts",
+      "bytes": 947,
+      "sha256": "8b60b5863f3a17099d5ca2df6c855e871945f7ffbad8ecf27687e5d9ccae0a17",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/application/generation.js",
+      "bytes": 8962,
+      "sha256": "aaf64e8e3a14490383a0dc62501f61b8ca419791c4139447706d80a01390d5ef",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/application/invocation.d.ts",
+      "bytes": 1614,
+      "sha256": "41045733d03db63ce5277e8b5a6de5a3b08a3d8798eece48c6a78fe5ba1ade24",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/application/invocation.js",
+      "bytes": 3862,
+      "sha256": "4cc4ccc8983cc8bafef7e2674b02a04c58b7ec2fa33c76b38604e9c9d5eba498",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/application/models.d.ts",
+      "bytes": 7265,
+      "sha256": "358764358d18018e3eb97dc2b704bf854a6027b80b96e878b9160e9f503bd9e9",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/application/models.js",
+      "bytes": 4800,
+      "sha256": "47c6a62d3f23781e32bfe24227960903fc8624d128d7e5e4103b89f225f6ec06",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/application/operation-state.d.ts",
+      "bytes": 3430,
+      "sha256": "ce2a86f5497f7707e313541152a6a75270ec75801f887830c40bc49b9cbcceeb",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/application/operation-state.js",
+      "bytes": 2963,
+      "sha256": "2482e02210f5dd8145f30e31ea590030c2d05de53e53a02b5b13a17c2b69286f",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/application/ports/adoption.d.ts",
+      "bytes": 394,
+      "sha256": "165648044139434abe9c6d9fd30d51148337f0ab272d8b4a70bd4c1b1afa19b2",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/application/ports/adoption.js",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/application/ports/authority.d.ts",
+      "bytes": 1036,
+      "sha256": "ead3b7bafc04985425ad3069d1fafe1d91da456107af7797921c8f1a178aacac",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/application/ports/authority.js",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/application/ports/invocation.d.ts",
+      "bytes": 1697,
+      "sha256": "a16faeaef0b43dd8883218e518839bff8f3715aff9048f59f1c8c82db0cecbc2",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/application/ports/invocation.js",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/application/ports/lifetime.d.ts",
+      "bytes": 2582,
+      "sha256": "34be0dc31fe93f71945e7c96f0449b86fcd9dd889683b47bb4d7f5d43ddb8813",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/application/ports/lifetime.js",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/application/ports/preparation.d.ts",
+      "bytes": 1992,
+      "sha256": "3829deebc48b1d36b7ab37e784feb5ae6261fc337c77dfa8ac21cc0bf4e81e6b",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/application/ports/preparation.js",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/application/update-operation.d.ts",
+      "bytes": 1437,
+      "sha256": "adf510045231e652eb3db9fc66e28316811761866db5f68e0a784bf8cba66f33",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/application/update-operation.js",
+      "bytes": 24122,
+      "sha256": "3691aeb32d3a58509e2b6c16c0094ded9fc7968efcb178004337a1d2c3e756cf",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/composition/create-update-runtime.d.ts",
+      "bytes": 2187,
+      "sha256": "a18c826efbfa91a18b2d32fe0447492156f8cfa386b8d8ea9e11d13d45e50448",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/composition/create-update-runtime.js",
+      "bytes": 4680,
+      "sha256": "e3e4b07fcfcbb385860ef8feb0b5f0c779abf753650ca726144a1c51d0eb3e7c",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/testing/authority-contract.d.ts",
+      "bytes": 2400,
+      "sha256": "2f2bd30be4691361b8136a231313f97bd083a6a125869d9a8e2f8d226f6bbbaf",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/testing/authority-contract.js",
+      "bytes": 1203,
+      "sha256": "5493b39c20ec039518d5ac8e1772a4f1e9ce4781929749c5b4e871da6f623783",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/testing/authority-evidence.d.ts",
+      "bytes": 1392,
+      "sha256": "a5656dfd488b00d6381a84ea7bd6e3433724f9faa6ee77d856e53f5ffd843632",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/testing/authority-evidence.js",
+      "bytes": 2905,
+      "sha256": "f2f5485012d6725beac6c544202c29e195c33b2d5370513e089f4b3d5a52c1e8",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/testing/authority-laws.d.ts",
+      "bytes": 252,
+      "sha256": "57d8e3d93645d1af90e045b5669afcd9714f844398809d8298157b062eafe925",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/features/update-operation/testing/authority-laws.js",
+      "bytes": 9182,
+      "sha256": "78fc617f79d9854daecfed31b6682933257493201b80c44b20584ebe2a886dca",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/index.d.ts",
+      "bytes": 1433,
+      "sha256": "cce2de43d04f3cea79759cd3041aedaa290dc27a294b3523bfc40b50ba195853",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/index.js",
+      "bytes": 193,
+      "sha256": "b197676055e880ad0db46c2673a1812053f27702683a419301dbd3d32568c4f0",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/resources.d.ts",
+      "bytes": 183,
+      "sha256": "f629b3b2557670a984f0a781598c6906da7ec68da3ba1b9f609d82cb94d3afbc",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/resources.js",
+      "bytes": 183,
+      "sha256": "00052b61f02344173f59a5007098f0ab115c317f933d8bd03594dc7a4b7d7e26",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/testing.d.ts",
+      "bytes": 466,
+      "sha256": "9e798491ee9f873fa3158d13ffcaae9c6b14b6db28c94ecdda4f917b02fd4ccb",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/dist/testing.js",
+      "bytes": 291,
+      "sha256": "50f2b660f79d7d02d12bd282207af7a574d06ff2440e12cdef25fbefdc541a26",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/node_modules/live-module-updates/package.json",
+      "bytes": 4436,
+      "sha256": "c94999c7e26829d2cebb87d3b5fb55221a04787b46a31a5e0a9ef74f9ce24388",
+      "category": "installed_package_or_npm_lock"
+    },
+    {
+      "path": "offline-consumer/package-lock.json",
+      "bytes": 800,
+      "sha256": "6d8ab0c3eabb585d584b43872cc9197ea87a536660947b5ddb740a4a38090bfa",
+      "category": "generated_consumer_recipe"
+    },
+    {
+      "path": "offline-consumer/package.json",
+      "bytes": 168,
+      "sha256": "2fb489edfd28c542c3a4a9a3df2b03239193aac70c3bdaf834ff82543b900c14",
+      "category": "generated_consumer_recipe"
+    },
+    {
+      "path": "offline-consumer/publication-contract.ts",
+      "bytes": 721,
+      "sha256": "93432c4ce0663d57f8f4f1f69068ca337e5d8f1d3c5076052396ee9f03b60ebd",
+      "category": "generated_consumer_recipe"
+    },
+    {
+      "path": "offline-consumer/tsconfig.public.json",
+      "bytes": 407,
+      "sha256": "42d484dc6653cf6225e752c00c2e4342b2360214336cdec509972c85c218eaee",
+      "category": "generated_consumer_recipe"
+    },
+    {
+      "path": "offline-consumer/vendor/live-module-updates-0.2.0.tgz",
+      "bytes": 32474,
+      "sha256": "2f1120f039a40f92aff15c9d1857b9772b054a509f17802a93d4bce82ae94e05",
+      "category": "original_archive_copy"
+    },
+    {
+      "path": "record.py",
+      "bytes": 1107,
+      "sha256": "b91c69d3a45d3774958baea14ca7d777f48aec147a4d3de5043c8b1714ea5d64",
+      "category": "reader_report_and_tooling"
+    }
+  ]
+}

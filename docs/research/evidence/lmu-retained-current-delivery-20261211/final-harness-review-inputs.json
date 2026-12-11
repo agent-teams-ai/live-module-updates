@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "reviewKind": "bounded independent static source and archive-input review",
+  "reviewedAtUtc": "2026-12-11T23:25:34.342312+00:00",
+  "repository": "/tmp/lmu-scale-20261211",
+  "baselineCommit": "2f02751878869634353806d83ce2420bac1ef6a0",
+  "observedHead": "2f02751878869634353806d83ce2420bac1ef6a0",
+  "scope": [
+    "tests/module/packed-consumer.test.ts"
+  ],
+  "candidateSha256": "562691032742273d410faa30a3866d760f63dc530ce5fe816abcbb8eeb8c78f3",
+  "baselineFileSha256": "437b8a06c48f03ea7b0c92d49e720e2a7db25e4d655148e6fab9b2a449a276b4",
+  "scopedPatchSha256": "6ad05283d388e3797a9883367e8f192b687eeeb19f0f3fb04d737b7739e975b7",
+  "scopedPatchBytes": 16469,
+  "scopedNumstat": "76\t38\ttests/module/packed-consumer.test.ts",
+  "inputFiles": [
+    {
+      "path": "AGENTS.md",
+      "source": "working-tree",
+      "bytes": 10369,
+      "sha256": "832c5011b429484c1320bb00510e2f8b07fbdaed67858f3abde9149d4c56599d",
+      "baselineSha256": "832c5011b429484c1320bb00510e2f8b07fbdaed67858f3abde9149d4c56599d",
+      "equalsBaseline": true
+    },
+    {
+      "path": "tests/module/packed-consumer.test.ts",
+      "source": "working-tree",
+      "bytes": 26469,
+      "sha256": "562691032742273d410faa30a3866d760f63dc530ce5fe816abcbb8eeb8c78f3",
+      "baselineSha256": "437b8a06c48f03ea7b0c92d49e720e2a7db25e4d655148e6fab9b2a449a276b4",
+      "equalsBaseline": false
+    },
+    {
+      "path": "tests/module/pack-operation.ts",
+      "source": "working-tree",
+      "bytes": 2565,
+      "sha256": "9df357dfa6989fa5db48c02ceeb1ee657355935dbc438694e2de47e3460dc8a5",
+      "baselineSha256": "9df357dfa6989fa5db48c02ceeb1ee657355935dbc438694e2de47e3460dc8a5",
+      "equalsBaseline": true
+    },
+    {
+      "path": "tests/module/consumer-contract.ts",
+      "source": "working-tree",
+      "bytes": 12448,
+      "sha256": "983c0cdf3028ed1bc18521c894d36ce229d09da3af40aefc2e4b8f0de537cd71",
+      "baselineSha256": "983c0cdf3028ed1bc18521c894d36ce229d09da3af40aefc2e4b8f0de537cd71",
+      "equalsBaseline": true
+    },
+    {
+      "path": "tests/module/publication-contract.ts",
+      "source": "working-tree",
+      "bytes": 720,
+      "sha256": "ad7cb7ab003b5d2a810eb89dc2afe1d5a706b1901cdf995421a18f89c43878f6",
+      "baselineSha256": "ad7cb7ab003b5d2a810eb89dc2afe1d5a706b1901cdf995421a18f89c43878f6",
+      "equalsBaseline": true
+    },
+    {
+      "path": "tests/module/consumer-authority.ts",
+      "source": "working-tree",
+      "bytes": 4650,
+      "sha256": "f37476d45a67e551ab517c2194468a8948538093a4be30909972003733dcd5aa",
+      "baselineSha256": "f37476d45a67e551ab517c2194468a8948538093a4be30909972003733dcd5aa",
+      "equalsBaseline": true
+    },
+    {
+      "path": "tests/module/consumer-testing.ts",
+      "source": "working-tree",
+      "bytes": 1447,
+      "sha256": "1ba79c0c076c1a2f84379a88169b604acaf2080e668e10fc81746d53fbc9b64f",
+      "baselineSha256": "1ba79c0c076c1a2f84379a88169b604acaf2080e668e10fc81746d53fbc9b64f",
+      "equalsBaseline": true
+    },
+    {
+      "path": "package.json",
+      "source": "working-tree",
+      "bytes": 4436,
+      "sha256": "c94999c7e26829d2cebb87d3b5fb55221a04787b46a31a5e0a9ef74f9ce24388",
+      "baselineSha256": "c94999c7e26829d2cebb87d3b5fb55221a04787b46a31a5e0a9ef74f9ce24388",
+      "equalsBaseline": true
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "source": "working-tree",
+      "bytes": 93612,
+      "sha256": "63772db132f0b84382275e75c12f59a1d06dc0869610eecc007d4465c9ef0b73",
+      "baselineSha256": "63772db132f0b84382275e75c12f59a1d06dc0869610eecc007d4465c9ef0b73",
+      "equalsBaseline": true
+    },
+    {
+      "path": "tsconfig.tests.json",
+      "source": "working-tree",
+      "bytes": 370,
+      "sha256": "2989e34becbc125bb99a1ff81bdad5e2dafa7ae37ab564aec2b0b5c9b9e07f26",
+      "baselineSha256": "2989e34becbc125bb99a1ff81bdad5e2dafa7ae37ab564aec2b0b5c9b9e07f26",
+      "equalsBaseline": true
+    },
+    {
+      "path": "scripts/run-tests.ts",
+      "source": "working-tree",
+      "bytes": 1100,
+      "sha256": "bbaa65dfd5bdbb98c153ae87548ad4f76973f9b4b194f8690f5ce3251b526321",
+      "baselineSha256": "bbaa65dfd5bdbb98c153ae87548ad4f76973f9b4b194f8690f5ce3251b526321",
+      "equalsBaseline": true
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "source": "working-tree",
+      "bytes": 12373,
+      "sha256": "1c56ec5365953134688a344fd881454733c274cb1a1cb81f7e194fbc5cd19632",
+      "baselineSha256": "1c56ec5365953134688a344fd881454733c274cb1a1cb81f7e194fbc5cd19632",
+      "equalsBaseline": true
+    },
+    {
+      "path": "README.md",
+      "source": "git:2f02751878869634353806d83ce2420bac1ef6a0",
+      "bytes": 17280,
+      "sha256": "9cd3d8bfd6e8bf57df2c61b92247fd99942b25db2d83b94700366736e0743115",
+      "note": "Baseline navigation read; concurrent worktree documentation edits excluded."
+    },
+    {
+      "path": "docs/README.md",
+      "source": "git:2f02751878869634353806d83ce2420bac1ef6a0",
+      "bytes": 14025,
+      "sha256": "76c16d9366d0ff7cd7c998d965d4504781b004535f16e08f05f31d3303b28ebb",
+      "note": "Baseline navigation read; concurrent worktree documentation edits excluded."
+    },
+    {
+      "path": "docs/architecture/agent-module-reference.md",
+      "source": "git:2f02751878869634353806d83ce2420bac1ef6a0",
+      "bytes": 17590,
+      "sha256": "dbaf7042d5d41aaf0c9047953f516beaf91715beebf658efd790031fbf774617",
+      "note": "Baseline navigation read; concurrent worktree documentation edits excluded."
+    },
+    {
+      "path": "tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/live-module-updates-0.1.0.tgz",
+      "source": "working-tree-committed-fixture",
+      "bytes": 30580,
+      "sha256": "031ce6ed83d25c95807117948642dc38aace357f96faeed42950d4fbcbe1a8c8",
+      "equalsBaseline": true
+    },
+    {
+      "path": "tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/provenance.json",
+      "source": "working-tree-committed-fixture",
+      "bytes": 10730,
+      "sha256": "80b69a27305113efca573365af6881ac081a075a34d653dc5ace52d95b57f770",
+      "equalsBaseline": true
+    },
+    {
+      "path": "tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/node-24.22.3-packed-consumers.json",
+      "source": "working-tree-committed-fixture",
+      "bytes": 5184,
+      "sha256": "0521106f988891c49b36795c495c3f28d49bb4885805143737c56e3305c10d9b",
+      "equalsBaseline": true
+    },
+    {
+      "path": "tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/node-26.12.1-packed-consumers.json",
+      "source": "working-tree-committed-fixture",
+      "bytes": 5184,
+      "sha256": "25393494a563ede4604314ceda8ec971fa262eb60d784fc7d1f58b37e4816ecc",
+      "equalsBaseline": true
+    },
+    {
+      "path": "tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/live-module-updates-0.2.0.tgz",
+      "source": "working-tree-committed-fixture",
+      "bytes": 32474,
+      "sha256": "2f1120f039a40f92aff15c9d1857b9772b054a509f17802a93d4bce82ae94e05",
+      "equalsBaseline": true
+    },
+    {
+      "path": "tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/provenance.json",
+      "source": "working-tree-committed-fixture",
+      "bytes": 21718,
+      "sha256": "b00997ba02a3c6a97139c61be73200aab92896a4356048752f3da86b69231d31",
+      "equalsBaseline": true
+    },
+    {
+      "path": "tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/node-24.22.3-packed-consumers.json",
+      "source": "working-tree-committed-fixture",
+      "bytes": 5749,
+      "sha256": "59fadfab37deda96d0d1dff679dcc0550e030a186af4300d402c78a6d7c860fe",
+      "equalsBaseline": true
+    },
+    {
+      "path": "tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/node-26.12.1-packed-consumers.json",
+      "source": "working-tree-committed-fixture",
+      "bytes": 5749,
+      "sha256": "e6ffd47b26012a18dea0aae0dcbc54ab1dfaf50fd00cefe9da9c0b3c3c5da92f",
+      "equalsBaseline": true
+    },
+    {
+      "path": "tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/README.md",
+      "source": "working-tree-committed-fixture",
+      "bytes": 5112,
+      "sha256": "47eff24b9b3091a8d55602a0505f4e7b3b921e2246fa6be532bad0200d915c44",
+      "equalsBaseline": true
+    }
+  ],
+  "archiveInspection": [
+    {
+      "path": "tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/live-module-updates-0.1.0.tgz",
+      "sourceCommit": "31e19fb825d8652bd709a30ec292fe281bf1edb9",
+      "retentionCommit": "e525b13352b2f17c3e04750797ec4fe899eacd5b",
+      "bytes": 30580,
+      "sha256": "031ce6ed83d25c95807117948642dc38aace357f96faeed42950d4fbcbe1a8c8",
+      "integrity": "sha512-c9q17K3gO4DZH3hbX1qDUXMcBEoXe5izhnhe/qNLHYOb/EHK/yGRye7gK+4URBfVmbJolq1IjqQYszXMbIhGng==",
+      "matchesProvenanceIdentity": true,
+      "ordinaryFileCount": 41,
+      "nonordinaryMembers": [],
+      "duplicateMemberNames": false,
+      "completeMemberHashesMatchProvenance": true,
+      "packedSha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "package/dist/features/update-operation/application/ports/adoption.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "package/dist/features/update-operation/testing/authority-contract.js": "5493b39c20ec039518d5ac8e1772a4f1e9ce4781929749c5b4e871da6f623783",
+        "package/dist/features/update-operation/testing/authority-evidence.js": "f2f5485012d6725beac6c544202c29e195c33b2d5370513e089f4b3d5a52c1e8",
+        "package/dist/features/update-operation/testing/authority-laws.js": "78fc617f79d9854daecfed31b6682933257493201b80c44b20584ebe2a886dca",
+        "package/dist/features/update-operation/application/ports/authority.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "package/dist/features/update-operation/application/cleanup-report.js": "6bbe0cafc4d1156ce7b30c6075e26c66d595b901f91694126c80511d9b4eb381",
+        "package/dist/features/update-operation/composition/create-update-runtime.js": "e3e4b07fcfcbb385860ef8feb0b5f0c779abf753650ca726144a1c51d0eb3e7c",
+        "package/dist/features/update-operation/application/generation.js": "aaf64e8e3a14490383a0dc62501f61b8ca419791c4139447706d80a01390d5ef",
+        "package/dist/index.js": "b197676055e880ad0db46c2673a1812053f27702683a419301dbd3d32568c4f0",
+        "package/dist/features/update-operation/application/invocation.js": "4cc4ccc8983cc8bafef7e2674b02a04c58b7ec2fa33c76b38604e9c9d5eba498",
+        "package/dist/features/update-operation/application/ports/invocation.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "package/dist/features/update-operation/application/ports/lifetime.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "package/dist/features/update-operation/application/models.js": "47c6a62d3f23781e32bfe24227960903fc8624d128d7e5e4103b89f225f6ec06",
+        "package/dist/features/update-operation/application/operation-state.js": "2482e02210f5dd8145f30e31ea590030c2d05de53e53a02b5b13a17c2b69286f",
+        "package/dist/features/update-operation/application/ports/preparation.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "package/dist/features/update-operation/adapters/resources.js": "218a080c91c4ca54e3a0420258b25a162ff624ca5c05a4479c4be71785ee57bb",
+        "package/dist/resources.js": "00052b61f02344173f59a5007098f0ab115c317f933d8bd03594dc7a4b7d7e26",
+        "package/dist/testing.js": "50f2b660f79d7d02d12bd282207af7a574d06ff2440e12cdef25fbefdc541a26",
+        "package/dist/features/update-operation/application/update-operation.js": "a3735ac6faef38fc0a2a7807735f5b84d302383ad357aa9b044f1f0dc2c24ed6",
+        "package/package.json": "19e564c6a8674af86ff40edb499d55441602f591ebe420f48364f3f538e50947",
+        "package/README.md": "22c5911301c7a2f0f5c1f5dcd7fe11dbea82c7622526bd2d16ea843c418ed2da",
+        "package/dist/features/update-operation/application/ports/adoption.d.ts": "680c054f51554a59ecbc9f3f2b63d71918d416893ddeb75da21fc0c06045bb7a",
+        "package/dist/features/update-operation/testing/authority-contract.d.ts": "2f2bd30be4691361b8136a231313f97bd083a6a125869d9a8e2f8d226f6bbbaf",
+        "package/dist/features/update-operation/testing/authority-evidence.d.ts": "a5656dfd488b00d6381a84ea7bd6e3433724f9faa6ee77d856e53f5ffd843632",
+        "package/dist/features/update-operation/testing/authority-laws.d.ts": "57d8e3d93645d1af90e045b5669afcd9714f844398809d8298157b062eafe925",
+        "package/dist/features/update-operation/application/ports/authority.d.ts": "ead3b7bafc04985425ad3069d1fafe1d91da456107af7797921c8f1a178aacac",
+        "package/dist/features/update-operation/application/cleanup-report.d.ts": "7cc138633eca743d5355218a98f6e12f2a26cc46864903ce0b09859ff3085564",
+        "package/dist/features/update-operation/composition/create-update-runtime.d.ts": "a18c826efbfa91a18b2d32fe0447492156f8cfa386b8d8ea9e11d13d45e50448",
+        "package/dist/features/update-operation/application/generation.d.ts": "8b60b5863f3a17099d5ca2df6c855e871945f7ffbad8ecf27687e5d9ccae0a17",
+        "package/dist/index.d.ts": "cce2de43d04f3cea79759cd3041aedaa290dc27a294b3523bfc40b50ba195853",
+        "package/dist/features/update-operation/application/invocation.d.ts": "41045733d03db63ce5277e8b5a6de5a3b08a3d8798eece48c6a78fe5ba1ade24",
+        "package/dist/features/update-operation/application/ports/invocation.d.ts": "cf0532c0091d3c7ddf7c861a4c433f13ed5114da67338e46e9e47c5eabc762af",
+        "package/dist/features/update-operation/application/ports/lifetime.d.ts": "34be0dc31fe93f71945e7c96f0449b86fcd9dd889683b47bb4d7f5d43ddb8813",
+        "package/dist/features/update-operation/application/models.d.ts": "ef8d2b9aca7300d6cebd6a8b9740373d529b6a1be06ddec1a62083ec838bc765",
+        "package/dist/features/update-operation/application/operation-state.d.ts": "f20a5438a9285dd3e6175ab2aeb6c71dee45f3cfeb42c8f20f60fce6a47495d6",
+        "package/dist/features/update-operation/application/ports/preparation.d.ts": "6b9033cdd738d943a733a6853d9513ef5758306e66e5f0ae042557c60564e302",
+        "package/dist/features/update-operation/adapters/resources.d.ts": "8ec4cf042a256d64e4c177ce4f902b52b43855c9bfd2127d5a713f215252f0a3",
+        "package/dist/resources.d.ts": "f629b3b2557670a984f0a781598c6906da7ec68da3ba1b9f609d82cb94d3afbc",
+        "package/dist/testing.d.ts": "9e798491ee9f873fa3158d13ffcaae9c6b14b6db28c94ecdda4f917b02fd4ccb",
+        "package/dist/features/update-operation/application/update-operation.d.ts": "adf510045231e652eb3db9fc66e28316811761866db5f68e0a784bf8cba66f33"
+      },
+      "version": "0.1.0",
+      "private": true,
+      "nodeEngine": "24.22.3 || 26.12.1",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "import": "./dist/index.js"
+        },
+        "./resources": {
+          "types": "./dist/resources.d.ts",
+          "import": "./dist/resources.js"
+        },
+        "./testing": {
+          "types": "./dist/testing.d.ts",
+          "import": "./dist/testing.js"
+        }
+      },
+      "firstPublicationDeclarationMembers": []
+    },
+    {
+      "path": "tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/live-module-updates-0.2.0.tgz",
+      "sourceCommit": "67bea1f3b8a914e9fa10e649191bf61c4f86299a",
+      "retentionCommit": "2f02751878869634353806d83ce2420bac1ef6a0",
+      "bytes": 32474,
+      "sha256": "2f1120f039a40f92aff15c9d1857b9772b054a509f17802a93d4bce82ae94e05",
+      "integrity": "sha512-9yXSaFDnoZkeqrwfh/LsrhDaRAhvTYBE04QpMuKgV2ne6TW88wW2M1VMP3jd4kw7/TjjMGh/nCBA1mE/sbvr4A==",
+      "matchesProvenanceIdentity": true,
+      "ordinaryFileCount": 41,
+      "nonordinaryMembers": [],
+      "duplicateMemberNames": false,
+      "completeMemberHashesMatchProvenance": true,
+      "packedSha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "package/dist/features/update-operation/application/ports/adoption.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "package/dist/features/update-operation/testing/authority-contract.js": "5493b39c20ec039518d5ac8e1772a4f1e9ce4781929749c5b4e871da6f623783",
+        "package/dist/features/update-operation/testing/authority-evidence.js": "f2f5485012d6725beac6c544202c29e195c33b2d5370513e089f4b3d5a52c1e8",
+        "package/dist/features/update-operation/testing/authority-laws.js": "78fc617f79d9854daecfed31b6682933257493201b80c44b20584ebe2a886dca",
+        "package/dist/features/update-operation/application/ports/authority.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "package/dist/features/update-operation/application/cleanup-report.js": "6bbe0cafc4d1156ce7b30c6075e26c66d595b901f91694126c80511d9b4eb381",
+        "package/dist/features/update-operation/composition/create-update-runtime.js": "e3e4b07fcfcbb385860ef8feb0b5f0c779abf753650ca726144a1c51d0eb3e7c",
+        "package/dist/features/update-operation/application/generation.js": "aaf64e8e3a14490383a0dc62501f61b8ca419791c4139447706d80a01390d5ef",
+        "package/dist/index.js": "b197676055e880ad0db46c2673a1812053f27702683a419301dbd3d32568c4f0",
+        "package/dist/features/update-operation/application/invocation.js": "4cc4ccc8983cc8bafef7e2674b02a04c58b7ec2fa33c76b38604e9c9d5eba498",
+        "package/dist/features/update-operation/application/ports/invocation.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "package/dist/features/update-operation/application/ports/lifetime.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "package/dist/features/update-operation/application/models.js": "47c6a62d3f23781e32bfe24227960903fc8624d128d7e5e4103b89f225f6ec06",
+        "package/dist/features/update-operation/application/operation-state.js": "2482e02210f5dd8145f30e31ea590030c2d05de53e53a02b5b13a17c2b69286f",
+        "package/dist/features/update-operation/application/ports/preparation.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "package/dist/features/update-operation/adapters/resources.js": "218a080c91c4ca54e3a0420258b25a162ff624ca5c05a4479c4be71785ee57bb",
+        "package/dist/resources.js": "00052b61f02344173f59a5007098f0ab115c317f933d8bd03594dc7a4b7d7e26",
+        "package/dist/testing.js": "50f2b660f79d7d02d12bd282207af7a574d06ff2440e12cdef25fbefdc541a26",
+        "package/dist/features/update-operation/application/update-operation.js": "3691aeb32d3a58509e2b6c16c0094ded9fc7968efcb178004337a1d2c3e756cf",
+        "package/package.json": "c94999c7e26829d2cebb87d3b5fb55221a04787b46a31a5e0a9ef74f9ce24388",
+        "package/README.md": "9cd3d8bfd6e8bf57df2c61b92247fd99942b25db2d83b94700366736e0743115",
+        "package/dist/features/update-operation/application/ports/adoption.d.ts": "165648044139434abe9c6d9fd30d51148337f0ab272d8b4a70bd4c1b1afa19b2",
+        "package/dist/features/update-operation/testing/authority-contract.d.ts": "2f2bd30be4691361b8136a231313f97bd083a6a125869d9a8e2f8d226f6bbbaf",
+        "package/dist/features/update-operation/testing/authority-evidence.d.ts": "a5656dfd488b00d6381a84ea7bd6e3433724f9faa6ee77d856e53f5ffd843632",
+        "package/dist/features/update-operation/testing/authority-laws.d.ts": "57d8e3d93645d1af90e045b5669afcd9714f844398809d8298157b062eafe925",
+        "package/dist/features/update-operation/application/ports/authority.d.ts": "ead3b7bafc04985425ad3069d1fafe1d91da456107af7797921c8f1a178aacac",
+        "package/dist/features/update-operation/application/cleanup-report.d.ts": "7cc138633eca743d5355218a98f6e12f2a26cc46864903ce0b09859ff3085564",
+        "package/dist/features/update-operation/composition/create-update-runtime.d.ts": "a18c826efbfa91a18b2d32fe0447492156f8cfa386b8d8ea9e11d13d45e50448",
+        "package/dist/features/update-operation/application/generation.d.ts": "8b60b5863f3a17099d5ca2df6c855e871945f7ffbad8ecf27687e5d9ccae0a17",
+        "package/dist/index.d.ts": "cce2de43d04f3cea79759cd3041aedaa290dc27a294b3523bfc40b50ba195853",
+        "package/dist/features/update-operation/application/invocation.d.ts": "41045733d03db63ce5277e8b5a6de5a3b08a3d8798eece48c6a78fe5ba1ade24",
+        "package/dist/features/update-operation/application/ports/invocation.d.ts": "a16faeaef0b43dd8883218e518839bff8f3715aff9048f59f1c8c82db0cecbc2",
+        "package/dist/features/update-operation/application/ports/lifetime.d.ts": "34be0dc31fe93f71945e7c96f0449b86fcd9dd889683b47bb4d7f5d43ddb8813",
+        "package/dist/features/update-operation/application/models.d.ts": "358764358d18018e3eb97dc2b704bf854a6027b80b96e878b9160e9f503bd9e9",
+        "package/dist/features/update-operation/application/operation-state.d.ts": "ce2a86f5497f7707e313541152a6a75270ec75801f887830c40bc49b9cbcceeb",
+        "package/dist/features/update-operation/application/ports/preparation.d.ts": "3829deebc48b1d36b7ab37e784feb5ae6261fc337c77dfa8ac21cc0bf4e81e6b",
+        "package/dist/features/update-operation/adapters/resources.d.ts": "8ec4cf042a256d64e4c177ce4f902b52b43855c9bfd2127d5a713f215252f0a3",
+        "package/dist/resources.d.ts": "f629b3b2557670a984f0a781598c6906da7ec68da3ba1b9f609d82cb94d3afbc",
+        "package/dist/testing.d.ts": "9e798491ee9f873fa3158d13ffcaae9c6b14b6db28c94ecdda4f917b02fd4ccb",
+        "package/dist/features/update-operation/application/update-operation.d.ts": "adf510045231e652eb3db9fc66e28316811761866db5f68e0a784bf8cba66f33"
+      },
+      "version": "0.2.0",
+      "private": true,
+      "nodeEngine": "24.22.3 || 26.12.1",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "import": "./dist/index.js"
+        },
+        "./resources": {
+          "types": "./dist/resources.d.ts",
+          "import": "./dist/resources.js"
+        },
+        "./testing": {
+          "types": "./dist/testing.d.ts",
+          "import": "./dist/testing.js"
+        }
+      },
+      "firstPublicationDeclarationMembers": [
+        "package/dist/features/update-operation/application/models.d.ts",
+        "package/dist/features/update-operation/application/operation-state.d.ts"
+      ]
+    }
+  ],
+  "independentPins": {
+    "functionUnchanged": true,
+    "functionSha256": "576325eb37327cea9f2cf4812922466fe650d86b5e6c6e91a875fae89f3aedcb",
+    "call": "await independentPins(temporary, fresh, retained);",
+    "baselineCallCount": 1,
+    "candidateCallCount": 1
+  },
+  "upstreamNavigationRead": [
+    {
+      "repository": "agent-teams-ai/.github",
+      "path": "docs/engineering-quality-standard.md",
+      "resolvedBlobSha1": "ce64bc0a0c621669759e7387c301fd2b07e2965a",
+      "url": "https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md"
+    },
+    {
+      "repository": "agent-teams-ai/.github",
+      "path": "docs/architecture/evolution-readiness.md",
+      "resolvedBlobSha1": "bdd387c7e3710c6f5b0ae4f6bcddc8520b645037",
+      "sectionsRead": [
+        "Update-ready by default; live-update where qualified",
+        "Maintained executable examples"
+      ],
+      "url": "https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/evolution-readiness.md"
+    }
+  ],
+  "executionLimits": {
+    "testsExecuted": false,
+    "compilerExecuted": false,
+    "packageInstallationExecuted": false,
+    "archiveRepacked": false,
+    "repositoryFilesWritten": false,
+    "qualificationEvidenceWritten": false,
+    "commitsCreated": false,
+    "runtimeCapabilityReviewedAsNew": false,
+    "concurrentDocumentationEditsReviewed": false
+  },
+  "findings": {
+    "P1": [],
+    "P2": []
+  },
+  "report": {
+    "path": "/tmp/lmu-final-harness-review.md",
+    "bytes": 8902,
+    "sha256": "099f03bba49f15dcd7e5e96cd9a39468b4034115e149cc48aecfa904e7c3ab42"
+  }
+}
