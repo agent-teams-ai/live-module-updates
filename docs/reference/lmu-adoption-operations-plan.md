@@ -26,7 +26,7 @@ related:
 | --- | --- | --- |
 | Installed artifact | Проверенные package bytes и consumer lock | «Пакет установлен, значит приложение уже выполняет B» |
 | Prepared candidate | Исходная preparation завершилась под custody своего owner | «Готов, значит опубликован» |
-| Publication | Результат исходной authority mutation: committed/refused/unknown | «Ответ потерян, значит ничего не произошло» |
+| Publication | Результат исходной authority mutation: committed, rejected с original receipt, definite refused либо unknown; до запроса — not-requested | «Ответ потерян, значит ничего не произошло» |
 | Adoption | Полезное наблюдение ожидаемой generation, failed/superseded/no probe | «Committed гарантирует полезную работоспособность» |
 | Work/holds | Реальные retained obligations текущих и прежних поколений | «Новый head разрешает удалить старые ресурсы» |
 | Original completion | Исходное логическое terminal observation | «После settled больше не осталось native ownership» |
@@ -68,9 +68,9 @@ related:
 
 ### R2. Stale head или basis
 
-**Наблюдение:** definite refusal исходной conditional mutation.
+**Наблюдение:** terminal `rejected` receipt либо definite `refused` для исходной conditional mutation. Сохранить соответствующий original outcome/request; unknown попытка к этим состояниям не относится.
 
-Установить terminal refusal и discharge/cleanup конкретного кандидата. Прочитать актуальные owner facts, заново проверить compatibility и сформировать **новую** разрешённую transition, если она ещё нужна. Не переписывать payload существующего attempt ID.
+Различить immutable rejected receipt и definite refused без приписанного ему receipt. Выполнить допустимый discharge/cleanup конкретного кандидата. Прочитать актуальные owner facts, заново проверить compatibility и сформировать **новую** разрешённую transition, если она ещё нужна. Не переписывать payload существующего attempt ID.
 
 Changed basis должен отражать реальное условие владельца. Для диагностики отличать state/schema revision от отозванного grant; это разные причины отказа.
 
@@ -184,7 +184,7 @@ GM, EF, Resources, tooling и artifact producer исправляют собст�
 
 ## 8. Acceptance W4/W5/W6
 
-- Каждая строка runbook соответствует реальному outcome/contract.
+- Каждая строка runbook соответствует реальному outcome/contract; rejected receipt и definite refused сохраняются раздельно.
 - Никакое suggested action не удаляет unresolved work или подменяет original request.
 - Fixture демонстрирует хотя бы один useful recovery и один честный incomplete outcome.
 - Existing observations достаточны для локализации owner.

@@ -57,22 +57,32 @@ related:
 | Первый учебный cleanup counter мог выглядеть как physical release proof | Учебная owner semantics отделена от existing native FD/DOM/process evidence |
 | Оценки разных reviewers перекрывали одни и те же docs/tests | Единый бюджет только в programme, changed handwritten lines считаются один раз |
 
-## 4. Второй раунд: review полного draft
+## 4. Второй раунд: независимое review полного draft
 
-На первом опубликованном draft этот раунд ещё не завершён. Проверяются весь пакет и cross-file consistency:
+Завершён на опубликованном `8f39ed5352347e061a637eaddec2c055dc76ff02`:
 
-- architecture/scope/anti-duplication;
-- first-use executable feasibility и сохранение public boundaries;
-- OpenClaw source claims и stable/main distinctions;
-- budget arithmetic, dependency order, actionable acceptance;
-- proposed vs implemented facts, human/native/performance evidence;
-- links/metadata и существующая authoring authority.
+- DX reviewer полностью прочитал programme, DX, operations, validation и review record; дополнительно сверил actual public types и packed harness.
+- Ownership reviewer полностью прочитал programme, multi-project, operations и validation; проверил границы comparison.
+- Competitor reviewer прочитал comparison, programme и review record; сверил pinned source identities, stable/main и ordinary installed consumer.
 
-Завершённые findings и corrections записываются после фактического review, без фиктивного APPROVED или заранее объявленного результата.
+Результат: **0 P1; две различные P2, исправленные в следующем review commit**, и два полезных уточнения. Это независимое внутреннее content review, не GitHub APPROVED.
 
-## 5. Третий раунд: final consistency readback
+| Finding | Correction |
+| --- | --- |
+| P2: publication table пропускала `rejected`; preparation ошибочно называлась `refused` | Actual public discriminants отражены точно; rejected receipt и definite refused различены, preparation описана как failed |
+| P2: current packed harness собирает checkout, тогда как инструкция обещает retained input | Сохранён freshly packed regression; отдельно тот же consumer/harness обязан пройти exact retained archive и его manifest/SRI |
+| P3: «освободить A» могло означать преждевременный release owner | Шаг явно разрешает barrier исходного вызова; retirement остаётся отдельным действием владельца |
+| P3: authority строка OpenClaw звучала слишком широко при отдельном цитировании | Указаны именно проверенные Gateway paths, без общего security claim |
 
-Будет выполнен после исправлений второго раунда. Проверяются точные опубликованные bytes, links/IDs, numbers, отсутствие новых runtime/dependency/workflow changes и соответствие PR scope. Результат содержательного readback не подменяет executable Docs/native checks.
+Все reviewers независимо подтвердили арифметику: examples/tests 570–1,350; docs 490–840; baseline 1,060–2,190; production baseline 0 и один conditional reserve 0–80.
+
+## 5. Третий раунд: consistency исправленного пакета
+
+Root сверяет исправленные формулировки с actual `PublicationResult`, `PublicationState`, `PreparationState` и current packed-consumer code. Проверяются retained/current-source distinction, exact archive reference, related IDs, relative file destinations, budget sums, отсутствие placeholders и runtime/dependency/workflow edits.
+
+Точные опубликованные bytes первоначального draft прочитаны обратно и совпали со всеми восемью подготовленными файлами. Readback исправленного head и final review подтверждения фиксируются в [PR #62](https://github.com/agent-teams-ai/live-module-updates/pull/62), чтобы не создавать бесконечные evidence-only commits и новые CI runs.
+
+Содержательный review и механическая проверка ссылок не заменяют executable Docs/native validation. Новые implementation claims по-прежнему отсутствуют.
 
 ## 6. Authoring и verification текущего planning packet
 
@@ -82,7 +92,7 @@ related:
 
 Существующий Docs authoring route сохраняется. Когда доступна исполнительная среда, новый документ можно воспроизвести на чистом исходном baseline через published preview/reviewed-digest/apply, затем внести reviewed content и проверить фактический результат. Не менять profile, не исключать документы из catalog и не подставлять выдуманный digest ради прохождения.
 
-Remote CI observations этого Draft будут перечислены отдельно после их завершения. Их существующий full command включает Docs check и source semantics, но не является new-document creation preview/apply.
+Remote CI observations этого Draft перечисляются в PR после их завершения. Их существующий full command включает Docs check и source semantics, но не является new-document creation preview/apply.
 
 ## 7. Что не выполнялось и не утверждается
 
@@ -97,4 +107,4 @@ Remote CI observations этого Draft будут перечислены отд
 
 ## 8. Статус поставки планов
 
-Содержимое подготовлено для review; final draft review и технические observations добавляются по факту. Planning packet остаётся proposed и не превращает future work в completed implementation.
+Семь planning/research документов опубликованы в [Draft PR #62](https://github.com/agent-teams-ai/live-module-updates/pull/62) и доступны из existing documentation map. Independent content review завершён, findings исправлены; окончательный published readback и remote checks отмечаются в PR по факту. Planning packet остаётся proposed и не превращает future work в completed implementation.

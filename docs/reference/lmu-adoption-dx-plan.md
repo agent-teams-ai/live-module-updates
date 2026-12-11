@@ -76,7 +76,11 @@ Acceptance: за один выбранный маршрут читатель у�
 - существующие build/pack helpers и retained archive support contract;
 - выбранный короткий tutorial, связанный с usage.
 
-Существующий harness уже создаёт isolated ordinary/resources/testing installations, проверяет exports, declarations, integrity и фактические байты. Не вводить второй package staging runner.
+Существующий harness уже создаёт isolated ordinary/resources/testing installations, проверяет exports, declarations, integrity и фактические байты. Сейчас он получает artifact через freshly packed current producer checkout. Не вводить второй package staging runner.
+
+Сохранить эту current-source regression qualification. Для first-use acceptance тот же consumer и переиспользованный installation/compile/assertion path дополнительно получают **exact retained archive/pin из публикуемой инструкции**. Его bytes сверяются с собственным retained manifest/SRI. Нельзя сравнивать retained README/package bytes с изменяемым producer checkout или молча заменять архив локальной пересборкой. Источники и receipts этих двух проходов записываются раздельно.
+
+На исходном checkpoint допустимый retained input находится по immutable [URL архива](https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/e525b13352b2f17c3e04750797ec4fe899eacd5b/tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/live-module-updates-0.1.0.tgz). Его owning [delivery packet](../../tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/README.md) содержит SHA-256/SRI и member inventory. Перед исполнением проверить, что выбран именно этот accepted input; moving main не подставляется.
 
 Пример должен быть собран вне producer checkout и импортировать только опубликованные package entries. Нельзя получать working implementation через relative import в src, workspace alias, неявный глобальный package или заглушку declaration.
 
@@ -90,7 +94,7 @@ Acceptance: за один выбранный маршрут читатель у�
 | 4 | Начать второй вызов A и удержать его явным fixture gate | Вызов уже принят, ресурс A остаётся живым |
 | 5 | Подготовить и опубликовать совместимую B через три public ports | Тот же canonical head, который читает invocation, стал B |
 | 6 | Пока A удержана, выполнить новый вызов | Полезный результат B; опубликованный результат не подменён текстовым логом |
-| 7 | Освободить A | Её результат и nested work остаются на A; B продолжает работать |
+| 7 | Разрешить barrier исходного вызова A и дождаться его результата | Её результат и nested work остаются на A; B продолжает работать |
 | 8 | Дождаться retirement A | Независимое наблюдение подтверждает release исходного in-process owner; B и sibling сохраняются |
 | 9 | Закрыть runtime | Исходный close result и текущее ownershipReleased согласуются с реально завершёнными owners |
 
@@ -162,7 +166,8 @@ Passing laws квалифицирует эту authority integration. Physical c
 
 | Наблюдение | Что должен понять читатель |
 | --- | --- |
-| Planning/preparation refused | Была ли evaluation и кто ещё владеет частично созданными ресурсами |
+| Planning `refused` / `failed` | Candidate evaluation ещё не началась; различать semantic refusal и original failure |
+| Preparation `failed` | Какие acquisitions уже произошли и кто сохраняет partial/late custody |
 | Publication unknown | Нельзя начинать новую попытку как будто исходная точно не случилась |
 | Publication committed, adoption failed | Canonical transition произошла; полезное поведение не доказано |
 | Retained A | B может работать, но ресурс A пока принадлежит принятой работе |

@@ -60,6 +60,8 @@ related:
 
 Existing packed harness уже создаёт isolated ordinary/resources/testing consumers, компилирует public declarations, проверяет installed bytes и запускает runtime invocation. Расширить его до actual A → B.
 
+Текущий harness пакует producer checkout и сравнивает установку с ним. Этот проход сохраняется как current-source regression result. A01 и W7 дополнительно воспроизводят **retained artifact и опубликованный install path пользователя** через тот же reused harness; retained bytes проверяются по своему manifest/SRI. Успех локального freshly packed artifact не подменяет этот результат и не даёт права перепаковать immutable archive.
+
 Обязательные условия:
 
 1. Runtime consumer импортирует `live-module-updates`, optional entries только для выбранного маршрута.
@@ -115,7 +117,7 @@ Existing packed harness уже создаёт isolated ordinary/resources/testin
 Проверить минимум:
 
 - unknown → same original reconcile;
-- terminal refusal → новая подготовленная transition, если нужна;
+- terminal rejected receipt либо definite refused → сохранение соответствующего original outcome и новая подготовленная transition, если нужна;
 - committed + failed/superseded adoption → точные раздельные факты;
 - retained work → ожидание actual settlement;
 - pending cleanup → без concurrent retry;
