@@ -24,11 +24,11 @@ source, admission and installed-package gates. PR #63 delivered the bounded
 W0–W8 adoption tranche; PR #64 clarified usage/authoring contracts. Their evidence
 remains historical and immutable. Neither qualifies the new API or scale cases.
 
-Current execution status: research and three independent planning review rounds
-are complete. S1–S5 source and fixture changes are implemented. The first full
-native correction checkpoint passed on both runtimes; repeated code review found
-and corrected additional test-custody failure paths. Final correction review,
-exact-head qualification, merge and immutable artifact delivery remain pending.
+Current execution status: research, three planning review rounds and three
+implementation review rounds are complete. S1–S5 source and fixture changes are
+implemented. Reviewed source 48ed7704 passed 159/159 native tests on each exact
+runtime with no remaining P1/P2. Final evidence-head checks, source/main delivery,
+original CI archive retention and the published tutorial install remain pending.
 Update the ledger in section 11 with actual commit/run inputs.
 Do not create a second status spreadsheet, issue tracker or mutable rule copy.
 
@@ -671,12 +671,12 @@ with exact inputs, findings/corrections and evidence links as work happens.
 | Plan round 1 | Independent semantic, DX and scope critiques of full plan | Completed: 0 P1; 7 P2 observations covering 6 unique corrections; all corrected, see section 11.2 |
 | Plan round 2 | Material correction review with explicit resolutions | Original findings resolved; one further bounded-concurrency clarification corrected and verified in round 3 |
 | Plan round 3 | Fresh cross-lane acceptance/scope read | Completed: fresh reviewer 0 P1 / 0 P2 on corrected input, see section 11.2 |
-| S1 history | No inner scan; full finite replay/capacity/custody regression | Implemented; source and installed H64/128/256/512 passed, including hosted checkpoint a3a4b9e; final reviewed head still required |
-| S2 first observation | Exact contract and complete adverse observation coverage | Implemented; focused controls and complete hosted checkpoint passed; first-test primary/cleanup preservation corrected and reviewed |
-| S3 selected scale | Installed 100/500-domain useful/isolated/native teardown rows; H64/128/256/512 | Installed 100/500 rows passed with 44/284 attempts and 111/551 plateaus; later native acquisition/disposal corrections await final exact-head gates |
-| S4 readiness/state | Concrete useful before/after readiness and selected retained access/effect policy | Three installed cases passed on hosted checkpoint; later final-disposal and compound-acquisition controls retain original failure/custody and need final-head qualification |
+| S1 history | No inner scan; full finite replay/capacity/custody regression | Implemented and qualified on reviewed source 48ed7704, including installed H64/128/256/512; main delivery remains below |
+| S2 first observation | Exact contract and complete adverse observation coverage | Implemented and qualified on reviewed source 48ed7704; original observation, actual authority-flight and primary/cleanup controls passed |
+| S3 selected scale | Installed 100/500-domain useful/isolated/native teardown rows; H64/128/256/512 | Final source passed installed 100/500 with 44/284 attempts and 111/551 plateaus; actual acquisition/disposal corrections reviewed and qualified |
+| S4 readiness/state | Concrete useful before/after readiness and selected retained access/effect policy | Final source passed all three installed cases and preserves final-disposal/compound-acquisition failures and actual custody |
 | S5 DX/version | Three entry paths; actual consumer simplification; 0.2 versus 0.1 public declaration/package proof | Source/version/routes and local installed current0.2/legacy0.1 proof implemented; new archive retention/tutorial pin pending |
-| Code review rounds | Independent initial review, correction review, final installed-consumer audit | R1 completed, five unique P2 findings corrected; R2 compound acquisition/caller edge corrected, final cross-review in progress; fresh final audit pending |
+| Code review rounds | Independent initial review, correction review, final installed-consumer audit | Completed R1/R2/R3; all material findings corrected; fresh independent final source audit: 0 remaining P1/P2, see section 11.5 |
 | Source PR / main | Exact reviewed head merged, both native runtimes and required checks passed on result | Pending |
 | Artifact retention / tutorial | Original successful CI-produced 0.2 archive retained; published install and final main verified | Pending |
 
@@ -802,6 +802,34 @@ descriptors, and never manufacture ownership release. The independent fault
 probe explicitly recovers only its injected descriptors after preserving those
 observations. Later shared-helper comment changes remain separate source hashes.
 
-Final correction review, fresh final audit, exact-head/main qualification,
-original successful-main archive retention and the published tutorial install
-remain unfinished. Agent review is not GitHub approval or the human trial #46.
+### 11.5 Final source review and qualification
+
+All three R2 cross-reviews report zero remaining P1/P2 in their independent
+correction scopes: [semantics](../research/evidence/lmu-scale-implementation-20261211/reviews/lmu-scale-code-review-r2-semantics.md),
+[author](../research/evidence/lmu-scale-implementation-20261211/reviews/lmu-scale-code-review-r2-author.md)
+and [DX](../research/evidence/lmu-scale-implementation-20261211/reviews/lmu-scale-code-review-r2-dx.md).
+Each excludes approval of its own implementation and binds the actual commands
+and unchanged inputs. The original preliminary R2 findings remain visible.
+
+The [fresh R3 reviewer](../research/evidence/lmu-scale-implementation-20261211/reviews/lmu-scale-code-review-r3-fresh.md)
+independently read the complete relevant implementation, installed-package gates
+and practical contract/delivery documentation. Its 47-file input snapshot was
+byte-compared with immutable source
+`48ed7704ae9e1a35837e544b4ba71ccb5df1f905`; verdict **0 P1 / 0 P2**.
+No implementation authorship, new test execution or GitHub approval is attributed
+to that review. Additional review-evidence/ledger commits require their own
+diff review and applicable checks; they do not silently change that source input.
+
+Full native [run 48888033121](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48888033121)
+passed **159/159** tests on each exact Node 24.22.3 / 26.12.1, with zero failures,
+cancellations, skips or TODOs. Jobs are Node24
+[150347158104](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48888033121/job/150347158104)
+and Node26
+[150347158137](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48888033121/job/150347158137);
+the aggregate native gate, portable reference, admission, identity and CodeQL
+also passed. Local Docs Protocol (61 documents), compiler-floor, FMS, topology,
+source-scope and all four strict compiler projects passed on that same source.
+
+Final evidence-head/main checks, original successful-main archive retention and
+the published tutorial install remain delivery work. Agent review does not
+complete the separate human trial #46. The original 0.1 inputs remain unchanged.

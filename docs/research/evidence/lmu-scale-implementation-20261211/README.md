@@ -69,3 +69,67 @@ status; this historical failure is never relabeled as a successful native run.
 The eventual retained 0.2.0 dependency must be the original bytes from a
 successful resulting-main CI artifact, with separate producer, retention and
 example-source identities. This local packet does not supply those bytes.
+
+## Review corrections and their exact inputs
+
+`review-corrections.tar.xz` retains 304 ordinary files, 3,276,027 uncompressed
+bytes. The archive is 481,444 bytes; SHA-256
+`42866e7df8175ea1acca0d93bafd9c8b21cb58ea9e2907afc1376b3b30c116ec`.
+`review-corrections-manifest.json` lists all original file hashes and two
+excluded dependency links; its SHA-256 is
+`05745affe3accf2c511f13a378abe10dc9572ded2a9516afb6c4da62fadc4daa`.
+
+The archive contains the core-test, DX, shared native-domain, S4, composed-package
+and failed-CI correction packets; original R1 review inputs; and the final local
+Docs/source command. The actual green a3a4b9e native job logs remain separate
+from the original red 755421ad logs. The final local command on source48ed7704
+passed Docs Protocol (61 documents), compiler-floor, FMS, topology, source scope
+and all four strict compiler projects.
+
+The shared native packet preserves its initial two-fix index unchanged as
+`evidence.initial-two-fixes.json`. Its later six real caller controls cover W5
+initial/static/held-B and scale sentinel/initial/candidate failures. S4 separately
+executes real A and B acquisition/close failures. Each deliberately failed
+workload report retains its original causes, unproven native custody and paths;
+only the independent probe explicitly recovers its injected exact descriptor
+after recording the result. A source diagnostic is never labeled an installed,
+Node24, final-main or production qualification.
+
+Round2 independently rechecked exact source
+`48ed7704ae9e1a35837e544b4ba71ccb5df1f905` and the original command/report packets:
+
+- [Semantics R2](reviews/lmu-scale-code-review-r2-semantics.md), with its
+  [input manifest](reviews/r2-semantics-input-manifest.json).
+- [Author R2](reviews/lmu-scale-code-review-r2-author.md), with its
+  [input manifest](reviews/r2-author-input-manifest.json).
+- [DX R2](reviews/lmu-scale-code-review-r2-dx.md), with its
+  [input manifest](reviews/r2-dx-input-manifest.json).
+
+All three report zero remaining P1/P2 in their independently reviewed scopes,
+explicitly excluding approval of their own implementation. They preserve the
+compound-caller and never-entered milestone findings discovered during that
+round instead of relabeling the preliminary review as successful. Paths to
+`/tmp/` in original reports identify their actual execution locations; the source
+inputs are recoverable from their recorded Git commit/file hashes and the
+preserved packet members. The single execution ledger owns subsequent fresh
+review and delivery status.
+
+## Fresh final source review
+
+[R3](reviews/lmu-scale-code-review-r3-fresh.md) reports **0 remaining P1 / 0
+remaining P2** on source `48ed7704ae9e1a35837e544b4ba71ccb5df1f905` against
+baseline `43c03c7a66776b80e0348d4fe7b51032e8b97a8c`. Its
+[47-file manifest](reviews/r3-manifest.json) binds inputs independently compared
+with the immutable Git objects. The reviewer did not author implementation or
+execute a new campaign. The supplemental manifest identifies prior review and
+validation records; the external manifest binds the original organization-rule
+snapshot retained unchanged at
+[`reviews/external/engineering-quality-standard.md`](reviews/external/engineering-quality-standard.md).
+That dated review input is not a second maintained rule or a CI attestation.
+
+The same source passed native [run 48888033121](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48888033121):
+**159/159** on Node 24.22.3 and **159/159** on Node 26.12.1, with no failures,
+cancellations, skips or TODOs. This is final source qualification, not a receipt
+for a future evidence commit, resulting main or retained archive. The canonical
+[execution ledger](../../../reference/lmu-scale-and-continuity-plan.md#11-acceptance-and-review-ledger)
+tracks those delivery steps separately.

@@ -1,0 +1,1536 @@
+{
+  "kind": "review-corrections-original-failures-and-scoped-validation",
+  "sourceHead": "48ed7704ae9e1a35837e544b4ba71ccb5df1f905",
+  "files": [
+    {
+      "path": "lmu-scale-core-r1-fixes/01-targeted.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/01-targeted.stdout",
+      "bytes": 2819,
+      "sha256": "42d780277487ef75fea45d2fa03f5171a4fbd5508ea315fd8d57af3059ed9936"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/02-compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/02-compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/03-control-after.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/03-control-after.stdout",
+      "bytes": 1439,
+      "sha256": "067ccb1e819146c3dff2acb81491417b9e36c9779c4ce77e52159e519d263420"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/03-control-before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/03-control-before.stdout",
+      "bytes": 1184,
+      "sha256": "4ca325b38e3719b09401c3c4ac11a235149682f6193cf6d57e8e9af60fc58a14"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/README.md",
+      "bytes": 3027,
+      "sha256": "934e79cad45b9d65674433bde3e7212545988cf9691f8e4c6cda9adb875da838"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/after-first-publication.test.ts",
+      "bytes": 11823,
+      "sha256": "575af1d03e30665b70e55a7a1780ec8aeeab75b63f14230467a5b24fa12dd509"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/apply-fix.py",
+      "bytes": 2272,
+      "sha256": "4793eb6f80f9baf8b7f61535ba1dc6bdb5239aa29b593cd42511773ef870ba03"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/before-first-publication.test.ts",
+      "bytes": 11060,
+      "sha256": "6988f5bdb65bf3fb675ae509a27fa1a0cd70295afc6dcb7a36006bfa03eb6f46"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/change-manifest.json",
+      "bytes": 981,
+      "sha256": "9eaafb689235d83d700f1a73c12c4dcdcb95c3904f2b2f80505a862b017d62dc"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/commands.json",
+      "bytes": 1743,
+      "sha256": "43265d5f5e07ba064ec94a382cd37319ef048285ba4cb8a121de09cf82768a7a"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/failure-discriminator.json",
+      "bytes": 1003,
+      "sha256": "164503329d98e25cf9a09fa2f85031e511d4ac900ae66687a693630ab916fd06"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/packet-manifest.json",
+      "bytes": 12380,
+      "sha256": "0d7b197b2d12b36a29d8bfbc169c0b7931048314e241287da23ccf60b2084efb"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/production-unchanged-after.json",
+      "bytes": 117,
+      "sha256": "ff965ac95bb3b5c8c037618f55cf79a162f800b6bbccbaec2f8bd4c5d95f7e13"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/validate.py",
+      "bytes": 5203,
+      "sha256": "6d888a20d1d0b36469b3ef7fa4e4047012c4d4b17ff42fbebc8315b10cce08a8"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/validation.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/validation.stdout",
+      "bytes": 1472,
+      "sha256": "fca03ca17d6003f64f25c6d7461641c51863e8b9c004cd2200bd5cb02349de16"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/package.json",
+      "bytes": 4436,
+      "sha256": "c94999c7e26829d2cebb87d3b5fb55221a04787b46a31a5e0a9ef74f9ce24388"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/src/index.ts",
+      "bytes": 1453,
+      "sha256": "890d9530a0db50dd3d554449d42100dd337d72d97a17409247765341145c89d8"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/src/resources.ts",
+      "bytes": 183,
+      "sha256": "f629b3b2557670a984f0a781598c6906da7ec68da3ba1b9f609d82cb94d3afbc"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/src/testing.ts",
+      "bytes": 468,
+      "sha256": "82d6d8d054c4281d9c6cf2ca81360db7f625b4e928c1ab5458f6d40d4409e564"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/src/features/update-operation/adapters/resources.ts",
+      "bytes": 1535,
+      "sha256": "81632ed4ac803949ab277b5a03b94bc45f2815d2b89854a774ba8ea725e2d7d8"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/src/features/update-operation/application/cleanup-report.ts",
+      "bytes": 1879,
+      "sha256": "91dcdd83f26a7167c709ffd5c2ae78667e4ea077ddd3c72b7865c311c3d4efa0"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/src/features/update-operation/application/generation.ts",
+      "bytes": 10295,
+      "sha256": "a7abda0f86072bf799cf76d926dbae75b1c1d6f40b4704d1be7633d5e73f1b6b"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/src/features/update-operation/application/invocation.ts",
+      "bytes": 4603,
+      "sha256": "5447f41810d517e943a38d97dc839fe579be2b53927cbfede7e700892d94f1ac"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/src/features/update-operation/application/models.ts",
+      "bytes": 11023,
+      "sha256": "276dc1c81f9ef05e97f65c94b20577b52fc969b4d996cb44a7c9ffeb4fa5e0da"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/src/features/update-operation/application/operation-state.ts",
+      "bytes": 6008,
+      "sha256": "177ec6c107483a6534021300efd88f2db5e59331d2693a016de2ae4e31015a23"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/src/features/update-operation/application/update-operation.ts",
+      "bytes": 25522,
+      "sha256": "a5c19527f77bb93945387842699d921d4b233c0a2de11d1a60ae7316ae6fad32"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/src/features/update-operation/application/ports/adoption.ts",
+      "bytes": 390,
+      "sha256": "8dbf8804efa783bf9f7214ac13facafd76d889caded95a791e711696d9f2b6e5"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/src/features/update-operation/application/ports/authority.ts",
+      "bytes": 1013,
+      "sha256": "87935cfce9eb46a084bb0c01de6603938116ba1bff7ceefcd3a897962851923f"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/src/features/update-operation/application/ports/invocation.ts",
+      "bytes": 1675,
+      "sha256": "b5358861720a9d694fd59c9b53b8de7d33001c27f625d0a739f1af10d99ff627"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/src/features/update-operation/application/ports/lifetime.ts",
+      "bytes": 2477,
+      "sha256": "01b90f63e98ff3881e1c2a6885722e2f3c5acd4b410aeed523509ef5b4e974dd"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/src/features/update-operation/application/ports/preparation.ts",
+      "bytes": 1927,
+      "sha256": "ea97f86eed307bb30e51de4ac1ca6c81e5a24e02ad1767691cb53ce80e89a28a"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/src/features/update-operation/composition/create-update-runtime.ts",
+      "bytes": 6421,
+      "sha256": "4383a8f8add7c90c1d5bec21fae9fe5dc4a89a901ca80ff4b2ce7145c9a38275"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/src/features/update-operation/testing/authority-contract.ts",
+      "bytes": 3296,
+      "sha256": "ae2c15ff821f0dc312b89a3524052ee875b27cbf0be245a54ed4bce0f5734e8c"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/src/features/update-operation/testing/authority-evidence.ts",
+      "bytes": 3393,
+      "sha256": "a999d56e8d3ddefcaf431f6aeee6f15645a4c74e2991fbd22902133b0f96d41b"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/src/features/update-operation/testing/authority-laws.ts",
+      "bytes": 9824,
+      "sha256": "30b22f3fbc019a32fa56d1e0d8eb3edba9ba171c9074653b4fcd149900f8d9bb"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/tests/features/update-operation/first-publication.test.ts",
+      "bytes": 12307,
+      "sha256": "39304c2015f701ce73c476410351349dfd9bf8affd262fe6a066dae41b62341d"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/tests/features/update-operation/operation-authority.ts",
+      "bytes": 4284,
+      "sha256": "75d593634b9b5d86bbf44ebfabbf2ddb06d8b0d8045df18f63d7c369183190f0"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/tests/features/update-operation/recovery-fixture.ts",
+      "bytes": 5730,
+      "sha256": "b6ef6805d567b3e356d7c8de70097f97d1c8b30301888431a44e6c636c041ca8"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/package.json",
+      "bytes": 4436,
+      "sha256": "c94999c7e26829d2cebb87d3b5fb55221a04787b46a31a5e0a9ef74f9ce24388"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/src/index.ts",
+      "bytes": 1453,
+      "sha256": "890d9530a0db50dd3d554449d42100dd337d72d97a17409247765341145c89d8"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/src/resources.ts",
+      "bytes": 183,
+      "sha256": "f629b3b2557670a984f0a781598c6906da7ec68da3ba1b9f609d82cb94d3afbc"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/src/testing.ts",
+      "bytes": 468,
+      "sha256": "82d6d8d054c4281d9c6cf2ca81360db7f625b4e928c1ab5458f6d40d4409e564"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/src/features/update-operation/adapters/resources.ts",
+      "bytes": 1535,
+      "sha256": "81632ed4ac803949ab277b5a03b94bc45f2815d2b89854a774ba8ea725e2d7d8"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/src/features/update-operation/application/cleanup-report.ts",
+      "bytes": 1879,
+      "sha256": "91dcdd83f26a7167c709ffd5c2ae78667e4ea077ddd3c72b7865c311c3d4efa0"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/src/features/update-operation/application/generation.ts",
+      "bytes": 10295,
+      "sha256": "a7abda0f86072bf799cf76d926dbae75b1c1d6f40b4704d1be7633d5e73f1b6b"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/src/features/update-operation/application/invocation.ts",
+      "bytes": 4603,
+      "sha256": "5447f41810d517e943a38d97dc839fe579be2b53927cbfede7e700892d94f1ac"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/src/features/update-operation/application/models.ts",
+      "bytes": 11023,
+      "sha256": "276dc1c81f9ef05e97f65c94b20577b52fc969b4d996cb44a7c9ffeb4fa5e0da"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/src/features/update-operation/application/operation-state.ts",
+      "bytes": 6008,
+      "sha256": "177ec6c107483a6534021300efd88f2db5e59331d2693a016de2ae4e31015a23"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/src/features/update-operation/application/update-operation.ts",
+      "bytes": 25522,
+      "sha256": "a5c19527f77bb93945387842699d921d4b233c0a2de11d1a60ae7316ae6fad32"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/src/features/update-operation/application/ports/adoption.ts",
+      "bytes": 390,
+      "sha256": "8dbf8804efa783bf9f7214ac13facafd76d889caded95a791e711696d9f2b6e5"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/src/features/update-operation/application/ports/authority.ts",
+      "bytes": 1013,
+      "sha256": "87935cfce9eb46a084bb0c01de6603938116ba1bff7ceefcd3a897962851923f"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/src/features/update-operation/application/ports/invocation.ts",
+      "bytes": 1675,
+      "sha256": "b5358861720a9d694fd59c9b53b8de7d33001c27f625d0a739f1af10d99ff627"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/src/features/update-operation/application/ports/lifetime.ts",
+      "bytes": 2477,
+      "sha256": "01b90f63e98ff3881e1c2a6885722e2f3c5acd4b410aeed523509ef5b4e974dd"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/src/features/update-operation/application/ports/preparation.ts",
+      "bytes": 1927,
+      "sha256": "ea97f86eed307bb30e51de4ac1ca6c81e5a24e02ad1767691cb53ce80e89a28a"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/src/features/update-operation/composition/create-update-runtime.ts",
+      "bytes": 6421,
+      "sha256": "4383a8f8add7c90c1d5bec21fae9fe5dc4a89a901ca80ff4b2ce7145c9a38275"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/src/features/update-operation/testing/authority-contract.ts",
+      "bytes": 3296,
+      "sha256": "ae2c15ff821f0dc312b89a3524052ee875b27cbf0be245a54ed4bce0f5734e8c"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/src/features/update-operation/testing/authority-evidence.ts",
+      "bytes": 3393,
+      "sha256": "a999d56e8d3ddefcaf431f6aeee6f15645a4c74e2991fbd22902133b0f96d41b"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/src/features/update-operation/testing/authority-laws.ts",
+      "bytes": 9824,
+      "sha256": "30b22f3fbc019a32fa56d1e0d8eb3edba9ba171c9074653b4fcd149900f8d9bb"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/tests/features/update-operation/first-publication.test.ts",
+      "bytes": 11544,
+      "sha256": "bfec9fb9c002234652e534a04ab94c4660809fb3dd546bcaf390dce6d90af9ff"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/tests/features/update-operation/operation-authority.ts",
+      "bytes": 4284,
+      "sha256": "75d593634b9b5d86bbf44ebfabbf2ddb06d8b0d8045df18f63d7c369183190f0"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/tests/features/update-operation/recovery-fixture.ts",
+      "bytes": 5730,
+      "sha256": "b6ef6805d567b3e356d7c8de70097f97d1c8b30301888431a44e6c636c041ca8"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/01-typecheck.json",
+      "bytes": 19616,
+      "sha256": "62fb704f9bf18215331c9d0b7b6579ee0a4b0eace1a28e7fded08ad36d241af6"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/01-typecheck.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/01-typecheck.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/02-native-controls.json",
+      "bytes": 19624,
+      "sha256": "b88d865f2c03878b58e06156a09b378995a60cb1f97f5ff64f97072a3b8af1e7"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/02-native-controls.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/02-native-controls.stdout",
+      "bytes": 749,
+      "sha256": "08f39231d9112e948247a5e25a222e59cabfbce628559d8c0a7c7baa13156ccc"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/03-compound-typecheck.json",
+      "bytes": 19616,
+      "sha256": "fe3dafd51ee8eb9e3f5561248a09967ba20534a1c14b89362655bdf32218fe1b"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/03-compound-typecheck.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/03-compound-typecheck.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/04-probe-typecheck.json",
+      "bytes": 19650,
+      "sha256": "0bba42c6ea32781bba142d554808e97c91f80765f23d0af9928b88ef3d52e070"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/04-probe-typecheck.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/04-probe-typecheck.stdout",
+      "bytes": 648,
+      "sha256": "b1b6d655fc40677934a7330ac2886e910b18e33977a13bf26792645ac82c8ded"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/05-caller-faults.json",
+      "bytes": 19583,
+      "sha256": "e119dfb195b7c3878d65a5713bf55015e2f3fd73655dccc0311cfb20e6effc71"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/05-caller-faults.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/05-caller-faults.stdout",
+      "bytes": 680,
+      "sha256": "8af9eef464a728e7bad63755440cac8f64ebb9fc1e7dcfb61e38834c5d1a2d5b"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/06-probe-typecheck-corrected.json",
+      "bytes": 19648,
+      "sha256": "2ee27085a927f2decf16c5131d18940b0b3bac1f4d57fdfcf1cb80be7edc001b"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/06-probe-typecheck-corrected.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/06-probe-typecheck-corrected.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/07-caller-faults-corrected.json",
+      "bytes": 19583,
+      "sha256": "1ef967923d0a63645ff5b5a5d49f17b60f569cf2de90365dd6c87a035a7a8160"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/07-caller-faults-corrected.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/07-caller-faults-corrected.stdout",
+      "bytes": 679,
+      "sha256": "d8d3f66279bb8b583eaafcda7b824c87855707363787174fde67ee78860c335f"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/08-W5-positive.json",
+      "bytes": 19694,
+      "sha256": "9a6f3beaea7e54d277787b57d130b5299ca530af5722aa2910ba31d940421e58"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/08-W5-positive.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/08-W5-positive.stdout",
+      "bytes": 433005,
+      "sha256": "d9738239c8ae6b6ee872443ba10df8146cbd17fbabbe5e430cd17c2eedb5134c"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/09-maintained-native-controls.json",
+      "bytes": 19623,
+      "sha256": "fb0b683f31bc0085053e2afe598eb4d927e69d42362a06000c01f47c49727b38"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/09-maintained-native-controls.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/09-maintained-native-controls.stdout",
+      "bytes": 748,
+      "sha256": "df2a1b445132542b6fbe07c5afc913c6ff4e30a0d06125884d6a97dcae8c91c5"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/10-report-audit-corrected.json",
+      "bytes": 19498,
+      "sha256": "dca88b02454543f19d5b145aff3194274eec9b9ce458c86725bb30196fbc8f3d"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/10-report-audit-corrected.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/10-report-audit-corrected.stdout",
+      "bytes": 417,
+      "sha256": "7cc30a74049a541aaebb2a15cda0a5c8fa0f61053900bcdb6222abe87d8ccdd7"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/README.initial-two-fixes.md",
+      "bytes": 2447,
+      "sha256": "6d99d1263817346971591f51afde19ae5209354335229aef7d32a991fe4782e5"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/README.md",
+      "bytes": 6015,
+      "sha256": "7b919ee317d7b32d6f38fb94784bb35257724e31d7e2acf58b25ea19c9e5b4a5"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/after-adoption-workload-host.ts.txt",
+      "bytes": 7154,
+      "sha256": "7c82f8f02e83dc1047c88778cdfcf7f2b3d2a245b1219f56d15d7c5330fc14c1"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/after-adoption-workload.test.ts.txt",
+      "bytes": 4606,
+      "sha256": "9697618e3005709f3ab468c7e1232e3d63c82fc45ba3e1717d33e26d5da2a5f7"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/after-domain-scale-workload.test.ts.txt",
+      "bytes": 2269,
+      "sha256": "b858fbf21a291a2e3df03b599ef2a40e97fc968902814bbbeda9e4eb61640a7c"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/after-domain-scale-workload.ts.txt",
+      "bytes": 26901,
+      "sha256": "f9f7df2f279ec81eb5652206b3793eab380422bf56409c9df6ba5feb519b1b10"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/audit-reports.py",
+      "bytes": 2301,
+      "sha256": "fd9a7548c5efdd5f126cb3aa22774726da124560b44db0fa2b7fdd1d788f4a89"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/before-adoption-workload-host.ts.txt",
+      "bytes": 6945,
+      "sha256": "84828c4a628e268b697f52f4bfe1bd732daa162f593216154355e95069924449"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/before-adoption-workload.test.ts.txt",
+      "bytes": 1319,
+      "sha256": "7008612a91348d99afd28a0dab7e1a4bf778237ff02d4b76a06f4b12911a0b72"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/before-domain-scale-workload.test.ts.txt",
+      "bytes": 2269,
+      "sha256": "b858fbf21a291a2e3df03b599ef2a40e97fc968902814bbbeda9e4eb61640a7c"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/before-domain-scale-workload.ts.txt",
+      "bytes": 26835,
+      "sha256": "351124577ed9b7be60f99725a4963470eca330a0458ec3ed2b8597f2e0472e7c"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/before-w5-from-f08b031.json",
+      "bytes": 500,
+      "sha256": "ecec1a21d657577acfd0e6b9c0d2677b65d27076a716cd1129558bda5a44ab24"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/before-w5-from-f08b031.ts.txt",
+      "bytes": 16525,
+      "sha256": "9f49e59376fb421e1fc581a9c70e03ac4ef13234a7a89ceb605fa3deb576d199"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/before.json",
+      "bytes": 916,
+      "sha256": "ba37b72b2f138748872aae72924d1dafa268ee655efa8c4141efb22e4380c788"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/caller-faults-absolute-imports-before-correction.mts.txt",
+      "bytes": 7320,
+      "sha256": "d8c238e97b5dd7e1a78057d85507bd32f1027aa48d71ccf227fb394a420b8542"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/caller-faults.mts",
+      "bytes": 7314,
+      "sha256": "36841dea64c3bdae5e811bff949f5de24376d0eee98cb7fe90c950f740850630"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/evidence.initial-two-fixes.json",
+      "bytes": 3072,
+      "sha256": "830f8b49aebaa8d6503117fea83bc27f61bde2bc1c05c4e33aaa246179872e48"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/evidence.json",
+      "bytes": 22603,
+      "sha256": "812c65d465ba711f403e4613665402deb9959291807ab7e2a161a4c00938c8ab"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/final-adoption-workload-host.ts.txt",
+      "bytes": 8337,
+      "sha256": "50aec929cb60c18fc467fa00c05cd46b42b87def2cafa6a75a7984afcf56346a"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/final-adoption-workload.test.ts.txt",
+      "bytes": 4744,
+      "sha256": "5f33c72bf3c33cac3edf1d4b8a0484aacd2d3678971f77f3960e274fcba73dd9"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/final-adoption-workload.ts.txt",
+      "bytes": 18104,
+      "sha256": "441dd976d634d5e16d4f6b6c9258dde5df268d7f5ffe02740b99e7170c5d7084"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/final-domain-scale-workload.test.ts.txt",
+      "bytes": 2269,
+      "sha256": "b858fbf21a291a2e3df03b599ef2a40e97fc968902814bbbeda9e4eb61640a7c"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/final-domain-scale-workload.ts.txt",
+      "bytes": 27984,
+      "sha256": "df46151380c6b96e8bfe01133821d40519315aff937ca3ab5787c36ddcf71eab"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/probe-scale-candidate.json",
+      "bytes": 202378,
+      "sha256": "bae44f7429766b8cdc710fb7997bc3f6b9781962cd8611556b092c562d143226"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/probe-scale-initial.json",
+      "bytes": 14995,
+      "sha256": "d14ab25dcfd9bad3b580bb501ba4b346a2683dd55a191a284a350c9c9000baac"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/probe-scale-sentinel.json",
+      "bytes": 4844,
+      "sha256": "7dc0914d3d4f95e353766e26dea10824ff099d795b4190825db2a78cfc20dc2d"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/probe-w5-held-B.json",
+      "bytes": 29599,
+      "sha256": "def5a6465cc7cea53cf785efffc7baf74ec1ed9c9d0753722452240a4dc8ba9a"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/probe-w5-initial.json",
+      "bytes": 7187,
+      "sha256": "27d3debf10ffd2f6691b89a82e8ef198e60f9d3911a4a7b18b8deee438132d06"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/probe-w5-static.json",
+      "bytes": 8532,
+      "sha256": "bab2e6126bac3bac21dc0e37ca20586227354772001cf4b405d47f58f0ee10f7"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/report-audit-initial-error.json",
+      "bytes": 910,
+      "sha256": "901f7659df554dacdd6d29710b6e7665cb0d2b52426c7fe5ec5e13e1057aacab"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/run.py",
+      "bytes": 2173,
+      "sha256": "4db8751d6fc198e050e7d3c4d1c0064d095a8a12eed37e3a5177d4a27dec07c2"
+    },
+    {
+      "path": "lmu-scale-domain-r1-fixes/tsconfig.probes.json",
+      "bytes": 192,
+      "sha256": "0e03790874c34e086901529c5175869dee8e19185da10bd1e2752db8e3be4deb"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/01-formatter.json",
+      "bytes": 680,
+      "sha256": "37217f5d9d2e214dc475c11e92aee2023cecac73fbb6eb8c9e1c1311df8c26bc"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/01-formatter.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/01-formatter.stdout.txt",
+      "bytes": 693,
+      "sha256": "5932386202a11fab036138db87b26b012abe9d640efd1b6e828e5578d2a81f5b"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/02-build-for-native-node.json",
+      "bytes": 8124,
+      "sha256": "5aaf26ff25d15f573e4bfca59092b0e0d289aa019a1ff89b0353b57135633638"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/02-build-for-native-node.stderr.txt",
+      "bytes": 56,
+      "sha256": "d727b6850512e29a072ef60bc31e7b15e6513cbdab28aaccefa9535f9be35882"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/02-build-for-native-node.stdout.txt",
+      "bytes": 347,
+      "sha256": "dd35dd209b159b6ebdd499800ee367a1b8ba5252725b9963bfa69f6d4e7d7fde"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/03-native-node-discriminator.json",
+      "bytes": 8292,
+      "sha256": "7be912a7426f9e6a70acc6877534b31d5bdcead6b6af7a28619bbe31de374e89"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/03-native-node-discriminator.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/03-native-node-discriminator.stdout.txt",
+      "bytes": 321,
+      "sha256": "d4f221079273f4c502d51b0edddb9ed933f69e6ed08db8a271e20e5e03c06251"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/README.md",
+      "bytes": 3521,
+      "sha256": "8dd5ababbde8d4a57b98755da6a8a02f0f091df41eeef19acf46f6c2abf417fb"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/check-history-formatter.mjs",
+      "bytes": 3435,
+      "sha256": "073c4aee8ded8d70f411f87e6e8597ec104be12727f8e41be37a5f131e104efb"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/formatter-result.json",
+      "bytes": 759,
+      "sha256": "ddf013b1d2877d4f6f3b7aabe48dc7a3c83da00fca341c833f077c9aa9ba64f8"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/generated-program.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/generated-program.stdout.json",
+      "bytes": 7325,
+      "sha256": "b7814fa98e4b458a6beaabc8e33ae1e224368eb561ebf42eeee062d67c6b5a65"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/03-native-node-evidence/consumer-lock.json",
+      "bytes": 2956,
+      "sha256": "f17b9e9af37b79f13a09e9a6691bea9092de077f678f4d7c36a23920f1e31d1d"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/03-native-node-evidence/get-modular-assembly-0.8.0.tgz",
+      "bytes": 39170,
+      "sha256": "af2772ae67bbef08f9f857a11aa70e6c01d861a1b96e0c287ea69d000925c330"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/03-native-node-evidence/get-modular-conformance-0.5.2.tgz",
+      "bytes": 33881,
+      "sha256": "4f2e5c9c86b344d9e586ba2fdf414c3ba7eb20c77fd7a2148a6a428dcffcd5b7"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/03-native-node-evidence/get-modular-core-0.8.0.tgz",
+      "bytes": 51819,
+      "sha256": "532bba3d1f092f7f4777f881a23135ec6ccbcc9ff6f4553c027cfaf8e730f098"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/03-native-node-evidence/get-modular-resources-0.2.2.tgz",
+      "bytes": 15951,
+      "sha256": "1752fe321b8f816933ad0bdd07d8b27511449e9fa98d88a318378a45dc227381"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/03-native-node-evidence/identities.json",
+      "bytes": 2083,
+      "sha256": "e5e39f1bef5524f80070e7b7531b30ce99fa9c17e0d6f1ea54f4c949f9167475"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/03-native-node-evidence/live-module-updates-0.2.0.tgz",
+      "bytes": 32148,
+      "sha256": "96762fe89549cedb5594d71ce19ef90337c9dbae6a4bbfcfcc4be01e13e5a132"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/03-native-node-evidence/node-discard-original-debt.js",
+      "bytes": 8924,
+      "sha256": "ac7b14b4ad8f53546535866ab14dae0edcac377f044ab194ccc624b4f6632eee"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/03-native-node-evidence/node-early-release.js",
+      "bytes": 9019,
+      "sha256": "84bc8cac2d39a7b3c47ff7490078c559557bbad0058c907bdefd79b864cb2de7"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/03-native-node-evidence/node-lost-publication-rejected.js",
+      "bytes": 24141,
+      "sha256": "5f99b04a4d3fdbf00fb0ef20c15a69bef19ecf8bb105837cf7cb8551255e3c54"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/03-native-node-evidence/node-split-selection.js",
+      "bytes": 3892,
+      "sha256": "ceddd7cf335ba46b82caa3b4e8f0ef54ab27e532681603c76387879a6aa6e40c"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/03-native-node-evidence/node.json",
+      "bytes": 14864,
+      "sha256": "60be694111e9860a0e5f7d58278873195d1b1cca9153b7f805fa6edeead67013"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/formatter-inputs/package.json",
+      "bytes": 33,
+      "sha256": "89c47db7851f89caec72da4f215ebc21cf1e294aeef3b45d2583562d846ab035"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/formatter-inputs/run-history.mjs",
+      "bytes": 522,
+      "sha256": "2ad743c844aaf0850d4a4c62fd94f2ca449956ca248c5309d0a1303d44702f37"
+    },
+    {
+      "path": "lmu-scale-dx-r1-fixes/formatter-inputs/history-out/history-workload.js",
+      "bytes": 343,
+      "sha256": "21bc6715d1fc18e08366763d126d9084ff9c2336fb8214ab1d03efe45106bc43"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/README.md",
+      "bytes": 1713,
+      "sha256": "4bebae9e3e31d75542dfc81827a8ecd3682043cb7e0cdedeaa89c6cedda6967d"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error.stdout.json",
+      "bytes": 16639,
+      "sha256": "173bf3107f8ac1c8871b8cec8dd072fc1fba82b0acd3af0e207f7d7f42320853"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/commands.json",
+      "bytes": 1419,
+      "sha256": "91d00b144a6804c06f6ca22acce11f393dd1581f2b489910f1ab79adc1a7a440"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/input-manifest.json",
+      "bytes": 4166,
+      "sha256": "f87d5964f4cdda3d01f1363e553047d477e8a78844ded27b00a8c621496b80c2"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/probe.mjs",
+      "bytes": 2512,
+      "sha256": "6b008a97f3017837a6608e0337bd99fff6cb13fec3d9f771baa4f09e127f7483"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error.stdout.json",
+      "bytes": 8075,
+      "sha256": "49b295a4dd3a28205e6f28a30920c3640c5521572a4d0d5dff4718e8b43bf994"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source.stdout.json",
+      "bytes": 4096,
+      "sha256": "18f09647ce9248059706c368e3247199aaa82144f0edf417d200e29048ec2578"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/package.json",
+      "bytes": 18,
+      "sha256": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/src/index.ts",
+      "bytes": 1453,
+      "sha256": "890d9530a0db50dd3d554449d42100dd337d72d97a17409247765341145c89d8"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/src/resources.ts",
+      "bytes": 183,
+      "sha256": "f629b3b2557670a984f0a781598c6906da7ec68da3ba1b9f609d82cb94d3afbc"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/src/testing.ts",
+      "bytes": 468,
+      "sha256": "82d6d8d054c4281d9c6cf2ca81360db7f625b4e928c1ab5458f6d40d4409e564"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/src/features/update-operation/adapters/resources.ts",
+      "bytes": 1535,
+      "sha256": "81632ed4ac803949ab277b5a03b94bc45f2815d2b89854a774ba8ea725e2d7d8"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/src/features/update-operation/application/cleanup-report.ts",
+      "bytes": 1879,
+      "sha256": "91dcdd83f26a7167c709ffd5c2ae78667e4ea077ddd3c72b7865c311c3d4efa0"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/src/features/update-operation/application/generation.ts",
+      "bytes": 10295,
+      "sha256": "a7abda0f86072bf799cf76d926dbae75b1c1d6f40b4704d1be7633d5e73f1b6b"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/src/features/update-operation/application/invocation.ts",
+      "bytes": 4603,
+      "sha256": "5447f41810d517e943a38d97dc839fe579be2b53927cbfede7e700892d94f1ac"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/src/features/update-operation/application/models.ts",
+      "bytes": 11023,
+      "sha256": "276dc1c81f9ef05e97f65c94b20577b52fc969b4d996cb44a7c9ffeb4fa5e0da"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/src/features/update-operation/application/operation-state.ts",
+      "bytes": 6008,
+      "sha256": "177ec6c107483a6534021300efd88f2db5e59331d2693a016de2ae4e31015a23"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/src/features/update-operation/application/update-operation.ts",
+      "bytes": 25522,
+      "sha256": "a5c19527f77bb93945387842699d921d4b233c0a2de11d1a60ae7316ae6fad32"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/src/features/update-operation/application/ports/adoption.ts",
+      "bytes": 390,
+      "sha256": "8dbf8804efa783bf9f7214ac13facafd76d889caded95a791e711696d9f2b6e5"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/src/features/update-operation/application/ports/authority.ts",
+      "bytes": 1013,
+      "sha256": "87935cfce9eb46a084bb0c01de6603938116ba1bff7ceefcd3a897962851923f"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/src/features/update-operation/application/ports/invocation.ts",
+      "bytes": 1675,
+      "sha256": "b5358861720a9d694fd59c9b53b8de7d33001c27f625d0a739f1af10d99ff627"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/src/features/update-operation/application/ports/lifetime.ts",
+      "bytes": 2477,
+      "sha256": "01b90f63e98ff3881e1c2a6885722e2f3c5acd4b410aeed523509ef5b4e974dd"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/src/features/update-operation/application/ports/preparation.ts",
+      "bytes": 1927,
+      "sha256": "ea97f86eed307bb30e51de4ac1ca6c81e5a24e02ad1767691cb53ce80e89a28a"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/src/features/update-operation/composition/create-update-runtime.ts",
+      "bytes": 6421,
+      "sha256": "4383a8f8add7c90c1d5bec21fae9fe5dc4a89a901ca80ff4b2ce7145c9a38275"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/src/features/update-operation/testing/authority-contract.ts",
+      "bytes": 3296,
+      "sha256": "ae2c15ff821f0dc312b89a3524052ee875b27cbf0be245a54ed4bce0f5734e8c"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/src/features/update-operation/testing/authority-evidence.ts",
+      "bytes": 3393,
+      "sha256": "a999d56e8d3ddefcaf431f6aeee6f15645a4c74e2991fbd22902133b0f96d41b"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/src/features/update-operation/testing/authority-laws.ts",
+      "bytes": 9824,
+      "sha256": "30b22f3fbc019a32fa56d1e0d8eb3edba9ba171c9074653b4fcd149900f8d9bb"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/tests/module/adoption-workload-host.ts",
+      "bytes": 6945,
+      "sha256": "84828c4a628e268b697f52f4bfe1bd732daa162f593216154355e95069924449"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/tests/module/host-contract.ts",
+      "bytes": 5087,
+      "sha256": "a2be9911f71d9e42eb93a8d4981dda541d865bed12a28ca942fc1440953daca6"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/tests/module/native-node-authority.ts",
+      "bytes": 8914,
+      "sha256": "0d4b0e9e824d54b03fe7d48998915d56b84b360e2d3e0a33b75e4f8a53154bdf"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/authority-error/tests/module/state-readiness-workload.ts",
+      "bytes": 15540,
+      "sha256": "0145b7f3e0627ecf8fecb776234cfd673578c4491e1fca1a62846acdd0089200"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/package.json",
+      "bytes": 18,
+      "sha256": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/src/index.ts",
+      "bytes": 1453,
+      "sha256": "890d9530a0db50dd3d554449d42100dd337d72d97a17409247765341145c89d8"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/src/resources.ts",
+      "bytes": 183,
+      "sha256": "f629b3b2557670a984f0a781598c6906da7ec68da3ba1b9f609d82cb94d3afbc"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/src/testing.ts",
+      "bytes": 468,
+      "sha256": "82d6d8d054c4281d9c6cf2ca81360db7f625b4e928c1ab5458f6d40d4409e564"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/src/features/update-operation/adapters/resources.ts",
+      "bytes": 1535,
+      "sha256": "81632ed4ac803949ab277b5a03b94bc45f2815d2b89854a774ba8ea725e2d7d8"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/src/features/update-operation/application/cleanup-report.ts",
+      "bytes": 1879,
+      "sha256": "91dcdd83f26a7167c709ffd5c2ae78667e4ea077ddd3c72b7865c311c3d4efa0"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/src/features/update-operation/application/generation.ts",
+      "bytes": 10295,
+      "sha256": "a7abda0f86072bf799cf76d926dbae75b1c1d6f40b4704d1be7633d5e73f1b6b"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/src/features/update-operation/application/invocation.ts",
+      "bytes": 4603,
+      "sha256": "5447f41810d517e943a38d97dc839fe579be2b53927cbfede7e700892d94f1ac"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/src/features/update-operation/application/models.ts",
+      "bytes": 11023,
+      "sha256": "276dc1c81f9ef05e97f65c94b20577b52fc969b4d996cb44a7c9ffeb4fa5e0da"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/src/features/update-operation/application/operation-state.ts",
+      "bytes": 6008,
+      "sha256": "177ec6c107483a6534021300efd88f2db5e59331d2693a016de2ae4e31015a23"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/src/features/update-operation/application/update-operation.ts",
+      "bytes": 25522,
+      "sha256": "a5c19527f77bb93945387842699d921d4b233c0a2de11d1a60ae7316ae6fad32"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/src/features/update-operation/application/ports/adoption.ts",
+      "bytes": 390,
+      "sha256": "8dbf8804efa783bf9f7214ac13facafd76d889caded95a791e711696d9f2b6e5"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/src/features/update-operation/application/ports/authority.ts",
+      "bytes": 1013,
+      "sha256": "87935cfce9eb46a084bb0c01de6603938116ba1bff7ceefcd3a897962851923f"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/src/features/update-operation/application/ports/invocation.ts",
+      "bytes": 1675,
+      "sha256": "b5358861720a9d694fd59c9b53b8de7d33001c27f625d0a739f1af10d99ff627"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/src/features/update-operation/application/ports/lifetime.ts",
+      "bytes": 2477,
+      "sha256": "01b90f63e98ff3881e1c2a6885722e2f3c5acd4b410aeed523509ef5b4e974dd"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/src/features/update-operation/application/ports/preparation.ts",
+      "bytes": 1927,
+      "sha256": "ea97f86eed307bb30e51de4ac1ca6c81e5a24e02ad1767691cb53ce80e89a28a"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/src/features/update-operation/composition/create-update-runtime.ts",
+      "bytes": 6421,
+      "sha256": "4383a8f8add7c90c1d5bec21fae9fe5dc4a89a901ca80ff4b2ce7145c9a38275"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/src/features/update-operation/testing/authority-contract.ts",
+      "bytes": 3296,
+      "sha256": "ae2c15ff821f0dc312b89a3524052ee875b27cbf0be245a54ed4bce0f5734e8c"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/src/features/update-operation/testing/authority-evidence.ts",
+      "bytes": 3393,
+      "sha256": "a999d56e8d3ddefcaf431f6aeee6f15645a4c74e2991fbd22902133b0f96d41b"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/src/features/update-operation/testing/authority-laws.ts",
+      "bytes": 9824,
+      "sha256": "30b22f3fbc019a32fa56d1e0d8eb3edba9ba171c9074653b4fcd149900f8d9bb"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/tests/module/adoption-workload-host.ts",
+      "bytes": 6945,
+      "sha256": "84828c4a628e268b697f52f4bfe1bd732daa162f593216154355e95069924449"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/tests/module/host-contract.ts",
+      "bytes": 5087,
+      "sha256": "a2be9911f71d9e42eb93a8d4981dda541d865bed12a28ca942fc1440953daca6"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/tests/module/native-node-authority.ts",
+      "bytes": 8748,
+      "sha256": "966e52828a9d1ca0234f7c8588e0f0a66f41f3932b3ea860f50ed90dfe523211"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/removal-error/tests/module/state-readiness-workload.ts",
+      "bytes": 15540,
+      "sha256": "0145b7f3e0627ecf8fecb776234cfd673578c4491e1fca1a62846acdd0089200"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/package.json",
+      "bytes": 18,
+      "sha256": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/src/index.ts",
+      "bytes": 1453,
+      "sha256": "890d9530a0db50dd3d554449d42100dd337d72d97a17409247765341145c89d8"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/src/resources.ts",
+      "bytes": 183,
+      "sha256": "f629b3b2557670a984f0a781598c6906da7ec68da3ba1b9f609d82cb94d3afbc"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/src/testing.ts",
+      "bytes": 468,
+      "sha256": "82d6d8d054c4281d9c6cf2ca81360db7f625b4e928c1ab5458f6d40d4409e564"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/src/features/update-operation/adapters/resources.ts",
+      "bytes": 1535,
+      "sha256": "81632ed4ac803949ab277b5a03b94bc45f2815d2b89854a774ba8ea725e2d7d8"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/src/features/update-operation/application/cleanup-report.ts",
+      "bytes": 1879,
+      "sha256": "91dcdd83f26a7167c709ffd5c2ae78667e4ea077ddd3c72b7865c311c3d4efa0"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/src/features/update-operation/application/generation.ts",
+      "bytes": 10295,
+      "sha256": "a7abda0f86072bf799cf76d926dbae75b1c1d6f40b4704d1be7633d5e73f1b6b"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/src/features/update-operation/application/invocation.ts",
+      "bytes": 4603,
+      "sha256": "5447f41810d517e943a38d97dc839fe579be2b53927cbfede7e700892d94f1ac"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/src/features/update-operation/application/models.ts",
+      "bytes": 11023,
+      "sha256": "276dc1c81f9ef05e97f65c94b20577b52fc969b4d996cb44a7c9ffeb4fa5e0da"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/src/features/update-operation/application/operation-state.ts",
+      "bytes": 6008,
+      "sha256": "177ec6c107483a6534021300efd88f2db5e59331d2693a016de2ae4e31015a23"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/src/features/update-operation/application/update-operation.ts",
+      "bytes": 25522,
+      "sha256": "a5c19527f77bb93945387842699d921d4b233c0a2de11d1a60ae7316ae6fad32"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/src/features/update-operation/application/ports/adoption.ts",
+      "bytes": 390,
+      "sha256": "8dbf8804efa783bf9f7214ac13facafd76d889caded95a791e711696d9f2b6e5"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/src/features/update-operation/application/ports/authority.ts",
+      "bytes": 1013,
+      "sha256": "87935cfce9eb46a084bb0c01de6603938116ba1bff7ceefcd3a897962851923f"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/src/features/update-operation/application/ports/invocation.ts",
+      "bytes": 1675,
+      "sha256": "b5358861720a9d694fd59c9b53b8de7d33001c27f625d0a739f1af10d99ff627"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/src/features/update-operation/application/ports/lifetime.ts",
+      "bytes": 2477,
+      "sha256": "01b90f63e98ff3881e1c2a6885722e2f3c5acd4b410aeed523509ef5b4e974dd"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/src/features/update-operation/application/ports/preparation.ts",
+      "bytes": 1927,
+      "sha256": "ea97f86eed307bb30e51de4ac1ca6c81e5a24e02ad1767691cb53ce80e89a28a"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/src/features/update-operation/composition/create-update-runtime.ts",
+      "bytes": 6421,
+      "sha256": "4383a8f8add7c90c1d5bec21fae9fe5dc4a89a901ca80ff4b2ce7145c9a38275"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/src/features/update-operation/testing/authority-contract.ts",
+      "bytes": 3296,
+      "sha256": "ae2c15ff821f0dc312b89a3524052ee875b27cbf0be245a54ed4bce0f5734e8c"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/src/features/update-operation/testing/authority-evidence.ts",
+      "bytes": 3393,
+      "sha256": "a999d56e8d3ddefcaf431f6aeee6f15645a4c74e2991fbd22902133b0f96d41b"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/src/features/update-operation/testing/authority-laws.ts",
+      "bytes": 9824,
+      "sha256": "30b22f3fbc019a32fa56d1e0d8eb3edba9ba171c9074653b4fcd149900f8d9bb"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/tests/module/adoption-workload-host.ts",
+      "bytes": 6945,
+      "sha256": "84828c4a628e268b697f52f4bfe1bd732daa162f593216154355e95069924449"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/tests/module/host-contract.ts",
+      "bytes": 5087,
+      "sha256": "a2be9911f71d9e42eb93a8d4981dda541d865bed12a28ca942fc1440953daca6"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/tests/module/native-node-authority.ts",
+      "bytes": 8748,
+      "sha256": "966e52828a9d1ca0234f7c8588e0f0a66f41f3932b3ea860f50ed90dfe523211"
+    },
+    {
+      "path": "lmu-scale-state-r1-fixes/source/tests/module/state-readiness-workload.ts",
+      "bytes": 15478,
+      "sha256": "d87ed0206cccffd8c4a582528f9af573927f37420950c6115be48d35eaf6b16d"
+    },
+    {
+      "path": "lmu-scale-state-r2-fixes/A.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-state-r2-fixes/A.stdout.json",
+      "bytes": 20115,
+      "sha256": "235aa0a2f3356f34cc64f9417f5c220c2f043d27065a4586f9f9fea2afec1902"
+    },
+    {
+      "path": "lmu-scale-state-r2-fixes/B.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-state-r2-fixes/B.stdout.json",
+      "bytes": 35165,
+      "sha256": "0e69fcdce319bb60f8cd3a9f5ce24b617222da83f1d69f74c53bfdb59b061963"
+    },
+    {
+      "path": "lmu-scale-state-r2-fixes/README.md",
+      "bytes": 1989,
+      "sha256": "c1c0b64b01e2b72f9db72773e61ecabc9f2f91df441549b35ce9c6fa8ddb2343"
+    },
+    {
+      "path": "lmu-scale-state-r2-fixes/commands.json",
+      "bytes": 1375,
+      "sha256": "bb4582d2a303bfeeb7cd7805dc6a503a830762b2ee7f519fd0a87ac763240e93"
+    },
+    {
+      "path": "lmu-scale-state-r2-fixes/input-manifest.json",
+      "bytes": 526,
+      "sha256": "b888995abe9e043d6c681508ea0faaeafdc224ea1cb1042dc68e8c371ffb61b7"
+    },
+    {
+      "path": "lmu-scale-state-r2-fixes/none.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-state-r2-fixes/none.stdout.json",
+      "bytes": 4244,
+      "sha256": "012e0f7d9f1a9641aa58d678f9b1a88c83616026fdf6a349b0d41c2628b744cd"
+    },
+    {
+      "path": "lmu-scale-state-r2-fixes/post-run-manifest.json",
+      "bytes": 443,
+      "sha256": "f3089c548ef6fb5e98fb455cae3eb0922f068c0631628e442bed447c40d3c0c7"
+    },
+    {
+      "path": "lmu-scale-state-r2-fixes/probe.mjs",
+      "bytes": 3384,
+      "sha256": "c77dda9ad9bf1b9e95d0ced1d90493f836acd0586b969c5878a3fa02a0159e1c"
+    },
+    {
+      "path": "lmu-scale-state-r2-fixes/inputs/tests/module/adoption-workload-host.ts",
+      "bytes": 8327,
+      "sha256": "14ae3793c8581f2356112d41448560118e2906f4d1a826ba5984c5509e40ec4a"
+    },
+    {
+      "path": "lmu-scale-state-r2-fixes/inputs/tests/module/host-contract.ts",
+      "bytes": 5087,
+      "sha256": "a2be9911f71d9e42eb93a8d4981dda541d865bed12a28ca942fc1440953daca6"
+    },
+    {
+      "path": "lmu-scale-state-r2-fixes/inputs/tests/module/native-node-authority.ts",
+      "bytes": 8748,
+      "sha256": "966e52828a9d1ca0234f7c8588e0f0a66f41f3932b3ea860f50ed90dfe523211"
+    },
+    {
+      "path": "lmu-scale-state-r2-fixes/inputs/tests/module/state-readiness-workload.ts",
+      "bytes": 17105,
+      "sha256": "1a356e1cad5500b4a5620e219b3e67edc70caafc3bbbdcdaf087f2be401bd9ff"
+    },
+    {
+      "path": "lmu-scale-package-r1-fixes/README.md",
+      "bytes": 901,
+      "sha256": "aebc33c9a39135a7ab29c4d12ccc8c57d5d6ff550b564894590328e30034866f"
+    },
+    {
+      "path": "lmu-scale-package-r1-fixes/command.json",
+      "bytes": 1229,
+      "sha256": "32d954ca05d02cbe98fbeda4ba5cfb211062dd502a202aba81abd946a150996b"
+    },
+    {
+      "path": "lmu-scale-package-r1-fixes/input.json",
+      "bytes": 259,
+      "sha256": "a25dfc6480ac1882d24262cb0ba0f98870bb07b182da8c7365eebb3848d584df"
+    },
+    {
+      "path": "lmu-scale-package-r1-fixes/reference.package.json",
+      "bytes": 752,
+      "sha256": "350857b5e0dd16e6e205c6068538d89393499812e26abd4f98ea188b119e1cb3"
+    },
+    {
+      "path": "lmu-scale-package-r1-fixes/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lmu-scale-package-r1-fixes/stdout.json",
+      "bytes": 20401,
+      "sha256": "f4b9ed324203e87c9306d15280fcad0dc3e109c8619d61a29289c5133e97f23f"
+    },
+    {
+      "path": "lmu-scale-ci-755421/job-150334000421.log",
+      "bytes": 147345,
+      "sha256": "0757ebb751c3d0c660f31fafa8202fefa07163a8f61c8f3559a2571566c0a773"
+    },
+    {
+      "path": "lmu-scale-ci-755421/job-150334000551.log",
+      "bytes": 146913,
+      "sha256": "6c822fa306cf82de06e9b024068971400af2940a2536b143fa9ea838ad542b0e"
+    },
+    {
+      "path": "lmu-scale-ci-755421/manifest.json",
+      "bytes": 818,
+      "sha256": "c0c95cc519164a7382632fb85e94c0a60275481c061323994ac5f8d2ab46f5b4"
+    },
+    {
+      "path": "lmu-scale-final-source-validation/a3-native-150339623589.log",
+      "bytes": 127485,
+      "sha256": "70cf46bf983c8e5c6a6afbc7a7ebe2dc18347e41bcadeb631d3dda0446c88cb5"
+    },
+    {
+      "path": "lmu-scale-final-source-validation/a3-native-150339623695.log",
+      "bytes": 127071,
+      "sha256": "797f44cf7e82973b50099794a241c26753377693a2524b9a3677a23eb3535442"
+    },
+    {
+      "path": "lmu-scale-final-source-validation/docs-source-command.json",
+      "bytes": 345,
+      "sha256": "e8e1aa5bad6445bbb708cd76f557baca61c2a4285c067a360a5763f9766ecf45"
+    },
+    {
+      "path": "lmu-scale-final-source-validation/docs-source.stderr.log",
+      "bytes": 621,
+      "sha256": "82714ab0d17a07115f87b8bb56dec0bb20cdce1f1f57bb063c4fe5d1b899de04"
+    },
+    {
+      "path": "lmu-scale-final-source-validation/docs-source.stdout.log",
+      "bytes": 2299,
+      "sha256": "cd47c6f713768b690134204e9da5e7f2b651b2e4fac607c75a9e5ad465e7b57b"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-semantics-inputs/manifest.json",
+      "bytes": 2702,
+      "sha256": "452517e355e2eb5a4b9e329f53af0d282db28dfda3f8109a7dc857047d7515fd"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-semantics-inputs/package.json",
+      "bytes": 4436,
+      "sha256": "c94999c7e26829d2cebb87d3b5fb55221a04787b46a31a5e0a9ef74f9ce24388"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-semantics-inputs/docs/architecture/agent-module-reference.md",
+      "bytes": 17590,
+      "sha256": "dbaf7042d5d41aaf0c9047953f516beaf91715beebf658efd790031fbf774617"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-semantics-inputs/docs/architecture/cooperative-operation-usage.md",
+      "bytes": 46793,
+      "sha256": "9a8b29427ffee9e9cd270eeea1f631162cc12149901a99bd93aa10342359f17a"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-semantics-inputs/docs/tutorials/first-live-update.md",
+      "bytes": 14860,
+      "sha256": "c186269ad144c81ccabb532dfedfa9f6025f78fb2cce9be349cce9c5aa1ed527"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-semantics-inputs/tests/module/adoption-workload-host.ts",
+      "bytes": 6945,
+      "sha256": "84828c4a628e268b697f52f4bfe1bd732daa162f593216154355e95069924449"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-semantics-inputs/tests/module/adoption-workload.ts",
+      "bytes": 16525,
+      "sha256": "9f49e59376fb421e1fc581a9c70e03ac4ef13234a7a89ceb605fa3deb576d199"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-semantics-inputs/tests/module/consumer-contract.ts",
+      "bytes": 12448,
+      "sha256": "983c0cdf3028ed1bc18521c894d36ce229d09da3af40aefc2e4b8f0de537cd71"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-semantics-inputs/tests/module/domain-scale-workload.test.ts",
+      "bytes": 2269,
+      "sha256": "b858fbf21a291a2e3df03b599ef2a40e97fc968902814bbbeda9e4eb61640a7c"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-semantics-inputs/tests/module/domain-scale-workload.ts",
+      "bytes": 26835,
+      "sha256": "351124577ed9b7be60f99725a4963470eca330a0458ec3ed2b8597f2e0472e7c"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-semantics-inputs/tests/module/host-cases.ts",
+      "bytes": 30524,
+      "sha256": "4d53c7706f5ffcaafc54cf0bb658be0a8ce9dccc023c0c9962450b26995a4a0c"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-semantics-inputs/tests/module/host-contract.ts",
+      "bytes": 5087,
+      "sha256": "a2be9911f71d9e42eb93a8d4981dda541d865bed12a28ca942fc1440953daca6"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-semantics-inputs/tests/module/native-node-authority.ts",
+      "bytes": 8748,
+      "sha256": "966e52828a9d1ca0234f7c8588e0f0a66f41f3932b3ea860f50ed90dfe523211"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-semantics-inputs/tests/module/packed-consumer.test.ts",
+      "bytes": 24187,
+      "sha256": "d2cce6d9a92251c26732344e4e064efb3a94391bf25e8eeac088465c98f89529"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-semantics-inputs/tests/module/publication-contract.ts",
+      "bytes": 720,
+      "sha256": "ad7cb7ab003b5d2a810eb89dc2afe1d5a706b1901cdf995421a18f89c43878f6"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-semantics-inputs/tests/module/state-readiness-workload.ts",
+      "bytes": 15195,
+      "sha256": "a27867bfc36900b478440c543dd320f160cb93360310b272df16fa39887a9394"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-author-inputs/docs__reference__lmu-scale-and-continuity-plan.md.txt",
+      "bytes": 85056,
+      "sha256": "b232df574dc808c3bc41a4f92487e5723dc58404f1d170afdb0650e998ec7430"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-author-inputs/manifest.json",
+      "bytes": 4693,
+      "sha256": "ca223e4d37fcd148cc56b8a689a96461cffc380a3135917e1304eb9934652026"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-author-inputs/src__features__update-operation__application__models.ts.txt",
+      "bytes": 11023,
+      "sha256": "276dc1c81f9ef05e97f65c94b20577b52fc969b4d996cb44a7c9ffeb4fa5e0da"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-author-inputs/src__features__update-operation__application__operation-state.ts.txt",
+      "bytes": 6008,
+      "sha256": "177ec6c107483a6534021300efd88f2db5e59331d2693a016de2ae4e31015a23"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-author-inputs/src__features__update-operation__application__update-operation.ts.txt",
+      "bytes": 25522,
+      "sha256": "a5c19527f77bb93945387842699d921d4b233c0a2de11d1a60ae7316ae6fad32"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-author-inputs/tests__features__update-operation__budget.test.ts.txt",
+      "bytes": 7887,
+      "sha256": "545a648346c2f759bceeb2ca44ae71014bcc632dcdc4a0ad8ce13fe004d0ffbf"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-author-inputs/tests__features__update-operation__first-publication.test.ts.txt",
+      "bytes": 11060,
+      "sha256": "6988f5bdb65bf3fb675ae509a27fa1a0cd70295afc6dcb7a36006bfa03eb6f46"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-author-inputs/tests__features__update-operation__operation.test.ts.txt",
+      "bytes": 18336,
+      "sha256": "1cbb7f6bcc2615dd84ee3241e70209b4e4cdb6cfdb29319208e44ba27bfc8c0b"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-author-inputs/tests__features__update-operation__ownership.test.ts.txt",
+      "bytes": 7772,
+      "sha256": "0859ff0f4649faebd21a401df77784bd8a9ff0dec70f1976ba0d24cfcba25df9"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-author-inputs/tests__features__update-operation__recovery-fixture.ts.txt",
+      "bytes": 5730,
+      "sha256": "b6ef6805d567b3e356d7c8de70097f97d1c8b30301888431a44e6c636c041ca8"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-author-inputs/tests__features__update-operation__recovery.test.ts.txt",
+      "bytes": 4243,
+      "sha256": "5f3ddcbc79472b3f78994d0afedd36e37be22f9ee4fcba87adc747b72adc07b9"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-author-inputs/tests__features__update-operation__shutdown.test.ts.txt",
+      "bytes": 4613,
+      "sha256": "958e9cb7ac654a826c5407b60c9f2a78007a36aa101e0b4a88e49b48483193ff"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-author-inputs/tests__module__adoption-workload-host.ts.txt",
+      "bytes": 6945,
+      "sha256": "84828c4a628e268b697f52f4bfe1bd732daa162f593216154355e95069924449"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-author-inputs/tests__module__history-workload.test.ts.txt",
+      "bytes": 567,
+      "sha256": "104b16446063a818addaab83068bf8574945f6e17fb9ad088945c2cc6b56c55f"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-author-inputs/tests__module__history-workload.ts.txt",
+      "bytes": 10382,
+      "sha256": "38008a8344b931ede71fe5942490ae78556d3d7a1ed7b0b839a46f6d4b7536df"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-author-inputs/tests__module__host-contract.ts.txt",
+      "bytes": 5087,
+      "sha256": "a2be9911f71d9e42eb93a8d4981dda541d865bed12a28ca942fc1440953daca6"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-author-inputs/tests__module__native-node-authority.ts.txt",
+      "bytes": 8748,
+      "sha256": "966e52828a9d1ca0234f7c8588e0f0a66f41f3932b3ea860f50ed90dfe523211"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-author-inputs/tests__module__owned-runtime-authority-discriminator.test.ts.txt",
+      "bytes": 7313,
+      "sha256": "d82f62cdba3545e9ca733dc3e231cdb0801f3e1b04e7c9717056256823b0f410"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-author-inputs/tests__module__state-readiness-workload.ts.txt",
+      "bytes": 15195,
+      "sha256": "a27867bfc36900b478440c543dd320f160cb93360310b272df16fa39887a9394"
+    },
+    {
+      "path": "lmu-scale-code-review-r1-dx-inputs.json",
+      "bytes": 1180,
+      "sha256": "8b061f7ecd50cd94d5f7788c4c848ed79cebf19bd023d7cc23a61a196367264b"
+    }
+  ],
+  "excludedSymlinks": [
+    {
+      "path": "lmu-scale-core-r1-fixes/control-after/node_modules",
+      "target": "/tmp/lmu-scale-20261211/node_modules"
+    },
+    {
+      "path": "lmu-scale-core-r1-fixes/control-before/node_modules",
+      "target": "/tmp/lmu-scale-20261211/node_modules"
+    }
+  ]
+}

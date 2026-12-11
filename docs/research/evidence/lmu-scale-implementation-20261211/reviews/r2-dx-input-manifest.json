@@ -1,0 +1,44 @@
+[
+  {
+    "path": "tests/module/adoption-workload-host.ts",
+    "sha256": "50aec929cb60c18fc467fa00c05cd46b42b87def2cafa6a75a7984afcf56346a",
+    "bytes": 8337,
+    "lines": 163
+  },
+  {
+    "path": "tests/module/adoption-workload.ts",
+    "sha256": "441dd976d634d5e16d4f6b6c9258dde5df268d7f5ffe02740b99e7170c5d7084",
+    "bytes": 18104,
+    "lines": 273
+  },
+  {
+    "path": "tests/module/adoption-workload.test.ts",
+    "sha256": "5f33c72bf3c33cac3edf1d4b8a0484aacd2d3678971f77f3960e274fcba73dd9",
+    "bytes": 4744,
+    "lines": 87
+  },
+  {
+    "path": "tests/module/domain-scale-workload.ts",
+    "sha256": "df46151380c6b96e8bfe01133821d40519315aff937ca3ab5787c36ddcf71eab",
+    "bytes": 27984,
+    "lines": 415
+  },
+  {
+    "path": "tests/module/domain-scale-workload.test.ts",
+    "sha256": "b858fbf21a291a2e3df03b599ef2a40e97fc968902814bbbeda9e4eb61640a7c",
+    "bytes": 2269,
+    "lines": 40
+  },
+  {
+    "path": "tests/module/state-readiness-workload.ts",
+    "sha256": "1a356e1cad5500b4a5620e219b3e67edc70caafc3bbbdcdaf087f2be401bd9ff",
+    "bytes": 17105,
+    "lines": 281
+  },
+  {
+    "path": "tests/module/native-node-authority.ts",
+    "sha256": "966e52828a9d1ca0234f7c8588e0f0a66f41f3932b3ea860f50ed90dfe523211",
+    "bytes": 8748,
+    "lines": 147
+  }
+]

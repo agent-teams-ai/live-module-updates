@@ -1,0 +1,59 @@
+{
+  "note": "Prior reviewer and validation records consulted for attribution; not new R3 executions.",
+  "files": [
+    {
+      "originalPath": "/tmp/lmu-scale-code-review-r2-semantics.md",
+      "snapshotPath": "supplemental/tmp/lmu-scale-code-review-r2-semantics.md",
+      "bytes": 16808,
+      "sha256": "49674415aaa72f61d048e9ab8621ec26df98f9dc0fe0b52d173de08be4d142f4"
+    },
+    {
+      "originalPath": "/tmp/lmu-scale-code-review-r2-dx.md",
+      "snapshotPath": "supplemental/tmp/lmu-scale-code-review-r2-dx.md",
+      "bytes": 12021,
+      "sha256": "a4549e7ac320c257e6f9acb1141de595498cbe1b68b595b93b690224da0321e1"
+    },
+    {
+      "originalPath": "/tmp/lmu-scale-code-review-r2-author.md",
+      "snapshotPath": "supplemental/tmp/lmu-scale-code-review-r2-author.md",
+      "bytes": 10345,
+      "sha256": "71b8491454bb6e55c8124364890741b08308c8976a59d57a2f1680191e5d1ece"
+    },
+    {
+      "originalPath": "/tmp/lmu-scale-domain-r1-fixes/README.md",
+      "snapshotPath": "supplemental/lmu-scale-domain-r1-fixes/README.md",
+      "bytes": 6015,
+      "sha256": "7b919ee317d7b32d6f38fb94784bb35257724e31d7e2acf58b25ea19c9e5b4a5"
+    },
+    {
+      "originalPath": "/tmp/lmu-scale-domain-r1-fixes/evidence.json",
+      "snapshotPath": "supplemental/lmu-scale-domain-r1-fixes/evidence.json",
+      "bytes": 22603,
+      "sha256": "812c65d465ba711f403e4613665402deb9959291807ab7e2a161a4c00938c8ab"
+    },
+    {
+      "originalPath": "/tmp/lmu-scale-state-r2-fixes/README.md",
+      "snapshotPath": "supplemental/lmu-scale-state-r2-fixes/README.md",
+      "bytes": 1989,
+      "sha256": "c1c0b64b01e2b72f9db72773e61ecabc9f2f91df441549b35ce9c6fa8ddb2343"
+    },
+    {
+      "originalPath": "/tmp/lmu-scale-state-r2-fixes/input-manifest.json",
+      "snapshotPath": "supplemental/lmu-scale-state-r2-fixes/input-manifest.json",
+      "bytes": 526,
+      "sha256": "b888995abe9e043d6c681508ea0faaeafdc224ea1cb1042dc68e8c371ffb61b7"
+    },
+    {
+      "originalPath": "/tmp/lmu-scale-state-r2-fixes/commands.json",
+      "snapshotPath": "supplemental/lmu-scale-state-r2-fixes/commands.json",
+      "bytes": 1375,
+      "sha256": "bb4582d2a303bfeeb7cd7805dc6a503a830762b2ee7f519fd0a87ac763240e93"
+    },
+    {
+      "originalPath": "/tmp/lmu-scale-dx-r1-fixes/README.md",
+      "snapshotPath": "supplemental/lmu-scale-dx-r1-fixes/README.md",
+      "bytes": 3521,
+      "sha256": "8dd5ababbde8d4a57b98755da6a8a02f0f091df41eeef19acf46f6c2abf417fb"
+    }
+  ]
+}
