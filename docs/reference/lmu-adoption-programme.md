@@ -178,6 +178,16 @@ resource paths при failed cleanup. Повторное source/content review: 
 source scope и все четыре compiler profiles прошли. Полный local `pnpm check`
 не объявляется PASS; полный native gate выполняется штатным CI.
 
+В первой полной CI-кампании
+[`48859996021`](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48859996021)
+оба Node runtime прошли 139/139 тестов без пропусков, но завершающий
+`foundation:check` отклонил лишний импорт `node:perf_hooks` в `module-tests`.
+[Последующее исправление и проверки](../research/evidence/lmu-adoption-implementation-20261211/boundary-followup.json)
+убирают только этот импорт: используется тот же глобальный Node `performance`,
+без изменения allowlist, timing intervals, compiler profiles или production.
+Foundation/full-coverage, dev-only, registry, strict и installed checks после
+этого прошли локально; исходный failed CI не переименован в успешный.
+
 W5 сохраняет исходные samples и phase/resource observations **до** assertion
 успеха в `.qualification/evidence/adoption-workload.json` и
 `retained-consumer/adoption-workload.json`; штатный native workflow сохраняет

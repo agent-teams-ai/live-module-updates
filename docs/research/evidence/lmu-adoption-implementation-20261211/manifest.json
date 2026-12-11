@@ -3,6 +3,41 @@
   "purpose": "Original agent/read/review/local authoring receipts; CI delivery is linked by PR63 exact-head/main records.",
   "files": [
     {
+      "path": "boundary-followup/boundary-clock-identity.log",
+      "sha256": "d4603f36c65d7e93a4ae746880db1b488b5ba0546ffe29e577c9d474e32850c3",
+      "bytes": 42
+    },
+    {
+      "path": "boundary-followup/boundary-dev-only.log",
+      "sha256": "f12fedb331080ec91e6fe445275279b8655f068dee8229f156163df463f3305a",
+      "bytes": 165
+    },
+    {
+      "path": "boundary-followup/boundary-foundation.log",
+      "sha256": "f1ed074da7fa14980fc515621954e55748dd806ce8c295980c9027df0285fe0b",
+      "bytes": 258
+    },
+    {
+      "path": "boundary-followup/boundary-installed.log",
+      "sha256": "c52ee77880b2b69899525f6347ebd93a473b1e9f253979ff553ea39a77e73770",
+      "bytes": 351
+    },
+    {
+      "path": "boundary-followup/boundary-registry.log",
+      "sha256": "d820206f4a34f6ed9dfbb9323ceb3502898c989b6593cb31c043af8e16236986",
+      "bytes": 508
+    },
+    {
+      "path": "boundary-followup/boundary-strict.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "boundary-followup.json",
+      "sha256": "aa609329612732da10b6fe77953bfc9845ecc75a49ae71970baa0c586ef24349",
+      "bytes": 1951
+    },
+    {
       "path": "fresh-reader-one/environment.json",
       "sha256": "e135ebd14ab00e0caf8a8d231f213b26cd08ba956176167ed02d119f78bbe03b",
       "bytes": 1249

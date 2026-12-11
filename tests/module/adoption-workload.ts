@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { closeSync, fstatSync, mkdtempSync, openSync, rmSync, writeFileSync } from "node:fs";
 import { cpus, release, tmpdir, totalmem } from "node:os";
 import { join } from "node:path";
-import { performance } from "node:perf_hooks";
 import { createUpdateRuntime, type CleanupReport, type InvocationOutcome, type UpdateHandle, type UpdateLimits } from "../../src/index.ts";
 import { candidate, createBarriers, type Command, type DocumentState, type Entry, type Reply } from "./host-contract.ts";
 import { createNodeAuthority } from "./native-node-authority.ts";

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "precedingHead": "7302ce28d973fc27e1de7a15556a40d8c8d3c765",
+  "originalNativeRun": 48859996021,
+  "node24Job": 150248262015,
+  "node26Job": 150248262428,
+  "originalFailure": "architecture.source-dependencies rejected an unnecessary node:perf_hooks import in the module-tests boundary.",
+  "fix": "Remove only that import; existing performance.now calls use the global Node performance API. No boundary allowlist, compiler profile, timing interval or production source changed.",
+  "localRuntime": "26.12.1",
+  "localTypeScript": "7.0.2",
+  "checks": [
+    {
+      "name": "boundary-clock-identity",
+      "outcome": "passed",
+      "log": "boundary-followup/boundary-clock-identity.log"
+    },
+    {
+      "name": "boundary-strict",
+      "outcome": "passed",
+      "log": "boundary-followup/boundary-strict.log"
+    },
+    {
+      "name": "boundary-foundation",
+      "outcome": "passed",
+      "log": "boundary-followup/boundary-foundation.log"
+    },
+    {
+      "name": "boundary-dev-only",
+      "outcome": "passed",
+      "log": "boundary-followup/boundary-dev-only.log"
+    },
+    {
+      "name": "boundary-registry",
+      "outcome": "passed",
+      "log": "boundary-followup/boundary-registry.log"
+    },
+    {
+      "name": "boundary-installed",
+      "outcome": "passed",
+      "log": "boundary-followup/boundary-installed.log"
+    }
+  ],
+  "independentReview": {
+    "reviewer": "/root/audit_authoring",
+    "P1": 0,
+    "P2": 0,
+    "scope": "Single import removal against Foundation source dependency policy, global Node declaration and existing native workload type profile.",
+    "reviewerExecutedTests": false
+  },
+  "limits": [
+    "Prior failed CI remains failed; test totals alone did not satisfy the full native gate.",
+    "Final-head and main native checks are separate delivery receipts in PR63.",
+    "Tutorial consumer/authority/testing files and reproduced guide source pin are unchanged."
+  ]
+}

@@ -1,0 +1,4 @@
+$ agent-teams-foundation assert-dev-only
+Foundation dependency policy: DEV_ONLY
+Consumer: /workspace/scratch/34de708cc2a3/lmu-implementation
+Declared version: 4.0.3
