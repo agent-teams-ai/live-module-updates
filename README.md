@@ -11,20 +11,38 @@ composition systems, resource scopes and executors retain their responsibilities
 
 ## Current status
 
-For the next implementation step, use the existing
-[execution handoff and completion table](docs/plans/competitive-extension-implementation-plan.md#implementation-continuation-and-completion-ledger)
-through the [task-oriented documentation map](docs/README.md). It distinguishes
-delivered source, open candidates, qualified profiles and remaining owner joins.
-The exact-source checkpoints below retain their original evidence limits.
+The active assignment is **LMU only**, under the existing cooperative and
+dual-Node private profiles. Use the
+[current LMU completion map](docs/plans/competitive-extension-implementation-plan.md#lmu-only-continuation--2026-12-11)
+for remaining work and [bootstrap status](BOOTSTRAP.md) for repository admission.
+`Live-update-first` applies across the architecture; it does not move composition,
+plugin, execution or product responsibilities into LMU. Runtime and Custody
+Keeper development are paused until the owner explicitly says **“ГО”**.
 
-The [Node26 private-consumer continuation](docs/decisions/0007-dual-node-private-qualification.md)
-selects exact Node 24.22.3 and 26.12.1 qualification for the existing operation.
-Its candidate runs the complete native campaign on each selected runtime and
-uses the current packed library in the PostgreSQL/desktop consumer. Historical
-Node24 archives remain unchanged. The
-[owning continuation](docs/plans/competitive-extension-implementation-plan.md#node26-private-consumer-continuation-2026-12-10)
-keeps new runtime proof, resulting-main artifact retention and downstream
-adoption explicit; the older results below do not qualify Node26.
+The verified main checkpoint
+[`e525b133`](https://github.com/agent-teams-ai/live-module-updates/commit/e525b13352b2f17c3e04750797ec4fe899eacd5b)
+passed the complete [native campaign](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48583365598)
+on Node **24.22.3 and 26.12.1**: **138/138 per runtime**, with no failures,
+cancellations, skips or TODOs. The [packed consumer](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48583365474)
+passed **49/49**. The native campaign’s PostgreSQL report contains eight authority laws
+and **64 rows: 53 positive and 11 expected rejecting controls**. These nested
+reports are not added together as separate test totals.
+
+Private delivery uses the original qualified
+[retained archive and support contract](tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/README.md):
+pin the full merged retention commit and recorded integrity in the consumer's
+ordinary lock. [ADR-0001](docs/decisions/0001-cooperative-update-profile.md) and
+[ADR-0007](docs/decisions/0007-dual-node-private-qualification.md) define the
+selected profile. Public npm publication is not required by this private
+delivery decision. Consumer-specific authority, native behavior and product
+admission still need that consumer's own evidence.
+
+The independent [A.1 human author trial](https://github.com/agent-teams-ai/live-module-updates/issues/46)
+remains open. Machine timings and agent reproductions do not satisfy it.
+The current completion map distinguishes that gate from repository onboarding
+and the paused or separately owned product profiles.
+
+### Retained earlier qualification checkpoints
 
 **Qualified private implementation delivered through [PR #9](https://github.com/agent-teams-ai/live-module-updates/pull/9).
 No npm release or product adoption is claimed.** The selected

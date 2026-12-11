@@ -1,6 +1,103 @@
 # Repository bootstrap status
 
-## Current tooling migration, 2026-11-27
+## Current LMU repository continuation, 2026-12-11
+
+The [active LMU-only completion map](docs/plans/competitive-extension-implementation-plan.md#lmu-only-continuation--2026-12-11)
+governs this continuation. The older sections retain their original dates,
+toolchain identities and admission observations; they are not the current
+instructions for selecting a Docs profile or remote protections.
+
+The continuation starts from LMU main `e525b13352b2f17c3e04750797ec4fe899eacd5b`.
+Its [native](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48583365598),
+[packed](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48583365474)
+and [source-admission](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48583366065)
+checks passed. The source inspector's `configured_not_qualified` result describes
+its inert configuration check; it is not a failed native campaign or production
+admission.
+
+### Portable documentation and native validation
+
+[LMU PR #60](https://github.com/agent-teams-ai/live-module-updates/pull/60)
+adopts the published portable `@agent-teams/docs-protocol@0.6.2` as an exact
+development dependency in the existing pnpm lock. The package's official
+[portable guide](https://github.com/agent-teams-ai/engineering-foundation/blob/main/docs/reference/open-source-docs-protocol.md)
+owns its support and recovery contract. Foundation 4.0.3, FMS 0.4.4 and Stack
+0.4.0 remain the accepted source tooling; no managed Cohort is selected.
+
+The inert [Docs profile](docs.config.yaml) uses the strict
+[metadata sidecar](.docs-protocol/metadata.yaml) for the 47 existing maintained
+Markdown documents. Five canonical category indexes bring the catalog to 52
+documents. Accepted ADR text and existing sealed evidence remain unchanged;
+the evidence tree is excluded from the authoring catalog. New documents use
+the published preview/reviewed-digest/apply route and its templates.
+
+The actual existing-corpus bootstrap preview refused its conflicting
+`docs/README.md`. A separate empty starter passed the canonical reviewed apply;
+its inert authority was then adopted as repository-owned data with the strict
+sidecar. This does not claim that bootstrap apply succeeded over the existing
+LMU corpus, and that corpus must not be moved or overwritten to make it succeed.
+
+`pnpm docs:check` validates the catalog. `pnpm docs:protocol:check` adds the
+existing `check:fast` source semantics. The complete `pnpm check` now starts
+with Docs validation, so the unchanged native workflow runs it on every
+selected runtime before its full native campaign. Local exact Node 26.12.1 /
+pnpm 11.28.10 validation passed: a complete 52-document catalog with zero
+diagnostics; published portable create/crash/recovery/apply qualification in
+a disposable copy; and rejection of a duplicated ADR identity and an
+unclassified new Markdown file. The real repository receives no probe ADR.
+The [local onboarding archive](docs/research/evidence/docs-portable-onboarding-20261211/manifest.json)
+retains original outputs and the limits of their local source binding.
+PR #60 owns candidate and resulting-main check receipts; earlier main results
+do not certify a new head.
+
+### Central registration and enforcement remain separate
+
+The supported individual-registration route can record this repository only
+as pending; it does not turn the dated complete inventory or a configuration check into
+positive qualification. The Central source inspected at
+`cfa60f1a3e9b2d55cfc1c0b5279bdb78c22c46b1` has no ordinary first-admission
+variant for a newly registered repository: its portable authorizer reads only
+already-admitted historical policy rows, while its individual supplement
+requires `pending_classification`. The historical admitted shape requires
+managed coordinates. LMU must not fabricate those coordinates, copy another
+consumer, or install a caller that cannot be authorized.
+
+The native portable route above is installed independently of that upstream
+gap. Full Central ordinary admission needs its governance owner's reviewed
+source successor: reuse the existing individual-registration authority,
+explicitly distinguish an ordinary candidate from admitted hosted evidence,
+and retain the existing trusted artifact/caller checks and all historical
+managed records. It is separate Central implementation work, not a replacement
+registry or hidden LMU runtime dependency.
+
+The existing identity caller already pins the accepted alias-aware Central
+revision `77a0f46cbfc7688cbabbe12ee819e50ba6f64234`; no replacement identity
+mechanism is needed. The visible main ruleset `28503084` protects history and
+review but contains no required-status-check rule. The public effective branch
+rules endpoint likewise returned no required-status-check rule; the branch's
+legacy summary has no enforced contexts. The authoritative administrative
+protection read returned HTTP 403 to the integration. The available browser
+session was signed out, so owner-full administrative readback remains absent.
+No protection or permission setting was changed.
+
+Any additive enforcement needs explicit owner settings authority, preserving
+existing rules. Use the canonical
+[identity onboarding route](https://github.com/agent-teams-ai/.github/blob/main/docs/repository-admission.md#commit-identity-onboarding)
+for its dedicated strict `commit-author-identity` rule and Actions permission
+readback. Keep native checks in a separate rule: actual GitHub Actions
+integration `15368`, contexts `native-library`, `native-qualification-gate`
+and `admission / repository-admission`. Do not unconditionally require the
+selectively emitted `native-library-node26` or path-filtered
+`portable-document` job. The aggregate already enforces all selected native
+lanes. Require the central Docs context only after its actual supported
+adoption. Successful CI alone does not establish remote enforcement.
+
+Source implementation, ordinary Docs adoption, Central registration, effective
+remote enforcement, exact private artifact qualification and product admission
+remain separate facts. Private artifact delivery is already selected under
+ADR-0001/0007; public npm release is not a prerequisite for this continuation.
+
+## Historical tooling migration, 2026-11-27
 
 The owner requested the latest compatible development graph in the single
 [PR #12](https://github.com/agent-teams-ai/live-module-updates/pull/12).
