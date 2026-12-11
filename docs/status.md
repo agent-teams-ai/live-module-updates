@@ -1,16 +1,27 @@
 # Foundation status and source map
 
-Navigation refreshed: 2026-12-08. For current implementation, use the existing
-[execution handoff and completion table](plans/competitive-extension-implementation-plan.md#implementation-continuation-and-completion-ledger),
-which distinguishes accepted main from the open candidate lanes. The checkpoints
-below retain their original exact-source evidence; the original source table
-retains the 2026-11-24 consolidation observation. E2 and E3 PostgreSQL/Linux
-Host renewal/recovery results are now recorded in the owning plan, ADR and
-qualification matrix. This is a
-dated navigation snapshot, not a second package, admission or required-check
-registry. Re-read the linked owner before implementation, adoption or merge.
+Navigation refreshed: **2026-12-11**. The
+[current LMU-only completion map](plans/competitive-extension-implementation-plan.md#lmu-only-continuation--2026-12-11)
+supersedes the older cross-owner continuation instructions for this assignment.
+It separates the qualified private operation and exact retained archive from
+ordinary repository onboarding, the real A.1 human trial and separately owned
+product profiles. Runtime and Custody Keeper development remain paused until
+the owner's explicit **“ГО”**. `Live-update-first` remains a common architecture
+principle, not a transfer of owner responsibilities.
+
+The verified `e525b133` checkpoint is Native **138/138 on each exact Node
+24.22.3 and 26.12.1**, Packed **49/49**, and the native PostgreSQL report's eight
+authority laws and **64 rows (53 positive, 11 expected refusals)**. The current
+completion map links the original runs and the
+[private delivery tuple](../tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/README.md).
+[Bootstrap status](../BOOTSTRAP.md) owns repository-readiness observations;
+[A.1 #46](https://github.com/agent-teams-ai/live-module-updates/issues/46) still
+requires an independent previously unexposed human participant.
+
+The dated checkpoints below retain their original evidence and limits. This
+page is navigation, not another package, qualification or required-check registry.
 The [delivery plan](plans/foundation-delivery-plan.md) records proposed work;
-the [evidence map](research/README.md) records what the research actually proves.
+the [evidence map](research/README.md) records what was actually proved.
 
 The [first-operation implementation plan](plans/first-operation-implementation-plan.md)
 provides phases, steps, prerequisite owners, failure controls, estimates and

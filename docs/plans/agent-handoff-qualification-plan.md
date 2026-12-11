@@ -1,6 +1,6 @@
 # Agent-initiated replacement and provider continuation — qualification plan
 
-Status: bounded H1/H2 implementation follow-through; owner inventory refreshed 2026-12-07.
+Status: retained cross-owner H1/H2 qualification plan; active LMU scope refreshed 2026-12-11.
 Parent: [competitive extension implementation plan](competitive-extension-implementation-plan.md),
 sections 7, 8 and 13.3–13.4 (the section 13 successor is in
 [LMU #26](https://github.com/agent-teams-ai/live-module-updates/pull/26)).
@@ -11,6 +11,22 @@ This document refines the next owner seams, not a second Run engine or public
 provider contract. It incorporates the source inventory in
 [#26's H1/H2 checkpoint](https://github.com/agent-teams-ai/live-module-updates/pull/26#issuecomment-7286573927).
 The existing owner decisions and admission gates remain authoritative.
+
+## Current assignment boundary — 2026-12-11
+
+Use the parent's [LMU-only continuation](competitive-extension-implementation-plan.md#lmu-only-continuation--2026-12-11)
+for current work. Runtime and Custody Keeper development, including qualification
+expansion, are paused until the owner explicitly says **“ГО”**. Earlier H1a–H1c,
+native-owner and C0–C3 continuation instructions below are retained historical
+owner packets; this agent must not execute them or duplicate their implementation
+inside LMU. Generic E2E continuation does not lift the pause.
+
+LMU's H1.0 discriminator remains delivered within its bounded TEST profile.
+H1/H2 product continuation, actual authority/Run/ResumeGate and production native
+admission remain separate owner contracts and acceptance. The prior H1-first
+recommendation is still a recommendation; it does not decide the deferred product
+choice. Complete available LMU repository work and the real A.1 trial without
+representing those results as production provider or isolation acceptance.
 
 ## 1. Separate the three useful guarantees
 

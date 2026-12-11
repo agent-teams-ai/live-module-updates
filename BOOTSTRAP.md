@@ -1,6 +1,40 @@
 # Repository bootstrap status
 
-## Current tooling migration, 2026-11-27
+## Current LMU repository continuation, 2026-12-11
+
+The [active LMU-only completion map](docs/plans/competitive-extension-implementation-plan.md#lmu-only-continuation--2026-12-11)
+governs this continuation. The older sections retain their original dates,
+toolchain identities and admission observations; they are not the current
+instructions for selecting a Docs profile or remote protections.
+
+The continuation starts from LMU main `e525b13352b2f17c3e04750797ec4fe899eacd5b`.
+Its [native](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48583365598),
+[packed](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48583365474)
+and [source-admission](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48583366065)
+checks passed. The source inspector's `configured_not_qualified` result describes
+its inert configuration check; it is not a failed native campaign or production
+admission.
+
+At that starting source, ordinary portable Docs adoption and Central individual
+registration were absent. Current Central policy selects ordinary portable
+authoring, a repository-owned semantic gate and its registered immutable,
+inputless caller. A managed Docs Cohort is a separate opt-in. Complete and record
+the applicable ordinary route without changing LMU's accepted runtime profile.
+
+The existing identity caller already pins the accepted alias-aware Central
+revision `77a0f46cbfc7688cbabbe12ee819e50ba6f64234`; no replacement identity
+mechanism is needed. The visible main ruleset `28503084` protects history and
+review but contains no required-status-check rule. The legacy protection read
+returned HTTP 403 to the integration, so the complete effective protection state
+was not established. Preserve existing protections, verify the actual selected
+contexts/app bindings through supported access, and retain the final readback.
+
+Source implementation, ordinary Docs adoption, Central registration, effective
+remote enforcement, exact private artifact qualification and product admission
+remain separate facts. Private artifact delivery is already selected under
+ADR-0001/0007; public npm release is not a prerequisite for this continuation.
+
+## Historical tooling migration, 2026-11-27
 
 The owner requested the latest compatible development graph in the single
 [PR #12](https://github.com/agent-teams-ai/live-module-updates/pull/12).

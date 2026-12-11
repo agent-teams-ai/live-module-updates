@@ -18,6 +18,59 @@ contracts, applicable qualification gates and source evidence authoritative.
 This plan selects the recommended order and bounded implementation experiments,
 not another lifecycle engine or a duplicate owner decision.
 
+## LMU-only continuation — 2026-12-11
+
+The owner's current assignment is to complete **LMU-owned** work end to end.
+It supersedes the older cross-repository execution instructions below for this
+agent's scope. Runtime and Custody Keeper development, including new TEST or
+integration work, are **paused until the owner explicitly says “ГО”**. A generic
+instruction to continue E2E does not resume them. GM and EF/plugins keep their
+own implementation owners. `Live-update-first` applies across these systems
+without making them mandatory runtime dependencies of LMU’s portable core
+or implementation responsibilities of LMU.
+
+| LMU completion axis | Verified state and remaining acceptance |
+| --- | --- |
+| Selected cooperative operation and native fixtures | Main `e525b13352b2f17c3e04750797ec4fe899eacd5b` passed [Native 48583365598/1](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48583365598): 138/138 separately on Node 24.22.3 and 26.12.1, zero failures/cancellations/skips/TODOs. [Packed 48583365474/1](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48583365474) passed 49/49. The PostgreSQL/native report is complete, with eight authority laws and 64 rows: 53 positive and 11 expected refusals. Nested reports are not extra runner-test totals. No new independent missing LMU mechanism has been identified in this accepted profile. |
+| Exact private delivery | #58 qualified producer source `31e19fb825d8652bd709a30ec292fe281bf1edb9`; #59 retained its original archive at merged commit `e525b13352b2f17c3e04750797ec4fe899eacd5b`. The [retention packet](../../tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/README.md) owns the 30,580-byte/41-member archive, its SHA-256/SRI and unchanged producer receipts. This selected private delivery does not require npm publication. |
+| Repository readiness | Finish and record ordinary portable Docs adoption, supported Central individual registration and actual required-check verification through [BOOTSTRAP](../../BOOTSTRAP.md). This is independently available LMU work. A successful source inspector remains `configured_not_qualified`; neither that result nor passing CI proves effective remote enforcement or product admission. Each changed head needs its applicable checks, ordinary merge and resulting-main verification. |
+| A.1 independent human acceptance | [#46](https://github.com/agent-teams-ai/live-module-updates/issues/46) remains open with no real human result at this checkpoint. Use its prepared protocol with one independent developer who has not seen the example, prior reproduction or walkthrough. Preserve `humanTrial=false` and `handsOnTimeMeasured=false` on the existing agent artifact. Record actual hands-on/wait time, useful signed contribution, refusal, disable/remove and friction; fix only demonstrated defects through normal review and qualification. |
+| Downstream product and stronger profiles | [Orchestrator #174](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/174), observed at `2bbe160938b59530513cd345744c0741cd14476d`, is a private installed-archive TEST candidate and retains `productionAdmission:false`. Its owning delivery is separate. H1/H2, Runtime C0–C3, production I and actual J management/UI acceptance retain their original requirements; their missing owners are not implemented inside LMU. The Runtime/Keeper pause applies before any dependent continuation. |
+
+### Supported private delivery contract
+
+[ADR-0001](../decisions/0001-cooperative-update-profile.md) and
+[ADR-0007](../decisions/0007-dual-node-private-qualification.md) already select
+the profile. Consumers install the retained archive through their ordinary
+package manager/lock, pinning the full **merged retention commit**, archive path
+and recorded SRI. The producer source alone is not the retention URL, and a
+moving branch or expiring Actions artifact is not the durable package identity.
+The archive and original receipts remain byte-for-byte unchanged.
+
+The declared Node support is exactly **24.22.3 or 26.12.1**. Existing Chromium
+and Linux Electron/native fixtures retain their separately recorded environments
+and limits; the outer Node version does not qualify a different Electron runtime,
+arbitrary Desktop OS or hostile UI. Use the archive's existing root and optional
+exports without inventing a new stable public SPI or versioning promise.
+
+The Host still owns canonical state/head, current authorization and original
+attempt lookup. LMU coordinates the selected cooperative update operation;
+composition and physical cleanup stay with their existing owners. An adopting
+consumer qualifies its actual adapter, authority laws and useful native behavior
+on the installed artifact. Producer qualification does not supply a product
+permission provider, provider loop, native sandbox or production admission.
+
+### Remaining execution order
+
+Complete independently available repository onboarding and current navigation;
+deliver the actual change through review, applicable exact-head checks, ordinary
+merge and resulting-main checks. Preserve the already qualified private archive.
+Keep A.1 ready for the genuine independent participant and record a result only
+after that trial occurs. Repair any demonstrated LMU defect through the same
+delivery path. The wider A–J programme remains documented below with its original
+owner requirements; it is not a mandate to resume paused repositories or build
+their replacements here.
+
 ## Owner decision brief — round 7
 
 **Recommended direction:** keep the existing GM/EF/LMU/Runtime architecture;
@@ -2401,6 +2454,11 @@ a nested Node24 environment, relax engine checks or make Orchestrator import
 LMU checkout source in place of the qualified archive.
 
 ### Implementation continuation and completion ledger
+
+**Current assignment:** read the [December 11 LMU-only continuation](#lmu-only-continuation--2026-12-11)
+first. The following ledger and dated checkpoints preserve the wider programme's
+historical instructions and evidence. Their cross-owner execution order does
+not override the current Runtime/Keeper pause or this agent's LMU-only scope.
 
 The integrated [owner decision brief](#owner-decision-brief--round-7)
 was presented before implementation. The owner's subsequent instruction
