@@ -1,0 +1,71 @@
+{
+  "sourceBaseline": "2036e7f62e47204ca2fe2416b7bde63a9a5a6a43",
+  "patchCheckpoint": "231cafd145d4cd71130299331a3b943f823bf415",
+  "workingChanges": "appended existing review record and immutable authoring evidence; same five contract files",
+  "commands": [
+    {
+      "command": [
+        "pnpm",
+        "docs:context",
+        "--consumer",
+        ".",
+        "--profile",
+        "docs.config.yaml"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 21.869,
+      "log": "bounded-context.log"
+    },
+    {
+      "command": [
+        "pnpm",
+        "docs:protocol:check"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 26.212,
+      "log": "docs-protocol-check.log"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 0.009,
+      "log": "diff-check.log"
+    },
+    {
+      "command": [
+        "pnpm",
+        "docs:check",
+        "--consumer",
+        ".",
+        "--profile",
+        "docs.config.yaml"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 7.398,
+      "log": "final-docs-check.log"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 0.008,
+      "log": "final-diff-check.log"
+    }
+  ],
+  "finalDocsClarifications": "Explicit baseline-doc readability limit and separate receipt22 cleanup proof; final docs check after these two prose additions.",
+  "reviewedFilesSha256": {
+    "docs/architecture/cooperative-operation-usage.md": "1213981fd904631dfd5ec26c92a42f22d4f8539652807fc459f70dd19f23e128",
+    "docs/architecture/agent-module-reference.md": "b36debc90aba981c2d3bb23294226b49c0006f78505318ba1735f6d2d20022e7",
+    "docs/reference/lmu-adoption-review-record.md": "003597c362d5a2b3ce495e7fba962d1d175a3c3d0e4785e4f4146cb981c7b17f",
+    "src/features/update-operation/application/ports/adoption.ts": "8dbf8804efa783bf9f7214ac13facafd76d889caded95a791e711696d9f2b6e5",
+    "src/features/update-operation/application/ports/invocation.ts": "b5358861720a9d694fd59c9b53b8de7d33001c27f625d0a739f1af10d99ff627",
+    "src/features/update-operation/application/ports/preparation.ts": "ea97f86eed307bb30e51de4ac1ca6c81e5a24e02ad1767691cb53ce80e89a28a"
+  }
+}

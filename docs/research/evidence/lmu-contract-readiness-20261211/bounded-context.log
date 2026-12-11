@@ -1,0 +1,189 @@
+$ agent-teams-docs context --consumer . --profile docs.config.yaml
+# agent-teams-ai/live-module-updates documentation
+
+Deterministic repository documentation context for humans and agents.
+
+Project: agent-teams-ai/live-module-updates
+
+## Documents
+
+- [ADR-0001: ADR-0001: qualify one cooperative update operation](./docs/decisions/0001-cooperative-update-profile.md)
+  - Selected cooperative operation profile for workstream B implementation and fixture qualification, separate from public release.
+  - Type: adr; status: accepted; owner: live-module-updates/maintainers
+- [ADR-0002: ADR-0002: adopt the production source and native quality profile](./docs/decisions/0002-production-source-adoption.md)
+  - Adopted production source topology and native quality profile for the first substantive LMU library implementation.
+  - Type: adr; status: accepted; owner: live-module-updates/maintainers
+- [ADR-0003: ADR-0003: current ownership for a GM-owned LMU runtime](./docs/decisions/0003-composed-runtime-ownership.md)
+  - Selected current-ownership contract for the GM-composed LMU operation after Programme C's native discriminator.
+  - Type: adr; status: accepted; owner: live-module-updates/maintainers
+- [ADR-0004: ADR-0004: bounded streams inside an admitted document invocation](./docs/decisions/0004-scoped-document-stream-reference.md)
+  - Selected bounded document-stream reference inside admitted invocations, preserving the original cooperative guarantees.
+  - Type: adr; status: accepted; owner: live-module-updates/maintainers
+- [ADR-0005: ADR-0005: single-host PostgreSQL authority reference](./docs/decisions/0005-postgresql-authority-reference.md)
+  - Implemented single-host PostgreSQL authority qualification reference with mandatory native process and recovery evidence.
+  - Type: adr; status: accepted; owner: live-module-updates/maintainers
+- [ADR-0006: ADR-0006: current tooling and concrete module reuse](./docs/decisions/0006-current-tooling-adoption.md)
+  - Accepted Foundation tooling migration and concrete module reuse from the bounded Programme D delivery.
+  - Type: adr; status: accepted; owner: live-module-updates/maintainers
+- [ADR-0007: ADR-0007: qualify the private library on two exact Node runtimes](./docs/decisions/0007-dual-node-private-qualification.md)
+  - Selected exact Node 24 and Node 26 private-library qualification lanes and immutable TEST archive retention obligations.
+  - Type: adr; status: accepted; owner: live-module-updates/maintainers
+- [docs.architecture.agent-module-reference: Agent module authoring and live-replacement reference](./docs/architecture/agent-module-reference.md)
+  - Maintained agent route to module authoring and live-replacement examples, with their exact private TEST limits.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.architecture.application-foundation: Application foundation: begin with qualified modules, preserve upgrade paths](./docs/architecture/application-foundation.md)
+  - Proposed cross-repository foundation adoption guide that links existing owner contracts and fixture qualification.
+  - Type: explanation; status: proposed; owner: live-module-updates/maintainers
+- [docs.architecture.continuous-evolution-vision-2026-11-23: Continuous evolution as the greenfield architecture objective](./docs/architecture/continuous-evolution-vision-2026-11-23.md)
+  - Owner direction and dated research on continuous evolution for greenfield products, without selecting a production API.
+  - Type: explanation; status: active; owner: live-module-updates/maintainers
+- [docs.architecture.cooperative-operation-usage: Using the cooperative update operation](./docs/architecture/cooperative-operation-usage.md)
+  - Usage and ownership contracts for the implemented private cooperative update operation and its narrow Host ports.
+  - Type: how-to; status: active; owner: live-module-updates/maintainers
+- [docs.architecture.cross-repository-review: Reusable live module updates: architecture and cross-repository contract review](./docs/architecture/cross-repository-review.md)
+  - Dated architecture proposal and source review of cross-repository contracts for reusable live module updates.
+  - Type: explanation; status: proposed; owner: live-module-updates/maintainers
+- [docs.architecture.foundation-strategy-review-2026-11-23: A replaceable foundation, not a universal hot-reload framework](./docs/architecture/foundation-strategy-review-2026-11-23.md)
+  - Proposed replaceable-foundation strategy and critique, preserving unresolved production policy and qualification boundaries.
+  - Type: explanation; status: proposed; owner: live-module-updates/maintainers
+- [docs.architecture.headless-plugins-and-ui: Headless plugins and optional declarative UI](./docs/architecture/headless-plugins-and-ui.md)
+  - Proposed architecture and research plan for reusable headless plugins with optional declarative presentation.
+  - Type: explanation; status: proposed; owner: live-module-updates/maintainers
+- [docs.architecture.operation: Live Module Update Operation](./docs/architecture/operation.md)
+  - Proposed live module update operation specification and obligations, without public API acceptance.
+  - Type: explanation; status: proposed; owner: live-module-updates/maintainers
+- [docs.architecture.source-ownership: Production source ownership and quality gates](./docs/architecture/source-ownership.md)
+  - Adopted production source ownership, FMS topology and native quality gates for the single LMU library module.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.decisions.index: Architecture decisions](./docs/decisions/README.md)
+  - MADR-compatible decision records capture durable architectural choices, their context, and their consequences.
+  - Type: index; status: active; owner: live-module-updates/maintainers
+- [docs.decisions.open-decisions: Open implementation choices](./docs/decisions/open-decisions.md)
+  - Product alternatives and stronger execution guarantees that remain open beyond the selected cooperative fixture profile.
+  - Type: reference; status: proposed; owner: live-module-updates/maintainers
+- [docs.explanation.index: Explanation](./docs/explanation/README.md)
+  - Explanations build understanding by describing concepts, context, and trade-offs.
+  - Type: index; status: active; owner: live-module-updates/maintainers
+- [docs.explanation.lmu-openclaw-comparison: LMU and OpenClaw comparison](./docs/explanation/lmu-openclaw-comparison.md)
+  - Объективное сравнение LMU и OpenClaw по закреплённым исходникам: реальные live-reload механизмы, DX, ownership, преимущества и ограничения доказательств.
+  - Type: explanation; status: proposed; owner: live-module-updates/maintainers
+- [docs.how-to.index: How-to guides](./docs/how-to/README.md)
+  - How-to guides are goal-oriented procedures for readers who already understand the basics.
+  - Type: index; status: active; owner: live-module-updates/maintainers
+- [docs.index: Documentation map](./docs/README.md)
+  - Task-oriented navigation for the private cooperative implementation, owner decisions, plans and retained research.
+  - Type: index; status: active; owner: live-module-updates/maintainers
+- [docs.plans.agent-handoff-qualification-plan: Agent-initiated replacement and provider continuation — qualification plan](./docs/plans/agent-handoff-qualification-plan.md)
+  - Bounded agent-initiated replacement and provider-continuation qualification plan with current H1 and H2 ownership.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.plans.competitive-extension-implementation-plan: Competitive extension and live-evolution implementation plan](./docs/plans/competitive-extension-implementation-plan.md)
+  - Coordinating implementation plan, accepted bounded owner decisions and execution handoff for extension and live-evolution work.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.plans.composed-module-adoption-plan: Programme C: composed modules and qualified Host integration](./docs/plans/composed-module-adoption-plan.md)
+  - Programme C's implemented composed modules and independent Host integration, with exact evidence owned by the qualification matrix.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.plans.configure-authoring-reference-plan-2026-12-04: Configure authoring reference — implementation packet, 2026-12-04](./docs/plans/configure-authoring-reference-plan-2026-12-04.md)
+  - Configure-authoring implementation packet and source-bound evidence for its selected trusted TEST profile.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.plans.first-operation-implementation-plan: First complete operation: implementation plan](./docs/plans/first-operation-implementation-plan.md)
+  - B0 through B7 phase plan and original execution evidence for the selected first cooperative operation.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.plans.foundation-delivery-plan: Foundation delivery plan](./docs/plans/foundation-delivery-plan.md)
+  - Foundation-first delivery sequence, executor ownership and scoped milestones before application adoption.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.plans.installed-feature-consumer-plan: Installed feature contracts: dependent consumer plan](./docs/plans/installed-feature-consumer-plan.md)
+  - Plan and independent installed-consumer obligations for portable feature contracts.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.plans.module-authoring-contract-storage-plan: Modular authoring: complete feature contracts and early storage acquisition](./docs/plans/module-authoring-contract-storage-plan.md)
+  - Modular-authoring plan for complete feature contracts and early storage acquisition in the bounded reference.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.plans.module-authoring-critical-review-plan: Modular authoring: critical construction and conformance review](./docs/plans/module-authoring-critical-review-plan.md)
+  - Critical construction and conformance review plan for the modular authoring reference.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.plans.module-authoring-implementation-plan: Modular authoring foundation — implementation plan](./docs/plans/module-authoring-implementation-plan.md)
+  - Bounded modular authoring implementation plan and corrected exact-source qualification checkpoint.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.plans.module-authoring-navigation-plan: Modular authoring navigation](./docs/plans/module-authoring-navigation-plan.md)
+  - Reviewed navigation plan for finding the modular authoring contracts and maintained examples.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.plans.tooling-and-module-reuse-plan: Programme D: current tooling and explicit module reuse](./docs/plans/tooling-and-module-reuse-plan.md)
+  - Programme D's tooling adoption and module-reuse audit, separating implementation, qualification and delivery observations.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.reference.index: Reference](./docs/reference/README.md)
+  - Reference documentation is precise, complete, and organized for lookup.
+  - Type: index; status: active; owner: live-module-updates/maintainers
+- [docs.reference.lmu-adoption-dx-plan: LMU adoption DX plan](./docs/reference/lmu-adoption-dx-plan.md)
+  - План первого полезного installed-consumer пути, Host recipes, диагностики, документации и независимого воспроизведения LMU.
+  - Type: reference; status: proposed; owner: live-module-updates/maintainers
+- [docs.reference.lmu-adoption-multiproject-plan: LMU adoption multiproject plan](./docs/reference/lmu-adoption-multiproject-plan.md)
+  - План повторного использования LMU между независимыми проектами без дублирования authority, state, grants, resolver и lifetime.
+  - Type: reference; status: proposed; owner: live-module-updates/maintainers
+- [docs.reference.lmu-adoption-operations-plan: LMU adoption operations plan](./docs/reference/lmu-adoption-operations-plan.md)
+  - План сопровождения LMU: исходные результаты, unknown, удержание ресурсов, восстановление, limits, support и честные эксплуатационные наблюдения.
+  - Type: reference; status: proposed; owner: live-module-updates/maintainers
+- [docs.reference.lmu-adoption-programme: LMU adoption programme](./docs/reference/lmu-adoption-programme.md)
+  - Подробная программа DX и повторяемого внедрения LMU: границы, зависимости, оценки, критерии готовности и отдельные владельцы.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.reference.lmu-adoption-review-record: LMU adoption review record](./docs/reference/lmu-adoption-review-record.md)
+  - Источники, раунды проверки и исправления LMU adoption/DX: исторический planning packet и последующее уточнение контрактов перед внедрением.
+  - Type: reference; status: proposed; owner: live-module-updates/maintainers
+- [docs.reference.lmu-adoption-validation-plan: LMU adoption validation plan](./docs/reference/lmu-adoption-validation-plan.md)
+  - Проверяемые критерии DX, installed consumers, Host conformance, независимых обновлений, нагрузки и доставки без ложных заявлений поддержки.
+  - Type: reference; status: proposed; owner: live-module-updates/maintainers
+- [docs.research.closure-integrity-and-reclamation-2026-11-23: Closure integrity, overlapping generations, and safe reclamation](./docs/research/closure-integrity-and-reclamation-2026-11-23.md)
+  - Dated research checkpoint on closure integrity, overlapping generations and safe reclamation, with unselected policy limits.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.research.critical-evidence-gaps-2026-11-23: Critical evidence gaps before a complete live-module updater](./docs/research/critical-evidence-gaps-2026-11-23.md)
+  - Original research synthesis and proposed falsifiers for evidence gaps before a complete live-module updater.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.research.cross-tier-version-skew-2026-11-23: Cross-tier browser/backend version-skew evidence — 2026-11-23](./docs/research/cross-tier-version-skew-2026-11-23.md)
+  - Dated bounded browser/backend version-skew evidence and the narrower acknowledgement discriminator that passed.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.research.cutover-admission-and-state-custody-2026-11-23: Cutover, admission and state custody: the critical implementation boundary](./docs/research/cutover-admission-and-state-custody-2026-11-23.md)
+  - Research into cutover, admission and state custody with pinned source observations and bounded native experiments.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.research.foundation-qualification-matrix: Foundation qualification through representative fixtures](./docs/research/foundation-qualification-matrix.md)
+  - Maintained source-bound qualification matrix preserving independent Host results, original failures and profile limits.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.research.index: Research and evidence map](./docs/research/README.md)
+  - Question-oriented navigation to dated research and bounded evidence, without converting studies into normative contracts.
+  - Type: index; status: active; owner: live-module-updates/maintainers
+- [docs.research.industry-patterns: Industry reuse register: precise lifecycle contracts for a standalone live-update library](./docs/research/industry-patterns.md)
+  - Dated industry source research on precise lifecycle mechanisms and open production policy alternatives.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.research.public-runtime-identity-and-safe-drain-2026-11-23: Public runtime identity, semantic custody and safe drain](./docs/research/public-runtime-identity-and-safe-drain-2026-11-23.md)
+  - Executed bounded research on public runtime identity, semantic custody and safe drain using published GM mechanisms.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.research.trusted-process-cohort-checkpoint-2026-11-29: Trusted document process cohorts: source checkpoint, 2026-11-29](./docs/research/trusted-process-cohort-checkpoint-2026-11-29.md)
+  - Trusted document process-cohort checkpoint and proof-only refresh of the exact private TEST producer evidence.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.research.validation: Validation and exact execution scope](./docs/research/validation.md)
+  - Original bounded native validation result, artifact delivery and exact execution scope.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.reviews.composed-module-adoption-2026-11-27: Programme C review record, 2026-11-27](./docs/reviews/composed-module-adoption-2026-11-27.md)
+  - Programme C review findings and corrections for composed-module adoption and current ownership.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.reviews.cooperative-operation-delivery-2026-11-26: Cooperative operation: implementation review and delivery](./docs/reviews/cooperative-operation-delivery-2026-11-26.md)
+  - B0 through B7 cooperative-operation review findings and corrections, with delivery evidence retained by its owning plan.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.reviews.fixture-first-foundation-2026-11-24: Fixture-first foundation correction — 2026-11-24](./docs/reviews/fixture-first-foundation-2026-11-24.md)
+  - Fixture-first documentation correction and independent content review within the clarified foundation scope.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.reviews.foundation-consolidation-2026-11-24: Foundation consolidation review — 2026-11-24](./docs/reviews/foundation-consolidation-2026-11-24.md)
+  - Three original foundation-consolidation documentation reviews and their bounded corrections.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.reviews.implementation-plans-2026-11-25: Implementation plans: review and handoff, 2026-11-25](./docs/reviews/implementation-plans-2026-11-25.md)
+  - Reviewed implementation-planning checkpoint, phase handoff and retained unresolved questions.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.reviews.tooling-and-module-reuse-2026-11-27: Tooling and module reuse review, 2026-11-27](./docs/reviews/tooling-and-module-reuse-2026-11-27.md)
+  - Programme D review of current Foundation tooling, GM reuse and cohesive feature ownership.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.status: Foundation status and source map](./docs/status.md)
+  - Dated navigation snapshot linking current implementation handoff and preserved exact-source qualification checkpoints.
+  - Type: reference; status: active; owner: live-module-updates/maintainers
+- [docs.tutorial.first-live-update: Your first installed live update](./docs/tutorials/first-live-update.md)
+  - Install the qualified private artifact, run the maintained first live-update consumer, qualify Host ports and identify the applicable owner recipes.
+  - Type: tutorial; status: active; owner: live-module-updates/maintainers
+- [docs.tutorials.index: Tutorials](./docs/tutorials/README.md)
+  - Tutorials are learning-oriented lessons that guide a reader to a successful first result.
+  - Type: index; status: active; owner: live-module-updates/maintainers
