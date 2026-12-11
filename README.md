@@ -40,13 +40,19 @@ for remaining work and [bootstrap status](BOOTSTRAP.md) for repository admission
 plugin, execution or product responsibilities into LMU. Runtime and Custody
 Keeper development are paused until the owner explicitly says **“ГО”**.
 
-The private **0.2.0** source adds `UpdateHandle.firstPublication`: await the
+The private **0.2.0** implementation provides `UpdateHandle.firstPublication`: await the
 first actual publication or lookup observation without waiting for predecessor
 retirement. An `unknown` result remains the original first observation; current
 knowledge, useful adoption and actual resource release have separate contracts.
 The [usage guide](docs/architecture/cooperative-operation-usage.md#observe-publication-without-waiting-for-retirement)
 and [maintained providing consumer](tests/module/publication-contract.ts) show
 the narrow integration. Existing retained 0.1.0 artifacts do not provide this field.
+
+The [retained 0.2.0 archive](tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/README.md)
+preserves the original successful-main package under merged retention commit
+[`2f027518`](https://github.com/agent-teams-ai/live-module-updates/commit/2f02751878869634353806d83ce2420bac1ef6a0).
+The installed tutorial pins that archive and the maintained example source
+separately, with SHA-256 and lockfile integrity verification.
 
 The [scale and continuity ledger](docs/reference/lmu-scale-and-continuity-plan.md#11-acceptance-and-review-ledger)
 owns exact source, review, 100/500 independent-domain, history, native CI and

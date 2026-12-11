@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { cp, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
+import { cp, lstat, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, join } from "node:path";
+import { basename, join, relative, sep } from "node:path";
 import test from "node:test";
 import { contractVarianceRejections } from "./contract-variance-cases.ts";
 import { compiler, compilerVersion, digest, evidence, object, pack, root, run } from "./pack-operation.ts";
@@ -38,30 +38,58 @@ async function qualifyContractVariance(consumer: string, destination: string) {
   return { positive: "passed", rejecting: diagnostics, semantic };
 }
 
-const retentionCommit = "e525b13352b2f17c3e04750797ec4fe899eacd5b";
-const retainedPath = "tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9";
-const retainedUrl = "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/" + retentionCommit
-  + "/" + retainedPath + "/live-module-updates-0.1.0.tgz";
-type Artifact = Awaited<ReturnType<typeof pack>> & { readonly kind: "current" | "retained"; readonly hashes: ReadonlyMap<string, string> };
+type RetainedInput = {
+  readonly kind: "retained" | "retained-current";
+  readonly sourceCommit: string;
+  readonly retentionCommit: string;
+  readonly archive: string;
+  readonly sha256: string;
+  readonly integrity: string;
+};
+const legacyInput: RetainedInput = {
+  kind: "retained", sourceCommit: "31e19fb825d8652bd709a30ec292fe281bf1edb9",
+  retentionCommit: "e525b13352b2f17c3e04750797ec4fe899eacd5b", archive: "live-module-updates-0.1.0.tgz",
+  sha256: "031ce6ed83d25c95807117948642dc38aace357f96faeed42950d4fbcbe1a8c8",
+  integrity: "sha512-c9q17K3gO4DZH3hbX1qDUXMcBEoXe5izhnhe/qNLHYOb/EHK/yGRye7gK+4URBfVmbJolq1IjqQYszXMbIhGng==",
+};
+const retainedCurrentInput: RetainedInput = {
+  kind: "retained-current", sourceCommit: "67bea1f3b8a914e9fa10e649191bf61c4f86299a",
+  retentionCommit: "2f02751878869634353806d83ce2420bac1ef6a0", archive: "live-module-updates-0.2.0.tgz",
+  sha256: "2f1120f039a40f92aff15c9d1857b9772b054a509f17802a93d4bce82ae94e05",
+  integrity: "sha512-9yXSaFDnoZkeqrwfh/LsrhDaRAhvTYBE04QpMuKgV2ne6TW88wW2M1VMP3jd4kw7/TjjMGh/nCBA1mE/sbvr4A==",
+};
+type Artifact = Awaited<ReturnType<typeof pack>> & {
+  readonly kind: "current" | RetainedInput["kind"];
+  readonly hashes: ReadonlyMap<string, string>;
+  readonly input: { readonly kind: "freshly-packed-producer" } | {
+    readonly kind: "retained-archive"; readonly sourceCommit: string; readonly retentionCommit: string;
+    readonly publishedUrl: string; readonly transport: "verified-committed-fixture";
+  };
+};
 
-async function retainedArtifact(): Promise<Artifact> {
+async function retainedArtifact(input: RetainedInput): Promise<Artifact> {
+  const retainedPath = "tests/module/fixtures/lmu/" + input.sourceCommit;
   const directory = join(root, retainedPath);
   const manifest = object(JSON.parse(await readFile(join(directory, "provenance.json"), "utf8")));
-  const path = join(directory, "live-module-updates-0.1.0.tgz");
+  const path = join(directory, input.archive);
   const bytes = await readFile(path);
   const sha256 = digest(bytes);
   const integrity = "sha512-" + createHash("sha512").update(bytes).digest("base64");
-  assert.equal(sha256, "031ce6ed83d25c95807117948642dc38aace357f96faeed42950d4fbcbe1a8c8");
-  assert.equal(integrity, "sha512-c9q17K3gO4DZH3hbX1qDUXMcBEoXe5izhnhe/qNLHYOb/EHK/yGRye7gK+4URBfVmbJolq1IjqQYszXMbIhGng==");
+  assert.equal(sha256, input.sha256);
+  assert.equal(integrity, input.integrity);
   assert.equal(manifest["archiveSha256"], sha256); assert.equal(manifest["archiveIntegrity"], integrity);
-  assert.equal(manifest["sourceCommit"], "31e19fb825d8652bd709a30ec292fe281bf1edb9");
+  assert.equal(manifest["sourceCommit"], input.sourceCommit);
+  assert.equal(manifest["archive"], input.archive);
   assert.equal(manifest["archiveBytes"], bytes.length);
   const hashes = new Map<string, string>();
   for (const [member, hash] of Object.entries(object(manifest["packedSha256"]))) {
     assert.ok(member.startsWith("package/") && !member.includes("..") && typeof hash === "string");
     hashes.set(member.slice("package/".length), hash);
   }
-  return { kind: "retained", path, files: [...hashes.keys()].toSorted(), hashes, sha256, integrity };
+  return { kind: input.kind, path, files: [...hashes.keys()].toSorted(), hashes, sha256, integrity,
+    input: { kind: "retained-archive", sourceCommit: input.sourceCommit, retentionCommit: input.retentionCommit,
+      publishedUrl: "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/" + input.retentionCommit + "/" + retainedPath + "/" + input.archive,
+      transport: "verified-committed-fixture" } };
 }
 
 function install(consumer: string): void {
@@ -71,12 +99,19 @@ async function verifyInstalled(consumer: string, artifact: Artifact): Promise<vo
   const lock = object(JSON.parse(await readFile(join(consumer, "package-lock.json"), "utf8")));
   const packages = object(lock["packages"]);
   assert.equal(object(packages["node_modules/live-module-updates"])["integrity"], artifact.integrity);
-  const installed = object(JSON.parse(await readFile(join(consumer, "node_modules/live-module-updates/package.json"), "utf8")));
-  assert.equal(installed["version"], artifact.kind === "current" ? "0.2.0" : "0.1.0");
-  for (const [path, hash] of artifact.hashes) {
-    assert.equal(digest(await readFile(join(consumer, "node_modules/live-module-updates", path))), hash,
-      artifact.kind + " installed bytes differ from their owning inventory: " + path);
+  const directory = join(consumer, "node_modules/live-module-updates");
+  assert.equal((await lstat(directory)).isDirectory(), true, "installed package must be an ordinary directory");
+  const inventory = new Map<string, string>();
+  for (const entry of await readdir(directory, { recursive: true, withFileTypes: true })) {
+    assert.ok(entry.isDirectory() || entry.isFile(), "installed archive contains a link or nonordinary member: " + entry.name);
+    if (entry.isFile()) {
+      const path = join(entry.parentPath, entry.name);
+      inventory.set(relative(directory, path).split(sep).join("/"), digest(await readFile(path)));
+    }
   }
+  assert.deepEqual(inventory, artifact.hashes, artifact.kind + " installed bytes differ from their complete owning inventory");
+  const installed = object(JSON.parse(await readFile(join(directory, "package.json"), "utf8")));
+  assert.equal(installed["version"], artifact.kind === "retained" ? "0.1.0" : "0.2.0");
 }
 async function copyConsumerSource(consumer: string, filename: string, imported: string, specifier: string): Promise<void> {
   const source = await readFile(join(root, "tests/module", filename), "utf8");
@@ -97,7 +132,7 @@ async function qualifyPublication(consumer: string, destination: string, artifac
   await writeFile(join(consumer, "tsconfig.publication-property.json"), JSON.stringify({
     extends: "./tsconfig.json", compilerOptions: { noEmit: true }, include: ["publication-property.ts"],
   }));
-  const diagnostic = run(compiler, ["-p", "tsconfig.publication-property.json", "--pretty", "false"], consumer, artifact.kind === "current" ? 0 : 1);
+  const diagnostic = run(compiler, ["-p", "tsconfig.publication-property.json", "--pretty", "false"], consumer, artifact.kind === "retained" ? 1 : 0);
   if (artifact.kind === "retained") {
     const errors = [...diagnostic.matchAll(/^([^\r\n]+\.ts)\((\d+),\d+\): error (TS\d+):/gmu)]
       .map(match => ({ filename: match[1], line: Number(match[2]), code: match[3] }));
@@ -225,15 +260,16 @@ await test("packed ordinary root and optional Resources entry work in separate a
     const current = await pack(root, temporary);
     const currentHashes = new Map<string, string>();
     for (const path of current.files) { currentHashes.set(path, digest(await readFile(join(root, path)))); }
-    const fresh: Artifact = { ...current, kind: "current", hashes: currentHashes };
-    const retained = await retainedArtifact();
+    const fresh: Artifact = { ...current, kind: "current", hashes: currentHashes, input: { kind: "freshly-packed-producer" } };
+    const retained = await retainedArtifact(legacyInput);
+    const retainedCurrent = await retainedArtifact(retainedCurrentInput);
     const peerRoot = await realpath(join(root, "node_modules/@get-modular/resources"));
     const peerStage = join(temporary, "registry-peer");
     // pnpm deduplicates identical bytes as hardlinks; stage ordinary files for npm pack/install.
     await cp(peerRoot, peerStage, { recursive: true });
     const peer = await pack(peerStage, temporary);
-    for (const artifact of [fresh, retained]) {
-      const destination = artifact.kind === "current" ? evidence : join(evidence, "retained-consumer");
+    for (const artifact of [fresh, retained, retainedCurrent]) {
+      const destination = artifact.kind === "current" ? evidence : join(evidence, artifact.kind + "-consumer");
       await mkdir(destination, { recursive: true });
       assert.ok(artifact.files.includes("dist/index.js") && artifact.files.includes("dist/index.d.ts"));
       assert.ok(artifact.files.includes("dist/resources.js") && artifact.files.includes("dist/resources.d.ts"));
@@ -241,7 +277,8 @@ await test("packed ordinary root and optional Resources entry work in separate a
       assert.ok(artifact.files.includes("dist/features/update-operation/application/invocation.js"), "deep-import refusal must address a real private implementation");
       assert.ok(artifact.files.every(path => path.startsWith("dist/") || ["LICENSE", "README.md", "package.json"].includes(path)));
       const observations: Record<string, unknown> = {};
-      for (const kind of ["ordinary", "resources", "testing"] as const) {
+      const consumers = artifact.kind === "retained-current" ? ["ordinary", "testing"] as const : ["ordinary", "resources", "testing"] as const;
+      for (const kind of consumers) {
         const consumer = join(temporary, artifact.kind, kind);
         await mkdir(consumer, { recursive: true });
         const dependencies: Record<string, string> = { "live-module-updates": "file:" + artifact.path };
@@ -261,7 +298,7 @@ await test("packed ordinary root and optional Resources entry work in separate a
           await copyConsumerSource(consumer, "consumer-authority.ts", "../../src/index.ts", "live-module-updates");
           sources.push("consumer-authority.ts");
         }
-        if (kind === "ordinary") {
+        if (kind === "ordinary" && artifact.kind !== "retained-current") {
           const contracts = await readFile(join(root, "tests/module/contract-variance-cases.ts"), "utf8");
           assert.equal(contracts.split(imported).length, 2, "contract cases need exactly one public entry relink");
           await writeFile(join(consumer, "contract-variance-cases.ts"), contracts.replace(imported, specifier));
@@ -283,34 +320,35 @@ await test("packed ordinary root and optional Resources entry work in separate a
           const native = run(process.execPath, ["--input-type=module", "-e",
             'import { runOrdinaryConsumer } from "./consumer-contract.ts"; console.log(JSON.stringify(await runOrdinaryConsumer()));'], consumer);
           assert.deepEqual(JSON.parse(native), observations[kind]);
-          observations["contracts"] = await qualifyContractVariance(consumer, destination);
+          if (artifact.kind !== "retained-current") { observations["contracts"] = await qualifyContractVariance(consumer, destination); }
           observations["publication"] = await qualifyPublication(consumer, destination, artifact, observations[kind]);
           if (artifact.kind === "current") { await installedHistory(consumer, destination, artifact, actualCompiler); }
-          await writeFile(join(consumer, "invalid.ts"), 'import type { UpdateRuntime } from "live-module-updates";\ndeclare const runtime: UpdateRuntime<readonly [number], number>;\nruntime.invoke("wrong");\n');
-          await writeFile(join(consumer, "tsconfig.invalid.json"), JSON.stringify({ extends: "./tsconfig.json", compilerOptions: { noEmit: true }, include: ["invalid.ts"] }));
-          const negative = run(compiler, ["-p", "tsconfig.invalid.json"], consumer, 1);
-          assert.match(negative, /TS2345/u);
-          const deep = run(process.execPath, ["--input-type=module", "-e", 'try { await import("live-module-updates/dist/features/update-operation/application/invocation.js"); process.exitCode = 1; } catch (error) { if (error.code !== "ERR_PACKAGE_PATH_NOT_EXPORTED") throw error; }'], consumer);
-          assert.equal(deep, "");
-          await installedWorkload(consumer, destination, artifact, actualCompiler);
+          if (artifact.kind !== "retained-current") {
+            await writeFile(join(consumer, "invalid.ts"), 'import type { UpdateRuntime } from "live-module-updates";\ndeclare const runtime: UpdateRuntime<readonly [number], number>;\nruntime.invoke("wrong");\n');
+            await writeFile(join(consumer, "tsconfig.invalid.json"), JSON.stringify({ extends: "./tsconfig.json", compilerOptions: { noEmit: true }, include: ["invalid.ts"] }));
+            const negative = run(compiler, ["-p", "tsconfig.invalid.json"], consumer, 1);
+            assert.match(negative, /TS2345/u);
+            const deep = run(process.execPath, ["--input-type=module", "-e", 'try { await import("live-module-updates/dist/features/update-operation/application/invocation.js"); process.exitCode = 1; } catch (error) { if (error.code !== "ERR_PACKAGE_PATH_NOT_EXPORTED") throw error; }'], consumer);
+            assert.equal(deep, "");
+            await installedWorkload(consumer, destination, artifact, actualCompiler);
+          }
         }
         await cp(join(consumer, "package-lock.json"), join(destination, kind + "-consumer-lock.json"));
       }
     assert.deepEqual(observations["ordinary"], { value: 42, next: 63, retained: 42, nestedGeneration: "A", successor: 84, exactOwnerBinding: true,
       incompatibleBeforeEvaluation: true, refusedAfterClose: true, releases: 3, initialFailureReleases: 1, publicationRefusalRecovered: true });
-      assert.deepEqual(observations["resources"], { value: 7, closed: true });
+      if (artifact.kind !== "retained-current") { assert.deepEqual(observations["resources"], { value: 7, closed: true }); }
       assert.deepEqual(observations["testing"], {
         names: ["detached-read", "canonical-publication", "original-payload", "stale-head", "stale-basis", "pending-original", "lost-acknowledgement", "immutable-receipt"],
         frozen: true, passed: 8, disposed: 8, acquisitionFailurePreserved: true, diagnostic: "lmu.testing.authority.detached-read",
       });
       await cp(artifact.path, join(destination, basename(artifact.path)));
-      await cp(peer.path, join(destination, basename(peer.path)));
+      if (artifact.kind !== "retained-current") { await cp(peer.path, join(destination, basename(peer.path))); }
       await writeFile(join(destination, "packed-consumers.json"), JSON.stringify({
         source: process.env["QUALIFICATION_SOURCE_SHA"] ?? "local-unpublished", node: process.version, compiler: actualCompiler,
-        input: artifact.kind === "current" ? { kind: "freshly-packed-producer" }
-          : { kind: "retained-archive", retentionCommit, publishedUrl: retainedUrl, transport: "verified-committed-fixture" },
+        input: artifact.input,
         artifact: { filename: basename(artifact.path), sha256: artifact.sha256, integrity: artifact.integrity, files: artifact.files },
-        peer: { package: "@get-modular/resources", version: "0.2.2", filename: basename(peer.path), sha256: peer.sha256 },
+        ...(artifact.kind === "retained-current" ? {} : { peer: { package: "@get-modular/resources", version: "0.2.2", filename: basename(peer.path), sha256: peer.sha256 } }),
         rootLockSha256: digest(await readFile(join(root, "pnpm-lock.yaml"))), observations,
       }, null, 2) + "\n");
     }
