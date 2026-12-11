@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createScope, type Resources } from "@get-modular/resources";
 import { createResourcesPreparation } from "../../../src/features/update-operation/adapters/resources.ts";
 import { createUpdateRuntime, type UpdateRuntimeOptions } from "../../../src/features/update-operation/composition/create-update-runtime.ts";
-import type { CandidateDescription, PublicationRequest, PublicationResult, ReceiptLookup, UpdateHandle, UpdateRequest } from "../../../src/features/update-operation/application/models.ts";
+import type { AuthoritySnapshot, CandidateDescription, PublicationRequest, PublicationResult, ReceiptLookup, UpdateHandle, UpdateRequest } from "../../../src/features/update-operation/application/models.ts";
 import type { ModuleEntry } from "../../../src/features/update-operation/application/ports/invocation.ts";
 import type { PreparedGeneration, PreparationContext } from "../../../src/features/update-operation/application/ports/preparation.ts";
 import { createOperationAuthority } from "./operation-authority.ts";
@@ -23,6 +23,7 @@ export interface RecoveryOptions {
   readonly cleanupGates?: ReadonlyMap<string, Promise<void>>;
   readonly limits?: Partial<UpdateRuntimeOptions<RecoveryArgs, string>["limits"]>;
   readonly compatibility?: UpdateRuntimeOptions<RecoveryArgs, string>["compatibility"];
+  readonly read?: (normal: () => AuthoritySnapshot) => AuthoritySnapshot;
   readonly prepare?: (context: PreparationContext, resources: Resources, normal: () => Promise<PreparedGeneration<RecoveryArgs, string>>) => PreparedGeneration<RecoveryArgs, string> | PromiseLike<PreparedGeneration<RecoveryArgs, string>>;
   readonly publish?: (request: PublicationRequest, commit: () => PublicationResult) => PublicationResult | PromiseLike<PublicationResult>;
   readonly lookup?: (request: PublicationRequest, original: () => ReceiptLookup | PromiseLike<ReceiptLookup>) => ReceiptLookup | PromiseLike<ReceiptLookup>;
@@ -74,7 +75,7 @@ export async function recoveryHost(options: RecoveryOptions = {}) {
     const runtime = createUpdateRuntime<RecoveryArgs, string>({
       domainId, initial,
       authority: {
-        read: state.read,
+        read: () => options.read ? options.read(state.read) : state.read(),
         publish: request => options.publish ? options.publish(request, () => state.publish(request)) : state.publish(request),
         lookup: request => options.lookup ? options.lookup(request, () => state.authority.lookup(request)) : state.authority.lookup(request),
       },

@@ -1,0 +1,13 @@
+{
+  "args": [
+    "pnpm",
+    "docs:find",
+    "--consumer",
+    ".",
+    "--profile",
+    "docs.config.yaml",
+    "--text",
+    "scale"
+  ],
+  "exitCode": 0
+}

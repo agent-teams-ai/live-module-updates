@@ -1,0 +1,5 @@
+$ agent-teams-docs check
+docs.check: success
+Project: agent-teams-ai/live-module-updates
+Catalog: complete (61 documents)
+Adoption: valid

@@ -136,6 +136,7 @@ await test("complete useful replacement preserves retained nested A and exact na
   try {
     const original = host.runtime.invoke({ kind: "held", release: held.promise, write: "stale A effect" });
     const update = started(host.runtime, request("B"));
+    assert.equal((await update.firstPublication).status, "committed");
     await turn();
     assert.equal(update.inspect().publication.status, "committed");
     assert.equal(update.inspect().adoption.status, "observed");
@@ -164,6 +165,7 @@ await test("preflight refusal never evaluates or acquires a candidate", async ()
   const host = await fixture();
   try {
     const update = started(host.runtime, { ...request("B"), candidate: { ...candidate("B"), contract: { id: "other", revision: "1" } } });
+    assert.deepEqual(await update.firstPublication, { status: "not-requested" });
     const final = await update.completion;
     assert.deepEqual(final.planning, { status: "refused", reason: "incompatible-contract" });
     assert.equal(final.candidateLifetime, undefined);
@@ -182,21 +184,35 @@ await test("same attempt binds full candidate and replays the same owner without
     const replay = host.runtime.startUpdate(original);
     assert.equal(replay.status, "replayed");
     assert.equal(replay.handle, update);
+    assert.equal(replay.handle.firstPublication, update.firstPublication);
     assert.deepEqual(host.runtime.startUpdate({ ...original, candidate: { ...original.candidate, contract: { id: "document", revision: "2" } } }),
       { status: "refused", reason: "attempt-payload-mismatch" });
+    const firstPublication = await update.firstPublication;
+    assert.equal(firstPublication.status, "committed");
     await update.completion;
     await host.runtime.close();
     const afterClose = host.runtime.startUpdate(original);
     assert.equal(afterClose.status, "replayed");
     assert.equal(afterClose.handle, update);
+    assert.equal(afterClose.handle.firstPublication, update.firstPublication);
+    assert.equal(await afterClose.handle.firstPublication, firstPublication);
     assert.deepEqual(host.prepared, ["B"]);
   } finally { await host.runtime.close(); }
 });
 
 await test("failed partial preparation closes the actual native owner and leaves A useful", async () => {
-  const host = await fixture({ prepare: async (_context, _resources, normal) => { await normal(); throw new Error("failure after acquisition"); } });
+  const release = Promise.withResolvers<void>();
+  const host = await fixture({ heldCleanup: new Map([["B", release.promise]]),
+    prepare: async (_context, _resources, normal) => { await normal(); throw new Error("failure after acquisition"); } });
   try {
-    const final = await started(host.runtime, request("B")).completion;
+    const update = started(host.runtime, request("B"));
+    assert.deepEqual(await update.firstPublication, { status: "not-requested" });
+    assert.equal(update.inspect().preparation.status, "failed");
+    assert.equal(update.inspect().settled, false);
+    assert.ok(host.registrations.has("B"));
+    assert.deepEqual(host.released, []);
+    release.resolve();
+    const final = await update.completion;
     assert.equal(final.preparation.status, "failed");
     assert.equal(final.publication.status, "not-requested");
     assert.equal(final.candidateLifetime?.retained, false);
@@ -205,17 +221,18 @@ await test("failed partial preparation closes the actual native owner and leaves
     const current = await host.runtime.invoke({ kind: "read" });
     assert.equal(current.status, "returned");
     assert.equal(current.generationId, "A");
-  } finally { await host.runtime.close(); }
+  } finally { release.resolve(); await host.runtime.close(); }
 });
 
 await test("late native setup stays owned after preparation fails", async () => {
+  const entered = Promise.withResolvers<void>();
   const release = Promise.withResolvers<void>();
   let acquired = false;
   let cleaned = false;
   const host = await fixture({ prepare: (_context, resources) => {
     const late = resources.setup({
       name: "late acquisition",
-      setup: async () => { await release.promise; acquired = true; return "late resource"; },
+      setup: async () => { entered.resolve(); await release.promise; acquired = true; return "late resource"; },
       cleanup: value => { assert.equal(value, "late resource"); cleaned = true; },
     });
     void late.catch(() => {});
@@ -223,6 +240,8 @@ await test("late native setup stays owned after preparation fails", async () => 
   } });
   try {
     const update = started(host.runtime, request("B"));
+    await entered.promise;
+    assert.deepEqual(await update.firstPublication, { status: "not-requested" });
     await turn();
     assert.equal(update.inspect().settled, false);
     assert.equal(update.inspect().candidateLifetime?.cleanup.original.status, "pending");
@@ -259,7 +278,8 @@ await test("lost acknowledgement serves B immediately and only the original rece
   const host = await fixture({ publish: (_request, commit) => { commit(); throw new Error("acknowledgement lost after mutation"); } });
   try {
     const update = started(host.runtime, request("B"));
-    await turn();
+    const first = await update.firstPublication;
+    assert.equal(first.status, "unknown");
     assert.equal(update.inspect().publication.status, "unknown");
     assert.equal(update.inspect().settled, false);
     assert.deepEqual(host.released, []);
@@ -269,6 +289,7 @@ await test("lost acknowledgement serves B immediately and only the original rece
     await update.reconcile();
     const final = await update.completion;
     assert.equal(final.publication.status, "committed");
+    assert.equal(await update.firstPublication, first);
     assert.equal(final.adoption.status, "observed");
     assert.deepEqual(host.released, ["A"]);
     assert.deepEqual(host.prepared, ["B"]);
@@ -283,6 +304,8 @@ await test("an unknown lookup does not release a candidate whose original reques
     const update = started(host.runtime, request("B"));
     await sent.promise;
     const early = await update.reconcile();
+    const first = await update.firstPublication;
+    assert.equal(first.status, "unknown");
     assert.equal(early.publication.status, "unknown");
     assert.equal(early.settled, false);
     assert.ok(host.registrations.has("B"));
@@ -290,6 +313,7 @@ await test("an unknown lookup does not release a candidate whose original reques
     allow.resolve();
     const final = await update.completion;
     assert.equal(final.publication.status, "committed");
+    assert.equal(await update.firstPublication, first);
     assert.equal(host.state.read().head.generationId, "B");
   } finally { allow.resolve(); await host.runtime.close(); }
 });
@@ -302,9 +326,11 @@ await test("an unknown B candidate is retained through B to C until B's own rece
   } });
   try {
     const b = started(host.runtime, request("B"));
-    await turn();
+    const firstB = await b.firstPublication;
+    assert.equal(firstB.status, "unknown");
     assert.equal(b.inspect().publication.status, "unknown");
     const c = started(host.runtime, request("C"));
+    assert.equal((await c.firstPublication).status, "committed");
     await turn();
     assert.equal(c.inspect().publication.status, "committed");
     assert.equal(c.inspect().settled, false);
@@ -314,6 +340,7 @@ await test("an unknown B candidate is retained through B to C until B's own rece
     const [resultB, resultC] = await Promise.all([b.completion, c.completion]);
     assert.equal(resultB.publication.status, "committed");
     assert.equal(resultB.publication.receipt.head.generationId, "B");
+    assert.equal(await b.firstPublication, firstB);
     assert.equal(resultB.adoption.status, "superseded");
     assert.equal(resultC.adoption.status, "observed");
     assert.equal(host.state.read().head.generationId, "C");

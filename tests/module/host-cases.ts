@@ -11,13 +11,6 @@ interface Scenario {
 type Case = (scenario: Scenario) => Promise<void>;
 let sequence = 0;
 
-export async function until(predicate: () => boolean, code: string): Promise<void> {
-  for (let turn = 0; turn < 500; turn += 1) {
-    if (predicate()) { return; }
-    await new Promise<void>(resolve => { setTimeout(resolve, 0); });
-  }
-  throw new Error(code);
-}
 async function turns(): Promise<void> { for (let index = 0; index < 3; index += 1) { await new Promise<void>(resolve => { setTimeout(resolve, 0); }); } }
 function returned(outcome: InvocationOutcome<Reply>, code: string): Reply {
   if (outcome.status !== "returned") { throw new Error(code); }
@@ -72,7 +65,7 @@ const heldCohort: Case = async ({ host, start }) => {
   const previous = host.runtime.invoke({ kind: "nested", barrier: "old-work" });
   await host.entered("old-work");
   const update = start("B");
-  await until(() => update.inspect().publication.status === "committed", "b6.update-did-not-publish");
+  expect((await update.firstPublication).status === "committed", "b6.update-did-not-publish");
   await turns();
   expect(host.alive("A") && host.releases("A") === 0, "b6.held-native-owner");
   await view(host, "B:SEED");
@@ -87,7 +80,7 @@ const receiverFence: Case = async ({ host, start }) => {
   const oldWrite = host.runtime.invoke({ kind: "held-edit", barrier: "old-write", expected: 0, text: "stale" });
   await host.entered("old-write");
   const update = start("B");
-  await until(() => update.inspect().publication.status === "committed", "b6.update-did-not-publish");
+  expect((await update.firstPublication).status === "committed", "b6.update-did-not-publish");
   host.resume("old-write");
   const value = returned(await oldWrite, "b6.receiver-invocation");
   equal(value, { kind: "effect", effect: { status: "refused", reason: "stale-generation" } }, "b6.receiver-fence");
@@ -104,20 +97,23 @@ const revokedGrant: Case = async ({ host }) => {
 const lostPublication: Case = async ({ host, start }) => {
   host.authority.publicationMode("lost-ack");
   const update = start("B");
-  await until(() => update.inspect().publication.status !== "not-requested", "b6.publication-not-observed");
+  const publication = await update.firstPublication;
   await turns();
-  expect(update.inspect().publication.status === "unknown" && host.alive("A") && host.alive("B"), "b6.unknown-custody");
+  const originalOwnersRetained = host.alive("A") && host.alive("B");
+  expect(publication.status === "unknown" && update.inspect().publication.status === "unknown"
+    && originalOwnersRetained, "b6.unknown-custody");
   expect(host.authority.read().head.generationId === "B", "b6.actual-owner-committed");
   await view(host, "B:SEED");
   expect(host.authority.publicationCalls() === 1, "b6.no-duplicate-publication");
   await update.reconcile(); await update.completion;
+  expect(await update.firstPublication === publication, "b6.original-publication-observation");
   expect(update.inspect().publication.status === "committed" && !host.alive("A") && host.alive("B"), "b6.original-attempt-resolution");
   expect(host.authority.publicationCalls() === 1, "b6.no-duplicate-publication");
 };
 const latePublication: Case = async ({ host, start }) => {
   host.authority.publicationMode("delayed");
   const update = start("B");
-  await until(() => update.inspect().publication.status === "unknown", "b6.publication-not-observed");
+  expect((await update.firstPublication).status === "unknown", "b6.publication-not-observed");
   const unknown = await update.reconcile();
   expect(unknown.publication.status === "unknown" && host.alive("A") && host.alive("B"), "b6.pending-original-request");
   await view(host, "A:seed");
@@ -128,10 +124,10 @@ const latePublication: Case = async ({ host, start }) => {
 const unknownSuperseded: Case = async ({ host, start }) => {
   host.authority.publicationMode("lost-ack");
   const first = start("B");
-  await until(() => first.inspect().publication.status === "unknown", "b6.publication-not-observed");
+  expect((await first.firstPublication).status === "unknown", "b6.publication-not-observed");
   host.authority.publicationMode("normal");
   const second = start("C");
-  await until(() => second.inspect().publication.status === "committed", "b6.second-publication-not-observed");
+  expect((await second.firstPublication).status === "committed", "b6.second-publication-not-observed");
   await view(host, "C:seed!");
   expect(host.alive("A") && host.alive("B") && host.alive("C"), "b6.superseded-unknown-held");
   await first.reconcile(); await first.completion; await second.completion;
@@ -202,7 +198,7 @@ const racing: Case = async ({ host, start }) => {
   const first = start("B"); const second = start("C");
   await host.entered("race-B"); await host.entered("race-C");
   host.resume("race-B");
-  await until(() => first.inspect().publication.status === "committed", "b6.race-winner");
+  expect((await first.firstPublication).status === "committed", "b6.race-winner");
   host.resume("race-C");
   await first.completion; const losing = await second.completion;
   expect(losing.publication.status === "rejected" && losing.publication.receipt.reason === "head-conflict", "b6.canonical-race-decision");
@@ -232,7 +228,7 @@ const retention: Case = async ({ host, start }) => {
   const previous = host.runtime.invoke({ kind: "held-view", barrier: "retention" });
   await host.entered("retention");
   const update = start("B");
-  await until(() => update.inspect().publication.status === "committed", "b6.retention-publication");
+  expect((await update.firstPublication).status === "committed", "b6.retention-publication");
   const refused = host.runtime.startUpdate({ attemptId: "attempt/C", candidate: candidate("C") });
   expect(refused.status === "refused" && refused.reason === "retention-capacity", "b6.work-retention-budget");
   host.resume("retention"); await previous; await update.completion;
@@ -274,7 +270,7 @@ async function registrationIdentity({ host, start }: Scenario): Promise<void> {
   const pending = host.runtime.invoke({ kind: "held-view", barrier: "registered-A" });
   await host.entered("registered-A");
   const update = start("B");
-  await until(() => update.inspect().publication.status === "committed", "b6.registration-publication");
+  expect((await update.firstPublication).status === "committed", "b6.registration-publication");
   await view(host, "B:SEED");
   host.resume("registered-A"); await pending; await update.completion;
   const actual = returned(await host.runtime.invoke({ kind: "view" }), "b6.registration-identity");
@@ -286,7 +282,7 @@ async function abandonedWaiter({ host, start }: Scenario): Promise<void> {
   const observation = await Promise.race([work.then(() => "returned"), Promise.resolve("caller-stopped-waiting")]);
   expect(observation === "caller-stopped-waiting", "b6.separate-observer");
   const update = start("B");
-  await until(() => update.inspect().publication.status === "committed", "b6.abandoned-publication");
+  expect((await update.firstPublication).status === "committed", "b6.abandoned-publication");
   await view(host, "B:SEED");
   expect(host.alive("A") && host.releases("A") === 0, "b6.abandoned-owned-work");
   host.resume("abandoned");
@@ -313,9 +309,9 @@ async function multipleDelayed({ host, start }: Scenario): Promise<void> {
   host.authority.publicationMode("delayed");
   host.prepareAfter("C", "second-original-request");
   const first = start("B"); const second = start("C");
-  await until(() => first.inspect().publication.status === "unknown", "b6.first-original-request");
+  expect((await first.firstPublication).status === "unknown", "b6.first-original-request");
   host.resume("second-original-request");
-  await until(() => first.inspect().publication.status === "unknown" && second.inspect().publication.status === "unknown", "b6.two-original-requests");
+  expect((await second.firstPublication).status === "unknown" && first.inspect().publication.status === "unknown", "b6.two-original-requests");
   host.authority.finishPending();
   await first.reconcile(); await second.reconcile();
   const left = await first.completion; const right = await second.completion;
@@ -343,7 +339,7 @@ async function independentDomains(factory: HostFactory): Promise<void> {
       const work = held.runtime.invoke({ kind: "held-view", barrier: "independent" });
       await held.entered("independent");
       const heldUpdate = track(heldHandles, held.runtime.startUpdate({ attemptId: "same-attempt", candidate: candidate("B") }));
-      await until(() => heldUpdate.inspect().publication.status === "committed", "b6.independent-held");
+      expect((await heldUpdate.firstPublication).status === "committed", "b6.independent-held");
       const freeUpdate = track(freeHandles, free.runtime.startUpdate({ attemptId: "same-attempt", candidate: candidate("B") }));
       await freeUpdate.completion;
       await track(freeHandles, free.runtime.startUpdate({ attemptId: "next", candidate: candidate("C") })).completion;
@@ -444,7 +440,7 @@ async function selfRequestedUpdate({ host, start }: Scenario): Promise<void> {
   })]);
   const update = started[0];
   if (started.length !== 1 || update === undefined) { throw new Error("h1.original-request"); }
-  await until(() => update.inspect().publication.status === "unknown"
+  expect((await update.firstPublication).status === "unknown"
     && host.authority.observeHead().generationId === "B", "h1.original-publication");
   expect(host.alive("A") && host.alive("B") && host.releases("A") === 0, "h1.origin-custody");
   const replay = host.runtime.startUpdate({ attemptId: "self-request", candidate: candidate("B") });

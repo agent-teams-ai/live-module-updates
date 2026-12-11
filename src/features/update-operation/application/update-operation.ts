@@ -1,7 +1,7 @@
 import {
   copyAuthoritySnapshot, copyLookup, copyPublicationResult, copyUpdateRequest, updateBinding,
   type AuthoritySnapshot, type CandidateDescription, type CloseSnapshot,
-  type PublicationReceipt, type PublicationRequest, type RuntimeSnapshot, type StartUpdateResult,
+  type PublicationReceipt, type PublicationRequest, type PublicationState, type RuntimeSnapshot, type StartUpdateResult,
   type UpdateHandle, type UpdateLimits, type UpdateRequest, type UpdateSnapshot,
 } from "./models.ts";
 import type { InvocationBoundary } from "./invocation.ts";
@@ -88,7 +88,7 @@ function refresh<Args extends readonly unknown[], Result>(coordinator: Operation
   const { attempts } = coordinator;
   // Several native closes may settle in the same turn. Reclaim every eligible
   // exact owner before publishing a terminal snapshot, regardless of callback order.
-  for (const owner of owners(coordinator)) { forget(coordinator, owner); }
+  for (const owner of owners(coordinator)) { forget(owner); }
   for (const attempt of attempts.values()) {
     if (!attempt.settled && terminal(attempt)) {
       attempt.settled = true;
@@ -103,12 +103,11 @@ function refresh<Args extends readonly unknown[], Result>(coordinator: Operation
   coordinator.closeFlight.resolve(Object.freeze({ complete: current.ownershipReleased, snapshot: current }));
 }
 
-function forget<Args extends readonly unknown[], Result>(coordinator: OperationOwner<Args, Result>, owner: Owner<Args, Result>): void {
-  const { attempts } = coordinator;
+function forget<Args extends readonly unknown[], Result>(owner: Owner<Args, Result>): void {
   if (owner.pendingPreparation || owner.pendingPublication || !owner.retirementRequested || !owner.control) {return;}
   if (owner.control.forget().status === "forgotten") {
     owner.custody = undefined;
-    for (const attempt of attempts.values()) {if (attempt === owner) {attempt.candidateSlot = false;}}
+    owner.candidateSlot = false;
   }
 }
 
@@ -122,7 +121,7 @@ function retire<Args extends readonly unknown[], Result>(coordinator: OperationO
   try { closing = owner.control.close(); }
   catch (cause) { closing = Promise.reject(cause); }
   void closing.then(() => {
-    forget(coordinator, owner);
+    forget(owner);
     done.resolve();
     refresh(coordinator);
     return null;
@@ -169,6 +168,7 @@ function acceptReceipt<Args extends readonly unknown[], Result>(coordinator: Ope
   attempt.reservedPredecessor = undefined;
   if (result.status === "committed") {
     attempt.publication = Object.freeze({ status: "committed", receipt: result });
+    attempt.firstPublication.resolve(attempt.publication);
     attempt.candidateSlot = false;
     if (attempt.predecessor) {
       attempt.predecessor.retiringPredecessor = true;
@@ -181,6 +181,7 @@ function acceptReceipt<Args extends readonly unknown[], Result>(coordinator: Ope
     attempt.publication = result.status === "rejected"
       ? Object.freeze({ status: "rejected", receipt: result })
       : Object.freeze({ status: "refused", reason: result.reason });
+    attempt.firstPublication.resolve(attempt.publication);
     attempt.adoption = Object.freeze({ status: "not-requested" });
     retire(coordinator, attempt);
   }
@@ -193,6 +194,7 @@ function uncertain<Args extends readonly unknown[], Result>(coordinator: Operati
     return;
   }
   attempt.publication = Object.freeze({ status: "unknown", ...(cause !== undefined ? { cause } : {}) });
+  attempt.firstPublication.resolve(attempt.publication);
   refresh(coordinator);
 }
 
@@ -297,6 +299,7 @@ async function prepare<Args extends readonly unknown[], Result>(coordinator: Ope
     if (attempt.publication.status === "not-requested") {
       attempt.reservedPredecessor = undefined;
       attempt.adoption = Object.freeze({ status: "not-requested" });
+      attempt.firstPublication.resolve(attempt.publication);
       if (attempt.control) {retire(coordinator, attempt);}
       else if (attempt.custody) {void closeUnregistered(coordinator, attempt);}
       else {attempt.candidateSlot = false;}
@@ -338,7 +341,7 @@ async function retryOwner<Args extends readonly unknown[], Result>(coordinator: 
   const latest = owner.control.snapshot().cleanup.latest;
   if (!retryable(latest)) { return; }
   await owner.control.retryCleanup();
-  forget(coordinator, owner);
+  forget(owner);
   refresh(coordinator);
 }
 
@@ -399,18 +402,20 @@ function startUpdate<Args extends readonly unknown[], Result>(coordinator: Opera
     budget.add(baseline.head.generationId);
     if (budget.size > limits.maxRetainedPredecessors) {return Object.freeze({ status: "refused", reason: "retention-capacity" });}
   }
+  const firstPublication = Promise.withResolvers<PublicationState>();
   const completion = Promise.withResolvers<UpdateSnapshot>();
   // The handle closes over the subsequently assigned record; no external callback
   // can reach it before the record is registered below.
   const handle: UpdateHandle = Object.freeze({
     attemptId: request.attemptId,
+    firstPublication: firstPublication.promise,
     completion: completion.promise,
     inspect: () => snapshot(attempt),
     reconcile: () => reconcile(coordinator, attempt),
     retryCleanup: () => retryCleanup(coordinator, attempt),
   });
   const attempt: Attempt<Args, Result> = {
-    generationId: request.candidate.generationId, request, binding, completion, handle,
+    generationId: request.candidate.generationId, request, binding, firstPublication, completion, handle,
     baseline, predecessor: baseline ? ownerFor(coordinator, baseline.head.generationId) : undefined,
     control: undefined, custody: undefined, pendingPreparation: true, pendingPublication: false,
     retirementRequested: false, retiringPredecessor: false, retirementFlight: undefined,
@@ -427,6 +432,7 @@ function startUpdate<Args extends readonly unknown[], Result>(coordinator: Opera
     attempt.planning = Object.freeze({ status: "failed", cause: readIssue });
     attempt.adoption = Object.freeze({ status: "not-requested" });
     attempt.candidateSlot = false;
+    attempt.firstPublication.resolve(attempt.publication);
     refresh(coordinator);
   }
   return Object.freeze({ status: "started", handle });
@@ -464,6 +470,7 @@ export function createUpdateCoordinator<Args extends readonly unknown[], Result>
       retirementRequested: false,
       retiringPredecessor: false,
       retirementFlight: undefined,
+      candidateSlot: false,
     },
     closed: false,
     closeFlight: undefined,

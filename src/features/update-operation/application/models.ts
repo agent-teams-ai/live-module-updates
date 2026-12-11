@@ -105,6 +105,16 @@ export interface UpdateSnapshot {
 export interface UpdateHandle {
   readonly attemptId: string;
   readonly inspect: () => UpdateSnapshot;
+  /**
+   * Passive first actual publication/lookup observation, including unknown, or
+   * final not-requested after planning/preparation can no longer publish.
+   * Initial send/preparation states do not fulfill it. Expected protocol failures
+   * fulfill this union; they do not reject. Later knowledge is available through
+   * inspect/reconcile and cannot rewrite this original result or replayed Promise.
+   * This does not prove current head, useful adoption, retirement or released
+   * authority/native custody; actual preparation/publication can keep it pending.
+   */
+  readonly firstPublication: Promise<PublicationState>;
   /** Original logical result, possibly with authority/cleanup holds; later replies and retries cannot rewrite it. */
   readonly completion: Promise<UpdateSnapshot>;
   /** Consults the authority for this exact request, never creates a replacement attempt. */

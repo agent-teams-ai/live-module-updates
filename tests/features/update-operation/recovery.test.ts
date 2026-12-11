@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { setImmediate as turn } from "node:timers/promises";
 import test from "node:test";
 import { createScope } from "@get-modular/resources";
 import { createResourcesPreparation } from "../../../src/features/update-operation/adapters/resources.ts";
@@ -22,7 +21,9 @@ await test("a throwing fulfilled acknowledgement stays unknown and keeps real B 
   } });
   try {
     const update = host.start("B");
-    await turn();
+    const first = await update.firstPublication;
+    assert.equal(first.status, "unknown");
+    assert.equal(first.cause, failure);
     const unknown = update.inspect();
     assert.equal(unknown.publication.status, "unknown");
     assert.equal(unknown.publication.cause, failure);
@@ -34,6 +35,7 @@ await test("a throwing fulfilled acknowledgement stays unknown and keeps real B 
     assert.equal(useful.generationId, "B");
     await update.reconcile();
     const resolved = await update.completion;
+    assert.equal(await update.firstPublication, first);
     assert.equal(resolved.publication.status, "committed");
     assert.equal(resolved.adoption.status, "observed");
     assert.deepEqual(host.present, new Set(["B"]));

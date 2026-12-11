@@ -1,0 +1,6 @@
+{
+  "failure": "ENOSPC while retaining docs:find stdout, before preview command began",
+  "sourceBaseline": "43c03c7a66776b80e0348d4fe7b51032e8b97a8c",
+  "qualified": false,
+  "sourceMutation": false
+}

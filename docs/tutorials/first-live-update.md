@@ -23,6 +23,28 @@ small in-memory authority belongs to this consumer. It is an executable recipe
 for the three Host ports, not durable storage, a product Host or hostile-code
 isolation. Native-resource and persistent profiles have separate references.
 
+## Choose the work you actually own
+
+| Entry path | Work to do |
+| --- | --- |
+| Add a module to an existing qualified Host | Implement the capability's typed entry and ports, compatible retained accesses and actual resource ownership. Supply the existing Host's candidate description and preparation seam. Reuse its runtime, state and publication owner; the module does not construct another coordinator. |
+| Build the first Host for an application | Follow the installed exercise below, then implement the three Host ports against the application's actual owners. Run the eight authority laws and the selected useful, rejecting and native-cleanup cases. Record the [compact consumer profile](../architecture/agent-module-reference.md#declare-the-consumer-profile-before-implementing-its-adapter). |
+| Add an independent activation domain | Reuse the already qualified Host construction path with a distinct domain, canonical authority/state ownership, exact initial owner and finite limits. Qualify useful sibling work and independent teardown. Borrow shared infrastructure only under its existing owner; a second domain is not another coordinator over the same live authority. |
+
+Choose a cohesive capability as the replacement unit. Several modules that must
+stay coherent belong in one selected closure; 500 independent domains do not
+prove that a 500-member coherent composition was qualified. The
+[agent reference](../architecture/agent-module-reference.md) links the portable,
+GM, signed and native paths without making them prerequisites for this exercise.
+
+The exact transcript below retains the qualified **0.1.0** archive and its
+original compatible example pin. Current **0.2.0 source** adds the passive
+`firstPublication` observation; [its maintained caller](../../tests/module/publication-contract.ts)
+is compiled and executed against the providing artifact by the installed gate.
+Do not run that new caller against the old archive. The
+[current delivery ledger](../reference/lmu-scale-and-continuity-plan.md#11-acceptance-and-review-ledger)
+owns the new archive qualification and final tutorial pin.
+
 ## Prerequisites
 
 Use **Node 24.22.3 or 26.12.1**, npm executing under that runtime, a writable empty
@@ -156,6 +178,17 @@ The assertions observe useful B **before** releasing the held A call. Waiting
 for the entire update's completion before releasing A would deadlock this
 example: predecessor retirement is part of that completion. Publication, useful
 new work and complete retirement are separate observations.
+
+For a providing 0.2.0 artifact, the maintained `publication-contract.ts` caller
+reuses this scenario and awaits `handle.firstPublication` directly. Its expected
+useful result is identical. The Promise observes the first actual publication or
+explicit lookup result; it does not automatically reconcile. An actual `unknown`
+fulfills and remains the first result even if later reconciliation proves
+commitment. A final `not-requested` means that planning/preparation ended without
+publication; the initial preparation state does not fulfill it. See the
+[publication contract](../architecture/cooperative-operation-usage.md#observe-publication-without-waiting-for-retirement)
+for the distinctions between the first observation, current `inspect()`, useful
+adoption and original completion. This observation does not require a UI.
 
 Open `consumer-contract.ts` to follow the three supplied ports:
 

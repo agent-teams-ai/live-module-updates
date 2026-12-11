@@ -1,0 +1,30 @@
+{
+  "baseline": "43c03c7a66776b80e0348d4fe7b51032e8b97a8c",
+  "review": "round1-semantics",
+  "inputs": [
+    {
+      "source": "/tmp/lmu-scale-plan-core.md",
+      "retained": "/tmp/lmu-scale-plan-review-r1-semantics-inputs/lmu-scale-plan-core.md",
+      "bytes": 13244,
+      "sha256": "06047a39a474e01a1769c69808f50d2dd422a3c2ac538c10ad560ea9838853dc"
+    },
+    {
+      "source": "/tmp/lmu-scale-dx-plan-fragment.md",
+      "retained": "/tmp/lmu-scale-plan-review-r1-semantics-inputs/lmu-scale-dx-plan-fragment.md",
+      "bytes": 36119,
+      "sha256": "41adb34bf1afdc15b5479ab6054aacad13ae18273a6104f465d52eb816985934"
+    },
+    {
+      "source": "/tmp/lmu-scale-plan-delivery.md",
+      "retained": "/tmp/lmu-scale-plan-review-r1-semantics-inputs/lmu-scale-plan-delivery.md",
+      "bytes": 13711,
+      "sha256": "e4ab91c592b0a0af78f8fbcc57cd4618ed52490ac34c9e7e543cac7fab380248"
+    },
+    {
+      "source": "/tmp/lmu-scale-case-plan-fragment.md",
+      "retained": "/tmp/lmu-scale-plan-review-r1-semantics-inputs/lmu-scale-case-plan-fragment.md",
+      "bytes": 27256,
+      "sha256": "e09e5bf3e1189779786190f33bb7155a1751036a713ab52d7c6499699af18426"
+    }
+  ]
+}

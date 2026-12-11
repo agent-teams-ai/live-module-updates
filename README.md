@@ -40,19 +40,21 @@ for remaining work and [bootstrap status](BOOTSTRAP.md) for repository admission
 plugin, execution or product responsibilities into LMU. Runtime and Custody
 Keeper development are paused until the owner explicitly says **“ГО”**.
 
-The verified main checkpoint
-[`e525b133`](https://github.com/agent-teams-ai/live-module-updates/commit/e525b13352b2f17c3e04750797ec4fe899eacd5b)
-passed the complete [native campaign](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48583365598)
-on Node **24.22.3 and 26.12.1**: **138/138 per runtime**, with no failures,
-cancellations, skips or TODOs. The [packed consumer](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48583365474)
-passed **49/49**. The native campaign’s PostgreSQL report contains eight authority laws
-and **64 rows: 53 positive and 11 expected rejecting controls**. These nested
-reports are not added together as separate test totals.
+The private **0.2.0** source adds `UpdateHandle.firstPublication`: await the
+first actual publication or lookup observation without waiting for predecessor
+retirement. An `unknown` result remains the original first observation; current
+knowledge, useful adoption and actual resource release have separate contracts.
+The [usage guide](docs/architecture/cooperative-operation-usage.md#observe-publication-without-waiting-for-retirement)
+and [maintained providing consumer](tests/module/publication-contract.ts) show
+the narrow integration. Existing retained 0.1.0 artifacts do not provide this field.
 
-Private delivery uses the original qualified
-[retained archive and support contract](tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/README.md):
-pin the full merged retention commit and recorded integrity in the consumer's
-ordinary lock. [ADR-0001](docs/decisions/0001-cooperative-update-profile.md) and
+The [scale and continuity ledger](docs/reference/lmu-scale-and-continuity-plan.md#11-acceptance-and-review-ledger)
+owns exact source, review, 100/500 independent-domain, history, native CI and
+artifact-delivery evidence. Select the separately pinned qualified archive and
+compatible example from the [installed tutorial](docs/tutorials/first-live-update.md);
+keep the full merged retention commit and recorded integrity in the consumer's
+ordinary lock. A source version alone is not an installed-artifact qualification.
+[ADR-0001](docs/decisions/0001-cooperative-update-profile.md) and
 [ADR-0007](docs/decisions/0007-dual-node-private-qualification.md) define the
 selected profile. Public npm publication is not required by this private
 delivery decision. Consumer-specific authority, native behavior and product
@@ -64,6 +66,17 @@ The current completion map distinguishes that gate from repository onboarding
 and the paused or separately owned product profiles.
 
 ### Retained earlier qualification checkpoints
+
+The historical main checkpoint
+[`e525b133`](https://github.com/agent-teams-ai/live-module-updates/commit/e525b13352b2f17c3e04750797ec4fe899eacd5b)
+passed the complete [native campaign](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48583365598)
+on Node **24.22.3 and 26.12.1**: **138/138 per runtime**, with no failures,
+cancellations, skips or TODOs. The [packed consumer](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48583365474)
+passed **49/49**. Its PostgreSQL report contains eight authority laws and
+**64 rows: 53 positive and 11 expected rejecting controls**. These nested reports
+are not added together as separate test totals. Its original
+[retained 0.1.0 archive and support contract](tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/README.md)
+remain reproducible; they do not qualify the successor API.
 
 **Qualified private implementation delivered through [PR #9](https://github.com/agent-teams-ai/live-module-updates/pull/9).
 No npm release or product adoption is claimed.** The selected

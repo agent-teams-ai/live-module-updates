@@ -1,0 +1,289 @@
+{
+  "sourceHead": "48ed7704ae9e1a35837e544b4ba71ccb5df1f905",
+  "comparisonBase": "43c03c7a66776b80e0348d4fe7b51032e8b97a8c",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 10369,
+      "sha256": "832c5011b429484c1320bb00510e2f8b07fbdaed67858f3abde9149d4c56599d",
+      "changed": false
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 273,
+      "sha256": "b1da5d63921254c683802903f20ccb9d0a452b9837244014a5525cb2e0a7c558",
+      "changed": false
+    },
+    {
+      "path": "README.md",
+      "bytes": 17280,
+      "sha256": "9cd3d8bfd6e8bf57df2c61b92247fd99942b25db2d83b94700366736e0743115",
+      "changed": true
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 14025,
+      "sha256": "76c16d9366d0ff7cd7c998d965d4504781b004535f16e08f05f31d3303b28ebb",
+      "changed": true
+    },
+    {
+      "path": "docs/architecture/agent-module-reference.md",
+      "bytes": 17590,
+      "sha256": "dbaf7042d5d41aaf0c9047953f516beaf91715beebf658efd790031fbf774617",
+      "changed": true
+    },
+    {
+      "path": "docs/architecture/cooperative-operation-usage.md",
+      "bytes": 46793,
+      "sha256": "9a8b29427ffee9e9cd270eeea1f631162cc12149901a99bd93aa10342359f17a",
+      "changed": true
+    },
+    {
+      "path": "docs/architecture/source-ownership.md",
+      "bytes": 9915,
+      "sha256": "79983e1d9c81d9b0df903bf9c2de7f9ddcf0d89c669d0222dfc808be7364eecc",
+      "changed": false
+    },
+    {
+      "path": "docs/decisions/0001-cooperative-update-profile.md",
+      "bytes": 9723,
+      "sha256": "661000256c7f0789b5c7b49709853790852c88fa7acce7b9fb7af6451597f09a",
+      "changed": false
+    },
+    {
+      "path": "docs/decisions/0005-postgresql-authority-reference.md",
+      "bytes": 59545,
+      "sha256": "8e93360f65bc249dd2506c1bacdf8da309ecdd6c0759c219310fb2188a63b8bb",
+      "changed": false
+    },
+    {
+      "path": "docs/plans/competitive-extension-implementation-plan.md",
+      "bytes": 326078,
+      "sha256": "23d4c5cabb9c58947ef78c69149abd1b68921f79e8f0af7efef409c0e6caf8d5",
+      "changed": false
+    },
+    {
+      "path": "docs/reference/lmu-scale-and-continuity-plan.md",
+      "bytes": 89262,
+      "sha256": "2b9f7eb202d8a23515479451b7f79a02018040287a2ee1095010e4d50babc8eb",
+      "changed": true
+    },
+    {
+      "path": "docs/tutorials/first-live-update.md",
+      "bytes": 14860,
+      "sha256": "c186269ad144c81ccabb532dfedfa9f6025f78fb2cce9be349cce9c5aa1ed527",
+      "changed": true
+    },
+    {
+      "path": "package.json",
+      "bytes": 4436,
+      "sha256": "c94999c7e26829d2cebb87d3b5fb55221a04787b46a31a5e0a9ef74f9ce24388",
+      "changed": true
+    },
+    {
+      "path": "src/features/update-operation/application/cleanup-report.ts",
+      "bytes": 1879,
+      "sha256": "91dcdd83f26a7167c709ffd5c2ae78667e4ea077ddd3c72b7865c311c3d4efa0",
+      "changed": false
+    },
+    {
+      "path": "src/features/update-operation/application/generation.ts",
+      "bytes": 10295,
+      "sha256": "a7abda0f86072bf799cf76d926dbae75b1c1d6f40b4704d1be7633d5e73f1b6b",
+      "changed": false
+    },
+    {
+      "path": "src/features/update-operation/application/invocation.ts",
+      "bytes": 4603,
+      "sha256": "5447f41810d517e943a38d97dc839fe579be2b53927cbfede7e700892d94f1ac",
+      "changed": false
+    },
+    {
+      "path": "src/features/update-operation/application/models.ts",
+      "bytes": 11023,
+      "sha256": "276dc1c81f9ef05e97f65c94b20577b52fc969b4d996cb44a7c9ffeb4fa5e0da",
+      "changed": true
+    },
+    {
+      "path": "src/features/update-operation/application/operation-state.ts",
+      "bytes": 6008,
+      "sha256": "177ec6c107483a6534021300efd88f2db5e59331d2693a016de2ae4e31015a23",
+      "changed": true
+    },
+    {
+      "path": "src/features/update-operation/application/ports/authority.ts",
+      "bytes": 1013,
+      "sha256": "87935cfce9eb46a084bb0c01de6603938116ba1bff7ceefcd3a897962851923f",
+      "changed": false
+    },
+    {
+      "path": "src/features/update-operation/application/ports/lifetime.ts",
+      "bytes": 2477,
+      "sha256": "01b90f63e98ff3881e1c2a6885722e2f3c5acd4b410aeed523509ef5b4e974dd",
+      "changed": false
+    },
+    {
+      "path": "src/features/update-operation/application/update-operation.ts",
+      "bytes": 25522,
+      "sha256": "a5c19527f77bb93945387842699d921d4b233c0a2de11d1a60ae7316ae6fad32",
+      "changed": true
+    },
+    {
+      "path": "tests/features/update-operation/budget.test.ts",
+      "bytes": 7887,
+      "sha256": "545a648346c2f759bceeb2ca44ae71014bcc632dcdc4a0ad8ce13fe004d0ffbf",
+      "changed": true
+    },
+    {
+      "path": "tests/features/update-operation/first-publication.test.ts",
+      "bytes": 11823,
+      "sha256": "575af1d03e30665b70e55a7a1780ec8aeeab75b63f14230467a5b24fa12dd509",
+      "changed": true
+    },
+    {
+      "path": "tests/features/update-operation/operation.test.ts",
+      "bytes": 18336,
+      "sha256": "1cbb7f6bcc2615dd84ee3241e70209b4e4cdb6cfdb29319208e44ba27bfc8c0b",
+      "changed": true
+    },
+    {
+      "path": "tests/features/update-operation/ownership.test.ts",
+      "bytes": 7772,
+      "sha256": "0859ff0f4649faebd21a401df77784bd8a9ff0dec70f1976ba0d24cfcba25df9",
+      "changed": true
+    },
+    {
+      "path": "tests/features/update-operation/recovery-fixture.ts",
+      "bytes": 5730,
+      "sha256": "b6ef6805d567b3e356d7c8de70097f97d1c8b30301888431a44e6c636c041ca8",
+      "changed": true
+    },
+    {
+      "path": "tests/features/update-operation/recovery.test.ts",
+      "bytes": 4243,
+      "sha256": "5f3ddcbc79472b3f78994d0afedd36e37be22f9ee4fcba87adc747b72adc07b9",
+      "changed": true
+    },
+    {
+      "path": "tests/features/update-operation/shutdown.test.ts",
+      "bytes": 4613,
+      "sha256": "958e9cb7ac654a826c5407b60c9f2a78007a36aa101e0b4a88e49b48483193ff",
+      "changed": true
+    },
+    {
+      "path": "tests/module/adoption-workload-host.ts",
+      "bytes": 8337,
+      "sha256": "50aec929cb60c18fc467fa00c05cd46b42b87def2cafa6a75a7984afcf56346a",
+      "changed": true
+    },
+    {
+      "path": "tests/module/adoption-workload.test.ts",
+      "bytes": 4744,
+      "sha256": "5f33c72bf3c33cac3edf1d4b8a0484aacd2d3678971f77f3960e274fcba73dd9",
+      "changed": true
+    },
+    {
+      "path": "tests/module/adoption-workload.ts",
+      "bytes": 18104,
+      "sha256": "441dd976d634d5e16d4f6b6c9258dde5df268d7f5ffe02740b99e7170c5d7084",
+      "changed": true
+    },
+    {
+      "path": "tests/module/composed-fixture.ts",
+      "bytes": 16939,
+      "sha256": "d2be9ecbd386e0617488ffc7e2b021578e7218ec94cf472463a30663d7ceadf6",
+      "changed": false
+    },
+    {
+      "path": "tests/module/consumer-authority.ts",
+      "bytes": 4650,
+      "sha256": "f37476d45a67e551ab517c2194468a8948538093a4be30909972003733dcd5aa",
+      "changed": false
+    },
+    {
+      "path": "tests/module/consumer-contract.ts",
+      "bytes": 12448,
+      "sha256": "983c0cdf3028ed1bc18521c894d36ce229d09da3af40aefc2e4b8f0de537cd71",
+      "changed": true
+    },
+    {
+      "path": "tests/module/domain-scale-workload.test.ts",
+      "bytes": 2269,
+      "sha256": "b858fbf21a291a2e3df03b599ef2a40e97fc968902814bbbeda9e4eb61640a7c",
+      "changed": true
+    },
+    {
+      "path": "tests/module/domain-scale-workload.ts",
+      "bytes": 27984,
+      "sha256": "df46151380c6b96e8bfe01133821d40519315aff937ca3ab5787c36ddcf71eab",
+      "changed": true
+    },
+    {
+      "path": "tests/module/history-workload.test.ts",
+      "bytes": 567,
+      "sha256": "104b16446063a818addaab83068bf8574945f6e17fb9ad088945c2cc6b56c55f",
+      "changed": true
+    },
+    {
+      "path": "tests/module/history-workload.ts",
+      "bytes": 10382,
+      "sha256": "38008a8344b931ede71fe5942490ae78556d3d7a1ed7b0b839a46f6d4b7536df",
+      "changed": true
+    },
+    {
+      "path": "tests/module/host-cases.ts",
+      "bytes": 30546,
+      "sha256": "d3fb7a73c2c9f62e18b4cad5e8ee7e944566163df2b6241dfe792b5727bc98fa",
+      "changed": true
+    },
+    {
+      "path": "tests/module/host-contract.ts",
+      "bytes": 5087,
+      "sha256": "a2be9911f71d9e42eb93a8d4981dda541d865bed12a28ca942fc1440953daca6",
+      "changed": false
+    },
+    {
+      "path": "tests/module/native-node-authority.ts",
+      "bytes": 8748,
+      "sha256": "966e52828a9d1ca0234f7c8588e0f0a66f41f3932b3ea860f50ed90dfe523211",
+      "changed": true
+    },
+    {
+      "path": "tests/module/owned-runtime-authority-discriminator.test.ts",
+      "bytes": 7313,
+      "sha256": "d82f62cdba3545e9ca733dc3e231cdb0801f3e1b04e7c9717056256823b0f410",
+      "changed": true
+    },
+    {
+      "path": "tests/module/pack-operation.ts",
+      "bytes": 2565,
+      "sha256": "9df357dfa6989fa5db48c02ceeb1ee657355935dbc438694e2de47e3460dc8a5",
+      "changed": false
+    },
+    {
+      "path": "tests/module/packed-consumer.test.ts",
+      "bytes": 24233,
+      "sha256": "437b8a06c48f03ea7b0c92d49e720e2a7db25e4d655148e6fab9b2a449a276b4",
+      "changed": true
+    },
+    {
+      "path": "tests/module/publication-contract.ts",
+      "bytes": 720,
+      "sha256": "ad7cb7ab003b5d2a810eb89dc2afe1d5a706b1901cdf995421a18f89c43878f6",
+      "changed": true
+    },
+    {
+      "path": "tests/module/state-readiness-workload.ts",
+      "bytes": 17105,
+      "sha256": "1a356e1cad5500b4a5620e219b3e67edc70caafc3bbbdcdaf087f2be401bd9ff",
+      "changed": true
+    },
+    {
+      "path": "tests/qualification/composed-document/reference.package.json",
+      "bytes": 752,
+      "sha256": "350857b5e0dd16e6e205c6068538d89393499812e26abd4f98ea188b119e1cb3",
+      "changed": true
+    }
+  ],
+  "verification": "All copied repository inputs independently byte-compared with the frozen Git object; no working-tree mutation or test execution."
+}
