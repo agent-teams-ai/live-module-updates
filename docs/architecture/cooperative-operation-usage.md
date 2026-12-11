@@ -60,6 +60,24 @@ registered descendants keep the aggregate operation pending. Descendants use
 their own supplied contexts for further work; retaining the parent's context
 is not an alternative lifetime contract.
 
+### Select the actual work boundary
+
+Record the supported shape in the consumer's existing adoption document before
+implementing its ports. The profile name alone does not qualify every shape:
+
+| Work shape | Required owner boundary |
+| --- | --- |
+| Finite query or command | One facade admission and its registered bound descendants. |
+| Bounded stream | Consumption, acknowledgement and finalization remain inside the admitted lifetime; use the [scoped stream reference](../decisions/0004-scoped-document-stream-reference.md). |
+| Event-driven capability | An explicitly owned ingress admits finite calls through the stable facade. Its exact callback, registration and shutdown need their own native evidence. |
+| Autonomous timer, watcher or queue loop | Declaring a returned Promise is insufficient. Select and qualify the actual work, ingress and native lifetime owner before claiming live replacement. |
+| Exclusive listener or shared singleton | Select a separately qualified transfer, drain or outer restart policy; a compatible function signature does not permit simultaneous exclusive owners. |
+
+Preparation may acquire owned resources and initialize private candidate state.
+It must not silently admit a second independent business-event consumer beside A.
+Publication and receiver authority still own whether candidate work may affect
+shared state or external systems; acquisition under custody is not that grant.
+
 ## Keep the owners distinct
 
 | Owner | Contract it must implement |
@@ -120,6 +138,20 @@ reasoned `refused`. It may use the detached current snapshot, but that snapshot
 does not freeze mutable grants, head or state until publication. Unsupported
 contracts fail before preparation evaluates candidate code.
 
+Shared-state compatibility must cover every still-permitted access by active
+or retained generations, not only the current head and candidate. With A retained
+and B current, a C that
+is compatible with B can still invalidate data that A will read after `await`.
+The selected baseline borrows compatible canonical state; it does not implement
+arbitrary schema migration. The state owner must preserve the declared overlap
+contract or refuse the transition. Mutable conditions belong in the owner's
+publication/effect checks, not only in an earlier compatibility result.
+An old writer that has been fenced must receive the receiver's declared refusal;
+retaining it does not require granting it a write against the new state.
+Generation affinity does not grant stale writes or a snapshot transaction across
+independent activation domains. A stronger mixed-schema or cross-domain profile
+needs its own contract and evidence.
+
 ### Preparation and native custody
 
 `PreparationPort.open` synchronously creates an inert owner. External acquisition
@@ -130,6 +162,15 @@ LMU captures that original callable with its prepared receiver; later replacemen
 of the object's `invoke` property does not change the installed entry. The Host
 must likewise retain original initial-generation callbacks and their receivers
 before evaluation or transfer.
+
+Resolving `prepare()` means the candidate can accept its first supported
+invocation under the capability's declared readiness contract. Complete mandatory
+startup before resolving; do not leave a required connection or index in an
+unowned background task. Intentional lazy acquisition is allowed only as part of
+the admitted capability's explicit behavior and actual lifetime. This is a
+consumer-specific readiness obligation, not a universal warm-up or health API.
+Publication can immediately route new calls to B; the later adoption probe
+cannot serve as a pre-publication readiness gate.
 
 `createResourcesPreparation` supplies that owner using a public Resources scope.
 Its callback receives the ordinary preparation context and the native Resources
@@ -191,6 +232,20 @@ a failed provider call.
 Returned and failed provider outcomes include their actual generation ID;
 pre-admission refusals do not invent one.
 
+| Invocation observation | What the caller may conclude |
+| --- | --- |
+| `returned` | The provider returned its value. Business success and domain refusal remain defined by the capability result. |
+| `failed` | The provider failed after admission; it may already have performed an effect. This is not evidence that retry is safe. |
+| `refused` | LMU did not enter this provider invocation. Handle the specific admission reason; do not infer a rollback of other work. |
+| Caller stops waiting or times out | The invocation may still be running and retain native resources. Observation cancellation is not physical cancellation. |
+| A registered child fails | Its actual work remains accounted for; the parent must explicitly interpret its tagged outcome. |
+
+`UpdateRequest.attemptId` identifies a generation replacement, not a business
+command's idempotency key. Do not automatically repeat a failed business command
+against the new generation. Any retry, effect receipt or deduplication belongs
+to the capability and its actual state/effect receiver. LMU adds no hidden retry
+of provider behavior.
+
 Returned values follow the capability's own data-ownership contract. They may be
 ordinary owned data or borrowed data with a separate valid owner. The generic
 `Result` type does not inspect or sanitize that object graph. Returning a raw
@@ -198,11 +253,26 @@ provider, resource or callback does not create a lease or extend generation
 custody beyond invocation completion; a longer-lived handle needs an explicit
 qualified ownership contract.
 
+The same rule applies to arguments, including adoption-probe arguments: LMU
+does not deep-copy or freeze the capability's value graph. Specify owned,
+borrowed or snapshot semantics and permitted mutation across `await` in that
+capability's contract. Capturing a generation preserves code affinity, not a
+snapshot of arbitrary argument objects or shared business state.
+
 `startUpdate` validates and reserves an attempt before candidate effects. A
 matching replay returns the same handle. A changed payload, exhausted limit,
 reused generation identity or closed runtime refuses before new acquisition.
 An accepted attempt may subsequently report a planning or preparation failure;
 it retains its original history slot and any actual custody it acquired.
+
+Multiple candidates may prepare concurrently against the same baseline within
+the selected limits. Conditional publication decides which transition can
+commit. `startUpdate` promises neither FIFO nor latest-request-wins ordering,
+automatic rebase or automatic retry. A losing attempt retains its original
+result; replanning against a new head requires a new authorized attempt and a
+fresh generation identity. Product-specific serialization or coalescing belongs
+to the management owner and must preserve these original-attempt facts. See the
+[existing concurrent-candidate control](../../tests/features/update-operation/budget.test.ts).
 
 Use a handle's `inspect()` for current facts and `completion` for the original
 terminal observation. `reconcile()` consults the authority for that same request;
@@ -225,6 +295,12 @@ after committed publication. A later C cannot accidentally satisfy a probe for
 B. An already superseded generation reports `superseded`, and a failed useful
 probe does not silently roll back an authoritative transition.
 
+The probe is a real capability invocation. Choose a read-only useful operation,
+or explicitly qualify its authorization, effects and idempotency policy for
+the arguments reused by this runtime. A probe exception or rejected useful
+result does not prove that its effect was absent. Its observation neither
+reverses the publication nor authorizes a replay of a business command.
+
 Read the independent facts rather than one success flag:
 
 | Observation | Meaning |
@@ -236,6 +312,26 @@ Read the independent facts rather than one success flag:
 | `holds` | Remaining preparation, publication uncertainty, actual authority calls, work, cleanup or reservation obligations |
 | `settled` | The original logical operation observation is terminal; authority calls or cleanup debt may still remain |
 | `RuntimeSnapshot.ownershipReleased` | Current closed-runtime ownership is discharged according to captured native reports, including actual authority calls and unregistered custody |
+
+### Observe publication without waiting for retirement
+
+A consumer that exposes update progress must distinguish current B from A's
+unfinished retirement. Use the existing owner notification/query boundary and the original
+handle's `inspect()` facts; `completion` is not an early publication event.
+The maintained consumer uses an authority-owned notification to synchronize its
+held-call exercise. That helper is a TEST observation, not another active head
+or a general notification API supplied by LMU.
+
+Bind observations to domain and original attempt. A current head, a successful
+B call and a committed original receipt are distinct facts: B can serve while
+the acknowledgement is lost and the attempt remains `unknown`. Do not invent a
+terminal result from a head observation, a polling deadline or a notification.
+Inspect/reconcile the original attempt through its existing owner route. An
+observer's failure does not cancel publication, release custody or permit a new
+effect. Product progress transport must preserve that distinction, even when
+it presents publication, useful behavior and draining as separate UI stages.
+The public handle currently has no separate publication Promise or subscription;
+do not make one an assumed cross-project API without its own reviewed contract.
 
 ## Retirement, retries and shutdown
 

@@ -8,6 +8,7 @@ export type InvocationRefusal =
   | "work-capacity"
   | "boundary-closed";
 
+/** Provider failure does not prove absence of an effect or authorize a retry. */
 export type InvocationOutcome<Result> =
   | { readonly status: "returned"; readonly generationId: string; readonly value: Result }
   | { readonly status: "failed"; readonly generationId: string; readonly cause: unknown }
