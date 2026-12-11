@@ -1,0 +1,1546 @@
+{
+  "purpose": "Canonical authoring reproduction for the LMU planning packet; not implementation qualification.",
+  "sourceBaseline": "9fe378faf3f6f8dbc349b77812960107d4405714",
+  "reviewedContentSource": "c9f2418601a699ce966ad9c5e80745a76a4bf25b",
+  "completedAuthoring": {
+    "node": "v24.24.0",
+    "pnpm": "11.28.10",
+    "docsProtocol": "0.6.2",
+    "documentAuthoring": "0.3.2",
+    "repositoryMutation": "0.2.2",
+    "nodeOptions": "--max-old-space-size=256",
+    "targetRoot": "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+    "successfulApplyReceipts": 6,
+    "interruptedAppliesCompletedByRecovery": 1,
+    "documents": [
+      {
+        "path": "docs/reference/lmu-adoption-programme.md",
+        "previewExecution": {
+          "arguments": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+            "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/pnpm/bin/pnpm.cjs",
+            "--ignore-scripts",
+            "exec",
+            "docs-protocol",
+            "new",
+            "--consumer",
+            "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+            "--profile",
+            "docs.config.yaml",
+            "--type",
+            "reference",
+            "--id",
+            "docs.reference.lmu-adoption-programme",
+            "--title",
+            "LMU adoption programme",
+            "--owner",
+            "live-module-updates/maintainers",
+            "--summary",
+            "Подробная программа DX и повторяемого внедрения LMU: границы, зависимости, оценки, критерии готовности и отдельные владельцы.",
+            "--slug",
+            "lmu-adoption-programme",
+            "--dry-run",
+            "--json"
+          ],
+          "exitCode": 0,
+          "root": "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+          "runtime": "v24.24.0",
+          "nodeOptions": "--max-old-space-size=256",
+          "previouslyReviewedPlan": null
+        },
+        "preview": {
+          "schemaVersion": 2,
+          "protocol": {
+            "id": "agent-teams.docs-protocol",
+            "version": 1
+          },
+          "command": "docs.new",
+          "outcome": "success",
+          "diagnostics": [],
+          "result": {
+            "kind": "new",
+            "reservation": "none",
+            "writeState": "preview",
+            "documentPath": "docs/reference/lmu-adoption-programme.md",
+            "planDigest": "sha256:d9f05cab01646c236cde2f0937fec9085d10146437de4550f6d1db6028dbccac",
+            "compiled": {
+              "schemaVersion": 1,
+              "document": {
+                "content": "---\nid: docs.reference.lmu-adoption-programme\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: \"Подробная программа DX и повторяемого внедрения LMU: границы, зависимости, оценки, критерии готовности и отдельные владельцы.\"\n---\n\n# LMU adoption programme\n\n## Overview\n\nREPLACE_ME\n\n## Contract\n\nREPLACE_ME\n\n## Examples\n\nREPLACE_ME\n",
+                "digest": "sha256:ae5e33299fdaf46fb98d4c837e77325e17e7edf83981a78693e1b1d17383b9f0",
+                "mediaType": "text/markdown; charset=utf-8",
+                "size": 461
+              },
+              "frontmatter": "id: docs.reference.lmu-adoption-programme\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: \"Подробная программа DX и повторяемого внедрения LMU: границы, зависимости, оценки, критерии готовности и отдельные владельцы.\"",
+              "metadata": {
+                "id": "docs.reference.lmu-adoption-programme",
+                "type": "reference",
+                "status": "proposed",
+                "owner": "live-module-updates/maintainers",
+                "summary": "Подробная программа DX и повторяемого внедрения LMU: границы, зависимости, оценки, критерии готовности и отдельные владельцы."
+              },
+              "relations": {
+                "blockedBy": [],
+                "related": []
+              },
+              "anchors": []
+            },
+            "reachability": {
+              "state": "not-required",
+              "reason": "Deterministic catalog and context projection provide reachability without duplicating manual indexes."
+            }
+          }
+        },
+        "applyExecution": {
+          "arguments": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+            "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/pnpm/bin/pnpm.cjs",
+            "--ignore-scripts",
+            "exec",
+            "docs-protocol",
+            "new",
+            "--consumer",
+            "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+            "--profile",
+            "docs.config.yaml",
+            "--type",
+            "reference",
+            "--id",
+            "docs.reference.lmu-adoption-programme",
+            "--title",
+            "LMU adoption programme",
+            "--owner",
+            "live-module-updates/maintainers",
+            "--summary",
+            "Подробная программа DX и повторяемого внедрения LMU: границы, зависимости, оценки, критерии готовности и отдельные владельцы.",
+            "--slug",
+            "lmu-adoption-programme",
+            "--apply",
+            "--expect",
+            "sha256:d9f05cab01646c236cde2f0937fec9085d10146437de4550f6d1db6028dbccac",
+            "--json"
+          ],
+          "exitCode": 0,
+          "root": "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+          "runtime": "v24.24.0",
+          "nodeOptions": "--max-old-space-size=256",
+          "previouslyReviewedPlan": "sha256:d9f05cab01646c236cde2f0937fec9085d10146437de4550f6d1db6028dbccac"
+        },
+        "verifiedScaffoldDigest": "sha256:ae5e33299fdaf46fb98d4c837e77325e17e7edf83981a78693e1b1d17383b9f0",
+        "apply": {
+          "schemaVersion": 2,
+          "protocol": {
+            "id": "agent-teams.docs-protocol",
+            "version": 1
+          },
+          "command": "docs.new",
+          "outcome": "success",
+          "diagnostics": [],
+          "result": {
+            "kind": "new",
+            "reservation": "none",
+            "writeState": "applied",
+            "documentPath": "docs/reference/lmu-adoption-programme.md",
+            "planDigest": "sha256:d9f05cab01646c236cde2f0937fec9085d10146437de4550f6d1db6028dbccac",
+            "compiled": {
+              "schemaVersion": 1,
+              "document": {
+                "content": "---\nid: docs.reference.lmu-adoption-programme\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: \"Подробная программа DX и повторяемого внедрения LMU: границы, зависимости, оценки, критерии готовности и отдельные владельцы.\"\n---\n\n# LMU adoption programme\n\n## Overview\n\nREPLACE_ME\n\n## Contract\n\nREPLACE_ME\n\n## Examples\n\nREPLACE_ME\n",
+                "digest": "sha256:ae5e33299fdaf46fb98d4c837e77325e17e7edf83981a78693e1b1d17383b9f0",
+                "mediaType": "text/markdown; charset=utf-8",
+                "size": 461
+              },
+              "frontmatter": "id: docs.reference.lmu-adoption-programme\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: \"Подробная программа DX и повторяемого внедрения LMU: границы, зависимости, оценки, критерии готовности и отдельные владельцы.\"",
+              "metadata": {
+                "id": "docs.reference.lmu-adoption-programme",
+                "type": "reference",
+                "status": "proposed",
+                "owner": "live-module-updates/maintainers",
+                "summary": "Подробная программа DX и повторяемого внедрения LMU: границы, зависимости, оценки, критерии готовности и отдельные владельцы."
+              },
+              "relations": {
+                "blockedBy": [],
+                "related": []
+              },
+              "anchors": []
+            },
+            "receiptDigest": "sha256:879976c0bb1abe7ae457fb58722337f06407a15bd04305a2cb9b3d61ee881803",
+            "receiptOutcome": "applied",
+            "receipt": {
+              "outcome": "applied",
+              "commit": {
+                "state": "committed",
+                "publication": "published",
+                "recoverability": "not-required"
+              },
+              "directoryMaterialization": {
+                "observedCreatedDirectories": [],
+                "plannedDirectories": [],
+                "state": "none-created"
+              }
+            },
+            "reachability": {
+              "state": "not-required",
+              "reason": "Deterministic catalog and context projection provide reachability without duplicating manual indexes."
+            }
+          }
+        },
+        "completionKind": "successful-apply-receipt"
+      },
+      {
+        "path": "docs/reference/lmu-adoption-dx-plan.md",
+        "previewExecution": {
+          "arguments": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+            "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/pnpm/bin/pnpm.cjs",
+            "--ignore-scripts",
+            "exec",
+            "docs-protocol",
+            "new",
+            "--consumer",
+            "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+            "--profile",
+            "docs.config.yaml",
+            "--type",
+            "reference",
+            "--id",
+            "docs.reference.lmu-adoption-dx-plan",
+            "--title",
+            "LMU adoption DX plan",
+            "--owner",
+            "live-module-updates/maintainers",
+            "--summary",
+            "План первого полезного installed-consumer пути, Host recipes, диагностики, документации и независимого воспроизведения LMU.",
+            "--slug",
+            "lmu-adoption-dx-plan",
+            "--dry-run",
+            "--json"
+          ],
+          "exitCode": 0,
+          "root": "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+          "runtime": "v24.24.0",
+          "nodeOptions": "--max-old-space-size=256",
+          "previouslyReviewedPlan": null
+        },
+        "preview": {
+          "schemaVersion": 2,
+          "protocol": {
+            "id": "agent-teams.docs-protocol",
+            "version": 1
+          },
+          "command": "docs.new",
+          "outcome": "success",
+          "diagnostics": [],
+          "result": {
+            "kind": "new",
+            "reservation": "none",
+            "writeState": "preview",
+            "documentPath": "docs/reference/lmu-adoption-dx-plan.md",
+            "planDigest": "sha256:ec9ef420670eeed580f1102d15fb0249b8b3396aa8135c2b231484a45c50663b",
+            "compiled": {
+              "schemaVersion": 1,
+              "document": {
+                "content": "---\nid: docs.reference.lmu-adoption-dx-plan\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: План первого полезного installed-consumer пути, Host recipes, диагностики, документации и независимого воспроизведения LMU.\n---\n\n# LMU adoption DX plan\n\n## Overview\n\nREPLACE_ME\n\n## Contract\n\nREPLACE_ME\n\n## Examples\n\nREPLACE_ME\n",
+                "digest": "sha256:bc188af966482529b3e7a8f55aaafd0adf12a227372ff8b8ecd992953376c838",
+                "mediaType": "text/markdown; charset=utf-8",
+                "size": 427
+              },
+              "frontmatter": "id: docs.reference.lmu-adoption-dx-plan\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: План первого полезного installed-consumer пути, Host recipes, диагностики, документации и независимого воспроизведения LMU.",
+              "metadata": {
+                "id": "docs.reference.lmu-adoption-dx-plan",
+                "type": "reference",
+                "status": "proposed",
+                "owner": "live-module-updates/maintainers",
+                "summary": "План первого полезного installed-consumer пути, Host recipes, диагностики, документации и независимого воспроизведения LMU."
+              },
+              "relations": {
+                "blockedBy": [],
+                "related": []
+              },
+              "anchors": []
+            },
+            "reachability": {
+              "state": "not-required",
+              "reason": "Deterministic catalog and context projection provide reachability without duplicating manual indexes."
+            }
+          }
+        },
+        "applyExecution": {
+          "arguments": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+            "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/pnpm/bin/pnpm.cjs",
+            "--ignore-scripts",
+            "exec",
+            "docs-protocol",
+            "new",
+            "--consumer",
+            "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+            "--profile",
+            "docs.config.yaml",
+            "--type",
+            "reference",
+            "--id",
+            "docs.reference.lmu-adoption-dx-plan",
+            "--title",
+            "LMU adoption DX plan",
+            "--owner",
+            "live-module-updates/maintainers",
+            "--summary",
+            "План первого полезного installed-consumer пути, Host recipes, диагностики, документации и независимого воспроизведения LMU.",
+            "--slug",
+            "lmu-adoption-dx-plan",
+            "--apply",
+            "--expect",
+            "sha256:ec9ef420670eeed580f1102d15fb0249b8b3396aa8135c2b231484a45c50663b",
+            "--json"
+          ],
+          "exitCode": 0,
+          "root": "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+          "runtime": "v24.24.0",
+          "nodeOptions": "--max-old-space-size=256",
+          "previouslyReviewedPlan": "sha256:ec9ef420670eeed580f1102d15fb0249b8b3396aa8135c2b231484a45c50663b"
+        },
+        "verifiedScaffoldDigest": "sha256:bc188af966482529b3e7a8f55aaafd0adf12a227372ff8b8ecd992953376c838",
+        "apply": {
+          "schemaVersion": 2,
+          "protocol": {
+            "id": "agent-teams.docs-protocol",
+            "version": 1
+          },
+          "command": "docs.new",
+          "outcome": "success",
+          "diagnostics": [],
+          "result": {
+            "kind": "new",
+            "reservation": "none",
+            "writeState": "applied",
+            "documentPath": "docs/reference/lmu-adoption-dx-plan.md",
+            "planDigest": "sha256:ec9ef420670eeed580f1102d15fb0249b8b3396aa8135c2b231484a45c50663b",
+            "compiled": {
+              "schemaVersion": 1,
+              "document": {
+                "content": "---\nid: docs.reference.lmu-adoption-dx-plan\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: План первого полезного installed-consumer пути, Host recipes, диагностики, документации и независимого воспроизведения LMU.\n---\n\n# LMU adoption DX plan\n\n## Overview\n\nREPLACE_ME\n\n## Contract\n\nREPLACE_ME\n\n## Examples\n\nREPLACE_ME\n",
+                "digest": "sha256:bc188af966482529b3e7a8f55aaafd0adf12a227372ff8b8ecd992953376c838",
+                "mediaType": "text/markdown; charset=utf-8",
+                "size": 427
+              },
+              "frontmatter": "id: docs.reference.lmu-adoption-dx-plan\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: План первого полезного installed-consumer пути, Host recipes, диагностики, документации и независимого воспроизведения LMU.",
+              "metadata": {
+                "id": "docs.reference.lmu-adoption-dx-plan",
+                "type": "reference",
+                "status": "proposed",
+                "owner": "live-module-updates/maintainers",
+                "summary": "План первого полезного installed-consumer пути, Host recipes, диагностики, документации и независимого воспроизведения LMU."
+              },
+              "relations": {
+                "blockedBy": [],
+                "related": []
+              },
+              "anchors": []
+            },
+            "receiptDigest": "sha256:b8fb1dbd2d4ec16ecf9f320056f3dee5fb8f953e98f378ff810657b8b1b2f6e7",
+            "receiptOutcome": "applied",
+            "receipt": {
+              "outcome": "applied",
+              "commit": {
+                "state": "committed",
+                "publication": "published",
+                "recoverability": "not-required"
+              },
+              "directoryMaterialization": {
+                "observedCreatedDirectories": [],
+                "plannedDirectories": [],
+                "state": "none-created"
+              }
+            },
+            "reachability": {
+              "state": "not-required",
+              "reason": "Deterministic catalog and context projection provide reachability without duplicating manual indexes."
+            }
+          }
+        },
+        "completionKind": "successful-apply-receipt"
+      },
+      {
+        "path": "docs/reference/lmu-adoption-multiproject-plan.md",
+        "previewExecution": {
+          "arguments": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+            "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/pnpm/bin/pnpm.cjs",
+            "--ignore-scripts",
+            "exec",
+            "docs-protocol",
+            "new",
+            "--consumer",
+            "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+            "--profile",
+            "docs.config.yaml",
+            "--type",
+            "reference",
+            "--id",
+            "docs.reference.lmu-adoption-multiproject-plan",
+            "--title",
+            "LMU adoption multiproject plan",
+            "--owner",
+            "live-module-updates/maintainers",
+            "--summary",
+            "План повторного использования LMU между независимыми проектами без дублирования authority, state, grants, resolver и lifetime.",
+            "--slug",
+            "lmu-adoption-multiproject-plan",
+            "--dry-run",
+            "--json"
+          ],
+          "exitCode": 0,
+          "root": "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+          "runtime": "v24.24.0",
+          "nodeOptions": "--max-old-space-size=256",
+          "previouslyReviewedPlan": null
+        },
+        "preview": {
+          "schemaVersion": 2,
+          "protocol": {
+            "id": "agent-teams.docs-protocol",
+            "version": 1
+          },
+          "command": "docs.new",
+          "outcome": "success",
+          "diagnostics": [],
+          "result": {
+            "kind": "new",
+            "reservation": "none",
+            "writeState": "preview",
+            "documentPath": "docs/reference/lmu-adoption-multiproject-plan.md",
+            "planDigest": "sha256:03f3d404915ccf0e222e02edb72e95d67e1d6be244edf0a951a2934073983cd9",
+            "compiled": {
+              "schemaVersion": 1,
+              "document": {
+                "content": "---\nid: docs.reference.lmu-adoption-multiproject-plan\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: План повторного использования LMU между независимыми проектами без дублирования authority, state, grants, resolver и lifetime.\n---\n\n# LMU adoption multiproject plan\n\n## Overview\n\nREPLACE_ME\n\n## Contract\n\nREPLACE_ME\n\n## Examples\n\nREPLACE_ME\n",
+                "digest": "sha256:3e8dfc03909a1ac19b0f0846ee8ee09e4432cafd5bebf4255be84036c53e467d",
+                "mediaType": "text/markdown; charset=utf-8",
+                "size": 444
+              },
+              "frontmatter": "id: docs.reference.lmu-adoption-multiproject-plan\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: План повторного использования LMU между независимыми проектами без дублирования authority, state, grants, resolver и lifetime.",
+              "metadata": {
+                "id": "docs.reference.lmu-adoption-multiproject-plan",
+                "type": "reference",
+                "status": "proposed",
+                "owner": "live-module-updates/maintainers",
+                "summary": "План повторного использования LMU между независимыми проектами без дублирования authority, state, grants, resolver и lifetime."
+              },
+              "relations": {
+                "blockedBy": [],
+                "related": []
+              },
+              "anchors": []
+            },
+            "reachability": {
+              "state": "not-required",
+              "reason": "Deterministic catalog and context projection provide reachability without duplicating manual indexes."
+            }
+          }
+        },
+        "applyExecution": {
+          "arguments": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+            "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/pnpm/bin/pnpm.cjs",
+            "--ignore-scripts",
+            "exec",
+            "docs-protocol",
+            "new",
+            "--consumer",
+            "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+            "--profile",
+            "docs.config.yaml",
+            "--type",
+            "reference",
+            "--id",
+            "docs.reference.lmu-adoption-multiproject-plan",
+            "--title",
+            "LMU adoption multiproject plan",
+            "--owner",
+            "live-module-updates/maintainers",
+            "--summary",
+            "План повторного использования LMU между независимыми проектами без дублирования authority, state, grants, resolver и lifetime.",
+            "--slug",
+            "lmu-adoption-multiproject-plan",
+            "--apply",
+            "--expect",
+            "sha256:03f3d404915ccf0e222e02edb72e95d67e1d6be244edf0a951a2934073983cd9",
+            "--json"
+          ],
+          "exitCode": 0,
+          "root": "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+          "runtime": "v24.24.0",
+          "nodeOptions": "--max-old-space-size=256",
+          "previouslyReviewedPlan": "sha256:03f3d404915ccf0e222e02edb72e95d67e1d6be244edf0a951a2934073983cd9"
+        },
+        "verifiedScaffoldDigest": "sha256:3e8dfc03909a1ac19b0f0846ee8ee09e4432cafd5bebf4255be84036c53e467d",
+        "apply": {
+          "schemaVersion": 2,
+          "protocol": {
+            "id": "agent-teams.docs-protocol",
+            "version": 1
+          },
+          "command": "docs.new",
+          "outcome": "success",
+          "diagnostics": [],
+          "result": {
+            "kind": "new",
+            "reservation": "none",
+            "writeState": "applied",
+            "documentPath": "docs/reference/lmu-adoption-multiproject-plan.md",
+            "planDigest": "sha256:03f3d404915ccf0e222e02edb72e95d67e1d6be244edf0a951a2934073983cd9",
+            "compiled": {
+              "schemaVersion": 1,
+              "document": {
+                "content": "---\nid: docs.reference.lmu-adoption-multiproject-plan\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: План повторного использования LMU между независимыми проектами без дублирования authority, state, grants, resolver и lifetime.\n---\n\n# LMU adoption multiproject plan\n\n## Overview\n\nREPLACE_ME\n\n## Contract\n\nREPLACE_ME\n\n## Examples\n\nREPLACE_ME\n",
+                "digest": "sha256:3e8dfc03909a1ac19b0f0846ee8ee09e4432cafd5bebf4255be84036c53e467d",
+                "mediaType": "text/markdown; charset=utf-8",
+                "size": 444
+              },
+              "frontmatter": "id: docs.reference.lmu-adoption-multiproject-plan\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: План повторного использования LMU между независимыми проектами без дублирования authority, state, grants, resolver и lifetime.",
+              "metadata": {
+                "id": "docs.reference.lmu-adoption-multiproject-plan",
+                "type": "reference",
+                "status": "proposed",
+                "owner": "live-module-updates/maintainers",
+                "summary": "План повторного использования LMU между независимыми проектами без дублирования authority, state, grants, resolver и lifetime."
+              },
+              "relations": {
+                "blockedBy": [],
+                "related": []
+              },
+              "anchors": []
+            },
+            "receiptDigest": "sha256:f0a16cbd7151b3be0e7805f1257b67432d418e2354f36867bbaeb3db06daeb3d",
+            "receiptOutcome": "applied",
+            "receipt": {
+              "outcome": "applied",
+              "commit": {
+                "state": "committed",
+                "publication": "published",
+                "recoverability": "not-required"
+              },
+              "directoryMaterialization": {
+                "observedCreatedDirectories": [],
+                "plannedDirectories": [],
+                "state": "none-created"
+              }
+            },
+            "reachability": {
+              "state": "not-required",
+              "reason": "Deterministic catalog and context projection provide reachability without duplicating manual indexes."
+            }
+          }
+        },
+        "completionKind": "successful-apply-receipt"
+      },
+      {
+        "path": "docs/reference/lmu-adoption-operations-plan.md",
+        "previewExecution": {
+          "arguments": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+            "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/pnpm/bin/pnpm.cjs",
+            "--ignore-scripts",
+            "exec",
+            "docs-protocol",
+            "new",
+            "--consumer",
+            "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+            "--profile",
+            "docs.config.yaml",
+            "--type",
+            "reference",
+            "--id",
+            "docs.reference.lmu-adoption-operations-plan",
+            "--title",
+            "LMU adoption operations plan",
+            "--owner",
+            "live-module-updates/maintainers",
+            "--summary",
+            "План сопровождения LMU: исходные результаты, unknown, удержание ресурсов, восстановление, limits, support и честные эксплуатационные наблюдения.",
+            "--slug",
+            "lmu-adoption-operations-plan",
+            "--dry-run",
+            "--json"
+          ],
+          "exitCode": 0,
+          "root": "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+          "runtime": "v24.24.0",
+          "nodeOptions": "--max-old-space-size=256",
+          "previouslyReviewedPlan": null
+        },
+        "preview": {
+          "schemaVersion": 2,
+          "protocol": {
+            "id": "agent-teams.docs-protocol",
+            "version": 1
+          },
+          "command": "docs.new",
+          "outcome": "success",
+          "diagnostics": [],
+          "result": {
+            "kind": "new",
+            "reservation": "none",
+            "writeState": "preview",
+            "documentPath": "docs/reference/lmu-adoption-operations-plan.md",
+            "planDigest": "sha256:a978d47009280b36d558cc8e213b49f208451d7a267983e06876e7c20acf24f4",
+            "compiled": {
+              "schemaVersion": 1,
+              "document": {
+                "content": "---\nid: docs.reference.lmu-adoption-operations-plan\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: \"План сопровождения LMU: исходные результаты, unknown, удержание ресурсов, восстановление, limits, support и честные эксплуатационные наблюдения.\"\n---\n\n# LMU adoption operations plan\n\n## Overview\n\nREPLACE_ME\n\n## Contract\n\nREPLACE_ME\n\n## Examples\n\nREPLACE_ME\n",
+                "digest": "sha256:83d2e8eac7be4ac57b645cc9c06ffd735137ce2c7f626596e839f6005e9440ad",
+                "mediaType": "text/markdown; charset=utf-8",
+                "size": 491
+              },
+              "frontmatter": "id: docs.reference.lmu-adoption-operations-plan\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: \"План сопровождения LMU: исходные результаты, unknown, удержание ресурсов, восстановление, limits, support и честные эксплуатационные наблюдения.\"",
+              "metadata": {
+                "id": "docs.reference.lmu-adoption-operations-plan",
+                "type": "reference",
+                "status": "proposed",
+                "owner": "live-module-updates/maintainers",
+                "summary": "План сопровождения LMU: исходные результаты, unknown, удержание ресурсов, восстановление, limits, support и честные эксплуатационные наблюдения."
+              },
+              "relations": {
+                "blockedBy": [],
+                "related": []
+              },
+              "anchors": []
+            },
+            "reachability": {
+              "state": "not-required",
+              "reason": "Deterministic catalog and context projection provide reachability without duplicating manual indexes."
+            }
+          }
+        },
+        "applyExecution": {
+          "arguments": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+            "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/pnpm/bin/pnpm.cjs",
+            "--ignore-scripts",
+            "exec",
+            "docs-protocol",
+            "new",
+            "--consumer",
+            "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+            "--profile",
+            "docs.config.yaml",
+            "--type",
+            "reference",
+            "--id",
+            "docs.reference.lmu-adoption-operations-plan",
+            "--title",
+            "LMU adoption operations plan",
+            "--owner",
+            "live-module-updates/maintainers",
+            "--summary",
+            "План сопровождения LMU: исходные результаты, unknown, удержание ресурсов, восстановление, limits, support и честные эксплуатационные наблюдения.",
+            "--slug",
+            "lmu-adoption-operations-plan",
+            "--apply",
+            "--expect",
+            "sha256:a978d47009280b36d558cc8e213b49f208451d7a267983e06876e7c20acf24f4",
+            "--json"
+          ],
+          "exitCode": 0,
+          "root": "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+          "runtime": "v24.24.0",
+          "nodeOptions": "--max-old-space-size=256",
+          "previouslyReviewedPlan": "sha256:a978d47009280b36d558cc8e213b49f208451d7a267983e06876e7c20acf24f4"
+        },
+        "verifiedScaffoldDigest": "sha256:83d2e8eac7be4ac57b645cc9c06ffd735137ce2c7f626596e839f6005e9440ad",
+        "apply": {
+          "schemaVersion": 2,
+          "protocol": {
+            "id": "agent-teams.docs-protocol",
+            "version": 1
+          },
+          "command": "docs.new",
+          "outcome": "success",
+          "diagnostics": [],
+          "result": {
+            "kind": "new",
+            "reservation": "none",
+            "writeState": "applied",
+            "documentPath": "docs/reference/lmu-adoption-operations-plan.md",
+            "planDigest": "sha256:a978d47009280b36d558cc8e213b49f208451d7a267983e06876e7c20acf24f4",
+            "compiled": {
+              "schemaVersion": 1,
+              "document": {
+                "content": "---\nid: docs.reference.lmu-adoption-operations-plan\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: \"План сопровождения LMU: исходные результаты, unknown, удержание ресурсов, восстановление, limits, support и честные эксплуатационные наблюдения.\"\n---\n\n# LMU adoption operations plan\n\n## Overview\n\nREPLACE_ME\n\n## Contract\n\nREPLACE_ME\n\n## Examples\n\nREPLACE_ME\n",
+                "digest": "sha256:83d2e8eac7be4ac57b645cc9c06ffd735137ce2c7f626596e839f6005e9440ad",
+                "mediaType": "text/markdown; charset=utf-8",
+                "size": 491
+              },
+              "frontmatter": "id: docs.reference.lmu-adoption-operations-plan\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: \"План сопровождения LMU: исходные результаты, unknown, удержание ресурсов, восстановление, limits, support и честные эксплуатационные наблюдения.\"",
+              "metadata": {
+                "id": "docs.reference.lmu-adoption-operations-plan",
+                "type": "reference",
+                "status": "proposed",
+                "owner": "live-module-updates/maintainers",
+                "summary": "План сопровождения LMU: исходные результаты, unknown, удержание ресурсов, восстановление, limits, support и честные эксплуатационные наблюдения."
+              },
+              "relations": {
+                "blockedBy": [],
+                "related": []
+              },
+              "anchors": []
+            },
+            "receiptDigest": "sha256:832470d2381725af98d6f8e242c687eb032f8ffb78955c8a8a8bcaa80e9451e4",
+            "receiptOutcome": "applied",
+            "receipt": {
+              "outcome": "applied",
+              "commit": {
+                "state": "committed",
+                "publication": "published",
+                "recoverability": "not-required"
+              },
+              "directoryMaterialization": {
+                "observedCreatedDirectories": [],
+                "plannedDirectories": [],
+                "state": "none-created"
+              }
+            },
+            "reachability": {
+              "state": "not-required",
+              "reason": "Deterministic catalog and context projection provide reachability without duplicating manual indexes."
+            }
+          }
+        },
+        "completionKind": "successful-apply-receipt"
+      },
+      {
+        "path": "docs/reference/lmu-adoption-validation-plan.md",
+        "previewExecution": {
+          "arguments": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+            "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/pnpm/bin/pnpm.cjs",
+            "--ignore-scripts",
+            "exec",
+            "docs-protocol",
+            "new",
+            "--consumer",
+            "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+            "--profile",
+            "docs.config.yaml",
+            "--type",
+            "reference",
+            "--id",
+            "docs.reference.lmu-adoption-validation-plan",
+            "--title",
+            "LMU adoption validation plan",
+            "--owner",
+            "live-module-updates/maintainers",
+            "--summary",
+            "Проверяемые критерии DX, installed consumers, Host conformance, независимых обновлений, нагрузки и доставки без ложных заявлений поддержки.",
+            "--slug",
+            "lmu-adoption-validation-plan",
+            "--dry-run",
+            "--json"
+          ],
+          "exitCode": 0,
+          "root": "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+          "runtime": "v24.24.0",
+          "nodeOptions": "--max-old-space-size=256",
+          "previouslyReviewedPlan": null
+        },
+        "preview": {
+          "schemaVersion": 2,
+          "protocol": {
+            "id": "agent-teams.docs-protocol",
+            "version": 1
+          },
+          "command": "docs.new",
+          "outcome": "success",
+          "diagnostics": [],
+          "result": {
+            "kind": "new",
+            "reservation": "none",
+            "writeState": "preview",
+            "documentPath": "docs/reference/lmu-adoption-validation-plan.md",
+            "planDigest": "sha256:178817f5f026ea570a35660d98bea8437aaab6ffe89f436e3b166d5fe3b39166",
+            "compiled": {
+              "schemaVersion": 1,
+              "document": {
+                "content": "---\nid: docs.reference.lmu-adoption-validation-plan\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: Проверяемые критерии DX, installed consumers, Host conformance, независимых обновлений, нагрузки и доставки без ложных заявлений поддержки.\n---\n\n# LMU adoption validation plan\n\n## Overview\n\nREPLACE_ME\n\n## Contract\n\nREPLACE_ME\n\n## Examples\n\nREPLACE_ME\n",
+                "digest": "sha256:b78996248f894aa76cf257d550ab8ddcb848f8e8ec7ce72742b31e734b9e5519",
+                "mediaType": "text/markdown; charset=utf-8",
+                "size": 468
+              },
+              "frontmatter": "id: docs.reference.lmu-adoption-validation-plan\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: Проверяемые критерии DX, installed consumers, Host conformance, независимых обновлений, нагрузки и доставки без ложных заявлений поддержки.",
+              "metadata": {
+                "id": "docs.reference.lmu-adoption-validation-plan",
+                "type": "reference",
+                "status": "proposed",
+                "owner": "live-module-updates/maintainers",
+                "summary": "Проверяемые критерии DX, installed consumers, Host conformance, независимых обновлений, нагрузки и доставки без ложных заявлений поддержки."
+              },
+              "relations": {
+                "blockedBy": [],
+                "related": []
+              },
+              "anchors": []
+            },
+            "reachability": {
+              "state": "not-required",
+              "reason": "Deterministic catalog and context projection provide reachability without duplicating manual indexes."
+            }
+          }
+        },
+        "applyExecution": {
+          "arguments": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+            "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/pnpm/bin/pnpm.cjs",
+            "--ignore-scripts",
+            "exec",
+            "docs-protocol",
+            "new",
+            "--consumer",
+            "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+            "--profile",
+            "docs.config.yaml",
+            "--type",
+            "reference",
+            "--id",
+            "docs.reference.lmu-adoption-validation-plan",
+            "--title",
+            "LMU adoption validation plan",
+            "--owner",
+            "live-module-updates/maintainers",
+            "--summary",
+            "Проверяемые критерии DX, installed consumers, Host conformance, независимых обновлений, нагрузки и доставки без ложных заявлений поддержки.",
+            "--slug",
+            "lmu-adoption-validation-plan",
+            "--apply",
+            "--expect",
+            "sha256:178817f5f026ea570a35660d98bea8437aaab6ffe89f436e3b166d5fe3b39166",
+            "--json"
+          ],
+          "exitCode": null,
+          "root": "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+          "runtime": "v24.24.0",
+          "nodeOptions": "--max-old-space-size=256",
+          "previouslyReviewedPlan": "sha256:178817f5f026ea570a35660d98bea8437aaab6ffe89f436e3b166d5fe3b39166",
+          "exitCodeObservation": "Direct apply session 9956 emitted the retained successful canonical envelope and created the exact compiled bytes. Its final process exit code was not retained before the execution session disappeared; no exit code is inferred.",
+          "observation": "successful-canonical-receipt-and-created-bytes"
+        },
+        "verifiedScaffoldDigest": "sha256:b78996248f894aa76cf257d550ab8ddcb848f8e8ec7ce72742b31e734b9e5519",
+        "apply": {
+          "schemaVersion": 2,
+          "protocol": {
+            "id": "agent-teams.docs-protocol",
+            "version": 1
+          },
+          "command": "docs.new",
+          "outcome": "success",
+          "diagnostics": [],
+          "result": {
+            "kind": "new",
+            "reservation": "none",
+            "writeState": "applied",
+            "documentPath": "docs/reference/lmu-adoption-validation-plan.md",
+            "planDigest": "sha256:178817f5f026ea570a35660d98bea8437aaab6ffe89f436e3b166d5fe3b39166",
+            "compiled": {
+              "schemaVersion": 1,
+              "document": {
+                "content": "---\nid: docs.reference.lmu-adoption-validation-plan\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: Проверяемые критерии DX, installed consumers, Host conformance, независимых обновлений, нагрузки и доставки без ложных заявлений поддержки.\n---\n\n# LMU adoption validation plan\n\n## Overview\n\nREPLACE_ME\n\n## Contract\n\nREPLACE_ME\n\n## Examples\n\nREPLACE_ME\n",
+                "digest": "sha256:b78996248f894aa76cf257d550ab8ddcb848f8e8ec7ce72742b31e734b9e5519",
+                "mediaType": "text/markdown; charset=utf-8",
+                "size": 468
+              },
+              "frontmatter": "id: docs.reference.lmu-adoption-validation-plan\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: Проверяемые критерии DX, installed consumers, Host conformance, независимых обновлений, нагрузки и доставки без ложных заявлений поддержки.",
+              "metadata": {
+                "id": "docs.reference.lmu-adoption-validation-plan",
+                "type": "reference",
+                "status": "proposed",
+                "owner": "live-module-updates/maintainers",
+                "summary": "Проверяемые критерии DX, installed consumers, Host conformance, независимых обновлений, нагрузки и доставки без ложных заявлений поддержки."
+              },
+              "relations": {
+                "blockedBy": [],
+                "related": []
+              },
+              "anchors": []
+            },
+            "receiptDigest": "sha256:f6fb8b0c40f45aa73725dc1cd958e7e82c2b91f582b91190534432178a9342e5",
+            "receiptOutcome": "applied",
+            "receipt": {
+              "outcome": "applied",
+              "commit": {
+                "state": "committed",
+                "publication": "published",
+                "recoverability": "not-required"
+              },
+              "directoryMaterialization": {
+                "observedCreatedDirectories": [],
+                "plannedDirectories": [],
+                "state": "none-created"
+              }
+            },
+            "reachability": {
+              "state": "not-required",
+              "reason": "Deterministic catalog and context projection provide reachability without duplicating manual indexes."
+            }
+          }
+        },
+        "completionKind": "successful-apply-receipt"
+      },
+      {
+        "path": "docs/explanation/lmu-openclaw-comparison.md",
+        "previewExecution": {
+          "arguments": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+            "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/pnpm/bin/pnpm.cjs",
+            "--ignore-scripts",
+            "exec",
+            "docs-protocol",
+            "new",
+            "--consumer",
+            "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+            "--profile",
+            "docs.config.yaml",
+            "--type",
+            "explanation",
+            "--id",
+            "docs.explanation.lmu-openclaw-comparison",
+            "--title",
+            "LMU OpenClaw comparison",
+            "--owner",
+            "live-module-updates/maintainers",
+            "--summary",
+            "Объективное сравнение LMU и OpenClaw по закреплённым исходникам: реальные live-reload механизмы, DX, ownership, преимущества и ограничения доказательств.",
+            "--slug",
+            "lmu-openclaw-comparison",
+            "--dry-run",
+            "--json"
+          ],
+          "exitCode": 0,
+          "root": "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+          "runtime": "v24.24.0",
+          "nodeOptions": "--max-old-space-size=256",
+          "previouslyReviewedPlan": null
+        },
+        "preview": {
+          "schemaVersion": 2,
+          "protocol": {
+            "id": "agent-teams.docs-protocol",
+            "version": 1
+          },
+          "command": "docs.new",
+          "outcome": "success",
+          "diagnostics": [],
+          "result": {
+            "kind": "new",
+            "reservation": "none",
+            "writeState": "preview",
+            "documentPath": "docs/explanation/lmu-openclaw-comparison.md",
+            "planDigest": "sha256:85f1fbb641d8081929750a9cc5efaebe6e29b34f5ae98cc43b6e4a65886255af",
+            "compiled": {
+              "schemaVersion": 1,
+              "document": {
+                "content": "---\nid: docs.explanation.lmu-openclaw-comparison\ntype: explanation\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: \"Объективное сравнение LMU и OpenClaw по закреплённым исходникам: реальные live-reload механизмы, DX, ownership, преимущества и ограничения доказательств.\"\n---\n\n# LMU OpenClaw comparison\n\n## Context\n\nREPLACE_ME\n\n## Concept\n\nREPLACE_ME\n\n## Trade-offs\n\nREPLACE_ME\n",
+                "digest": "sha256:aa3cdff9682a419035dd796e89ed5bff96a8e9de3bfe88e5ef4589528c1e5fd8",
+                "mediaType": "text/markdown; charset=utf-8",
+                "size": 493
+              },
+              "frontmatter": "id: docs.explanation.lmu-openclaw-comparison\ntype: explanation\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: \"Объективное сравнение LMU и OpenClaw по закреплённым исходникам: реальные live-reload механизмы, DX, ownership, преимущества и ограничения доказательств.\"",
+              "metadata": {
+                "id": "docs.explanation.lmu-openclaw-comparison",
+                "type": "explanation",
+                "status": "proposed",
+                "owner": "live-module-updates/maintainers",
+                "summary": "Объективное сравнение LMU и OpenClaw по закреплённым исходникам: реальные live-reload механизмы, DX, ownership, преимущества и ограничения доказательств."
+              },
+              "relations": {
+                "blockedBy": [],
+                "related": []
+              },
+              "anchors": []
+            },
+            "reachability": {
+              "state": "not-required",
+              "reason": "Deterministic catalog and context projection provide reachability without duplicating manual indexes."
+            }
+          }
+        },
+        "applyExecution": {
+          "arguments": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+            "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/pnpm/bin/pnpm.cjs",
+            "--ignore-scripts",
+            "exec",
+            "docs-protocol",
+            "new",
+            "--consumer",
+            "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+            "--profile",
+            "docs.config.yaml",
+            "--type",
+            "explanation",
+            "--id",
+            "docs.explanation.lmu-openclaw-comparison",
+            "--title",
+            "LMU OpenClaw comparison",
+            "--owner",
+            "live-module-updates/maintainers",
+            "--summary",
+            "Объективное сравнение LMU и OpenClaw по закреплённым исходникам: реальные live-reload механизмы, DX, ownership, преимущества и ограничения доказательств.",
+            "--slug",
+            "lmu-openclaw-comparison",
+            "--apply",
+            "--expect",
+            "sha256:85f1fbb641d8081929750a9cc5efaebe6e29b34f5ae98cc43b6e4a65886255af",
+            "--json"
+          ],
+          "exitCode": 0,
+          "root": "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+          "runtime": "v24.24.0",
+          "nodeOptions": "--max-old-space-size=256",
+          "previouslyReviewedPlan": "sha256:85f1fbb641d8081929750a9cc5efaebe6e29b34f5ae98cc43b6e4a65886255af",
+          "executionMode": "direct-shell-with-retained-exit"
+        },
+        "verifiedScaffoldDigest": "sha256:aa3cdff9682a419035dd796e89ed5bff96a8e9de3bfe88e5ef4589528c1e5fd8",
+        "apply": {
+          "schemaVersion": 2,
+          "protocol": {
+            "id": "agent-teams.docs-protocol",
+            "version": 1
+          },
+          "command": "docs.new",
+          "outcome": "success",
+          "diagnostics": [],
+          "result": {
+            "kind": "new",
+            "reservation": "none",
+            "writeState": "applied",
+            "documentPath": "docs/explanation/lmu-openclaw-comparison.md",
+            "planDigest": "sha256:85f1fbb641d8081929750a9cc5efaebe6e29b34f5ae98cc43b6e4a65886255af",
+            "compiled": {
+              "schemaVersion": 1,
+              "document": {
+                "content": "---\nid: docs.explanation.lmu-openclaw-comparison\ntype: explanation\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: \"Объективное сравнение LMU и OpenClaw по закреплённым исходникам: реальные live-reload механизмы, DX, ownership, преимущества и ограничения доказательств.\"\n---\n\n# LMU OpenClaw comparison\n\n## Context\n\nREPLACE_ME\n\n## Concept\n\nREPLACE_ME\n\n## Trade-offs\n\nREPLACE_ME\n",
+                "digest": "sha256:aa3cdff9682a419035dd796e89ed5bff96a8e9de3bfe88e5ef4589528c1e5fd8",
+                "mediaType": "text/markdown; charset=utf-8",
+                "size": 493
+              },
+              "frontmatter": "id: docs.explanation.lmu-openclaw-comparison\ntype: explanation\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: \"Объективное сравнение LMU и OpenClaw по закреплённым исходникам: реальные live-reload механизмы, DX, ownership, преимущества и ограничения доказательств.\"",
+              "metadata": {
+                "id": "docs.explanation.lmu-openclaw-comparison",
+                "type": "explanation",
+                "status": "proposed",
+                "owner": "live-module-updates/maintainers",
+                "summary": "Объективное сравнение LMU и OpenClaw по закреплённым исходникам: реальные live-reload механизмы, DX, ownership, преимущества и ограничения доказательств."
+              },
+              "relations": {
+                "blockedBy": [],
+                "related": []
+              },
+              "anchors": []
+            },
+            "receiptDigest": "sha256:aae1159887e36c5713ed6a60f637c633ab1d50125145338f4951648779b25305",
+            "receiptOutcome": "applied",
+            "receipt": {
+              "outcome": "applied",
+              "commit": {
+                "state": "committed",
+                "publication": "published",
+                "recoverability": "not-required"
+              },
+              "directoryMaterialization": {
+                "observedCreatedDirectories": [],
+                "plannedDirectories": [],
+                "state": "none-created"
+              }
+            },
+            "reachability": {
+              "state": "not-required",
+              "reason": "Deterministic catalog and context projection provide reachability without duplicating manual indexes."
+            }
+          }
+        },
+        "completionKind": "successful-apply-receipt"
+      },
+      {
+        "path": "docs/reference/lmu-adoption-review-record.md",
+        "previewExecution": {
+          "arguments": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+            "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/pnpm/bin/pnpm.cjs",
+            "--ignore-scripts",
+            "exec",
+            "docs-protocol",
+            "new",
+            "--consumer",
+            "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+            "--profile",
+            "docs.config.yaml",
+            "--type",
+            "reference",
+            "--id",
+            "docs.reference.lmu-adoption-review-record",
+            "--title",
+            "LMU adoption review record",
+            "--owner",
+            "live-module-updates/maintainers",
+            "--summary",
+            "Источники, раунды проверки и исправления planning packet LMU adoption/DX; отдельный учёт content review и неисполненных будущих проверок.",
+            "--slug",
+            "lmu-adoption-review-record",
+            "--dry-run",
+            "--json"
+          ],
+          "exitCode": 0,
+          "root": "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+          "runtime": "v24.24.0",
+          "nodeOptions": "--max-old-space-size=256",
+          "previouslyReviewedPlan": null,
+          "executionMode": "direct-shell-with-retained-exit"
+        },
+        "preview": {
+          "schemaVersion": 2,
+          "protocol": {
+            "id": "agent-teams.docs-protocol",
+            "version": 1
+          },
+          "command": "docs.new",
+          "outcome": "success",
+          "diagnostics": [],
+          "result": {
+            "kind": "new",
+            "reservation": "none",
+            "writeState": "preview",
+            "documentPath": "docs/reference/lmu-adoption-review-record.md",
+            "planDigest": "sha256:c126dfcf853e399852123f7a487e8e828526118325e75d6b71bc8beb85189e9f",
+            "compiled": {
+              "schemaVersion": 1,
+              "document": {
+                "content": "---\nid: docs.reference.lmu-adoption-review-record\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: Источники, раунды проверки и исправления planning packet LMU adoption/DX; отдельный учёт content review и неисполненных будущих проверок.\n---\n\n# LMU adoption review record\n\n## Overview\n\nREPLACE_ME\n\n## Contract\n\nREPLACE_ME\n\n## Examples\n\nREPLACE_ME\n",
+                "digest": "sha256:5be0242e134c7db7712612fb6d4cf26e36fc25f5330efd895ce67b4fe15c9bb3",
+                "mediaType": "text/markdown; charset=utf-8",
+                "size": 455
+              },
+              "frontmatter": "id: docs.reference.lmu-adoption-review-record\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: Источники, раунды проверки и исправления planning packet LMU adoption/DX; отдельный учёт content review и неисполненных будущих проверок.",
+              "metadata": {
+                "id": "docs.reference.lmu-adoption-review-record",
+                "type": "reference",
+                "status": "proposed",
+                "owner": "live-module-updates/maintainers",
+                "summary": "Источники, раунды проверки и исправления planning packet LMU adoption/DX; отдельный учёт content review и неисполненных будущих проверок."
+              },
+              "relations": {
+                "blockedBy": [],
+                "related": []
+              },
+              "anchors": []
+            },
+            "reachability": {
+              "state": "not-required",
+              "reason": "Deterministic catalog and context projection provide reachability without duplicating manual indexes."
+            }
+          }
+        },
+        "applyExecution": {
+          "arguments": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+            "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/pnpm/bin/pnpm.cjs",
+            "--ignore-scripts",
+            "exec",
+            "docs-protocol",
+            "new",
+            "--consumer",
+            "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+            "--profile",
+            "docs.config.yaml",
+            "--type",
+            "reference",
+            "--id",
+            "docs.reference.lmu-adoption-review-record",
+            "--title",
+            "LMU adoption review record",
+            "--owner",
+            "live-module-updates/maintainers",
+            "--summary",
+            "Источники, раунды проверки и исправления planning packet LMU adoption/DX; отдельный учёт content review и неисполненных будущих проверок.",
+            "--slug",
+            "lmu-adoption-review-record",
+            "--apply",
+            "--expect",
+            "sha256:c126dfcf853e399852123f7a487e8e828526118325e75d6b71bc8beb85189e9f",
+            "--json"
+          ],
+          "exitCode": 1,
+          "root": "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+          "runtime": "v24.24.0",
+          "nodeOptions": "--max-old-space-size=256",
+          "previouslyReviewedPlan": "sha256:c126dfcf853e399852123f7a487e8e828526118325e75d6b71bc8beb85189e9f",
+          "executionMode": "direct-shell-with-retained-exit"
+        },
+        "verifiedScaffoldDigest": "sha256:5be0242e134c7db7712612fb6d4cf26e36fc25f5330efd895ce67b4fe15c9bb3",
+        "completionKind": "interrupted-apply-then-official-recovery",
+        "interruptedApplyStdout": "undefined\n[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command was killed with SIGKILL (Forced termination): docs-protocol new --consumer /workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean --profile docs.config.yaml --type reference --id docs.reference.lmu-adoption-review-record --title 'LMU adoption review record' --owner live-module-updates/maintainers --summary 'Источники, раунды проверки и исправления planning packet LMU adoption/DX; отдельный учёт content review и неисполненных будущих проверок.' --slug lmu-adoption-review-record --apply --expect 'sha256:c126dfcf853e399852123f7a487e8e828526118325e75d6b71bc8beb85189e9f' --json\n",
+        "beforeRecoveryJournal": {
+          "adapterContractVersion": 1,
+          "envelopeDigest": "sha256:86a5947665149c2cce333461ec9fcdf7f2e2831b276cce42d838ea11431e44d6",
+          "foundation": {
+            "buildIdentity": "sha256:fc1838b771c929a02ea715ffd17da360a06bde70d634d374db13c681baa92747",
+            "version": "0.3.2"
+          },
+          "journal": {
+            "destination": {
+              "path": "docs/reference/lmu-adoption-review-record.md",
+              "state": "published"
+            },
+            "parentMaterialization": {
+              "anchorIdentity": {
+                "adapter": "node-filesystem",
+                "birthtimeNs": "1797010945205957772",
+                "dev": "65040",
+                "ino": "612585",
+                "version": 1
+              },
+              "createdDirectories": []
+            },
+            "plan": {
+              "authority": {
+                "catalogPreimageSemanticDigest": "sha256:3bad91cb3b5f9f2a91294525da27f9489a771b325c5701264d3ff732f4715cb4",
+                "expectedCatalogPostimageSemanticDigest": "sha256:41b8e68368b96df2bf8f733219f153b5e0cb6dad78fba8f24503c862fc508b74",
+                "metadataSchema": {
+                  "digest": "sha256:675d6267c6babd72c1ced580015ed8e36b630a3ff55a328bd60907c8c2f99343",
+                  "path": ".docs-protocol/metadata.schema.json",
+                  "size": 1909
+                },
+                "metadataSidecar": {
+                  "digest": "sha256:9e2f99307963b023d17978693463bb8e97d62fd6f76814b1dd06d62500a7cc5b",
+                  "path": ".docs-protocol/metadata.yaml",
+                  "size": 14290
+                },
+                "ownerCatalog": {
+                  "digest": "sha256:2412f88e56ed5d051487b45e96f6e626d274a42d5eaaead27a0c4c47d0a73366",
+                  "path": ".docs-protocol/owners.yaml",
+                  "size": 80
+                },
+                "profile": {
+                  "digest": "sha256:30aa3c101033ae3d06407da1b0bd0959240e8300f24ff836183756d27acf99ff",
+                  "path": ".docs-protocol/document-authoring.yaml",
+                  "size": 3302
+                },
+                "profileSemanticDigest": "sha256:0b3ace4a8529f1d43b722906937ca74d24cc43d2e9ef70dfb1938a902343f992",
+                "template": {
+                  "digest": "sha256:0e98d8d93fe99b8e600cf86717c2dfcc6bb1a41d1ff2daa10029c38391d593f3",
+                  "path": ".docs-protocol/templates/reference.md",
+                  "size": 206
+                }
+              },
+              "compiler": {
+                "buildIdentity": "sha256:fc1838b771c929a02ea715ffd17da360a06bde70d634d374db13c681baa92747",
+                "id": "@agent-teams/document-authoring",
+                "version": "0.3.2"
+              },
+              "destination": "docs/reference/lmu-adoption-review-record.md",
+              "destinationPrecondition": {
+                "state": "absent"
+              },
+              "diagnostics": [],
+              "expectedParent": {
+                "ancestry": "real-directories",
+                "path": "docs/reference",
+                "state": "directory"
+              },
+              "identityProjection": {
+                "digest": "sha256:aafe6e088456a4d1b3ae31c5d05be5dc28761252c3cf44ecf6d2a1b38ed51484",
+                "entryCount": 58
+              },
+              "intent": {
+                "id": "docs.reference.lmu-adoption-review-record",
+                "owner": "live-module-updates/maintainers",
+                "schemaVersion": 1,
+                "slug": "lmu-adoption-review-record",
+                "summary": "Источники, раунды проверки и исправления planning packet LMU adoption/DX; отдельный учёт content review и неисполненных будущих проверок.",
+                "title": "LMU adoption review record",
+                "type": "reference"
+              },
+              "intentDigest": "sha256:fa2af996cc4b14264770389572e3a7970ec14a44b1b0b96cd6129f669b0efe03",
+              "output": {
+                "contentBase64": "LS0tCmlkOiBkb2NzLnJlZmVyZW5jZS5sbXUtYWRvcHRpb24tcmV2aWV3LXJlY29yZAp0eXBlOiByZWZlcmVuY2UKc3RhdHVzOiBwcm9wb3NlZApvd25lcjogbGl2ZS1tb2R1bGUtdXBkYXRlcy9tYWludGFpbmVycwpzdW1tYXJ5OiDQmNGB0YLQvtGH0L3QuNC60LgsINGA0LDRg9C90LTRiyDQv9GA0L7QstC10YDQutC4INC4INC40YHQv9GA0LDQstC70LXQvdC40Y8gcGxhbm5pbmcgcGFja2V0IExNVSBhZG9wdGlvbi9EWDsg0L7RgtC00LXQu9GM0L3Ri9C5INGD0YfRkdGCIGNvbnRlbnQgcmV2aWV3INC4INC90LXQuNGB0L/QvtC70L3QtdC90L3Ri9GFINCx0YPQtNGD0YnQuNGFINC/0YDQvtCy0LXRgNC+0LouCi0tLQoKIyBMTVUgYWRvcHRpb24gcmV2aWV3IHJlY29yZAoKIyMgT3ZlcnZpZXcKClJFUExBQ0VfTUUKCiMjIENvbnRyYWN0CgpSRVBMQUNFX01FCgojIyBFeGFtcGxlcwoKUkVQTEFDRV9NRQo=",
+                "digest": "sha256:5be0242e134c7db7712612fb6d4cf26e36fc25f5330efd895ce67b4fe15c9bb3",
+                "mediaType": "text/markdown; charset=utf-8",
+                "mode": "0644",
+                "size": 455
+              },
+              "parentMaterialization": {
+                "deepestExistingDirectory": "docs/reference",
+                "finalParent": "docs/reference",
+                "missingDirectories": [],
+                "policy": "create-missing-real-directories"
+              },
+              "planDigest": "sha256:c126dfcf853e399852123f7a487e8e828526118325e75d6b71bc8beb85189e9f",
+              "projectId": "agent-teams-ai/live-module-updates",
+              "protocolVersion": 2,
+              "referencedDocuments": [],
+              "requiredAdapterCapabilities": [
+                "create-directories-no-replace/v1",
+                "create-file-no-replace/v1"
+              ],
+              "schemaVersion": 2,
+              "selectedOwner": {
+                "id": "live-module-updates/maintainers",
+                "membershipDigest": "sha256:fa3651b2f6ac0e1f6c80dc704ef933b542b104a262af0d779144aaa19a8e0cc4"
+              }
+            },
+            "publicationIdentity": {
+              "adapter": "node-filesystem",
+              "birthtimeNs": "1797013130987713765",
+              "dev": "65040",
+              "ino": "613487",
+              "version": 1
+            },
+            "schemaVersion": 3
+          },
+          "kernelArtifact": {
+            "buildIdentity": "sha256:3b42f99134577c3b1b5178468b9454b0d2a96b3fb8aa5c6dd1e90125649df7f6",
+            "name": "@agent-teams/repository-mutation",
+            "version": "0.2.2"
+          },
+          "operationKind": "document-authoring",
+          "payloadDigest": "sha256:984438b50a9d9b9bea028254fc6d65cc1df268acd1bbf6d2d025c0c4c2093029",
+          "payloadKind": "document-authoring-journal/v3",
+          "recoveryHandler": {
+            "contractVersion": 3,
+            "id": "document-authoring"
+          },
+          "schemaVersion": 4,
+          "state": "PUBLISHED"
+        },
+        "beforeRecoveryLock": {
+          "host": "89695e5bcd5d",
+          "kind": "active",
+          "pid": 18,
+          "schemaVersion": 1,
+          "token": "2b0a5137-09fc-4384-a67f-089d8101b95d"
+        },
+        "recoveryObservation": {
+          "captureSource": "Observed stdout and process exit from exec session 98781; no replay of the completed mutation.",
+          "publicApi": "@agent-teams/docs-protocol docsRecoverV2",
+          "version": "0.6.2",
+          "node": "v24.24.0",
+          "processId": 5,
+          "recordedOwnerLiveness": {
+            "pid": 18,
+            "errorCode": "ESRCH"
+          },
+          "result": {
+            "exitCode": 0,
+            "envelope": {
+              "schemaVersion": 2,
+              "protocol": {
+                "id": "agent-teams.docs-protocol",
+                "version": 1
+              },
+              "command": "docs.recover",
+              "outcome": "success",
+              "diagnostics": [],
+              "result": {
+                "kind": "recover",
+                "transactionState": "recovered",
+                "writeState": "committed",
+                "receiptDigest": "sha256:234c78682391511059d34158a9695ea8f7021609e05f8f5a2c6b028f51623aab",
+                "receipt": {
+                  "outcome": "applied",
+                  "commit": {
+                    "state": "committed",
+                    "publication": "published",
+                    "recoverability": "not-required"
+                  },
+                  "directoryMaterialization": {
+                    "observedCreatedDirectories": [],
+                    "plannedDirectories": [],
+                    "state": "none-created"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "doctorObservations": {
+      "before": {
+        "processExitCode": 1,
+        "envelope": {
+          "schemaVersion": 2,
+          "protocol": {
+            "id": "agent-teams.docs-protocol",
+            "version": 1
+          },
+          "command": "docs.doctor",
+          "outcome": "recovery-required",
+          "diagnostics": [],
+          "result": {
+            "kind": "doctor",
+            "protocol": {
+              "id": "agent-teams.docs-protocol",
+              "version": 1
+            },
+            "projectId": "agent-teams-ai/live-module-updates",
+            "environment": {
+              "installedFoundationVersion": "0.3.2",
+              "installedFoundationBuildIdentity": "sha256:fc1838b771c929a02ea715ffd17da360a06bde70d634d374db13c681baa92747",
+              "filesystem": {
+                "basis": "platform-contract",
+                "strictDirectoryDurability": "platform-supported"
+              }
+            },
+            "transaction": {
+              "state": "recoverable",
+              "transactionKind": "document",
+              "recovery": {
+                "commandId": "docs.recover",
+                "args": {
+                  "exactFoundationBuildIdentity": "sha256:fc1838b771c929a02ea715ffd17da360a06bde70d634d374db13c681baa92747",
+                  "exactFoundationVersion": "0.3.2"
+                }
+              }
+            }
+          }
+        }
+      },
+      "after": {
+        "processExitCode": 0,
+        "envelope": {
+          "schemaVersion": 2,
+          "protocol": {
+            "id": "agent-teams.docs-protocol",
+            "version": 1
+          },
+          "command": "docs.doctor",
+          "outcome": "success",
+          "diagnostics": [],
+          "result": {
+            "kind": "doctor",
+            "protocol": {
+              "id": "agent-teams.docs-protocol",
+              "version": 1
+            },
+            "projectId": "agent-teams-ai/live-module-updates",
+            "environment": {
+              "installedFoundationVersion": "0.3.2",
+              "installedFoundationBuildIdentity": "sha256:fc1838b771c929a02ea715ffd17da360a06bde70d634d374db13c681baa92747",
+              "filesystem": {
+                "basis": "platform-contract",
+                "strictDirectoryDurability": "platform-supported"
+              }
+            },
+            "transaction": {
+              "state": "idle"
+            }
+          }
+        }
+      }
+    }
+  },
+  "earlierAttempts": {
+    "originalNode26SuccessfulCreates": 4,
+    "capturedUnsuccessfulOutputs": [
+      {
+        "label": "original-node26-apply",
+        "capturedOutput": "undefined\n[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command was killed with SIGKILL (Forced termination): docs-protocol new --consumer . --profile docs.config.yaml --type reference --id docs.reference.lmu-adoption-validation-plan --title 'LMU adoption validation plan' --owner live-module-updates/maintainers --summary 'Проверяемые критерии DX, installed consumers, Host conformance, независимых обновлений, нагрузки и доставки без ложных заявлений поддержки.' --slug lmu-adoption-validation-plan --apply --expect 'sha256:178817f5f026ea570a35660d98bea8437aaab6ffe89f436e3b166d5fe3b39166'\n"
+      },
+      {
+        "label": "original-node26-preview",
+        "capturedOutput": "undefined\n[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command was killed with SIGKILL (Forced termination): docs-protocol new --consumer . --profile docs.config.yaml --type reference --id docs.reference.lmu-adoption-validation-plan --title 'LMU adoption validation plan' --owner live-module-updates/maintainers --summary 'Проверяемые критерии DX, installed consumers, Host conformance, независимых обновлений, нагрузки и доставки без ложных заявлений поддержки.' --slug lmu-adoption-validation-plan --dry-run\n"
+      },
+      {
+        "label": "original-node26-bounded-apply",
+        "capturedOutput": "{\"protocol\":{\"id\":\"agent-teams.docs-protocol\",\"version\":1},\"command\":\"docs.new\",\"outcome\":\"execution-failure\",\"diagnostics\":[{\"ruleId\":\"docs.cli.execution-failure.internal\",\"severity\":\"error\",\"phase\":\"apply\",\"subject\":\"docs.new\",\"message\":\"Documentation command failed.\"}],\"result\":{},\"schemaVersion\":2}\n"
+      },
+      {
+        "label": "clean-node26-preview",
+        "capturedOutput": "undefined\n[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command was killed with SIGKILL (Forced termination): docs-protocol new --consumer /workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean --profile docs.config.yaml --type reference --id docs.reference.lmu-adoption-programme --title 'LMU adoption programme' --owner live-module-updates/maintainers --summary 'Подробная программа DX и повторяемого внедрения LMU: границы, зависимости, оценки, критерии готовности и отдельные владельцы.' --slug lmu-adoption-programme --dry-run --json\n"
+      },
+      {
+        "label": "clean-node24-apply-interrupted",
+        "capturedOutput": "undefined\n[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command was killed with SIGKILL (Forced termination): docs-protocol new --consumer /workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean --profile docs.config.yaml --type reference --id docs.reference.lmu-adoption-validation-plan --title 'LMU adoption validation plan' --owner live-module-updates/maintainers --summary 'Проверяемые критерии DX, installed consumers, Host conformance, независимых обновлений, нагрузки и доставки без ложных заявлений поддержки.' --slug lmu-adoption-validation-plan --apply --expect 'sha256:178817f5f026ea570a35660d98bea8437aaab6ffe89f436e3b166d5fe3b39166' --json\n"
+      },
+      {
+        "label": "clean-node24-comparison-apply-interrupted",
+        "capturedOutput": "undefined\n[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command was killed with SIGKILL (Forced termination): docs-protocol new --consumer /workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean --profile docs.config.yaml --type explanation --id docs.explanation.lmu-openclaw-comparison --title 'LMU OpenClaw comparison' --owner live-module-updates/maintainers --summary 'Объективное сравнение LMU и OpenClaw по закреплённым исходникам: реальные live-reload механизмы, DX, ownership, преимущества и ограничения доказательств.' --slug lmu-openclaw-comparison --apply --expect 'sha256:85f1fbb641d8081929750a9cc5efaebe6e29b34f5ae98cc43b6e4a65886255af' --json\n"
+      },
+      {
+        "label": "clean-node24-record-preview-interrupted",
+        "capturedOutput": "{\n  \"arguments\": [\n    \"/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node\",\n    \"/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/pnpm/bin/pnpm.cjs\",\n    \"--ignore-scripts\",\n    \"exec\",\n    \"docs-protocol\",\n    \"new\",\n    \"--consumer\",\n    \"/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean\",\n    \"--profile\",\n    \"docs.config.yaml\",\n    \"--type\",\n    \"reference\",\n    \"--id\",\n    \"docs.reference.lmu-adoption-review-record\",\n    \"--title\",\n    \"LMU adoption review record\",\n    \"--owner\",\n    \"live-module-updates/maintainers\",\n    \"--summary\",\n    \"Источники, раунды проверки и исправления planning packet LMU adoption/DX; отдельный учёт content review и неисполненных будущих проверок.\",\n    \"--slug\",\n    \"lmu-adoption-review-record\",\n    \"--dry-run\",\n    \"--json\"\n  ],\n  \"exitCode\": -9,\n  \"root\": \"/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean\",\n  \"runtime\": \"v24.24.0\",\n  \"nodeOptions\": \"--max-old-space-size=256\",\n  \"previouslyReviewedPlan\": null\n}\n"
+      },
+      {
+        "label": "seventh-apply-interrupted",
+        "capturedOutput": "undefined\n[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command was killed with SIGKILL (Forced termination): docs-protocol new --consumer /workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean --profile docs.config.yaml --type reference --id docs.reference.lmu-adoption-review-record --title 'LMU adoption review record' --owner live-module-updates/maintainers --summary 'Источники, раунды проверки и исправления planning packet LMU adoption/DX; отдельный учёт content review и неисполненных будущих проверок.' --slug lmu-adoption-review-record --apply --expect 'sha256:c126dfcf853e399852123f7a487e8e828526118325e75d6b71bc8beb85189e9f' --json\n"
+      },
+      {
+        "label": "cli-recovery-json-failed",
+        "capturedOutput": "{\"protocol\":{\"id\":\"agent-teams.docs-protocol\",\"version\":1},\"command\":\"docs.recover\",\"outcome\":\"execution-failure\",\"diagnostics\":[{\"ruleId\":\"docs.cli.execution-failure.internal\",\"severity\":\"error\",\"phase\":\"apply\",\"subject\":\"docs.recover\",\"message\":\"Documentation command failed.\"}],\"result\":{},\"schemaVersion\":2}\n"
+      },
+      {
+        "label": "cli-recovery-human-failed",
+        "capturedOutput": "docs.recover: execution-failure\nRecovery: unknown (unknown)\nERROR docs.cli.execution-failure: Another repository mutation operation is active or its lock is not safely recoverable.\n"
+      }
+    ],
+    "outOfSpaceObservation": {
+      "phase": "capture-after-apply",
+      "observation": "[Errno 28] No space left on device",
+      "cliOutcome": "not retained; not counted as success",
+      "targetObservedAbsent": true,
+      "journalObservedAbsent": true,
+      "leaseObservedAbsent": true,
+      "remedy": "Removed only reproducible generated lmu-central-tools/node_modules; retained its exact manifests and all authoring failure evidence."
+    },
+    "failedRecoveryExecutions": [
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+          "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/pnpm/bin/pnpm.cjs",
+          "--ignore-scripts",
+          "exec",
+          "docs-protocol",
+          "recover",
+          "--consumer",
+          "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+          "--profile",
+          "docs.config.yaml",
+          "--json"
+        ],
+        "startedAt": "2026-12-11T18:23:44.552439+00:00",
+        "runtime": "v24.24.0",
+        "nodeOptions": "--max-old-space-size=256",
+        "exitCode": 3,
+        "finishedAt": "2026-12-11T18:23:49.551964+00:00"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+          "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/pnpm/bin/pnpm.cjs",
+          "--ignore-scripts",
+          "exec",
+          "docs-protocol",
+          "recover",
+          "--consumer",
+          "/workspace/scratch/9cd5dca775ed/lmu-adoption-authoring-clean",
+          "--profile",
+          "docs.config.yaml"
+        ],
+        "exitCode": 3
+      }
+    ],
+    "limits": [
+      "The cause of SIGKILL was not established and is not described as proven OOM.",
+      "The original unsuccessful worktree and its coordination evidence were preserved; no guard was deleted or weakened.",
+      "An out-of-space attempt has no retained CLI outcome and is not counted as a pass.",
+      "The fifth final apply has a successful canonical receipt and matching scaffold bytes; its process exit is unknown.",
+      "The seventh apply received SIGKILL after publication. Its failed execution remains failed; completion is established by a separate official recovery receipt.",
+      "Two CLI recover attempts returned execution-failure; human diagnostics reported a live or not safely recoverable lock. The exact cause was not established.",
+      "The installed public docsRecoverV2 API then observed ESRCH for the recorded PID and recovered under the same ownership guards. No lock or journal was manually altered."
+    ]
+  },
+  "scopeLimits": [
+    "Creation applies produce scaffolds. Reviewed prose and related metadata are populated only after all transactions are complete.",
+    "Final-content validation, remote checks and resulting-main results are recorded against their actual version in PR62.",
+    "No W0-W7 implementation, workload benchmark, human observation, OpenClaw execution, or new supported LMU runtime profile is claimed."
+  ]
+}

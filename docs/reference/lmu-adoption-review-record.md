@@ -86,13 +86,37 @@ Root сверяет исправленные формулировки с actual 
 
 ## 6. Authoring и verification текущего planning packet
 
-Исполнительная среда в этом turn не прикреплена; environment attach capability не предоставлена. Поэтому terminal/ filesystem/installed `docs:new` не использовались. Никакой preview digest, apply receipt или local `pnpm docs:protocol:check` не выдуман.
+Первоначальные Draft commits `8f39ed...` / `c9f241...` подготовлены через GitHub route без прикреплённой исполнительной среды. Canonical new-document preview/apply тогда не выполнялся. Последующее воспроизведение не меняет происхождение этих commits.
 
-Документы подготовлены как proposed Draft через запрошенный владельцем GitHub route, с прочитанными templates, declared owner и inline metadata. Accepted ADR, sealed evidence и authority profile не изменяются. Это reviewable planning content; оно не объявляется результатом выполненного canonical new-document preview/apply.
+### Сохранённые неуспешные попытки
 
-Существующий Docs authoring route сохраняется. Когда доступна исполнительная среда, новый документ можно воспроизвести на чистом исходном baseline через published preview/reviewed-digest/apply, затем внести reviewed content и проверить фактический результат. Не менять profile, не исключать документы из catalog и не подставлять выдуманный digest ради прохождения.
+На baseline `9fe378faf3f6f8dbc349b77812960107d4405714` первые четыре creation plans прошли preview/apply с точным `--expect` на Node 26.12.1. Позднее apply/preview получали SIGKILL, а одна попытка — execution-failure. Причина SIGKILL не установлена; это не объявляется доказанным OOM. Исходная рабочая копия и evidence сохранены; coordination guards не удалялись.
 
-Remote CI observations этого Draft перечисляются в PR после их завершения. Их существующий full command включает Docs check и source semantics, но не является new-document creation preview/apply.
+В отдельном чистом worktree попытка на Node 26 была остановлена до записи. Одна попытка на Node 24 столкнулась с `No space left on device`; её CLI outcome не сохранён и не считается PASS. После освобождения прежней временной установки инструментов продолжено штатное создание. Прерванные попытки пятого и шестого apply, а также седьмого preview сохранены отдельно от следующих успешных результатов.
+
+Седьмой apply получил SIGKILL уже после публикации scaffold. Его файл и digest совпали с preview, journal имел state `PUBLISHED`; `doctor` сообщил `recoverable`. Два CLI-вызова `recover` вернули execution-failure; human diagnostic сообщил, что mutation lock активен либо не может быть безопасно восстановлен. Точная причина этих двух отказов не установлена. Последующий вызов **публичного `docsRecoverV2` того же установленного пакета** получил `ESRCH` при проверке записанного PID и вернул canonical recovery receipt: `success / recovered / committed`, publication `published`, recoverability `not-required`. Guards, journal и lock вручную не менялись. После восстановления штатная CLI `doctor` завершилась с exit 0 и transaction `idle`.
+
+### Завершённое создание и восстановление
+
+В чистой копии исходного baseline получены **семь успешных previews, шесть успешных apply receipts и одна успешная recovery receipt**. Использованы Docs Protocol **0.6.2**, Document Authoring **0.3.2**, Repository Mutation **0.2.2**, **pnpm 11.28.10**, **Node 24.24.0**, `NODE_OPTIONS=--max-old-space-size=256` и явный consumer. Этот Node удовлетворяет engines Docs; результат не расширяет квалифицированные runtime-профили LMU 24.22.3 / 26.12.1.
+
+Каждый new Apply передал точный `--expect` из проверенного preview. Шесть returned apply envelopes имеют `outcome: success`, `writeState: applied`, `receiptOutcome: applied` и commit `committed / published / not-required`. Exit code 0 сохранён для всех семи previews и пяти из этих шести applies. Для пятого документа final process exit не сохранился; он не выводится из receipt. Седьмой apply остаётся неуспешной попыткой с exit 1 от pnpm, его результат завершён отдельным recovery с exit 0. Все семь scaffold bytes сверены с compiled document digest до внесения содержательного текста.
+
+| Документ | Reviewed creation Plan | Completion receipt |
+| --- | --- | --- |
+| `lmu-adoption-programme.md` | `sha256:d9f05cab01646c236cde2f0937fec9085d10146437de4550f6d1db6028dbccac` | apply: `sha256:879976c0bb1abe7ae457fb58722337f06407a15bd04305a2cb9b3d61ee881803` |
+| `lmu-adoption-dx-plan.md` | `sha256:ec9ef420670eeed580f1102d15fb0249b8b3396aa8135c2b231484a45c50663b` | apply: `sha256:b8fb1dbd2d4ec16ecf9f320056f3dee5fb8f953e98f378ff810657b8b1b2f6e7` |
+| `lmu-adoption-multiproject-plan.md` | `sha256:03f3d404915ccf0e222e02edb72e95d67e1d6be244edf0a951a2934073983cd9` | apply: `sha256:f0a16cbd7151b3be0e7805f1257b67432d418e2354f36867bbaeb3db06daeb3d` |
+| `lmu-adoption-operations-plan.md` | `sha256:a978d47009280b36d558cc8e213b49f208451d7a267983e06876e7c20acf24f4` | apply: `sha256:832470d2381725af98d6f8e242c687eb032f8ffb78955c8a8a8bcaa80e9451e4` |
+| `lmu-adoption-validation-plan.md` | `sha256:178817f5f026ea570a35660d98bea8437aaab6ffe89f436e3b166d5fe3b39166` | apply: `sha256:f6fb8b0c40f45aa73725dc1cd958e7e82c2b91f582b91190534432178a9342e5` |
+| `lmu-openclaw-comparison.md` | `sha256:85f1fbb641d8081929750a9cc5efaebe6e29b34f5ae98cc43b6e4a65886255af` | apply: `sha256:aae1159887e36c5713ed6a60f637c633ab1d50125145338f4951648779b25305` |
+| `lmu-adoption-review-record.md` | `sha256:c126dfcf853e399852123f7a487e8e828526118325e75d6b71bc8beb85189e9f` | recovery после interrupted apply: `sha256:234c78682391511059d34158a9695ea8f7021609e05f8f5a2c6b028f51623aab` |
+
+Полные canonical envelopes, command arguments, interrupted outputs и recovery observations сохранены в [authoring receipts](../research/evidence/lmu-adoption-authoring-20261211/receipts.json). Это доказательства создания scaffold; CLI не генерировал содержательные планы. Все выбранные types имеют существующее `reachability: not-required`, дополнительный manual-fixed-index шаг не потребовался.
+
+После завершения recovery внесены уже проверенные prose и related metadata. Шесть содержательных документов и navigation побайтно совпадают с `c9f2418601a699ce966ad9c5e80745a76a4bf25b`; дополнены только этот review record и новый evidence packet. Authority profile, sidecar, templates, accepted ADR и прежние sealed evidence не изменены. Независимая повторная проверка семи документов и выбранных pinned sources не обнаружила новых P1/P2; устаревшие сведения об отсутствии среды заменены фактическими наблюдениями.
+
+Подтверждения bounded context, `pnpm docs:protocol:check`, published readback, remote checks, merge и resulting main фиксируются для фактической итоговой версии в [PR #62](https://github.com/agent-teams-ai/live-module-updates/pull/62). Creation, проверка конечного текста и доставка остаются отдельными результатами. Новые implementation, performance и human qualification результаты не заявляются.
 
 ## 7. Что не выполнялось и не утверждается
 
@@ -107,4 +131,4 @@ Remote CI observations этого Draft перечисляются в PR пос�
 
 ## 8. Статус поставки планов
 
-Семь planning/research документов опубликованы в [Draft PR #62](https://github.com/agent-teams-ai/live-module-updates/pull/62) и доступны из existing documentation map. Independent content review завершён, findings исправлены; окончательный published readback и remote checks отмечаются в PR по факту. Planning packet остаётся proposed и не превращает future work в completed implementation.
+Семь planning/research документов поставляются через [PR #62](https://github.com/agent-teams-ai/live-module-updates/pull/62) и доступны из existing documentation map. Independent content review завершён, findings исправлены; canonical authoring и recovery записаны выше. Published readback, применимые проверки, merge и resulting-main observations фиксируются в PR по фактическому результату. Planning packet сохраняет статус proposed; его доставка не разрешает реализацию W0–W7, новые product integrations или возобновление Runtime/Keeper.
