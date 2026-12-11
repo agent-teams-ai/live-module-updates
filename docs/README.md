@@ -12,9 +12,12 @@ release, stable plugin SDK or product admission is established by this index.
 coordinates the installed plugin journey and later recyclable process, agent
 handoff, isolation, management UX and fleet seams. Read its critical early
 architecture decisions before the corresponding dependent contract. Existing
-owner gates remain authoritative. Start at its existing
-[execution handoff and completion table](plans/competitive-extension-implementation-plan.md#implementation-continuation-and-completion-ledger)
-for the next bounded step; the long plan supplies rationale and acceptance.
+owner gates remain authoritative. Start at its
+[LMU-only completion map](plans/competitive-extension-implementation-plan.md#lmu-only-continuation--2026-12-11)
+for the current assignment. Runtime and Custody Keeper development is paused
+until the owner's explicit **“ГО”**; generic E2E continuation does not resume
+them. The retained cross-owner programme supplies historical rationale and
+acceptance, not permission to expand this agent's scope.
 
 Before editing, identify the assigned lane, accepted owner decision, current
 main and any candidate PR it depends on. Read the selected task route below,
@@ -25,7 +28,8 @@ maintained paths; reproduced results use immutable source and run identities.
 
 | Your task | Read in this order | Concrete outcome |
 | --- | --- | --- |
-| Continue the current A–J implementation | [Execution handoff](plans/competitive-extension-implementation-plan.md#implementation-continuation-and-completion-ledger), the linked lane and its accepted owner profile | Reuse delivered work; select one unfinished increment and distinguish open candidate evidence from accepted main |
+| Continue the assigned LMU work | [LMU-only completion map](plans/competitive-extension-implementation-plan.md#lmu-only-continuation--2026-12-11), the linked lane and its accepted owner profile | Preserve the private qualification and explicit external-owner pauses; select only an assigned unfinished increment |
+| Maintain repository documentation | [Portable authoring instructions](../.agents/skills/docs-authoring/SKILL.md), [inert profile](../docs.config.yaml), [bootstrap status](../BOOTSTRAP.md) | Find existing material, preserve accepted source bytes, preview new documents, and run the installed Docs and native semantic checks |
 | Qualify the foundation before applications exist | [Current status](status.md), [foundation guide](architecture/application-foundation.md), [qualification matrix](research/foundation-qualification-matrix.md) | Select representative behavior, independent test Hosts and evidence for the claimed profile |
 | Adopt a qualified foundation in an application | Foundation guide, [delivery plan](plans/foundation-delivery-plan.md), the product's accepted profile | Preserve the product's own pins, integration and expansion gates |
 | Reuse a module or plugin across applications | [Headless plugins and UI](architecture/headless-plugins-and-ui.md), the consumer's pinned Get Modular CMS, [owner choices](decisions/open-decisions.md) | Separate portable behavior, host capabilities, composition and optional rendering |

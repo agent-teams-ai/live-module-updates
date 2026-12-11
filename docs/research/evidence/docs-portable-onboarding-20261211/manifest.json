@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "kind": "local-portable-docs-onboarding-observation",
+  "observationDate": "2026-12-11",
+  "repository": "agent-teams-ai/live-module-updates",
+  "scope": "Retention of actual local outputs from portable Docs onboarding. This archive adds no qualification or admission claim.",
+  "source": {
+    "baseHead": "73c68520d3189ed08ec27123a5d86f62ff2d0e65",
+    "baseHeadUrl": "https://github.com/agent-teams-ai/live-module-updates/commit/73c68520d3189ed08ec27123a5d86f62ff2d0e65",
+    "sourceKind": "mutable worktree with uncommitted tooling changes",
+    "qualifiedHostedCommit": null,
+    "initialBootstrapPreviewBase": "e525b13352b2f17c3e04750797ec4fe899eacd5b",
+    "initialBootstrapPreviewNote": "The real-repository conflict preview preceded the 73c6852 scope checkpoint. No init apply was run over the existing LMU corpus.",
+    "finalToolingSnapshot": [
+      {
+        "path": "package.json",
+        "sha256": "abe1e5fa6f82f8bb0a091d157d97888f06605fb3ba2c3610c1666881046d9ddd"
+      },
+      {
+        "path": "pnpm-lock.yaml",
+        "sha256": "63772db132f0b84382275e75c12f59a1d06dc0869610eecc007d4465c9ef0b73"
+      },
+      {
+        "path": "docs.config.yaml",
+        "sha256": "a39ebaab25c130b0b3c6c73a9b184dacee0c25a542a109aad2848ffa8152a0a0"
+      },
+      {
+        "path": ".agents/skills/docs-authoring/SKILL.md",
+        "sha256": "47102ede3c389941d37b7e3b72e46129a320e95cf9d3d5ea75c9ffcfd5a0b9cd"
+      },
+      {
+        "path": "AGENTS.md",
+        "sha256": "832c5011b429484c1320bb00510e2f8b07fbdaed67858f3abde9149d4c56599d"
+      },
+      {
+        "path": ".docs-protocol/document-authoring.yaml",
+        "sha256": "30aa3c101033ae3d06407da1b0bd0959240e8300f24ff836183756d27acf99ff"
+      },
+      {
+        "path": ".docs-protocol/metadata.schema.json",
+        "sha256": "675d6267c6babd72c1ced580015ed8e36b630a3ff55a328bd60907c8c2f99343"
+      },
+      {
+        "path": ".docs-protocol/metadata.yaml",
+        "sha256": "9e2f99307963b023d17978693463bb8e97d62fd6f76814b1dd06d62500a7cc5b"
+      },
+      {
+        "path": ".docs-protocol/owners.yaml",
+        "sha256": "2412f88e56ed5d051487b45e96f6e626d274a42d5eaaead27a0c4c47d0a73366"
+      },
+      {
+        "path": ".docs-protocol/templates/adr.md",
+        "sha256": "0f8d7d16c083ffe92e1b11855e926c5241b218c9743e06bab4380426875a5c70"
+      },
+      {
+        "path": ".docs-protocol/templates/explanation.md",
+        "sha256": "307a9fd1e0d163b0759ddc2301e078e2e83739d2e024c460c265520f99fdfd39"
+      },
+      {
+        "path": ".docs-protocol/templates/how-to.md",
+        "sha256": "26da311049b5b1602c1824501b55890ee2b46daa8eb921b849f414483187c481"
+      },
+      {
+        "path": ".docs-protocol/templates/reference.md",
+        "sha256": "0e98d8d93fe99b8e600cf86717c2dfcc6bb1a41d1ff2daa10029c38391d593f3"
+      },
+      {
+        "path": ".docs-protocol/templates/tutorial.md",
+        "sha256": "be5cc510934c5663c277ee59f3bc08f01c385cd5249b3cae864a9e47983d54f9"
+      },
+      {
+        "path": "docs/decisions/README.md",
+        "sha256": "8b254af9f7ac19ff31a97273bd3b07543831651bad69d228744606d8c40e9d99"
+      },
+      {
+        "path": "docs/explanation/README.md",
+        "sha256": "050e7462ee20f867be8f30c9391c87696e0aefb2c4b4d4027af49ece153c49b4"
+      },
+      {
+        "path": "docs/how-to/README.md",
+        "sha256": "b4f07faf85cd5a381fa7e3fe3749d05b14f1a0b904b3643160c5c4d758c089ab"
+      },
+      {
+        "path": "docs/reference/README.md",
+        "sha256": "fa611927b7001f6378add80f151d3d07933f3786a58da81e8b1c70147138c8d6"
+      },
+      {
+        "path": "docs/tutorials/README.md",
+        "sha256": "09e1ee7c09f7bd41f5c9f95c156a784e3d39fc08eed6cd47413ccc4134c2e6a6"
+      }
+    ],
+    "changedSinceRecordedToolingSnapshot": [],
+    "bindingLimit": "The file digests identify the recorded final tooling snapshot, not an immutable hosted test commit or a digest of the entire Markdown corpus. Later edits require their own actual checks."
+  },
+  "toolchain": {
+    "platform": "linux",
+    "node": "26.12.1",
+    "pnpm": "11.28.10"
+  },
+  "package": {
+    "name": "@agent-teams/docs-protocol",
+    "version": "0.6.2",
+    "integrity": "sha512-kqE4pA9/V/MgbOm2nTyfRWU+CuwtAX6pB6WGQauKvvozwS4CzFfJwARTgd91R3yCf6bi5l/kU+mcAe6WVID7aA==",
+    "registryMetadata": "https://registry.npmjs.org/@agent-teams%2fdocs-protocol/0.6.2",
+    "attestation": "https://registry.npmjs.org/-/npm/v1/attestations/@agent-teams%2fdocs-protocol@0.6.2",
+    "observedAttestationBytesSha256": "60dac0597157ed34a208205e0e6ae65f4d295a0bf41ea52c331ae2c9f8a302b4",
+    "officialPortableWorkflow": "https://github.com/agent-teams-ai/engineering-foundation/blob/f555ae2d9d97ab5932db3a6634d49fb97eccc763/docs/reference/open-source-docs-protocol.md"
+  },
+  "observations": [
+    {
+      "outputs": [
+        "final-catalog-check.json",
+        "final-find.json",
+        "final-context.json"
+      ],
+      "observedExitCode": 0,
+      "scope": "Released CLI against the then-current LMU worktree. Catalog complete: 52 documents, zero diagnostics. Exact ADR-0001 find and bounded context succeeded."
+    },
+    {
+      "outputs": [
+        "portable-qualification.json"
+      ],
+      "observedExitCode": 0,
+      "scope": "Published runDocsProtocolQualification API against a disposable copy captured during onboarding. Its original source fixture remained unchanged. This preceded the final local Skill and ADR-index prose refinements; it is not hosted exact-commit qualification."
+    },
+    {
+      "outputs": [
+        "negative-duplicate-id.json"
+      ],
+      "observedExitCode": 1,
+      "expectedRejection": "document.catalog.duplicate-id",
+      "scope": "Separate disposable consumer with a duplicated ADR identity."
+    },
+    {
+      "outputs": [
+        "negative-unclassified-document.json"
+      ],
+      "observedExitCode": 1,
+      "expectedRejection": "document.catalog.frontmatter-required",
+      "scope": "Separate disposable consumer containing a new Markdown file without required metadata."
+    },
+    {
+      "outputs": [
+        "existing-init-preview.json"
+      ],
+      "observedExitCode": 1,
+      "expectedRejection": "PORTABLE_BOOTSTRAP_CONFLICT",
+      "scope": "Read-only preview of the actual existing corpus; docs/README.md is create-only and already exists. Its preimage was preserved."
+    },
+    {
+      "outputs": [
+        "starter-init-preview.json",
+        "starter-init-apply.json"
+      ],
+      "observedExitCode": 0,
+      "scope": "Canonical init preview and exact-digest apply in a separate empty starter. Reviewed assets were then adopted manually as repository-owned portable authority; this is not an init apply receipt for the existing LMU corpus."
+    }
+  ],
+  "signatureVerification": {
+    "representation": "summary of locally observed npm audit signatures output; raw audit is not retained in this archive",
+    "npmVersion": "11.21.3",
+    "command": "npm audit signatures --json --include-attestations --registry=https://registry.npmjs.org/ --@agent-teams:registry=https://registry.npmjs.org/",
+    "observedExitCode": 0,
+    "invalid": [],
+    "missing": [],
+    "verifiedCoordinates": [
+      "@agent-teams/docs-protocol@0.6.2",
+      "fast-uri@3.1.9",
+      "@agent-teams/document-authoring@0.3.2",
+      "@agent-teams/repository-mutation@0.2.2"
+    ],
+    "originalAuditBytes": 74110,
+    "originalAuditSha256": "8730345ce3511a709839af4bc15d78f5bf03ae731ef68fe8c2ed1e8e04b4e166"
+  },
+  "producerReadback": {
+    "representation": "summary of actual GitHub readback; full workflow/registry responses are not retained here",
+    "source": "3cdb6dae33772e3c8623432c5764da69bea5484a",
+    "originalAttempt": {
+      "url": "https://github.com/agent-teams-ai/engineering-foundation/actions/runs/36602046555/attempts/1",
+      "conclusion": "failure"
+    },
+    "reconciliation": {
+      "url": "https://github.com/agent-teams-ai/engineering-foundation/actions/runs/36602046555/attempts/2",
+      "conclusion": "success",
+      "releaseJob": "https://github.com/agent-teams-ai/engineering-foundation/actions/runs/36602046555/job/109533098433"
+    },
+    "publishRouteSource": "https://github.com/agent-teams-ai/engineering-foundation/blob/3cdb6dae33772e3c8623432c5764da69bea5484a/package.json",
+    "publicDocsE2ESource": "https://github.com/agent-teams-ai/engineering-foundation/blob/3cdb6dae33772e3c8623432c5764da69bea5484a/scripts/public-docs-release-e2e.mjs",
+    "note": "The original signed failed attempt remains a failure. The same-source later successful release uses the producer publish route ending in public Docs E2E; its stable targets were Docs0.6.2 and MCP0.2.5. This local readback is not a new producer release or Central consumer qualification."
+  },
+  "admissionBoundary": "No managed Cohort or Central ordinary caller is installed. Native repository Docs validation, pending registration, remote enforcement and hosted source qualification remain separate.",
+  "files": [
+    {
+      "path": "final-catalog-check.json",
+      "bytes": 528,
+      "sha256": "874a84597950ae288c51bf859573c972703a9b47aac2bc5f65703919b3d18b01",
+      "representation": "original output bytes"
+    },
+    {
+      "path": "portable-qualification.json",
+      "bytes": 354,
+      "sha256": "286cdfd48a6676749ceb9ea06c74befbaf5fbc3c229ddfad7853e41211100f6f",
+      "representation": "original output bytes"
+    },
+    {
+      "path": "negative-duplicate-id.json",
+      "bytes": 784,
+      "sha256": "5c681ca92d7690d392360d2235a9c0f2c800f6455402dff8be545248a24d5a82",
+      "representation": "original output bytes"
+    },
+    {
+      "path": "negative-unclassified-document.json",
+      "bytes": 726,
+      "sha256": "cc12caea8efd10130071a29fc430f582f4d6b3785c0a678b0052531a55dac0e2",
+      "representation": "original output bytes"
+    },
+    {
+      "path": "existing-init-preview.json",
+      "bytes": 2138,
+      "sha256": "e9655804ab872c648a62dcdb5c96d7a482b4990ab833b904d221312b3ed89af0",
+      "representation": "original output bytes"
+    },
+    {
+      "path": "starter-init-preview.json",
+      "bytes": 1807,
+      "sha256": "afd128b816f60a7f58ec44fa7ff1252b5044c1d4a3b2d19142a49524a50b6fb0",
+      "representation": "original output bytes"
+    },
+    {
+      "path": "starter-init-apply.json",
+      "bytes": 1924,
+      "sha256": "a90dfaa611be4d45097b2c07d4931e050e9590e28793d714ee3abef97d0a05c8",
+      "representation": "original output bytes"
+    },
+    {
+      "path": "final-find.json",
+      "bytes": 848,
+      "sha256": "ea65e6ec1bb9962b8289c55d28c43757a8dc46a6345d713d255653c8b075885d",
+      "representation": "original output bytes"
+    },
+    {
+      "path": "final-context.json",
+      "bytes": 1037,
+      "sha256": "9999017cbb5d26b7a8b4c1b475be8ad010b8f3755703277c16d68bf943cd7b6e",
+      "representation": "original output bytes"
+    }
+  ]
+}

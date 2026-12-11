@@ -9,8 +9,12 @@ first. For application foundation and reusable plugins, read the
 [delivery plan](docs/plans/foundation-delivery-plan.md). Read the
 [operation proposal](docs/architecture/operation.md) and
 [open decisions](docs/decisions/open-decisions.md) before changing dynamic scope.
-For implementation, start with the [current execution handoff](docs/plans/competitive-extension-implementation-plan.md#implementation-continuation-and-completion-ledger),
+For implementation, start with the [current LMU-only continuation](docs/plans/competitive-extension-implementation-plan.md#lmu-only-continuation--2026-12-11),
 then the assigned lane, selected profile packet and exact unfinished step.
+Runtime and Custody Keeper development, including new TEST or integration work,
+is paused until the owner explicitly says **“ГО”**. Generic E2E continuation
+does not lift this pause. GM, EF/plugins and product consumers retain their
+own implementation owners; older cross-owner plans do not expand this assignment.
 The [first-operation plan](docs/plans/first-operation-implementation-plan.md)
 retains the completed B0–B7 baseline. An unresolved decision
 blocks its dependent contract only; continue independent work within the assigned
@@ -106,10 +110,17 @@ including fixtures and runners; inspect initialized embedded compiler versions.
 Do not add declaration shims or weaken checks to hide an integration gap.
 Preserve exact historical archives rather than rerunning them under new names.
 
-This repository has no installed managed Docs authoring route.
-[BOOTSTRAP](BOOTSTRAP.md) records the official transition. Do not copy another
-repository's managed projection or claim that an unqualified tool cohort is
-admitted. Follow the current repository-owned route after actual onboarding.
+Documentation uses the installed portable Docs Protocol and the repository-owned
+inert [profile](docs.config.yaml). Use `pnpm docs:find`, `pnpm docs:context` and
+`pnpm docs:check`; `pnpm docs:protocol:check` also executes the existing fast
+source checks, and the complete `pnpm check` includes Docs validation before
+the native campaign. Existing Markdown metadata lives in
+[the strict sidecar](.docs-protocol/metadata.yaml); preserve accepted ADR and
+sealed evidence bytes. Do not run bootstrap apply over this existing corpus.
+[BOOTSTRAP](BOOTSTRAP.md) records local adoption, Central pending registration
+and remote enforcement separately. No managed Cohort or central ordinary caller
+is installed; never copy another repository's identity or manufacture managed
+qualification to authorize this repository.
 
 Commit useful findings and immediately push each commit through the authorized
 repository route. Do not create unpushable local history while the destination
@@ -134,3 +145,7 @@ resolve review threads/conflicts and verify resulting main. The broad GitHub
 Record use of the maintainer review exception accurately; do not create or
 claim a separate approval. Actors without a verified existing exception still
 require the designated maintainer approval. Keep GitHub protection unchanged.
+
+<!-- agent-teams:portable-docs:start -->
+Use [.agents/skills/docs-authoring/SKILL.md](.agents/skills/docs-authoring/SKILL.md) for documentation.
+<!-- agent-teams:portable-docs:end -->

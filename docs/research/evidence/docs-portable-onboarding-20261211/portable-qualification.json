@@ -1,0 +1,19 @@
+{
+  "appliedDocumentPath": "docs/decisions/9999-portable-docs-qualification-probe.md",
+  "checks": [
+    "info",
+    "find",
+    "preview",
+    "crash",
+    "doctor",
+    "recover",
+    "receipt",
+    "parent",
+    "apply",
+    "index",
+    "check",
+    "source-unchanged"
+  ],
+  "projectId": "agent-teams-ai/live-module-updates",
+  "schemaVersion": 1
+}

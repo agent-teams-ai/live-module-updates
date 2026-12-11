@@ -11,6 +11,9 @@ importers:
 
   .:
     devDependencies:
+      '@agent-teams/docs-protocol':
+        specifier: 0.6.2
+        version: 0.6.2
       '@agent-teams/engineering-foundation':
         specifier: 4.0.3
         version: 4.0.3(@types/node@24.19.1)
@@ -71,6 +74,15 @@ importers:
 
 packages:
 
+  '@agent-teams/docs-protocol@0.6.2':
+    resolution: {integrity: sha512-kqE4pA9/V/MgbOm2nTyfRWU+CuwtAX6pB6WGQauKvvozwS4CzFfJwARTgd91R3yCf6bi5l/kU+mcAe6WVID7aA==}
+    engines: {node: ^24.18.0 || ^26.0.0, pnpm: '>=11.17.0 <12'}
+    hasBin: true
+
+  '@agent-teams/document-authoring@0.3.2':
+    resolution: {integrity: sha512-GzdetjP25KJfThxNk7UhtAZ28rOb6T/rTRrjYSrp2rYaEt0do5XF4pGjIVdeSzh+zXH0ULu58TZsuhOJi0Q0Mw==}
+    engines: {node: ^24.18.0 || ^26.0.0, pnpm: '>=11.17.0 <12'}
+
   '@agent-teams/document-authoring@0.3.9':
     resolution: {integrity: sha512-a6SOuytNOoKJVW+pp51AUMhrjzTvbYvro6nUuAFqmu0l0G63xkSAnhpwlaPJbHSbSBvoIawm8z+nL8OVMFIY3A==}
     engines: {node: ^24.18.0 || ^26.0.0, pnpm: '>=11.17.0 <12'}
@@ -88,6 +100,10 @@ packages:
     peerDependenciesMeta:
       '@agent-teams/engineering-foundation':
         optional: true
+
+  '@agent-teams/repository-mutation@0.2.2':
+    resolution: {integrity: sha512-4G6kkQKA7ua4z9mxxn1XNrBUgngWeQ+UufDnQ34YdYv26DZi1/pUYwGoKajFluhUNDXhvqf4fMJQu0nI6m6jdg==}
+    engines: {node: ^24.18.0 || ^26.0.0, pnpm: '>=11.17.0 <12'}
 
   '@agent-teams/repository-mutation@0.5.2':
     resolution: {integrity: sha512-eK/HsE/1qt+TXzrrbggXykZJXloFZfZD0ZlwdGbm2Jc9O6lAlhu7+w9BdSeryX/vCyMYWeRLv38S/7V717RPMg==}
@@ -1248,6 +1264,9 @@ packages:
     resolution: {integrity: sha512-GGZfWn3zoRfFgA8C/jQuw2NYC9NRF8T9NpQARab2t1QDZg5zTnfOMtq/1RzIVv0/L5AAdtEZOguGVfQYCws6bQ==}
     engines: {node: 20 || >=22}
 
+  minisearch@7.2.0:
+    resolution: {integrity: sha512-dqT2XBYUOZOiC5t2HRnwADjhNS2cecp9u+TJRiJ1Qp/f5qjkeT5APcGPjHw+bz89Ms8Jp+cG4AlE+QZ/QnDglg==}
+
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
 
@@ -1449,6 +1468,21 @@ packages:
 
 snapshots:
 
+  '@agent-teams/docs-protocol@0.6.2':
+    dependencies:
+      '@agent-teams/document-authoring': 0.3.2
+      '@agent-teams/repository-mutation': 0.2.2
+      ajv: 8.20.0
+      ajv-formats: 3.0.1
+      minisearch: 7.2.0
+      yaml: 2.9.0
+
+  '@agent-teams/document-authoring@0.3.2':
+    dependencies:
+      '@agent-teams/repository-mutation': 0.2.2
+      ajv: 8.20.0
+      yaml: 2.9.0
+
   '@agent-teams/document-authoring@0.3.9':
     dependencies:
       '@agent-teams/repository-mutation': 0.5.2
@@ -1475,6 +1509,8 @@ snapshots:
   '@agent-teams/feature-module-standard@0.4.4(@agent-teams/engineering-foundation@4.0.3(@types/node@24.19.1))':
     optionalDependencies:
       '@agent-teams/engineering-foundation': 4.0.3(@types/node@24.19.1)
+
+  '@agent-teams/repository-mutation@0.2.2': {}
 
   '@agent-teams/repository-mutation@0.5.2': {}
 
@@ -2271,6 +2307,8 @@ snapshots:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.1.0
+
+  minisearch@7.2.0: {}
 
   ms@2.1.3: {}
 
