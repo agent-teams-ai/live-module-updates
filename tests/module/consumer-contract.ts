@@ -1,4 +1,4 @@
-import { createUpdateRuntime, type CleanupReport, type InvocationOutcome, type ModuleEntry, type UpdateAuthority } from "../../src/index.ts";
+import { createUpdateRuntime, type CleanupReport, type InvocationOutcome, type ModuleEntry, type UpdateAuthority, type UpdateHandle } from "../../src/index.ts";
 import { consumerCandidate, createConsumerAuthority } from "./consumer-authority.ts";
 
 function equal(actual: unknown, expected: unknown, message: string): void {
@@ -91,12 +91,11 @@ async function publicationRefusal(): Promise<boolean> {
   } finally { await runtime.close(); native.dispose(); }
 }
 
-/** This same consumer runs outside the producer using its installed public declarations. */
-export async function runOrdinaryConsumer() {
+/** One TEST scenario for old/new installed pins; only publication observation is supplied by the caller. */
+export async function runOrdinaryConsumer(waitForPublication?: (handle: UpdateHandle) => Promise<void>) {
   const native = createConsumerAuthority("ordinary-consumer");
   const entered = Promise.withResolvers<void>();
   const resume = Promise.withResolvers<void>();
-  const published = Promise.withResolvers<void>();
   const initial = resource();
   const owners = new Map<string, ReturnType<typeof resource>>();
   let acquisitions = 0;
@@ -112,11 +111,18 @@ export async function runOrdinaryConsumer() {
     }
     return value * multiplier;
   };
-  const authority: UpdateAuthority = { ...native.authority, publish: async request => {
-    const result = await native.authority.publish(request);
-    if (result.status === "committed") { published.resolve(); }
-    return result;
-  } };
+  let authority = native.authority;
+  let wait = waitForPublication;
+  if (wait === undefined) {
+    // Retained 0.1 declarations have no firstPublication; preserve their owner notification recipe.
+    const published = Promise.withResolvers<void>();
+    authority = { ...native.authority, publish: async request => {
+      const result = await native.authority.publish(request);
+      if (result.status === "committed") { published.resolve(); }
+      return result;
+    } };
+    wait = async () => { await published.promise; };
+  }
   const runtime = createUpdateRuntime<readonly [number, boolean?], number>({
     domainId: "ordinary-consumer", authority,
     initial: { candidate: consumerCandidate("A"), invoke: entry("A", initial, 2), release: initial.release },
@@ -149,7 +155,7 @@ export async function runOrdinaryConsumer() {
     const update = runtime.startUpdate({ attemptId: "replace-with-b", candidate: consumerCandidate("B") });
     if (update.status === "refused") { throw new Error("compatible replacement was not admitted"); }
     // Publication and useful B are observed before releasing A; completion waits for A retirement.
-    await published.promise;
+    await wait(update.handle);
     const replacementOwner = owners.get("B");
     if (replacementOwner === undefined) { throw new Error("published B has no actual owner"); }
     equal(native.observeHead().generationId, "B", "publication did not change canonical routing");

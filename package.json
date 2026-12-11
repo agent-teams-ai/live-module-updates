@@ -1,6 +1,6 @@
 {
   "name": "live-module-updates",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Portable cooperative update operations with explicit Host authority and resource ownership.",
   "type": "module",

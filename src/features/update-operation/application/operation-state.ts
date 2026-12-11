@@ -18,11 +18,13 @@ export interface Owner<Args extends readonly unknown[], Result> {
   retirementRequested: boolean;
   retiringPredecessor: boolean;
   retirementFlight: Promise<void> | undefined;
+  candidateSlot: boolean;
 }
 
 export interface Attempt<Args extends readonly unknown[], Result> extends Owner<Args, Result> {
   readonly request: UpdateRequest;
   readonly binding: string;
+  readonly firstPublication: PromiseWithResolvers<PublicationState>;
   readonly completion: PromiseWithResolvers<UpdateSnapshot>;
   handle: UpdateHandle;
   baseline: AuthoritySnapshot | undefined;
@@ -34,7 +36,6 @@ export interface Attempt<Args extends readonly unknown[], Result> extends Owner<
   publicationRequest: PublicationRequest | undefined;
   publicationResponsePending: boolean;
   reconcileFlight: Promise<UpdateSnapshot> | undefined;
-  candidateSlot: boolean;
   reservedPredecessor: string | undefined;
   unregisteredCleanup: GenerationSnapshot["cleanup"] | undefined;
   unregisteredOriginal: Promise<CleanupReport> | undefined;
