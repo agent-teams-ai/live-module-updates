@@ -87,6 +87,7 @@ await test("unregistered custody retains real native debt even after every regis
   try {
     const start = runtime.startUpdate(updateRequest("B"));
     assert.equal(start.status, "started");
+    assert.deepEqual(await start.handle.firstPublication, { status: "not-requested" });
     const operation = await start.handle.completion;
     assert.equal(preparations, 0);
     assert.equal(operation.preparation.status, "failed");

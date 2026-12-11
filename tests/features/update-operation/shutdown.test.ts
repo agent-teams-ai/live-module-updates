@@ -18,18 +18,22 @@ await test("shutdown retains a late preparation and cleans its actual owner with
   } });
   try {
     const update = host.start("B");
+    let publicationObserved = false;
+    void update.firstPublication.then(() => { publicationObserved = true; });
     await entered.promise;
     const closing = host.runtime.close();
     let settled = false;
     void closing.then(() => { settled = true; return null; });
     await turn();
     assert.equal(settled, false);
+    assert.equal(publicationObserved, false);
     assert.equal(update.inspect().preparation.status, "pending");
     assert.equal(update.inspect().publication.status, "not-requested");
     assert.ok(host.present.has("B"));
     assert.deepEqual(await host.runtime.invoke(), { status: "refused", reason: "boundary-closed" });
     release.resolve();
     const [final, closed] = await Promise.all([update.completion, closing]);
+    assert.deepEqual(await update.firstPublication, { status: "not-requested" });
     assert.equal(final.preparation.status, "failed");
     assert.equal(final.publication.status, "not-requested");
     assert.equal(closed.complete, true);

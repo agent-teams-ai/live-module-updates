@@ -105,6 +105,7 @@ await test("sixteen held operations saturate the domain across a live generation
     const calls = gates.map(gate => host.runtime.invoke({ held: gate.promise }));
     assert.deepEqual(await host.runtime.invoke(), { status: "refused", reason: "work-capacity" });
     const update = host.start("B");
+    assert.equal((await update.firstPublication).status, "committed");
     await turn();
     assert.equal(update.inspect().publication.status, "committed");
     assert.equal(update.inspect().adoption.status, "failed");

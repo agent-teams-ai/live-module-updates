@@ -63,6 +63,9 @@ await test("C2 actual authority-flight overlap distinguishes terminal receipt fr
     await fixture.entered("actual-publication-response");
     assert.equal(update.inspect().publication.status, "unknown");
     assert.equal((await update.reconcile()).publication.status, "committed");
+    const first = await update.firstPublication;
+    assert.equal(first.status, "committed");
+    assert.equal(first.receipt.head.generationId, "B");
     await update.completion;
     await usefulB(fixture);
     const observed = await observeAuthorityHold(fixture, update);
@@ -78,6 +81,7 @@ await test("C2 actual authority-flight overlap distinguishes terminal receipt fr
     assert.deepEqual(fixture.nativeUsesAfterAwait(), { publish: 1, lookup: 0 });
     assert.deepEqual(fixture.pendingAuthority(), { publish: 0, lookup: 0 });
     assert.equal(fixture.authority.publicationCalls(), 1);
+    assert.equal(await update.firstPublication, first);
     observations.push({ order: "lookup-overtakes-publish", classification: "native-positive",
       parentPendingUntilNativeCallSettled: true, nativePendingAtBorrowedProbe: observed.pending,
       actualPostAwaitNativeUses: fixture.nativeUsesAfterAwait() });
@@ -92,6 +96,9 @@ await test("C2 actual authority-flight overlap distinguishes terminal receipt fr
     assert.deepEqual(fixture.pendingAuthority(), { publish: 1, lookup: 1 });
     fixture.resume("actual-publication-response");
     await fixture.publicationSettled;
+    const first = await update.firstPublication;
+    assert.equal(first.status, "committed");
+    assert.equal(first.receipt.head.generationId, "B");
     const result = await update.completion;
     assert.equal(result.publication.status, "committed");
     await usefulB(fixture);
@@ -108,6 +115,7 @@ await test("C2 actual authority-flight overlap distinguishes terminal receipt fr
     assert.deepEqual(fixture.nativeUsesAfterAwait(), { publish: 1, lookup: 1 });
     assert.deepEqual(fixture.pendingAuthority(), { publish: 0, lookup: 0 });
     assert.equal(fixture.authority.publicationCalls(), 1);
+    assert.equal(await update.firstPublication, first);
     observations.push({ order: "publish-overtakes-lookup", classification: "native-positive",
       parentPendingUntilNativeCallSettled: true, nativePendingAtBorrowedProbe: observed.pending,
       actualPostAwaitNativeUses: fixture.nativeUsesAfterAwait() });
