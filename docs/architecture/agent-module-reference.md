@@ -18,8 +18,9 @@ complementary routes with explicit owners and package pins:
 
 | Task | Owning route and prerequisites |
 | --- | --- |
-| First ordinary LMU integration | [First live update](../tutorials/first-live-update.md), then the [three Host ports](cooperative-operation-usage.md#the-three-host-ports) and [authority contract kit](cooperative-operation-usage.md#qualifying-an-actual-authority-integration). Use the pinned archive and supported Node/compiler; optional GM/EF/native infrastructure is not a prerequisite. |
-| Author a portable feature and compose its typed ports | [Portable Document](../../tests/qualification/portable-document/README.md): domain behavior, state/resource ownership and ordinary GM composition. Follow its own package, compiler and Node/Chromium instructions. |
+| Add a module to an existing qualified Host | [Module entry path](../tutorials/first-live-update.md#choose-the-work-you-actually-own), then the Host's accepted capability and retained-access contracts. Implement the typed entry/preparation seam and exact ownership; reuse its coordinator. [Portable Document](../../tests/qualification/portable-document/README.md) shows domain behavior, typed ports and ordinary GM composition under its own accepted profile. |
+| Build the first ordinary LMU Host | [First live update](../tutorials/first-live-update.md), then the [three Host ports](cooperative-operation-usage.md#the-three-host-ports) and [authority contract kit](cooperative-operation-usage.md#qualifying-an-actual-authority-integration). Use the pinned archive and supported Node/compiler; optional GM/EF/native infrastructure is not a prerequisite. |
+| Add an independent domain to an existing Host integration | [Domain entry path](../tutorials/first-live-update.md#choose-the-work-you-actually-own) and the [initial-owner/domain contract](cooperative-operation-usage.md#constructing-and-transferring-the-initial-owner). Reuse qualified construction with distinct authority/state and limits; qualify sibling work and exact teardown. Domain count, coherent closure size and history per coordinator are separate workloads. |
 | Replace a complete GM-built capability | [Composed Document](../../tests/qualification/composed-document/README.md): one Host-owned LMU runtime and Document/Format/Export/Summary closure; held work and actual resources in independent Node/Chromium Hosts. Use that reference's accepted GM/Resources cohort. |
 | Verify an artifact before activation | [Signed Format in the composed Node Host](../../tests/qualification/composed-document/signed-node/README.md), executed by [the installed EF/GM campaign](../../tests/module/ef-composed-e2e.test.ts). Follow its verified signing/registry-tool prerequisites; support is the selected private Linux x64 Node profile. |
 | Qualify durable authority or process recovery | [PostgreSQL authority/process reference](../decisions/0005-postgresql-authority-reference.md) and [source-bound qualification](../research/foundation-qualification-matrix.md#3f-postgresql-authority-and-crashed-host-ingress-recovery). Use its actual database, process and original-receipt owners and exact native tools. |
@@ -79,7 +80,7 @@ registry or status ledger. Resolve these fields for the actual consumer:
 | Finite calls, scoped stream, event ingress or another explicitly qualified shape | [Work boundary](cooperative-operation-usage.md#select-the-actual-work-boundary) |
 | Canonical state, permitted access by all retained generations, current grants and effect retry policy | [Compatibility](cooperative-operation-usage.md#compatibility) and actual receiver evidence |
 | Initial, partial, late and retired native custody with an independent cleanup witness | [Ownership and shutdown](cooperative-operation-usage.md#retirement-retries-and-shutdown) |
-| Published, usefully observed and fully released facts; progress transport | [Publication observation](cooperative-operation-usage.md#observe-publication-without-waiting-for-retirement) |
+| First publication observation, latest knowledge, useful result and fully released facts; optional progress transport | [Publication observation](cooperative-operation-usage.md#observe-publication-without-waiting-for-retirement); `firstPublication` requires the providing private 0.2 artifact, while retained 0.1 uses the existing owner recipe |
 | Finite budgets, competing requests, saturation and outer renewal/fallback policy | [Limits](cooperative-operation-usage.md#constructing-and-transferring-the-initial-owner), [update ordering](cooperative-operation-usage.md#calling-updating-and-observing-results), selected native profile |
 | Runtime/artifact/adapter pins and applicable positive, rejecting and recovery cases | [Support policy](cooperative-operation-usage.md#support-and-independent-consumer-upgrades), qualification matrix and cases below |
 
@@ -160,6 +161,12 @@ For a stuck update, use the [public-fact runbook](cooperative-operation-usage.md
 before proposing new recovery code. Preserve the original attempt, publication,
 adoption and cleanup observations; reconcile or retry only through their actual
 owners. Current `ownershipReleased` and the original close result are distinct.
+On a providing artifact, await the original handle's `firstPublication` for its
+first actual observation. An unknown first result remains unknown after recovery;
+read current knowledge through `inspect()`/explicit `reconcile()`. Do not await
+retirement from the admitted A operation whose settlement it needs. The
+[same useful consumer](../../tests/module/publication-contract.ts) demonstrates
+direct observation without another authority wrapper or a required UI.
 
 For use across projects, follow the
 [support and independent-upgrade policy](cooperative-operation-usage.md#support-and-independent-consumer-upgrades).

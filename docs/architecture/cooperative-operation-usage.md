@@ -11,6 +11,11 @@ The [selected profile](../decisions/0001-cooperative-update-profile.md) and
 [qualification matrix](../research/foundation-qualification-matrix.md) own its
 support limits and executed evidence. The package is not published to npm.
 Installed consumers use an exact qualified tarball and its integrity receipt.
+The current private 0.2.0 source adds `UpdateHandle.firstPublication`; the
+retained 0.1.0 archive does not provide that field. Its existing installed recipe
+remains usable. The [scale and continuity delivery record](../reference/lmu-scale-and-continuity-plan.md#11-acceptance-and-review-ledger)
+owns qualification and retention of the new artifact; a source version alone
+does not establish those results.
 
 For the shortest runnable path, follow [your first live update](../tutorials/first-live-update.md).
 It uses the ordinary installed package and the existing consumer example. Return
@@ -26,6 +31,9 @@ without GM, EF, Node/DOM declarations or organization tooling in its runtime
 closure. The [ordinary installed consumer](../../tests/module/consumer-contract.ts)
 and [optional peer consumer](../../tests/module/consumer-resources.ts) are the
 executable starting points.
+The [0.2 publication caller](../../tests/module/publication-contract.ts) reuses
+that same ordinary scenario with the providing artifact's direct observation;
+the retained 0.1 path keeps its small Host notification recipe.
 The separate `live-module-updates/testing` entry is a development-time Host
 contract kit. It is not imported by either runtime entry; its
 [clean consumer](../../tests/module/consumer-testing.ts) compiles without the
@@ -274,8 +282,9 @@ fresh generation identity. Product-specific serialization or coalescing belongs
 to the management owner and must preserve these original-attempt facts. See the
 [existing concurrent-candidate control](../../tests/features/update-operation/budget.test.ts).
 
-Use a handle's `inspect()` for current facts and `completion` for the original
-terminal observation. `reconcile()` consults the authority for that same request;
+Use a handle's `firstPublication` for its first actual publication observation,
+`inspect()` for current facts and `completion` for the original terminal
+observation. `reconcile()` consults the authority for that same request;
 it does not create a new attempt or repeat a protected effect. The completion
 Promise can remain pending while publication is unknown or original work and
 cleanup are pending. Caller-side `Promise.race` may abandon that caller's wait;
@@ -306,6 +315,7 @@ Read the independent facts rather than one success flag:
 | Observation | Meaning |
 | --- | --- |
 | `planning` / `preparation` | Whether candidate work was accepted and actually made ready |
+| `firstPublication` | First actual normalized publication/lookup observation, or final no-publication decision, for this original attempt |
 | `publication` | Original authority result, including unresolved outcome |
 | `adoption` | Actual useful observation, failed probe, supersession or no requested probe |
 | Candidate/predecessor lifetime | Actual admission, work, original cleanup, latest cleanup and retained custody |
@@ -315,12 +325,42 @@ Read the independent facts rather than one success flag:
 
 ### Observe publication without waiting for retirement
 
-A consumer that exposes update progress must distinguish current B from A's
-unfinished retirement. Use the existing owner notification/query boundary and the original
-handle's `inspect()` facts; `completion` is not an early publication event.
-The maintained consumer uses an authority-owned notification to synchronize its
-held-call exercise. That helper is a TEST observation, not another active head
-or a general notification API supplied by LMU.
+In the providing private 0.2.0 artifact, `handle.firstPublication` is a readonly
+`Promise<PublicationState>` bound to that original attempt. It fulfills once
+with the first normalized result actually returned by publication or an explicit
+lookup through `reconcile()`. Expected refusal, uncertainty and failure outcomes
+fulfill with the existing tagged union; they do not reject this Promise. A
+publication/lookup throw, rejected Promise or invalid result follows the existing
+normalization to `unknown`.
+
+| First result | Meaning and next observation |
+| --- | --- |
+| `committed` | The original bound receipt committed. Observe current routing and useful behavior separately; a successor may already be current. |
+| `rejected` | The original bound receipt rejected this transition. Preserve its reason and let the candidate owner finish cleanup. |
+| `refused` | The authority definitely refused this exact request. Preserve its reason; this result has no receipt. |
+| `unknown` | An actual response could not establish a terminal original result. Follow the owner's explicit recovery policy and inspect/reconcile this same handle. |
+| `not-requested` | Planning or preparation definitively ended without publication. Read the original planning/preparation reason through `inspect()`; candidate cleanup may still be pending. |
+
+Initial `not-requested` during preparation and the `unknown` assigned when a
+request is sent do not fulfill the Promise. A pre-publication `reconcile()` that
+performs no lookup is also not an observation. If preparation or a real publish
+call remains pending and no explicit lookup answers, the Promise may remain
+pending. It adds no deadline, polling, retry, lookup or close action.
+
+An actually observed `unknown` fulfills immediately and stays unknown in that
+first result even after reconciliation establishes commitment. Later knowledge
+belongs to `inspect()` and the result of the explicit `reconcile()`. Matching
+request replay returns the same handle, Promise and original result. Normalized
+state/receipt fields retain their existing frozen-copy boundaries; opaque causes
+retain their own ownership contract.
+
+The [maintained 0.2 caller](../../tests/module/publication-contract.ts) awaits this
+Promise and checks committed publication before it invokes useful B and releases
+held A. It supplies one TEST wait callback to the shared ordinary scenario; the
+new path uses the actual authority directly. The callback is not another public
+LMU API. The retained 0.1 recipe uses its existing authority notification instead.
+Neither route waits for `completion` before releasing A: that completion may
+require A's original work and retirement.
 
 Bind observations to domain and original attempt. A current head, a successful
 B call and a committed original receipt are distinct facts: B can serve while
@@ -330,8 +370,11 @@ Inspect/reconcile the original attempt through its existing owner route. An
 observer's failure does not cancel publication, release custody or permit a new
 effect. Product progress transport must preserve that distinction, even when
 it presents publication, useful behavior and draining as separate UI stages.
-The public handle currently has no separate publication Promise or subscription;
-do not make one an assumed cross-project API without its own reviewed contract.
+Publication observation does not promise useful adoption, old-work settlement,
+cleanup success or the end of an actual publish/lookup call still using Host
+infrastructure. There is no required UI, subscription API or transport. A product
+can expose these separate facts through its existing progress boundary without
+adding another current head or publication owner.
 
 ## Retirement, retries and shutdown
 
@@ -475,7 +518,8 @@ passing a simulated fixture is not qualification of its proposed real adapter.
 
 ## Diagnosing and recovering an operation
 
-Keep the original `UpdateHandle`, its request and `completion` alongside current
+Keep the original `UpdateHandle`, its request, first publication observation and
+`completion` alongside current
 `handle.inspect()` and `runtime.inspect()` observations. Use the actual
 [update discriminants](../../src/features/update-operation/application/models.ts)
 and [generation cleanup fields](../../src/features/update-operation/application/ports/lifetime.ts)
@@ -596,7 +640,11 @@ An implementation fix preserves the accepted public contract and adds a
 meaningful reproducer plus affected regression checks. A contract change,
 optional-peer change or new runtime guarantee must state the changed boundary
 and required consumer qualification before adoption. Do not treat a private
-`0.1.0` package as a promise of stable public SPI or invent an LTS period.
+`0.x` package as a promise of stable public SPI or invent an LTS period. The
+installed gate compiles the shared ordinary scenario against genuine 0.1 and
+0.2 declarations, checks direct `firstPublication` use only on the providing
+artifact, and requires a specific missing-property diagnostic on 0.1. Do not
+add declaration shims or infer the new field from a version label alone.
 
 LMU maintainers own the operation and its shipped optional adapter. Consumers
 own their authority, state/effects, limits, loader and deployment. GM, EF,

@@ -3,7 +3,7 @@ import { publicationKey, type DocumentState, type Effect, type EffectPermission,
 
 interface OwnerRecord {
   readonly head: Head;
-  readonly document: DocumentState;
+  readonly document: DocumentState & { readonly lineCount?: number };
   readonly schema: string;
   readonly granted: boolean;
   readonly grantRevision: number;
@@ -13,13 +13,23 @@ interface OwnerRecord {
 }
 const basis = (value: OwnerRecord): string => JSON.stringify([value.schema, value.document.revision, value.grantRevision]);
 
+export interface ExpandedDocument extends DocumentState { readonly lineCount: number }
+/** Selected Node TEST state expansion; ordinary and browser authority contracts stay unchanged. */
+export interface NodeStateAuthority extends NativeAuthority {
+  readonly expandDocument: (generation: string, expected: number) => Effect;
+  readonly expandedDocument: () => ExpandedDocument | undefined;
+  readonly expansionEffects: () => number;
+}
+const lineCount = (text: string): number => text.split("\n").length;
+
 /** One complete native Map record owns canonical state and original receipts. */
-export function createNodeAuthority(domain: string, unsafeEffects = false): NativeAuthority {
+export function createNodeAuthority(domain: string, unsafeEffects = false): NodeStateAuthority {
   const state = new Map<string, OwnerRecord>([[domain, {
     head: { generationId: "A", revision: "node/head/0" }, document: { revision: 0, text: "seed" },
     schema: "schema/1", granted: true, grantRevision: 0, serial: 0, history: new Map(), generations: new Set(["A"]),
   }]]);
   let calls = 0;
+  let expansions = 0;
   let mode: PublicationMode = "normal";
   const pending = new Map<string, PublicationRequest>();
   let before: (() => void) | undefined;
@@ -98,12 +108,32 @@ export function createNodeAuthority(domain: string, unsafeEffects = false): Nati
     const current = owned();
     const allowed = permission(current, generation, expected);
     if (allowed.status === "refused") { return allowed; }
-    const document = { revision: current.document.revision + 1, text };
+    const document = { revision: current.document.revision + 1, text,
+      ...(current.document.lineCount === undefined ? {} : { lineCount: lineCount(text) }) };
     state.set(domain, { ...current, document });
     return { status: "written", revision: document.revision };
   }
+  function expandDocument(generation: string, expected: number): Effect {
+    const current = owned();
+    const allowed = permission(current, generation, expected);
+    if (allowed.status === "refused") { return allowed; }
+    if (current.document.lineCount !== undefined) { return { status: "refused", reason: "schema-conflict" }; }
+    const document = { revision: current.document.revision + 1, text: current.document.text,
+      lineCount: lineCount(current.document.text) };
+    // The same canonical record owns conditional expansion and the new publication basis.
+    state.set(domain, { ...current, document });
+    expansions += 1;
+    return { status: "written", revision: document.revision };
+  }
   return {
-    read, publish, lookup, write, document: () => ({ ...owned().document }),
+    read, publish, lookup, write,
+    // Existing readers borrow this declared projection, not the expanded record shape.
+    document: () => { const { revision, text } = owned().document; return { revision, text }; },
+    expandDocument, expansionEffects: () => expansions,
+    expandedDocument: () => {
+      const document = owned().document;
+      return document.lineCount === undefined ? undefined : { ...document, lineCount: document.lineCount };
+    },
     observeHead: () => ({ ...owned().head }),
     checkEffect: (generation, expected) => permission(owned(), generation, expected),
     grant: (allowed) => { const current = owned(); state.set(domain, { ...current, granted: allowed, grantRevision: current.grantRevision + 1 }); },

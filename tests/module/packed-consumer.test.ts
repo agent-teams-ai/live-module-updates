@@ -71,6 +71,8 @@ async function verifyInstalled(consumer: string, artifact: Artifact): Promise<vo
   const lock = object(JSON.parse(await readFile(join(consumer, "package-lock.json"), "utf8")));
   const packages = object(lock["packages"]);
   assert.equal(object(packages["node_modules/live-module-updates"])["integrity"], artifact.integrity);
+  const installed = object(JSON.parse(await readFile(join(consumer, "node_modules/live-module-updates/package.json"), "utf8")));
+  assert.equal(installed["version"], artifact.kind === "current" ? "0.2.0" : "0.1.0");
   for (const [path, hash] of artifact.hashes) {
     assert.equal(digest(await readFile(join(consumer, "node_modules/live-module-updates", path))), hash,
       artifact.kind + " installed bytes differ from their owning inventory: " + path);
@@ -80,6 +82,46 @@ async function copyConsumerSource(consumer: string, filename: string, imported: 
   const source = await readFile(join(root, "tests/module", filename), "utf8");
   assert.equal(source.split(imported).length, 2, filename + " needs exactly one deliberate public entry relink");
   await writeFile(join(consumer, filename), source.replace(imported, specifier));
+}
+
+function compileConsumer(consumer: string, configuration: string, sources: readonly string[], entry: string): void {
+  const listed = run(compiler, ["-p", configuration, "--listFiles"], consumer).split(/\r?\n/u).filter(path => path.endsWith(".ts"));
+  assert.ok(listed.includes(join(consumer, "node_modules/live-module-updates/dist", entry)), "compiler did not consume the installed public declarations");
+  assert.deepEqual(listed.filter(path => !path.endsWith(".d.ts")).toSorted(), sources.map(path => join(consumer, path)).toSorted(),
+    "compiler consumed implementation source outside the isolated consumer");
+}
+
+async function qualifyPublication(consumer: string, destination: string, artifact: Artifact, ordinary: unknown) {
+  // The baseline installation and compilation already passed. Reject precisely the new property on old declarations.
+  await writeFile(join(consumer, "publication-property.ts"), 'import type { UpdateHandle } from "live-module-updates";\ndeclare const handle: UpdateHandle;\nvoid handle.firstPublication;\n');
+  await writeFile(join(consumer, "tsconfig.publication-property.json"), JSON.stringify({
+    extends: "./tsconfig.json", compilerOptions: { noEmit: true }, include: ["publication-property.ts"],
+  }));
+  const diagnostic = run(compiler, ["-p", "tsconfig.publication-property.json", "--pretty", "false"], consumer, artifact.kind === "current" ? 0 : 1);
+  if (artifact.kind === "retained") {
+    const errors = [...diagnostic.matchAll(/^([^\r\n]+\.ts)\((\d+),\d+\): error (TS\d+):/gmu)]
+      .map(match => ({ filename: match[1], line: Number(match[2]), code: match[3] }));
+    assert.equal([...diagnostic.matchAll(/error TS\d+:/gu)].length, errors.length, diagnostic);
+    assert.deepEqual(errors, [{ filename: "publication-property.ts", line: 3, code: "TS2339" }], diagnostic);
+    assert.match(diagnostic, /Property 'firstPublication' does not exist on type 'UpdateHandle'/u);
+    await writeFile(join(destination, "publication-property-diagnostics.txt"), diagnostic);
+    return { providingArtifact: false, rejectedProperty: errors };
+  }
+  assert.equal(diagnostic, "");
+  await copyConsumerSource(consumer, "publication-contract.ts", "../../src/index.ts", "live-module-updates");
+  const sources = ["publication-contract.ts", "consumer-contract.ts", "consumer-authority.ts"];
+  await writeFile(join(consumer, "tsconfig.publication.json"), JSON.stringify({
+    extends: "./tsconfig.json", compilerOptions: { outDir: "publication-out" }, include: sources,
+  }));
+  compileConsumer(consumer, "tsconfig.publication.json", sources, "index.d.ts");
+  const invocation = 'console.log(JSON.stringify(await runPublicationConsumer()));';
+  const compiled: unknown = JSON.parse(run(process.execPath, ["--input-type=module", "-e",
+    'import { runPublicationConsumer } from "./publication-out/publication-contract.js"; ' + invocation], consumer));
+  const native: unknown = JSON.parse(run(process.execPath, ["--input-type=module", "-e",
+    'import { runPublicationConsumer } from "./publication-contract.ts"; ' + invocation], consumer));
+  assert.deepEqual(compiled, ordinary); assert.deepEqual(native, ordinary);
+  return { providingArtifact: true, directAwait: "passed", ordinaryResultUnchanged: true,
+    sourceSha256: digest(await readFile(join(consumer, "publication-contract.ts"))) };
 }
 
 async function independentPins(temporary: string, fresh: Artifact, retained: Artifact): Promise<void> {
@@ -115,8 +157,48 @@ async function independentPins(temporary: string, fresh: Artifact, retained: Art
   }, null, 2) + "\n");
 }
 
+async function retainWorkload(consumer: string, destination: string, artifact: Artifact, actualCompiler: string,
+  name: string, sources: readonly string[], observations: unknown): Promise<void> {
+  const consumerSourcesSha256 = Object.fromEntries(await Promise.all(sources.map(async path =>
+    [path, digest(await readFile(join(consumer, path)))])));
+  const receipt = { source: process.env["QUALIFICATION_SOURCE_SHA"] ?? "local-unpublished", node: process.version,
+    compiler: actualCompiler, artifact: { kind: artifact.kind, sha256: artifact.sha256, integrity: artifact.integrity },
+    consumerLockSha256: digest(await readFile(join(consumer, "package-lock.json"))), consumerSourcesSha256,
+    rootLockSha256: digest(await readFile(join(root, "pnpm-lock.yaml"))), observations };
+  // Save partial observations before asserting success, so failed sessions remain diagnosable.
+  await writeFile(join(destination, name + ".json"), JSON.stringify(receipt, null, 2) + "\n");
+  assert.equal(object(observations)["outcome"], "passed", "installed " + name + " failed; read its retained raw session report");
+}
+
+async function installedHistory(consumer: string, destination: string, artifact: Artifact, actualCompiler: string): Promise<void> {
+  await copyConsumerSource(consumer, "history-workload.ts", "../../src/index.ts", "live-module-updates");
+  const sources = ["history-workload.ts", "consumer-authority.ts"];
+  await writeFile(join(consumer, "tsconfig.history.json"), JSON.stringify({
+    extends: "./tsconfig.json", compilerOptions: { outDir: "history-out" }, include: sources,
+  }));
+  compileConsumer(consumer, "tsconfig.history.json", sources, "index.d.ts");
+  await writeFile(join(consumer, "run-history.mjs"), [
+    'import { runHistoryWorkload } from "./history-out/history-workload.js";',
+    'const history = [];',
+    'for (const limit of [64, 128, 256, 512]) {',
+    '  try { history.push({ outcome: "passed", ...await runHistoryWorkload(limit) }); }',
+    '  catch (cause) { history.push({ limit, outcome: "failed", cause: cause instanceof Error ? cause.stack ?? cause.message : String(cause) }); }',
+    '}',
+    'console.log(JSON.stringify({ outcome: history.every(row => row.outcome === "passed") ? "passed" : "failed", history }));',
+  ].join("\n") + "\n");
+  const observations: unknown = JSON.parse(run(process.execPath, ["run-history.mjs"], consumer));
+  await retainWorkload(consumer, destination, artifact, actualCompiler, "history-workload", sources, observations);
+}
+
 async function installedWorkload(consumer: string, destination: string, artifact: Artifact, actualCompiler: string): Promise<void> {
-  const sources = ["adoption-workload.ts", "native-node-authority.ts", "host-contract.ts"];
+  const cases = [
+    { source: "adoption-workload", run: "runAdoptionWorkload" },
+    ...(artifact.kind === "current" ? [
+      { source: "domain-scale-workload", run: "runDomainScaleWorkload" },
+      { source: "state-readiness-workload", run: "runStateReadinessWorkload" },
+    ] : []),
+  ];
+  const sources = [...cases.map(value => value.source + ".ts"), "adoption-workload-host.ts", "native-node-authority.ts", "host-contract.ts"];
   for (const filename of sources) {
     await copyConsumerSource(consumer, filename, "../../src/index.ts", "live-module-updates");
   }
@@ -125,20 +207,13 @@ async function installedWorkload(consumer: string, destination: string, artifact
     extends: "./tsconfig.json", compilerOptions: { types: ["node"], typeRoots: [join(root, "node_modules/@types")],
       outDir: "workload-out" }, include: sources,
   }));
-  const listed = run(compiler, ["-p", "tsconfig.workload.json", "--listFiles"], consumer).split(/\r?\n/u).filter(path => path.endsWith(".ts"));
-  assert.ok(listed.includes(join(consumer, "node_modules/live-module-updates/dist/index.d.ts")));
-  assert.deepEqual(listed.filter(path => !path.endsWith(".d.ts")).toSorted(), sources.map(path => join(consumer, path)).toSorted(),
-    "workload compilation consumed implementation outside the isolated installed consumer");
-  await writeFile(join(consumer, "run-workload.mjs"),
-    'import { runAdoptionWorkload } from "./workload-out/adoption-workload.js";\nconsole.log(JSON.stringify(await runAdoptionWorkload()));\n');
-  const observations: unknown = JSON.parse(run(process.execPath, ["run-workload.mjs"], consumer));
-  const receipt = { source: process.env["QUALIFICATION_SOURCE_SHA"] ?? "local-unpublished", node: process.version,
-    compiler: actualCompiler, artifact: { kind: artifact.kind, sha256: artifact.sha256, integrity: artifact.integrity },
-    consumerLockSha256: digest(await readFile(join(consumer, "package-lock.json"))),
-    rootLockSha256: digest(await readFile(join(root, "pnpm-lock.yaml"))), observations };
-  // Save partial observations before asserting success, so failed sessions remain diagnosable.
-  await writeFile(join(destination, "adoption-workload.json"), JSON.stringify(receipt, null, 2) + "\n");
-  assert.equal(object(observations)["outcome"], "passed", "installed workload failed; read its retained raw session report");
+  compileConsumer(consumer, "tsconfig.workload.json", sources, "index.d.ts");
+  for (const scenario of cases) {
+    await writeFile(join(consumer, "run-workload.mjs"),
+      'import { ' + scenario.run + ' } from "./workload-out/' + scenario.source + '.js";\nconsole.log(JSON.stringify(await ' + scenario.run + '()));\n');
+    const observations: unknown = JSON.parse(run(process.execPath, ["run-workload.mjs"], consumer));
+    await retainWorkload(consumer, destination, artifact, actualCompiler, scenario.source, sources, observations);
+  }
 }
 
 await test("packed ordinary root and optional Resources entry work in separate artifact-only installations", async () => {
@@ -175,7 +250,6 @@ await test("packed ordinary root and optional Resources entry work in separate a
         const lock = object(JSON.parse(await readFile(join(consumer, "package-lock.json"), "utf8")));
         const packages = object(lock["packages"]);
         assert.deepEqual(Object.keys(packages).toSorted(), ["", ...(kind === "resources" ? ["node_modules/@get-modular/resources"] : []), "node_modules/live-module-updates"]);
-        const installed = join(consumer, "node_modules/live-module-updates");
         await verifyInstalled(consumer, artifact);
         const filename = kind === "ordinary" ? "consumer-contract.ts" : "consumer-" + kind + ".ts";
         const imported = kind === "ordinary" ? "../../src/index.ts" : "../../src/" + kind + ".ts";
@@ -199,9 +273,7 @@ await test("packed ordinary root and optional Resources entry work in separate a
             erasableSyntaxOnly: true, rewriteRelativeImportExtensions: true, skipLibCheck: false, declaration: true, outDir: "out" },
           include: sources,
         }));
-        const listed = run(compiler, ["-p", "tsconfig.json", "--listFiles"], consumer).split(/\r?\n/u).filter(path => path.endsWith(".ts"));
-        assert.ok(listed.includes(join(installed, "dist", kind === "ordinary" ? "index.d.ts" : kind + ".d.ts")), "compiler did not consume the installed public declarations");
-        assert.deepEqual(listed.filter(path => !path.endsWith(".d.ts")).toSorted(), sources.map(path => join(consumer, path)).toSorted(), "compiler consumed implementation source outside the isolated consumer");
+        compileConsumer(consumer, "tsconfig.json", sources, kind === "ordinary" ? "index.d.ts" : kind + ".d.ts");
         const functionName = kind === "ordinary" ? "runOrdinaryConsumer" : kind === "resources" ? "runResourcesConsumer" : "runTestingConsumer";
         await writeFile(join(consumer, "run.mjs"), 'import { ' + functionName + ' } from "./out/' + filename.replace(".ts", ".js") + '";\nconsole.log(JSON.stringify(await ' + functionName + '()));\n');
         observations[kind] = JSON.parse(run(process.execPath, ["run.mjs"], consumer));
@@ -211,6 +283,8 @@ await test("packed ordinary root and optional Resources entry work in separate a
             'import { runOrdinaryConsumer } from "./consumer-contract.ts"; console.log(JSON.stringify(await runOrdinaryConsumer()));'], consumer);
           assert.deepEqual(JSON.parse(native), observations[kind]);
           observations["contracts"] = await qualifyContractVariance(consumer, destination);
+          observations["publication"] = await qualifyPublication(consumer, destination, artifact, observations[kind]);
+          if (artifact.kind === "current") { await installedHistory(consumer, destination, artifact, actualCompiler); }
           await writeFile(join(consumer, "invalid.ts"), 'import type { UpdateRuntime } from "live-module-updates";\ndeclare const runtime: UpdateRuntime<readonly [number], number>;\nruntime.invoke("wrong");\n');
           await writeFile(join(consumer, "tsconfig.invalid.json"), JSON.stringify({ extends: "./tsconfig.json", compilerOptions: { noEmit: true }, include: ["invalid.ts"] }));
           const negative = run(compiler, ["-p", "tsconfig.invalid.json"], consumer, 1);

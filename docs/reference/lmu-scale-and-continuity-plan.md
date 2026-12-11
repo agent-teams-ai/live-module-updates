@@ -26,7 +26,8 @@ remains historical and immutable. Neither qualifies the new API or scale cases.
 
 Current execution status: research, scratch-only history experiments and three
 independent planning review rounds are complete. The selected implementation is
-authorized; production changes, new qualification and merge remain pending. Update the ledger in section 11 with actual commit/run inputs.
+authorized. S1–S5 source and fixture changes are implemented; repeated code review,
+exact-head hosted qualification, merge and immutable artifact delivery remain pending. Update the ledger in section 11 with actual commit/run inputs.
 Do not create a second status spreadsheet, issue tracker or mutable rule copy.
 
 Current authority is [AGENTS](../../AGENTS.md), the
@@ -668,11 +669,11 @@ with exact inputs, findings/corrections and evidence links as work happens.
 | Plan round 1 | Independent semantic, DX and scope critiques of full plan | Completed: 0 P1; 7 P2 observations covering 6 unique corrections; all corrected, see section 11.2 |
 | Plan round 2 | Material correction review with explicit resolutions | Original findings resolved; one further bounded-concurrency clarification corrected and verified in round 3 |
 | Plan round 3 | Fresh cross-lane acceptance/scope read | Completed: fresh reviewer 0 P1 / 0 P2 on corrected input, see section 11.2 |
-| S1 history | No inner scan; full finite replay/capacity/custody regression | Pending |
-| S2 first observation | Exact contract and complete adverse observation coverage | Pending |
-| S3 selected scale | Installed 100/500-domain useful/isolated/native teardown rows; H64/128/256/512 | Pending |
-| S4 readiness/state | Concrete useful before/after readiness and selected retained access/effect policy | Pending |
-| S5 DX/version | Three entry paths; actual consumer simplification; 0.2 versus 0.1 public declaration/package proof | Pending |
+| S1 history | No inner scan; full finite replay/capacity/custody regression | Implemented; local H64/128/256/512 and installed current-package rows passed; hosted gates pending |
+| S2 first observation | Exact contract and complete adverse observation coverage | Implemented; 60 focused feature/history/native-FD tests passed, five isolated controls rejected; hosted gates and code review pending |
+| S3 selected scale | Installed 100/500-domain useful/isolated/native teardown rows; H64/128/256/512 | Source and locally installed 100/500 rows passed with 44/284 attempts and 111/551 plateaus; exact-head hosted proof pending |
+| S4 readiness/state | Concrete useful before/after readiness and selected retained access/effect policy | Three local source/installed cases passed, all seven native files released; final getter bytes await hosted proof |
+| S5 DX/version | Three entry paths; actual consumer simplification; 0.2 versus 0.1 public declaration/package proof | Source/version/routes and local installed current0.2/legacy0.1 proof implemented; new archive retention/tutorial pin pending |
 | Code review rounds | Independent initial review, correction review, final installed-consumer audit | Pending |
 | Source PR / main | Exact reviewed head merged, both native runtimes and required checks passed on result | Pending |
 | Artifact retention / tutorial | Original successful CI-produced 0.2 archive retained; published install and final main verified | Pending |
@@ -724,3 +725,37 @@ and found 0 P1 / 0 P2. It independently verified the concurrency correction,
 source-contract joins, current/legacy boundary and complete artifact delivery.
 The corrected Docs check also passed (61 documents). These are planning gates;
 they do not label unimplemented runtime behavior as qualified.
+
+### 11.3 Initial implementation observations
+
+Core/consumer checkpoint `6808069fe70b7658a56cdd0e45a510d388654366` implements
+the reviewed observation and private history change with package version 0.2.0.
+Checkpoint `8d677b0c222176d66f0397b57161d92b3977537c` adds the focused observation,
+authority-flight and history tests. Subsequent native scale/state and installed
+staging are a coherent next checkpoint, not silently attributed to those earlier
+source SHAs.
+
+Local verification retains original failures: four initial history failures were
+an oracle's JSON property-order comparison, corrected to full request/head facts;
+a scale TS7022 inference error was corrected with the explicit expected-count
+type; the post-change diagnostic first hit a TS2877 import-path setup error, then
+used relative paths without changing production. Corrected focused execution was
+60/60, followed by 4/4 history checks after a review correction that gates authority
+disposal on actual ownership release. Five isolated incorrect-publication controls
+failed their intended assertions; the unchanged controls passed.
+
+The unchanged diagnostic method on the actual production change measured H=512
+final-update median 0.1414 ms and history construction 57.673 ms locally. Earlier
+baseline values were 7.797 ms and 1,915.381 ms. Inputs and shared-executor/JIT noise
+remain explicit; this is source diagnosis, not a stable speed-up factor or SLA.
+
+Local installed run06 passed current0.2 plus original legacy0.1: direct publication
+compiled/native execution, exact old-declaration TS2339, all history rows, both
+domain counts, three state/readiness cases, original W5 and independent pins.
+The runner recorded the prior two-read Node document getter while the working
+copy was simplified to one capture during that run. Therefore the PASS belongs
+to its staged hashes; the final one-read getter receives the exact-head hosted
+campaign before merge. No platform gate is replaced by this local observation.
+
+Code review, hosted qualification, source/main merge, original new archive
+retention and the final published tutorial install remain unfinished.
