@@ -221,8 +221,8 @@ await test("packed ordinary root and optional Resources entry work in separate a
         }
         await cp(join(consumer, "package-lock.json"), join(destination, kind + "-consumer-lock.json"));
       }
-      assert.deepEqual(observations["ordinary"], { value: 42, next: 63, retained: 42, nestedGeneration: "A",
-        incompatibleBeforeEvaluation: true, refusedAfterClose: true, releases: 2, initialFailureReleases: 1, publicationRefusalRecovered: true });
+    assert.deepEqual(observations["ordinary"], { value: 42, next: 63, retained: 42, nestedGeneration: "A", successor: 84, exactOwnerBinding: true,
+      incompatibleBeforeEvaluation: true, refusedAfterClose: true, releases: 3, initialFailureReleases: 1, publicationRefusalRecovered: true });
       assert.deepEqual(observations["resources"], { value: 7, closed: true });
       assert.deepEqual(observations["testing"], {
         names: ["detached-read", "canonical-publication", "original-payload", "stale-head", "stale-basis", "pending-original", "lost-acknowledgement", "immutable-receipt"],

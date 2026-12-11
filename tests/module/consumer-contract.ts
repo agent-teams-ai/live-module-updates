@@ -98,21 +98,19 @@ export async function runOrdinaryConsumer() {
   const resume = Promise.withResolvers<void>();
   const published = Promise.withResolvers<void>();
   const initial = resource();
-  let replacement: ReturnType<typeof resource> | undefined;
+  const owners = new Map<string, ReturnType<typeof resource>>();
   let acquisitions = 0;
   let nestedGeneration = "";
-  const entry = (generation: "A" | "B"): ModuleEntry<readonly [number, boolean?], number> => async (context, value, hold = false) => {
-    const owner = generation === "A" ? initial : replacement;
-    if (owner === undefined) { throw new Error("provider used a resource before acquisition"); }
+  const entry = (generation: string, owner: ReturnType<typeof resource>, multiplier: number): ModuleEntry<readonly [number, boolean?], number> => async (context, value, hold = false) => {
     equal(owner.alive(), true, "provider used its released owner");
     if (hold) {
       entered.resolve(); await resume.promise;
       const child = await context.invoke(value);
       if (child.status !== "returned") { throw new Error("retained nested work did not return"); }
       nestedGeneration = child.generationId;
-      return returned(child, "A", value * 2);
+      return returned(child, generation, value * multiplier);
     }
-    return value * (generation === "A" ? 2 : 3);
+    return value * multiplier;
   };
   const authority: UpdateAuthority = { ...native.authority, publish: async request => {
     const result = await native.authority.publish(request);
@@ -121,13 +119,20 @@ export async function runOrdinaryConsumer() {
   } };
   const runtime = createUpdateRuntime<readonly [number, boolean?], number>({
     domainId: "ordinary-consumer", authority,
-    initial: { candidate: consumerCandidate("A"), invoke: entry("A"), release: initial.release },
+    initial: { candidate: consumerCandidate("A"), invoke: entry("A", initial, 2), release: initial.release },
     compatibility: { check: ({ candidate }) => candidate.contract.id === "multiply" && candidate.contract.revision === "1"
       ? { status: "compatible" } : { status: "refused", reason: "unsupported-contract" } },
-    preparation: { open: () => ({
-      prepare: () => { replacement = resource(); acquisitions += 1; return { invoke: entry("B") }; },
-      close: () => replacement?.release() ?? Promise.resolve({ complete: true, settled: true, debts: [] }),
-    }) },
+    preparation: { open: context => {
+      let acquired: ReturnType<typeof resource> | undefined;
+      const generation = context.request.candidate.generationId;
+      return {
+        prepare: () => {
+          const owner = resource(); acquired = owner; acquisitions += 1; owners.set(generation, owner);
+          return { invoke: entry(generation, owner, generation === "B" ? 3 : 4) };
+        },
+        close: () => acquired?.release() ?? Promise.resolve({ complete: true, settled: true, debts: [] }),
+      };
+    } },
     limits: { maxAttempts: 3, maxCandidates: 1, maxRetainedPredecessors: 1, maxActiveWork: 4 },
   });
   try {
@@ -138,14 +143,14 @@ export async function runOrdinaryConsumer() {
     equal(rejected.planning.status, "refused", "unsupported contract was not refused");
     equal(rejected.preparation.status, "not-started", "incompatible candidate reached preparation");
     equal(acquisitions, 0, "incompatible candidate acquired a resource");
-    equal(replacement, undefined, "candidate owner was acquired before compatibility passed");
+    equal(owners.size, 0, "candidate owner was acquired before compatibility passed");
     const held = runtime.invoke(21, true);
     await entered.promise;
     const update = runtime.startUpdate({ attemptId: "replace-with-b", candidate: consumerCandidate("B") });
     if (update.status === "refused") { throw new Error("compatible replacement was not admitted"); }
     // Publication and useful B are observed before releasing A; completion waits for A retirement.
     await published.promise;
-    const replacementOwner = replacement;
+    const replacementOwner = owners.get("B");
     if (replacementOwner === undefined) { throw new Error("published B has no actual owner"); }
     equal(native.observeHead().generationId, "B", "publication did not change canonical routing");
     const next = returned(await runtime.invoke(21), "B", 63);
@@ -160,6 +165,16 @@ export async function runOrdinaryConsumer() {
     equal(initial.releases(), 1, "A original cleanup did not run exactly once");
     equal(replacementOwner.alive(), true, "retirement of A disposed B");
     returned(await runtime.invoke(7), "B", 21);
+    // A second replacement detects a disposer accidentally bound to a shared latest-owner pointer.
+    const repeated = runtime.startUpdate({ attemptId: "replace-with-c", candidate: consumerCandidate("C") });
+    if (repeated.status === "refused") { throw new Error("second replacement was not admitted"); }
+    equal((await repeated.handle.completion).publication.status, "committed", "second replacement did not commit");
+    const successorOwner = owners.get("C");
+    if (successorOwner === undefined) { throw new Error("published C has no actual owner"); }
+    equal(replacementOwner.alive(), false, "retirement did not close B's original owner");
+    equal(replacementOwner.releases(), 1, "B original cleanup did not run exactly once");
+    equal(successorOwner.alive(), true, "B's disposer closed C's owner");
+    const successor = returned(await runtime.invoke(21), "C", 84);
     const closing = runtime.close();
     const refused = await runtime.invoke(7);
     if (refused.status !== "refused" || refused.reason !== "boundary-closed") { throw new Error("closed runtime admitted new work"); }
@@ -167,10 +182,10 @@ export async function runOrdinaryConsumer() {
     const closed = await closing;
     equal(closed.complete, true, "close was incomplete");
     equal(runtime.inspect().ownershipReleased, true, "closed runtime retains ownership");
-    equal(replacementOwner.alive(), false, "B resource survived its actual close");
-    equal(replacementOwner.releases(), 1, "B original cleanup did not run exactly once");
-    return { value, next, retained, nestedGeneration, incompatibleBeforeEvaluation: acquisitions === 1,
-      refusedAfterClose: true, releases: initial.releases() + replacementOwner.releases(),
+    equal(successorOwner.alive(), false, "C resource survived its actual close");
+    equal(successorOwner.releases(), 1, "C original cleanup did not run exactly once");
+    return { value, next, retained, nestedGeneration, successor, exactOwnerBinding: true, incompatibleBeforeEvaluation: acquisitions === 2,
+      refusedAfterClose: true, releases: initial.releases() + replacementOwner.releases() + successorOwner.releases(),
       initialFailureReleases: await constructionFailure(), publicationRefusalRecovered: await publicationRefusal() };
   } finally {
     resume.resolve();

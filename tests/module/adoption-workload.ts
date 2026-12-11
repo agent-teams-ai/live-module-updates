@@ -8,6 +8,7 @@ import { candidate, createBarriers, type Command, type DocumentState, type Entry
 import { createNodeAuthority } from "./native-node-authority.ts";
 
 export interface FileIdentity { readonly descriptor: number; readonly device: string; readonly inode: string }
+interface OwnedFile extends FileIdentity { readonly path: string }
 
 /** Inspect the kernel descriptor, including identity after descriptor-number reuse. */
 export function observeNativeFile(identity: FileIdentity): boolean {
@@ -39,12 +40,13 @@ interface Session {
   elapsedMilliseconds: number; outcome: "running" | "passed" | "failed"; failure?: string;
 }
 
-function fileOwner(directory: string, generation: string, identities: FileIdentity[], debt: ReadonlySet<string>) {
-  const descriptor = openSync(join(directory, generation), "wx+");
+function fileOwner(directory: string, generation: string, identities: OwnedFile[], debt: ReadonlySet<string>) {
+  const path = join(directory, generation);
+  const descriptor = openSync(path, "wx+");
   try { writeFileSync(descriptor, "owned document capability\n"); }
   catch (cause) { closeSync(descriptor); throw cause; }
   const stat = fstatSync(descriptor);
-  const identity = { descriptor, device: String(stat.dev), inode: String(stat.ino) };
+  const identity = { descriptor, device: String(stat.dev), inode: String(stat.ino), path };
   identities.push(identity);
   let closed = false;
   return {
@@ -71,7 +73,7 @@ function view(generation: string, document: DocumentState, use: () => void): Rep
 async function createHost(id: string, directory: string, phases: Phase[], epoch: number) {
   const authority = createNodeAuthority(id);
   const barriers = createBarriers();
-  const identities: FileIdentity[] = [];
+  const identities: OwnedFile[] = [];
   const debt = new Set<string>();
   const adopted = new Map<string, PromiseWithResolvers<void>>();
   const started = new Map<string, number>();
@@ -165,7 +167,9 @@ async function invoke(host: Host, expected: string, command: Command = { kind: "
 function measuredCall(host: Host, generation: string) {
   return { execute: () => host.runtime.invoke({ kind: "view" }), verify: (result: InvocationOutcome<Reply>) => {
     assert.ok(result.status === "returned"); assert.equal(result.generationId, generation);
-    assert.ok(result.value.kind === "view");
+    const document = host.authority.document();
+    assert.deepEqual(result.value, { kind: "view", generation, revision: document.revision,
+      text: generation === "A" ? document.text : document.text.toUpperCase() });
   } };
 }
 async function sample<Value>(session: Session, name: string, calls: number, concurrency: number,
@@ -273,7 +277,7 @@ async function runSession(session: Session): Promise<void> {
   const epoch = performance.now();
   const directory = mkdtempSync(join(tmpdir(), "lmu-adoption-workload-"));
   const hosts: Host[] = [];
-  const staticIdentities: FileIdentity[] = [];
+  const staticIdentities: OwnedFile[] = [];
   const staticAuthority = createNodeAuthority(session.id + "/static");
   let baseline: ReturnType<typeof fileOwner> | undefined;
   try {
@@ -329,8 +333,17 @@ async function runSession(session: Session): Promise<void> {
     catch (cause) { session.cleanupFailures.push(String(cause)); session.outcome = "failed"; }
     session.outcomes["staticFinalNativeFiles"] = staticIdentities.filter(observeNativeFile).length;
     staticAuthority.dispose();
-    try { rmSync(directory, { recursive: true, force: true }); }
-    catch (cause) { session.cleanupFailures.push(String(cause)); session.outcome = "failed"; }
+    const outstanding = [...staticIdentities, ...hosts.flatMap(host => host.identities)].filter(observeNativeFile);
+    const unreleasedDomains = hosts.filter(host => !host.runtime.inspect().ownershipReleased)
+      .map(host => host.runtime.inspect().domainId);
+    if (outstanding.length === 0 && unreleasedDomains.length === 0) {
+      try { rmSync(directory, { recursive: true, force: true }); }
+      catch (cause) { session.cleanupFailures.push(String(cause)); session.outcome = "failed"; }
+    } else {
+      session.outcome = "failed";
+      session.outcomes["retainedResourceEvidence"] = { directory, outstanding, unreleasedDomains,
+        reason: "Keep the original resource paths until their actual owners can be recovered." };
+    }
     session.elapsedMilliseconds = performance.now() - epoch;
   }
 }
