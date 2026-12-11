@@ -1,0 +1,18 @@
+{
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "uname": [
+    "Linux",
+    "89695e5bcd5d",
+    "6.18.64",
+    "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+    "x86_64",
+    ""
+  ],
+  "node_on_path": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin/node",
+  "npm_on_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/npm",
+  "PATH": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+  "npm_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-one/npm-cache",
+  "cache_initially_empty_before_runtime_check": true,
+  "node_executable_realpath": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin/node",
+  "npm_executable_realpath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/bin/npm-cli.js"
+}

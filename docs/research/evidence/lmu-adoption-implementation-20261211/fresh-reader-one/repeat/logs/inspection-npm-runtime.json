@@ -1,0 +1,16 @@
+{
+  "kind": "npm_runtime_evidence_inspection",
+  "command": [
+    "rg",
+    "-n",
+    "verbose cli|info using|verbose exit|info ok|warn",
+    "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/npm-cache/_logs"
+  ],
+  "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat",
+  "started_at": "2026-12-11T19:29:56.162345+00:00",
+  "finished_at": "2026-12-11T19:29:56.170757+00:00",
+  "elapsed_seconds": 0.008405646000028355,
+  "exit_code": 0,
+  "stdout": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/npm-cache/_logs/2026-12-11T19_29_13_651Z-debug-0.log:1:0 verbose cli /workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin/node /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/npm\n/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/npm-cache/_logs/2026-12-11T19_29_13_651Z-debug-0.log:2:1 info using npm@11.21.3\n/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/npm-cache/_logs/2026-12-11T19_29_13_651Z-debug-0.log:3:2 info using node@v26.12.1\n/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/npm-cache/_logs/2026-12-11T19_29_13_651Z-debug-0.log:12:11 warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/npm-cache/_logs/2026-12-11T19_29_13_651Z-debug-0.log:25:24 verbose exit 0\n/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/npm-cache/_logs/2026-12-11T19_29_13_651Z-debug-0.log:26:25 info ok\n",
+  "stderr": ""
+}

@@ -6,7 +6,9 @@ release, stable plugin SDK or product admission is established by this index.
 
 ## Choose a task
 
-**Agent starting point:** use the [module authoring and live-replacement reference](architecture/agent-module-reference.md) to choose the maintained example and understand its exact qualified limits. It is a navigation guide, not a universal production template.
+**First useful update:** follow [Your first installed live update](tutorials/first-live-update.md) in an empty consumer directory. It runs the maintained example against the pinned archive and shows both generations doing useful work.
+
+**Agent starting point:** use the [module authoring and live-replacement reference](architecture/agent-module-reference.md) to select ordinary, GM, signed or native ownership, then the [usage runbooks and maintenance policy](architecture/cooperative-operation-usage.md). The [adoption programme](reference/lmu-adoption-programme.md) is the single implementation and acceptance ledger.
 
 **IMPORTANT implementation TODO:** the [competitive extension and live-evolution implementation plan](plans/competitive-extension-implementation-plan.md)
 coordinates the installed plugin journey and later recyclable process, agent
@@ -28,7 +30,7 @@ maintained paths; reproduced results use immutable source and run identities.
 
 | Your task | Read in this order | Concrete outcome |
 | --- | --- | --- |
-| Plan LMU mass adoption and developer experience | [Proposed adoption programme](reference/lmu-adoption-programme.md), its DX/multi-project/operations/validation packets and [source-pinned OpenClaw comparison](explanation/lmu-openclaw-comparison.md) | Review the next LMU-only work packages, estimates and acceptance; this planning packet does not implement new profiles or resume paused owners |
+| Implement or review repeatable LMU adoption | [Adoption programme and execution ledger](reference/lmu-adoption-programme.md), its DX/multi-project/operations/validation packets and [source-pinned OpenClaw comparison](explanation/lmu-openclaw-comparison.md) | Qualify the installed path, Host contracts, independent consumers and bounded workloads; the Runtime/Keeper pause remains in force |
 | Continue the assigned LMU work | [LMU-only completion map](plans/competitive-extension-implementation-plan.md#lmu-only-continuation--2026-12-11), the linked lane and its accepted owner profile | Preserve the private qualification and explicit external-owner pauses; select only an assigned unfinished increment |
 | Maintain repository documentation | [Portable authoring instructions](../.agents/skills/docs-authoring/SKILL.md), [inert profile](../docs.config.yaml), [bootstrap status](../BOOTSTRAP.md) | Find existing material, preserve accepted source bytes, preview new documents, and run the installed Docs and native semantic checks |
 | Qualify the foundation before applications exist | [Current status](status.md), [foundation guide](architecture/application-foundation.md), [qualification matrix](research/foundation-qualification-matrix.md) | Select representative behavior, independent test Hosts and evidence for the claimed profile |

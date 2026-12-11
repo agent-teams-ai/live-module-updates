@@ -5,34 +5,25 @@ exact support limits. This is the agent-facing route for applying the
 organization's live-update-first direction. It is not a public SDK, production
 starter package, or claim that every target profile is qualified.
 
-## The short answer: use the references together
+## Start with the smallest applicable route
 
-There is **not yet one universal golden example** for every frontend, backend,
-Desktop, plugin and language target. The existing references are complementary
-and deliberately keep their original owners and package pins:
+For a first installed A → B, follow
+[your first live update](../tutorials/first-live-update.md). It uses the ordinary
+public package, a useful invocation, a held A call, new B admission, exact owner
+cleanup and close. Its in-process owner teaches the contract; the native routes
+below supply their own resource, platform and recovery evidence.
 
-1. **Start with [Portable Document](../../tests/qualification/portable-document/README.md)**
-   to learn how to author portable behavior, feature contracts, typed ports,
-   explicit state/resource ownership and ordinary Get Modular composition.
-   It is the module-authoring baseline, **not** the live A/B replacement demo.
-2. **Then use [Composed Document](../../tests/qualification/composed-document/README.md)**
-   as the primary live-replacement reference. It composes the complete
-   Document/Format/Export/Summary closure through Get Modular and one real
-   Host-owned LMU runtime, then exercises replacement while admitted work and
-   native resources remain owned.
-3. **Use [Signed Format in the composed Node Host](../../tests/qualification/composed-document/signed-node/README.md)**
-   for the selected Extension Foundation verified-artifact path. Its installed
-   runner is `tests/module/ef-composed-e2e.test.ts`; this is a private Linux
-   x64 Node profile, not a browser verifier or public marketplace.
-4. **Use the [PostgreSQL authority/process references](../decisions/0005-postgresql-authority-reference.md)
-   and [qualification matrix](../research/foundation-qualification-matrix.md)**
-   for durable authority, process cohorts, native receipts and crash/recovery
-   boundaries. These are separate private Host profiles, not extra lifecycle
-   implementations to copy into products.
-5. **Use the existing Desktop cases only for their named test boundary**
-   in `tests/module/desktop-lifecycle-cases.ts` and
-   `tests/module/postgres-authority-e2e.test.ts`. They do not establish
-   production Desktop adoption or every supported OS.
+Choose the next reference for the boundary you actually need. These are
+complementary routes with explicit owners and package pins:
+
+| Task | Owning route and prerequisites |
+| --- | --- |
+| First ordinary LMU integration | [First live update](../tutorials/first-live-update.md), then the [three Host ports](cooperative-operation-usage.md#the-three-host-ports) and [authority contract kit](cooperative-operation-usage.md#qualifying-an-actual-authority-integration). Use the pinned archive and supported Node/compiler; optional GM/EF/native infrastructure is not a prerequisite. |
+| Author a portable feature and compose its typed ports | [Portable Document](../../tests/qualification/portable-document/README.md): domain behavior, state/resource ownership and ordinary GM composition. Follow its own package, compiler and Node/Chromium instructions. |
+| Replace a complete GM-built capability | [Composed Document](../../tests/qualification/composed-document/README.md): one Host-owned LMU runtime and Document/Format/Export/Summary closure; held work and actual resources in independent Node/Chromium Hosts. Use that reference's accepted GM/Resources cohort. |
+| Verify an artifact before activation | [Signed Format in the composed Node Host](../../tests/qualification/composed-document/signed-node/README.md), executed by [the installed EF/GM campaign](../../tests/module/ef-composed-e2e.test.ts). Follow its verified signing/registry-tool prerequisites; support is the selected private Linux x64 Node profile. |
+| Qualify durable authority or process recovery | [PostgreSQL authority/process reference](../decisions/0005-postgresql-authority-reference.md) and [source-bound qualification](../research/foundation-qualification-matrix.md#3f-postgresql-authority-and-crashed-host-ingress-recovery). Use its actual database, process and original-receipt owners and exact native tools. |
+| Observe and recover a Desktop management action | [Native document management](../../tests/qualification/desktop-document/README.md): the J0/E3 Electron/Linux successor over the signed PostgreSQL Host. Its documented gate requires the verified Electron distribution, sandbox, display and native Host inputs; the [combined campaign](../../tests/module/postgres-authority-e2e.test.ts) owns its actual census. |
 
 The references are connected by documentation and reused source, but they are
 not one identical FMS/CMS or dependency cohort. The portable authoring reference
@@ -117,12 +108,13 @@ assertion, delay, successful import or generic "cleanup complete" flag.
 
 | Target or guarantee | Current evidence boundary |
 | --- | --- |
+| Ordinary installed package | The [first-use route](../tutorials/first-live-update.md) and [packed consumer](../../tests/module/packed-consumer.test.ts) use public exports and ordinary isolated installation. Its simple in-process cleanup owner does not prove FD, DOM or process release. |
 | Portable module authoring | The Portable Document reference has installed Node consumers and actual Chromium regression; its packed checkpoint is recorded in its README. It does not prove live A/B replacement. |
 | Complete live operation | The Composed Document reference exercises the private finite cooperative operation in independent Node and Chromium Hosts, including A/B overlap, authority, cleanup and rejecting controls. It is not npm release or product admission. |
 | Signed artifact activation | The signed EF join is a private Linux x64 Node Host profile. Do not infer browser/Desktop verification or a public plugin marketplace. |
 | PostgreSQL/process continuity | The private PostgreSQL/Linux Host qualifies selected authority, process-cohort behavior, quiescent E2 renewal and E3 recovery of the exact owned stale document-ingress socket after a post-ready serving-Host crash. See the [current execution ledger](../plans/competitive-extension-implementation-plan.md) and [source-bound qualification matrix](../research/foundation-qualification-matrix.md#3f-postgresql-authority-and-crashed-host-ingress-recovery). This remains a trusted single-host TEST profile, not power-loss durability, hostile same-UID containment, multi-host failover or production adoption. |
 | Browser presentation | The composed browser Host uses real DOM listeners and browser storage. It is not a React renderer, shared UI vocabulary, accessibility or cross-presentation qualification. |
-| Desktop | There are private Electron/Linux test cases. The qualification matrix still treats the selected production Desktop shell/OS profile as open. |
+| Desktop | The [J0/E3 native document management reference](../../tests/qualification/desktop-document/README.md) covers the selected private Electron/Linux view, original receipt recovery, renderer/window replacement and exact native cleanup. Its Host outlives the window. Production shell adoption, arbitrary main-process crash supervision, all-OS support and a general renderer/plugin SPI remain separate. |
 | Untrusted plugins | No demonstrated hostile-code containment profile. A signature, Worker, child process, UI consent or permission toggle alone is not a sandbox. |
 | Other languages | Wasm/Extism and process/RPC are candidate adapter directions, not a currently qualified cross-language LMU runtime. |
 | Distributed, multi-tab and durable recovery | No blanket multi-tab CAS, distributed exactly-once, crash-durable write or fleet-wide continuity claim follows from the cooperative in-process profile. |
@@ -136,6 +128,20 @@ and open PRs own unfinished work. This page intentionally does not copy a
 second status ledger or freeze transient PR state.
 
 ## Verification and freshness
+
+For a stuck update, use the [public-fact runbook](cooperative-operation-usage.md#diagnosing-and-recovering-an-operation)
+before proposing new recovery code. Preserve the original attempt, publication,
+adoption and cleanup observations; reconcile or retry only through their actual
+owners. Current `ownershipReleased` and the original close result are distinct.
+
+For use across projects, follow the
+[support and independent-upgrade policy](cooperative-operation-usage.md#support-and-independent-consumer-upgrades).
+Each consumer retains its own immutable artifact/lock, authority, state and
+rollout decision. Upgrade the LMU dependency through the outer application
+lifecycle; update an application generation through the existing runtime. Share
+the capability contract and useful behavior, and qualify each actual adapter.
+Extract shared adapter code only after two independent consumers demonstrate
+the same semantics and extraction removes real duplication.
 
 Before using an example on any task:
 

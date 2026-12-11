@@ -1,7 +1,7 @@
 ---
 id: docs.reference.lmu-adoption-programme
 type: reference
-status: proposed
+status: active
 owner: live-module-updates/maintainers
 summary: "Подробная программа DX и повторяемого внедрения LMU: границы, зависимости, оценки, критерии готовности и отдельные владельцы."
 related:
@@ -19,11 +19,11 @@ related:
 
 Дата исследования: **2026-12-11**. Это предложенный следующий этап после закрытого технического объёма LMU. Владелец поручил подготовить подробные планы массового внедрения, developer experience, сопровождения и использования в нескольких проектах, а также объективное сравнение с OpenClaw.
 
-**Поручение этого изменения — планы и исследование.** Оно не начинает реализацию новых профилей, интеграцию продуктов или разработку Runtime/Custody Keeper. Их пауза до прямого «ГО» сохраняется. Реализации GM и EF/plugins имеют собственных владельцев.
+Первый пакет был поручен как **планы и исследование** и доставлен в [PR #62](https://github.com/agent-teams-ai/live-module-updates/pull/62). После его доставки владелец 2026-12-11 прямо поручил реализовать программу и довести её end-to-end. Этот successor исполняет W0–W8 в LMU fixtures и установленном consumer. Он не начинает интеграцию реальных продуктов или разработку Runtime/Custody Keeper: их пауза до прямого «ГО» сохраняется. Реализации GM и EF/plugins имеют собственных владельцев.
 
 Цель следующего LMU-инкремента: новый разработчик или агент устанавливает точный пакет, выбирает поддерживаемый режим, выполняет полезное обновление A → B и понимает отказ/неопределённость/очистку без чтения внутренних реализаций и без копирования механизма обновления в приложение.
 
-Этот файл — **единственный список work packages этой программы**. Подчинённые документы детализируют исполнение, но не заводят собственный список выполненных этапов. Текущее доказательство поддержки остаётся в [qualification matrix](../research/foundation-qualification-matrix.md); фактическое исполнение будущих W0–W8 будет записываться здесь ссылками на соответствующие PR и исходные результаты.
+Этот файл — **единственный список work packages этой программы**. Подчинённые документы детализируют исполнение, но не заводят собственный список выполненных этапов. Текущее доказательство поддержки остаётся в [qualification matrix](../research/foundation-qualification-matrix.md); фактическое исполнение W0–W8 записывается здесь ссылками на соответствующий PR и исходные результаты.
 
 ## 2. Как читать пакет
 
@@ -90,7 +90,7 @@ LMU source baseline: [9fe378faf3f6f8dbc349b77812960107d4405714](https://github.c
 
 ## 6. Work packages и зависимости
 
-Все статусы на момент подготовки пакета: **planned, не реализовано этим изменением**.
+На момент подготовки PR #62 все этапы были **planned**. Теперь выполняется утверждённая реализация; таблица ниже сохраняет принятый объём, а текущие результаты находятся в execution ledger после неё.
 
 | ID | Конкретный результат | Основные существующие точки изменения | Зависимости |
 | --- | --- | --- | --- |
@@ -105,6 +105,98 @@ LMU source baseline: [9fe378faf3f6f8dbc349b77812960107d4405714](https://github.c
 | W8 | Review, применимые проверки, обычная доставка и проверка resulting main | Обычный PR/CI процесс LMU | Применяется к каждому доставляемому инкременту |
 
 W5 и документация W6 могут идти параллельно с частью W3/W4. Зависимость одного native профиля не останавливает документацию и ordinary consumer. W7 повторяют только после материального исправления выявленного затруднения, а не ради красивого количества проходов.
+
+### Execution ledger — 2026-12-11
+
+Реализация в [PR #63](https://github.com/agent-teams-ai/live-module-updates/pull/63)
+от main `e0b1ce2b67e3aab8a90a24dceea807fd7256f713`.
+Исполняемый исправленный consumer закреплён за
+[`400d4d75731ce8df0e367167d328c4a4b2d4919b`](https://github.com/agent-teams-ai/live-module-updates/commit/400d4d75731ce8df0e367167d328c4a4b2d4919b);
+проверенная опубликованная инструкция — за
+[`a83a7877b63efe7acaca9a68f5cdd407484b1f1d`](https://github.com/agent-teams-ai/live-module-updates/blob/a83a7877b63efe7acaca9a68f5cdd407484b1f1d/docs/tutorials/first-live-update.md).
+Production `src`, package contracts, зависимости и сохранённые архивы не менялись.
+Результаты локальной проверки и доставки различаются: точные final-head checks,
+merge SHA и resulting-main runs записываются в **delivery receipt PR #63** после
+их выполнения. Очередь, skipped и более ранний head не удовлетворяют W8.
+
+| WP | Текущее состояние | Реализация и проверяемый результат |
+| --- | --- | --- |
+| W0 | Реализовано и проверено | [Один tutorial](../tutorials/first-live-update.md), README/docs/README и [выбор owning profile](../architecture/agent-module-reference.md); независимое review проверило 129 links/anchors |
+| W1 | Реализовано; installed PASS | [Maintained consumer](../../tests/module/consumer-contract.ts): A → held A → useful B → nested A; второй B → C проверяет exact-owner cleanup; initial failure остаётся у caller |
+| W2 | Реализовано; 8/8 на каждом archive | [Узкий TEST authority](../../tests/module/consumer-authority.ts) и [исполняемый testing consumer](../../tests/module/consumer-testing.ts); reused laws, восемь disposed fixtures |
+| W3 | Реализовано; installed PASS | [Один packed harness](../../tests/module/packed-consumer.test.ts) устанавливает retained → fresh в A, сохраняя lock/inventory/result B; [workload](../../tests/module/adoption-workload.ts) отдельно проверяет concurrent domains/state/native owners |
+| W4 | Реализовано и review пройдено | [Public-fact runbooks](../architecture/cooperative-operation-usage.md#diagnosing-and-recovering-an-operation), existing recovery tests и новый prepared definite-refusal → exact cleanup → distinct-successor discriminator |
+| W5 | Реализовано; bounded campaign PASS | [Installed workload](../../tests/module/adoption-workload.ts): pilot + 3 measured sessions на archive, static baseline, held/debt/exhaustion, independent descriptor identity, truthful failed-cleanup retention |
+| W6 | Реализовано и проверено | [Support policy](../architecture/cooperative-operation-usage.md#support-and-independent-consumer-upgrades), immutable archive, separate dependency pin и private/optional entry checks |
+| W7 | Выполнено с исправлением friction | Три independent fresh contexts, один material-fix repeat; точные исходные и исправленные guide/source identities в receipts ниже |
+| W8 | Delivery gate: PR #63 | [Independent review](../research/evidence/lmu-adoption-implementation-20261211/independent-review.json): два P2 исправлены, повторное review 0 P1/P2; final checks/merge/actual-main подтверждаются квитанцией PR |
+
+### Исполненная acceptance map
+
+Это привязка принятого A01–A16 к исполняемому коду, а не второй список работ.
+
+| Acceptance | Исполняемая проверка и предел доказательства |
+| --- | --- |
+| A01 | `packed-consumer.test.ts`: isolated current/retained install, SRI, owning member inventory, ordinary lock, actual public declarations; W7 отдельно скачивает опубликованный HTTPS archive |
+| A02–A03 | `runOrdinaryConsumer`: useful 42 → held A → useful 63 before A release → nested A42; затем C84 и exact-owner retirement |
+| A04–A05 | Тот же consumer: incompatible contract до owner acquisition; failed construction сохраняет initial owner у caller |
+| A06 | `consumer-testing.ts`: фактическое исполнение восьми импортированных laws, независимый native head и disposal |
+| A07 | `operation.test.ts`: lost acknowledgement и unknown original; `consumer-contract.ts`: definite refusal после preparation, immutable original и отдельный успешный attempt |
+| A08 | `budget.test.ts`: committed B с failed adoption при насыщенном work budget; `operation.test.ts`: unknown B → C с superseded B probe |
+| A09 | `invocation.test.ts`, `operation.test.ts`, `ownership.test.ts`: pending/retryable cleanup, immutable original debt, unregistered custody; workload сохраняет реальный открытый FD до explicit recovery |
+| A10–A11 | Installed independentPins меняет реальную зависимость только A; workload проверяет отдельные authority/state/FD и useful sibling после shutdown A |
+| A12 | `budget.test.ts`, native `host-cases.ts` и workload: все четыре LMU budgets и отдельная authority receipt capacity; исходная история не вытесняется |
+| A13 | Workload: 14 committed transitions в каждой session, held work/debt/retry/shutdown; `adoption-workload.test.ts` отдельно опровергает ложный native witness после close/descriptor reuse |
+| A14 | Packed ordinary/testing compile с ES2024 и без Node/DOM или обязательного Resources peer; native workload компилируется отдельным шагом |
+| A15 | Fresh-agent receipts ниже; human-author issue #46 этим не закрывается |
+| A16 | Immutable reviewed source и полный required-check/merge/resulting-main receipt в PR #63 |
+
+### Raw reader, review и local evidence
+
+| Проба | Точный guide → consumer | Наблюдение и raw receipt |
+| --- | --- | --- |
+| Fresh reader 1 | `38de8c3` → `08b5472` | Исходный A/B путь и 8 laws PASS; 52.720 s до useful output; [receipt](../research/evidence/lmu-adoption-implementation-20261211/fresh-reader-one/evidence.json) |
+| Fresh reader 2 | `38de8c3` → `08b5472` | Все команды exit 0, reinstall и 41 member hashes совпали; 42.113 s до useful output. Зафиксировано отклонение npm 11.21.3 от historical 11.20.0; [receipt](../research/evidence/lmu-adoption-implementation-20261211/fresh-reader-two/evidence.json) |
+| Fresh reader 3 | `a83a787` → `400d4d7` | Исправленный A/B/C путь и 8 laws PASS; 48.506 s до useful output; [receipt](../research/evidence/lmu-adoption-implementation-20261211/fresh-reader-three/evidence.json) |
+| Reader 1, material-fix repeat | `a83a787` → `400d4d7` | A/B/C и 8 laws PASS в новом consumer/cache; 27.308 s. Это повтор ознакомленного агента; [отдельный receipt](../research/evidence/lmu-adoption-implementation-20261211/fresh-reader-one/evidence-repeat.json) |
+
+Все пробы использовали заранее предоставленный Node 26.12.1 и фактический
+npm 11.21.3; provisioning машины и human usability не измерялись. Первые две
+пробы не переименованы в результаты исправленного source. Неблокирующий npm
+`http-proxy` warning сохранён; reader 3 отдельно сохранил неудачный preliminary
+web-tool open и успешный HTTPS download, причём первый tool attempt предшествует
+его измеряемому интервалу. Инструкция теперь явно отделяет фактический npm от
+исторических producer inputs. Эти времена не являются product latency/SLO.
+
+В [independent review](../research/evidence/lmu-adoption-implementation-20261211/independent-review.json)
+сохранены два P2 и их исправления: exact owner в повторном update и сохранение
+resource paths при failed cleanup. Повторное source/content review: 0 P1/P2.
+[Local validation](../research/evidence/lmu-adoption-implementation-20261211/local-validation.json)
+содержит targeted strict/installed PASS, полный Docs/fast/typed PASS и неуспешную
+первую попытку `pnpm check`, корректно отказавшую из-за `node_modules` symlink
+за consumer root. После размещения того же установленного graph внутри consumer
+source scope и все четыре compiler profiles прошли. Полный local `pnpm check`
+не объявляется PASS; полный native gate выполняется штатным CI.
+
+В первой полной CI-кампании
+[`48859996021`](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48859996021)
+оба Node runtime прошли 139/139 тестов без пропусков, но завершающий
+`foundation:check` отклонил лишний импорт `node:perf_hooks` в `module-tests`.
+[Последующее исправление и проверки](../research/evidence/lmu-adoption-implementation-20261211/boundary-followup.json)
+убирают только этот импорт: используется тот же глобальный Node `performance`,
+без изменения allowlist, timing intervals, compiler profiles или production.
+Foundation/full-coverage, dev-only, registry, strict и installed checks после
+этого прошли локально; исходный failed CI не переименован в успешный.
+
+W5 сохраняет исходные samples и phase/resource observations **до** assertion
+успеха в `.qualification/evidence/adoption-workload.json` и
+`retained-consumer/adoption-workload.json`; штатный native workflow сохраняет
+их в своих artifacts, привязанных к exact source. В local run каждый archive
+прошёл pilot + 3 measured sessions, 17,536 timed calls и 0 sample errors;
+каждая session закончилась нулевыми native files, candidates и pending work.
+Четыре короткие session не доказывают месячный soak или отсутствие всех утечек.
+[Canonical tutorial creation](../research/evidence/lmu-adoption-implementation-20261211/tutorial-authoring.json)
+сохраняет preview, успешный exact-digest apply и предшествующие неуспешные попытки.
 
 ## 7. Оценка объёма и риска
 

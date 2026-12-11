@@ -1,0 +1,3 @@
+Shell blocks: 4
+Guide SHA-256: 8c0a0ff7f02c5429dfd1c7cdfa2f4bc7cbeb2b3dbc13f698108b0585804cdcfc
+Extracted setup.mjs and exact useful-update and authority-law shell blocks.

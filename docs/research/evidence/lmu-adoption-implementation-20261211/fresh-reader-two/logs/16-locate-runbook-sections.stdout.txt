@@ -1,0 +1,61 @@
+20:## What a project adopts
+63:## Keep the owners distinct
+72:| Resources or another qualified lifetime owner | Original native cleanup flight, truthful completion/debt evidence and exact-instance disposal |
+79:## Constructing and transferring the initial owner
+84:retains cleanup responsibility if construction throws. The authority's initial
+114:## The three Host ports
+116:### Compatibility
+123:### Preparation and native custody
+136:interface. All acquisitions use that scope; do not add an independent cleanup
+140:The cleanup port's first call returns the **actual original native flight** and a report with
+151:keeps custody and forbids retry because another native cleanup could still be
+152:running. It is different from an honest settled report containing cleanup debt.
+154:### Canonical authority
+168:`unknown` while the original request can still commit. It cannot be translated
+176:remain `unknown`; an adapter cannot use a refusal to terminate an inconvenient
+182:the predecessor obligation while the update result remains unknown. A later
+185:## Calling, updating and observing results
+210:Promise can remain pending while publication is unknown or original work and
+211:cleanup are pending. Caller-side `Promise.race` may abandon that caller's wait;
+235:| Candidate/predecessor lifetime | Actual admission, work, original cleanup, latest cleanup and retained custody |
+236:| `holds` | Remaining preparation, publication uncertainty, actual authority calls, work, cleanup or reservation obligations |
+237:| `settled` | The original logical operation observation is terminal; authority calls or cleanup debt may still remain |
+240:## Retirement, retries and shutdown
+250:publication obligations are discharged, actual work has ended and native cleanup
+251:is complete. A cleanup debt consumes retention capacity and remains observable.
+253:`UpdateHandle.retryCleanup()` retries eligible settled cleanup for its relevant
+257:cleanup cannot be replaced by a concurrent retry. Later success does not rewrite
+263:owners to report complete cleanup and release their custody. Physical correctness
+265:incomplete result records cleanup debt or invalid owner evidence; it does not
+273:cleanup recovery can make it true without changing the first report. An
+275:`publication` describes an unknown outcome. A logically completed update can
+281:before cleanup callbacks run. Already-admitted bound work remains valid. Keep
+283:abort would invalidate them. The owner's cleanup callback uses the actual fact:
+292:The existing Resources mechanism records that failed cleanup and performs an
+294:callback would falsely tell Resources that cleanup succeeded. This small glue
+304:## Composing a complete replaceable capability with GM
+326:The outer Host exists before acquisition and retains a cleanup/recovery handle
+339:## Qualifying an actual authority integration
+363:A held publication returns unknown until its original operation can be settled;
+368:suite always attempts both teardown steps and preserves original and cleanup
+376:prove physical cleanup, effect policy, isolation, persistence, arbitrary
+380:## Diagnosing and recovering an operation
+385:and [generation cleanup fields](../../src/features/update-operation/application/ports/lifetime.ts)
+394:cleanup report.
+398:| `u.publication.status === "unknown"`; `u.holds` includes `publication` or `authority` | Retain the same handle/request. When the authority can answer, call `await handle.reconcile()` for that original attempt. Keep candidate and predecessor custody until the original outcome and actual authority calls settle. A different current head or timeout does not prove that the original request cannot commit. |
+399:| `u.publication.status === "rejected"` | Preserve `u.publication.receipt`, including its `request`, `previousHead` and `reason`. Let the losing candidate's owner finish cleanup. If an update is still wanted, read current owner conditions and prepare a new authorized attempt and generation; never edit the rejected request or replay its ID with a changed payload. |
+400:| `u.publication.status === "refused"` | Preserve the original request and `u.publication.reason`; this state has no receipt field. A conforming authority has definitely refused that request. Complete its candidate cleanup before relying on released capacity. A later update needs its own authorized transition. Missing receipts and pending requests belong to `unknown`. |
+403:| `g.cleanup.latest.status === "pending"`, or `failed` with `retryable === false` | Observe the original native flight. Preserve malformed/abandoned-report evidence and its real owner; do not start a second cleanup or forget custody. Repairing an adapter or observing external release is not permission to rewrite its original report. |
+404:| `g.cleanup.latest.status === "settled"` with an incomplete `report`, or `failed` with `retryable === true` | After actual settlement, use `await handle.retryCleanup()` for its candidate/predecessor, or `await runtime.retryCleanup()` for runtime-owned debt, including the initial generation. Check `cleanup.latest`, `retryCount` and the native witness. Keep `cleanup.original` and the first completion unchanged. |
+405:| `close()` is pending, or its original result has `complete === false` | Keep the runtime owner reachable; inspect `r.attempts`, their `holds`, registered generations and unregistered cleanup. Wait for actual work/authority settlement and retry only eligible cleanup. After recovery, `runtime.inspect().ownershipReleased` must be true before the parent reports successful cleanup; repeated `close()` still returns the original Promise/result. |
+414:| `startUpdate`: `candidate-capacity`; `maxCandidates` | `r.candidates`, pending preparation, unknown publication and failed-candidate cleanup. Finish the actual obligations or perform an eligible cleanup retry. |
+415:| `startUpdate`: `retention-capacity`; `maxRetainedPredecessors` | `r.retainedPredecessors`, `r.reservedPredecessors`, predecessor work and cleanup debt. A reservation and a physically retained generation are distinct facts. |
+424:### Executable runbook checks
+431:  B superseded by C and immutable original cleanup debt after retry.
+434:  `lost-publication`, `late-publication`, `racing-updates`, `cleanup-debt`,
+442:- [Invocation cleanup cases](../../tests/features/update-operation/invocation.test.ts)
+444:  cleanup flight. Only the latter authorizes a separate retry.
+463:## Support and independent consumer upgrades
+479:| `live-module-updates/testing` | Development-time authority laws for each real adapter. Passing them does not add persistence, effect authorization or physical-cleanup guarantees. |
+487:   recovery/cleanup cases against the installed bytes.
+519:## Further adoption work

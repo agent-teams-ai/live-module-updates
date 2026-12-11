@@ -1,0 +1,46 @@
+[
+  {
+    "name": "consumer-contract.ts",
+    "commit": "08b547241cbdd67082a2714214b1b0e068f79645",
+    "path": "tests/module/consumer-contract.ts",
+    "oldEntry": "../../src/index.ts",
+    "installedEntry": "live-module-updates",
+    "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/08b547241cbdd67082a2714214b1b0e068f79645/tests/module/consumer-contract.ts",
+    "sha256": "08ed3163c1b3e5bb2e95f1083b79100c1806f76fd3743eb45ebf9908de7c6080",
+    "bytes": 10984,
+    "installedSha256": "89a1b2b9657ca5d4f6160c8b776479cf4a0dafae7c4d03284b64a6a79f40633d",
+    "onlyPublicImportChanged": true
+  },
+  {
+    "name": "consumer-authority.ts",
+    "commit": "08b547241cbdd67082a2714214b1b0e068f79645",
+    "path": "tests/module/consumer-authority.ts",
+    "oldEntry": "../../src/index.ts",
+    "installedEntry": "live-module-updates",
+    "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/08b547241cbdd67082a2714214b1b0e068f79645/tests/module/consumer-authority.ts",
+    "sha256": "f37476d45a67e551ab517c2194468a8948538093a4be30909972003733dcd5aa",
+    "bytes": 4650,
+    "installedSha256": "408820b443fdbd9aec5904ad39030543c9cb891e336f0a2e7914331dc17c2629",
+    "onlyPublicImportChanged": true
+  },
+  {
+    "name": "consumer-testing.ts",
+    "commit": "08b547241cbdd67082a2714214b1b0e068f79645",
+    "path": "tests/module/consumer-testing.ts",
+    "oldEntry": "../../src/testing.ts",
+    "installedEntry": "live-module-updates/testing",
+    "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/08b547241cbdd67082a2714214b1b0e068f79645/tests/module/consumer-testing.ts",
+    "sha256": "1ba79c0c076c1a2f84379a88169b604acaf2080e668e10fc81746d53fbc9b64f",
+    "bytes": 1447,
+    "installedSha256": "ebb56f3dc5d8901ffaa9eefbdfdeb2a4e326802ed344d9c59806145f8c01509b",
+    "onlyPublicImportChanged": true
+  },
+  {
+    "name": "retained-artifact-README.md",
+    "commit": "38de8c3cac890b898c7cdbdfb63084cf02125f11",
+    "path": "tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/README.md",
+    "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/38de8c3cac890b898c7cdbdfb63084cf02125f11/tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/README.md",
+    "sha256": "8326e09df44f49d471701885888bc77306ce16fe779a5ff727242b9f0fd1b6a1",
+    "bytes": 5256
+  }
+]

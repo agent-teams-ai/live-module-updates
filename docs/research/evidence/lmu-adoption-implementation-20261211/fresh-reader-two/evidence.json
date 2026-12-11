@@ -1,0 +1,912 @@
+{
+  "schema_version": "1.0",
+  "reader": "fresh-reader-two",
+  "trial_type": "agent-only installed tutorial trial",
+  "started_at_utc": "2026-12-11T19:25:27.085751+00:00",
+  "guide_url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/38de8c3cac890b898c7cdbdfb63084cf02125f11/docs/tutorials/first-live-update.md",
+  "guide_source_commit": "38de8c3cac890b898c7cdbdfb63084cf02125f11",
+  "prerequisites_supplied": [
+    {
+      "kind": "qualified runtime",
+      "path": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin/node",
+      "claimed_version": "26.12.1",
+      "note": "Provided by operator. Not a self-contained machine installation."
+    }
+  ],
+  "prior_exposure": {
+    "statement": "This reader starts from only the guide URL and supplied runtime prerequisite. No existing local LMU repository or other reader results have been read.",
+    "scope": "Fresh context within an agent trial; no claim of human usability."
+  },
+  "workspace": "/workspace/scratch/34de708cc2a3/fresh-reader-two",
+  "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache",
+  "attempts": [
+    {
+      "step": 1,
+      "name": "fetch-guide",
+      "command": [
+        "curl",
+        "--fail",
+        "--location",
+        "--show-error",
+        "--output",
+        "guide.md",
+        "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/38de8c3cac890b898c7cdbdfb63084cf02125f11/docs/tutorials/first-live-update.md"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:25:27.217686+00:00",
+      "finished_at_utc": "2026-12-11T19:25:31.098335+00:00",
+      "wall_seconds": 3.8806630430008227,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/01-fetch-guide.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/01-fetch-guide.stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "9e1448c1d5fec1e1aa06b3beab1d2462aebbc674f28f670aebf06f0f7b7a6ee9"
+    },
+    {
+      "step": 2,
+      "name": "read-guide",
+      "command": [
+        "cat",
+        "guide.md"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:25:32.759181+00:00",
+      "finished_at_utc": "2026-12-11T19:25:32.762988+00:00",
+      "wall_seconds": 0.0038023409979359712,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/02-read-guide.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/02-read-guide.stderr.txt",
+      "stdout_sha256": "8c0a0ff7f02c5429dfd1c7cdfa2f4bc7cbeb2b3dbc13f698108b0585804cdcfc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": 3,
+      "name": "create-consumer",
+      "command": [
+        "mkdir",
+        "lmu-first-update"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:25:53.640517+00:00",
+      "finished_at_utc": "2026-12-11T19:25:53.647372+00:00",
+      "wall_seconds": 0.006850858000689186,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/03-create-consumer.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/03-create-consumer.stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": 4,
+      "name": "node-version",
+      "command": [
+        "node",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two/lmu-first-update",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:25:53.826840+00:00",
+      "finished_at_utc": "2026-12-11T19:25:53.839864+00:00",
+      "wall_seconds": 0.013018883000768255,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/04-node-version.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/04-node-version.stderr.txt",
+      "stdout_sha256": "b26441604894a1a4e4cac96bfb464737575d9b6a2e8b9d3e996283005bd67b37",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": 5,
+      "name": "npm-version",
+      "command": [
+        "npm",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two/lmu-first-update",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:25:53.994888+00:00",
+      "finished_at_utc": "2026-12-11T19:25:54.135813+00:00",
+      "wall_seconds": 0.1409312760006287,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/05-npm-version.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/05-npm-version.stderr.txt",
+      "stdout_sha256": "7e4aa9d98050b37cb1b6c15be8025386cf609c8be5b990b91f5385f4cbd53a11",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": 6,
+      "name": "platform",
+      "command": [
+        "bash",
+        "-c",
+        "uname -a\ncommand -v node\ncommand -v npm\nreadlink -f /usr/bin/npm\ngetconf GNU_LIBC_VERSION\nfind ../npm-cache -maxdepth 2 -type f"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two/lmu-first-update",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:25:54.386818+00:00",
+      "finished_at_utc": "2026-12-11T19:25:54.397960+00:00",
+      "wall_seconds": 0.01114174800022738,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/06-platform.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/06-platform.stderr.txt",
+      "stdout_sha256": "56fc5b8934b19e305459a3ba7ae791d2fb22efc142e1b6063b1f344ebe6c6a1e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": 7,
+      "name": "extract-exact-guide-code",
+      "command": [
+        "python3",
+        "-c",
+        "from pathlib import Path; import re, hashlib; g=Path(\"guide.md\").read_text(); blocks=re.findall(r\"```sh\\n(.*?)```\", g, re.S); print(\"Shell blocks:\",len(blocks)); dest=Path(\"lmu-first-update\"); (dest/\"guide-setup.sh\").write_text(blocks[1]); (dest/\"setup.mjs\").write_text(blocks[1].split(\"<<'JS'\\n\",1)[1].split(\"\\nJS\\n\",1)[0]+\"\\n\"); (dest/\"useful-update.sh\").write_text(blocks[2]); (dest/\"authority-laws.sh\").write_text(blocks[3]); print(\"Guide SHA-256:\",hashlib.sha256(Path(\"guide.md\").read_bytes()).hexdigest()); print(\"Extracted setup.mjs and exact useful-update and authority-law shell blocks.\")"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:25:54.535299+00:00",
+      "finished_at_utc": "2026-12-11T19:25:54.592692+00:00",
+      "wall_seconds": 0.057398169999942183,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/07-extract-exact-guide-code.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/07-extract-exact-guide-code.stderr.txt",
+      "stdout_sha256": "4bf9773e1c80935f1f4612e932e0516f9dd075fa656184a7040fe550d9920968",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": 8,
+      "name": "download-pinned-inputs",
+      "command": [
+        "node",
+        "setup.mjs"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two/lmu-first-update",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:25:54.755829+00:00",
+      "finished_at_utc": "2026-12-11T19:26:01.978079+00:00",
+      "wall_seconds": 7.22226177900302,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/08-download-pinned-inputs.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/08-download-pinned-inputs.stderr.txt",
+      "stdout_sha256": "aea51fb3326c65cd54411e67083bbbe9e48f365b09992029efc1f6afc3f6f550",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": 9,
+      "name": "npm-install",
+      "command": [
+        "npm",
+        "install",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two/lmu-first-update",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:26:08.093669+00:00",
+      "finished_at_utc": "2026-12-11T19:26:08.654442+00:00",
+      "wall_seconds": 0.5607840029988438,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/09-npm-install.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/09-npm-install.stderr.txt",
+      "stdout_sha256": "a62b9c28b1c7cb5cfaecdb3fcc8a57e73dc130ab04204f87664191b87fa06dc9",
+      "stderr_sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829"
+    },
+    {
+      "step": 10,
+      "name": "useful-live-replacement",
+      "command": [
+        "bash",
+        "useful-update.sh"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two/lmu-first-update",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:26:08.925891+00:00",
+      "finished_at_utc": "2026-12-11T19:26:09.198866+00:00",
+      "wall_seconds": 0.2729857209997135,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/10-useful-live-replacement.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/10-useful-live-replacement.stderr.txt",
+      "stdout_sha256": "02289b168bcebab315d77f553da5e8aaef6589c9349aefa8419a94edd6e27690",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": 11,
+      "name": "read-three-port-consumer",
+      "command": [
+        "cat",
+        "consumer-contract.ts"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two/lmu-first-update",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:26:09.313653+00:00",
+      "finished_at_utc": "2026-12-11T19:26:09.315680+00:00",
+      "wall_seconds": 0.0020225129992468283,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/11-read-three-port-consumer.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/11-read-three-port-consumer.stderr.txt",
+      "stdout_sha256": "89a1b2b9657ca5d4f6160c8b776479cf4a0dafae7c4d03284b64a6a79f40633d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": 12,
+      "name": "eight-authority-laws",
+      "command": [
+        "bash",
+        "authority-laws.sh"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two/lmu-first-update",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:26:09.511193+00:00",
+      "finished_at_utc": "2026-12-11T19:26:09.693602+00:00",
+      "wall_seconds": 0.18241362499975367,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/12-eight-authority-laws.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/12-eight-authority-laws.stderr.txt",
+      "stdout_sha256": "5d83a9a1b4d5c3a5dc4742be1ac0bb83b9f3628a78a598703a88828c25d13553",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": 13,
+      "name": "fetch-usage-runbook",
+      "command": [
+        "curl",
+        "--fail",
+        "--location",
+        "--show-error",
+        "--output",
+        "cooperative-operation-usage.md",
+        "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/38de8c3cac890b898c7cdbdfb63084cf02125f11/docs/architecture/cooperative-operation-usage.md"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:26:25.947168+00:00",
+      "finished_at_utc": "2026-12-11T19:26:32.031823+00:00",
+      "wall_seconds": 6.084671090000484,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/13-fetch-usage-runbook.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/13-fetch-usage-runbook.stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "d95ecec4eec2d34aacfe9998a2408b994eb2af8d835d8c1c96f475c2234b518e"
+    },
+    {
+      "step": 14,
+      "name": "fetch-owner-routes",
+      "command": [
+        "curl",
+        "--fail",
+        "--location",
+        "--show-error",
+        "--output",
+        "agent-module-reference.md",
+        "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/38de8c3cac890b898c7cdbdfb63084cf02125f11/docs/architecture/agent-module-reference.md"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:26:32.186481+00:00",
+      "finished_at_utc": "2026-12-11T19:26:35.328498+00:00",
+      "wall_seconds": 3.1420262600004207,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/14-fetch-owner-routes.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/14-fetch-owner-routes.stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "a93e8f3c9efe2a385ee16dcd56dedf38c8eeb535b00d99efb7e397faf4df2590"
+    },
+    {
+      "step": 15,
+      "name": "read-ownership-runbook",
+      "command": [
+        "cat",
+        "cooperative-operation-usage.md",
+        "agent-module-reference.md"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:26:35.461591+00:00",
+      "finished_at_utc": "2026-12-11T19:26:35.465115+00:00",
+      "wall_seconds": 0.0035203939987695776,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/15-read-ownership-runbook.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/15-read-ownership-runbook.stderr.txt",
+      "stdout_sha256": "0add6260d2c24626c43fa8833634d183df5cf4a9f9d6879872990eec6a6578a2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": 16,
+      "name": "locate-runbook-sections",
+      "command": [
+        "rg",
+        "-n",
+        "^##|unknown|cleanup",
+        "cooperative-operation-usage.md"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:26:51.972120+00:00",
+      "finished_at_utc": "2026-12-11T19:26:51.979157+00:00",
+      "wall_seconds": 0.007033848996798042,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/16-locate-runbook-sections.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/16-locate-runbook-sections.stderr.txt",
+      "stdout_sha256": "32244aae39db524f12eec7214cb133277bbafac4a3fb55fc7ae8773043946680",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": 17,
+      "name": "read-recovery-and-cleanup-sections",
+      "command": [
+        "python3",
+        "-c",
+        "from pathlib import Path; text=Path(\"cooperative-operation-usage.md\").read_text(); start=text.index(\"## Retirement, retries and shutdown\"); end=text.index(\"## Support and independent consumer upgrades\"); print(text[start:end])"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:26:52.149906+00:00",
+      "finished_at_utc": "2026-12-11T19:26:52.185039+00:00",
+      "wall_seconds": 0.035127539002132835,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/17-read-recovery-and-cleanup-sections.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/17-read-recovery-and-cleanup-sections.stderr.txt",
+      "stdout_sha256": "ea588a996b8040162948f66cd57fe870e5091b64168c0c5a72ec2e71de4007fb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": 18,
+      "name": "read-installed-inputs",
+      "command": [
+        "bash",
+        "-c",
+        "cat inputs.json\ncat package.json\ncat package-lock.json\ncat node_modules/live-module-updates/package.json\nsha256sum package-lock.json vendor/live-module-updates-0.1.0.tgz consumer-contract.ts consumer-authority.ts consumer-testing.ts"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two/lmu-first-update",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:26:52.324936+00:00",
+      "finished_at_utc": "2026-12-11T19:26:52.339740+00:00",
+      "wall_seconds": 0.014801549001276726,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/18-read-installed-inputs.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/18-read-installed-inputs.stderr.txt",
+      "stdout_sha256": "b3a335a20a58e31cb0c67ec4334f89cbeeb3aa5add30ce28a9c054a1ccddb2c9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": 19,
+      "name": "audit-original-https-sources",
+      "command": [
+        "node",
+        "audit-inputs.mjs"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:27:12.159547+00:00",
+      "finished_at_utc": "2026-12-11T19:27:16.674679+00:00",
+      "wall_seconds": 4.515143781001825,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/19-audit-original-https-sources.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/19-audit-original-https-sources.stderr.txt",
+      "stdout_sha256": "b85625ef3d0b79a82faddb5137c4d4b0eba6dffeb2268f7a02b168fbce68ad98",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": 20,
+      "name": "read-artifact-provenance",
+      "command": [
+        "cat",
+        "originals/retained-artifact-README.md"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:27:16.818976+00:00",
+      "finished_at_utc": "2026-12-11T19:27:16.820848+00:00",
+      "wall_seconds": 0.001869011000962928,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/20-read-artifact-provenance.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/20-read-artifact-provenance.stderr.txt",
+      "stdout_sha256": "8326e09df44f49d471701885888bc77306ce16fe779a5ff727242b9f0fd1b6a1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": 21,
+      "name": "documented-lock-reinstallation",
+      "command": [
+        "npm",
+        "ci",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two/lmu-first-update",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:27:16.947705+00:00",
+      "finished_at_utc": "2026-12-11T19:27:17.394999+00:00",
+      "wall_seconds": 0.4472990030008077,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/21-documented-lock-reinstallation.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/21-documented-lock-reinstallation.stderr.txt",
+      "stdout_sha256": "a0329fd785e1b3f57befc2976c3a42b50d4ea1343592df3a1cc326453dfef481",
+      "stderr_sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829"
+    },
+    {
+      "step": 22,
+      "name": "useful-result-after-ci",
+      "command": [
+        "bash",
+        "useful-update.sh"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two/lmu-first-update",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:27:17.532025+00:00",
+      "finished_at_utc": "2026-12-11T19:27:17.965194+00:00",
+      "wall_seconds": 0.43325879799886025,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/22-useful-result-after-ci.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/22-useful-result-after-ci.stderr.txt",
+      "stdout_sha256": "02289b168bcebab315d77f553da5e8aaef6589c9349aefa8419a94edd6e27690",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": 23,
+      "name": "authority-laws-after-ci",
+      "command": [
+        "bash",
+        "authority-laws.sh"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two/lmu-first-update",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:27:18.107330+00:00",
+      "finished_at_utc": "2026-12-11T19:27:18.251675+00:00",
+      "wall_seconds": 0.14434863700080314,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/23-authority-laws-after-ci.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/23-authority-laws-after-ci.stderr.txt",
+      "stdout_sha256": "5d83a9a1b4d5c3a5dc4742be1ac0bb83b9f3628a78a598703a88828c25d13553",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": 24,
+      "name": "verify-installed-byte-identities",
+      "command": [
+        "python3",
+        "audit-installed.py"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:27:58.151715+00:00",
+      "finished_at_utc": "2026-12-11T19:27:58.207860+00:00",
+      "wall_seconds": 0.05614271300146356,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/24-verify-installed-byte-identities.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/24-verify-installed-byte-identities.stderr.txt",
+      "stdout_sha256": "f2364b042e6b8963de636509fc9d3fa54faeba76034bcaa19018d01deb2f0719",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": 25,
+      "name": "record-shell-version",
+      "command": [
+        "bash",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-two",
+      "env_overrides": {
+        "PATH_prefix": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache"
+      },
+      "started_at_utc": "2026-12-11T19:28:50.948171+00:00",
+      "finished_at_utc": "2026-12-11T19:28:50.951538+00:00",
+      "wall_seconds": 0.00336107199836988,
+      "exit_code": 0,
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/25-record-shell-version.stdout.txt",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs/25-record-shell-version.stderr.txt",
+      "stdout_sha256": "f21766c2171625ffe29bcbd9c8fa9bd89da3014e9ecc6ec15e477e8056e87209",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "observations": [],
+  "status": "Executable installed tutorial completed; explicit npm qualification deviation remains",
+  "guide_sha256": "8c0a0ff7f02c5429dfd1c7cdfa2f4bc7cbeb2b3dbc13f698108b0585804cdcfc",
+  "pins": {
+    "guide_commit": "38de8c3cac890b898c7cdbdfb63084cf02125f11",
+    "consumer_source_commit": "08b547241cbdd67082a2714214b1b0e068f79645",
+    "archive_retention_commit": "e525b13352b2f17c3e04750797ec4fe899eacd5b",
+    "archive_path": "tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/live-module-updates-0.1.0.tgz",
+    "archive_url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/e525b13352b2f17c3e04750797ec4fe899eacd5b/tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/live-module-updates-0.1.0.tgz",
+    "archive_source_commit_recorded_by_provenance": "31e19fb825d8652bd709a30ec292fe281bf1edb9",
+    "archive_source_tree_recorded_by_provenance": "1bc54434e1da5dce77b41e7f88feb0e04d3f5825",
+    "archive_production_source_tree_recorded_by_provenance": "177d102b85c34523cf9d5f6ecf8ba1dccf648bef",
+    "archive_sha256": "031ce6ed83d25c95807117948642dc38aace357f96faeed42950d4fbcbe1a8c8",
+    "archive_sri": "sha512-c9q17K3gO4DZH3hbX1qDUXMcBEoXe5izhnhe/qNLHYOb/EHK/yGRye7gK+4URBfVmbJolq1IjqQYszXMbIhGng==",
+    "archive_bytes": 30580,
+    "provenance_scope": "Archive SHA-256/SRI, source-file hashes, and every installed archive member were verified here. Producer source/build provenance is attributed to the linked retained-artifact README; no producer build or CI rerun was performed."
+  },
+  "sources": [
+    {
+      "name": "consumer-contract.ts",
+      "commit": "08b547241cbdd67082a2714214b1b0e068f79645",
+      "path": "tests/module/consumer-contract.ts",
+      "oldEntry": "../../src/index.ts",
+      "installedEntry": "live-module-updates",
+      "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/08b547241cbdd67082a2714214b1b0e068f79645/tests/module/consumer-contract.ts",
+      "sha256": "08ed3163c1b3e5bb2e95f1083b79100c1806f76fd3743eb45ebf9908de7c6080",
+      "bytes": 10984,
+      "installedSha256": "89a1b2b9657ca5d4f6160c8b776479cf4a0dafae7c4d03284b64a6a79f40633d",
+      "onlyPublicImportChanged": true
+    },
+    {
+      "name": "consumer-authority.ts",
+      "commit": "08b547241cbdd67082a2714214b1b0e068f79645",
+      "path": "tests/module/consumer-authority.ts",
+      "oldEntry": "../../src/index.ts",
+      "installedEntry": "live-module-updates",
+      "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/08b547241cbdd67082a2714214b1b0e068f79645/tests/module/consumer-authority.ts",
+      "sha256": "f37476d45a67e551ab517c2194468a8948538093a4be30909972003733dcd5aa",
+      "bytes": 4650,
+      "installedSha256": "408820b443fdbd9aec5904ad39030543c9cb891e336f0a2e7914331dc17c2629",
+      "onlyPublicImportChanged": true
+    },
+    {
+      "name": "consumer-testing.ts",
+      "commit": "08b547241cbdd67082a2714214b1b0e068f79645",
+      "path": "tests/module/consumer-testing.ts",
+      "oldEntry": "../../src/testing.ts",
+      "installedEntry": "live-module-updates/testing",
+      "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/08b547241cbdd67082a2714214b1b0e068f79645/tests/module/consumer-testing.ts",
+      "sha256": "1ba79c0c076c1a2f84379a88169b604acaf2080e668e10fc81746d53fbc9b64f",
+      "bytes": 1447,
+      "installedSha256": "ebb56f3dc5d8901ffaa9eefbdfdeb2a4e326802ed344d9c59806145f8c01509b",
+      "onlyPublicImportChanged": true
+    },
+    {
+      "name": "retained-artifact-README.md",
+      "commit": "38de8c3cac890b898c7cdbdfb63084cf02125f11",
+      "path": "tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/README.md",
+      "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/38de8c3cac890b898c7cdbdfb63084cf02125f11/tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/README.md",
+      "sha256": "8326e09df44f49d471701885888bc77306ce16fe779a5ff727242b9f0fd1b6a1",
+      "bytes": 5256
+    }
+  ],
+  "generated_lock_sha256": "b50fd40c5a76405a18d30e15b5fc38e6ede83d47ae7344a21a14d5903f0718de",
+  "lock_unchanged_after_ci": true,
+  "installed_archive_member_matches": {
+    "files": 41,
+    "all_matched": true,
+    "details_file": "/workspace/scratch/34de708cc2a3/fresh-reader-two/installed-audit.json"
+  },
+  "platform": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "release": "6.18.64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "libc": [
+      "glibc",
+      "2.41"
+    ]
+  },
+  "toolchain": {
+    "node": "v26.12.1",
+    "node_executable": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin/node",
+    "npm": "11.21.3",
+    "npm_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/npm",
+    "shell": "GNU bash, version 5.2.37(1)-release (x86_64-pc-linux-gnu)",
+    "typescript_typecheck": "not run; guide native execution strips types and explicitly assigns strict compilation to a separate gate",
+    "qualified_node_prerequisite": "supplied by operator",
+    "npm_qualification_deviation": {
+      "tutorial_requirement": "npm supplied with that runtime",
+      "node26_original_qualification_npm": "11.20.0",
+      "observed_npm": "11.21.3",
+      "source": "originals/retained-artifact-README.md",
+      "effect": "Actual successful observations are valid for this recorded environment; this run does not reproduce the exact qualified npm pairing."
+    }
+  },
+  "cache": {
+    "path": "/workspace/scratch/34de708cc2a3/fresh-reader-two/npm-cache",
+    "created_for_this_trial": true,
+    "prior_packages": false,
+    "before_install_observation": "step 6 find command returned no cache files; initial directory was created empty for this reader",
+    "scope": "Only npm cache was isolated. Supplied Node runtime and system binaries were pre-existing prerequisites."
+  },
+  "useful_result": {
+    "observed": {
+      "value": 42,
+      "next": 63,
+      "retained": 42,
+      "nestedGeneration": "A",
+      "incompatibleBeforeEvaluation": true,
+      "refusedAfterClose": true,
+      "releases": 2,
+      "initialFailureReleases": 1,
+      "publicationRefusalRecovered": true
+    },
+    "expected": {
+      "value": 42,
+      "next": 63,
+      "retained": 42,
+      "nestedGeneration": "A",
+      "incompatibleBeforeEvaluation": true,
+      "refusedAfterClose": true,
+      "releases": 2,
+      "initialFailureReleases": 1,
+      "publicationRefusalRecovered": true
+    },
+    "exact_match": true,
+    "step": 10,
+    "after_ci_observed": {
+      "value": 42,
+      "next": 63,
+      "retained": 42,
+      "nestedGeneration": "A",
+      "incompatibleBeforeEvaluation": true,
+      "refusedAfterClose": true,
+      "releases": 2,
+      "initialFailureReleases": 1,
+      "publicationRefusalRecovered": true
+    }
+  },
+  "authority_laws_result": {
+    "observed": {
+      "names": [
+        "detached-read",
+        "canonical-publication",
+        "original-payload",
+        "stale-head",
+        "stale-basis",
+        "pending-original",
+        "lost-acknowledgement",
+        "immutable-receipt"
+      ],
+      "frozen": true,
+      "passed": 8,
+      "disposed": 8,
+      "acquisitionFailurePreserved": true,
+      "diagnostic": "lmu.testing.authority.detached-read"
+    },
+    "step": 12,
+    "after_ci_observed": {
+      "names": [
+        "detached-read",
+        "canonical-publication",
+        "original-payload",
+        "stale-head",
+        "stale-basis",
+        "pending-original",
+        "lost-acknowledgement",
+        "immutable-receipt"
+      ],
+      "frozen": true,
+      "passed": 8,
+      "disposed": 8,
+      "acquisitionFailurePreserved": true,
+      "diagnostic": "lmu.testing.authority.detached-read"
+    }
+  },
+  "next_owner_and_runbook": {
+    "read_url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/38de8c3cac890b898c7cdbdfb63084cf02125f11/docs/architecture/cooperative-operation-usage.md",
+    "runbook_heading": "Diagnosing and recovering an operation",
+    "unknown_publication": {
+      "owner": "The existing Host authority for the activation domain and exact original attempt",
+      "action": "Keep the same UpdateHandle and request, consult current inspect snapshots, and call handle.reconcile() when that authority can answer. Retain candidate/predecessor custody until original outcome and actual authority calls settle.",
+      "must_not_infer": "A timeout, missing receipt or different current head is not proof of rejection and does not authorize a replacement attempt or cleanup.",
+      "observed_here": "The package authority-law tests include pending-original and lost-acknowledgement on the supplied in-memory fixture; no real service incident was induced."
+    },
+    "cleanup_debt": {
+      "owner": "The actual generation/preparation lifetime owner, with the existing LMU runtime owner retaining custody",
+      "action": "Inspect pending work, original/latest cleanup and retryability. Await pending or uncertain original native flight. Only settled incomplete reports or retryable rejected cleanup authorize handle.retryCleanup() or runtime.retryCleanup(). Check actual native witness and current ownershipReleased; preserve original completion/close reports.",
+      "must_not_infer": "A terminal logical update or new successful call does not erase cleanup debt; pending or nonretryable malformed cleanup does not permit concurrent retry.",
+      "observed_here": "This tutorial completed its in-memory owners with exactly two releases and initial construction cleanup. A cleanup-debt failure was not injected or claimed qualified."
+    },
+    "component_routing": "Consumer owns authority, effects/state, loader, limits and deployment. LMU maintainers own the portable coordinator and shipped optional adapter. Native/persistent incidents require the linked owner-specific PostgreSQL/process or Desktop references.",
+    "next_selected_route": "For this ordinary integration: three Host ports and authority contract kit. No GM, signed artifact, database or Desktop route was executed."
+  },
+  "help_required": {
+    "operator_supplied_before_start": [
+      "qualified Node executable path"
+    ],
+    "clarification_requests": 0,
+    "maintainer_or_other_agent_answers_used": 0,
+    "nonpublic_or_local_repository_knowledge_used": false,
+    "documentation_consulted": [
+      "initial pinned tutorial",
+      "its linked usage/ownership runbook",
+      "its linked agent-module reference",
+      "linked retained archive README"
+    ],
+    "note": "Root was informed of npm provenance deviation; no response or replacement instructions were used for this trial."
+  },
+  "friction": [
+    {
+      "kind": "toolchain qualification deviation",
+      "blocking": false,
+      "detail": "PATH selected supplied Node26.12.1 but npm was preinstalled environment npm11.21.3, while the linked retained qualification records npm11.20.0. The tutorial does not explicitly pin or validate npm version in setup.mjs."
+    },
+    {
+      "kind": "environment warning",
+      "blocking": false,
+      "detail": "npm install and npm ci both emitted Unknown env config \"http-proxy\" and warned it will stop working in the next npm major; commands exited 0. No proxy values were logged."
+    },
+    {
+      "kind": "external prerequisite",
+      "blocking": false,
+      "detail": "Qualified runtime provisioning was supplied by operator. This cannot serve as evidence that a reader can install the machine toolchain from this tutorial alone."
+    }
+  ],
+  "failed_attempts": [],
+  "tutorial_step_completion": [
+    {
+      "step": "1 exact HTTPS inputs and install",
+      "completed": true,
+      "evidence_steps": [
+        3,
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "notes": "setup.mjs was extracted verbatim from tutorial code; its archive hash/SRI checks ran. npm pairing deviation is recorded separately."
+    },
+    {
+      "step": "2 useful replacement and inspect consumer",
+      "completed": true,
+      "evidence_steps": [
+        10,
+        11
+      ],
+      "notes": "Actual output exactly matched all expected fields."
+    },
+    {
+      "step": "3 eight authority laws",
+      "completed": true,
+      "evidence_steps": [
+        12
+      ],
+      "notes": "Actual package contract kit passed eight cases, disposed eight fixtures, and preserved acquisition failure."
+    },
+    {
+      "step": "4 identify next owner",
+      "completed": true,
+      "evidence_steps": [
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "notes": "Linked runbook was read, including targeted recovery/cleanup sections after a display truncation; next-owner reasoning recorded above."
+    },
+    {
+      "step": "documented reinstallation",
+      "completed": true,
+      "evidence_steps": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "notes": "npm ci succeeded, lock unchanged, both outputs repeated, 41 installed files matched archive."
+    }
+  ],
+  "not_executed": [
+    "Human-author trial",
+    "Clean machine/runtime installation",
+    "Node24 execution",
+    "TypeScript7.0.2 strict compile gate",
+    "Producer build or CI qualification",
+    "adoption-workload.ts pilot/repetitions",
+    "Real native database/process/desktop/resource evidence",
+    "Unknown outcome or cleanup-debt recovery in a real Host",
+    "Independent-consumer dependency upgrade experiment"
+  ],
+  "reader_judgment": {
+    "scope": "One independent agent with generic shell/JavaScript competence, a supplied Node runtime and isolated npm cache",
+    "can_follow_without_internal_lmu_knowledge": true,
+    "basis": "The pinned public guide supplied exact setup inputs, executable commands, expected useful output, all eight law assertions, and a linked public owner/runbook route. No local repository, other reader results, or maintainer clarification was used.",
+    "qualification_caveat": "Commands worked with npm11.21.3; literal qualified Node26/npm11.20.0 pairing was not reproduced.",
+    "not_generalized_to": "Humans, clean-machine installation, unqualified runtimes, durable/native Hosts, product adoption or months-long reliability"
+  },
+  "timing": {
+    "started_at_utc": "2026-12-11T19:25:27.085751+00:00",
+    "first_useful_result_at_utc": "2026-12-11T19:26:09.198866+00:00",
+    "wall_seconds_to_first_useful_result": 42.113115,
+    "authority_laws_done_at_utc": "2026-12-11T19:26:09.693602+00:00",
+    "wall_seconds_to_authority_laws": 42.607851,
+    "owner_runbook_review_done_at_utc": "2026-12-11T19:26:52.185039+00:00",
+    "wall_seconds_to_runbook_review": 85.099288,
+    "finished_at_utc": "2026-12-11T19:28:51.129300+00:00",
+    "wall_seconds_total": 204.043549,
+    "sum_recorded_command_seconds": 27.242877656004566,
+    "measurement_boundary": "Wall time begins when evidence harness was initialized before fetching guide; generic directory/logger bootstrap is excluded. Total includes reading, provenance, reinstall verification and evidence assembly, not a human usability stopwatch."
+  },
+  "file_hashes": {
+    "agent-module-reference.md": "c4010debad5e92f19e7b25e745a40f3c6c228e2d9ce2b0bae3f710fd79415ca9",
+    "cooperative-operation-usage.md": "0b0b38b68116f5d4e4d9899f26151683450d9778fe0253622b76aba13598260c",
+    "guide.md": "8c0a0ff7f02c5429dfd1c7cdfa2f4bc7cbeb2b3dbc13f698108b0585804cdcfc",
+    "lmu-first-update/authority-laws.sh": "1d23c39fd68b2b6c42e4b9b44179b62767475b08e53600e59b8c42d8a9269248",
+    "lmu-first-update/consumer-authority.ts": "408820b443fdbd9aec5904ad39030543c9cb891e336f0a2e7914331dc17c2629",
+    "lmu-first-update/consumer-contract.ts": "89a1b2b9657ca5d4f6160c8b776479cf4a0dafae7c4d03284b64a6a79f40633d",
+    "lmu-first-update/consumer-testing.ts": "ebb56f3dc5d8901ffaa9eefbdfdeb2a4e326802ed344d9c59806145f8c01509b",
+    "lmu-first-update/guide-setup.sh": "6716f0bc156bb61f99d5df262c00c58ddd1263847c4bcc87b3e0c570640ac5d7",
+    "lmu-first-update/inputs.json": "932d8a30f2c957fb52994dd9b3136d12760a65e6bb4cc0d80780a0d4096cb4cc",
+    "lmu-first-update/package-lock.json": "b50fd40c5a76405a18d30e15b5fc38e6ede83d47ae7344a21a14d5903f0718de",
+    "lmu-first-update/package.json": "670109ca46ac8c29d5db085f61036d90216eb18c1c84a07da767b2d17499435b",
+    "lmu-first-update/setup.mjs": "78bf74badb312c0fc5d395dd79ef3d79369999852fcc0501466da5db38f8fa91",
+    "lmu-first-update/useful-update.sh": "35d1745d7a9dd058965d7fa90fc61f18568db373ca0e0a4849576ddfa260d37d"
+  },
+  "audit_files": {
+    "original_source_hashes": "/workspace/scratch/34de708cc2a3/fresh-reader-two/source-audit.json",
+    "installed_byte_comparison": "/workspace/scratch/34de708cc2a3/fresh-reader-two/installed-audit.json",
+    "raw_logs": "/workspace/scratch/34de708cc2a3/fresh-reader-two/logs",
+    "command_runner": "/workspace/scratch/34de708cc2a3/fresh-reader-two/run_step.py"
+  }
+}

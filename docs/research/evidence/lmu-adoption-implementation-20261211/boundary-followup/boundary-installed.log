@@ -1,0 +1,10 @@
+✔ the workload's independent native witness detects retained files, release, and another file identity (5.978143ms)
+✔ packed ordinary root and optional Resources entry work in separate artifact-only installations (14240.629245ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14432.652641

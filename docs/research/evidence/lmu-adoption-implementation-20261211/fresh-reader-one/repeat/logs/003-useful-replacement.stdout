@@ -1,0 +1,13 @@
+{
+  "value": 42,
+  "next": 63,
+  "retained": 42,
+  "nestedGeneration": "A",
+  "successor": 84,
+  "exactOwnerBinding": true,
+  "incompatibleBeforeEvaluation": true,
+  "refusedAfterClose": true,
+  "releases": 3,
+  "initialFailureReleases": 1,
+  "publicationRefusalRecovered": true
+}

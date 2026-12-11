@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "command": "docs.new",
+  "document": "docs/tutorials/first-live-update.md",
+  "installedToolchain": {
+    "node": "24.24.0",
+    "pnpm": "11.28.10",
+    "docsProtocol": "0.6.2",
+    "documentAuthoring": "0.3.2",
+    "repositoryMutation": "0.2.2"
+  },
+  "runtimeScope": "Authoring tooling only; runtime qualification is Node 24.22.3 and 26.12.1.",
+  "preview": {
+    "schemaVersion": 2,
+    "protocol": {
+      "id": "agent-teams.docs-protocol",
+      "version": 1
+    },
+    "command": "docs.new",
+    "outcome": "success",
+    "diagnostics": [],
+    "result": {
+      "kind": "new",
+      "reservation": "none",
+      "writeState": "preview",
+      "documentPath": "docs/tutorials/first-live-update.md",
+      "planDigest": "sha256:bad90e242f46502f96ad4353a4eaddd77c5836d61a45a53142569b495129cadd",
+      "compiled": {
+        "schemaVersion": 1,
+        "document": {
+          "content": "---\nid: docs.tutorial.first-live-update\ntype: tutorial\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: Install the qualified private artifact, run the maintained first live-update consumer, qualify Host ports and identify the applicable owner recipes.\n---\n\n# Your first installed live update\n\n## Goal\n\nREPLACE_ME\n\n## Prerequisites\n\nREPLACE_ME\n\n## Steps\n\nREPLACE_ME\n\n## Next steps\n\nREPLACE_ME\n",
+          "digest": "sha256:049dcc217254ed70e9139cae16952be245f5b318642770256bd322786a63e44a",
+          "mediaType": "text/markdown; charset=utf-8",
+          "size": 409
+        },
+        "frontmatter": "id: docs.tutorial.first-live-update\ntype: tutorial\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: Install the qualified private artifact, run the maintained first live-update consumer, qualify Host ports and identify the applicable owner recipes.",
+        "metadata": {
+          "id": "docs.tutorial.first-live-update",
+          "type": "tutorial",
+          "status": "proposed",
+          "owner": "live-module-updates/maintainers",
+          "summary": "Install the qualified private artifact, run the maintained first live-update consumer, qualify Host ports and identify the applicable owner recipes."
+        },
+        "relations": {
+          "blockedBy": [],
+          "related": []
+        },
+        "anchors": []
+      },
+      "reachability": {
+        "state": "not-required",
+        "reason": "Deterministic catalog and context projection provide reachability without duplicating manual indexes."
+      }
+    }
+  },
+  "apply": {
+    "schemaVersion": 2,
+    "protocol": {
+      "id": "agent-teams.docs-protocol",
+      "version": 1
+    },
+    "command": "docs.new",
+    "outcome": "success",
+    "diagnostics": [],
+    "result": {
+      "kind": "new",
+      "reservation": "none",
+      "writeState": "applied",
+      "documentPath": "docs/tutorials/first-live-update.md",
+      "planDigest": "sha256:bad90e242f46502f96ad4353a4eaddd77c5836d61a45a53142569b495129cadd",
+      "compiled": {
+        "schemaVersion": 1,
+        "document": {
+          "content": "---\nid: docs.tutorial.first-live-update\ntype: tutorial\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: Install the qualified private artifact, run the maintained first live-update consumer, qualify Host ports and identify the applicable owner recipes.\n---\n\n# Your first installed live update\n\n## Goal\n\nREPLACE_ME\n\n## Prerequisites\n\nREPLACE_ME\n\n## Steps\n\nREPLACE_ME\n\n## Next steps\n\nREPLACE_ME\n",
+          "digest": "sha256:049dcc217254ed70e9139cae16952be245f5b318642770256bd322786a63e44a",
+          "mediaType": "text/markdown; charset=utf-8",
+          "size": 409
+        },
+        "frontmatter": "id: docs.tutorial.first-live-update\ntype: tutorial\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: Install the qualified private artifact, run the maintained first live-update consumer, qualify Host ports and identify the applicable owner recipes.",
+        "metadata": {
+          "id": "docs.tutorial.first-live-update",
+          "type": "tutorial",
+          "status": "proposed",
+          "owner": "live-module-updates/maintainers",
+          "summary": "Install the qualified private artifact, run the maintained first live-update consumer, qualify Host ports and identify the applicable owner recipes."
+        },
+        "relations": {
+          "blockedBy": [],
+          "related": []
+        },
+        "anchors": []
+      },
+      "receiptDigest": "sha256:d53f6f5c59f457b6c8190680ee84abd3b0d7301a4ae9e6c8b6c820dd97ac4ead",
+      "receiptOutcome": "applied",
+      "receipt": {
+        "outcome": "applied",
+        "commit": {
+          "state": "committed",
+          "publication": "published",
+          "recoverability": "not-required"
+        },
+        "directoryMaterialization": {
+          "observedCreatedDirectories": [],
+          "plannedDirectories": [],
+          "state": "none-created"
+        }
+      },
+      "reachability": {
+        "state": "not-required",
+        "reason": "Deterministic catalog and context projection provide reachability without duplicating manual indexes."
+      }
+    }
+  },
+  "priorAttempts": [
+    {
+      "exitCode": 2,
+      "output": {
+        "protocol": {
+          "id": "agent-teams.docs-protocol",
+          "version": 1
+        },
+        "command": "docs.new",
+        "outcome": "invalid-input",
+        "diagnostics": [
+          {
+            "ruleId": "docs.cli.invalid-input.validation",
+            "severity": "error",
+            "phase": "input",
+            "subject": "docs.new",
+            "message": "Documentation command input is invalid."
+          }
+        ],
+        "result": {},
+        "schemaVersion": 2
+      },
+      "interpretation": "Invalid input; no successful apply claimed."
+    },
+    {
+      "exitCode": 1,
+      "output": "docs.new: authority-stale\nDocument: docs/tutorials/first-live-update.md\nPlan: sha256:bad90e242f46502f96ad4353a4eaddd77c5836d61a45a53142569b495129cadd\nCompiled document:\n---\nid: docs.tutorial.first-live-update\ntype: tutorial\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: Install the qualified private artifact, run the maintained first live-update consumer, qualify Host ports and identify the applicable owner recipes.\n---\n\n# Your first installed live update\n\n## Goal\n\nREPLACE_ME\n\n## Prerequisites\n\nREPLACE_ME\n\n## Steps\n\nREPLACE_ME\n\n## Next steps\n\nREPLACE_ME\n\nCompiled frontmatter:\nid: docs.tutorial.first-live-update\ntype: tutorial\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: Install the qualified private artifact, run the maintained first live-update consumer, qualify Host ports and identify the applicable owner recipes.\nCompiled metadata: {\"id\":\"docs.tutorial.first-live-update\",\"type\":\"tutorial\",\"status\":\"proposed\",\"owner\":\"live-module-updates/maintainers\",\"summary\":\"Install the qualified private artifact, run the maintained first live-update consumer, qualify Host ports and identify the applicable owner recipes.\"}\nCompiled relations: {\"blockedBy\":[],\"related\":[]}\nCompiled anchors: []\nERROR document.transaction.authority-stale: Current consumer authority no longer admits the supplied Document Plan: Document catalog changed while the Plan was compiled.\n",
+      "interpretation": "Authority stale; re-previewed after concurrent documentation edits ceased."
+    }
+  ]
+}

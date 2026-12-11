@@ -1,0 +1,371 @@
+158-candidate code between those steps. `publish` must mutate this same canonical
+159-head; a second local active-generation pointer is not the authority.
+160-
+161-Each publication request binds the domain, attempt, full candidate description,
+162-expected head and opaque owner-issued `basis`. The authority checks head and
+163-every relevant basis condition at its actual conditional mutation, stores the
+164-original result and returns it. No candidate callback runs inside that section.
+165-A local mutex does not extend this guarantee to other processes or browser tabs.
+166-
+167-`lookup` asks about the exact original request. An absent receipt returns
+168:`unknown` while the original request can still commit. It cannot be translated
+169-into a rejection merely because the current head differs. Once a terminal result
+170-exists it is immutable and bound to the original payload. A repeated attempt ID
+171-with changed candidate, contract, revision or basis must refuse.
+172-
+173-A publication `refused` result is a definite refusal of that exact request: it
+174-cannot later commit. LMU may retire the candidate on that evidence. A queue
+175-timeout, missing receipt or original request still capable of committing must
+176:remain `unknown`; an adapter cannot use a refusal to terminate an inconvenient
+177-wait. A rejected immutable receipt likewise establishes a terminal original
+178-outcome rather than merely reporting that the current head differs.
+179-
+180-The candidate is registered before publication. Therefore, if publication
+181-commits but its reply is lost, new calls can already use B. LMU retains B and
+182:the predecessor obligation while the update result remains unknown. A later
+183-B → C does not release B until B's own original publication is resolved.
+184-
+185-## Calling, updating and observing results
+186-
+187-`invoke` returns a tagged `returned`, `failed` or `refused` outcome. Capability
+188-results remain the capability owner's type; invocation admission errors do not
+189-become business-domain results. A failed authority read is distinguishable from
+190-a failed provider call.
+191-Returned and failed provider outcomes include their actual generation ID;
+192-pre-admission refusals do not invent one.
+193-
+194-Returned values follow the capability's own data-ownership contract. They may be
+195-ordinary owned data or borrowed data with a separate valid owner. The generic
+196-`Result` type does not inspect or sanitize that object graph. Returning a raw
+197-provider, resource or callback does not create a lease or extend generation
+198-custody beyond invocation completion; a longer-lived handle needs an explicit
+199-qualified ownership contract.
+200-
+201-`startUpdate` validates and reserves an attempt before candidate effects. A
+202-matching replay returns the same handle. A changed payload, exhausted limit,
+203-reused generation identity or closed runtime refuses before new acquisition.
+204-An accepted attempt may subsequently report a planning or preparation failure;
+205-it retains its original history slot and any actual custody it acquired.
+206-
+207-Use a handle's `inspect()` for current facts and `completion` for the original
+208-terminal observation. `reconcile()` consults the authority for that same request;
+209-it does not create a new attempt or repeat a protected effect. The completion
+210:Promise can remain pending while publication is unknown or original work and
+211-cleanup are pending. Caller-side `Promise.race` may abandon that caller's wait;
+212-it does not release the operation or prove physical stop.
+213-
+214-An already admitted invocation may request a compatible replacement through its
+215-actual authorized Host owner. Return its original attempt handle or bounded
+216-pending acknowledgement without awaiting its own retirement: `completion` can
+217-require that initiating invocation and its descendants to settle. Waiting for
+218-that completion from inside the retained invocation creates a circular wait.
+219-A product agent's terminal handoff and provider continuation are distinct
+220-contracts; see the [H1/H2 qualification plan](../plans/agent-handoff-qualification-plan.md).
+221-
+222-The optional adoption probe supplies explicit call arguments and an
+223-application-owned useful-result predicate. It invokes the expected generation
+224-after committed publication. A later C cannot accidentally satisfy a probe for
+225-B. An already superseded generation reports `superseded`, and a failed useful
+226-probe does not silently roll back an authoritative transition.
+227-
+228-Read the independent facts rather than one success flag:
+229-
+230-| Observation | Meaning |
+231-| --- | --- |
+232-| `planning` / `preparation` | Whether candidate work was accepted and actually made ready |
+233-| `publication` | Original authority result, including unresolved outcome |
+234-| `adoption` | Actual useful observation, failed probe, supersession or no requested probe |
+235-| Candidate/predecessor lifetime | Actual admission, work, original cleanup, latest cleanup and retained custody |
+236-| `holds` | Remaining preparation, publication uncertainty, actual authority calls, work, cleanup or reservation obligations |
+237-| `settled` | The original logical operation observation is terminal; authority calls or cleanup debt may still remain |
+238-| `RuntimeSnapshot.ownershipReleased` | Current closed-runtime ownership is discharged according to captured native reports, including actual authority calls and unregistered custody |
+239-
+240-## Retirement, retries and shutdown
+241-
+242-Closing new admission and draining existing work are separate. A retained
+243-operation may continue through its own context after new admission closes. Old
+244-work still uses current receiver checks before a protected write; stale or
+245-revoked work must receive the receiver's explicit refusal.
+246-
+247-Disposal targets the exact registration/resource instance. If B replaces a
+248-registration, A's later disposer must preserve B and unrelated resources.
+249-Retirement forgets callable and release references only when preparation and
+250-publication obligations are discharged, actual work has ended and native cleanup
+251-is complete. A cleanup debt consumes retention capacity and remains observable.
+252-
+253:`UpdateHandle.retryCleanup()` retries eligible settled cleanup for its relevant
+254:candidate or predecessor. `UpdateRuntime.retryCleanup()` also covers shutdown
+255-debt on the initial generation when there was no update handle. Both are explicit
+256-actions over the same actual owner; a pending or uncertain original native
+257-cleanup cannot be replaced by a concurrent retry. Later success does not rewrite
+258-the original update completion or original close result.
+259-
+260-`close()` closes new runtime admission and returns the same original close
+261-Promise on repeated calls. It retains in-flight preparation, unresolved
+262-publication, actual authority response/lookup calls and actual work. Its `complete` result requires all tracked native
+263-owners to report complete cleanup and release their custody. Physical correctness
+264-belongs to each qualified native owner and its external witness. A terminal
+265:incomplete result records cleanup debt or invalid owner evidence; it does not
+266-permit discarding custody. Inspect the latest state and use the explicit
+267-retry action where the native contract permits it.
+268-
+269-`inspect().ownershipReleased` reports current ownership separately from that
+270-immutable original close result. It remains false for held authority calls even
+271-if their outcome is already known, and for unregistered or unproven native
+272-custody even if the registered generation list is empty. Successful explicit
+273-cleanup recovery can make it true without changing the first report. An
+274-`authority` hold describes a publish response or lookup still in flight;
+275:`publication` describes an unknown outcome. A logically completed update can
+276-therefore retain an authority hold until its original transport finishes.
+277-
+278-A concrete GM Host owns one runtime and exposes only its application invocation
+279-capability. At the beginning of Host shutdown, seal LMU before closing the
+280-Resources parent: parent abort listeners can otherwise reenter a fresh facade
+281-before cleanup callbacks run. Already-admitted bound work remains valid. Keep
+282-generation scopes and still-borrowed infrastructure outside an ancestor whose
+283-abort would invalidate them. The owner's cleanup callback uses the actual fact:
+284-
+285-```ts
+286-const original = await runtime.close();
+287-if (!runtime.inspect().ownershipReleased) {
+288-  throw new Error("LMU still retains native ownership", { cause: original });
+289-}
+290-```
+291-
+292-The existing Resources mechanism records that failed cleanup and performs an
+293:explicit eligible retry later. Returning an incomplete close report from the
+294-callback would falsely tell Resources that cleanup succeeded. This small glue
+295-belongs to the concrete owner; LMU adds no second resource manager. Initial
+296-preparation must already be owned before construction and transfer only on
+297-successful runtime creation. See [ADR-0003](../decisions/0003-composed-runtime-ownership.md)
+298-for the full failure and late-completion obligations.
+299-
+300-Returning to old code is a new generation and new authorized transition against
+301-current state and grants. It does not reuse an old generation ID, erase an
+302-attempt, reverse already accepted effects or imply a data migration policy.
+303-
+304-## Composing a complete replaceable capability with GM
+305-
+306-The [composed reference](../../tests/qualification/composed-document/README.md)
+307-shows the concrete ownership boundary. A real GM module owns one LMU runtime;
+308-the provided `DocumentInvocation` fixes the complete application's command and
+309-result union. Downstream modules receive that capability. The Host retains the
+310-update and recovery controls. A generic descriptor cannot supply the missing
+311-semantic identity of every possible application's operation.
+312-
+313-GM constructs Document, the selected Format provider, Export and the independent
+314-Summary feature as one closure. The entry captures that closure once for the
+315-generation. A bound nested call uses its original generation; a later facade
+316-call starts fresh admission. The already admitted operation may see changed
+317-business data through its borrowed state port: provider coherence does not
+318-establish a transaction or freeze state, grants or schema.
+319-
+320-The reference selects a different actual factory set even when its GM plan
+321-digest is unchanged. A composition digest identifies the plan, not executable
+322-code. Its candidate catalog binds original imported factories to the measured
+323-installed TEST artifacts. This is not signature verification or package
+324-admission; the separate signed EF path owns those checked artifact facts.
+325-
+326-The outer Host exists before acquisition and retains a cleanup/recovery handle
+327-even if a dependent GM module refuses or construction never publishes its roots.
+328-Initial compatibility is checked before preparation and again after asynchronous
+329-preparation against current Host facts. Initial custody transfers only after
+330-LMU construction succeeds. A failed or cancelled construction cannot leave its
+331-native owner reachable only through the root that failed to publish.
+332-
+333-The runtime owner itself is stable for the activation session. Replacing its
+334-selected capability closure does not replace the coordinator. Finite attempt
+335-history is retained to its explicit limit; exhausting it refuses a new update.
+336-Creating another session or designing durable recovery remains the outer
+337-owner's separate policy, with no implicit receipt eviction or renewal.
+338-
+339-## Qualifying an actual authority integration
+340-
+341-The optional `live-module-updates/testing` entry exports
+342-`authorityContractCases(createFixture)`. Each named case returns an async `run`
+343-function for the consumer's existing test runner. No runner, GM, Node or DOM
+344-dependency enters this portable test surface; an isolated ES-only consumer can
+345-import it without the optional Resources peer.
+346-
+347-The factory supplies a fresh disposable integration of the actual authority,
+348-two valid candidate descriptions, an independent read of the native routing
+349-head, and controls for pending publication, lost acknowledgement and a changed
+350-basis. The cases cover detached reads, canonical publication and replay,
+351-full original-payload binding, stale head, stale basis, pending original
+352-requests, recovery of a lost acknowledgement and immutable historical receipts.
+353-They execute public port behavior rather than the coordinator's private oracle.
+354-
+355-The basis control changes an actual owner condition while leaving the head and
+356-fresh-candidate admissibility intact. For example, perform an authorized state
+357-revision change while grants remain valid. Revoking permission would let an
+358-unrelated refusal hide a missing basis check; the law therefore also requires
+359-publication with the fresh basis to succeed. The native head observer must read
+360-the real routing/effect owner, not return the expected candidate or call the
+361-same authority reader under test.
+362-
+363:A held publication returns unknown until its original operation can be settled;
+364-a lost acknowledgement conceals only the response, not a fabricated commit.
+365-`releasePublication` safely settles held originals even after an assertion fails
+366-and is harmless when called again. `dispose` retains responsibility for real
+367-native owners even if release failed. After a complete fixture is returned, the
+368-suite always attempts both teardown steps and preserves original and cleanup
+369-errors together when necessary. The factory owns setup until that return: if it
+370-throws or rejects, it must release or retain recovery for every partially
+371-acquired native owner. The suite cannot tear down a fixture it never received.
+372-A named `AuthorityContractViolation` identifies a failed law; native setup and
+373-teardown errors retain their original causes.
+374-
+375-Run the cases against each independently wired actual Host. This suite does not
+376-prove physical cleanup, effect policy, isolation, persistence, arbitrary
+377-concurrency or product admission. Those remain native/application scenarios;
+378-passing a simulated fixture is not qualification of its proposed real adapter.
+379-
+380:## Diagnosing and recovering an operation
+381-
+382-Keep the original `UpdateHandle`, its request and `completion` alongside current
+383-`handle.inspect()` and `runtime.inspect()` observations. Use the actual
+384-[update discriminants](../../src/features/update-operation/application/models.ts)
+385-and [generation cleanup fields](../../src/features/update-operation/application/ports/lifetime.ts)
+386-in the application's existing diagnostics. A displayed current head, an installed
+387-package and a successful useful call answer different questions from the original
+388-publication receipt. An observation does not authorize an effect or recovery action.
+389-
+390-In the table, `u` means `handle.inspect()`, `r` means `runtime.inspect()`, and `g`
+391-means the affected `candidateLifetime`, `predecessorLifetime` or entry in
+392-`r.generations`. Also inspect `u.unregisteredCleanup` when preparation acquired
+393-custody that could not be registered. Its absence does not fabricate a successful
+394-cleanup report.
+395-
+396-| Observed public facts | Action and completion evidence |
+397-| --- | --- |
+398:| `u.publication.status === "unknown"`; `u.holds` includes `publication` or `authority` | Retain the same handle/request. When the authority can answer, call `await handle.reconcile()` for that original attempt. Keep candidate and predecessor custody until the original outcome and actual authority calls settle. A different current head or timeout does not prove that the original request cannot commit. |
+399-| `u.publication.status === "rejected"` | Preserve `u.publication.receipt`, including its `request`, `previousHead` and `reason`. Let the losing candidate's owner finish cleanup. If an update is still wanted, read current owner conditions and prepare a new authorized attempt and generation; never edit the rejected request or replay its ID with a changed payload. |
+400:| `u.publication.status === "refused"` | Preserve the original request and `u.publication.reason`; this state has no receipt field. A conforming authority has definitely refused that request. Complete its candidate cleanup before relying on released capacity. A later update needs its own authorized transition. Missing receipts and pending requests belong to `unknown`. |
+401-| `u.publication.status === "committed"`, but `u.adoption.status` is `failed` or `superseded` | Keep publication and adoption as separate facts. Inspect `adoption.cause` for `failed`, or the actual later head for `superseded`; demonstrate useful behavior of the currently allowed generation. A later successful call does not rewrite the original probe. Returning to earlier application code is a new transition against current state and grants. |
+402-| `g.pendingWork > 0` or `u.holds` includes `work` | Await the original accepted calls and registered descendants. Keep new B admission separate from A's settlement. Cancellation or an abandoned observer does not prove that A stopped; the execution owner handles noncooperative work within its selected profile. |
+403-| `g.cleanup.latest.status === "pending"`, or `failed` with `retryable === false` | Observe the original native flight. Preserve malformed/abandoned-report evidence and its real owner; do not start a second cleanup or forget custody. Repairing an adapter or observing external release is not permission to rewrite its original report. |
+404:| `g.cleanup.latest.status === "settled"` with an incomplete `report`, or `failed` with `retryable === true` | After actual settlement, use `await handle.retryCleanup()` for its candidate/predecessor, or `await runtime.retryCleanup()` for runtime-owned debt, including the initial generation. Check `cleanup.latest`, `retryCount` and the native witness. Keep `cleanup.original` and the first completion unchanged. |
+405-| `close()` is pending, or its original result has `complete === false` | Keep the runtime owner reachable; inspect `r.attempts`, their `holds`, registered generations and unregistered cleanup. Wait for actual work/authority settlement and retry only eligible cleanup. After recovery, `runtime.inspect().ownershipReleased` must be true before the parent reports successful cleanup; repeated `close()` still returns the original Promise/result. |
+406-| Construction throws, or `u.preparation.status === "failed"` | Before successful construction, the caller still owns the initial lifetime. After preparation begins, inspect `preparation.cause`, the captured candidate owner and any `unregisteredCleanup`; close/recover that original owner, including late acquisitions. Keep the recovery handle outside any graph root whose construction may fail. |
+407-
+408-Admission limits identify which obligation to examine; they are not instructions
+409-to delete retained records:
+410-
+411-| Refusal and configured limit | Inspect and resolve |
+412-| --- | --- |
+413-| `startUpdate`: `attempt-capacity`; `maxAttempts` | Original history in `r.attempts`, including failed attempts. Existing matching replays remain available. History has no eviction/reset action; a later session needs the outer owner's completed shutdown/recovery policy. |
+414:| `startUpdate`: `candidate-capacity`; `maxCandidates` | `r.candidates`, pending preparation, unknown publication and failed-candidate cleanup. Finish the actual obligations or perform an eligible cleanup retry. |
+415-| `startUpdate`: `retention-capacity`; `maxRetainedPredecessors` | `r.retainedPredecessors`, `r.reservedPredecessors`, predecessor work and cleanup debt. A reservation and a physically retained generation are distinct facts. |
+416-| `invoke`: `work-capacity`; `maxActiveWork` | `pendingWork` across all generations, including registered descendants. Capacity returns after actual work settlement. |
+417-
+418-The authority may also have its own receipt capacity and reason string. That
+419-policy is separate from LMU's `StartRefusal` union; the native reference uses
+420-`receipt-capacity` and preserves pending requests and historical receipts. Raising
+421-limits requires consumer workload evidence. Starting another runtime over the
+422-same live authority does not free obligations or create a valid renewed session.
+423-
+424-### Executable runbook checks
+425-
+426-Use these existing scenarios to qualify the relevant action; they observe
+427-behavior rather than checking whether documentation contains a keyword:
+428-
+429-- [Complete operation cases](../../tests/features/update-operation/operation.test.ts)
+430-  cover lost acknowledgement, a pending original request, changed owner basis,
+431-  B superseded by C and immutable original cleanup debt after retry.
+432-- [Native Node/Chromium Host cases](../../tests/module/host-cases.ts), executed by
+433-  [the packed campaign](../../tests/module/operation-e2e.test.ts), cover
+434-  `lost-publication`, `late-publication`, `racing-updates`, `cleanup-debt`,
+435-  `receipt-capacity`, `pending-receipt-capacity` and `attempt-capacity` with real
+436-  routing/resource owners. The receipt-capacity cases directly exercise the
+437-  authority's definite refusal and preservation of original history.
+438-- [Budget cases](../../tests/features/update-operation/budget.test.ts) cover all
+439-  four LMU limits. `sixteen held operations saturate the domain across a live
+440-  generation change` demonstrates committed B with failed adoption, followed by
+441-  useful B when work capacity becomes available; the failure is not rollback.
+442-- [Invocation cleanup cases](../../tests/features/update-operation/invocation.test.ts)
+443-  distinguish an abandon-only native observation from an actually rejected
+444-  cleanup flight. Only the latter authorizes a separate retry.
+445-- [Ownership cases](../../tests/features/update-operation/ownership.test.ts) and
+446-  [initial recovery cases](../../tests/features/update-operation/recovery.test.ts)
+447:  preserve incomplete original close results while current ownership becomes
+448-  released, including unregistered native listener custody and caller-owned
+449-  initial construction failure.
+450-- [Actual authority-flight overlap](../../tests/module/owned-runtime-authority-discriminator.test.ts)
+451-  keeps a borrowed native FD while a publish reply or lookup remains active,
+452-  even after the original terminal receipt is known.
+453-
+454-For crash/restart or Desktop incidents, use the selected
+455-[PostgreSQL/process profile](../decisions/0005-postgresql-authority-reference.md)
+456-and [native document management reference](../../tests/qualification/desktop-document/README.md).
+457-The ordinary in-process tutorial does not add durable recovery. Capture the
+458-exact installed artifact/lock, runtime/profile, domain and attempt IDs, original
+459-request/result, current snapshot, owner and attempted action in the consumer's
+460-existing support record. Redact opaque basis, capability inputs and user data
+461-according to their owner's policy; diagnostics are not a second authority store.
+462-
+463-## Support and independent consumer upgrades
+464-
+465-The supported unit is an exact artifact with its accepted contracts, optional
+466-peers and executed Host/runtime profile. Use the
+467-[retained archive and original receipts](../../tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/README.md)
+468-for immutable install inputs and the [qualification matrix](../research/foundation-qualification-matrix.md)
+469-for source-bound behavior. The package version alone does not identify its
+470-bytes. The current accepted Node inputs are exactly **24.22.3** and **26.12.1**
+471-under [ADR-0007](../decisions/0007-dual-node-private-qualification.md); Electron
+472-keeps its own embedded runtime. A wider engine range or newer toolchain alone
+473-does not qualify another profile.
+474-
+475-| Consumer surface | Maintenance boundary |
+476-| --- | --- |
+477-| `live-module-updates` | Portable runtime contracts. Keep ordinary installed consumers independent of GM/EF and organization tooling in their runtime closure. |
+478-| `live-module-updates/resources` | Optional adapter to the selected public Resources peer. Qualify its actual version and native ownership; changing this peer must preserve ordinary root use without it. |
+479-| `live-module-updates/testing` | Development-time authority laws for each real adapter. Passing them does not add persistence, effect authorization or physical-cleanup guarantees. |
+480-
+481-Use a consumer-owned dependency PR to upgrade LMU itself:
+482-
+483-1. Record the old immutable archive URL/path, integrity, lock and accepted
+484-   profile. Select the new immutable input and read its actual contract changes.
+485-2. Install in that consumer without producer source aliases. Compile its public
+486-   entries and run its authority laws, useful replacement and applicable native
+487-   recovery/cleanup cases against the installed bytes.
+488-3. Preserve original failures and both pins in the PR evidence. Verify the
+489-   reviewed commit and resulting consumer main through its normal delivery gates.
+490-4. Replace the stable coordinator through that application's existing outer
+491-   handoff or controlled restart. Application generation A → B within a running
+492-   coordinator is a different operation. Do not transfer live handles or
+493-   unresolved custody to a newly constructed runtime by inference.
+494-5. Leave other consumers' locks, state, authority and lifecycle unchanged. Each
+495-   owner accepts its own upgrade; there is no fleet transaction or synchronized
+496-   release requirement. Dependency rollback also follows that consumer's outer
+497-   lifecycle and data-compatibility policy.
+498-
+499-An implementation fix preserves the accepted public contract and adds a
+500-meaningful reproducer plus affected regression checks. A contract change,
+501-optional-peer change or new runtime guarantee must state the changed boundary
+502-and required consumer qualification before adoption. Do not treat a private
+503-`0.1.0` package as a promise of stable public SPI or invent an LTS period.
+504-
+505-LMU maintainers own the operation and its shipped optional adapter. Consumers
+506-own their authority, state/effects, limits, loader and deployment. GM, EF,
+507-Resources and artifact producers retain their own mechanisms. Report a defect
+508-with the smallest useful reproduction, actual source/archive/lock/runtime,
+509-expected and observed public facts, original failure and remaining native owner;
+510-route it to the responsible component without cloning its implementation.
+511-
+512-Retained archives, provenance and historical reports stay immutable. A corrected
+513-delivery gets a new artifact identity and its own evidence. Any future support
+514-withdrawal names the affected input/profile, replacement or migration path,
+515-known limitations and responsible owner in the existing release/consumer record
+516-before adopters change their pins. Keep historical bytes and evidence available;
+517-retention establishes reproducibility, not an indefinite maintenance promise.
+518-
+519-## Further adoption work
+520-
+521-Use the [phase plan](../plans/first-operation-implementation-plan.md) for the
+522-remaining artifact/profile gates and the [source ownership guide](source-ownership.md)
+523-before extending the implementation. The EF join adapts verified artifact facts
+524-to these existing ports; it must not introduce another update coordinator.
+525-Managed Docs, registration, remote enforcement and public publication retain
+526-their separate [bootstrap status](../../BOOTSTRAP.md). Real product adoption
+527-selects its actual state authority, loader, workload and limits and runs the
+528-corresponding qualification before claiming a stronger profile.

@@ -1,0 +1,11 @@
+{
+  "value": 42,
+  "next": 63,
+  "retained": 42,
+  "nestedGeneration": "A",
+  "incompatibleBeforeEvaluation": true,
+  "refusedAfterClose": true,
+  "releases": 2,
+  "initialFailureReleases": 1,
+  "publicationRefusalRecovered": true
+}

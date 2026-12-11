@@ -1,0 +1,17 @@
+{
+  "sequence": 1,
+  "kind": "tutorial_shell_block",
+  "label": "create-consumer",
+  "guide_shell_block_index": 0,
+  "command": "mkdir lmu-first-update\ncd lmu-first-update\nnode --version\nnpm --version",
+  "shell": "bash -c",
+  "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/consumer",
+  "started_at": "2026-12-11T19:29:07.959947+00:00",
+  "finished_at": "2026-12-11T19:29:08.108271+00:00",
+  "elapsed_seconds": 0.14833118900060072,
+  "exit_code": 0,
+  "stdout": "v26.12.1\n11.21.3\n",
+  "stderr": "",
+  "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/001-create-consumer.stdout",
+  "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/001-create-consumer.stderr"
+}

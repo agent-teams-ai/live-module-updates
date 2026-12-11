@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "runtime": "26.12.1",
+  "typescript": "7.0.2",
+  "pnpm": "11.28.10",
+  "checks": [
+    {
+      "command": "tsc -p tsconfig.tests.json --pretty false",
+      "outcome": "passed",
+      "log": "local-checks/review-fixes-types.stdout",
+      "scope": "After the two owner-binding/finalization fixes; one later nested-child assertion generalized A/2 to its captured generation/multiplier."
+    },
+    {
+      "command": "node --test tests/module/adoption-workload.test.ts tests/module/packed-consumer.test.ts",
+      "outcome": "passed",
+      "tests": 2,
+      "skipped": 0,
+      "log": "local-checks/review-fixes-installed.stdout",
+      "scope": "Current and retained isolated installations with corrected A-B-C expected output; same earlier assertion note."
+    },
+    {
+      "command": "native TypeScript runOrdinaryConsumer after generalized assertion",
+      "outcome": "passed",
+      "output": {
+        "value": 42,
+        "next": 63,
+        "retained": 42,
+        "nestedGeneration": "A",
+        "successor": 84,
+        "exactOwnerBinding": true,
+        "incompatibleBeforeEvaluation": true,
+        "refusedAfterClose": true,
+        "releases": 3,
+        "initialFailureReleases": 1,
+        "publicationRefusalRecovered": true
+      }
+    },
+    {
+      "command": "pnpm check",
+      "outcome": "failed",
+      "log": "local-checks/pnpm-check-a83a787.log",
+      "cause": "Local worktree node_modules symlink resolved the installed lint configuration outside the consumer root; quality.source-coverage correctly refused it. No gate disabled."
+    },
+    {
+      "command": "pnpm docs:protocol:check",
+      "outcome": "passed",
+      "sourceCommit": "a83a7877b63efe7acaca9a68f5cdd407484b1f1d",
+      "log": "local-checks/inside-root-docs-fast.log",
+      "environmentCorrection": "Copied the same installed dependency graph inside this consumer root; original graph preserved."
+    },
+    {
+      "command": "pnpm quality:typed",
+      "outcome": "passed",
+      "sourceCommit": "a83a7877b63efe7acaca9a68f5cdd407484b1f1d",
+      "log": "local-checks/inside-root-typed.log"
+    }
+  ],
+  "limits": [
+    "Full pnpm check is not claimed locally; its complete native/environment qualification is owned by final GitHub CI.",
+    "Local workload JSON retained source local-unpublished and was not retagged as a committed CI result.",
+    "The initial packed attempt before normal build reported missing dist; later built runs passed."
+  ]
+}

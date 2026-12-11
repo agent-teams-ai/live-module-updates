@@ -9,6 +9,27 @@ uncertainty, manages supported continuity and reports remaining cleanup.
 Applications supply narrow authorization and state primitives. Existing loaders,
 composition systems, resource scopes and executors retain their responsibilities.
 
+## Start with one useful update
+
+Use [Your first installed live update](docs/tutorials/first-live-update.md) to
+install the exact private archive in an empty directory, keep an A call alive,
+publish B, serve a new call through B and finish the original call through A.
+The maintained example also qualifies initial-owner cleanup and a definite
+publication refusal. No product repository is needed for this path.
+
+| What you own | Next route |
+| --- | --- |
+| An ordinary cooperative application | [Installed tutorial](docs/tutorials/first-live-update.md), then [three Host ports and authority laws](docs/architecture/cooperative-operation-usage.md) |
+| A GM-composed feature graph | [Composed Document reference](tests/qualification/composed-document/README.md); GM retains composition and runtime ownership |
+| Signed extension delivery | [Signed EF qualification](docs/research/foundation-qualification-matrix.md#3d-signed-ef-artifact-through-the-complete-operation); EF retains verification and artifact preparation |
+| Durable or native resources | [Owner/profile map](docs/architecture/agent-module-reference.md); choose the PostgreSQL/process or Electron/Linux evidence explicitly |
+| An update that refused, remains unknown or has cleanup debt | [Public-fact runbooks](docs/architecture/cooperative-operation-usage.md#diagnosing-and-recovering-an-operation) |
+
+Package/runtime support and independent upgrades are defined in the
+[maintenance policy](docs/architecture/cooperative-operation-usage.md#support-and-independent-consumer-upgrades).
+The [adoption programme](docs/reference/lmu-adoption-programme.md) records the
+implementation and its acceptance evidence in one place.
+
 ## Current status
 
 The active assignment is **LMU only**, under the existing cooperative and

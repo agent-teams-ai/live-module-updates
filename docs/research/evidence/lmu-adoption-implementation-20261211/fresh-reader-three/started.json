@@ -1,0 +1,13 @@
+{
+  "started_at": "2026-12-11T19:28:57.603042+00:00",
+  "guide_url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/a83a7877b63efe7acaca9a68f5cdd407484b1f1d/docs/tutorials/first-live-update.md",
+  "supplied_node": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin/node",
+  "prior_exposure": "None before task; only guide URL, task requirements, and operator-supplied runtime path were supplied. No existing local LMU checkouts or other agents files read.",
+  "trial_type": "Fresh-reader agent trial with operator-supplied Node executable; not human or unprepared-machine evidence.",
+  "initial_web_open": {
+    "outcome": "Internal Error; URL not accessible via web tool",
+    "ref": "turn354553850view0"
+  },
+  "empty_consumer": true,
+  "empty_dedicated_npm_cache": true
+}

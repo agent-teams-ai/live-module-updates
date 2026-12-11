@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "trial": "fresh-reader-one-repeat-after-material-fix",
+  "status": "PASS",
+  "guide": {
+    "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/a83a7877b63efe7acaca9a68f5cdd407484b1f1d/docs/tutorials/first-live-update.md",
+    "commit": "a83a7877b63efe7acaca9a68f5cdd407484b1f1d",
+    "local_path": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/guide.md",
+    "sha256": "6ec68c458199f6e6e65a9e5bad9281432ec3063b6f63487728e14ac277c769d9"
+  },
+  "prior_exposure": {
+    "context": "Repeat by the same agent after completing the earlier guide at 38de8c3cac890b898c7cdbdfb63084cf02125f11. This is not a new fresh-context trial and not another human trial. The operator supplied the new guide URL after a reported material fix; no implementation hints or local checkout supplied.",
+    "trial_classification": "Same-agent repeat after material fix; not a fresh-context run and not a human trial.",
+    "previous_guide_commit": "38de8c3cac890b898c7cdbdfb63084cf02125f11",
+    "previous_example_source_commit": "08b547241cbdd67082a2714214b1b0e068f79645",
+    "implementation_hints_received_for_repeat": false,
+    "local_lmu_checkout_inspected": false,
+    "other_agent_evidence_inspected": false,
+    "downloaded_source_read": "The new consumer-contract.ts was read after its successful useful replacement command, as the guide instructed.",
+    "operator_assistance": [
+      "New public guide URL and repeat/evidence instructions.",
+      "Previously supplied Node executable and PATH instruction."
+    ]
+  },
+  "original_evidence_preservation": {
+    "original_evidence_path": "/workspace/scratch/34de708cc2a3/fresh-reader-one/evidence.json",
+    "original_logs_directory": "/workspace/scratch/34de708cc2a3/fresh-reader-one/logs",
+    "hash_record_before": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/original-evidence-hashes-before.json",
+    "all_recorded_original_files_unchanged": true,
+    "changed_paths": []
+  },
+  "setup": {
+    "base_directory": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat",
+    "initial_empty_working_directory": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/consumer",
+    "tutorial_consumer_directory": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/consumer/lmu-first-update",
+    "consumer_initially_empty": true,
+    "npm_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/npm-cache",
+    "npm_cache_initially_empty": true,
+    "npm_cache_env_variable": "NPM_CONFIG_CACHE",
+    "environment_adjustment": "Prepended the supplied Node bin directory to PATH; set NPM_CONFIG_CACHE to the new empty repeat directory.",
+    "repeat_count_for_material_fix": 1
+  },
+  "environment": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "uname": [
+      "Linux",
+      "89695e5bcd5d",
+      "6.18.64",
+      "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+      "x86_64",
+      ""
+    ],
+    "node_on_path": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin/node",
+    "npm_on_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/npm",
+    "PATH": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+    "npm_cache": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/npm-cache",
+    "cache_initially_empty_before_runtime_check": true,
+    "consumer_initially_empty_before_tutorial": true,
+    "node_executable_realpath": "/workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin/node",
+    "npm_executable_realpath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/lib/node_modules/npm/bin/npm-cli.js",
+    "node_version": "v26.12.1",
+    "npm_version": "11.21.3",
+    "npm_origin_note": "npm 11.21.3 was already installed in the shared environment, separately from the supplied Node executable. Its debug output confirms use of Node v26.12.1. The revised guide explicitly asks to record the actual npm instead of assuming bundling.",
+    "npm_execution_evidence": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/npm-cache/_logs/2026-12-11T19_29_13_651Z-debug-0.log:1:0 verbose cli /workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin/node /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/npm\n/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/npm-cache/_logs/2026-12-11T19_29_13_651Z-debug-0.log:2:1 info using npm@11.21.3\n/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/npm-cache/_logs/2026-12-11T19_29_13_651Z-debug-0.log:3:2 info using node@v26.12.1\n/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/npm-cache/_logs/2026-12-11T19_29_13_651Z-debug-0.log:12:11 warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/npm-cache/_logs/2026-12-11T19_29_13_651Z-debug-0.log:25:24 verbose exit 0\n/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/npm-cache/_logs/2026-12-11T19_29_13_651Z-debug-0.log:26:25 info ok\n",
+    "npm_execution_evidence_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/inspection-npm-runtime.stdout"
+  },
+  "artifact": {
+    "package_name": "live-module-updates",
+    "package_version": "0.1.0",
+    "retention_commit": "e525b13352b2f17c3e04750797ec4fe899eacd5b",
+    "archive_source_commit_from_retained_path": "31e19fb825d8652bd709a30ec292fe281bf1edb9",
+    "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/e525b13352b2f17c3e04750797ec4fe899eacd5b/tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/live-module-updates-0.1.0.tgz",
+    "local_path": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/consumer/lmu-first-update/vendor/live-module-updates-0.1.0.tgz",
+    "byte_length": 30580,
+    "sha256": "031ce6ed83d25c95807117948642dc38aace357f96faeed42950d4fbcbe1a8c8",
+    "sha512_sri": "sha512-c9q17K3gO4DZH3hbX1qDUXMcBEoXe5izhnhe/qNLHYOb/EHK/yGRye7gK+4URBfVmbJolq1IjqQYszXMbIhGng==",
+    "matches_inputs_sha256": true,
+    "matches_inputs_integrity": true,
+    "delivery": "Downloaded anew by the revised guide setup.mjs from its published HTTPS URL; no original-trial or local-checkout archive was substituted."
+  },
+  "example_sources": {
+    "commit": "400d4d75731ce8df0e367167d328c4a4b2d4919b",
+    "sources": [
+      {
+        "name": "consumer-contract.ts",
+        "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/400d4d75731ce8df0e367167d328c4a4b2d4919b/tests/module/consumer-contract.ts",
+        "local_path": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/consumer/lmu-first-update/consumer-contract.ts",
+        "local_post_relink_sha256": "e497223b222a65a823f55ef9b1bc553b894f794f1163a544c9a9af01b33018fc"
+      },
+      {
+        "name": "consumer-authority.ts",
+        "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/400d4d75731ce8df0e367167d328c4a4b2d4919b/tests/module/consumer-authority.ts",
+        "local_path": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/consumer/lmu-first-update/consumer-authority.ts",
+        "local_post_relink_sha256": "408820b443fdbd9aec5904ad39030543c9cb891e336f0a2e7914331dc17c2629"
+      },
+      {
+        "name": "consumer-testing.ts",
+        "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/400d4d75731ce8df0e367167d328c4a4b2d4919b/tests/module/consumer-testing.ts",
+        "local_path": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/consumer/lmu-first-update/consumer-testing.ts",
+        "local_post_relink_sha256": "ebb56f3dc5d8901ffaa9eefbdfdeb2a4e326802ed344d9c59806145f8c01509b"
+      }
+    ],
+    "transformation": "The guide setup.mjs relinked each source public import to the installed package; no other edits were made."
+  },
+  "lock": {
+    "path": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/consumer/lmu-first-update/package-lock.json",
+    "sha256": "b50fd40c5a76405a18d30e15b5fc38e6ede83d47ae7344a21a14d5903f0718de",
+    "lockfile_version": 3,
+    "package_inventory": [
+      "",
+      "node_modules/live-module-updates"
+    ],
+    "installed_integrity": "sha512-c9q17K3gO4DZH3hbX1qDUXMcBEoXe5izhnhe/qNLHYOb/EHK/yGRye7gK+4URBfVmbJolq1IjqQYszXMbIhGng==",
+    "integrity_matches_inputs": true
+  },
+  "commands": [
+    {
+      "sequence": 0,
+      "kind": "guide_download",
+      "command": [
+        "curl",
+        "-fL",
+        "--show-error",
+        "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/a83a7877b63efe7acaca9a68f5cdd407484b1f1d/docs/tutorials/first-live-update.md",
+        "-o",
+        "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/guide.md"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/consumer",
+      "started_at": "2026-12-11T19:28:51.619405+00:00",
+      "finished_at": "2026-12-11T19:28:56.666256+00:00",
+      "elapsed_seconds": 5.046868737998011,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\n  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\n  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0\n  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0\n  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0\n  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0\n  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0\n100 11917  100 11917    0     0   2375      0  0:00:05  0:00:05 --:--:--  2968\n",
+      "record_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/000-guide-download.json",
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/000-guide-download.stdout",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/000-guide-download.stderr"
+    },
+    {
+      "sequence": 1,
+      "kind": "tutorial_shell_block",
+      "label": "create-consumer",
+      "guide_shell_block_index": 0,
+      "command": "mkdir lmu-first-update\ncd lmu-first-update\nnode --version\nnpm --version",
+      "shell": "bash -c",
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/consumer",
+      "started_at": "2026-12-11T19:29:07.959947+00:00",
+      "finished_at": "2026-12-11T19:29:08.108271+00:00",
+      "elapsed_seconds": 0.14833118900060072,
+      "exit_code": 0,
+      "stdout": "v26.12.1\n11.21.3\n",
+      "stderr": "",
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/001-create-consumer.stdout",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/001-create-consumer.stderr",
+      "record_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/001-create-consumer.json"
+    },
+    {
+      "sequence": 2,
+      "kind": "tutorial_shell_block",
+      "label": "download-and-install",
+      "guide_shell_block_index": 1,
+      "command": "cat > setup.mjs <<'JS'\nimport { createHash } from 'node:crypto';\nimport { mkdir, writeFile } from 'node:fs/promises';\n\nif (!['24.22.3', '26.12.1'].includes(process.versions.node)) {\n  throw new Error('Use qualified Node 24.22.3 or 26.12.1 for this reproduction.');\n}\nconst base = 'https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/';\nconst retention = 'e525b13352b2f17c3e04750797ec4fe899eacd5b';\nconst examples = '400d4d75731ce8df0e367167d328c4a4b2d4919b';\nconst archivePath = 'tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/live-module-updates-0.1.0.tgz';\nconst expectedSha256 = '031ce6ed83d25c95807117948642dc38aace357f96faeed42950d4fbcbe1a8c8';\nconst integrity = 'sha512-c9q17K3gO4DZH3hbX1qDUXMcBEoXe5izhnhe/qNLHYOb/EHK/yGRye7gK+4URBfVmbJolq1IjqQYszXMbIhGng==';\nasync function download(url) {\n  const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });\n  if (!response.ok) throw new Error(`Download failed: ${response.status} ${url}`);\n  return Buffer.from(await response.arrayBuffer());\n}\nconst archive = await download(base + retention + '/' + archivePath);\nconst sha256 = createHash('sha256').update(archive).digest('hex');\nconst sri = 'sha512-' + createHash('sha512').update(archive).digest('base64');\nif (sha256 !== expectedSha256 || sri !== integrity) throw new Error('Archive identity mismatch.');\nawait mkdir('vendor', { recursive: true });\nawait writeFile('vendor/live-module-updates-0.1.0.tgz', archive);\nfor (const [name, oldEntry, entry] of [\n  ['consumer-contract.ts', '../../src/index.ts', 'live-module-updates'],\n  ['consumer-authority.ts', '../../src/index.ts', 'live-module-updates'],\n  ['consumer-testing.ts', '../../src/testing.ts', 'live-module-updates/testing'],\n]) {\n  const source = (await download(base + examples + '/tests/module/' + name)).toString('utf8');\n  if (source.split(oldEntry).length !== 2) throw new Error('Unexpected public entry in ' + name);\n  await writeFile(name, source.replace(oldEntry, entry));\n}\nawait writeFile('package.json', JSON.stringify({\n  name: 'lmu-first-update', private: true, type: 'module',\n  dependencies: { 'live-module-updates': 'file:vendor/live-module-updates-0.1.0.tgz' },\n}, null, 2) + '\\n');\nawait writeFile('inputs.json', JSON.stringify({\n  retention, examples, sha256, integrity, node: process.version,\n}, null, 2) + '\\n');\nconsole.log('Verified retained archive and downloaded three maintained consumer files.');\nJS\nnode setup.mjs\nnpm install --ignore-scripts --no-audit --no-fund",
+      "shell": "bash -c",
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/consumer/lmu-first-update",
+      "started_at": "2026-12-11T19:29:08.232534+00:00",
+      "finished_at": "2026-12-11T19:29:14.136251+00:00",
+      "elapsed_seconds": 5.903729474001011,
+      "exit_code": 0,
+      "stdout": "Verified retained archive and downloaded three maintained consumer files.\n\nadded 1 package in 469ms\n",
+      "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n",
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/002-download-and-install.stdout",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/002-download-and-install.stderr",
+      "record_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/002-download-and-install.json"
+    },
+    {
+      "sequence": 3,
+      "kind": "tutorial_shell_block",
+      "label": "useful-replacement",
+      "guide_shell_block_index": 2,
+      "command": "node --input-type=module <<'JS'\nimport assert from 'node:assert/strict';\nimport { readFile } from 'node:fs/promises';\nimport { runOrdinaryConsumer } from './consumer-contract.ts';\nconst inputs = JSON.parse(await readFile('inputs.json', 'utf8'));\nconst lock = JSON.parse(await readFile('package-lock.json', 'utf8'));\nassert.equal(lock.packages['node_modules/live-module-updates'].integrity, inputs.integrity);\nassert.deepEqual(Object.keys(lock.packages).sort(), ['', 'node_modules/live-module-updates']);\nconsole.log(JSON.stringify(await runOrdinaryConsumer(), null, 2));\nJS",
+      "shell": "bash -c",
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/consumer/lmu-first-update",
+      "started_at": "2026-12-11T19:29:18.751847+00:00",
+      "finished_at": "2026-12-11T19:29:18.927105+00:00",
+      "elapsed_seconds": 0.17526213100063615,
+      "exit_code": 0,
+      "stdout": "{\n  \"value\": 42,\n  \"next\": 63,\n  \"retained\": 42,\n  \"nestedGeneration\": \"A\",\n  \"successor\": 84,\n  \"exactOwnerBinding\": true,\n  \"incompatibleBeforeEvaluation\": true,\n  \"refusedAfterClose\": true,\n  \"releases\": 3,\n  \"initialFailureReleases\": 1,\n  \"publicationRefusalRecovered\": true\n}\n",
+      "stderr": "",
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/003-useful-replacement.stdout",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/003-useful-replacement.stderr",
+      "record_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/003-useful-replacement.json"
+    },
+    {
+      "kind": "tutorial_requested_source_read",
+      "command": [
+        "cat",
+        "consumer-contract.ts"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/consumer/lmu-first-update",
+      "started_at": "2026-12-11T19:29:19.075198+00:00",
+      "finished_at": "2026-12-11T19:29:19.078058+00:00",
+      "elapsed_seconds": 0.0027843069983646274,
+      "exit_code": 0,
+      "stdout": "import { createUpdateRuntime, type CleanupReport, type InvocationOutcome, type ModuleEntry, type UpdateAuthority } from \"live-module-updates\";\nimport { consumerCandidate, createConsumerAuthority } from \"./consumer-authority.ts\";\n\nfunction equal(actual: unknown, expected: unknown, message: string): void {\n  if (actual !== expected) { throw new Error(message); }\n}\nfunction returned(outcome: InvocationOutcome<number>, generation: string, expected: number): number {\n  if (outcome.status !== \"returned\") { throw new Error(\"useful invocation did not return\"); }\n  equal(outcome.generationId, generation, \"invocation used the wrong generation\");\n  equal(outcome.value, expected, \"useful multiplication result differs\");\n  return outcome.value;\n}\nfunction resource() {\n  let alive = true;\n  let releases = 0;\n  let original: Promise<CleanupReport> | undefined;\n  return {\n    alive: () => alive, releases: () => releases,\n    release: () => {\n      original ??= Promise.resolve().then(() => { alive = false; releases += 1; return { complete: true, settled: true, debts: [] }; });\n      return original;\n    },\n  };\n}\n\n/** Construction transfers nothing on failure; the caller still owns its original resource. */\nasync function constructionFailure(): Promise<number> {\n  const native = createConsumerAuthority(\"construction-failure\");\n  const initial = resource();\n  let rejected = false;\n  try {\n    const unexpected = createUpdateRuntime<readonly [number], number>({\n      domainId: \"construction-failure\", authority: native.authority,\n      initial: { candidate: consumerCandidate(\"different-head\"), invoke: (_context, value) => value * 2, release: initial.release },\n      compatibility: { check: () => ({ status: \"compatible\" }) },\n      preparation: { open: () => { throw new Error(\"construction cannot prepare a candidate\"); } },\n      limits: { maxAttempts: 2, maxCandidates: 1, maxRetainedPredecessors: 1, maxActiveWork: 4 },\n    });\n    await unexpected.close();\n  } catch (cause) { if (!(cause instanceof TypeError)) { throw cause; } rejected = true; }\n  finally { native.dispose(); }\n  equal(rejected, true, \"mismatched initial generation was accepted\");\n  equal(initial.alive(), true, \"failed construction transferred or closed initial ownership\");\n  equal(initial.releases(), 0, \"failed construction released the caller's resource\");\n  await initial.release();\n  equal(initial.alive(), false, \"caller could not release its retained initial owner\");\n  return initial.releases();\n}\n\n/** A definite policy refusal retires only that candidate; a distinct request can still succeed. */\nasync function publicationRefusal(): Promise<boolean> {\n  const native = createConsumerAuthority(\"publication-refusal\");\n  const initial = resource();\n  const owners = new Map<string, ReturnType<typeof resource>>();\n  const authority: UpdateAuthority = { ...native.authority, publish: request => request.attemptId === \"policy-refused\"\n    ? { status: \"refused\", request, reason: \"consumer-policy\" } : native.authority.publish(request) };\n  const runtime = createUpdateRuntime<readonly [number], number>({\n    domainId: \"publication-refusal\", authority,\n    initial: { candidate: consumerCandidate(\"A\"), invoke: (_context, value) => value * 2, release: initial.release },\n    compatibility: { check: () => ({ status: \"compatible\" }) },\n    preparation: { open: context => {\n      let acquired: ReturnType<typeof resource> | undefined;\n      return {\n        prepare: () => { acquired = resource(); owners.set(context.request.candidate.generationId, acquired);\n          return { invoke: (_context, value) => value * 3 }; },\n        close: () => acquired?.release() ?? Promise.resolve({ complete: true, settled: true, debts: [] }),\n      };\n    } },\n    limits: { maxAttempts: 3, maxCandidates: 1, maxRetainedPredecessors: 1, maxActiveWork: 4 },\n  });\n  try {\n    const request = { attemptId: \"policy-refused\", candidate: consumerCandidate(\"refused-generation\") };\n    const refusal = runtime.startUpdate(request);\n    if (refusal.status === \"refused\") { throw new Error(\"policy request was not prepared\"); }\n    const original = await refusal.handle.completion;\n    equal(original.preparation.status, \"ready\", \"policy refusal did not exercise prepared custody\");\n    equal(original.publication.status, \"refused\", \"definite refusal was changed into a receipt or unknown\");\n    equal(owners.get(\"refused-generation\")?.alive(), false, \"refused candidate was not retired\");\n    equal(initial.alive(), true, \"refusal disposed the current generation\");\n    returned(await runtime.invoke(21), \"A\", 42);\n    const next = runtime.startUpdate({ attemptId: \"new-authorized-attempt\", candidate: consumerCandidate(\"B\") });\n    if (next.status === \"refused\") { throw new Error(\"distinct authorized attempt was refused\"); }\n    equal((await next.handle.completion).publication.status, \"committed\", \"authorized replacement did not commit\");\n    returned(await runtime.invoke(21), \"B\", 63);\n    const replay = runtime.startUpdate(request);\n    if (replay.status !== \"replayed\") { throw new Error(\"original refusal history was lost\"); }\n    equal(replay.handle, refusal.handle, \"refusal replay returned another operation\");\n    equal(await replay.handle.completion, original, \"later success rewrote the original refusal\");\n    equal(refusal.handle.inspect().publication.status, \"refused\", \"current inspect forgot the definite refusal\");\n    return true;\n  } finally { await runtime.close(); native.dispose(); }\n}\n\n/** This same consumer runs outside the producer using its installed public declarations. */\nexport async function runOrdinaryConsumer() {\n  const native = createConsumerAuthority(\"ordinary-consumer\");\n  const entered = Promise.withResolvers<void>();\n  const resume = Promise.withResolvers<void>();\n  const published = Promise.withResolvers<void>();\n  const initial = resource();\n  const owners = new Map<string, ReturnType<typeof resource>>();\n  let acquisitions = 0;\n  let nestedGeneration = \"\";\n  const entry = (generation: string, owner: ReturnType<typeof resource>, multiplier: number): ModuleEntry<readonly [number, boolean?], number> => async (context, value, hold = false) => {\n    equal(owner.alive(), true, \"provider used its released owner\");\n    if (hold) {\n      entered.resolve(); await resume.promise;\n      const child = await context.invoke(value);\n      if (child.status !== \"returned\") { throw new Error(\"retained nested work did not return\"); }\n      nestedGeneration = child.generationId;\n      return returned(child, generation, value * multiplier);\n    }\n    return value * multiplier;\n  };\n  const authority: UpdateAuthority = { ...native.authority, publish: async request => {\n    const result = await native.authority.publish(request);\n    if (result.status === \"committed\") { published.resolve(); }\n    return result;\n  } };\n  const runtime = createUpdateRuntime<readonly [number, boolean?], number>({\n    domainId: \"ordinary-consumer\", authority,\n    initial: { candidate: consumerCandidate(\"A\"), invoke: entry(\"A\", initial, 2), release: initial.release },\n    compatibility: { check: ({ candidate }) => candidate.contract.id === \"multiply\" && candidate.contract.revision === \"1\"\n      ? { status: \"compatible\" } : { status: \"refused\", reason: \"unsupported-contract\" } },\n    preparation: { open: context => {\n      let acquired: ReturnType<typeof resource> | undefined;\n      const generation = context.request.candidate.generationId;\n      return {\n        prepare: () => {\n          const owner = resource(); acquired = owner; acquisitions += 1; owners.set(generation, owner);\n          return { invoke: entry(generation, owner, generation === \"B\" ? 3 : 4) };\n        },\n        close: () => acquired?.release() ?? Promise.resolve({ complete: true, settled: true, debts: [] }),\n      };\n    } },\n    limits: { maxAttempts: 3, maxCandidates: 1, maxRetainedPredecessors: 1, maxActiveWork: 4 },\n  });\n  try {\n    const value = returned(await runtime.invoke(21), \"A\", 42);\n    const incompatible = runtime.startUpdate({ attemptId: \"incompatible\", candidate: consumerCandidate(\"unsupported\", \"2\") });\n    if (incompatible.status === \"refused\") { throw new Error(\"compatibility must be observed on the accepted handle\"); }\n    const rejected = await incompatible.handle.completion;\n    equal(rejected.planning.status, \"refused\", \"unsupported contract was not refused\");\n    equal(rejected.preparation.status, \"not-started\", \"incompatible candidate reached preparation\");\n    equal(acquisitions, 0, \"incompatible candidate acquired a resource\");\n    equal(owners.size, 0, \"candidate owner was acquired before compatibility passed\");\n    const held = runtime.invoke(21, true);\n    await entered.promise;\n    const update = runtime.startUpdate({ attemptId: \"replace-with-b\", candidate: consumerCandidate(\"B\") });\n    if (update.status === \"refused\") { throw new Error(\"compatible replacement was not admitted\"); }\n    // Publication and useful B are observed before releasing A; completion waits for A retirement.\n    await published.promise;\n    const replacementOwner = owners.get(\"B\");\n    if (replacementOwner === undefined) { throw new Error(\"published B has no actual owner\"); }\n    equal(native.observeHead().generationId, \"B\", \"publication did not change canonical routing\");\n    const next = returned(await runtime.invoke(21), \"B\", 63);\n    equal(initial.alive(), true, \"A resource was retired while its invocation was held\");\n    equal(initial.releases(), 0, \"A resource released before actual work settlement\");\n    resume.resolve();\n    const retained = returned(await held, \"A\", 42);\n    const completed = await update.handle.completion;\n    equal(completed.publication.status, \"committed\", \"original publication was not committed\");\n    equal(nestedGeneration, \"A\", \"nested work changed generation across await\");\n    equal(initial.alive(), false, \"retired A resource remains alive\");\n    equal(initial.releases(), 1, \"A original cleanup did not run exactly once\");\n    equal(replacementOwner.alive(), true, \"retirement of A disposed B\");\n    returned(await runtime.invoke(7), \"B\", 21);\n    // A second replacement detects a disposer accidentally bound to a shared latest-owner pointer.\n    const repeated = runtime.startUpdate({ attemptId: \"replace-with-c\", candidate: consumerCandidate(\"C\") });\n    if (repeated.status === \"refused\") { throw new Error(\"second replacement was not admitted\"); }\n    equal((await repeated.handle.completion).publication.status, \"committed\", \"second replacement did not commit\");\n    const successorOwner = owners.get(\"C\");\n    if (successorOwner === undefined) { throw new Error(\"published C has no actual owner\"); }\n    equal(replacementOwner.alive(), false, \"retirement did not close B's original owner\");\n    equal(replacementOwner.releases(), 1, \"B original cleanup did not run exactly once\");\n    equal(successorOwner.alive(), true, \"B's disposer closed C's owner\");\n    const successor = returned(await runtime.invoke(21), \"C\", 84);\n    const closing = runtime.close();\n    const refused = await runtime.invoke(7);\n    if (refused.status !== \"refused\" || refused.reason !== \"boundary-closed\") { throw new Error(\"closed runtime admitted new work\"); }\n    equal(runtime.close(), closing, \"close replaced its original promise\");\n    const closed = await closing;\n    equal(closed.complete, true, \"close was incomplete\");\n    equal(runtime.inspect().ownershipReleased, true, \"closed runtime retains ownership\");\n    equal(successorOwner.alive(), false, \"C resource survived its actual close\");\n    equal(successorOwner.releases(), 1, \"C original cleanup did not run exactly once\");\n    return { value, next, retained, nestedGeneration, successor, exactOwnerBinding: true, incompatibleBeforeEvaluation: acquisitions === 2,\n      refusedAfterClose: true, releases: initial.releases() + replacementOwner.releases() + successorOwner.releases(),\n      initialFailureReleases: await constructionFailure(), publicationRefusalRecovered: await publicationRefusal() };\n  } finally {\n    resume.resolve();\n    await runtime.close();\n    native.dispose();\n  }\n}\n",
+      "stderr": "",
+      "record_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/inspection-consumer-contract.json",
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/inspection-consumer-contract.stdout",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/inspection-consumer-contract.stderr"
+    },
+    {
+      "sequence": 4,
+      "kind": "tutorial_shell_block",
+      "label": "authority-laws",
+      "guide_shell_block_index": 3,
+      "command": "node --input-type=module <<'JS'\nimport assert from 'node:assert/strict';\nimport { runTestingConsumer } from './consumer-testing.ts';\nconst result = await runTestingConsumer();\nassert.equal(result.passed, 8);\nassert.equal(result.disposed, 8);\nassert.equal(result.acquisitionFailurePreserved, true);\nconsole.log(JSON.stringify(result, null, 2));\nJS",
+      "shell": "bash -c",
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/consumer/lmu-first-update",
+      "started_at": "2026-12-11T19:29:21.064329+00:00",
+      "finished_at": "2026-12-11T19:29:21.229546+00:00",
+      "elapsed_seconds": 0.16522950799844693,
+      "exit_code": 0,
+      "stdout": "{\n  \"names\": [\n    \"detached-read\",\n    \"canonical-publication\",\n    \"original-payload\",\n    \"stale-head\",\n    \"stale-basis\",\n    \"pending-original\",\n    \"lost-acknowledgement\",\n    \"immutable-receipt\"\n  ],\n  \"frozen\": true,\n  \"passed\": 8,\n  \"disposed\": 8,\n  \"acquisitionFailurePreserved\": true,\n  \"diagnostic\": \"lmu.testing.authority.detached-read\"\n}\n",
+      "stderr": "",
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/004-authority-laws.stdout",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/004-authority-laws.stderr",
+      "record_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/004-authority-laws.json"
+    },
+    {
+      "kind": "npm_runtime_evidence_inspection",
+      "command": [
+        "rg",
+        "-n",
+        "verbose cli|info using|verbose exit|info ok|warn",
+        "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/npm-cache/_logs"
+      ],
+      "cwd": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat",
+      "started_at": "2026-12-11T19:29:56.162345+00:00",
+      "finished_at": "2026-12-11T19:29:56.170757+00:00",
+      "elapsed_seconds": 0.008405646000028355,
+      "exit_code": 0,
+      "stdout": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/npm-cache/_logs/2026-12-11T19_29_13_651Z-debug-0.log:1:0 verbose cli /workspace/scratch/9cd5dca775ed/lmu-tools/node_modules/node-linux-x64/bin/node /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/npm\n/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/npm-cache/_logs/2026-12-11T19_29_13_651Z-debug-0.log:2:1 info using npm@11.21.3\n/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/npm-cache/_logs/2026-12-11T19_29_13_651Z-debug-0.log:3:2 info using node@v26.12.1\n/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/npm-cache/_logs/2026-12-11T19_29_13_651Z-debug-0.log:12:11 warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/npm-cache/_logs/2026-12-11T19_29_13_651Z-debug-0.log:25:24 verbose exit 0\n/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/npm-cache/_logs/2026-12-11T19_29_13_651Z-debug-0.log:26:25 info ok\n",
+      "stderr": "",
+      "record_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/inspection-npm-runtime.json",
+      "stdout_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/inspection-npm-runtime.stdout",
+      "stderr_file": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/inspection-npm-runtime.stderr"
+    }
+  ],
+  "command_capture": {
+    "granularity": "Original stdout/stderr, UTC start/finish timestamps and exit code captured per unmodified tutorial fenced shell block via bash -c. Guide download, requested source read and npm runtime evidence inspection separately captured.",
+    "all_four_fenced_shell_blocks_executed_verbatim": true,
+    "runner_path": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/run_trial.py",
+    "extracted_shell_blocks_path": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/guide-shell-blocks.json",
+    "all_recorded_commands_exit_zero": true,
+    "no_failed_step_skipped": true,
+    "note": "Combined setup and version blocks retain their guide grouping; exit codes are shell-block exit codes."
+  },
+  "results": {
+    "expected_useful_replacement_from_new_guide": {
+      "value": 42,
+      "next": 63,
+      "retained": 42,
+      "nestedGeneration": "A",
+      "successor": 84,
+      "exactOwnerBinding": true,
+      "incompatibleBeforeEvaluation": true,
+      "refusedAfterClose": true,
+      "releases": 3,
+      "initialFailureReleases": 1,
+      "publicationRefusalRecovered": true
+    },
+    "useful_replacement": {
+      "value": 42,
+      "next": 63,
+      "retained": 42,
+      "nestedGeneration": "A",
+      "successor": 84,
+      "exactOwnerBinding": true,
+      "incompatibleBeforeEvaluation": true,
+      "refusedAfterClose": true,
+      "releases": 3,
+      "initialFailureReleases": 1,
+      "publicationRefusalRecovered": true
+    },
+    "useful_replacement_exact_expected_match": true,
+    "new_expected_observations": {
+      "successor_expected": 84,
+      "successor_observed": 84,
+      "exact_owner_binding_expected": true,
+      "exact_owner_binding_observed": true,
+      "releases_expected": 3,
+      "releases_observed": 3
+    },
+    "authority_laws": {
+      "names": [
+        "detached-read",
+        "canonical-publication",
+        "original-payload",
+        "stale-head",
+        "stale-basis",
+        "pending-original",
+        "lost-acknowledgement",
+        "immutable-receipt"
+      ],
+      "frozen": true,
+      "passed": 8,
+      "disposed": 8,
+      "acquisitionFailurePreserved": true,
+      "diagnostic": "lmu.testing.authority.detached-read"
+    },
+    "authority_laws_expected_checks_passed": true,
+    "next_owner_review": {
+      "step_4_read": true,
+      "applicable_profile": "ordinary trusted cooperative, finite-work TEST profile",
+      "source_owner_binding_read": true,
+      "observation": "Each preparation owner keeps its acquired resource; the B-to-C exercise checks B release while C remains alive and useful.",
+      "extension_attempted": false
+    },
+    "full_guide_succeeded": true,
+    "full_guide_scope": "All four executable fenced blocks, requested source reading and next-owner routing table. Optional compiler/native/persistent/workload references were not executed or claimed as qualified."
+  },
+  "timing": {
+    "trial_started_at": "2026-12-11T19:28:51.619013+00:00",
+    "first_required_command_started_at": "2026-12-11T19:29:07.959947+00:00",
+    "useful_result_observed_at": "2026-12-11T19:29:18.927105+00:00",
+    "last_required_executable_command_finished_at": "2026-12-11T19:29:21.229546+00:00",
+    "evidence_finalized_at": "2026-12-11T19:29:56.174299+00:00",
+    "elapsed_wall_seconds_to_useful_result": 27.308092,
+    "elapsed_wall_seconds_to_useful_result_from_first_guide_command": 10.967158,
+    "elapsed_wall_seconds_to_last_required_executable_command": 29.610533,
+    "total_elapsed_wall_seconds_through_evidence_finalization": 64.555286,
+    "useful_exercise_process_elapsed_seconds": 0.17526213100063615,
+    "authority_exercise_process_elapsed_seconds": 0.16522950799844693,
+    "definition": "Useful result means the revised replacement command printed the complete expected result and exited, including C=84. Wall time includes reading and orchestration; total includes evidence preparation. No internal invocation timestamp was instrumented.",
+    "comparison_limit": "This is a previously exposed agent repeat; its time is not a new fresh-reader measurement or an independent performance comparison."
+  },
+  "errors": [],
+  "friction": [
+    {
+      "kind": "environment_warning",
+      "detail": "npm emitted Unknown env config \"http-proxy\". This will stop working in the next major version of npm.",
+      "blocking": false,
+      "source": "/workspace/scratch/34de708cc2a3/fresh-reader-one/repeat/logs/002-download-and-install.stderr"
+    }
+  ],
+  "help_required": {
+    "asked_root_for_help": false,
+    "implementation_help_required": false,
+    "assistance": "Only operator-provided public guide URL, runtime/PATH setup and repeat recording instructions."
+  },
+  "limits": [
+    "Same-agent repeat after prior exposure, not a new fresh-context trial.",
+    "Agent trial, not a human trial.",
+    "Supported Node executable supplied; not a completely unprepared machine.",
+    "npm 11.21.3 came from the shared environment and ran under Node 26.12.1.",
+    "New empty consumer and npm cache were used, while the surrounding machine remained shared.",
+    "Ordinary finite in-memory TEST profile only; no native/persistent Host qualification.",
+    "Native TypeScript execution is not a separate strict compiler check.",
+    "This was the one requested repeat after the material fix; no extra execution trials were performed."
+  ]
+}
