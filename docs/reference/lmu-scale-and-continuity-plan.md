@@ -1,7 +1,7 @@
 ---
 id: docs.reference.lmu-scale-and-continuity-plan
 type: reference
-status: proposed
+status: active
 owner: live-module-updates/maintainers
 summary: Bounded plan for large-scale LMU adoption, publication observation, finite history cost and cross-project qualification.
 ---
@@ -24,9 +24,9 @@ source, admission and installed-package gates. PR #63 delivered the bounded
 W0–W8 adoption tranche; PR #64 clarified usage/authoring contracts. Their evidence
 remains historical and immutable. Neither qualifies the new API or scale cases.
 
-Execution status at this initial draft: research and scratch-only history
-experiments complete; production implementation, plan reviews, new qualification
-and merge pending. Update the ledger in section 11 with actual commit/run inputs.
+Current execution status: research, scratch-only history experiments and three
+independent planning review rounds are complete. The selected implementation is
+authorized; production changes, new qualification and merge remain pending. Update the ledger in section 11 with actual commit/run inputs.
 Do not create a second status spreadsheet, issue tracker or mutable rule copy.
 
 Current authority is [AGENTS](../../AGENTS.md), the
@@ -155,6 +155,8 @@ three reordered local trials with one warm-up, Node26.12.1/TS7.0.2, in-memory
 owners, shared executor noise and harness assertions. They establish a useful
 source diagnosis, not an SLA, native resource proof or stable speed-up factor.
 Retain raw trials, input hashes, patches, first compile failure and ENOSPC recovery.
+
+The history harness reuses the existing in-memory `createConsumerAuthority` helper with matching finite runtime/history inputs. It does not reuse the native scale authority's 32-receipt limit or raise that limit. History uses explicit in-process owners; native resource proof remains in the separate installed/native lanes. First-publication replay is added only after S2 and only for the new providing artifact.
 
 Required behavior checks reuse existing budget/ownership/shutdown cases:
 
@@ -310,11 +312,13 @@ The initial merge gate runs **one 100-domain case and one 500-domain case for th
 | Healthy churn cohort | Remaining targeted domains: `M - H - 4`, therefore 6; 46 |
 | Domains kept on original A | At least `N - M`: 80; 400; one also witnesses a deliberate wrong-domain request |
 | Churn | Initial A → B in the eligible targeted cohort; then four additional distinct generations per healthy churn domain |
-| Update/control concurrency | At most 8 domains in one update wave |
-| Useful-read concurrency | At most 16 total; no more than one ordinary read per domain at a time |
+| Update/control concurrency | At most 8 domains entering/observing a transition in one wave; original held completions are joined later |
+| Fresh ordinary sweep/read concurrency | At most 16 fresh ordinary calls total and one per domain; explicitly bounded held-A roots/descendants and adoption calls are separate |
 | Per-domain limits | Reuse `{ maxAttempts: 16, maxCandidates: 1, maxRetainedPredecessors: 1, maxActiveWork: 8 }` |
 | Authority receipt capacity | Existing finite Node authority's 32 receipts per domain |
 | Native resources | One file per active/retained generation plus one independently owned foreign sentinel file |
+
+The deliberately held cohort contains at most H original A roots (50 in the largest row) and at most H registered nested children during release. Up to 16 fresh ordinary calls and up to 8 generation-bound adoption probes can coexist; every domain still respects maxActiveWork=8. These finite categories must not be counted against a shared 16-call semaphore that would prevent establishing H=50. The eight-domain update wave waits for the relevant first observation/useful milestone for held or unknown roles, retains their original handles, and joins their still-pending completion only at the specified release/reconciliation step. Healthy sequential churn may await completion. Do not make wave progress depend on completion of work intentionally held until a later phase; no new global scheduler is required.
 
 Use deterministic distinct domain IDs and document strings, incorporating cardinality, run identity and domain index. Each successful Host creation must occur under the existing caller-owned initial cleanup path, and every completed Host must be added immediately to the teardown inventory. Construction concurrency is bounded; avoid a `Promise.all` over 500 acquisitions that loses ownership after the first rejection.
 
@@ -342,7 +346,7 @@ At every controlled plateau, compare the native live-file census with registered
 
 6. **Close only T.** Its original close must complete, its original FD must cease matching, and fresh invocation must refuse admission. All other domains remain reachable. The foreign sentinel remains open and unmodified. T stays closed for the remaining stress phase.
 
-7. **Run four controlled churn rounds in the healthy churn cohort.** Give each transition a fresh generation and attempt ID. Await each domain's own original completion before its next transition. After every round, run a useful sweep across all N−1 serving domains, using the independent expected-state table. Keep H's A calls held, U unresolved and D's debt present throughout these rounds. The 80/400 unaffected A domains must have zero unexpected refusals/failures, no head change, no document mutation and their exact original files still live.
+7. **Publish the initial B in every healthy churn domain, then run four controlled additional rounds there.** Await the initial B's original completion and assert its useful B result before starting the four rounds. This is five accepted transitions per healthy domain. Give each transition a fresh generation and attempt ID. Await each domain's own original completion before its next transition. After every round, run a useful sweep across all N−1 serving domains, using the independent expected-state table. Keep H's A calls held, U unresolved and D's debt present throughout these rounds. The 80/400 unaffected A domains must have zero unexpected refusals/failures, no head change, no document mutation and their exact original files still live.
 
 8. **Reject a cross-domain publication.** Submit one actual foreign request from a targeted domain to the designated untouched authority. It must return `wrong-domain`, preserve that domain's head/document/native owner, and remain usable. Record the deliberately added rejected receipt; do not claim that every metadata field in this sentinel was unchanged.
 
@@ -387,9 +391,15 @@ Sources: [`update-operation.ts`](https://github.com/agent-teams-ai/live-module-u
 
 Existing cases already prove Host-state survival, stale-generation/grant/revision fences, schema incompatibility, changed preparation basis and retained generation affinity. Do not rebrand those as a migration suite. The inspected Node authority admits writes only for `schema/1`; no actual compatible state-format expansion with an old reader retained was found in the inspected workload/composed sources.
 
-This tranche selects **one additive Host-owned document change**: retain the canonical `text` and `revision` fields and add a derived line-count field used by B. A's declared reader contract ignores the new field. The migration is an explicit Host action against an expected revision and live authorization, performed atomically in the same canonical state owner; it is not performed by candidate evaluation or by LMU. No per-generation copy becomes a second authority.
+This tranche selects **one additive Host-owned document change**: retain the canonical `text` and `revision` fields and add a derived line-count field used by B. A's declared reader contract ignores the new field. The migration is one explicit Host action against the current receiver permission and expected document revision, performed atomically in the same canonical record: preserve text, add the derived line count, and increment the document revision exactly once. The revision already participates in publication basis, so a candidate prepared against pre-expansion facts cannot silently publish against expanded state. Later authorized text writes recompute the derived field in that same record when expansion is present. Candidate evaluation and LMU do not perform the transformation. No per-generation copy becomes a second authority.
 
-The case holds A, performs the authorized additive transformation, confirms that A still reads the preserved text through its declared projection, then prepares/publishes B and checks a useful line-count report before releasing A. Publish a distinct compatible C through the same owner while A remains held, verify a fresh useful C report and B retirement, and only then release A. This single case must select a retention limit allowing the actual A/B/C sequence; it does not change the scale campaign's existing one-retained-predecessor limit. After publication, A's attempted protected write must receive the current receiver's stale-generation refusal; A's later read/completion after C keeps old code behavior while observing the state permitted by its contract. Exact A cleanup must preserve the canonical transformed record and C's owner. A candidate requiring removal of A's still-required `text` field must refuse before acquisition under the selected compatibility policy.
+The case holds A, performs the authorized additive transformation, confirms that A still reads the preserved text through its declared projection, then prepares/publishes B and checks a useful line-count report before releasing A. Publish a distinct compatible C through the same owner while A remains held, verify a fresh useful C report and B retirement, and only then release A. Use maxAttempts=4, maxCandidates=1, maxRetainedPredecessors=2 and maxActiveWork=8 for this small case. Await C's original completion (which joins B retirement, not A's still-held work) before the incompatible-removal attempt, so that attempt reaches compatibility instead of an earlier retention-capacity refusal. These selected limits do not change the scale campaign's existing one-retained-predecessor limit. After publication, A's attempted protected write must receive the current receiver's stale-generation refusal; A's later read/completion after C keeps old code behavior while observing the state permitted by its contract. Exact A cleanup must preserve the canonical transformed record and C's owner. A candidate requiring removal of A's still-required `text` field must refuse before acquisition under the selected compatibility policy.
+
+Use the existing Node Map authority for this selected in-process expansion case, compiled and executed through the installed Node-native consumer on both supported Node versions. No new Chromium expansion or durable migration claim is added. Keep the same canonical owner: a narrow TEST-only expansion/projection on its existing record is sufficient; browser defaults and the existing Node defaults remain unchanged.
+
+Before the successful transformation, exercise two rejecting owner actions: one stale expected revision with a live grant (expect revision-conflict), and one revoked live grant with the current expected revision (expect grant-denied). Snapshot the canonical document and effect count after each explicit grant setup, then assert the rejected action changes neither and has accepted-migration count zero. Account for owner grant metadata changes separately. Restore permission through the same owner before the accepted action.
+
+Fix the handwritten oracle as follows: an ordinary authorized setup write changes seed to `first\nδεύτερο😀\n` at revision 1. Define line count as the number of newline-delimited segments including a trailing empty segment, therefore 3. The single accepted expansion preserves that text and produces revision 2 with lineCount 3. B and C both give a useful report using that stored field. An authorized C text write to `changed\n尾` produces revision 3 and lineCount 2 atomically; held A then reads this compatible current text/revision through its old projection and its protected write is refused as stale-generation. The expected values remain literals, independent of the transformation implementation.
 
 Keep the expected record literal, including Unicode/newline text and revision, outside implementation. Record exactly one accepted Host migration action and unchanged fields. Reuse the existing actual state owner and receiver checks, adding only this selected TEST record/projection if needed; do not create a generic migration registry, journal, rollback engine, or persistent-authority substitute. This is an in-process compatible expansion example, not crash-durable migration, mixed-version arbitrary writes, transactional rollback, or permission for retained A to write after B becomes current. If extending the shared test authority would disturb unrelated profiles, place the selected case in the existing native consumer with a narrowly typed owner extension and unchanged defaults; do not force it into the 100/500 loops.
 
@@ -640,7 +650,7 @@ benchmark framework, tracing backend or generated-only expected oracle.
    producer SHA/run and retained commit are only known after source qualification.
    Record the producer, retention and example-source identities separately; do
    not construct a self-referential commit pin or stop after only the first merge.
-7. Qualify the current and retained 0.2.0 new-contract consumer, legacy0.1 baseline,
+7. Qualify the current and retained 0.2.0 new-contract consumer, legacy 0.1 baseline,
    unchanged sibling pin, and the actual published tutorial install. Main checks
    must cover the final retention/pin diff too. Record all URLs/hashes/run IDs.
 8. Complete the ledger only after these concrete results. Public registry release,
@@ -655,9 +665,9 @@ with exact inputs, findings/corrections and evidence links as work happens.
 | Item | Required result | Current status / evidence |
 | --- | --- | --- |
 | S0 baseline research | Pinned LMU/OpenClaw sources, bounded alternatives, retained raw diagnostic and original failures | Completed locally; [retained packet](../research/evidence/lmu-scale-plan-20261211/README.md) |
-| Plan round 1 | Independent semantic, DX and scope critiques of full plan | Pending |
-| Plan round 2 | Material correction review with explicit resolutions | Pending |
-| Plan round 3 | Fresh cross-lane acceptance/scope read | Pending |
+| Plan round 1 | Independent semantic, DX and scope critiques of full plan | Completed: 0 P1; 7 P2 observations covering 6 unique corrections; all corrected, see section 11.2 |
+| Plan round 2 | Material correction review with explicit resolutions | Original findings resolved; one further bounded-concurrency clarification corrected and verified in round 3 |
+| Plan round 3 | Fresh cross-lane acceptance/scope read | Completed: fresh reviewer 0 P1 / 0 P2 on corrected input, see section 11.2 |
 | S1 history | No inner scan; full finite replay/capacity/custody regression | Pending |
 | S2 first observation | Exact contract and complete adverse observation coverage | Pending |
 | S3 selected scale | Installed 100/500-domain useful/isolated/native teardown rows; H64/128/256/512 | Pending |
@@ -674,3 +684,43 @@ installed/native, merge, main and retention results above have actual evidence;
 no actionable P1/P2 finding remains; documentation states the selected guarantees
 and limitations accurately; and another project can use the delivered contracts
 without copying LMU internals or introducing a second capability owner.
+
+### 11.2 Planning review observations
+
+The initial Draft is PR #65, source checkpoint `a863df22635acec9392c18ea45b6c07b5a77c9b0`.
+Its plan SHA-256 is `f295bf57e92713c6aee2fcd8fd39e377f9e4f6b20490d7a269f4fbbc7eb39cc3`.
+The initial local `pnpm docs:protocol:check` passed: 61 documents, compiler-floor,
+FMS, topology, source scope and all four strict compiler projects. This is not new
+runtime qualification. Raw output is retained with the research packet.
+
+Round 1 cross-reviews independently covered the sections each reader had not
+authored. [Semantic review](../research/evidence/lmu-scale-plan-20261211/reviews/lmu-scale-plan-review-r1-semantics.md)
+retains its exact four input fragments; [DX cross-review](../research/evidence/lmu-scale-plan-20261211/reviews/lmu-scale-plan-review-r1-dx.md)
+read the initial assembled input; [author cross-review](../research/evidence/lmu-scale-plan-20261211/reviews/lmu-scale-plan-review-r1-author.md)
+read the stated corrected working-copy hash. Their verdicts are respectively
+0 P1/5 P2, 0 P1/2 P2, and 0 P1/0 P2. Repeated observation of the missing healthy
+initial B is one unique correction, not two different defects.
+
+| Finding | Concrete correction | Review disposition |
+| --- | --- | --- |
+| SEM-R1-01 | Explicit Node A-held-through-B→C case, retention 2, C completion before incompatible removal | Round 2 resolved |
+| SEM-R1-02 | Same-record authorized expected-revision expansion advances basis; later writes recompute line count; literal state oracle | Round 2 resolved |
+| SEM-R1-03 / DX-01 | Healthy initial B before four extra rounds, exact totals 44/284 | Round 2 resolved |
+| SEM-R1-04 | Hundreds-member GM closure consistently excluded | Round 2 resolved |
+| SEM-R1-05 | Correct ADR-0005 filename | Round 2 resolved |
+| DX-02 | Orthogonal stale-revision and revoked-grant migration controls, no accepted effect or document change | Round 2 resolved |
+| SEM-R2 concurrency | Separate H held roots/descendants from 16 fresh reads; wave progress uses first/useful observation rather than held completion | Round 3 resolved |
+
+Round 2's frozen plan input is SHA-256
+`0bf9b7c0d6dbbdc42b4a389eadc0bc9e34f30e96430dfe2abd42e375335ffc3e`.
+Retain each exact review report and its actual scope; none is implementation
+approval or a substitute for native/installed execution. The corrected plan received the fresh cross-lane reading before production edits.
+
+Round 2 reports: [semantics](../research/evidence/lmu-scale-plan-20261211/reviews/lmu-scale-plan-review-r2-semantics.md)
+and [DX](../research/evidence/lmu-scale-plan-20261211/reviews/lmu-scale-plan-review-r2-dx.md).
+[Round 3 fresh review](../research/evidence/lmu-scale-plan-20261211/reviews/lmu-scale-plan-review-r3-fresh.md)
+checked input SHA-256 `5e398aa376c8f567266cfe790a98bde1dc13ec676c0ffc0bac1f0fdf19d1d152`
+and found 0 P1 / 0 P2. It independently verified the concurrency correction,
+source-contract joins, current/legacy boundary and complete artifact delivery.
+The corrected Docs check also passed (61 documents). These are planning gates;
+they do not label unimplemented runtime behavior as qualified.
