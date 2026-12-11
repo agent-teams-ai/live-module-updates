@@ -1,0 +1,54 @@
+{
+  "kind": "independent-staged-retention-byte-review",
+  "producerCommit": "67bea1f3b8a914e9fa10e649191bf61c4f86299a",
+  "retentionCommit": "not-yet-created; no guessed pin",
+  "files": [
+    {
+      "path": "tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/README.md",
+      "bytes": 5112,
+      "sha256": "47eff24b9b3091a8d55602a0505f4e7b3b921e2246fa6be532bad0200d915c44"
+    },
+    {
+      "path": "tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/live-module-updates-0.2.0.tgz",
+      "bytes": 32474,
+      "sha256": "2f1120f039a40f92aff15c9d1857b9772b054a509f17802a93d4bce82ae94e05"
+    },
+    {
+      "path": "tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/node-24.22.3-archive-provenance.json",
+      "bytes": 5946,
+      "sha256": "c5296a0508e6c9a526501ed8ad549e95ec7e35c577d25fc0bdf862b0d7a61094"
+    },
+    {
+      "path": "tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/node-24.22.3-packed-consumers.json",
+      "bytes": 5749,
+      "sha256": "59fadfab37deda96d0d1dff679dcc0550e030a186af4300d402c78a6d7c860fe"
+    },
+    {
+      "path": "tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/node-26.12.1-archive-provenance.json",
+      "bytes": 5946,
+      "sha256": "ebe524d4e274b44056885cff1d425ac7be073320f4d2bf59d25b865fcd7c5e01"
+    },
+    {
+      "path": "tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/node-26.12.1-packed-consumers.json",
+      "bytes": 5749,
+      "sha256": "e6ffd47b26012a18dea0aae0dcbc54ab1dfaf50fd00cefe9da9c0b3c3c5da92f"
+    },
+    {
+      "path": "tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/provenance.json",
+      "bytes": 21718,
+      "sha256": "b00997ba02a3c6a97139c61be73200aab92896a4356048752f3da86b69231d31"
+    },
+    {
+      "path": "docs/reference/lmu-scale-and-continuity-plan.md",
+      "bytes": 93745,
+      "sha256": "4edbd01abc9336696a05eb94ee5642522256a1ac12d70f31c2be2bc6881219c6"
+    }
+  ],
+  "fourOriginalArchiveCopiesMatched": true,
+  "fourRawReceiptsByteIdenticalToProvider": true,
+  "provenanceSourceRuntimeJobDigestMembersLocksAndPgRowsVerified": true,
+  "historicalRetentionFilesUnchanged": 10,
+  "trackedDiff": [
+    "docs/reference/lmu-scale-and-continuity-plan.md"
+  ]
+}

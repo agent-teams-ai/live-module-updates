@@ -1,0 +1,25 @@
+{
+  "sourceBase": "67bea1f3b8a914e9fa10e649191bf61c4f86299a",
+  "changeScope": "Original CI archive/receipts, unsigned provenance, bounded review evidence and canonical delivery ledger only",
+  "localCommand": [
+    "pnpm",
+    "docs:protocol:check"
+  ],
+  "node": "26.12.1",
+  "exitCode": 0,
+  "stdoutSha256": "cd47c6f713768b690134204e9da5e7f2b651b2e4fac607c75a9e5ad465e7b57b",
+  "stderrSha256": "82714ab0d17a07115f87b8bb56dec0bb20cdce1f1f57bb063c4fe5d1b899de04",
+  "includes": [
+    "Docs Protocol61 documents",
+    "compiler-floor",
+    "FMS",
+    "source scope",
+    "topology",
+    "four strict TypeScript7.0.2 projects"
+  ],
+  "newNativeCampaignExecutedLocally": false,
+  "archiveRebuiltOrRepacked": false,
+  "reviewReportSha256": "b2fdbcd9701c82b5898c655387fe334c4141755f489418033e67409c14efbf4c",
+  "reviewInputManifestSha256": "365a9fafdb9f0b35a0633bdcc7d4d20785d1e76d2332b0f06b72e43617b547be",
+  "remainingDelivery": "Exact retention PR checks/merge/main; then actual retained-current harness and published tutorial installation"
+}

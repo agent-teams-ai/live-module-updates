@@ -1,0 +1,674 @@
+{
+  "localArchiveConsistency": "passed",
+  "providerRunAndLogsVerifiedByThisScript": false,
+  "signedAttestation": false,
+  "sourceCommit": "67bea1f3b8a914e9fa10e649191bf61c4f86299a",
+  "sourceTree": "7d305281c3359a8b56b358c668f7001392f6226a",
+  "productionSourceTree": "d245806aca9a8871abb9bf332d6cdd0686a2dd5a",
+  "inputSha256": {
+    "package.json": "c94999c7e26829d2cebb87d3b5fb55221a04787b46a31a5e0a9ef74f9ce24388",
+    "pnpm-lock.yaml": "63772db132f0b84382275e75c12f59a1d06dc0869610eecc007d4465c9ef0b73",
+    "tsconfig.build.json": "a30f66f06f91edb7162de8578257b801cd925ad46ddb65e89b8639210a7733d5",
+    "tsconfig.json": "87af3cbf8c76702e44278678789b4e12b23f3cdc535e23d7109ab5e3c6195c3f",
+    "toolchain.config.json": "cd8f173cba29f1afd0415755140a49d36184dea8d67d1b8cb419db7fe1d209ea",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "README.md": "9cd3d8bfd6e8bf57df2c61b92247fd99942b25db2d83b94700366736e0743115"
+  },
+  "identicalFourOriginalArchives": true,
+  "targets": [
+    {
+      "node": "24.22.3",
+      "compiler": "7.0.2",
+      "observedNpm": "11.19.1",
+      "zip": {
+        "file": "/tmp/lmu-scale-main-delivery/native-library-evidence-67bea1f.zip",
+        "sha256": "9b1de01bdf0c9f7109570133df66938c965c18d4d1493bba581550e3bbb506ff",
+        "bytes": 2746066
+      },
+      "archive": {
+        "file": "live-module-updates-0.2.0.tgz",
+        "sha256": "2f1120f039a40f92aff15c9d1857b9772b054a509f17802a93d4bce82ae94e05",
+        "integrity": "sha512-9yXSaFDnoZkeqrwfh/LsrhDaRAhvTYBE04QpMuKgV2ne6TW88wW2M1VMP3jd4kw7/TjjMGh/nCBA1mE/sbvr4A==",
+        "bytes": 32474
+      },
+      "packedSha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "package/dist/features/update-operation/application/ports/adoption.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "package/dist/features/update-operation/testing/authority-contract.js": "5493b39c20ec039518d5ac8e1772a4f1e9ce4781929749c5b4e871da6f623783",
+        "package/dist/features/update-operation/testing/authority-evidence.js": "f2f5485012d6725beac6c544202c29e195c33b2d5370513e089f4b3d5a52c1e8",
+        "package/dist/features/update-operation/testing/authority-laws.js": "78fc617f79d9854daecfed31b6682933257493201b80c44b20584ebe2a886dca",
+        "package/dist/features/update-operation/application/ports/authority.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "package/dist/features/update-operation/application/cleanup-report.js": "6bbe0cafc4d1156ce7b30c6075e26c66d595b901f91694126c80511d9b4eb381",
+        "package/dist/features/update-operation/composition/create-update-runtime.js": "e3e4b07fcfcbb385860ef8feb0b5f0c779abf753650ca726144a1c51d0eb3e7c",
+        "package/dist/features/update-operation/application/generation.js": "aaf64e8e3a14490383a0dc62501f61b8ca419791c4139447706d80a01390d5ef",
+        "package/dist/index.js": "b197676055e880ad0db46c2673a1812053f27702683a419301dbd3d32568c4f0",
+        "package/dist/features/update-operation/application/invocation.js": "4cc4ccc8983cc8bafef7e2674b02a04c58b7ec2fa33c76b38604e9c9d5eba498",
+        "package/dist/features/update-operation/application/ports/invocation.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "package/dist/features/update-operation/application/ports/lifetime.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "package/dist/features/update-operation/application/models.js": "47c6a62d3f23781e32bfe24227960903fc8624d128d7e5e4103b89f225f6ec06",
+        "package/dist/features/update-operation/application/operation-state.js": "2482e02210f5dd8145f30e31ea590030c2d05de53e53a02b5b13a17c2b69286f",
+        "package/dist/features/update-operation/application/ports/preparation.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "package/dist/features/update-operation/adapters/resources.js": "218a080c91c4ca54e3a0420258b25a162ff624ca5c05a4479c4be71785ee57bb",
+        "package/dist/resources.js": "00052b61f02344173f59a5007098f0ab115c317f933d8bd03594dc7a4b7d7e26",
+        "package/dist/testing.js": "50f2b660f79d7d02d12bd282207af7a574d06ff2440e12cdef25fbefdc541a26",
+        "package/dist/features/update-operation/application/update-operation.js": "3691aeb32d3a58509e2b6c16c0094ded9fc7968efcb178004337a1d2c3e756cf",
+        "package/package.json": "c94999c7e26829d2cebb87d3b5fb55221a04787b46a31a5e0a9ef74f9ce24388",
+        "package/README.md": "9cd3d8bfd6e8bf57df2c61b92247fd99942b25db2d83b94700366736e0743115",
+        "package/dist/features/update-operation/application/ports/adoption.d.ts": "165648044139434abe9c6d9fd30d51148337f0ab272d8b4a70bd4c1b1afa19b2",
+        "package/dist/features/update-operation/testing/authority-contract.d.ts": "2f2bd30be4691361b8136a231313f97bd083a6a125869d9a8e2f8d226f6bbbaf",
+        "package/dist/features/update-operation/testing/authority-evidence.d.ts": "a5656dfd488b00d6381a84ea7bd6e3433724f9faa6ee77d856e53f5ffd843632",
+        "package/dist/features/update-operation/testing/authority-laws.d.ts": "57d8e3d93645d1af90e045b5669afcd9714f844398809d8298157b062eafe925",
+        "package/dist/features/update-operation/application/ports/authority.d.ts": "ead3b7bafc04985425ad3069d1fafe1d91da456107af7797921c8f1a178aacac",
+        "package/dist/features/update-operation/application/cleanup-report.d.ts": "7cc138633eca743d5355218a98f6e12f2a26cc46864903ce0b09859ff3085564",
+        "package/dist/features/update-operation/composition/create-update-runtime.d.ts": "a18c826efbfa91a18b2d32fe0447492156f8cfa386b8d8ea9e11d13d45e50448",
+        "package/dist/features/update-operation/application/generation.d.ts": "8b60b5863f3a17099d5ca2df6c855e871945f7ffbad8ecf27687e5d9ccae0a17",
+        "package/dist/index.d.ts": "cce2de43d04f3cea79759cd3041aedaa290dc27a294b3523bfc40b50ba195853",
+        "package/dist/features/update-operation/application/invocation.d.ts": "41045733d03db63ce5277e8b5a6de5a3b08a3d8798eece48c6a78fe5ba1ade24",
+        "package/dist/features/update-operation/application/ports/invocation.d.ts": "a16faeaef0b43dd8883218e518839bff8f3715aff9048f59f1c8c82db0cecbc2",
+        "package/dist/features/update-operation/application/ports/lifetime.d.ts": "34be0dc31fe93f71945e7c96f0449b86fcd9dd889683b47bb4d7f5d43ddb8813",
+        "package/dist/features/update-operation/application/models.d.ts": "358764358d18018e3eb97dc2b704bf854a6027b80b96e878b9160e9f503bd9e9",
+        "package/dist/features/update-operation/application/operation-state.d.ts": "ce2a86f5497f7707e313541152a6a75270ec75801f887830c40bc49b9cbcceeb",
+        "package/dist/features/update-operation/application/ports/preparation.d.ts": "3829deebc48b1d36b7ab37e784feb5ae6261fc337c77dfa8ac21cc0bf4e81e6b",
+        "package/dist/features/update-operation/adapters/resources.d.ts": "8ec4cf042a256d64e4c177ce4f902b52b43855c9bfd2127d5a713f215252f0a3",
+        "package/dist/resources.d.ts": "f629b3b2557670a984f0a781598c6906da7ec68da3ba1b9f609d82cb94d3afbc",
+        "package/dist/testing.d.ts": "9e798491ee9f873fa3158d13ffcaae9c6b14b6db28c94ecdda4f917b02fd4ccb",
+        "package/dist/features/update-operation/application/update-operation.d.ts": "adf510045231e652eb3db9fc66e28316811761866db5f68e0a784bf8cba66f33"
+      },
+      "originalReceiptSha256": {
+        "packed-consumers.json": "59fadfab37deda96d0d1dff679dcc0550e030a186af4300d402c78a6d7c860fe",
+        "postgres-authority/archive-provenance.json": "c5296a0508e6c9a526501ed8ad549e95ec7e35c577d25fc0bdf862b0d7a61094"
+      },
+      "consumerLockSha256": {
+        "ordinary-consumer-lock.json": "44fdb1e6934fee27e03f771eade4c761f6a46065aafdc849aec315f1b21283ce",
+        "resources-consumer-lock.json": "1bce4b6c176d89a6855aeeba48b81ab1a255af1af84e0b85eb4eff644a13d725",
+        "testing-consumer-lock.json": "ff8f4c23e1629c654d1ded3f8729f9c4638c06416a0e38bb05cf440901570c0b",
+        "postgres-authority/consumer-lock.json": "963dcf5b2c67c296a2a7054acccc4b855f0fc36e8e9a82e8c542408a81487adc"
+      },
+      "nativePgRows": [
+        {
+          "name": "existing-public-authority-laws",
+          "outcome": "passed"
+        },
+        {
+          "name": "useful-generation-retention-and-independent-domain",
+          "outcome": "passed"
+        },
+        {
+          "name": "native-owner-exclusion-and-reacquisition",
+          "outcome": "passed"
+        },
+        {
+          "name": "lost-intent-ack-no-preparation-or-replay",
+          "outcome": "passed"
+        },
+        {
+          "name": "committed-gap-reconstructs-original-head",
+          "outcome": "passed"
+        },
+        {
+          "name": "old-backend-commits-before-new-epoch",
+          "outcome": "passed"
+        },
+        {
+          "name": "new-epoch-fences-delayed-old-backend",
+          "outcome": "passed"
+        },
+        {
+          "name": "publication-completes-before-disable",
+          "outcome": "passed"
+        },
+        {
+          "name": "disable-completes-before-older-publication-readback",
+          "outcome": "passed"
+        },
+        {
+          "name": "disable-after-preparation-claim-before-acquisition",
+          "outcome": "passed"
+        },
+        {
+          "name": "publication-visibility-admission-gate",
+          "outcome": "passed"
+        },
+        {
+          "name": "reconciliation-visibility-admission-gate",
+          "outcome": "passed"
+        },
+        {
+          "name": "quiescent-renewal-preserves-canonical-head-and-history",
+          "outcome": "passed"
+        },
+        {
+          "name": "quiescent-renewal-joins-original-pending-publication",
+          "outcome": "passed"
+        },
+        {
+          "name": "crashed-host-recovers-owned-stale-document-ingress",
+          "outcome": "passed"
+        },
+        {
+          "name": "incomplete-close-retains-ingress-until-bounded-recovery",
+          "outcome": "passed"
+        },
+        {
+          "name": "unowned-foreign-endpoint-is-preserved-before-bind",
+          "outcome": "passed"
+        },
+        {
+          "name": "disabled-restart-preserves-user-data-without-ingress",
+          "outcome": "passed"
+        },
+        {
+          "name": "gate-bypass-rejected-at-mutation",
+          "outcome": "rejected"
+        },
+        {
+          "name": "gate-bypass-rejected-at-reconciliation",
+          "outcome": "rejected"
+        },
+        {
+          "name": "premature-exclusive-ingress-release-rejected",
+          "outcome": "rejected"
+        },
+        {
+          "name": "stale-ingress-foreign-replacement-preserved",
+          "outcome": "rejected"
+        },
+        {
+          "name": "management-exact-preview-refuses-stale-basis",
+          "outcome": "passed"
+        },
+        {
+          "name": "management-original-preview-replay-after-disable-and-restart",
+          "outcome": "passed"
+        },
+        {
+          "name": "management-canonical-commit-and-local-visibility-are-distinct",
+          "outcome": "passed"
+        },
+        {
+          "name": "management-baseline-refresh-defect-rejected",
+          "outcome": "rejected"
+        },
+        {
+          "name": "installed-document-whole-journey-and-independent-domain",
+          "outcome": "passed"
+        },
+        {
+          "name": "installed-cold-required-revision-grant-and-optional-boundaries",
+          "outcome": "passed"
+        },
+        {
+          "name": "installed-management-original-receipt-after-lost-ack",
+          "outcome": "passed"
+        },
+        {
+          "name": "installed-failed-candidate-releases-real-asset",
+          "outcome": "passed"
+        },
+        {
+          "name": "installed-same-head-reconstruction-has-new-physical-owner",
+          "outcome": "passed"
+        },
+        {
+          "name": "installed-close-joins-pending-physical-acquisition",
+          "outcome": "passed"
+        },
+        {
+          "name": "installed-original-incomplete-cleanup-and-current-recovery",
+          "outcome": "passed"
+        },
+        {
+          "name": "installed-process-loss-refuses-fabricated-cleanup-and-fallback",
+          "outcome": "passed"
+        },
+        {
+          "name": "installed-drop-required-cold-contribution-rejected",
+          "outcome": "rejected"
+        },
+        {
+          "name": "installed-premature-held-native-asset-release-rejected",
+          "outcome": "rejected"
+        },
+        {
+          "name": "installed-four-mode-exact-lock-whole-journey",
+          "outcome": "passed"
+        },
+        {
+          "name": "installed-four-mode-output-validator-no-fallback",
+          "outcome": "passed"
+        },
+        {
+          "name": "external-signed-author-whole-journey",
+          "outcome": "passed"
+        },
+        {
+          "name": "external-signed-author-cold-negotiation",
+          "outcome": "passed"
+        },
+        {
+          "name": "installed-finite-intent-history-reserves-control-and-preserves-replay",
+          "outcome": "passed"
+        },
+        {
+          "name": "installed-finite-acquisition-history-retains-real-management-owner",
+          "outcome": "passed"
+        },
+        {
+          "name": "desktop-signed-update-held-old-sibling-and-dirty-state",
+          "outcome": "passed"
+        },
+        {
+          "name": "desktop-renderer-crash-and-original-main-exit-during-ack",
+          "outcome": "passed"
+        },
+        {
+          "name": "desktop-original-unknown-outcome-and-native-cleanup-debt",
+          "outcome": "passed"
+        },
+        {
+          "name": "desktop-admitted-recovery-joins-after-finalizing-cutoff",
+          "outcome": "passed"
+        },
+        {
+          "name": "desktop-stale-reviewed-request-refuses-without-effect",
+          "outcome": "passed"
+        },
+        {
+          "name": "desktop-actual-privileged-receiver-and-native-domain-fences",
+          "outcome": "passed"
+        },
+        {
+          "name": "desktop-unapproved-native-sender-defect-rejected",
+          "outcome": "rejected"
+        },
+        {
+          "name": "cohort-overlap-capacity-and-explicit-host-renewal",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-host-crash-recovers-original-native-custody",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-lost-stop-reply-joins-original-disposition",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-failed-preparation-releases-original-child",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-independent-stop-reserve-through-serving-host",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-late-A-reply-cannot-settle-B",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-request-id-only-reply-defect-rejected",
+          "outcome": "rejected"
+        },
+        {
+          "name": "cohort-original-stop-before-ready-and-protocol-debt",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-original-native-debit-through-stop",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-reserved-control-with-four-data-flights",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-bounded-replay-history-terminal-demand",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-original-outcomes-after-lost-replies",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-bounded-original-reservation-receipts",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-release-native-debit-before-exit-rejected",
+          "outcome": "rejected"
+        },
+        {
+          "name": "cohort-data-consumes-cancellation-reserve-rejected",
+          "outcome": "rejected"
+        }
+      ]
+    },
+    {
+      "node": "26.12.1",
+      "compiler": "7.0.2",
+      "observedNpm": "11.20.0",
+      "zip": {
+        "file": "/tmp/lmu-scale-main-delivery/native-library-evidence-node26-67bea1f.zip",
+        "sha256": "29a1976d9e036a5eed67556cbbc307f4fa6a5638a2b24e3d3ff7f56cc298ced4",
+        "bytes": 2729941
+      },
+      "archive": {
+        "file": "live-module-updates-0.2.0.tgz",
+        "sha256": "2f1120f039a40f92aff15c9d1857b9772b054a509f17802a93d4bce82ae94e05",
+        "integrity": "sha512-9yXSaFDnoZkeqrwfh/LsrhDaRAhvTYBE04QpMuKgV2ne6TW88wW2M1VMP3jd4kw7/TjjMGh/nCBA1mE/sbvr4A==",
+        "bytes": 32474
+      },
+      "packedSha256": {
+        "package/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "package/dist/features/update-operation/application/ports/adoption.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "package/dist/features/update-operation/testing/authority-contract.js": "5493b39c20ec039518d5ac8e1772a4f1e9ce4781929749c5b4e871da6f623783",
+        "package/dist/features/update-operation/testing/authority-evidence.js": "f2f5485012d6725beac6c544202c29e195c33b2d5370513e089f4b3d5a52c1e8",
+        "package/dist/features/update-operation/testing/authority-laws.js": "78fc617f79d9854daecfed31b6682933257493201b80c44b20584ebe2a886dca",
+        "package/dist/features/update-operation/application/ports/authority.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "package/dist/features/update-operation/application/cleanup-report.js": "6bbe0cafc4d1156ce7b30c6075e26c66d595b901f91694126c80511d9b4eb381",
+        "package/dist/features/update-operation/composition/create-update-runtime.js": "e3e4b07fcfcbb385860ef8feb0b5f0c779abf753650ca726144a1c51d0eb3e7c",
+        "package/dist/features/update-operation/application/generation.js": "aaf64e8e3a14490383a0dc62501f61b8ca419791c4139447706d80a01390d5ef",
+        "package/dist/index.js": "b197676055e880ad0db46c2673a1812053f27702683a419301dbd3d32568c4f0",
+        "package/dist/features/update-operation/application/invocation.js": "4cc4ccc8983cc8bafef7e2674b02a04c58b7ec2fa33c76b38604e9c9d5eba498",
+        "package/dist/features/update-operation/application/ports/invocation.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "package/dist/features/update-operation/application/ports/lifetime.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "package/dist/features/update-operation/application/models.js": "47c6a62d3f23781e32bfe24227960903fc8624d128d7e5e4103b89f225f6ec06",
+        "package/dist/features/update-operation/application/operation-state.js": "2482e02210f5dd8145f30e31ea590030c2d05de53e53a02b5b13a17c2b69286f",
+        "package/dist/features/update-operation/application/ports/preparation.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "package/dist/features/update-operation/adapters/resources.js": "218a080c91c4ca54e3a0420258b25a162ff624ca5c05a4479c4be71785ee57bb",
+        "package/dist/resources.js": "00052b61f02344173f59a5007098f0ab115c317f933d8bd03594dc7a4b7d7e26",
+        "package/dist/testing.js": "50f2b660f79d7d02d12bd282207af7a574d06ff2440e12cdef25fbefdc541a26",
+        "package/dist/features/update-operation/application/update-operation.js": "3691aeb32d3a58509e2b6c16c0094ded9fc7968efcb178004337a1d2c3e756cf",
+        "package/package.json": "c94999c7e26829d2cebb87d3b5fb55221a04787b46a31a5e0a9ef74f9ce24388",
+        "package/README.md": "9cd3d8bfd6e8bf57df2c61b92247fd99942b25db2d83b94700366736e0743115",
+        "package/dist/features/update-operation/application/ports/adoption.d.ts": "165648044139434abe9c6d9fd30d51148337f0ab272d8b4a70bd4c1b1afa19b2",
+        "package/dist/features/update-operation/testing/authority-contract.d.ts": "2f2bd30be4691361b8136a231313f97bd083a6a125869d9a8e2f8d226f6bbbaf",
+        "package/dist/features/update-operation/testing/authority-evidence.d.ts": "a5656dfd488b00d6381a84ea7bd6e3433724f9faa6ee77d856e53f5ffd843632",
+        "package/dist/features/update-operation/testing/authority-laws.d.ts": "57d8e3d93645d1af90e045b5669afcd9714f844398809d8298157b062eafe925",
+        "package/dist/features/update-operation/application/ports/authority.d.ts": "ead3b7bafc04985425ad3069d1fafe1d91da456107af7797921c8f1a178aacac",
+        "package/dist/features/update-operation/application/cleanup-report.d.ts": "7cc138633eca743d5355218a98f6e12f2a26cc46864903ce0b09859ff3085564",
+        "package/dist/features/update-operation/composition/create-update-runtime.d.ts": "a18c826efbfa91a18b2d32fe0447492156f8cfa386b8d8ea9e11d13d45e50448",
+        "package/dist/features/update-operation/application/generation.d.ts": "8b60b5863f3a17099d5ca2df6c855e871945f7ffbad8ecf27687e5d9ccae0a17",
+        "package/dist/index.d.ts": "cce2de43d04f3cea79759cd3041aedaa290dc27a294b3523bfc40b50ba195853",
+        "package/dist/features/update-operation/application/invocation.d.ts": "41045733d03db63ce5277e8b5a6de5a3b08a3d8798eece48c6a78fe5ba1ade24",
+        "package/dist/features/update-operation/application/ports/invocation.d.ts": "a16faeaef0b43dd8883218e518839bff8f3715aff9048f59f1c8c82db0cecbc2",
+        "package/dist/features/update-operation/application/ports/lifetime.d.ts": "34be0dc31fe93f71945e7c96f0449b86fcd9dd889683b47bb4d7f5d43ddb8813",
+        "package/dist/features/update-operation/application/models.d.ts": "358764358d18018e3eb97dc2b704bf854a6027b80b96e878b9160e9f503bd9e9",
+        "package/dist/features/update-operation/application/operation-state.d.ts": "ce2a86f5497f7707e313541152a6a75270ec75801f887830c40bc49b9cbcceeb",
+        "package/dist/features/update-operation/application/ports/preparation.d.ts": "3829deebc48b1d36b7ab37e784feb5ae6261fc337c77dfa8ac21cc0bf4e81e6b",
+        "package/dist/features/update-operation/adapters/resources.d.ts": "8ec4cf042a256d64e4c177ce4f902b52b43855c9bfd2127d5a713f215252f0a3",
+        "package/dist/resources.d.ts": "f629b3b2557670a984f0a781598c6906da7ec68da3ba1b9f609d82cb94d3afbc",
+        "package/dist/testing.d.ts": "9e798491ee9f873fa3158d13ffcaae9c6b14b6db28c94ecdda4f917b02fd4ccb",
+        "package/dist/features/update-operation/application/update-operation.d.ts": "adf510045231e652eb3db9fc66e28316811761866db5f68e0a784bf8cba66f33"
+      },
+      "originalReceiptSha256": {
+        "packed-consumers.json": "e6ffd47b26012a18dea0aae0dcbc54ab1dfaf50fd00cefe9da9c0b3c3c5da92f",
+        "postgres-authority/archive-provenance.json": "ebe524d4e274b44056885cff1d425ac7be073320f4d2bf59d25b865fcd7c5e01"
+      },
+      "consumerLockSha256": {
+        "ordinary-consumer-lock.json": "ea75129c9cc27715dc653129f64d29f148d174c9a168142b0ce999087b11ed2b",
+        "resources-consumer-lock.json": "f96a2d95f4e782b4fc451c050b1be32f4042ed3efa225e88fd4302723f650843",
+        "testing-consumer-lock.json": "2a5abdcab4992d46ffd6cb3585b8beec09325720aa8eae069b0a8302075f37b9",
+        "postgres-authority/consumer-lock.json": "54a972e8c3e2b176bc7d856b9a5fe9c4ae7029ba54ffcc8c124f8b6722e4776c"
+      },
+      "nativePgRows": [
+        {
+          "name": "existing-public-authority-laws",
+          "outcome": "passed"
+        },
+        {
+          "name": "useful-generation-retention-and-independent-domain",
+          "outcome": "passed"
+        },
+        {
+          "name": "native-owner-exclusion-and-reacquisition",
+          "outcome": "passed"
+        },
+        {
+          "name": "lost-intent-ack-no-preparation-or-replay",
+          "outcome": "passed"
+        },
+        {
+          "name": "committed-gap-reconstructs-original-head",
+          "outcome": "passed"
+        },
+        {
+          "name": "old-backend-commits-before-new-epoch",
+          "outcome": "passed"
+        },
+        {
+          "name": "new-epoch-fences-delayed-old-backend",
+          "outcome": "passed"
+        },
+        {
+          "name": "publication-completes-before-disable",
+          "outcome": "passed"
+        },
+        {
+          "name": "disable-completes-before-older-publication-readback",
+          "outcome": "passed"
+        },
+        {
+          "name": "disable-after-preparation-claim-before-acquisition",
+          "outcome": "passed"
+        },
+        {
+          "name": "publication-visibility-admission-gate",
+          "outcome": "passed"
+        },
+        {
+          "name": "reconciliation-visibility-admission-gate",
+          "outcome": "passed"
+        },
+        {
+          "name": "quiescent-renewal-preserves-canonical-head-and-history",
+          "outcome": "passed"
+        },
+        {
+          "name": "quiescent-renewal-joins-original-pending-publication",
+          "outcome": "passed"
+        },
+        {
+          "name": "crashed-host-recovers-owned-stale-document-ingress",
+          "outcome": "passed"
+        },
+        {
+          "name": "incomplete-close-retains-ingress-until-bounded-recovery",
+          "outcome": "passed"
+        },
+        {
+          "name": "unowned-foreign-endpoint-is-preserved-before-bind",
+          "outcome": "passed"
+        },
+        {
+          "name": "disabled-restart-preserves-user-data-without-ingress",
+          "outcome": "passed"
+        },
+        {
+          "name": "gate-bypass-rejected-at-mutation",
+          "outcome": "rejected"
+        },
+        {
+          "name": "gate-bypass-rejected-at-reconciliation",
+          "outcome": "rejected"
+        },
+        {
+          "name": "premature-exclusive-ingress-release-rejected",
+          "outcome": "rejected"
+        },
+        {
+          "name": "stale-ingress-foreign-replacement-preserved",
+          "outcome": "rejected"
+        },
+        {
+          "name": "management-exact-preview-refuses-stale-basis",
+          "outcome": "passed"
+        },
+        {
+          "name": "management-original-preview-replay-after-disable-and-restart",
+          "outcome": "passed"
+        },
+        {
+          "name": "management-canonical-commit-and-local-visibility-are-distinct",
+          "outcome": "passed"
+        },
+        {
+          "name": "management-baseline-refresh-defect-rejected",
+          "outcome": "rejected"
+        },
+        {
+          "name": "installed-document-whole-journey-and-independent-domain",
+          "outcome": "passed"
+        },
+        {
+          "name": "installed-cold-required-revision-grant-and-optional-boundaries",
+          "outcome": "passed"
+        },
+        {
+          "name": "installed-management-original-receipt-after-lost-ack",
+          "outcome": "passed"
+        },
+        {
+          "name": "installed-failed-candidate-releases-real-asset",
+          "outcome": "passed"
+        },
+        {
+          "name": "installed-same-head-reconstruction-has-new-physical-owner",
+          "outcome": "passed"
+        },
+        {
+          "name": "installed-close-joins-pending-physical-acquisition",
+          "outcome": "passed"
+        },
+        {
+          "name": "installed-original-incomplete-cleanup-and-current-recovery",
+          "outcome": "passed"
+        },
+        {
+          "name": "installed-process-loss-refuses-fabricated-cleanup-and-fallback",
+          "outcome": "passed"
+        },
+        {
+          "name": "installed-drop-required-cold-contribution-rejected",
+          "outcome": "rejected"
+        },
+        {
+          "name": "installed-premature-held-native-asset-release-rejected",
+          "outcome": "rejected"
+        },
+        {
+          "name": "installed-four-mode-exact-lock-whole-journey",
+          "outcome": "passed"
+        },
+        {
+          "name": "installed-four-mode-output-validator-no-fallback",
+          "outcome": "passed"
+        },
+        {
+          "name": "external-signed-author-whole-journey",
+          "outcome": "passed"
+        },
+        {
+          "name": "external-signed-author-cold-negotiation",
+          "outcome": "passed"
+        },
+        {
+          "name": "installed-finite-intent-history-reserves-control-and-preserves-replay",
+          "outcome": "passed"
+        },
+        {
+          "name": "installed-finite-acquisition-history-retains-real-management-owner",
+          "outcome": "passed"
+        },
+        {
+          "name": "desktop-signed-update-held-old-sibling-and-dirty-state",
+          "outcome": "passed"
+        },
+        {
+          "name": "desktop-renderer-crash-and-original-main-exit-during-ack",
+          "outcome": "passed"
+        },
+        {
+          "name": "desktop-original-unknown-outcome-and-native-cleanup-debt",
+          "outcome": "passed"
+        },
+        {
+          "name": "desktop-admitted-recovery-joins-after-finalizing-cutoff",
+          "outcome": "passed"
+        },
+        {
+          "name": "desktop-stale-reviewed-request-refuses-without-effect",
+          "outcome": "passed"
+        },
+        {
+          "name": "desktop-actual-privileged-receiver-and-native-domain-fences",
+          "outcome": "passed"
+        },
+        {
+          "name": "desktop-unapproved-native-sender-defect-rejected",
+          "outcome": "rejected"
+        },
+        {
+          "name": "cohort-overlap-capacity-and-explicit-host-renewal",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-host-crash-recovers-original-native-custody",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-lost-stop-reply-joins-original-disposition",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-failed-preparation-releases-original-child",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-independent-stop-reserve-through-serving-host",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-late-A-reply-cannot-settle-B",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-request-id-only-reply-defect-rejected",
+          "outcome": "rejected"
+        },
+        {
+          "name": "cohort-original-stop-before-ready-and-protocol-debt",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-original-native-debit-through-stop",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-reserved-control-with-four-data-flights",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-bounded-replay-history-terminal-demand",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-original-outcomes-after-lost-replies",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-bounded-original-reservation-receipts",
+          "outcome": "passed"
+        },
+        {
+          "name": "cohort-release-native-debit-before-exit-rejected",
+          "outcome": "rejected"
+        },
+        {
+          "name": "cohort-data-consumes-cancellation-reserve-rejected",
+          "outcome": "rejected"
+        }
+      ]
+    }
+  ]
+}

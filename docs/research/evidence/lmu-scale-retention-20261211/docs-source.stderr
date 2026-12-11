@@ -1,0 +1,8 @@
+$ pnpm run docs:check && pnpm run check:fast
+$ agent-teams-docs check
+$ pnpm run quality:compiler-floor && pnpm run quality:fms && pnpm run quality:topology && pnpm run quality:scope && pnpm run typecheck
+$ node scripts/check-compiler-floor.ts
+$ node scripts/check-feature-module.ts
+$ node scripts/check-quality-topology.ts --check
+$ agent-teams-foundation quality check --consumer . --scope-only
+$ stack-toolchain compile --project tsconfig.json && stack-toolchain compile --project tsconfig.portable.json && stack-toolchain compile --project tsconfig.tools.json && stack-toolchain compile --project tsconfig.tests.json
