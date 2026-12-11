@@ -98,9 +98,10 @@ const lostPublication: Case = async ({ host, start }) => {
   host.authority.publicationMode("lost-ack");
   const update = start("B");
   const publication = await update.firstPublication;
-  expect(publication.status === "unknown", "b6.publication-not-observed");
   await turns();
-  expect(update.inspect().publication.status === "unknown" && host.alive("A") && host.alive("B"), "b6.unknown-custody");
+  const originalOwnersRetained = host.alive("A") && host.alive("B");
+  expect(publication.status === "unknown" && update.inspect().publication.status === "unknown"
+    && originalOwnersRetained, "b6.unknown-custody");
   expect(host.authority.read().head.generationId === "B", "b6.actual-owner-committed");
   await view(host, "B:SEED");
   expect(host.authority.publicationCalls() === 1, "b6.no-duplicate-publication");

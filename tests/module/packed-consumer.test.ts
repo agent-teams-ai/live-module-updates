@@ -179,10 +179,11 @@ async function installedHistory(consumer: string, destination: string, artifact:
   compileConsumer(consumer, "tsconfig.history.json", sources, "index.d.ts");
   await writeFile(join(consumer, "run-history.mjs"), [
     'import { runHistoryWorkload } from "./history-out/history-workload.js";',
+    'import { inspect } from "node:util";',
     'const history = [];',
     'for (const limit of [64, 128, 256, 512]) {',
     '  try { history.push({ outcome: "passed", ...await runHistoryWorkload(limit) }); }',
-    '  catch (cause) { history.push({ limit, outcome: "failed", cause: cause instanceof Error ? cause.stack ?? cause.message : String(cause) }); }',
+    '  catch (cause) { history.push({ limit, outcome: "failed", cause: inspect(cause, { depth: 5, maxArrayLength: 20, maxStringLength: 4000 }) }); }',
     '}',
     'console.log(JSON.stringify({ outcome: history.every(row => row.outcome === "passed") ? "passed" : "failed", history }));',
   ].join("\n") + "\n");
