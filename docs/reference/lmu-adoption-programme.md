@@ -108,14 +108,15 @@ W5 и документация W6 могут идти параллельно с 
 
 ### Execution ledger — 2026-12-11
 
-Реализация в работе от main `e0b1ce2b67e3aab8a90a24dceea807fd7256f713`.
+Реализация в [PR #63](https://github.com/agent-teams-ai/live-module-updates/pull/63)
+от main `e0b1ce2b67e3aab8a90a24dceea807fd7256f713`.
 Локальный результат отдельного сценария не означает завершение полного этапа:
 окончательные source/run/merge identities добавляются после их получения.
 
 | WP | Текущее состояние | Реализация и проверяемый результат |
 | --- | --- | --- |
 | W0 | В работе | Один вход в README/docs/README, tutorial и выбор owning profile |
-| W1 | В работе | Maintained installed consumer: A → held A → publish B → useful B → nested A → retire/close; initial failure остаётся у caller |
+| W1 | В работе | Maintained installed consumer: A → held A → publish B → useful B → nested A → retire; второй B → C проверяет exact-owner cleanup; initial failure остаётся у caller |
 | W2 | В работе | Узкий memory owner и исполнение существующих восьми `authorityContractCases` через установленный testing entry |
 | W3 | В работе | Два независимых consumer domains и отдельные installation/lock receipts для retained и freshly packed artifacts |
 | W4 | В работе | Public-fact runbooks, имеющиеся recovery discriminators и новый runtime definite-refusal recovery |

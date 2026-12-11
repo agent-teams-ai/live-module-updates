@@ -15,7 +15,8 @@ Install LMU outside its repository and perform a useful live replacement:
 the original call and its nested invocation finish through A. The example
 checks actual owner release, refusal after close, compatibility before candidate
 evaluation, caller cleanup after failed construction and recovery from a
-definite publication refusal.
+definite publication refusal. A second replacement to C returns 84 and checks
+that retiring B closes B's exact owner while C remains usable.
 
 This is the ordinary **trusted cooperative, finite-work TEST profile**. The
 small in-memory authority belongs to this consumer. It is an executable recipe
@@ -24,8 +25,13 @@ isolation. Native-resource and persistent profiles have separate references.
 
 ## Prerequisites
 
-Use **Node 24.22.3 or 26.12.1**, npm supplied with that runtime, a writable empty
-directory and HTTPS access to `raw.githubusercontent.com`. Run the commands in
+Use **Node 24.22.3 or 26.12.1**, npm executing under that runtime, a writable empty
+directory and HTTPS access to `raw.githubusercontent.com`. Record the actual
+`node --version` and `npm --version`; a Node executable supplied separately
+does not imply a bundled npm. The retained production receipts record npm
+11.19.1 with Node24 and 11.20.0 with Node26. The fresh-agent guide reproductions
+also record the actually used npm 11.21.3 with Node26, separately from those
+historical producer inputs. Run the commands in
 a POSIX shell. No producer checkout, GM, EF, database, browser or registry token
 is needed. Windows readers can execute the same JavaScript files from their
 own shell; this exact shell transcript is the POSIX path.
@@ -68,7 +74,7 @@ if (!['24.22.3', '26.12.1'].includes(process.versions.node)) {
 }
 const base = 'https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/';
 const retention = 'e525b13352b2f17c3e04750797ec4fe899eacd5b';
-const examples = '08b547241cbdd67082a2714214b1b0e068f79645';
+const examples = '400d4d75731ce8df0e367167d328c4a4b2d4919b';
 const archivePath = 'tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/live-module-updates-0.1.0.tgz';
 const expectedSha256 = '031ce6ed83d25c95807117948642dc38aace357f96faeed42950d4fbcbe1a8c8';
 const integrity = 'sha512-c9q17K3gO4DZH3hbX1qDUXMcBEoXe5izhnhe/qNLHYOb/EHK/yGRye7gK+4URBfVmbJolq1IjqQYszXMbIhGng==';
@@ -136,9 +142,11 @@ Expected result:
   "next": 63,
   "retained": 42,
   "nestedGeneration": "A",
+  "successor": 84,
+  "exactOwnerBinding": true,
   "incompatibleBeforeEvaluation": true,
   "refusedAfterClose": true,
-  "releases": 2,
+  "releases": 3,
   "initialFailureReleases": 1,
   "publicationRefusalRecovered": true
 }
@@ -162,6 +170,11 @@ construction transfers it to the runtime. Generation-bound calls keep their
 generation across `await`; permission to commit effects still belongs to the
 current Host/effect receiver. These are separate contracts, described in
 [usage and ownership](../architecture/cooperative-operation-usage.md).
+
+Each preparation owner captures its own acquired resource, and its prepared
+entry and cleanup use that same resource. Do not bind cleanup to a shared
+"latest resource" variable: the subsequent B → C check proves that B's disposer
+releases B and preserves C. The example's observation map is not a lifetime owner.
 
 ### 3. Run the existing eight authority laws
 
