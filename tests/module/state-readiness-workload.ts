@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { inspect } from "node:util";
 import { createUpdateRuntime, type CleanupReport, type InvocationOutcome, type ModuleEntry, type UpdateRuntime } from "../../src/index.ts";
-import { fileOwner, observeNativeFile, type OwnedFile } from "./adoption-workload-host.ts";
+import { FileAcquisitionCleanupError, fileOwner, observeNativeFile, type OwnedFile } from "./adoption-workload-host.ts";
 import { candidate, type DocumentState, type Effect } from "./host-contract.ts";
 import { createNodeAuthority, type NodeStateAuthority } from "./native-node-authority.ts";
 
@@ -14,13 +14,23 @@ interface CaseReport {
   readonly observations: Record<string, unknown>;
   readonly failures: string[];
   nativeFiles: readonly (OwnedFile & { readonly alive: boolean })[];
+  readonly unresolvedAcquisitions: { readonly descriptor: number; readonly path: string; readonly failure: string }[];
   ownershipReleased: boolean;
   retainedDirectory?: string;
 }
 type FileOwner = ReturnType<typeof fileOwner>;
 const complete: CleanupReport = { complete: true, settled: true, debts: [] };
 const failure = (cause: unknown): string => inspect(cause, { depth: 8, maxArrayLength: 32, maxStringLength: 16_000, customInspect: false });
-const reportFor = (name: string): CaseReport => ({ name, outcome: "passed", observations: {}, failures: [], nativeFiles: [], ownershipReleased: false });
+const reportFor = (name: string): CaseReport => ({ name, outcome: "passed", observations: {}, failures: [], nativeFiles: [], unresolvedAcquisitions: [], ownershipReleased: false });
+function acquire(report: CaseReport, directory: string, generation: string, files: OwnedFile[], debt: ReadonlySet<string>): FileOwner {
+  try { return fileOwner(directory, generation, files, debt); }
+  catch (cause) {
+    if (cause instanceof FileAcquisitionCleanupError) {
+      report.unresolvedAcquisitions.push({ descriptor: cause.descriptor, path: cause.path, failure: failure(cause) });
+    }
+    throw cause;
+  }
+}
 function returned<T>(outcome: InvocationOutcome<T>, generation: string): T {
   assert.equal(outcome.status, "returned"); assert.equal(outcome.generationId, generation);
   return outcome.value;
@@ -48,6 +58,7 @@ async function finish<Args extends readonly unknown[], Result>(
   } catch (cause) { report.failures.push("cleanup: " + failure(cause)); }
   try { report.nativeFiles = files.map(file => ({ ...file, alive: observeNativeFile(file) })); }
   catch (cause) { report.failures.push("native observation: " + failure(cause)); }
+  if (report.unresolvedAcquisitions.length > 0) { report.ownershipReleased = false; }
   const discharged = report.ownershipReleased && report.nativeFiles.length === files.length && report.nativeFiles.every(file => !file.alive);
   if (discharged) {
     let action = "authority disposal";
@@ -74,7 +85,7 @@ async function readiness(premature: boolean): Promise<CaseReport> {
   let initial: FileOwner | undefined;
   let runtime: UpdateRuntime<readonly [], string> | undefined;
   try {
-    initial = fileOwner(directory, "A", files, debt);
+    initial = acquire(report, directory, "A", files, debt);
     const initialOwner = initial;
     runtime = createUpdateRuntime<readonly [], string>({
       domainId: report.name, authority,
@@ -83,11 +94,14 @@ async function readiness(premature: boolean): Promise<CaseReport> {
       compatibility: { check: () => ({ status: "compatible" }) },
       preparation: { open: () => {
         let owner: FileOwner | undefined;
+        let acquisitionFailure: FileAcquisitionCleanupError | undefined;
         let warming: Promise<void> | undefined;
         let preparedText: string | undefined;
         return {
           prepare: async () => {
-            const acquired = fileOwner(directory, "B", files, debt); owner = acquired;
+            let acquired: FileOwner;
+            try { acquired = acquire(report, directory, "B", files, debt); owner = acquired; }
+            catch (cause) { if (cause instanceof FileAcquisitionCleanupError) { acquisitionFailure = cause; } throw cause; }
             warming = (async () => {
               entered.resolve(); await resume.promise;
               acquired.use();
@@ -100,7 +114,8 @@ async function readiness(premature: boolean): Promise<CaseReport> {
             const issues: unknown[] = [];
             try { await warming; } catch (cause) { issues.push(cause); }
             let closed = complete;
-            try { closed = await (owner?.close() ?? Promise.resolve(complete)); } catch (cause) { issues.push(cause); }
+            try { closed = await (owner?.close() ?? Promise.resolve(acquisitionFailure
+              ? { complete: false, settled: true, debts: [acquisitionFailure] } : complete)); } catch (cause) { issues.push(cause); }
             if (issues.length > 0) { throw new AggregateError(issues, "initialization or native cleanup failed"); }
             return closed;
           },
@@ -110,7 +125,11 @@ async function readiness(premature: boolean): Promise<CaseReport> {
     const started = runtime.startUpdate({ attemptId: "ready-B", candidate: candidate("B") });
     assert.equal(started.status, "started");
     const handle = started.handle;
-    await entered.promise;
+    await Promise.race([entered.promise, handle.firstPublication.then(observed => {
+      throw new Error("candidate ended before the mandatory initialization gate", {
+        cause: { publication: observed, preparation: handle.inspect().preparation },
+      });
+    })]);
     if (premature) {
       assert.equal((await handle.firstPublication).status, "committed");
       const value = returned(await runtime.invoke(), "B");
@@ -179,7 +198,7 @@ async function retainedState(): Promise<CaseReport> {
     expansionEffects: authority.expansionEffects() });
   try {
     assert.deepEqual(authority.write("A", 0, "first\nδεύτερο😀\n"), { status: "written", revision: 1 });
-    initial = fileOwner(directory, "A", files, debt);
+    initial = acquire(report, directory, "A", files, debt);
     const initialOwner = initial;
     runtime = createUpdateRuntime<readonly [StateCommand], StateReply>({
       domainId: report.name, authority,
@@ -192,11 +211,15 @@ async function retainedState(): Promise<CaseReport> {
       } },
       preparation: { open: ({ request }) => {
         let owner: FileOwner | undefined;
+        let acquisitionFailure: FileAcquisitionCleanupError | undefined;
         return { prepare: () => {
           acquired += 1;
-          const acquiredOwner = fileOwner(directory, request.candidate.generationId, files, debt); owner = acquiredOwner;
+          let acquiredOwner: FileOwner;
+          try { acquiredOwner = acquire(report, directory, request.candidate.generationId, files, debt); owner = acquiredOwner; }
+          catch (cause) { if (cause instanceof FileAcquisitionCleanupError) { acquisitionFailure = cause; } throw cause; }
           return { invoke: entry(request.candidate.generationId, acquiredOwner) };
-        }, close: () => owner?.close() ?? Promise.resolve(complete) };
+        }, close: () => owner?.close() ?? Promise.resolve(acquisitionFailure
+          ? { complete: false, settled: true, debts: [acquisitionFailure] } : complete) };
       } },
     });
     const held = runtime.invoke("held");

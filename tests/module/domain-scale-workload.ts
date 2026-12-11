@@ -4,7 +4,7 @@ import { cpus, release, tmpdir, totalmem } from "node:os";
 import { basename, join } from "node:path";
 import type { InvocationOutcome, PublicationState, UpdateHandle, UpdateSnapshot } from "../../src/index.ts";
 import { candidate, type Reply } from "./host-contract.ts";
-import { createHost, fileOwner, observeNativeFile, workloadLimits,
+import { createHost, fileOwner, FileAcquisitionCleanupError, observeNativeFile, workloadLimits,
   type OwnedFile, type WorkloadHost, type WorkloadPhase } from "./adoption-workload-host.ts";
 
 const seed = 1797013302;
@@ -93,6 +93,7 @@ async function runDomains(count: 100 | 500, runId: string) {
   const checkpoints: { name: string; milliseconds: number; nativeFiles: number; registered: number; retained: number;
     acquiredFiles: number; liveByDomain: number[]; foreignAlive: boolean; rss: number; heapUsed: number }[] = [];
   const cleanupFailures: string[] = [];
+  const unresolvedAcquisitions: { descriptor: number; path: string; causes: string[] }[] = [];
   let directory: string | undefined;
   let sentinel: ReturnType<typeof fileOwner> | undefined;
   let outcome: "running" | "passed" | "failed" = "running";
@@ -102,6 +103,13 @@ async function runDomains(count: 100 | 500, runId: string) {
   let originalDebt: UpdateSnapshot | undefined;
   let unresolved: string[] = [];
   const event = (name: string, domain?: Domain) => { events.push({ name, domain: domain?.index, milliseconds: performance.now() - began }); };
+  function retainAcquisition(cause: unknown): void {
+    if (cause instanceof FileAcquisitionCleanupError) {
+      if (!unresolvedAcquisitions.some(value => value.descriptor === cause.descriptor && value.path === cause.path)) {
+        unresolvedAcquisitions.push({ descriptor: cause.descriptor, path: cause.path, causes: cause.errors.map(failure) });
+      }
+    } else if (cause instanceof AggregateError) { for (const child of cause.errors) { retainAcquisition(child); } }
+  }
 
   function expected(domain: Domain, generation = domain.generation): ExpectedView {
     return { generation, revision: 1, text: generation === "A" ? domain.initialText : domain.updatedText };
@@ -335,6 +343,7 @@ async function runDomains(count: 100 | 500, runId: string) {
     checkpoint("all-generation-owners-closed", 0);
     outcome = "passed";
   } catch (cause) {
+    retainAcquisition(cause);
     outcome = "failed"; originalFailure = { stage, cause: failure(cause) };
   } finally {
     // Recover through the original owners; one failure cannot abandon the other domains.
@@ -349,13 +358,16 @@ async function runDomains(count: 100 | 500, runId: string) {
         if (domain.held) { domain.heldResult = await domain.held; }
         assert.equal(domain.host.runtime.inspect().ownershipReleased, true);
         assert.equal(domain.host.identities.filter(observeNativeFile).length, 0);
+        assert.equal(domain.host.unresolvedAcquisitions.length, 0, "unregistered acquisition has no release proof");
       } catch (cause) { cleanupFailures.push(domain.id + ": " + failure(cause)); outcome = "failed"; }
       try {
         const snapshot = domain.host.runtime.inspect();
+        for (const cause of domain.host.unresolvedAcquisitions) { retainAcquisition(cause); }
         domain.final = { generation: domain.host.authority.observeHead().generationId,
           receiptCount: domain.host.authority.receipts().length, publicationCalls: domain.host.authority.publicationCalls(),
           ownershipReleased: snapshot.ownershipReleased, attempts: snapshot.attempts.length };
-        if (snapshot.ownershipReleased) { domain.host.authority.dispose(); }
+        if (snapshot.ownershipReleased && domain.host.unresolvedAcquisitions.length === 0
+          && domain.host.identities.every(file => !observeNativeFile(file))) { domain.host.authority.dispose(); }
       } catch (cause) { cleanupFailures.push(domain.id + "/final-evidence: " + failure(cause)); outcome = "failed"; }
     });
     try { await sentinel?.close(); assert.equal(foreignIdentities.filter(observeNativeFile).length, 0); }
@@ -364,7 +376,7 @@ async function runDomains(count: 100 | 500, runId: string) {
       .map(value => domain.id + "/" + value.handle.attemptId));
     const outstanding = [...foreignIdentities, ...domains.flatMap(value => value.host.identities)].filter(observeNativeFile);
     const discharged = domains.every(value => value.final?.ownershipReleased === true);
-    if (directory && outstanding.length === 0 && discharged && unresolved.length === 0) {
+    if (directory && outstanding.length === 0 && discharged && unresolved.length === 0 && unresolvedAcquisitions.length === 0) {
       try { rmSync(directory, { recursive: true, force: true }); }
       catch (cause) { cleanupFailures.push("remove released fixture tree: " + failure(cause)); outcome = "failed"; }
     }
@@ -372,9 +384,10 @@ async function runDomains(count: 100 | 500, runId: string) {
   const remainingNative = [...foreignIdentities, ...domains.flatMap(value => value.host.identities)].filter(observeNativeFile);
   return { count, targeted, heldCount, healthyChurn: targeted - heldCount - 4, expectedAttempts, expectedPlateau,
     generationEnvelope, descriptorHeadroom: headroom, runId, outcome, environment: observedEnvironment,
-    elapsedMilliseconds: performance.now() - began, originalFailure, cleanupFailures, unresolved,
-    retainedPaths: remainingNative.map(value => value.path),
-    ...(domains.some(value => value.final?.ownershipReleased !== true) || remainingNative.length > 0 || unresolved.length > 0 ? { retainedDirectory: directory } : {}),
+    elapsedMilliseconds: performance.now() - began, originalFailure, cleanupFailures, unresolved, unresolvedAcquisitions,
+    retainedPaths: [...new Set([...remainingNative.map(value => value.path), ...unresolvedAcquisitions.map(value => value.path)])],
+    ...(domains.some(value => value.final?.ownershipReleased !== true) || remainingNative.length > 0 || unresolved.length > 0
+      || unresolvedAcquisitions.length > 0 ? { retainedDirectory: directory } : {}),
     events, checkpoints, foreign: { identities: foreignIdentities.map(value => ({ ...value, liveAtEnd: observeNativeFile(value) })), rejectedReceipt: foreignReceipt },
     domains: domains.map(domain => ({ index: domain.index, id: domain.id, role: domain.role, expectedGeneration: domain.generation,
       observed: domain.final, freshCalls: domain.calls, heldRoot: domain.heldResult, phases: domain.phases,

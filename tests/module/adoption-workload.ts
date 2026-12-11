@@ -2,14 +2,16 @@ import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
 import { cpus, release, tmpdir, totalmem } from "node:os";
 import { join } from "node:path";
+import { inspect as describeFailure } from "node:util";
 import type { InvocationOutcome } from "../../src/index.ts";
 import { candidate, type Command, type Reply } from "./host-contract.ts";
 import { createNodeAuthority } from "./native-node-authority.ts";
-import { createHost, fileOwner, observeNativeFile, view, workloadLimits as limits,
+import { createHost, fileOwner, FileAcquisitionCleanupError, observeNativeFile, view, workloadLimits as limits,
   type OwnedFile, type WorkloadHost as Host, type WorkloadPhase as Phase } from "./adoption-workload-host.ts";
 export { observeNativeFile } from "./adoption-workload-host.ts";
 
 const seed = 1797013302;
+const failure = (cause: unknown): string => describeFailure(cause, { depth: 4, maxArrayLength: 8, maxStringLength: 1000, breakLength: Infinity });
 interface Series {
   readonly name: string; readonly concurrency: number; readonly milliseconds: number[];
   attempted: number; errors: number;
@@ -75,7 +77,10 @@ async function heldAndDebt(host: Host, session: Session) {
   for (let index = 1; index < held.length; index += 1) { host.barriers.resume("held-" + index); }
   await Promise.all(held.slice(1));
   const next = host.start("held-B");
-  await host.adopted("held-B");
+  await Promise.race([host.adopted("held-B"), next.completion.then(original => {
+    assert.equal(original.publication.status, "committed", "held replacement failed before useful adoption");
+    assert.equal(original.adoption.status, "observed", "held replacement did not become useful");
+  })]);
   assert.equal(next.inspect().publication.status, "committed");
   assert.equal(next.inspect().settled, false);
   observe(host, session, "A-held-B-useful", 2);
@@ -154,8 +159,16 @@ async function runSession(session: Session): Promise<void> {
   const directory = mkdtempSync(join(tmpdir(), "lmu-adoption-workload-"));
   const hosts: Host[] = [];
   const staticIdentities: OwnedFile[] = [];
+  const unresolvedAcquisitions: { descriptor: number; path: string; causes: string[] }[] = [];
   const staticAuthority = createNodeAuthority(session.id + "/static");
   let baseline: ReturnType<typeof fileOwner> | undefined;
+  function retainAcquisition(cause: unknown): void {
+    if (cause instanceof FileAcquisitionCleanupError) {
+      if (!unresolvedAcquisitions.some(value => value.descriptor === cause.descriptor && value.path === cause.path)) {
+        unresolvedAcquisitions.push({ descriptor: cause.descriptor, path: cause.path, causes: cause.errors.map(failure) });
+      }
+    } else if (cause instanceof AggregateError) { for (const child of cause.errors) { retainAcquisition(child); } }
+  }
   try {
     const host = await createHost(session.id + "/main", directory, session.phases, epoch); hosts.push(host);
     const siblingDirectory = join(directory, "sibling");
@@ -190,7 +203,8 @@ async function runSession(session: Session): Promise<void> {
     session.outcomes["siblingUsefulAfterMainShutdown"] = true;
     session.outcome = "passed";
   } catch (cause) {
-    session.outcome = "failed"; session.failure = String(cause);
+    retainAcquisition(cause);
+    session.outcome = "failed"; session.failure = failure(cause);
   } finally {
     for (const host of hosts) {
       host.barriers.releaseAll(); host.debt.clear();
@@ -198,26 +212,29 @@ async function runSession(session: Session): Promise<void> {
         await host.runtime.close(); await host.runtime.retryCleanup();
         assert.equal(host.runtime.inspect().ownershipReleased, true);
         assert.equal(host.identities.filter(observeNativeFile).length, 0);
-      } catch (cause) { session.cleanupFailures.push(String(cause)); session.outcome = "failed"; }
+        assert.equal(host.unresolvedAcquisitions.length, 0, "unregistered acquisition has no release proof");
+      } catch (cause) { session.cleanupFailures.push(failure(cause)); session.outcome = "failed"; }
+      for (const cause of host.unresolvedAcquisitions) { retainAcquisition(cause); }
       session.outcomes[host.runtime.inspect().domainId + "/finalOwners"] = {
         acquiredNativeFiles: host.identities.length, liveNativeFiles: host.identities.filter(observeNativeFile).length,
         ownershipReleased: host.runtime.inspect().ownershipReleased,
       };
-      if (host.runtime.inspect().ownershipReleased) { host.authority.dispose(); }
+      if (host.runtime.inspect().ownershipReleased && host.unresolvedAcquisitions.length === 0
+        && host.identities.every(file => !observeNativeFile(file))) { host.authority.dispose(); }
     }
     try { await baseline?.close(); assert.equal(staticIdentities.filter(observeNativeFile).length, 0); }
-    catch (cause) { session.cleanupFailures.push(String(cause)); session.outcome = "failed"; }
+    catch (cause) { session.cleanupFailures.push(failure(cause)); session.outcome = "failed"; }
     session.outcomes["staticFinalNativeFiles"] = staticIdentities.filter(observeNativeFile).length;
-    staticAuthority.dispose();
+    if (unresolvedAcquisitions.length === 0 && staticIdentities.every(file => !observeNativeFile(file))) { staticAuthority.dispose(); }
     const outstanding = [...staticIdentities, ...hosts.flatMap(host => host.identities)].filter(observeNativeFile);
     const unreleasedDomains = hosts.filter(host => !host.runtime.inspect().ownershipReleased)
       .map(host => host.runtime.inspect().domainId);
-    if (outstanding.length === 0 && unreleasedDomains.length === 0) {
+    if (outstanding.length === 0 && unreleasedDomains.length === 0 && unresolvedAcquisitions.length === 0) {
       try { rmSync(directory, { recursive: true, force: true }); }
       catch (cause) { session.cleanupFailures.push(String(cause)); session.outcome = "failed"; }
     } else {
       session.outcome = "failed";
-      session.outcomes["retainedResourceEvidence"] = { directory, outstanding, unreleasedDomains,
+      session.outcomes["retainedResourceEvidence"] = { directory, outstanding, unreleasedDomains, unresolvedAcquisitions,
         reason: "Keep the original resource paths until their actual owners can be recovered." };
     }
     session.elapsedMilliseconds = performance.now() - epoch;

@@ -24,10 +24,12 @@ source, admission and installed-package gates. PR #63 delivered the bounded
 W0–W8 adoption tranche; PR #64 clarified usage/authoring contracts. Their evidence
 remains historical and immutable. Neither qualifies the new API or scale cases.
 
-Current execution status: research, scratch-only history experiments and three
-independent planning review rounds are complete. The selected implementation is
-authorized. S1–S5 source and fixture changes are implemented; repeated code review,
-exact-head hosted qualification, merge and immutable artifact delivery remain pending. Update the ledger in section 11 with actual commit/run inputs.
+Current execution status: research and three independent planning review rounds
+are complete. S1–S5 source and fixture changes are implemented. The first full
+native correction checkpoint passed on both runtimes; repeated code review found
+and corrected additional test-custody failure paths. Final correction review,
+exact-head qualification, merge and immutable artifact delivery remain pending.
+Update the ledger in section 11 with actual commit/run inputs.
 Do not create a second status spreadsheet, issue tracker or mutable rule copy.
 
 Current authority is [AGENTS](../../AGENTS.md), the
@@ -669,12 +671,12 @@ with exact inputs, findings/corrections and evidence links as work happens.
 | Plan round 1 | Independent semantic, DX and scope critiques of full plan | Completed: 0 P1; 7 P2 observations covering 6 unique corrections; all corrected, see section 11.2 |
 | Plan round 2 | Material correction review with explicit resolutions | Original findings resolved; one further bounded-concurrency clarification corrected and verified in round 3 |
 | Plan round 3 | Fresh cross-lane acceptance/scope read | Completed: fresh reviewer 0 P1 / 0 P2 on corrected input, see section 11.2 |
-| S1 history | No inner scan; full finite replay/capacity/custody regression | Implemented; local H64/128/256/512 and installed current-package rows passed; hosted gates pending |
-| S2 first observation | Exact contract and complete adverse observation coverage | Implemented; 60 focused feature/history/native-FD tests passed, five isolated controls rejected; hosted gates and code review pending |
-| S3 selected scale | Installed 100/500-domain useful/isolated/native teardown rows; H64/128/256/512 | Source and locally installed 100/500 rows passed with 44/284 attempts and 111/551 plateaus; exact-head hosted proof pending |
-| S4 readiness/state | Concrete useful before/after readiness and selected retained access/effect policy | Three local source/installed cases passed, all seven native files released; final getter bytes await hosted proof |
+| S1 history | No inner scan; full finite replay/capacity/custody regression | Implemented; source and installed H64/128/256/512 passed, including hosted checkpoint a3a4b9e; final reviewed head still required |
+| S2 first observation | Exact contract and complete adverse observation coverage | Implemented; focused controls and complete hosted checkpoint passed; first-test primary/cleanup preservation corrected and reviewed |
+| S3 selected scale | Installed 100/500-domain useful/isolated/native teardown rows; H64/128/256/512 | Installed 100/500 rows passed with 44/284 attempts and 111/551 plateaus; later native acquisition/disposal corrections await final exact-head gates |
+| S4 readiness/state | Concrete useful before/after readiness and selected retained access/effect policy | Three installed cases passed on hosted checkpoint; later final-disposal and compound-acquisition controls retain original failure/custody and need final-head qualification |
 | S5 DX/version | Three entry paths; actual consumer simplification; 0.2 versus 0.1 public declaration/package proof | Source/version/routes and local installed current0.2/legacy0.1 proof implemented; new archive retention/tutorial pin pending |
-| Code review rounds | Independent initial review, correction review, final installed-consumer audit | Pending |
+| Code review rounds | Independent initial review, correction review, final installed-consumer audit | R1 completed, five unique P2 findings corrected; R2 compound acquisition/caller edge corrected, final cross-review in progress; fresh final audit pending |
 | Source PR / main | Exact reviewed head merged, both native runtimes and required checks passed on result | Pending |
 | Artifact retention / tutorial | Original successful CI-produced 0.2 archive retained; published install and final main verified | Pending |
 
@@ -757,5 +759,49 @@ copy was simplified to one capture during that run. Therefore the PASS belongs
 to its staged hashes; the final one-read getter receives the exact-head hosted
 campaign before merge. No platform gate is replaced by this local observation.
 
-Code review, hosted qualification, source/main merge, original new archive
-retention and the final published tutorial install remain unfinished.
+The [initial implementation packet](../research/evidence/lmu-scale-implementation-20261211/README.md)
+retains the original local inputs and failures. Full hosted run 48884315765 on
+`755421ad05d623dd0f62ee7a67b0cff4a758b47c` failed with 148/153 tests on each
+runtime: the current composed TEST manifest still requested old LMU 0.1, and
+the newly added observation assertion masked an existing negative custody oracle.
+The exact current dependency was corrected to 0.2.0; the combined original oracle
+still requires first unknown, latest unknown and independent native A/B custody.
+
+Checkpoint `a3a4b9e36ffd836f23e9acaaf47a9f964c3f5db7` passed complete hosted
+[run 48885908827](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48885908827):
+**155/155** on each Node 24.22.3 / 26.12.1, zero failures/cancellations/skips/TODOs,
+plus the aggregate native gate, portable authoring reference, admission, identity
+and CodeQL. This result belongs to that checkpoint, before the later compound
+acquisition-custody correction; it is not claimed as qualification of future bytes.
+
+### 11.4 Implementation review and failure-path corrections
+
+Three independent cross-lane R1 reviews each found 0 P1/2 P2: six observations
+cover five unique findings because two readers found the same S4 final-disposal
+escape. Their exact inputs, exclusions and findings are preserved in
+[semantics](../research/evidence/lmu-scale-implementation-20261211/reviews/lmu-scale-code-review-r1-semantics.md),
+[author](../research/evidence/lmu-scale-implementation-20261211/reviews/lmu-scale-code-review-r1-author.md)
+and [DX](../research/evidence/lmu-scale-implementation-20261211/reviews/lmu-scale-code-review-r1-dx.md).
+
+| Finding | Correction and targeted discriminator |
+| --- | --- |
+| Original first-publication test failure masked by cleanup failure | A local test helper retains both original errors; actual held preparation and successful owner release still occur in before/after fault probes |
+| Installed history report drops aggregate members/causes | Bounded Node formatter in the existing generated runner preserves primary, cleanup and nested ownership diagnostics; all four rows retain the selected markers |
+| S4 final disposal/removal escapes structured case reporting | Final action errors stay in the original case, retain its directory and allow later cases to report; actual source and two final-action fault profiles verify all three cases |
+| S3 logical release alone permits authority disposal | Require logical release and every independent exact native file witness to be closed |
+| Shared file acquisition fails after open before its owner is returned | Cover write/stat/identity/registration under exact descriptor cleanup and preserve both original and cleanup errors |
+| R2: acquisition and its cleanup both fail before caller assignment | TEST-only typed error carries unresolved descriptor/path and original causes; existing preparation custody reports incomplete cleanup; S3, S4 and the shared W5 caller retain the unresolved census and forbid disposal/path removal |
+
+R2 also checks that failed candidate initialization cannot leave the test driver
+waiting forever for a never-entered readiness or useful-adoption milestone.
+S4 uses its original first-publication observation; the legacy-compatible W5
+caller uses its original completion. Neither path introduces a timeout, retry,
+new production API or second lifecycle owner. Real A/B S4 file-failure probes
+return all three failed reports, retain both causes and exact still-open native
+descriptors, and never manufacture ownership release. The independent fault
+probe explicitly recovers only its injected descriptors after preserving those
+observations. Later shared-helper comment changes remain separate source hashes.
+
+Final correction review, fresh final audit, exact-head/main qualification,
+original successful-main archive retention and the published tutorial install
+remain unfinished. Agent review is not GitHub approval or the human trial #46.

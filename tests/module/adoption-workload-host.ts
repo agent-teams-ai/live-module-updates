@@ -7,6 +7,17 @@ import { createNodeAuthority } from "./native-node-authority.ts";
 export interface FileIdentity { readonly descriptor: number; readonly device: string; readonly inode: string }
 export interface OwnedFile extends FileIdentity { readonly path: string }
 
+/** The original close failed during acquisition. Descriptor/path identify unresolved custody, not release. */
+export class FileAcquisitionCleanupError extends AggregateError {
+  readonly descriptor: number;
+  readonly path: string;
+  constructor(descriptor: number, path: string, primary: unknown, cleanup: unknown) {
+    super([primary, cleanup], "file acquisition and original descriptor cleanup failed", { cause: { descriptor, path } });
+    this.name = "FileAcquisitionCleanupError";
+    this.descriptor = descriptor; this.path = path;
+  }
+}
+
 /** Inspect the kernel descriptor, including identity after descriptor-number reuse. */
 export function observeNativeFile(identity: FileIdentity): boolean {
   try {
@@ -25,11 +36,17 @@ export interface WorkloadPhase { readonly name: string; readonly generation: str
 export function fileOwner(directory: string, generation: string, identities: OwnedFile[], debt: ReadonlySet<string>) {
   const path = join(directory, generation);
   const descriptor = openSync(path, "wx+");
-  try { writeFileSync(descriptor, "owned document capability\n"); }
-  catch (cause) { closeSync(descriptor); throw cause; }
-  const stat = fstatSync(descriptor);
-  const identity = { descriptor, device: String(stat.dev), inode: String(stat.ino), path };
-  identities.push(identity);
+  let identity: OwnedFile;
+  try {
+    writeFileSync(descriptor, "owned document capability\n");
+    const stat = fstatSync(descriptor);
+    identity = { descriptor, device: String(stat.dev), inode: String(stat.ino), path };
+    identities.push(identity);
+  } catch (cause) {
+    try { closeSync(descriptor); }
+    catch (cleanup) { throw new FileAcquisitionCleanupError(descriptor, path, cause, cleanup); }
+    throw cause;
+  }
   let closed = false;
   return {
     use: () => { assert.ok(observeNativeFile(identity), "the exact native file is still owned"); },
@@ -56,6 +73,7 @@ export async function createHost(id: string, directory: string, phases: Workload
   const authority = createNodeAuthority(id);
   const barriers = createBarriers();
   const identities: OwnedFile[] = [];
+  const unresolvedAcquisitions: FileAcquisitionCleanupError[] = [];
   const debt = new Set<string>();
   const adopted = new Map<string, PromiseWithResolvers<void>>();
   const started = new Map<string, number>();
@@ -69,7 +87,12 @@ export async function createHost(id: string, directory: string, phases: Workload
   }
   function prepare(generation: string) {
     const began = performance.now();
-    const owner = fileOwner(directory, generation, identities, debt);
+    let owner: ReturnType<typeof fileOwner>;
+    try { owner = fileOwner(directory, generation, identities, debt); }
+    catch (cause) {
+      if (cause instanceof FileAcquisitionCleanupError) { unresolvedAcquisitions.push(cause); }
+      throw cause;
+    }
     const invoke: Entry = async (context, command) => {
       if ("barrier" in command) { await barriers.wait(command.barrier); }
       if (command.kind === "nested") {
@@ -103,8 +126,13 @@ export async function createHost(id: string, directory: string, phases: Workload
       initial: { candidate: candidate("A"), invoke: initial.invoke, release: initial.close },
       preparation: { open: context => {
         let owner: ReturnType<typeof prepare> | undefined;
-        return { prepare: () => { owner = prepare(context.request.candidate.generationId); return owner; },
-          close: () => owner?.close() ?? Promise.resolve(complete) };
+        let acquisitionFailure: FileAcquisitionCleanupError | undefined;
+        return { prepare: () => {
+          try { owner = prepare(context.request.candidate.generationId); return owner; }
+          catch (cause) { if (cause instanceof FileAcquisitionCleanupError) { acquisitionFailure = cause; } throw cause; }
+        }, close: () => owner?.close() ?? Promise.resolve(acquisitionFailure
+          ? { complete: false, settled: true, debts: [{ reason: "unresolved-file-acquisition",
+            descriptor: acquisitionFailure.descriptor, path: acquisitionFailure.path }] } : complete) };
       } },
       adoption: { args: [{ kind: "view" }], accept: value => {
         assert.ok(value.kind === "view");
@@ -115,7 +143,7 @@ export async function createHost(id: string, directory: string, phases: Workload
         return useful;
       } },
     });
-    return { authority, runtime, barriers, identities, debt, adopted: (generation: string) => adoption(generation).promise,
+    return { authority, runtime, barriers, identities, unresolvedAcquisitions, debt, adopted: (generation: string) => adoption(generation).promise,
       start: (generation: string, revision = "1"): UpdateHandle => {
         const value = candidate(generation);
         started.set(generation, performance.now());
