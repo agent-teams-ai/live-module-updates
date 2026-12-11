@@ -12,6 +12,11 @@ The [selected profile](../decisions/0001-cooperative-update-profile.md) and
 support limits and executed evidence. The package is not published to npm.
 Installed consumers use an exact qualified tarball and its integrity receipt.
 
+For the shortest runnable path, follow [your first live update](../tutorials/first-live-update.md).
+It uses the ordinary installed package and the existing consumer example. Return
+here for Host obligations, [incident actions](#diagnosing-and-recovering-an-operation)
+and [dependency upgrades](#support-and-independent-consumer-upgrades).
+
 ## What a project adopts
 
 Use the ordinary `live-module-updates` entry for the portable operation and its
@@ -371,6 +376,145 @@ Run the cases against each independently wired actual Host. This suite does not
 prove physical cleanup, effect policy, isolation, persistence, arbitrary
 concurrency or product admission. Those remain native/application scenarios;
 passing a simulated fixture is not qualification of its proposed real adapter.
+
+## Diagnosing and recovering an operation
+
+Keep the original `UpdateHandle`, its request and `completion` alongside current
+`handle.inspect()` and `runtime.inspect()` observations. Use the actual
+[update discriminants](../../src/features/update-operation/application/models.ts)
+and [generation cleanup fields](../../src/features/update-operation/application/ports/lifetime.ts)
+in the application's existing diagnostics. A displayed current head, an installed
+package and a successful useful call answer different questions from the original
+publication receipt. An observation does not authorize an effect or recovery action.
+
+In the table, `u` means `handle.inspect()`, `r` means `runtime.inspect()`, and `g`
+means the affected `candidateLifetime`, `predecessorLifetime` or entry in
+`r.generations`. Also inspect `u.unregisteredCleanup` when preparation acquired
+custody that could not be registered. Its absence does not fabricate a successful
+cleanup report.
+
+| Observed public facts | Action and completion evidence |
+| --- | --- |
+| `u.publication.status === "unknown"`; `u.holds` includes `publication` or `authority` | Retain the same handle/request. When the authority can answer, call `await handle.reconcile()` for that original attempt. Keep candidate and predecessor custody until the original outcome and actual authority calls settle. A different current head or timeout does not prove that the original request cannot commit. |
+| `u.publication.status === "rejected"` | Preserve `u.publication.receipt`, including its `request`, `previousHead` and `reason`. Let the losing candidate's owner finish cleanup. If an update is still wanted, read current owner conditions and prepare a new authorized attempt and generation; never edit the rejected request or replay its ID with a changed payload. |
+| `u.publication.status === "refused"` | Preserve the original request and `u.publication.reason`; this state has no receipt field. A conforming authority has definitely refused that request. Complete its candidate cleanup before relying on released capacity. A later update needs its own authorized transition. Missing receipts and pending requests belong to `unknown`. |
+| `u.publication.status === "committed"`, but `u.adoption.status` is `failed` or `superseded` | Keep publication and adoption as separate facts. Inspect `adoption.cause` for `failed`, or the actual later head for `superseded`; demonstrate useful behavior of the currently allowed generation. A later successful call does not rewrite the original probe. Returning to earlier application code is a new transition against current state and grants. |
+| `g.pendingWork > 0` or `u.holds` includes `work` | Await the original accepted calls and registered descendants. Keep new B admission separate from A's settlement. Cancellation or an abandoned observer does not prove that A stopped; the execution owner handles noncooperative work within its selected profile. |
+| `g.cleanup.latest.status === "pending"`, or `failed` with `retryable === false` | Observe the original native flight. Preserve malformed/abandoned-report evidence and its real owner; do not start a second cleanup or forget custody. Repairing an adapter or observing external release is not permission to rewrite its original report. |
+| `g.cleanup.latest.status === "settled"` with an incomplete `report`, or `failed` with `retryable === true` | After actual settlement, use `await handle.retryCleanup()` for its candidate/predecessor, or `await runtime.retryCleanup()` for runtime-owned debt, including the initial generation. Check `cleanup.latest`, `retryCount` and the native witness. Keep `cleanup.original` and the first completion unchanged. |
+| `close()` is pending, or its original result has `complete === false` | Keep the runtime owner reachable; inspect `r.attempts`, their `holds`, registered generations and unregistered cleanup. Wait for actual work/authority settlement and retry only eligible cleanup. After recovery, `runtime.inspect().ownershipReleased` must be true before the parent reports successful cleanup; repeated `close()` still returns the original Promise/result. |
+| Construction throws, or `u.preparation.status === "failed"` | Before successful construction, the caller still owns the initial lifetime. After preparation begins, inspect `preparation.cause`, the captured candidate owner and any `unregisteredCleanup`; close/recover that original owner, including late acquisitions. Keep the recovery handle outside any graph root whose construction may fail. |
+
+Admission limits identify which obligation to examine; they are not instructions
+to delete retained records:
+
+| Refusal and configured limit | Inspect and resolve |
+| --- | --- |
+| `startUpdate`: `attempt-capacity`; `maxAttempts` | Original history in `r.attempts`, including failed attempts. Existing matching replays remain available. History has no eviction/reset action; a later session needs the outer owner's completed shutdown/recovery policy. |
+| `startUpdate`: `candidate-capacity`; `maxCandidates` | `r.candidates`, pending preparation, unknown publication and failed-candidate cleanup. Finish the actual obligations or perform an eligible cleanup retry. |
+| `startUpdate`: `retention-capacity`; `maxRetainedPredecessors` | `r.retainedPredecessors`, `r.reservedPredecessors`, predecessor work and cleanup debt. A reservation and a physically retained generation are distinct facts. |
+| `invoke`: `work-capacity`; `maxActiveWork` | `pendingWork` across all generations, including registered descendants. Capacity returns after actual work settlement. |
+
+The authority may also have its own receipt capacity and reason string. That
+policy is separate from LMU's `StartRefusal` union; the native reference uses
+`receipt-capacity` and preserves pending requests and historical receipts. Raising
+limits requires consumer workload evidence. Starting another runtime over the
+same live authority does not free obligations or create a valid renewed session.
+
+### Executable runbook checks
+
+Use these existing scenarios to qualify the relevant action; they observe
+behavior rather than checking whether documentation contains a keyword:
+
+- [Complete operation cases](../../tests/features/update-operation/operation.test.ts)
+  cover lost acknowledgement, a pending original request, changed owner basis,
+  B superseded by C and immutable original cleanup debt after retry.
+- [Native Node/Chromium Host cases](../../tests/module/host-cases.ts), executed by
+  [the packed campaign](../../tests/module/operation-e2e.test.ts), cover
+  `lost-publication`, `late-publication`, `racing-updates`, `cleanup-debt`,
+  `receipt-capacity`, `pending-receipt-capacity` and `attempt-capacity` with real
+  routing/resource owners. The receipt-capacity cases directly exercise the
+  authority's definite refusal and preservation of original history.
+- [Budget cases](../../tests/features/update-operation/budget.test.ts) cover all
+  four LMU limits. `sixteen held operations saturate the domain across a live
+  generation change` demonstrates committed B with failed adoption, followed by
+  useful B when work capacity becomes available; the failure is not rollback.
+- [Invocation cleanup cases](../../tests/features/update-operation/invocation.test.ts)
+  distinguish an abandon-only native observation from an actually rejected
+  cleanup flight. Only the latter authorizes a separate retry.
+- [Ownership cases](../../tests/features/update-operation/ownership.test.ts) and
+  [initial recovery cases](../../tests/features/update-operation/recovery.test.ts)
+  preserve incomplete original close results while current ownership becomes
+  released, including unregistered native listener custody and caller-owned
+  initial construction failure.
+- [Actual authority-flight overlap](../../tests/module/owned-runtime-authority-discriminator.test.ts)
+  keeps a borrowed native FD while a publish reply or lookup remains active,
+  even after the original terminal receipt is known.
+
+For crash/restart or Desktop incidents, use the selected
+[PostgreSQL/process profile](../decisions/0005-postgresql-authority-reference.md)
+and [native document management reference](../../tests/qualification/desktop-document/README.md).
+The ordinary in-process tutorial does not add durable recovery. Capture the
+exact installed artifact/lock, runtime/profile, domain and attempt IDs, original
+request/result, current snapshot, owner and attempted action in the consumer's
+existing support record. Redact opaque basis, capability inputs and user data
+according to their owner's policy; diagnostics are not a second authority store.
+
+## Support and independent consumer upgrades
+
+The supported unit is an exact artifact with its accepted contracts, optional
+peers and executed Host/runtime profile. Use the
+[retained archive and original receipts](../../tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/README.md)
+for immutable install inputs and the [qualification matrix](../research/foundation-qualification-matrix.md)
+for source-bound behavior. The package version alone does not identify its
+bytes. The current accepted Node inputs are exactly **24.22.3** and **26.12.1**
+under [ADR-0007](../decisions/0007-dual-node-private-qualification.md); Electron
+keeps its own embedded runtime. A wider engine range or newer toolchain alone
+does not qualify another profile.
+
+| Consumer surface | Maintenance boundary |
+| --- | --- |
+| `live-module-updates` | Portable runtime contracts. Keep ordinary installed consumers independent of GM/EF and organization tooling in their runtime closure. |
+| `live-module-updates/resources` | Optional adapter to the selected public Resources peer. Qualify its actual version and native ownership; changing this peer must preserve ordinary root use without it. |
+| `live-module-updates/testing` | Development-time authority laws for each real adapter. Passing them does not add persistence, effect authorization or physical-cleanup guarantees. |
+
+Use a consumer-owned dependency PR to upgrade LMU itself:
+
+1. Record the old immutable archive URL/path, integrity, lock and accepted
+   profile. Select the new immutable input and read its actual contract changes.
+2. Install in that consumer without producer source aliases. Compile its public
+   entries and run its authority laws, useful replacement and applicable native
+   recovery/cleanup cases against the installed bytes.
+3. Preserve original failures and both pins in the PR evidence. Verify the
+   reviewed commit and resulting consumer main through its normal delivery gates.
+4. Replace the stable coordinator through that application's existing outer
+   handoff or controlled restart. Application generation A → B within a running
+   coordinator is a different operation. Do not transfer live handles or
+   unresolved custody to a newly constructed runtime by inference.
+5. Leave other consumers' locks, state, authority and lifecycle unchanged. Each
+   owner accepts its own upgrade; there is no fleet transaction or synchronized
+   release requirement. Dependency rollback also follows that consumer's outer
+   lifecycle and data-compatibility policy.
+
+An implementation fix preserves the accepted public contract and adds a
+meaningful reproducer plus affected regression checks. A contract change,
+optional-peer change or new runtime guarantee must state the changed boundary
+and required consumer qualification before adoption. Do not treat a private
+`0.1.0` package as a promise of stable public SPI or invent an LTS period.
+
+LMU maintainers own the operation and its shipped optional adapter. Consumers
+own their authority, state/effects, limits, loader and deployment. GM, EF,
+Resources and artifact producers retain their own mechanisms. Report a defect
+with the smallest useful reproduction, actual source/archive/lock/runtime,
+expected and observed public facts, original failure and remaining native owner;
+route it to the responsible component without cloning its implementation.
+
+Retained archives, provenance and historical reports stay immutable. A corrected
+delivery gets a new artifact identity and its own evidence. Any future support
+withdrawal names the affected input/profile, replacement or migration path,
+known limitations and responsible owner in the existing release/consumer record
+before adopters change their pins. Keep historical bytes and evidence available;
+retention establishes reproducibility, not an indefinite maintenance promise.
 
 ## Further adoption work
 
