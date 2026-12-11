@@ -1,0 +1,16 @@
+{
+  "command": [
+    "pnpm",
+    "docs:protocol:check"
+  ],
+  "cwd": "/tmp/lmu-scale-20261211",
+  "sourceCheckpoint": "7f9f744173bac0d7e276de63e0c572d79890dd4f",
+  "dirtyInput": "ledger evidence join only; raw evidence outside Docs catalog",
+  "startedAt": "2026-12-11T23:35:33.904947+00:00",
+  "completedAt": "2026-12-11T23:36:04.415479+00:00",
+  "exitCode": 0,
+  "unchangedTrackedInputCount": 438,
+  "evidenceTreeExcluded": true,
+  "stdoutSha256": "cd47c6f713768b690134204e9da5e7f2b651b2e4fac607c75a9e5ad465e7b57b",
+  "stderrSha256": "82714ab0d17a07115f87b8bb56dec0bb20cdce1f1f57bb063c4fe5d1b899de04"
+}

@@ -29,9 +29,11 @@ implementation review rounds are complete. S1–S5 source and fixture changes ar
 implemented. Reviewed source, final evidence head and resulting main passed
 159/159 native tests on each exact runtime, with no remaining P1/P2. PR #65 and
 the original-archive retention PR #66 are merged and their resulting main checks
-passed. The final retained-current consumer/tutorial and its exact-head/main
-delivery remain in progress.
-Update the ledger in section 11 with actual commit/run inputs.
+passed. The final retained-current consumer/tutorial, independent reviews and
+fresh published installation are recorded in section 11.7. This committed record
+binds the pre-merge inputs; the final delivery receipt on its associated PR
+records the subsequent exact-head checks, actual merge and resulting-main result.
+Update the ledger with actual commit/run inputs rather than predicting them.
 Do not create a second status spreadsheet, issue tracker or mutable rule copy.
 
 Current authority is [AGENTS](../../AGENTS.md), the
@@ -673,14 +675,14 @@ with exact inputs, findings/corrections and evidence links as work happens.
 | Plan round 1 | Independent semantic, DX and scope critiques of full plan | Completed: 0 P1; 7 P2 observations covering 6 unique corrections; all corrected, see section 11.2 |
 | Plan round 2 | Material correction review with explicit resolutions | Original findings resolved; one further bounded-concurrency clarification corrected and verified in round 3 |
 | Plan round 3 | Fresh cross-lane acceptance/scope read | Completed: fresh reviewer 0 P1 / 0 P2 on corrected input, see section 11.2 |
-| S1 history | No inner scan; full finite replay/capacity/custody regression | Implemented and qualified on reviewed source 48ed7704, including installed H64/128/256/512; main delivery remains below |
+| S1 history | No inner scan; full finite replay/capacity/custody regression | Implemented and qualified on reviewed source 48ed7704, including installed H64/128/256/512; successful main delivery is recorded below |
 | S2 first observation | Exact contract and complete adverse observation coverage | Implemented and qualified on reviewed source 48ed7704; original observation, actual authority-flight and primary/cleanup controls passed |
 | S3 selected scale | Installed 100/500-domain useful/isolated/native teardown rows; H64/128/256/512 | Final source passed installed 100/500 with 44/284 attempts and 111/551 plateaus; actual acquisition/disposal corrections reviewed and qualified |
 | S4 readiness/state | Concrete useful before/after readiness and selected retained access/effect policy | Final source passed all three installed cases and preserves final-disposal/compound-acquisition failures and actual custody |
-| S5 DX/version | Three entry paths; actual consumer simplification; 0.2 versus 0.1 public declaration/package proof | Source/version/routes delivered; final local Node 26 installed campaign passed current 0.2, legacy 0.1 and retained 0.2, including direct publication and unchanged sibling pin; published clean installation and final-head/main checks pending |
+| S5 DX/version | Three entry paths; actual consumer simplification; 0.2 versus 0.1 public declaration/package proof | Source/version/routes delivered; all three local installed roles passed; an independent reader executed the published retained 0.2 guide, strict public declarations and empty-cache offline reinstall; exact inputs and final delivery receipt are joined in section 11.7 |
 | Code review rounds | Independent initial review, correction review, final installed-consumer audit | Completed R1/R2/R3; all material findings corrected; fresh independent final source audit: 0 remaining P1/P2, see section 11.5 |
 | Source PR / main | Exact reviewed head merged, both native runtimes and required checks passed on result | Delivered: PR #65, main 67bea1f3, both runtimes 159/159 and all applicable checks passed; see section 11.6 |
-| Artifact retention / tutorial | Original successful CI-produced 0.2 archive retained; published install and final main verified | Archive delivered by PR #66 at main 2f027518, both runtimes 159/159; final retained-current harness, published tutorial and their final delivery remain pending |
+| Artifact retention / tutorial | Original successful CI-produced 0.2 archive retained; published install and final main verified | Original archive delivered by PR #66 at main 2f027518, both runtimes 159/159; retained-current harness and published installation independently verified; see section 11.7 and its associated PR receipt for final-head/main delivery |
 
 ### 11.1 Completion criteria
 
@@ -885,9 +887,10 @@ the existing maintainer review exception was used without weakening protections.
 
 The actual merged retention SHA now pins the final ordinary/publication/testing
 consumer route; the compatible example source remains separately pinned to
-`67bea1f3b8a914e9fa10e649191bf61c4f86299a`. The final clean published installation,
-review and resulting-main checks still remain required. There is no guessed
-retention SHA, self-referential placeholder or public npm release.
+`67bea1f3b8a914e9fa10e649191bf61c4f86299a`. At that retention checkpoint, clean published installation, final consumer
+review and resulting-main qualification remained separate delivery steps; section
+11.7 records their next evidence boundary. There is no guessed retention SHA,
+self-referential placeholder or public npm release.
 
 ### 11.7 Retained-current installed consumer and tutorial
 
@@ -920,7 +923,42 @@ linked. Original observation, current knowledge, useful adoption and actual
 retirement/custody remain separate contracts.
 
 Local qualification used explicitly recorded dirty input hashes; it is not
-final-head or Node 24 proof. The dedicated validation packet retains raw commands,
-outputs and receipts. Independent final code/guide review, a fresh installation
-following the published immutable guide, exact-head checks, merge and successful
-resulting main remain required before this increment is complete.
+final-head or Node 24 proof. The [delivery evidence packet](../research/evidence/lmu-retained-current-delivery-20261211/README.md)
+retains its 59 original output/input files and manifest in a 60-member archive.
+The previous output tree remains excluded from this new PASS claim.
+
+The final independent [harness review](../research/evidence/lmu-retained-current-delivery-20261211/final-harness-review.md)
+and [guide review](../research/evidence/lmu-retained-current-delivery-20261211/final-guide-review.md)
+found **0 actionable P1 / 0 actionable P2**. They bind the exact source/guide
+hashes, including the complete installed inventory and unchanged independent-pin
+proof. Neither reviewer authored these final changes or executed the local test.
+The actual five published files at
+`7f9f744173bac0d7e276de63e0c572d79890dd4f` equal those reviewed inputs; its production
+source tree remains `d245806aca9a8871abb9bf332d6cdd0686a2dd5a`.
+
+A fresh reader started only from the immutable published tutorial at that commit,
+without producer source checkout access. The untouched setup downloaded all four
+maintained consumer sources and the original retained archive over HTTPS. The
+clean install reproduced all eleven useful-result fields, including 42→63→84,
+held/nested A, exact cleanup and refusal recovery, then passed all eight public
+authority laws with eight disposals. Separate strict TypeScript 7.0.2 checking
+resolved the installed public declarations under the ES2024-only library profile.
+An additional independent directory with no node_modules and an initially empty
+cache completed offline npm ci from the vendored TGZ and lock, then reproduced
+both useful and authority outputs. The reader's report and raw packet preserve
+its tool-path and extra-export-probe mistakes separately from the unchanged
+published recipe. This is actual Node 26.12.1/npm 11.21.3 agent reproduction,
+not Node 24 proof, human trial #46, public npm release or product adoption.
+
+#### Final delivery receipt boundary
+
+This section and its packet are a pre-merge evidence snapshot. The
+[PR associated with the immutable published checkpoint](https://github.com/agent-teams-ai/live-module-updates/commit/7f9f744173bac0d7e276de63e0c572d79890dd4f)
+carries the continuation of this delivery record: complete reviewed final head,
+actual required check/run/job identities, fresh actor and effective rulesets,
+expected-head squash result, verified actual main/tree/author and successful
+resulting-main checks. Its final main artifact audit must inspect the actual
+retained-current receipt and both consumer locks on each runtime, preserving the
+three artifact roles. The pre-merge packet does not anticipate these results.
+Completion still requires every concrete result in section 11.1; a green source
+checkpoint or local install alone cannot satisfy that boundary.

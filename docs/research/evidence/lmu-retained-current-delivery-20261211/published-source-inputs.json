@@ -1,0 +1,14 @@
+{
+  "publishedSource": "7f9f744173bac0d7e276de63e0c572d79890dd4f",
+  "base": "2f02751878869634353806d83ce2420bac1ef6a0",
+  "publishedTree": "64f0d85053244abebe1fa7c108051d5d5cb9360e",
+  "productionTree": "d245806aca9a8871abb9bf332d6cdd0686a2dd5a",
+  "reviewedFileSha256": {
+    "README.md": "9e8fc20b5f5cb4bf1ef01f8f870367f422670fd71ee68a360cd9ac818bf48ab0",
+    "docs/tutorials/first-live-update.md": "3ccd710e3236c5eb540b4439f6392f86520feddb06fadb434e966c9ca6007228",
+    "docs/architecture/cooperative-operation-usage.md": "c429c6c53132b00b9a8f3e8834111669633134f3a65be9829e2213ea6ca76801",
+    "docs/reference/lmu-scale-and-continuity-plan.md": "1c6f0dc4f4bcddcdf78b9d9024afe75af4d3255ccfd6ec40f5a6bb10674a5a6a",
+    "tests/module/packed-consumer.test.ts": "562691032742273d410faa30a3866d760f63dc530ce5fe816abcbb8eeb8c78f3"
+  },
+  "match": "All five published bytes equal the exact independently reviewed local inputs; production tree unchanged from producer 67bea1f3."
+}

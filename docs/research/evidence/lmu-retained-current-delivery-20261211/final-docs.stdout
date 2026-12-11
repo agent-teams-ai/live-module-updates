@@ -1,0 +1,111 @@
+docs.check: success
+Project: agent-teams-ai/live-module-updates
+Catalog: complete (61 documents)
+Adoption: valid
+Root, Foundation and Stack resolve initialized TypeScript 7.0.2
+{
+  "standard": {
+    "id": "agent-teams.feature-module-standard",
+    "version": "v1.1",
+    "digest": "sha256:cfa088ef7396139554fe5e3bcc839271b23299c6b60c569a3a7f1cd7c9f0bc6c"
+  },
+  "module": "live-module-updates",
+  "files": 19,
+  "tests": 11,
+  "features": [
+    {
+      "id": "update-operation",
+      "name": "update-operation",
+      "root": "src/features/update-operation",
+      "depth": 1
+    }
+  ],
+  "metrics": [
+    {
+      "id": "update-operation",
+      "depth": 1,
+      "sourceFiles": 16,
+      "testFiles": 11,
+      "subFeatures": 0,
+      "groups": {}
+    }
+  ]
+}
+Foundation check: passed
+Foundation version: 4.0.3
+Coverage: selected
+Diagnostics: 0 error(s), 0 warning(s), 0 info
+
+quality.source-coverage: passed
+compile: passed
+{
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "",
+  "stderr": "",
+  "facts": {
+    "initiatingCause": "exit",
+    "completionRequestedBeforeExitObservation": false,
+    "observedExit": {
+      "exitCode": 0,
+      "signal": null
+    },
+    "lateFailureCodes": [],
+    "outputBounded": true,
+    "incompleteCustody": false
+  }
+}
+compile: passed
+{
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "",
+  "stderr": "",
+  "facts": {
+    "initiatingCause": "exit",
+    "completionRequestedBeforeExitObservation": false,
+    "observedExit": {
+      "exitCode": 0,
+      "signal": null
+    },
+    "lateFailureCodes": [],
+    "outputBounded": true,
+    "incompleteCustody": false
+  }
+}
+compile: passed
+{
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "",
+  "stderr": "",
+  "facts": {
+    "initiatingCause": "exit",
+    "completionRequestedBeforeExitObservation": false,
+    "observedExit": {
+      "exitCode": 0,
+      "signal": null
+    },
+    "lateFailureCodes": [],
+    "outputBounded": true,
+    "incompleteCustody": false
+  }
+}
+compile: passed
+{
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "",
+  "stderr": "",
+  "facts": {
+    "initiatingCause": "exit",
+    "completionRequestedBeforeExitObservation": false,
+    "observedExit": {
+      "exitCode": 0,
+      "signal": null
+    },
+    "lateFailureCodes": [],
+    "outputBounded": true,
+    "incompleteCustody": false
+  }
+}

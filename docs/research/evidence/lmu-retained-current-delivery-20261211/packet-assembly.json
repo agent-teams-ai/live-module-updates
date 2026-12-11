@@ -1,0 +1,21 @@
+{
+  "firstPackagingAttempt": {
+    "format": "USTAR",
+    "result": "failed",
+    "exception": "ValueError: name is too long",
+    "cause": "Original npm cache path exceeds USTAR path constraints.",
+    "observationProvenance": "Transcribed from the original exec tool output; this is packaging, not a qualification command.",
+    "incompleteArchive": "/tmp/lmu-final-delivery-assembly/published-reader-ustar-incomplete.tar.xz",
+    "bytes": 95604,
+    "sha256": "4a59d9a6b4e868313b0d815b09efed287ecf1e392078757c6d2f83bd7f85f61c"
+  },
+  "correction": "Use standard PAX format for original long cache paths, without changing the source files or omitting any manifest member.",
+  "finalPackaging": {
+    "format": "PAX",
+    "result": "passed",
+    "ordinaryMembers": 296,
+    "bytes": 104140,
+    "sha256": "5d0ab083a92d0d2280a95552739fe99225f56532573dafc6f64ac58a4206ca66",
+    "allOriginalMemberSizesAndHashesVerified": true
+  }
+}
