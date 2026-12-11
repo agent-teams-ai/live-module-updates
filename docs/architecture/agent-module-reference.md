@@ -64,6 +64,30 @@ Read the [LMU operation usage contract](cooperative-operation-usage.md),
 [GM-owned composition decision](../decisions/0003-composed-runtime-ownership.md)
 and the target product's accepted owner contracts before implementation.
 
+## Declare the consumer profile before implementing its adapter
+
+Keep one compact declaration in the product's existing architecture/adoption
+document, using the [foundation adoption record](application-foundation.md).
+Link the owning contracts instead of copying another specification, manifest,
+registry or status ledger. Resolve these fields for the actual consumer:
+
+| Declaration | Owning rule or evidence |
+| --- | --- |
+| Activation domain, coherent replacement unit, coordinator and authority owner | [Initial owner and domain](cooperative-operation-usage.md#constructing-and-transferring-the-initial-owner) |
+| Capability identity, meaningful result and input/output ownership | [Invocation outcomes and values](cooperative-operation-usage.md#calling-updating-and-observing-results) |
+| Exact code/config binding and mandatory readiness | [Preparation](cooperative-operation-usage.md#preparation-and-native-custody); use EF verification only when selected |
+| Finite calls, scoped stream, event ingress or another explicitly qualified shape | [Work boundary](cooperative-operation-usage.md#select-the-actual-work-boundary) |
+| Canonical state, permitted access by all retained generations, current grants and effect retry policy | [Compatibility](cooperative-operation-usage.md#compatibility) and actual receiver evidence |
+| Initial, partial, late and retired native custody with an independent cleanup witness | [Ownership and shutdown](cooperative-operation-usage.md#retirement-retries-and-shutdown) |
+| Published, usefully observed and fully released facts; progress transport | [Publication observation](cooperative-operation-usage.md#observe-publication-without-waiting-for-retirement) |
+| Finite budgets, competing requests, saturation and outer renewal/fallback policy | [Limits](cooperative-operation-usage.md#constructing-and-transferring-the-initial-owner), [update ordering](cooperative-operation-usage.md#calling-updating-and-observing-results), selected native profile |
+| Runtime/artifact/adapter pins and applicable positive, rejecting and recovery cases | [Support policy](cooperative-operation-usage.md#support-and-independent-consumer-upgrades), qualification matrix and cases below |
+
+Passing the eight public authority laws qualifies that authority contract only.
+Readiness, state/effect semantics and physical release require this consumer's
+own observations. A stronger profile is not selected merely by adding its name
+to this declaration. Keep a bounded explicit fallback when evidence is missing.
+
 ## Minimum live-update acceptance
 
 For every product-adopted live profile, qualify the actual Host and target
@@ -72,10 +96,12 @@ not product adoption.
 
 1. **Prepare safely:** compatibility and authority are checked before candidate
    evaluation or resource acquisition; failed, partial and late preparation
-   retain one truthful cleanup owner.
+   retain one truthful cleanup owner. Hold mandatory candidate startup and prove
+   that A remains useful until readiness allows B's first supported invocation.
 2. **Keep A useful:** hold a real admitted A operation and its actual resource.
    Publish compatible B; new calls use B while A's original nested/awaited work
-   remains bound to A.
+   remains bound to A. For a promised evolving-state profile, hold A through
+   B → C and qualify every still-permitted access by retained generations.
 3. **Fence effects:** A's continued computation does not preserve stale write
    permission. The actual effect receiver checks current grant, revision and
    generation at mutation time.
@@ -95,7 +121,8 @@ not product adoption.
    lifetime. Detached or opaque work is not automatically covered.
 9. **Recover honestly:** qualify disable/remove/restart and the process-loss
    cases promised by the selected profile, including unknown outcomes and
-   foreign-resource preservation.
+   foreign-resource preservation. Qualify the capability's business retry policy
+   separately from update reconciliation; a failed provider may have made an effect.
 10. **Preserve UI state where claimed:** a frontend adapter separately proves
     supported drafts, focus, subscriptions, pending actions and accessibility
     behavior across its actual renderer transition.

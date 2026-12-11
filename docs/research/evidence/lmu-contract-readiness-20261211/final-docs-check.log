@@ -1,0 +1,5 @@
+$ agent-teams-docs check --consumer . --profile docs.config.yaml
+docs.check: success
+Project: agent-teams-ai/live-module-updates
+Catalog: complete (60 documents)
+Adoption: valid

@@ -14,7 +14,12 @@ export interface PreparedGeneration<Args extends readonly unknown[], Result> {
 }
 
 export interface PreparationCustody<Args extends readonly unknown[], Result> {
-  /** Every acquisition and evaluation must be covered by this original owner. */
+  /**
+   * Every acquisition and evaluation belongs to this original owner. Resolve
+   * only when mandatory readiness permits the first supported invocation;
+   * intentional lazy work belongs to that invocation's contract and lifetime.
+   * Readiness grants neither publication nor business-effect authority.
+   */
   readonly prepare: () => PreparedGeneration<Args, Result> | PromiseLike<PreparedGeneration<Args, Result>>;
   /** Actual native close. LMU preserves the first flight and makes retries explicit. */
   readonly close: () => Promise<CleanupReport>;

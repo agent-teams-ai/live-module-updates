@@ -3,7 +3,7 @@ id: docs.reference.lmu-adoption-review-record
 type: reference
 status: proposed
 owner: live-module-updates/maintainers
-summary: "Источники, раунды проверки и исправления planning packet LMU adoption/DX; отдельный учёт content review и неисполненных будущих проверок."
+summary: "Источники, раунды проверки и исправления LMU adoption/DX: исторический planning packet и последующее уточнение контрактов перед внедрением."
 related:
   - docs.reference.lmu-adoption-programme
   - docs.reference.lmu-adoption-dx-plan
@@ -132,3 +132,60 @@ Root сверяет исправленные формулировки с actual 
 ## 8. Статус поставки планов
 
 Семь planning/research документов поставляются через [PR #62](https://github.com/agent-teams-ai/live-module-updates/pull/62) и доступны из existing documentation map. Independent content review завершён, findings исправлены; canonical authoring и recovery записаны выше. Published readback, применимые проверки, merge и resulting-main observations фиксируются в PR по фактическому результату. Planning packet сохраняет статус proposed; его доставка не разрешает реализацию W0–W7, новые product integrations или возобновление Runtime/Keeper.
+
+## 9. Contract-readiness successor — 2026-12-11
+
+Разделы 1–8 сохраняют исторические результаты planning PR #62. После отдельного поручения владельца W0–W8 реализованы и поставлены через [PR #63](https://github.com/agent-teams-ai/live-module-updates/pull/63); resulting main — `2036e7f62e47204ca2fe2416b7bde63a9a5a6a43`. Его [native run 48862580661](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48862580661) завершил Node 24.22.3 и 26.12.1: по 139 tests, zero failed/cancelled/skipped/TODO. Это отдельная выполненная работа, а не переименование первоначального planning review.
+
+Следующее поручение владельца — проверить фундаментальные live-update контракты и авторский DX перед массовым внедрением. Plugin/EF работа остаётся у другого исполнителя. Этот successor уточняет существующие контракты; новые runtime механизмы, типовые формы публичных портов, package pins, workflows и accepted ADR не меняются. JSDoc в production source меняет source/artifact input identities, хотя исполняемое поведение не меняется.
+
+### Аудит и независимое review
+
+Три независимых read-only направления проверили core semantics, state/lifetime evolution и developer experience. Они сопоставили public ports, реализацию, maintained fixtures и документацию. Нового подтверждённого P0/P1 дефекта runtime не установлено; это не утверждение об отсутствии всех ошибок или о готовности любого product profile.
+
+Три reviewers затем проверили фактический пятифайловый patch. Итог — **0 P1/P2**. Уточнены три формулировки: compatibility касается всех **still-permitted** accesses, fenced writer может получить заявленный отказ; exclusive handoff требует отдельной qualification; observation recipe нужен consumer, который действительно показывает progress, и не вводит обязательный UI. Published checkpoint `231cafd145d4cd71130299331a3b943f823bf415` побайтно сопоставлен с этими пятью файлами. Это внутреннее независимое review, не дополнительный GitHub APPROVED.
+
+| Неоднозначность до уточнения | Owning contract после уточнения |
+| --- | --- |
+| Можно ли опубликовать B до готовности обязательных зависимостей? | `prepare()` завершается только после mandatory first-call prerequisites; lazy acquisition допускается в явно принятом lifetime capability |
+| Достаточно ли compatibility только между B и C? | Host state/effect contract учитывает каждый ещё разрешённый доступ active и retained generations, включая удерживаемую A; автоматическая миграция не подразумевается |
+| Означает ли failed business call отсутствие эффекта? | Нет; idempotency/effect-status policy принадлежит business owner, update attempt ID не является business deduplication key |
+| Можно ли использовать adoption probe как dry-run или readiness gate? | Это реальный post-commit вызов с собственной effect policy; его неуспех не отменяет publication или уже принятые эффекты |
+| Как упорядочиваются одновременные updates? | Победителя определяет conditional publication; нет implicit FIFO, latest-wins, rebase или replay проигравшей попытки |
+| Какие работы удерживают старую генерацию? | Finite calls, scoped streams и явно управляемый ingress определяются выбранным профилем; autonomous loops и exclusive resources требуют соответствующей qualification |
+| Снимок ли аргументы и probe input? | LMU не обещает deep clone/freeze; owned/borrowed/snapshot semantics объявляет capability |
+| Когда показывать пользователю «обновлено»? | Publication, useful B observation и retirement наблюдаются раздельно; новый public notification API не вводится |
+
+Правила находятся в [owning usage guide](../architecture/cooperative-operation-usage.md) и JSDoc `preparation`, `invocation`, `adoption`, а компактная consumer declaration — в [agent module reference](../architecture/agent-module-reference.md). Этот record не создаёт второй контракт или отдельный canonical backlog.
+
+### Независимое авторство другого полезного модуля
+
+Свежий агент прочитал tutorial и связанные public contracts на `2036e7f…`, затем самостоятельно написал editorial-report capability и Host. Он не копировал maintained whole consumer. Это проверка самостоятельного авторства на существующем контракте, а не испытание понятности новых формулировок PR #64. A возвращает заголовки документов, B — per-document word counts и сводку. Host владеет документами, revision, grant и audit effects. Единственный переиспользованный consumer helper — tutorial-linked finite TEST authority на `400d4d75731ce8df0e367167d328c4a4b2d4919b`; механически подтверждённая правка ограничена заменой source import на public package entry.
+
+Использован установленный retained archive `0.1.0`: producer `31e19fb825d8652bd709a30ec292fe281bf1edb9`, retention `e525b13352b2f17c3e04750797ec4fe899eacd5b`, SHA-256 `031ce6ed83d25c95807117948642dc38aace357f96faeed42950d4fbcbe1a8c8`. Все 41 installed archive member побайтно совпали; workspace-link отсутствует. Это проверка authoring через неизменяемый поддержанный input, не package build из нового comment-only source.
+
+| Фактически исполненная проверка | Результат |
+| --- | --- |
+| Strict TypeScript 7.0.2 до первой попытки | PASS; ES2024, без Node/DOM ambient libraries и skipLibCheck |
+| Первая совместная scenario/laws попытка | 8 PASS / 1 FAIL: handwritten oracle ошибочно ожидал 12 слов вместо 6 + 5 = 11 |
+| Existing public authority laws внутри этой попытки | 8/8 PASS; все 8 fixtures disposed |
+| Strict TypeScript после исправления oracle и matching adoption predicate | PASS |
+| Повтор только затронутого авторского сценария | 1/1 PASS; нового combined 9/9 run не было |
+
+Успешный сценарий наблюдал useful B при удерживаемой A, незавершённый update completion до release A, bound nested work на A, exact renderer retirement после её завершения и close с `ownershipReleased: true`. Incompatible revision отклонён до открытия preparation owner и приобретения ресурса. Business-вызов A записал один Host audit effect и затем завершился `failed`; trace подтверждает отсутствие автоматического повторения на B. Это **in-memory renderer ownership**, без новых FD/DOM/socket/process/persistence гарантий.
+
+Исходная failed попытка, ошибочный oracle и последующая correction сохранены. Также сохранены download timeout, преждевременно запущенный npm относительно ещё выполнявшегося local setup, inherited npm configuration warning и SyntaxError первого evidence-aggregation script. Local archive provision в итоге успешно сверил digest; отдельный authorized GitHub base64 fetch дал те же байты и записал final vendor input. Final installed-member comparison снял неоднозначность фактического input, но не превратил provisioning в clean-machine install.
+
+Начало exercise: `2026-12-11T20:24:15Z`; первый useful A — через 388.084 s, первый полностью проверенный useful B при held A — через 406.775 s. В интервалы входят чтение, написание, provisioning failure, задержки shared executor и исправление oracle. Это **не human trial #46, не измерение обычного времени разработчика и не LMU performance benchmark**. Initial-construction failure и partial/late preparation responsibilities объяснены по контракту, но здесь отдельно не fault-injected. Восемь authority laws не заменяют whole-Host qualification.
+
+Полный immutable [authoring packet](../research/evidence/lmu-contract-readiness-20261211/authoring-packet.zip) содержит исходники, original failure, исправленный сценарий, command receipts и исходный отчёт. [Machine-readable evidence](../research/evidence/lmu-contract-readiness-20261211/authoring-evidence.json) доступно отдельно. [Manifest и review/validation identities](../research/evidence/lmu-contract-readiness-20261211/manifest.json) связывают сохранённые bytes и ограничения. Архив — датированное evidence; его программы не являются новым поддерживаемым SDK, authority implementation или test runner.
+
+Отдельный независимый аудит evidence и отдельное review этого раздела завершились с 0 P1/P2. Проверены assertions, original/corrected diff, archive/installed identities и command records. Для завершающих cleanup assertions доказательством служит exit 0 receipt 22: сам `scenario.json` записывается до этих assertions и отдельно их успешность не доказывает. Повторные tests для content review не запускались.
+
+### Граница готовности и последующее внедрение
+
+Для уже выбранного cooperative finite-work профиля новый публичный механизм не потребовался. Проектам следует определить смысл capability/state/effects и пройти существующую acceptance на собственных owners; девять строк consumer declaration не заменяют эти проверки. Потребности нового профиля остаются у соответствующего владельца: continuous-admission renewal при bounded history, mixed-schema evolution с retained A, autonomous event/service loops и exclusive-resource handoff не получают гарантий от одного чтения этой документации. Существующий bounded coordinator и qualified quiescent renewal не объявляются бесконечным always-on решением.
+
+Новый progress subscription/awaitable, универсальный serializer, migration engine, Host SDK или второй lifecycle manager не добавлены. Дополнительный shared API оправдан только совпавшими реальными потребностями независимых consumers. Human #46 и product qualification сохраняют собственные границы. Runtime/Keeper pause не снята.
+
+Локальный `pnpm docs:protocol:check`, published readback, применимые exact-head checks, merge и resulting-main observations этого successor фиксируются для фактической версии в [PR #64](https://github.com/agent-teams-ai/live-module-updates/pull/64). Результаты #63 не подставляются вместо проверок нового head.
