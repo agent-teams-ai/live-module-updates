@@ -33,9 +33,18 @@ or implementation responsibilities of LMU.
 | --- | --- |
 | Selected cooperative operation and native fixtures | Main `e525b13352b2f17c3e04750797ec4fe899eacd5b` passed [Native 48583365598/1](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48583365598): 138/138 separately on Node 24.22.3 and 26.12.1, zero failures/cancellations/skips/TODOs. [Packed 48583365474/1](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48583365474) passed 49/49. The PostgreSQL/native report is complete, with eight authority laws and 64 rows: 53 positive and 11 expected refusals. Nested reports are not extra runner-test totals. No new independent missing LMU mechanism has been identified in this accepted profile. |
 | Exact private delivery | #58 qualified producer source `31e19fb825d8652bd709a30ec292fe281bf1edb9`; #59 retained its original archive at merged commit `e525b13352b2f17c3e04750797ec4fe899eacd5b`. The [retention packet](../../tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/README.md) owns the 30,580-byte/41-member archive, its SHA-256/SRI and unchanged producer receipts. This selected private delivery does not require npm publication. |
-| Repository readiness | Finish and record ordinary portable Docs adoption, supported Central individual registration and actual required-check verification through [BOOTSTRAP](../../BOOTSTRAP.md). This is independently available LMU work. A successful source inspector remains `configured_not_qualified`; neither that result nor passing CI proves effective remote enforcement or product admission. Each changed head needs its applicable checks, ordinary merge and resulting-main verification. |
+| Repository readiness | [LMU #60](https://github.com/agent-teams-ai/live-module-updates/pull/60) delivered portable Docs at merged main `0716fed281fcffacd10e3dce9973a9aca903ed0e`; native/admission checks passed on that main. [Central #595](https://github.com/agent-teams-ai/.github/pull/595) merged the individual registration as pending. Strict identity ruleset `29291406` and native/admission ruleset `29291958` are installed; existing rule `28503084` is unchanged. The [readback](../research/evidence/lmu-required-checks-20261211/readback.json) is `configured_not_live_qualification`, while the source inspector remains `configured_not_qualified`. Full ordinary Central admission still needs its governance owner's source successor. [BOOTSTRAP](../../BOOTSTRAP.md) owns the exact delivery, permissions and check-source distinctions. |
 | A.1 independent human acceptance | [#46](https://github.com/agent-teams-ai/live-module-updates/issues/46) remains open with no real human result at this checkpoint. Use its prepared protocol with one independent developer who has not seen the example, prior reproduction or walkthrough. Preserve `humanTrial=false` and `handsOnTimeMeasured=false` on the existing agent artifact. Record actual hands-on/wait time, useful signed contribution, refusal, disable/remove and friction; fix only demonstrated defects through normal review and qualification. |
 | Downstream product and stronger profiles | [Orchestrator #174](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/174), observed at `2bbe160938b59530513cd345744c0741cd14476d`, is a private installed-archive TEST candidate and retains `productionAdmission:false`. Its owning delivery is separate. H1/H2, Runtime C0–C3, production I and actual J management/UI acceptance retain their original requirements; their missing owners are not implemented inside LMU. The Runtime/Keeper pause applies before any dependent continuation. |
+
+The required-check installation is an actual owner Settings observation with
+API readback of both new rulesets, not a new live merge-denial qualification.
+Identity success belongs to PR #60 head `b9d337290240904c2933a914ead0a0e63437ed9a`;
+the three native/admission contexts succeeded on main `0716fed281fcffacd10e3dce9973a9aca903ed0e`.
+No four-context success is claimed on the squash main SHA. The original failed
+Native and Packed attempts remain linked beside their successful later attempts
+in [BOOTSTRAP](../../BOOTSTRAP.md). Its administrative API 403 is a capability
+limit; the observed owner route completed installation and readback independently.
 
 ### Supported private delivery contract
 
@@ -62,9 +71,11 @@ permission provider, provider loop, native sandbox or production admission.
 
 ### Remaining execution order
 
-Complete independently available repository onboarding and current navigation;
-deliver the actual change through review, applicable exact-head checks, ordinary
-merge and resulting-main checks. Preserve the already qualified private archive.
+Preserve delivered portable Docs, the installed strict required checks and the
+already qualified private archive. Deliver each further authorized LMU change
+through review, applicable exact-head checks, ordinary merge and resulting-main
+checks. Full ordinary Central admission retains its separate governance owner;
+pending individual registration and configured rules do not complete that gate.
 Keep A.1 ready for the genuine independent participant and record a result only
 after that trial occurs. Repair any demonstrated LMU defect through the same
 delivery path. The wider A–J programme remains documented below with its original

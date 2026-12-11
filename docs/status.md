@@ -18,6 +18,21 @@ completion map links the original runs and the
 [A.1 #46](https://github.com/agent-teams-ai/live-module-updates/issues/46) still
 requires an independent previously unexposed human participant.
 
+The repository-readiness successor is now delivered:
+[LMU #60](https://github.com/agent-teams-ai/live-module-updates/pull/60) merged
+as `0716fed281fcffacd10e3dce9973a9aca903ed0e` with portable Docs and successful
+resulting-main native/admission checks. Identity success is recorded separately
+on reviewed PR head `b9d337290240904c2933a914ead0a0e63437ed9a`.
+[Central #595](https://github.com/agent-teams-ai/.github/pull/595) merged the
+individual registration as pending, with its selected CI and Node24 push
+workflows successful. The [required-check installation readback](research/evidence/lmu-required-checks-20261211/readback.json)
+records active strict identity and native/admission rules while preserving the
+existing history/review rule. Its result is `configured_not_live_qualification`;
+the successful owner Settings route closes the former installation/readback
+gap despite the integration's administrative API 403. Full ordinary Central
+admission and the real human trial remain open. [BOOTSTRAP](../BOOTSTRAP.md)
+links the exact runs, original failed attempts and observed permission limits.
+
 The dated checkpoints below retain their original evidence and limits. This
 page is navigation, not another package, qualification or required-check registry.
 The [delivery plan](plans/foundation-delivery-plan.md) records proposed work;
