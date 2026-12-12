@@ -30,6 +30,7 @@ await test("installed PostgreSQL Host preserves durable originals, runtime custo
         "lost-acquisition-keeps-original-owner-and-closed-startup",
         "lost-commit-ack-exact-replay-at-full-capacity",
         "lost-canonical-readback-close-recovers-before-runtime-join",
+        "older-canonical-readback-cannot-undo-newer-disable-or-basis",
         "admitted-old-native-commit-serializes-before-successor-epoch",
         "old-admitted-preparation-cannot-publish-after-recovery-epoch",
         "conditional-publication-rejects-stale-head",

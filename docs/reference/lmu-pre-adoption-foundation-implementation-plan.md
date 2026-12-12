@@ -698,24 +698,25 @@ boundaries, complete source coverage and suppression checks with zero diagnostic
 no policy waiver or rule relaxation was introduced. This correction does not
 relabel the failed `cd0ea6` workflow as successful. That source did not contain
 the forthcoming installed Host suite, so its 160/160 results do not qualify the
-new 18 cases below. The corrected combined candidate still needs its own CI.
+new cases below. The corrected combined candidate still needs its own CI.
 
 ### 14.11 Installed PostgreSQL Host census — implemented and reviewed, native pending
 
 The seven new Host test files are implemented. The top-level test requires an
-exact **12 authority + 6 process = 18 case** census, each with a passed outcome,
+exact **13 authority + 6 process = 19 case** census, each with a passed outcome,
 and a complete process receipt. Both workers compile against the actual packed
 0.4.0 public exports with ordinary unpatched MikroORM7.2.13 peers. The latest
 full tests project strict compilation, strict installed compilation of both
 workers and stock type-aware lint on all seven files passed; lint used the
 existing 200 rules without suppressions. These are local source/consumer gates.
-**All 18 native cases remain pending before the next push and CI execution.**
+**The combined 19-case candidate requires its own native CI result.**
 
 | Lane | Exact case name | Main discriminator |
 | --- | --- | --- |
 | Authority | `lost-acquisition-keeps-original-owner-and-closed-startup` | Lost acquire reply retains the original epoch; separate same-PID Worker realm cannot attach |
 | Authority | `lost-commit-ack-exact-replay-at-full-capacity` | Exact original receipt/replay at capacity; first publication observation remains unknown |
 | Authority | `lost-canonical-readback-close-recovers-before-runtime-join` | Close recovers the original publication before awaiting runtime shutdown |
+| Authority | `older-canonical-readback-cannot-undo-newer-disable-or-basis` | An actual older response arrives after acknowledged disable and basis changes without restoring stale admission |
 | Authority | `admitted-old-native-commit-serializes-before-successor-epoch` | Original backend blocks the successor; delayed actual COMMIT precedes epoch acquisition |
 | Authority | `old-admitted-preparation-cannot-publish-after-recovery-epoch` | Held original preparation cannot publish after its epoch is fenced |
 | Authority | `conditional-publication-rejects-stale-head` | A different winner preserves its receipt and rejects the stale candidate |
@@ -742,3 +743,43 @@ either guard. The held-A case now suspends actual invocation work, not preparati
 Cleanup cases independently observe both the original descriptor and the durable
 released flag. No remaining material source finding was reported after those
 corrections; actual native execution and final combined/merge gates remain open.
+
+The final scope/acceptance review of `1fd4d9d8` found no material implementation
+or profile-limit finding, but identified one missing deterministic schedule in
+the accepted overlapping-mutation row. The added nineteenth case holds the real
+original PostgreSQL DataRow through ReadyForQuery, completes disable and basis
+invalidation through another pool connection, then delivers those unchanged old
+bytes. It requires the original driver call/token to drain without restoring the
+old enabled state or basis; independent SQL observes the unchanged newer state.
+The test/proxy delta passed independent source review, the existing 200-rule
+typed lint and full strict tests compilation. Its native execution remains a
+separate gate on the subsequently published candidate.
+
+### 14.12 First installed Host execution — retained fixture failure
+
+Candidate [`1fd4d9d8bf3e82e3c14720f8b6139591b1ecd205`](https://github.com/agent-teams-ai/live-module-updates/commit/1fd4d9d8bf3e82e3c14720f8b6139591b1ecd205)
+ran the installed Host suite in [native run 49021559037](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49021559037).
+Node24/job `150784276993` and Node26/job `150784276984` each passed the 160
+existing tests and failed the added Host test: its first publication observation
+was committed where the controlled lost-reply scenario required unknown. No
+full Host campaign PASS is claimed. Packed qualification
+[49021559323](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49021559323)
+and admission [49021559163](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49021559163) passed.
+
+Inspection of the actual installed MikroORM7.2.13 execution path identified a
+fixture defect: it formats SQL parameters into the simple-query text, whereas
+the proxy selected publication only from an extended-protocol Bind payload.
+The intended publication fault therefore did not occur. Correct the schedule
+by holding the real candidate preparation after its durable reservation, arming
+the next actual authority mutation and releasing that same preparation. Keep
+the unknown-result assertions, original-backend COMMIT/readback observations
+and independent canonical-state checks. This changes no production behavior or
+acceptance rule; the corrected 19-case candidate needs its own complete run.
+
+The failed run retained Node24 artifact `16636922593`
+(`sha256:7da5bd4559350a8351647e0edad0e9858ff4f8f2fdc696f8b2287d151421520f`)
+and Node26 artifact `16636689997`
+(`sha256:e8e9c2e1d1cf90b09426780085c1f41103f6a9170df0f1433b8127e0f20aa59a`).
+The corrected schedule passed stock typed lint and independent wire/oracle
+review; the review checked the actual installed ORM execution source and
+confirmed that preparation readiness follows its durable reservation/readback.

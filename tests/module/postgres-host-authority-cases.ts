@@ -73,13 +73,46 @@ interface AuthorityContext {
   readonly cluster: PostgresCluster;
   readonly rows: AuthorityCase[];
 }
+async function holdOriginalPublication(worker: AuthorityWorker, attempt: string): Promise<{ readonly result: Promise<unknown> }> {
+  assert.equal((await worker.channel.event())["generation"], "A");
+  await worker.channel.ask("hold", { generation: "B" });
+  const result = worker.channel.ask("update", { attempt, generation: "B" });
+  assert.equal((await worker.channel.event())["generation"], "B");
+  return { result };
+}
+async function outOfOrderReadbackCase({ launch, state, proxy, rows }: Pick<AuthorityContext, "launch" | "state" | "proxy" | "rows">): Promise<void> {
+  const worker = await launch("older-readback");
+  const initial = object(await worker.channel.ask("open")); await worker.channel.ask("attach");
+  const publication = await holdOriginalPublication(worker, "old-readback-B");
+  const responseHeld = proxy.arm("held-publish-readback"); await worker.channel.ask("release", { generation: "B" });
+  assert.deepEqual(await observed(responseHeld), { fault: "held-publish-readback", commitObserved: true, commitReplyForwarded: true });
+  const older = await state(worker.name); assert.equal(older["enabled"], true); assert.equal(object(older["head"])["generationId"], "B");
+  assert.equal(await worker.channel.ask("disable"), "applied");
+  assert.equal(await worker.channel.ask("invalidate"), "applied");
+  const newer = object(object(await worker.channel.ask("inspect"))["host"]);
+  assert.equal(newer["enabled"], false); assert.notEqual(newer["basis"], initial["basis"]);
+  assert.equal(newer["pendingCalls"], 1); assert.equal(newer["uncertainMutations"], 1); assert.equal(newer["serving"], false);
+  const canonical = await state(worker.name); assert.equal(canonical["enabled"], false); assert.notEqual(canonical["basisRevision"], older["basisRevision"]);
+  const backend = proxy.releaseHeldReadback();
+  assert.equal(object(object(await publication.result)["first"])["status"], "committed");
+  const delivered = object(object(await worker.channel.ask("inspect"))["host"]);
+  assert.equal(delivered["pendingCalls"], 0); assert.equal(delivered["uncertainMutations"], 0);
+  assert.equal(delivered["enabled"], false); assert.equal(delivered["serving"], false);
+  assert.equal(delivered["basis"], newer["basis"]); assert.deepEqual(delivered["head"], newer["head"]);
+  assert.deepEqual(await state(worker.name), canonical, "delivery of older bytes must not alter canonical authority");
+  assert.equal(object(await worker.channel.ask("invoke", { text: "must-stay-disabled" }))["reason"], "authority-unavailable");
+  await closeWorker(worker);
+  rows.push({ name: "older-canonical-readback-cannot-undo-newer-disable-or-basis", outcome: "passed",
+    evidence: { backend, before: initial["basis"], after: newer["basis"], canonicalHead: newer["head"], disabledAfterAllCalls: true } });
+}
 async function publicationCases({ launch, restart, state, proxy, cluster, rows }: AuthorityContext): Promise<void> {
   for (const fault of ["publish-commit", "publish-readback"] satisfies readonly PostgresFault[]) {
     const worker = await launch(fault, { maxAttempts: 1, maxBytes: 64_000 });
     await worker.channel.ask("open"); await worker.channel.ask("attach");
-    const loss = proxy.arm(fault, "to-B");
-    const updated = object(await worker.channel.ask("update", { attempt: "to-B", generation: "B" }));
-    assert.equal(object(updated["first"])["status"], "unknown");
+    const publication = await holdOriginalPublication(worker, "to-B");
+    const loss = proxy.arm(fault); await worker.channel.ask("release", { generation: "B" });
+    const updated = object(await publication.result);
+    assert.equal(object(updated["first"])["status"], "unknown", fault + " must lose the actual original publication observation");
     assert.deepEqual(await observed(loss), { fault, commitObserved: true, commitReplyForwarded: fault === "publish-readback" });
     const committed = await state(fault); const receipt = original(committed)["receipt"];
     assert.equal(object(committed["head"])["generationId"], "B"); assert.equal(object(receipt)["status"], "committed");
@@ -112,8 +145,9 @@ async function publicationCases({ launch, restart, state, proxy, cluster, rows }
   const delayed = await launch("held-native-backend");
   await delayed.channel.ask("open"); await delayed.channel.ask("attach");
   const nativeLock = await stat(delayed.lock, { bigint: true });
-  const delayedCommit = proxy.arm("held-publish-commit", "delayed-B");
-  const unresolved = object(await delayed.channel.ask("update", { attempt: "delayed-B", generation: "B" }));
+  const delayedPublication = await holdOriginalPublication(delayed, "delayed-B");
+  const delayedCommit = proxy.arm("held-publish-commit"); await delayed.channel.ask("release", { generation: "B" });
+  const unresolved = object(await delayedPublication.result);
   assert.equal(object(unresolved["first"])["status"], "unknown");
   assert.deepEqual(await observed(delayedCommit), { fault: "held-publish-commit", commitObserved: false, commitReplyForwarded: false });
   const oldBackend = proxy.heldBackend();
@@ -233,10 +267,11 @@ export async function runPostgresHostAuthorityCases(input: { readonly fixture: P
     rows.push({ name: "lost-acquisition-keeps-original-owner-and-closed-startup", outcome: "passed", evidence: { epoch: retried["ownerEpoch"], preparedReceiver: true } });
 
     await publicationCases({ launch, restart, state, proxy, cluster, rows });
+    await outOfOrderReadbackCase({ launch, state, proxy, rows });
 
     const reservation = await launch("lost-reservation", { maxAttempts: 1, maxBytes: 64_000 });
     await reservation.channel.ask("open"); await reservation.channel.ask("attach");
-    const reserveFault = proxy.arm("reserve-commit", "reserved-B");
+    const reserveFault = proxy.arm("reserve-commit");
     const reserveResult = object(await reservation.channel.ask("update", { attempt: "reserved-B", generation: "B" }));
     assert.equal(object(reserveResult["first"])["status"], "not-requested");
     assert.deepEqual(await observed(reserveFault), { fault: "reserve-commit", commitObserved: true, commitReplyForwarded: false });
