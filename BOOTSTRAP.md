@@ -122,8 +122,8 @@ successful source checks and live enforcement qualification remain distinct.
 
 Source implementation, ordinary Docs adoption, Central registration, effective
 remote enforcement, exact private artifact qualification and product admission
-remain separate facts. Private artifact delivery is already selected under
-ADR-0001/0007; public npm release is not a prerequisite for this continuation.
+remain separate facts. Private artifact delivery is selected under ADR-0001/0007;
+public npm release follows ADR-0008 and is a separate act with its own evidence.
 
 ## Historical tooling migration, 2026-11-27
 
@@ -163,7 +163,7 @@ defines its one immutable FMS v1.1 profile, complete compiler/source coverage,
 strict quality route and native positive/negative controls. `pnpm check` runs
 the complete native route; individual fixture results do not replace it.
 
-The private packed package contains substantive behavior. Its ordinary entry
+The packed package contains substantive behavior. Its ordinary entry
 has no runtime dependencies; Resources is an optional peer for the separate
 adapter entry. The initial native tooling graph is Foundation 3.0.0, FMS 0.3.0,
 Stack 0.1.1 and TypeScript 7.0.2. Compiler resolution is checked through the
@@ -189,7 +189,8 @@ issues for this source. That is not positive qualification. Separate facts:
 - The missing tracked `CLAUDE.md` was added as a short route to `AGENTS.md` after
   confirming it was absent in this checkout. No owner-local ignored file was
   overwritten.
-- npm publication, stronger runtime profiles and product adoption remain
+- Public npm release is selected in ADR-0008 and runs only through the manual
+  `npm-release` workflow; stronger runtime profiles and product adoption remain
   separate owner decisions and qualification tasks.
 
 The [qualification matrix](docs/research/foundation-qualification-matrix.md)

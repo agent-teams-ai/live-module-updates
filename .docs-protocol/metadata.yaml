@@ -102,6 +102,12 @@ documents:
     status: accepted
     owner: live-module-updates/maintainers
     summary: Selected exact Node 24 and Node 26 private-library qualification lanes and immutable TEST archive retention obligations.
+  docs/decisions/0008-public-npm-trusted-publication.md:
+    id: ADR-0008
+    type: adr
+    status: accepted
+    owner: live-module-updates/maintainers
+    summary: Selected public npm release of live-module-updates through the central trusted workflow, with exact archive identity and recovery rules.
   docs/decisions/open-decisions.md:
     id: docs.decisions.open-decisions
     type: reference

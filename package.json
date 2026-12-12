@@ -1,7 +1,6 @@
 {
   "name": "live-module-updates",
-  "version": "0.3.0",
-  "private": true,
+  "version": "0.3.1",
   "description": "Portable cooperative update operations with explicit Host authority and resource ownership.",
   "type": "module",
   "license": "Apache-2.0",
@@ -34,6 +33,9 @@
     "README.md"
   ],
   "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "docs:init": "agent-teams-docs init",
     "docs:info": "agent-teams-docs info",
