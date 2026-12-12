@@ -1,0 +1,8 @@
+{
+  "name": "lmu-private-foundation-reader",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "live-module-updates": "file:vendor/live-module-updates-0.3.0.tgz"
+  }
+}

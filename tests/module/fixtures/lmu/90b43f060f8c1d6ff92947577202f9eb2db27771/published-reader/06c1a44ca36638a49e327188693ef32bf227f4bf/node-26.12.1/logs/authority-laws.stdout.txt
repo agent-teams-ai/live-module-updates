@@ -1,0 +1,17 @@
+{
+  "names": [
+    "detached-read",
+    "canonical-publication",
+    "original-payload",
+    "stale-head",
+    "stale-basis",
+    "pending-original",
+    "lost-acknowledgement",
+    "immutable-receipt"
+  ],
+  "frozen": true,
+  "passed": 8,
+  "disposed": 8,
+  "acquisitionFailurePreserved": true,
+  "diagnostic": "lmu.testing.authority.detached-read"
+}

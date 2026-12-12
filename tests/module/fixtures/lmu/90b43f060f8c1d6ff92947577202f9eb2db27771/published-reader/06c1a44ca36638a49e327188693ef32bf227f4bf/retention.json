@@ -1,0 +1,740 @@
+{
+  "schemaVersion": 1,
+  "kind": "private-lmu-published-reader-retention",
+  "classification": "Separately authored unsigned retention inventory; referenced original files preserve the exact bytes captured by the actual GitHub main jobs.",
+  "sourceCommit": "90b43f060f8c1d6ff92947577202f9eb2db27771",
+  "retentionCommit": "06c1a44ca36638a49e327188693ef32bf227f4bf",
+  "archive": {
+    "path": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/live-module-updates-0.3.0.tgz",
+    "gitBlobSha": "97677e864cc1a83a7aee5b4da766682478b3db8b",
+    "version": "0.3.0",
+    "bytes": 32773,
+    "sha256": "b2f174322d352b764a44681f1b1a4b5feac2b7ecf6b2c31d0e4d0f9199d54f91",
+    "integrity": "sha512-WZJwjU7YyY/+MHaq6ai/K8cOGmiuWZKwpZx0j6f1OOMlNVyS3h5VIrom1HdchMWoQK3IvDCKt6ulfWb8HYyb0A=="
+  },
+  "workflow": {
+    "id": 49009843512,
+    "url": "https://github.com/agent-teams-ai/live-module-updates/actions/runs/49009843512",
+    "event": "push",
+    "branch": "main",
+    "headSha": "06c1a44ca36638a49e327188693ef32bf227f4bf",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "transfer": "Original CI files were read by the temporary workflow, encoded into complete ordered log chunks, reassembled without reserialization and stored as Git blobs. Archive bytes were compared directly with the original source-main archive.",
+  "naming": "Archived .ts/.mjs source and consumer package manifests have a .txt suffix only. Original logical names inside receipts remain unchanged; files[].retainedPath is the mapping. Other names and all original bytes are unchanged.",
+  "runtimes": [
+    {
+      "node": "v24.22.3",
+      "jobId": 150746140870,
+      "jobUrl": "https://github.com/agent-teams-ai/live-module-updates/actions/runs/49009843512/job/150746140870",
+      "manifest": {
+        "source": "90b43f060f8c1d6ff92947577202f9eb2db27771",
+        "retention": "06c1a44ca36638a49e327188693ef32bf227f4bf",
+        "node": "v24.22.3",
+        "run": "49009843512",
+        "attempt": "1",
+        "status": "passed",
+        "files": [
+          {
+            "name": "logs/npm-version.stdout.txt",
+            "bytes": 8,
+            "sha256": "acb90e420303a6e949fec90f74faf64cc372894b3964e310a261689b898f41b0",
+            "chunks": 1
+          },
+          {
+            "name": "logs/npm-version.stderr.txt",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "chunks": 0
+          },
+          {
+            "name": "downloaded/live-module-updates-0.3.0.tgz",
+            "bytes": 32773,
+            "sha256": "b2f174322d352b764a44681f1b1a4b5feac2b7ecf6b2c31d0e4d0f9199d54f91",
+            "chunks": 4
+          },
+          {
+            "name": "downloaded/consumer-contract.ts",
+            "bytes": 12448,
+            "sha256": "983c0cdf3028ed1bc18521c894d36ce229d09da3af40aefc2e4b8f0de537cd71",
+            "chunks": 2
+          },
+          {
+            "name": "consumer/consumer-contract.ts",
+            "bytes": 12449,
+            "sha256": "be6bb2671721d186355f15ded1c9d7fdcff7c1946172c401c2c742d3217ad83d",
+            "chunks": 2
+          },
+          {
+            "name": "downloaded/consumer-authority.ts",
+            "bytes": 4650,
+            "sha256": "f37476d45a67e551ab517c2194468a8948538093a4be30909972003733dcd5aa",
+            "chunks": 1
+          },
+          {
+            "name": "consumer/consumer-authority.ts",
+            "bytes": 4651,
+            "sha256": "408820b443fdbd9aec5904ad39030543c9cb891e336f0a2e7914331dc17c2629",
+            "chunks": 1
+          },
+          {
+            "name": "downloaded/consumer-testing.ts",
+            "bytes": 1447,
+            "sha256": "1ba79c0c076c1a2f84379a88169b604acaf2080e668e10fc81746d53fbc9b64f",
+            "chunks": 1
+          },
+          {
+            "name": "consumer/consumer-testing.ts",
+            "bytes": 1454,
+            "sha256": "ebb56f3dc5d8901ffaa9eefbdfdeb2a4e326802ed344d9c59806145f8c01509b",
+            "chunks": 1
+          },
+          {
+            "name": "downloaded/publication-contract.ts",
+            "bytes": 720,
+            "sha256": "ad7cb7ab003b5d2a810eb89dc2afe1d5a706b1901cdf995421a18f89c43878f6",
+            "chunks": 1
+          },
+          {
+            "name": "consumer/publication-contract.ts",
+            "bytes": 721,
+            "sha256": "93432c4ce0663d57f8f4f1f69068ca337e5d8f1d3c5076052396ee9f03b60ebd",
+            "chunks": 1
+          },
+          {
+            "name": "consumer/package.json",
+            "bytes": 181,
+            "sha256": "5de79a97d953a6b92a48929f0bc8453061aba8f67e3718fa997b24a2430e40ab",
+            "chunks": 1
+          },
+          {
+            "name": "logs/npm-install.stdout.txt",
+            "bytes": 26,
+            "sha256": "77066de9d007867cd92352b297290b5cf7fcb4b1ec4adbf74829e50067c2fe93",
+            "chunks": 1
+          },
+          {
+            "name": "logs/npm-install.stderr.txt",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "chunks": 0
+          },
+          {
+            "name": "consumer/package-lock.json",
+            "bytes": 826,
+            "sha256": "2961665d6e6b4a74dce4b1e975dc1a5586aa0edde8b47a6535c35bb28bf0a4aa",
+            "chunks": 1
+          },
+          {
+            "name": "commands/useful.mjs",
+            "bytes": 470,
+            "sha256": "97c50a66428c929ae6ca8dda9473aecb19cfe029012f4e85642518b01f2d82bd",
+            "chunks": 1
+          },
+          {
+            "name": "commands/authority-laws.mjs",
+            "bytes": 312,
+            "sha256": "25e21d6452371cde05032e3e1ebcf8ef794d1c2e00ce0692b39b9df1c1a031e0",
+            "chunks": 1
+          },
+          {
+            "name": "logs/useful-publication.stdout.txt",
+            "bytes": 281,
+            "sha256": "8bd9f77705d51770370278b4ca14707fb10dfeefbb2a5b630ceb0af1967a2103",
+            "chunks": 1
+          },
+          {
+            "name": "logs/useful-publication.stderr.txt",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "chunks": 0
+          },
+          {
+            "name": "logs/authority-laws.stdout.txt",
+            "bytes": 352,
+            "sha256": "5d83a9a1b4d5c3a5dc4742be1ac0bb83b9f3628a78a598703a88828c25d13553",
+            "chunks": 1
+          },
+          {
+            "name": "logs/authority-laws.stderr.txt",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "chunks": 0
+          },
+          {
+            "name": "inputs.json",
+            "bytes": 385,
+            "sha256": "d3f20ae1f665271c68f3cc7bf96bb56a6b79759fd6834f2f67b48b2082d57c73",
+            "chunks": 1
+          },
+          {
+            "name": "source-rewrites.json",
+            "bytes": 2231,
+            "sha256": "e68958e56604e009d0052cace905b806fde0e4ab3a59660a1f254c534a700545",
+            "chunks": 1
+          },
+          {
+            "name": "reader.json",
+            "bytes": 7958,
+            "sha256": "0beda20abff645bedaf61418e582891b8e7a1116d3e5b5f9c76884de6d82112a",
+            "chunks": 1
+          }
+        ]
+      },
+      "files": [
+        {
+          "originalName": "logs/npm-version.stdout.txt",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/logs/npm-version.stdout.txt",
+          "bytes": 8,
+          "sha256": "acb90e420303a6e949fec90f74faf64cc372894b3964e310a261689b898f41b0",
+          "gitBlobSha": "dd8634530ddecc4beb3e6692d9f9bc0d211839b9",
+          "filenameOnlyChange": null
+        },
+        {
+          "originalName": "logs/npm-version.stderr.txt",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/logs/npm-version.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "filenameOnlyChange": null
+        },
+        {
+          "originalName": "downloaded/live-module-updates-0.3.0.tgz",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/downloaded/live-module-updates-0.3.0.tgz",
+          "bytes": 32773,
+          "sha256": "b2f174322d352b764a44681f1b1a4b5feac2b7ecf6b2c31d0e4d0f9199d54f91",
+          "gitBlobSha": "97677e864cc1a83a7aee5b4da766682478b3db8b",
+          "filenameOnlyChange": null
+        },
+        {
+          "originalName": "downloaded/consumer-contract.ts",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/downloaded/consumer-contract.ts.txt",
+          "bytes": 12448,
+          "sha256": "983c0cdf3028ed1bc18521c894d36ce229d09da3af40aefc2e4b8f0de537cd71",
+          "gitBlobSha": "7151657b2e517a488fff43bb2e3153e849337a9f",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "consumer/consumer-contract.ts",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/consumer/consumer-contract.ts.txt",
+          "bytes": 12449,
+          "sha256": "be6bb2671721d186355f15ded1c9d7fdcff7c1946172c401c2c742d3217ad83d",
+          "gitBlobSha": "5b6f0048c63b6bd78048b3ae01111b2bcee4feef",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "downloaded/consumer-authority.ts",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/downloaded/consumer-authority.ts.txt",
+          "bytes": 4650,
+          "sha256": "f37476d45a67e551ab517c2194468a8948538093a4be30909972003733dcd5aa",
+          "gitBlobSha": "14fd2aa79c369bd4a4d15dcba3a4c4fe890ede31",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "consumer/consumer-authority.ts",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/consumer/consumer-authority.ts.txt",
+          "bytes": 4651,
+          "sha256": "408820b443fdbd9aec5904ad39030543c9cb891e336f0a2e7914331dc17c2629",
+          "gitBlobSha": "289d04e729372825a2a188fd3e5a377db94432a3",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "downloaded/consumer-testing.ts",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/downloaded/consumer-testing.ts.txt",
+          "bytes": 1447,
+          "sha256": "1ba79c0c076c1a2f84379a88169b604acaf2080e668e10fc81746d53fbc9b64f",
+          "gitBlobSha": "b13a24b93b18d5f9d9988f747491a5e0e07abea6",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "consumer/consumer-testing.ts",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/consumer/consumer-testing.ts.txt",
+          "bytes": 1454,
+          "sha256": "ebb56f3dc5d8901ffaa9eefbdfdeb2a4e326802ed344d9c59806145f8c01509b",
+          "gitBlobSha": "88ed6fb6bf685a077203d1e30a0a0eaf6ca9da2f",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "downloaded/publication-contract.ts",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/downloaded/publication-contract.ts.txt",
+          "bytes": 720,
+          "sha256": "ad7cb7ab003b5d2a810eb89dc2afe1d5a706b1901cdf995421a18f89c43878f6",
+          "gitBlobSha": "a873683fac16fe503443abeafb3aa39ff3d0420a",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "consumer/publication-contract.ts",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/consumer/publication-contract.ts.txt",
+          "bytes": 721,
+          "sha256": "93432c4ce0663d57f8f4f1f69068ca337e5d8f1d3c5076052396ee9f03b60ebd",
+          "gitBlobSha": "d7794b43d364d065243741bc5a3cec27861a7503",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "consumer/package.json",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/consumer/package.json.txt",
+          "bytes": 181,
+          "sha256": "5de79a97d953a6b92a48929f0bc8453061aba8f67e3718fa997b24a2430e40ab",
+          "gitBlobSha": "8509760593743fad443c4e4929480bf794f848ba",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "logs/npm-install.stdout.txt",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/logs/npm-install.stdout.txt",
+          "bytes": 26,
+          "sha256": "77066de9d007867cd92352b297290b5cf7fcb4b1ec4adbf74829e50067c2fe93",
+          "gitBlobSha": "4dedc0a2265c61bd098a1b08ff4626aadfbc6b1d",
+          "filenameOnlyChange": null
+        },
+        {
+          "originalName": "logs/npm-install.stderr.txt",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/logs/npm-install.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "filenameOnlyChange": null
+        },
+        {
+          "originalName": "consumer/package-lock.json",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/consumer/package-lock.json.txt",
+          "bytes": 826,
+          "sha256": "2961665d6e6b4a74dce4b1e975dc1a5586aa0edde8b47a6535c35bb28bf0a4aa",
+          "gitBlobSha": "09bba5e0d2aff1fc9e9a9342ef9ad5cfab809e82",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "commands/useful.mjs",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/commands/useful.mjs.txt",
+          "bytes": 470,
+          "sha256": "97c50a66428c929ae6ca8dda9473aecb19cfe029012f4e85642518b01f2d82bd",
+          "gitBlobSha": "a7d60845d2739684fdbc5ab6a70e4d2e626dce61",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "commands/authority-laws.mjs",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/commands/authority-laws.mjs.txt",
+          "bytes": 312,
+          "sha256": "25e21d6452371cde05032e3e1ebcf8ef794d1c2e00ce0692b39b9df1c1a031e0",
+          "gitBlobSha": "8cab44b35ea78e9b8398e417d191d86364c793ce",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "logs/useful-publication.stdout.txt",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/logs/useful-publication.stdout.txt",
+          "bytes": 281,
+          "sha256": "8bd9f77705d51770370278b4ca14707fb10dfeefbb2a5b630ceb0af1967a2103",
+          "gitBlobSha": "30c90f23083578aca69ef8b6fa204507f082670f",
+          "filenameOnlyChange": null
+        },
+        {
+          "originalName": "logs/useful-publication.stderr.txt",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/logs/useful-publication.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "filenameOnlyChange": null
+        },
+        {
+          "originalName": "logs/authority-laws.stdout.txt",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/logs/authority-laws.stdout.txt",
+          "bytes": 352,
+          "sha256": "5d83a9a1b4d5c3a5dc4742be1ac0bb83b9f3628a78a598703a88828c25d13553",
+          "gitBlobSha": "7802af78bd49976e22e5cb99550efc991d98b83d",
+          "filenameOnlyChange": null
+        },
+        {
+          "originalName": "logs/authority-laws.stderr.txt",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/logs/authority-laws.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "filenameOnlyChange": null
+        },
+        {
+          "originalName": "inputs.json",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/inputs.json",
+          "bytes": 385,
+          "sha256": "d3f20ae1f665271c68f3cc7bf96bb56a6b79759fd6834f2f67b48b2082d57c73",
+          "gitBlobSha": "be18af5f4d8fc0f0e9d4edd83a1e5c4517f769d9",
+          "filenameOnlyChange": null
+        },
+        {
+          "originalName": "source-rewrites.json",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/source-rewrites.json",
+          "bytes": 2231,
+          "sha256": "e68958e56604e009d0052cace905b806fde0e4ab3a59660a1f254c534a700545",
+          "gitBlobSha": "49702bb8908cc55bd82456a418322d737343cbf8",
+          "filenameOnlyChange": null
+        },
+        {
+          "originalName": "reader.json",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/reader.json",
+          "bytes": 7958,
+          "sha256": "0beda20abff645bedaf61418e582891b8e7a1116d3e5b5f9c76884de6d82112a",
+          "gitBlobSha": "202f77b686546f8697efb3603f79bbefb3eef9ca",
+          "filenameOnlyChange": null
+        }
+      ]
+    },
+    {
+      "node": "v26.12.1",
+      "jobId": 150746140941,
+      "jobUrl": "https://github.com/agent-teams-ai/live-module-updates/actions/runs/49009843512/job/150746140941",
+      "manifest": {
+        "source": "90b43f060f8c1d6ff92947577202f9eb2db27771",
+        "retention": "06c1a44ca36638a49e327188693ef32bf227f4bf",
+        "node": "v26.12.1",
+        "run": "49009843512",
+        "attempt": "1",
+        "status": "passed",
+        "files": [
+          {
+            "name": "logs/npm-version.stdout.txt",
+            "bytes": 8,
+            "sha256": "6784d6c924df1c8341f9f841f5b5b20c37255de3d34f923baebc0a557d5d5201",
+            "chunks": 1
+          },
+          {
+            "name": "logs/npm-version.stderr.txt",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "chunks": 0
+          },
+          {
+            "name": "downloaded/live-module-updates-0.3.0.tgz",
+            "bytes": 32773,
+            "sha256": "b2f174322d352b764a44681f1b1a4b5feac2b7ecf6b2c31d0e4d0f9199d54f91",
+            "chunks": 4
+          },
+          {
+            "name": "downloaded/consumer-contract.ts",
+            "bytes": 12448,
+            "sha256": "983c0cdf3028ed1bc18521c894d36ce229d09da3af40aefc2e4b8f0de537cd71",
+            "chunks": 2
+          },
+          {
+            "name": "consumer/consumer-contract.ts",
+            "bytes": 12449,
+            "sha256": "be6bb2671721d186355f15ded1c9d7fdcff7c1946172c401c2c742d3217ad83d",
+            "chunks": 2
+          },
+          {
+            "name": "downloaded/consumer-authority.ts",
+            "bytes": 4650,
+            "sha256": "f37476d45a67e551ab517c2194468a8948538093a4be30909972003733dcd5aa",
+            "chunks": 1
+          },
+          {
+            "name": "consumer/consumer-authority.ts",
+            "bytes": 4651,
+            "sha256": "408820b443fdbd9aec5904ad39030543c9cb891e336f0a2e7914331dc17c2629",
+            "chunks": 1
+          },
+          {
+            "name": "downloaded/consumer-testing.ts",
+            "bytes": 1447,
+            "sha256": "1ba79c0c076c1a2f84379a88169b604acaf2080e668e10fc81746d53fbc9b64f",
+            "chunks": 1
+          },
+          {
+            "name": "consumer/consumer-testing.ts",
+            "bytes": 1454,
+            "sha256": "ebb56f3dc5d8901ffaa9eefbdfdeb2a4e326802ed344d9c59806145f8c01509b",
+            "chunks": 1
+          },
+          {
+            "name": "downloaded/publication-contract.ts",
+            "bytes": 720,
+            "sha256": "ad7cb7ab003b5d2a810eb89dc2afe1d5a706b1901cdf995421a18f89c43878f6",
+            "chunks": 1
+          },
+          {
+            "name": "consumer/publication-contract.ts",
+            "bytes": 721,
+            "sha256": "93432c4ce0663d57f8f4f1f69068ca337e5d8f1d3c5076052396ee9f03b60ebd",
+            "chunks": 1
+          },
+          {
+            "name": "consumer/package.json",
+            "bytes": 181,
+            "sha256": "5de79a97d953a6b92a48929f0bc8453061aba8f67e3718fa997b24a2430e40ab",
+            "chunks": 1
+          },
+          {
+            "name": "logs/npm-install.stdout.txt",
+            "bytes": 26,
+            "sha256": "9370c41f2deea50d8df29c18076f3f9473ca55811ac03176e3a7ded02aba31c0",
+            "chunks": 1
+          },
+          {
+            "name": "logs/npm-install.stderr.txt",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "chunks": 0
+          },
+          {
+            "name": "consumer/package-lock.json",
+            "bytes": 826,
+            "sha256": "2961665d6e6b4a74dce4b1e975dc1a5586aa0edde8b47a6535c35bb28bf0a4aa",
+            "chunks": 1
+          },
+          {
+            "name": "commands/useful.mjs",
+            "bytes": 470,
+            "sha256": "97c50a66428c929ae6ca8dda9473aecb19cfe029012f4e85642518b01f2d82bd",
+            "chunks": 1
+          },
+          {
+            "name": "commands/authority-laws.mjs",
+            "bytes": 312,
+            "sha256": "25e21d6452371cde05032e3e1ebcf8ef794d1c2e00ce0692b39b9df1c1a031e0",
+            "chunks": 1
+          },
+          {
+            "name": "logs/useful-publication.stdout.txt",
+            "bytes": 281,
+            "sha256": "8bd9f77705d51770370278b4ca14707fb10dfeefbb2a5b630ceb0af1967a2103",
+            "chunks": 1
+          },
+          {
+            "name": "logs/useful-publication.stderr.txt",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "chunks": 0
+          },
+          {
+            "name": "logs/authority-laws.stdout.txt",
+            "bytes": 352,
+            "sha256": "5d83a9a1b4d5c3a5dc4742be1ac0bb83b9f3628a78a598703a88828c25d13553",
+            "chunks": 1
+          },
+          {
+            "name": "logs/authority-laws.stderr.txt",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "chunks": 0
+          },
+          {
+            "name": "inputs.json",
+            "bytes": 385,
+            "sha256": "d3f20ae1f665271c68f3cc7bf96bb56a6b79759fd6834f2f67b48b2082d57c73",
+            "chunks": 1
+          },
+          {
+            "name": "source-rewrites.json",
+            "bytes": 2231,
+            "sha256": "e68958e56604e009d0052cace905b806fde0e4ab3a59660a1f254c534a700545",
+            "chunks": 1
+          },
+          {
+            "name": "reader.json",
+            "bytes": 7958,
+            "sha256": "8dea3ef544003b64dba25618fe94b2c6537cacc8cb8dbc26621f5a15eb2783bc",
+            "chunks": 1
+          }
+        ]
+      },
+      "files": [
+        {
+          "originalName": "logs/npm-version.stdout.txt",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/logs/npm-version.stdout.txt",
+          "bytes": 8,
+          "sha256": "6784d6c924df1c8341f9f841f5b5b20c37255de3d34f923baebc0a557d5d5201",
+          "gitBlobSha": "383e991f5489ff6e8ba1a564117df33aa6d80a6c",
+          "filenameOnlyChange": null
+        },
+        {
+          "originalName": "logs/npm-version.stderr.txt",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/logs/npm-version.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "filenameOnlyChange": null
+        },
+        {
+          "originalName": "downloaded/live-module-updates-0.3.0.tgz",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/downloaded/live-module-updates-0.3.0.tgz",
+          "bytes": 32773,
+          "sha256": "b2f174322d352b764a44681f1b1a4b5feac2b7ecf6b2c31d0e4d0f9199d54f91",
+          "gitBlobSha": "97677e864cc1a83a7aee5b4da766682478b3db8b",
+          "filenameOnlyChange": null
+        },
+        {
+          "originalName": "downloaded/consumer-contract.ts",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/downloaded/consumer-contract.ts.txt",
+          "bytes": 12448,
+          "sha256": "983c0cdf3028ed1bc18521c894d36ce229d09da3af40aefc2e4b8f0de537cd71",
+          "gitBlobSha": "7151657b2e517a488fff43bb2e3153e849337a9f",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "consumer/consumer-contract.ts",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/consumer/consumer-contract.ts.txt",
+          "bytes": 12449,
+          "sha256": "be6bb2671721d186355f15ded1c9d7fdcff7c1946172c401c2c742d3217ad83d",
+          "gitBlobSha": "5b6f0048c63b6bd78048b3ae01111b2bcee4feef",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "downloaded/consumer-authority.ts",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/downloaded/consumer-authority.ts.txt",
+          "bytes": 4650,
+          "sha256": "f37476d45a67e551ab517c2194468a8948538093a4be30909972003733dcd5aa",
+          "gitBlobSha": "14fd2aa79c369bd4a4d15dcba3a4c4fe890ede31",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "consumer/consumer-authority.ts",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/consumer/consumer-authority.ts.txt",
+          "bytes": 4651,
+          "sha256": "408820b443fdbd9aec5904ad39030543c9cb891e336f0a2e7914331dc17c2629",
+          "gitBlobSha": "289d04e729372825a2a188fd3e5a377db94432a3",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "downloaded/consumer-testing.ts",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/downloaded/consumer-testing.ts.txt",
+          "bytes": 1447,
+          "sha256": "1ba79c0c076c1a2f84379a88169b604acaf2080e668e10fc81746d53fbc9b64f",
+          "gitBlobSha": "b13a24b93b18d5f9d9988f747491a5e0e07abea6",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "consumer/consumer-testing.ts",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/consumer/consumer-testing.ts.txt",
+          "bytes": 1454,
+          "sha256": "ebb56f3dc5d8901ffaa9eefbdfdeb2a4e326802ed344d9c59806145f8c01509b",
+          "gitBlobSha": "88ed6fb6bf685a077203d1e30a0a0eaf6ca9da2f",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "downloaded/publication-contract.ts",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/downloaded/publication-contract.ts.txt",
+          "bytes": 720,
+          "sha256": "ad7cb7ab003b5d2a810eb89dc2afe1d5a706b1901cdf995421a18f89c43878f6",
+          "gitBlobSha": "a873683fac16fe503443abeafb3aa39ff3d0420a",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "consumer/publication-contract.ts",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/consumer/publication-contract.ts.txt",
+          "bytes": 721,
+          "sha256": "93432c4ce0663d57f8f4f1f69068ca337e5d8f1d3c5076052396ee9f03b60ebd",
+          "gitBlobSha": "d7794b43d364d065243741bc5a3cec27861a7503",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "consumer/package.json",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/consumer/package.json.txt",
+          "bytes": 181,
+          "sha256": "5de79a97d953a6b92a48929f0bc8453061aba8f67e3718fa997b24a2430e40ab",
+          "gitBlobSha": "8509760593743fad443c4e4929480bf794f848ba",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "logs/npm-install.stdout.txt",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/logs/npm-install.stdout.txt",
+          "bytes": 26,
+          "sha256": "9370c41f2deea50d8df29c18076f3f9473ca55811ac03176e3a7ded02aba31c0",
+          "gitBlobSha": "5998f65f3b4674284815cbd455d7ff9d28042f39",
+          "filenameOnlyChange": null
+        },
+        {
+          "originalName": "logs/npm-install.stderr.txt",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/logs/npm-install.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "filenameOnlyChange": null
+        },
+        {
+          "originalName": "consumer/package-lock.json",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/consumer/package-lock.json.txt",
+          "bytes": 826,
+          "sha256": "2961665d6e6b4a74dce4b1e975dc1a5586aa0edde8b47a6535c35bb28bf0a4aa",
+          "gitBlobSha": "09bba5e0d2aff1fc9e9a9342ef9ad5cfab809e82",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "commands/useful.mjs",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/commands/useful.mjs.txt",
+          "bytes": 470,
+          "sha256": "97c50a66428c929ae6ca8dda9473aecb19cfe029012f4e85642518b01f2d82bd",
+          "gitBlobSha": "a7d60845d2739684fdbc5ab6a70e4d2e626dce61",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "commands/authority-laws.mjs",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/commands/authority-laws.mjs.txt",
+          "bytes": 312,
+          "sha256": "25e21d6452371cde05032e3e1ebcf8ef794d1c2e00ce0692b39b9df1c1a031e0",
+          "gitBlobSha": "8cab44b35ea78e9b8398e417d191d86364c793ce",
+          "filenameOnlyChange": ".txt suffix"
+        },
+        {
+          "originalName": "logs/useful-publication.stdout.txt",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/logs/useful-publication.stdout.txt",
+          "bytes": 281,
+          "sha256": "8bd9f77705d51770370278b4ca14707fb10dfeefbb2a5b630ceb0af1967a2103",
+          "gitBlobSha": "30c90f23083578aca69ef8b6fa204507f082670f",
+          "filenameOnlyChange": null
+        },
+        {
+          "originalName": "logs/useful-publication.stderr.txt",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/logs/useful-publication.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "filenameOnlyChange": null
+        },
+        {
+          "originalName": "logs/authority-laws.stdout.txt",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/logs/authority-laws.stdout.txt",
+          "bytes": 352,
+          "sha256": "5d83a9a1b4d5c3a5dc4742be1ac0bb83b9f3628a78a598703a88828c25d13553",
+          "gitBlobSha": "7802af78bd49976e22e5cb99550efc991d98b83d",
+          "filenameOnlyChange": null
+        },
+        {
+          "originalName": "logs/authority-laws.stderr.txt",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/logs/authority-laws.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "filenameOnlyChange": null
+        },
+        {
+          "originalName": "inputs.json",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/inputs.json",
+          "bytes": 385,
+          "sha256": "d3f20ae1f665271c68f3cc7bf96bb56a6b79759fd6834f2f67b48b2082d57c73",
+          "gitBlobSha": "be18af5f4d8fc0f0e9d4edd83a1e5c4517f769d9",
+          "filenameOnlyChange": null
+        },
+        {
+          "originalName": "source-rewrites.json",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/source-rewrites.json",
+          "bytes": 2231,
+          "sha256": "e68958e56604e009d0052cace905b806fde0e4ab3a59660a1f254c534a700545",
+          "gitBlobSha": "49702bb8908cc55bd82456a418322d737343cbf8",
+          "filenameOnlyChange": null
+        },
+        {
+          "originalName": "reader.json",
+          "retainedPath": "tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/reader.json",
+          "bytes": 7958,
+          "sha256": "8dea3ef544003b64dba25618fe94b2c6537cacc8cb8dbc26621f5a15eb2783bc",
+          "gitBlobSha": "6c5a9b1d4ba65432fd7f3b0c27d7e8075ea1b8e7",
+          "filenameOnlyChange": null
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Private immutable archive delivery and native Node useful/law execution; not public npm release.",
+    "No human first-use, production Host integration, arbitrary native recovery or new Runtime/Custody Keeper qualification is inferred.",
+    "No independent download or digest verification of provider ZIP artifacts is claimed by this record."
+  ]
+}
