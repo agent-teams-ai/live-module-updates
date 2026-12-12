@@ -577,14 +577,15 @@ browser-qualified without running that specific profile.
    clarifications. All three are incorporated above. Graph review corrected the
    separate C failure identity and confirmed existing installed routes.
 5. [x] Implement H and G in non-overlapping paths; root owns shared integration.
-6. [ ] Complete focused qualification: strict source/installed-consumer compilation,
-   installed graph checks and self-review passed; the new installed PostgreSQL
-   Host campaign still requires its first native CI execution.
+6. [x] Focused strict source/installed-consumer compilation, installed graph
+   checks, self-review and the 19-case installed PostgreSQL Host campaign passed
+   on both exact runtimes at the source checkpoint recorded in §14.13.
 7. [x] Independent implementation reviews completed; material source and oracle
    findings corrected, with affected local compilation/lint/source gates passed.
-   This records source review, not execution of the pending Host campaign.
-8. [ ] Existing Docs/FMS/topology/typed/source gates and complete native Node24/26
-   CI on exact candidate, including existing native/Chromium regressions.
+   This entry records source review; native execution is recorded in §14.13.
+8. [x] Existing Docs/FMS/topology/typed/source gates and complete native Node24/26
+   CI passed on `8a157396`, including existing native/Chromium regressions.
+   The final documentation successor must retain its own required checks.
 9. [ ] Inspect exact head, source attribution, threads, actor and live rulesets;
    use existing owner merge route with protections unchanged.
 10. [ ] Verify actual merged commit/author/tree and applicable resulting-main CI;
@@ -700,7 +701,7 @@ relabel the failed `cd0ea6` workflow as successful. That source did not contain
 the forthcoming installed Host suite, so its 160/160 results do not qualify the
 new cases below. The corrected combined candidate still needs its own CI.
 
-### 14.11 Installed PostgreSQL Host census — implemented and reviewed, native pending
+### 14.11 Installed PostgreSQL Host census — implementation and review checkpoint
 
 The seven new Host test files are implemented. The top-level test requires an
 exact **13 authority + 6 process = 19 case** census, each with a passed outcome,
@@ -709,7 +710,7 @@ and a complete process receipt. Both workers compile against the actual packed
 full tests project strict compilation, strict installed compilation of both
 workers and stock type-aware lint on all seven files passed; lint used the
 existing 200 rules without suppressions. These are local source/consumer gates.
-**The combined 19-case candidate requires its own native CI result.**
+**The combined 19-case execution is now recorded in §14.13.**
 
 | Lane | Exact case name | Main discriminator |
 | --- | --- | --- |
@@ -742,7 +743,8 @@ and testing attempt/generation reuse with spare capacity so a full cap cannot ma
 either guard. The held-A case now suspends actual invocation work, not preparation.
 Cleanup cases independently observe both the original descriptor and the durable
 released flag. No remaining material source finding was reported after those
-corrections; actual native execution and final combined/merge gates remain open.
+corrections; native execution and final combined/merge gates were open at this
+checkpoint. The later execution is recorded in §14.13.
 
 The final scope/acceptance review of `1fd4d9d8` found no material implementation
 or profile-limit finding, but identified one missing deterministic schedule in
@@ -783,3 +785,51 @@ and Node26 artifact `16636689997`
 The corrected schedule passed stock typed lint and independent wire/oracle
 review; the review checked the actual installed ORM execution source and
 confirmed that preparation readiness follows its durable reservation/readback.
+
+### 14.13 Qualified combined source — both native runtimes
+
+Source [`8a15739642493ee88eb76247f4fa4df4753e0038`](https://github.com/agent-teams-ai/live-module-updates/commit/8a15739642493ee88eb76247f4fa4df4753e0038)
+passed [native run 49022579146](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49022579146),
+including aggregate job `150790104470`. Node24.22.3/job `150787621671` and
+Node26.12.1/job `150787621652` each passed **161/161 tests** with zero failures,
+cancellations, skips or TODOs. The installed Host test passed in 38.2231s and
+33.1808s respectively. Its exact census requires **13 authority + 6 process =
+19 cases**, including the original COMMIT/reply faults, out-of-order readback,
+physical process exclusion/restart and actual native cleanup ownership.
+
+The same complete campaigns passed the connected **259-selection/513-edge** GM
+closure with **256 useful processors**, ordinary root/Resources installations,
+existing signed EF joins, Chromium and native PostgreSQL/Desktop regressions.
+The new coherent graph itself is qualified in Node; this does not silently add
+a graph-specific Chromium claim. Docs, FMS/topology, strict source and isolated
+consumer compilation, stock typed quality, Foundation source boundaries,
+dev-only dependency and registry checks all passed. The optional consumer used
+the actual packed 0.4.0 artifact and unpatched MikroORM7.2.13 peers.
+
+[Packed headless run 49022579226](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49022579226),
+[admission run 49022579375](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49022579375),
+CodeQL and trusted commit-author identity also passed. The earlier failed
+`cd0ea6a0` and `1fd4d9d8` observations remain above with their actual causes.
+
+| Runtime | Retained native artifact | Provider-reported GitHub artifact ZIP digest |
+| --- | --- | --- |
+| Node24.22.3 | [16638190047](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49022579146/artifacts/16638190047) | `sha256:954571dc8114faa8f8c0cb451962529eec84d762d42f2098d627eada1725d7e0` |
+| Node26.12.1 | [16637478419](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49022579146/artifacts/16637478419) | `sha256:fdb4aee2cc047d2e06938e17bcdc3521cc8c6938fcab7edf7d4e149362da0a7b` |
+
+The artifacts retain exact source inputs, installed archive/lock/consumer
+identities, `postgres-host/authority-results.json`, the complete six-row
+`postgres-host/process-results.json`, native logs and the coherent graph report.
+The top-level test validates every expected Host case name and passed outcome
+before reporting success. Run IDs and archive digests bind these executed
+source/artifact checkpoints to the retained evidence.
+
+Independent source and oracle reviews found no remaining material finding in
+this bounded profile after the corrections above. The final documentation successor
+only records these results and refreshes navigation; no production or test
+behavior changes. Its exact-head checks, owner-route merge and actual resulting
+main verification remain mandatory delivery actions in
+[PR #73](https://github.com/agent-teams-ai/live-module-updates/pull/73). The merge
+and resulting-main receipt belongs to that PR so this pre-merge source record
+does not predate or invent those outcomes. Public 0.4.0 npm promotion remains
+with its separate owner; Runtime/Custody Keeper and product integration remain
+outside this assignment.
