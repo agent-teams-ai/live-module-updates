@@ -520,7 +520,7 @@ not a reason to invent a second implementation just for the law runner.
 
 ### 14.5 Coherent GM graph acceptance
 
-Use existing public `defineContract`, `declareModule`, `implement`,
+Use existing public `defineContract`, `declareModule`, `implement`, `compileComposition`,
 `many`/explicit bindings, `assemblyFor().prepare()` and `prepared.run()`.
 One graph contains **256 section processors + a shared normalization/resource
 dependency + one aggregate** (and any explicitly counted injected input).
@@ -571,7 +571,7 @@ browser-qualified without running that specific profile.
 1. [x] Refresh main, open PRs, handoff and existing source/ownership.
 2. [x] Independent preliminary reviews: Host boundary/unknown outcomes and
    useful large-graph implementation. Both found no justified root API break.
-3. [ ] Open one Draft PR with this plan and ADR; no implementation claimed.
+3. [x] Opened [Draft PR #73](https://github.com/agent-teams-ai/live-module-updates/pull/73) with the reviewed plan and ADR before implementation.
 4. [x] Independent concrete-plan review accepted the architecture and identified
    readiness handshake, same-process reattachment and durable lifetime-cap
    clarifications. All three are incorporated above. Graph review corrected the
@@ -598,3 +598,29 @@ Rollback is the ordinary reviewed source revert before consumer adoption.
 Never roll back the durable database by restoring an old backup as if it were
 an ordinary process restart. Preserve migration/schema identity and original
 evidence; do not overwrite previously retained 0.1/0.2/0.3 archives.
+
+### 14.8 Graph checkpoint — isolated installed Node24 qualification
+
+The coherent graph implementation now uses the existing compiled/packed/installed
+reference. Its actual GM plan has 259 selections and 513 dependency edges: 256
+section processors, a shared normalizer, aggregate and one resource input.
+The focused local Node24.22.3/TypeScript7.0.2 run passed all eight lifecycle/oracle
+rows, with actual native descriptor identity observations. Each A/B graph served
+768 total section normalizations across its exercised calls; A/B/C each released
+its one native owner exactly once. The source/consumer strict compilers and
+existing FMS/CMS/dependency/typed-source gates passed. No browser claim is added.
+
+Two initial source qualification failures are retained as corrections: the
+three new module kinds needed explicit CMS group reachability, and numeric-only
+GM identifier segments were invalid. A small real group and n0..n255 segments
+fixed those cases; no source limit or checker was relaxed. A self-review also
+made the incompatible D case otherwise valid and raced barriers against original
+operation settlement so a real failure is reported promptly.
+
+Independent source review found no material graph correctness issue. Local
+evidence is in the current worktree's .qualification/evidence/composed-document
+identities and coherent-focused reports; uncommitted Host packaging changes mean
+this is not represented as a final-head full-package CI result. The existing
+CI subtest will retain coherent-node.json bound to its actual candidate archive,
+lock, emitted consumer and installed JavaScript inventory. Host implementation
+and final combined native/merge gates remain pending.
