@@ -18,6 +18,7 @@ import { createEfRegistry, nativeReleases, selectedRegistryTools } from "./ef-re
 import { digest, root } from "./pack-operation.ts";
 import { cohortOwnerControls, cohortOwnerNames, runCohortOwnerCases } from "./postgres-cohort-owner-cases.ts";
 import { capacityNames, runCapacityCases } from "./postgres-capacity-cases.ts";
+import { historyNames, runHistoryCases } from "./postgres-history-cases.ts";
 import { preparePostgresFixture } from "./postgres-package-fixture.ts";
 import { installedArtifactReference as reference, installedPluginInputs } from "./postgres-plugin-inputs.ts";
 
@@ -245,6 +246,13 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
     });
     assert.deepEqual(capacityRows.map(row => row.name), capacityNames); assert.ok(capacityRows.every(row => row.outcome === "passed"));
     rows = [...installedHistory, ...capacityRows];
+    const beforeHistory = rows;
+    const historyRows = await runHistoryCases(campaign, async progress => {
+      context.diagnostic(progress.at(-1)?.name ?? "quiescent history eras campaign");
+      await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows: [...beforeHistory, ...progress] }, null, 2) + "\n");
+    });
+    assert.deepEqual(historyRows.map(row => row.name), historyNames); assert.ok(historyRows.every(row => row.outcome === "passed"));
+    rows = [...beforeHistory, ...historyRows];
     const lifecycleRows = rows;
     const desktopRows = await runDesktopCases(campaign, desktop, input, async progress => {
       context.diagnostic(progress.at(-1)?.name ?? "native Desktop campaign");
@@ -267,7 +275,7 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
     rows = [...rows, ...ownerRows];
     await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows }, null, 2) + "\n");
     assert.equal(new Set(rows.map(row => row.name)).size, rows.length, "native evidence rows must name distinct executed cases");
-    assert.equal(rows.filter(row => row.outcome === "passed").length, 41 + cohortNames.length + cohortOwnerNames.length);
+    assert.equal(rows.filter(row => row.outcome === "passed").length, 41 + cohortNames.length + cohortOwnerNames.length + historyNames.length);
     assert.equal(rows.filter(row => row.outcome === "rejected").length, 8 + cohortControls.length + cohortOwnerControls.length);
     assert.equal(campaign.orphanClients.size, 0, "a deliberately orphaned native SQL client is still unsettled");
     await writeFile(join(fixture.destination, "postgres-server.log"), await cluster.log());

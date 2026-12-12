@@ -6,6 +6,7 @@ import type { ManagementEndpoint } from "./management-wire.ts";
 import type { AcquisitionSelection, NativeAcquisitionKey, NativeBinding, NativeDisposition } from "./installed-contract.ts";
 import type { CohortLaunchContent } from "./cohort-content.ts";
 import type { PluginCatalog } from "../plugin-contract/plugin-planning.ts";
+import { parseHistoryPolicy, parseHistoryState, type HistoryPolicy, type HistoryState } from "./history.ts";
 export type { CohortContent } from "./cohort-content.ts";
 
 export interface State extends AuthoritySnapshot {
@@ -14,6 +15,7 @@ export interface State extends AuthoritySnapshot {
   readonly enabled: boolean;
   readonly profile: "pure-document" | "signed-document";
   readonly currentSource: string | null;
+  readonly history?: HistoryState;
 }
 export interface HostConfig {
   readonly connection: PgConnection;
@@ -23,6 +25,7 @@ export interface HostConfig {
   readonly law?: string;
   readonly unsafeGate?: boolean;
   readonly maxAttempts?: number;
+  readonly history?: HistoryPolicy;
   readonly ingress?: { readonly path: string; readonly document: string };
   readonly management?: ManagementEndpoint;
   readonly unsafeEarlyIngressRelease?: boolean;
@@ -41,7 +44,7 @@ export interface InstalledHostConfig {
 }
 export type DocumentCall = ({ readonly kind: "text"; readonly text: string } | { readonly kind: "document" }) & { readonly hold?: string };
 export type BarrierPhase = "after-commit" | "after-readback" | "after-lookup";
-export type MutationKind = "intent" | "preparation" | "publication" | "control" | "installation";
+export type MutationKind = "intent" | "preparation" | "publication" | "control" | "installation" | "history";
 export interface NativeBarrier { readonly phase: "before-row" | "after-row"; readonly key: string }
 export type Emit = (message: Readonly<Record<string, unknown>>) => void;
 
@@ -105,7 +108,7 @@ export function parseRequest(value: unknown): PublicationRequest {
   const selected = candidate(string(c["generationId"]));
   assert.equal(c["closureId"], selected.closureId); assert.equal(c["profile"], selected.profile);
   const revision = string(head["revision"]); const basis = string(r["basis"]);
-  assert.match(revision, /^head\/\d+$/u); assert.match(basis, /^basis\/\d+$/u);
+  assert.match(revision, /^head\/\d+$/u); assert.match(basis, /^basis\/(?:[A-Z0-9]{1,8}\/\d+\/)?\d+$/u);
   const generationId = string(head["generationId"]); assert.match(generationId, /^[A-Z][A-Z0-9_-]{0,31}$/u);
   return { domainId: identifier(r["domainId"]), attemptId: identifier(r["attemptId"]), candidate: selected,
     expectedHead: { generationId, revision }, basis };
@@ -120,7 +123,8 @@ export function parseState(value: unknown): State {
   const currentSource = r["currentSource"];
   return { domainId: identifier(r["domainId"]), head: { generationId: identifier(head["generationId"]), revision: string(head["revision"]) },
     basis: string(r["basis"]), stateRevision, ownerEpoch, enabled, profile,
-    currentSource: currentSource === null || currentSource === undefined ? null : identifier(currentSource) };
+    currentSource: currentSource === null || currentSource === undefined ? null : identifier(currentSource),
+    ...(r["history"] === undefined ? {} : { history: parseHistoryState(r["history"]) }) };
 }
 export function parseReceipt(value: unknown): PublicationReceipt {
   const r = record(value); const request = parseRequest(r["request"]); const previous = record(r["previousHead"]);
@@ -135,6 +139,7 @@ export function parseReceipt(value: unknown): PublicationReceipt {
 export function parseConfig(value: unknown): HostConfig {
   const r = record(value); const p = record(r["connection"]); const mode = r["mode"];
   assert.ok(mode === "runtime" || mode === "laws");
+  assert.ok(r["history"] === undefined || (mode === "runtime" && r["processCohort"] !== true), "history-profile-combination-unqualified");
   const connection: PgConnection = { bin: string(p["bin"]), socket: string(p["socket"]), database: string(p["database"]), user: string(p["user"]) };
   const maxAttempts = r["maxAttempts"]; assert.ok(maxAttempts === undefined || (typeof maxAttempts === "number" && Number.isSafeInteger(maxAttempts) && maxAttempts >= 1 && maxAttempts <= 32));
   const ingress = r["ingress"] === undefined ? undefined : record(r["ingress"]);
@@ -142,6 +147,7 @@ export function parseConfig(value: unknown): HostConfig {
   return { connection, domain: identifier(r["domain"]), directory: string(r["directory"]), mode,
     ...(mode === "laws" ? { law: identifier(r["law"]) } : {}),
     ...(maxAttempts === undefined ? {} : { maxAttempts }),
+    ...(r["history"] === undefined ? {} : { history: parseHistoryPolicy(r["history"]) }),
     ...(ingress === undefined ? {} : { ingress: { path: string(ingress["path"]), document: string(ingress["document"]) } }),
     ...(management === undefined ? {} : { management: { path: string(management["path"]), credential: string(management["credential"]) } }),
     ...(r["unsafeEarlyIngressRelease"] === true ? { unsafeEarlyIngressRelease: true } : {}),

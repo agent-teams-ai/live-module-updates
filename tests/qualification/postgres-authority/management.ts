@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash, randomUUID } from "node:crypto";
+import { historyId } from "./history.ts";
 import type { PublicationRequest, RuntimeSnapshot } from "../../../src/index.ts";
 import type { PostgresAuthority } from "./authority.ts";
 import { parseInstalledState, parsePublicationInstallation, type InstalledState, type PublicationInstallation } from "./installed-contract.ts";
@@ -59,7 +60,7 @@ export const managementSnapshotSql = "SELECT jsonb_build_object('state',test_lmu
   + "'installed',test_lmu_authority.installed_state(d.domain_id),'operations',coalesce((SELECT jsonb_agg("
   + "jsonb_build_object('attemptId',attempt_id,'kind',kind,'action',coalesce(request->>'action','update'),"
   + "'phase',phase,'status',receipt->>'status','reason',receipt->>'reason') ORDER BY attempt_id COLLATE \"C\")"
-  + " FROM test_lmu_authority.intents WHERE domain_id=d.domain_id),'[]'::jsonb))"
+  + " FROM test_lmu_authority.intents WHERE domain_id=d.domain_id AND (d.history_policy IS NULL OR history_era=d.history_era)),'[]'::jsonb))"
   + " FROM test_lmu_authority.domains d WHERE domain_id=:'domain';";
 
 function cleanup(value: InstalledState["acquisitions"][number]["currentCleanup"]) {
@@ -68,11 +69,12 @@ function cleanup(value: InstalledState["acquisitions"][number]["currentCleanup"]
 }
 /** Canonical facts are distinct from local serving knowledge; native paths stay private. */
 export function managementView(canonical: CanonicalManagement, visibility: ReturnType<PostgresAuthority["inspect"]>, runtime?: RuntimeSnapshot,
-  servingRefusal: "acquisition-capacity" | null = null) {
+  servingRefusal: "acquisition-capacity" | "history-capacity" | "history-sealed" | null = null) {
   const same = canonical.state.ownerEpoch === visibility.ownerEpoch && canonical.state.stateRevision === visibility.stateRevision;
   const state = canonical.state;
   return { version: 1 as const, canonical: { domainId: state.domainId, head: state.head, basis: state.basis,
-    stateRevision: state.stateRevision, enabled: state.enabled, profile: state.profile, currentSource: state.currentSource },
+    stateRevision: state.stateRevision, enabled: state.enabled, profile: state.profile, currentSource: state.currentSource,
+    ...(state.history === undefined ? {} : { history: state.history }) },
     visibility: { current: same && visibility.pending === 0 && !visibility.closed,
       pending: visibility.pending, closed: visibility.closed, runtimeConstructed: runtime !== undefined, servingRefusal },
     installations: canonical.installed.installations.map(row => ({ artifactId: row.artifactId, sourceId: row.sourceId,
@@ -90,6 +92,7 @@ export function managementView(canonical: CanonicalManagement, visibility: Retur
 }
 
 export async function previewUpdate(authority: PostgresAuthority, attempt: string, generation: string) {
+  if (await authority.expiredHistory(attempt)) { return { status: "refused", reason: "history-expired" } as const; }
   const canonical = await authority.managementSnapshot(); const current = authority.read();
   assert.deepEqual(current, { domainId: canonical.state.domainId, head: canonical.state.head, basis: canonical.state.basis });
   if (generation === current.head.generationId) { return { status: "refused", reason: "no-material-change" } as const; }
@@ -99,7 +102,7 @@ export async function previewUpdate(authority: PostgresAuthority, attempt: strin
     return { status: "refused", reason: "generation-not-installed" } as const;
   }
   const preview: UpdatePreview = { version: 1, mode: "pin-drain", request: requestFor(current, attempt, generation),
-    binding: installation === undefined ? null : { sourceId: installation.sourceId, acquisitionId: "acq-" + randomUUID() },
+    binding: installation === undefined ? null : { sourceId: installation.sourceId, acquisitionId: historyId(canonical.state, "acq-" + randomUUID()) },
     artifact: installation === undefined ? null : { artifactId: installation.artifactId, digest: installation.reference.digest } };
   return { status: "ready", preview } as const;
 }
@@ -117,6 +120,7 @@ export async function validatePreviewInstallation(authority: PostgresAuthority, 
 }
 
 export async function originalManagementObservation(authority: PostgresAuthority, attempt: string) {
+  if (await authority.expiredHistory(attempt)) { return { status: "expired", attemptId: attempt } as const; }
   const original = await authority.findIntent(attempt);
   if (original === undefined) { return { status: "unknown", attemptId: attempt } as const; }
   const request = record(original["request"]); const receipt = original["receipt"];
