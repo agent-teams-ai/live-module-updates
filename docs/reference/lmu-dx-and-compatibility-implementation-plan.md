@@ -1,7 +1,7 @@
 ---
 id: docs.reference.lmu-dx-and-compatibility-implementation-plan
 type: reference
-status: proposed
+status: active
 owner: live-module-updates/maintainers
 summary: Scoped implementation and delivery plan for frozen 0.2 caller compatibility, maintained installation guidance and reusable TEST consumer profiles.
 ---
@@ -28,8 +28,8 @@ summary: Scoped implementation and delivery plan for frozen 0.2 caller compatibi
 полезный live case; интегратор видит заполненный профиль реального TEST Host,
 а не вынужден заново выводить правила из девяти пустых полей.
 
-Текущий статус этого документа: **план до реализации**. Review и delivery ledger
-ниже меняются только после соответствующего наблюдения. Plan не является
+Текущий статус этого документа: **три plan-review rounds завершены; реализация
+начинается**. Review и delivery ledger ниже меняются только после соответствующего наблюдения. Plan не является
 доказательством успешного CI, опубликованной установки или product readiness.
 
 Владельцы правил: [AGENTS](../../AGENTS.md),
@@ -94,13 +94,17 @@ C — сложность (больше хуже). Все оценки 1–10; co
 | --- | --- | --- | --- |
 | Продолжить только current caller против нескольких пакетов | 0 / 0 / 5–10 LOC; 0.1–0.2 дня | 4 / 5 / 1; 9 | Дешёво, но наблюдённый пробел остаётся |
 | **Один historical root caller 0.2, извлечённый из существующего packet** | 0 / 90–170 / 20–45 LOC; 0.75–1.5 дня | 9 / 9 / 3; 7 | Выбрано: полезная совместимость без новой corpus |
-| Добавить source + historical emitted JS + все версии в отдельную compatibility matrix | 0 / 250–500 / 60–120 LOC; 2–4 дня | 5 / 8 / 7; 5 | Нет сохранённого old caller JS и принятого ABI/LTS обещания; сейчас не нужно |
+| Создать один новый emitted-JS baseline для будущих commits, сохранив source guard | 0 / ещё 80–160 / 30–60 LOC; ещё 0.75–1.5 дня; отдельно 200–330 generated/frozen JS LOC | 5 / 8 / 4; 6 | Технически возможно без all-version matrix, но добавляет новую support обязанность, которая сейчас не принята |
 
 Сохраняются три уже опубликованных TS member: `consumer-contract.ts`,
 `consumer-authority.ts`, `publication-contract.ts` — **305 существующих строк**.
 Их public imports уже преобразованы самим историческим reader. Новых frozen
 source LOC нет. Исторический caller JS в packet отсутствует; emitted JS,
 скомпилированный сегодня, обозначается как сегодняшний compiled route.
+Отдельная матрица всех версий не является обязательной ценой emitted baseline
+и не нужна выбранному решению. Отложенный вариант отвергнут из-за отсутствия
+требования поддерживать именно ранее собранные consumers, а не из-за
+искусственно завышенной цены полной version matrix.
 
 Отдельный выбор `/testing`: freeze ещё 23 TS строки вместе с exact eight-law
 output либо оставить существующий maintained `/testing` lane. Выбран второй
@@ -125,7 +129,7 @@ reviewable решением. Additive изменения, не меняющие 
 | **Тот же frozen caller против настоящего retained 0.1** | 0 / 15–35 LOC внутри B; 0.2–0.4 дня | 9 / 9 / 2; 8 | Выбрано: только `firstPublication` отсутствует, ordinary installation уже доказана |
 | Мутировать declaration/producer или написать специальный несовместимый mock | 0 / 45–100 LOC; 0.4–0.8 дня | 6 / 7 / 5; 6 | Лишняя искусственная модель и риск отказа по нерелевантной причине |
 
-Ожидаемый отказ — **ровно TS2339 в frozen `publication-contract.ts` на строке 8**
+Ожидаемый отказ — **ровно TS2339 в `frozen-consumer/publication-contract.ts` на строке 8**
 с отсутствием `firstPublication` у `UpdateHandle`. Missing package, install
 failure, другая диагностика, crash или timeout не являются успешным control.
 Этот отказ не делает поддерживаемый legacy ordinary API дефектным: новый caller
@@ -188,6 +192,13 @@ generated version manifest. Runtime guard получает named member hashes �
 нужные TS, исходный `consumer/inputs.json` и полезный original output. Не
 восстанавливать весь archive, старые node_modules, npm cache, setup или lock.
 
+Точный useful-output member — `evidence/016-useful-publication/stdout.txt`.
+В reference retained-0.2 роли обязательно сопоставить `consumer/inputs.json`
+(`sha256`, `integrity`, `examples`, `retention`, `archivePath`, `archiveBytes`)
+с фактически проверенным retained-current artifact и его owning input.
+Role label без такого join недостаточен. Fresh artifact сравнивается со своей
+actual inventory; его SHA/SRI не обязаны равняться историческому пакету.
+
 ### 5.2 Existing installations и strict compile
 
 1. Existing harness pack/build/verifyInstalled квалифицирует fresh, retained 0.1
@@ -196,19 +207,31 @@ generated version manifest. Runtime guard получает named member hashes �
    Из него package resolution должен вести к уже проверенной installation.
 3. Записать три TS файла **без замены импортов и без переписывания исходника**.
    Хеши staged files должны совпасть с historical member hashes.
-4. Создать явный strict compiler config с ES2024, NodeNext, `types: []`,
-   `skipLibCheck: false`, `noUncheckedIndexedAccess`, exact optional properties,
-   erasable syntax и relative import rewriting. Его include — только три файла.
-   Старый noEmit receipt остаётся историческим; текущий compiled route не
-   называется историческим emitted JS.
-5. Для retained 0.2 и fresh — compile success, точные installed declarations,
-   отсутствие producer implementation/Node/DOM ambient ingress. Существующий
-   compiler inventory oracle должен это проверять, не ослабляться.
+4. В parent consumer создать `tsconfig.frozen.json`, расширяющий уже проверенный
+   ordinary strict config: ES2024, NodeNext, `types: []`, `skipLibCheck: false`,
+   `noUncheckedIndexedAccess`, exact optional properties, erasable syntax и
+   relative import rewriting сохраняются. `rootDir: frozen-consumer`,
+   `outDir: frozen-out`, include — ровно три `frozen-consumer/*.ts` пути.
+   Вызвать существующий `compileConsumer` из parent installation, чтобы его
+   installed declaration path и isolated source inventory оставались верны.
+   Native entry — `./frozen-consumer/publication-contract.ts`, compiled entry —
+   `./frozen-out/publication-contract.js`. Старый noEmit receipt исторический;
+   текущий compiled route не называется историческим emitted JS.
+5. Для retained 0.2 и fresh — compile success, точные installed declarations и
+   isolated source set. Existing `compileConsumer` сейчас проверяет наличие
+   public declaration и non-declaration sources; он не проверяет всю `.d.ts`
+   inventory. Вернуть его уже полученный `listFiles` и **только для frozen
+   profile** дополнительно разрешить declarations установленного LMU `dist`
+   и actual compiler ES/decorator libs. DOM/WebWorker, Node ambient и producer
+   declarations не допускаются. Не приписывать старому oracle этой проверки
+   задним числом и не ломать отдельный Resources lane, где DOM выбран явно.
 6. Запустить root publication scenario в native TS и emitted JS. Каждый результат
    сверить с original archived JSON, а не с expected object из текущего caller.
-7. Для retained 0.1 — точный отрицательный compiler control из §4.2. Existing
-   ordinary lane остаётся успешным. Это существенная разница между ожидаемым
-   отказом нового caller и сломанным артефактом.
+7. Для retained 0.1 — compiler invocation `-p tsconfig.frozen.json --noEmit
+   --pretty false`, actual exit 1 и точный diagnostic из §4.2. Не допускать
+   emitting compile в negative роли. Existing ordinary lane остаётся успешным.
+   Это существенная разница между ожидаемым отказом нового caller и сломанным
+   артефактом; unsupported runtime entry не запускается.
 
 ### 5.3 Что именно защищает useful scenario
 
@@ -235,7 +258,7 @@ actual artifact hash/SRI, actual installed lock hash, compiled/native observatio
 ## 6. C: tutorial contract guard, пошагово
 
 Добавить узкий helper рядом с packed consumer и вызывать после успешных
-retained-current ordinary/publication observations. Передавать уже проверенный
+retained-current ordinary/publication/testing observations. Передавать уже проверенный
 artifact input, actual observations и текст tutorial. Не дублировать artifact
 identity в отдельном конфигурационном файле.
 
@@ -250,27 +273,47 @@ identity в отдельном конфигурационном файле.
    import ведут к public entry. Нет отсутствующего/дублированного файла.
 4. Runtime whitelist соответствует принятой exact Node cohort. Npm version
    остаётся наблюдаемым входом reader; не приписывать его Node binary.
-5. Полезный command использует `runPublicationConsumer`, существующий entry и
+5. Vendor filename и `file:vendor/…` dependency совпадают с basename проверенного
+   archive. Это статическое согласование literals; actual установленную
+   зависимость отдельно доказывает published reader.
+6. Полезный command использует `runPublicationConsumer`, существующий entry и
    installed package identity, а ожидаемый JSON — actual successful ordinary
    publication result retained-current lane.
-6. В evidence записать tutorial hash и проверенные coordinates/result, чтобы
+7. Шаг authority laws действительно импортирует/исполняет `runTestingConsumer`;
+   его passed/disposed expectations согласованы с actual maintained testing
+   observation этого пакета. Это проверка текущего tutorial, не frozen law census.
+8. В evidence записать tutorial hash и проверенные coordinates/result, чтобы
    receipt можно было сопоставить с точным source в PR/main.
 
-Не строить parser общего JavaScript. Проза, ссылки, whitespace и порядок
+Не строить parser общего JavaScript. Проза, ссылки, незначащий whitespace вне
+literal values/routes и порядок
 четырёх triples могут меняться без новой package qualification. Материальная
 смена формата executable recipe требует явного изменения маленького guard и
 published replay. Обещание guard ограничивается перечисленными связями; он не
 доказывает семантику произвольной добавленной команды.
 
-Два осмысленных отрицательных control: подмена retained coordinate/digest и
-подмена useful expected value при сохранённой форме документа. Оба обязаны
-достичь конкретной identity/result assertion. Broken parsing или missing input
+Осмысленные дешёвые отрицательные controls: подмена retained coordinate/digest,
+подмена useful expected value, wrong `/testing` relink и замена publication
+caller на ordinary при том же числовом результате. Каждый сохраняет распознаваемую
+форму документа и достигает конкретной identity/result/entry assertion.
+Broken parsing или missing input
 не считаются доказательством negative result. Нужен также разрешённый вариант
 с перестановкой triples/незначащим whitespace, если parser это обещает.
 
+Tutorial скачивает sources по example pin `67bea1f3…`, а maintained harness
+читает rolling checkout. Сейчас четыре raw source совпадают; future equality
+не обещается. Уточнить tutorial phrasing «these same files» и «same maintained
+source»: pinned recipe и maintained scenario имеют разные identities, а каждый
+published replay сохраняет свои actual downloaded source hashes.
+
 Внутри CI network download для C не нужен. После публикации reviewed source
-новый reader исполняет сам pinned tutorial в чистом consumer и сохраняет actual
-downloads, inputs, installed inventory, lock и stdout. Если текущая среда не
+новый reader скачивает **сам guide по полному immutable PR head**, сохраняет
+его URL/bytes/hash и выполняемые literal commands, затем исполняет transcript
+в чистом consumer. Сохранить actual downloads, inputs, installed inventory,
+lock и stdout. После merge отдельно сравнить actual main guide bytes и все
+pinned inputs с уже воспроизведёнными; equality — byte join, не второй запуск.
+При отличиях, затрагивающих reader, повторить опубликованный replay.
+Если текущая среда не
 имеет HTTPS доступа, static result этим не подменяется: использовать штатный
 доступный published execution route, не менять политику сети.
 
@@ -280,6 +323,7 @@ downloads, inputs, installed inventory, lock и stdout. Если текущая 
 
 | Файл | Конкретная правка | Критерий |
 | --- | --- | --- |
+| `README.md`, `AGENTS.md` | Короткая ссылка на текущий assigned increment при сохранении scope owner | Нет stale current-task route или изменения полномочий |
 | `docs/README.md` | Первый package route → current tutorial/0.2 delivery; legacy route явно датировать | Новый пользователь не выбирает 0.1 для `firstPublication` |
 | `docs/status.md` | В начале current successor, старые 138-test facts помечены checkpoint | Исторические numbers/source не переписаны |
 | `docs/plans/competitive-extension-implementation-plan.md` | LMU-only map ссылается на current delivery, legacy сохранён как historical | Нет второго списка readiness facts |
@@ -311,11 +355,16 @@ version». Не менять accepted ADRs, `.tgz`, historical evidence или �
 3. Exact generation/code/config binding и readiness до publication.
 4. Finite invocations; scoped stream/observation имеют отдельные selected cases,
    а не неограниченное event processing обещание.
-5. Canonical state и retained access; grants/effects/retry не появляются от
-   установки LMU и остаются обязанностями принимающего Host.
+5. Actual native state/revision/schema/grants owner. A сохраняет исходную
+   closure, но final receiver проверяет current generation/grant/revision.
+   Не обещать automatic business retry: failed outer result может следовать
+   после уже выполненного эффекта; соответствующий observation case обязателен.
 6. Initial, partial, late и retired ownership; actual Node/Chromium witnesses.
-7. В данном composed Host `published()` наблюдает native authority, а completion
-   соединяет retirement. Не писать, что этот source уже использует
+7. В данном composed Host `published()` наблюдает native authority; original
+   completion — terminal observation, не гарантия полного физического release.
+   Current `inspect()`/`ownershipReleased` и независимые FD/listener probes
+   отдельно доказывают освобождение; cleanup debt/authority flight возможны.
+   Не писать, что этот source уже использует
    `firstPublication`; providing ordinary caller указан отдельной ссылкой.
 8. Фактические defaults 16 work / 32 attempts / 2 candidates / 2 retained,
    реальные overrides отмечаются по owner source. Finite session closes;
@@ -347,6 +396,13 @@ B и C helpers могут разрабатываться параллельно 
 и native install policy не входят в planned change. Если quality topology
 требует обновления из-за новых test files, использовать его существующий owner
 projection, не редактировать вычисляемый JSON вручную.
+
+Конкретные новые файлы: `tests/module/frozen-consumer-input.ts` владеет только
+allowlisted historical input loading; `tests/module/first-live-update-guide.ts`
+владеет bounded static assertions и их controls. Root соединяет оба со
+`tests/module/packed-consumer.test.ts` и кратко уточняет existing maintenance
+section в `docs/architecture/cooperative-operation-usage.md`. C author также
+вносит ровно оговорённые wording corrections в `docs/tutorials/first-live-update.md`.
 
 ## 10. Review protocol: что проверяет каждый круг
 
@@ -390,8 +446,21 @@ Reviewer не присваивает GitHub APPROVED от другого чел�
 выбранных runtime и Linux/Chromium/PostgreSQL/Electron prerequisites. Очередь и
 running — ожидание результата, не blocker и не повод ослаблять required checks.
 
-Focused local sequence: Docs check/context → strict type/source checks → build
-→ existing packed consumer plus relevant new controls. Полный `pnpm check`
+Focused local sequence на actual selected runtime:
+
+```sh
+pnpm docs:context --consumer . --profile docs.config.yaml
+pnpm docs:protocol:check
+pnpm run quality:typed
+pnpm run build
+node --test tests/module/packed-consumer.test.ts
+```
+
+Existing composed case выполняется командой
+`node --test tests/module/composed-e2e.test.ts` после prerequisites из
+[его owning README](../../tests/qualification/composed-document/README.md#isolated-build-and-execution).
+Этот scenario уже входит в full CI, дополнительная дублирующая local campaign
+для одной documentation table не нужна. Полный `pnpm check`
 выполняется при actual prerequisites; недоступный native prerequisite должен
 быть покрыт штатным exact-head CI, а не mock или skipped test. После достаточной
 проверки не расширять campaign без конкретного оставшегося риска.
@@ -459,9 +528,9 @@ format без связи с важным package/consumer contract.
 | Этап | Source / результат | Исправления / следующий критерий |
 | --- | --- | --- |
 | Baseline audit | main `0aad58c4…`; current owner/rules и exact published evidence прочитаны | Implementation не заявлена |
-| Plan round 1 | Pending | Ownership, credible alternatives, archive/Host facts |
-| Plan round 2 | Pending | Failure modes, oracle discrimination, delivery feasibility |
-| Plan round 3 | Pending | Fresh implementer, no ambiguous scope |
+| Plan round 1 | Три независимых contracts / guide / DX reviews; 0 P1, 9 P2 исправлены | Разделены frozen emit dirs; original-input join и declaration inventory; vendor/law/caller controls; pinned-vs-rolling и immutable reader/main join; current cleanup и concrete state/effect profile |
+| Plan round 2 | Три независимых failure/executability reviews; 0 P1, один новый P2 исправлен | Legacy control теперь явно `--noEmit --pretty false` / exit 1; уточнены три static-vs-runtime формулировки C и exact commands |
+| Plan round 3 | Три fresh-implementer readthrough PASS, material findings 0 | DX/C проверили `9e9bad0a…`, B после final noEmit/minimal-JS/path уточнений — `613e9f26…`; файлы, commands, static/runtime distinctions и exact delivery join определены |
 | Implementation B/C/A/D | Pending | Code/docs, meaningful focused checks |
 | Implementation reviews | Pending | Independent source/oracle/docs evidence review |
 | Final-head checks + published reader | Pending | Exact source and actual published input |
