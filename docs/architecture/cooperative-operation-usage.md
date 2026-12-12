@@ -557,6 +557,60 @@ prove physical cleanup, effect policy, isolation, persistence, arbitrary
 concurrency or product admission. Those remain native/application scenarios;
 passing a simulated fixture is not qualification of its proposed real adapter.
 
+### Opt-in bounded history in the native reference
+
+The existing private PostgreSQL TEST owner has an opt-in HIST-2 profile for
+bounded command history across quiescent same-head renewals. Its
+[identity and policy helpers](../../tests/qualification/postgres-authority/history.ts),
+[canonical SQL owner](../../tests/qualification/postgres-authority/schema.sql) and
+[selected contract and acceptance](../reference/lmu-pre-adoption-foundation-implementation-plan.md)
+belong to that reference. The ordinary package does not acquire a database,
+new required Host port or a public production adapter.
+
+The Host binds its existing opaque attempt, generation and acquisition
+identities to an externally issued incarnation and a current history era.
+Create a request once and retain its complete original tuple for retry.
+Constructing a new current-era request is a new operation. A logical generation,
+a physical acquisition, the LMU package version and the business receiver's
+idempotency key remain separate identities.
+
+A known durable seal stops fresh admission while earlier accepted work can
+settle. The Host joins actual invocations, preparation, authority calls and
+native cleanup before the original rollover commits. The successor reconstructs
+the same logical head with a fresh physical acquisition and serves only after
+readiness. This transition can pause its domain; an independent sibling remains
+useful within its actual shared-resource limits. A cleanup report, timeout or
+process exit is never silently substituted for proof of disposal of arbitrary
+external custody.
+
+Originals remain replayable until the explicit retention cutoff. The promised
+minimum retention window starts after terminal era closure, including late
+settlement. After cutoff, the Host observation is `expired` and the ordinary
+receipt lookup remains `unknown`; neither says an earlier business effect was
+undone. Physical deletion follows the durable cutoff, and the retained rows
+remain charged until deletion is confirmed. Live cold-installation/reconstruction
+facts outlive their birth era; an already admitted generation cannot become
+unused when its command receipt is deleted.
+
+Admission accounts for records, conservative serialized metadata bytes and
+closed eras, with separate working-view limits. Accepted work reserves its
+terminal growth. Ordinary requests and management controls cannot consume the
+checkpoint/bootstrap floor; seal transfers that reservation once. If the
+promised window is still open at capacity, fresh admission receives backpressure.
+The short TTL and small capacities in the cases are accelerated TEST values,
+not production defaults or claims about PostgreSQL disk/WAL/RSS usage.
+
+This profile explicitly refuses `history + processCohort` before startup.
+In-place backup rollback detection and a production restore/fencing procedure
+remain the outer owner's responsibility; the SQL store cannot independently
+prove that its own old snapshot was restored. Controlled pure-document crashes,
+metadata-only restart and known released-resource restart have distinct evidence.
+The [native cases](../../tests/module/postgres-history-native-cases.ts) and
+[SQL/control cases](../../tests/module/postgres-history-cases.ts) exercise these
+boundaries through the existing combined `pnpm check` campaign and its documented
+native prerequisites. The owning plan records which exact source has executed;
+a new source row or this reference text alone is not a PASS.
+
 ## Diagnosing and recovering an operation
 
 Keep the original `UpdateHandle`, its request, first publication observation and

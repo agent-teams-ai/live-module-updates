@@ -241,8 +241,8 @@ Credentials/trusted publishing authority не заменяются тестов�
 - [x] Update owning usage/navigation and 0.3 migration guide for implemented ordinary scenarios; HIST-2 explanation follows actual native evidence.
 
 ### P2 — HIST-2 reference
-- [ ] Implement owner identity/era/retention semantics without a second store.
-- [ ] Join actual E2/native close/finalization route.
+- [x] Implement owner identity/era/retention semantics without a second store; first six PostgreSQL cases qualified on `4dff5ac5`, exact runtime evidence below.
+- [x] Implement actual E2/native close/finalization route with independent source review; actual final candidate execution remains the next gate.
 - [ ] Execute the finite native journeys, including crash/race/budget negatives.
 - [ ] Preserve scoped qualification: private native reference vs public library vs production Host.
 
@@ -309,3 +309,17 @@ Every remaining item above still needs its own implementation/qualification; pri
 - **Integration findings from CI:** classify the new helper within the existing development-only PostgreSQL boundary, retain exact entrypoints, simplify the private acquire signature and parser, and extract the existing evidence inventory from the long native test. Do not suppress diagnostics or raise limits. Remaining source/runtime errors remain normal implementation work.
 - **Native Host recovery:** source review found a retry after known rollover could attempt to join an already closed authority when endpoint close had failed. B2 must retain the known rollover and retry the original endpoint cleanup; its native discriminator displaces/restores the actual owner-marker inode. B2 is not complete merely because B1 SQL cases exist.
 - **Scope guard:** the new bounded-history profile refuses the unqualified process-cohort combination before startup. There is no claim of recovery-only supervisor adoption or automatic restore detection.
+
+### Executed checkpoint — B1, 12 December 2026
+
+Source `4dff5ac5a172bcaf0c4aa28e0406a57bb18c8472`, [native run 49001632523](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49001632523), attempt 1: Node24.22.3 job `150719642703` and Node26.12.1 job `150719642708` each passed 159/159; failed/cancelled/skipped/TODO = 0. All six `history-*` names were observed in both completed job logs, including original seal/replay, record and byte bounds, concurrent initialization/incarnation admission and the two control-saturation cases. Aggregate `150721291672`, admission and packed qualification succeeded. The former `612d58d` failure remains recorded; it is not relabelled.
+
+The existing ordinary and PostgreSQL producers returned identical original private0.3 archives: 32,778 bytes, SHA-256 `e73d3a55320abcdc1f540dc8940b08a53ca5d155c81262d2f0e4dfdd73b00f20`, with matching archive bytes on both runtimes. This exercises the retention transport and records original producer/consumer receipts; final resulting-main retention and external replay remain unfinished. B2 Host renewal/crash/reconstruction cases are not implied by this checkpoint.
+
+### B2 implementation and independent source review
+
+The existing Host now seals before irreversible drain, joins actual admitted/native work before rollover, retains a known rollover across a later endpoint-cleanup retry and reconstructs the same head in a new physical owner. Its existing command handlers were extracted without moving mutable lifecycle ownership. The private native lane keeps one history-control slot and one synchronous release-only slot separate from six other recovery slots; the finite default remains unchanged.
+
+Ten new native rows cover actual held descriptors, known/unknown seal, incomplete cleanup, native PostgreSQL publication, saturated recovery lanes, twenty exact E2–E21 transitions/final E22, signed cold-vs-used catalogue identity, total catalogue capacity24, controlled crash windows and repeated failed reconstruction. The post-rollover crash oracle observes zero actual FDs while the original process is still alive, before SIGKILL. The seventh SQL/control row races two real PostgreSQL backends on the same original rollover and requires one retained outcome/era increment. The late-settlement row compares persisted closure time with a real server timestamp sampled after publication.
+
+Contract, lifecycle and DX source passes found no remaining material issue in this candidate. These rows are implemented and reviewed, not yet marked executed by this paragraph. Final-head native gates and immutable delivery still govern completion.

@@ -202,10 +202,11 @@ export interface Campaign {
   cohorts?: CohortOwner;
   cohortProbe?: CohortBridgeProbe;
 }
-export async function launch(campaign: Campaign, domain: string, options: Partial<Pick<HostConfig, "unsafeGate" | "mode" | "law" | "maxAttempts" | "ingress" | "management" | "unsafeEarlyIngressRelease" | "incompleteInitialRelease" | "installed" | "failInstalledPreparation" | "processCohort">> = {}): Promise<HostClient> {
+export async function launch(campaign: Campaign, domain: string, options: Partial<Pick<HostConfig, "unsafeGate" | "mode" | "law" | "maxAttempts" | "history" | "ingress" | "management" | "unsafeEarlyIngressRelease" | "incompleteInitialRelease" | "installed" | "failInstalledPreparation" | "processCohort">> = {}): Promise<HostClient> {
   const directory = join(campaign.directory, domain); await mkdir(directory, { recursive: true, mode: 0o700 });
   const config: HostConfig = { connection: campaign.connection, domain, directory, mode: options.mode ?? "runtime",
     ...(options.maxAttempts === undefined ? {} : { maxAttempts: options.maxAttempts }),
+    ...(options.history === undefined ? {} : { history: options.history }),
     ...(options.ingress === undefined ? {} : { ingress: options.ingress }),
     ...(options.management === undefined ? {} : { management: options.management }),
     ...(options.unsafeEarlyIngressRelease === true ? { unsafeEarlyIngressRelease: true } : {}),

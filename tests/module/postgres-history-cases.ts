@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { PostgresAuthority } from "../qualification/postgres-authority/authority.ts";
 import { historyGeneration, historyId, historyRequest, type HistoryPolicy } from "../qualification/postgres-authority/history.ts";
 import type { InstalledProfile, ManagementReceipt, ManagementRequest } from "../qualification/postgres-authority/installed-contract.ts";
-import { record, requestFor, string } from "../qualification/postgres-authority/protocol.ts";
-import { openSqlSession, sql } from "../qualification/postgres-authority/infrastructure.ts";
+import { record, requestFor, string, transaction } from "../qualification/postgres-authority/protocol.ts";
+import { openSqlSession, sql, startSql, type SqlCommand } from "../qualification/postgres-authority/infrastructure.ts";
 import { originalManagementObservation } from "../qualification/postgres-authority/management.ts";
 import { backend, eventually, type Campaign } from "../qualification/postgres-authority/scenario-support.ts";
 import type { EvidenceRow } from "../qualification/postgres-authority/scenarios.ts";
@@ -52,10 +52,16 @@ async function originalControls(campaign: Campaign): Promise<unknown> {
     assert.deepEqual(await owner.historyControl("rollover", control), { status: "pending", reason: "history-not-quiescent" });
     assert.deepEqual(await owner.accept(request(owner, "C")), { status: "refused", reason: "history-sealed" });
     const receipt = await owner.publish(original); assert.equal(receipt.status, "committed");
+    const settledAt = await sql(campaign.connection, "SELECT clock_timestamp()::text;");
     const previous = owner.inspect(); const late = request(owner, "LATE"); owner.failReadback("history");
     assert.deepEqual(await owner.historyControl("rollover", control), { status: "unknown" });
     await owner.reconcileVisibility();
     const rolled = await owner.historyControl("rollover", control); assert.equal(rolled["status"], "rolled");
+    const closure = record(JSON.parse(await sql(campaign.connection,
+      "SELECT jsonb_build_object('closedAt',closed_at::text,'afterSettlement',closed_at>=:'settled'::timestamptz)"
+        + " FROM test_lmu_authority.history_eras WHERE domain_id=:'domain' AND era=:'era'::bigint;",
+      { domain: initial.domainId, era: control.era, settled: settledAt })));
+    assert.equal(closure["afterSettlement"], true, "replay window began before the late admitted publication settled");
     assert.deepEqual(await owner.historyControl("rollover", control), rolled);
     assert.deepEqual(await owner.historyControl("seal", control), sealed);
     const current = owner.inspect();
@@ -70,7 +76,7 @@ async function originalControls(campaign: Campaign): Promise<unknown> {
     assert.deepEqual(await owner.historyControl("cutoff", control), { status: "pending", reason: "history-retention-window" });
     assert.deepEqual(await owner.historyControl("seal", historyRequest(current)), { status: "pending", reason: "history-retention-capacity" });
     const view = await owner.historyState();
-    return { original, receipt, sealed, rolled, state: current, view, pendingControlsAreNotReceipts: true };
+    return { original, receipt, sealed, rolled, lateSettlement: { observedAt: settledAt, closure }, state: current, view, pendingControlsAreNotReceipts: true };
   });
 }
 async function boundedHistory(campaign: Campaign, metric: "records" | "bytes"): Promise<unknown> {
@@ -166,6 +172,60 @@ async function controlSaturation(campaign: Campaign, metric: "records" | "bytes"
       controlSaturationPreservedRollover: true };
   }, "signed-document");
 }
+async function concurrentRollover(campaign: Campaign): Promise<unknown> {
+  const domain = "history-concurrent-rollover";
+  return await owned(campaign, domain, policy, async owner => {
+    const published = await publication(owner, "B"); const original = historyRequest(owner.inspect());
+    const before = owner.inspect(); assert.equal((await owner.historyControl("seal", original))["status"], "sealed");
+    const blocker = await openSqlSession(campaign.connection); campaign.orphanClients.add(blocker.pid);
+    const originals: { application: string; command: SqlCommand }[] = []; const failures: unknown[] = []; let evidence: unknown;
+    try {
+      await blocker.sendSql("BEGIN;\nSELECT pg_backend_pid() FROM test_lmu_authority.domains WHERE domain_id='" + domain + "' FOR UPDATE;");
+      const blockerPid = Number(await blocker.nextLine()); assert.ok(Number.isSafeInteger(blockerPid) && blockerPid > 0);
+      for (let index = 0; index < 2; index++) {
+        const application = "lmu/history-concurrent-rollover/" + index;
+        const input = transaction("test_lmu_authority.history_rollover(:'domain', :'epoch'::bigint, :'request'::jsonb)", application);
+        const command = startSql(campaign.connection, input.text, { ...input.variables, domain,
+          epoch: before.ownerEpoch, request: JSON.stringify(original) });
+        originals.push({ application, command }); campaign.orphanClients.add(command.pid);
+      }
+      const waiting = await Promise.all(originals.map(async ({ application }) => {
+        const observed = await eventually("both original rollovers wait at the same actual canonical row",
+          () => backend(campaign.connection, application), value => value?.["waitType"] === "Lock");
+        assert.ok(observed); return observed;
+      }));
+      assert.notEqual(waiting[0]?.["pid"], waiting[1]?.["pid"]);
+      assert.ok(waiting.some(row => { const blockers = row["blockers"]; return Array.isArray(blockers) && blockers.includes(blockerPid); }));
+      const held = await owner.historyState();
+      assert.equal(record(held["history"])["era"], "0"); assert.equal(record(held["history"])["phase"], "draining");
+      await blocker.sendSql("COMMIT;\n\\echo released"); assert.equal(await blocker.nextLine(), "released");
+      const receipts = await Promise.all(originals.map(async ({ command }) => record(JSON.parse(await command.completed))));
+      for (const receipt of receipts) {
+        assert.equal(receipt["status"], "rolled"); assert.equal(receipt["nextEra"], "1");
+        assert.deepEqual(receipt["request"], original); assert.deepEqual(receipt["head"], before.head);
+      }
+      assert.deepEqual(receipts[0], receipts[1], "concurrent originals produced different durable rollover receipts");
+      await owner.reconcileVisibility();
+      const current = owner.inspect(); assert.equal(current.history?.era, "1");
+      assert.deepEqual(current.head, before.head); assert.equal(current.ownerEpoch, before.ownerEpoch);
+      assert.deepEqual(await owner.historyControl("rollover", original), receipts[0], "later replay rewrote the winning original");
+      assert.deepEqual(await owner.lookup(published.original), { status: "known", receipt: published.receipt });
+      const final = await owner.historyState(); assert.equal(final["closedEras"], 1);
+      assert.deepEqual(final["usage"], { records: 3, bytes: 65_536 + 2 * 16_384 });
+      evidence = { original, waiting, beforeRelease: held, receipts, final, twoNativeRequestsOneDurableTransition: true };
+    } catch (cause) { failures.push(cause); }
+    try { await blocker.close(); campaign.orphanClients.delete(blocker.pid); } catch (cause) { failures.push(cause); }
+    const joined = await Promise.allSettled(originals.map(({ command }) => command.completed));
+    for (let index = 0; index < joined.length; index++) {
+      const result = joined[index]; const originalCommand = originals[index]; assert.ok(result && originalCommand);
+      campaign.orphanClients.delete(originalCommand.command.pid);
+      if (result.status === "rejected") { failures.push(result.reason); }
+    }
+    if (failures.length === 1) { throw failures[0]; }
+    if (failures.length > 1) { throw new AggregateError(failures, "concurrent original rollovers and native barrier cleanup failed"); }
+    return evidence;
+  });
+}
 async function initializationRace(campaign: Campaign): Promise<unknown> {
   const domain = "history-initialization-race"; const session = await openSqlSession(campaign.connection);
   campaign.orphanClients.add(session.pid);
@@ -213,14 +273,15 @@ async function incarnationBinding(campaign: Campaign): Promise<unknown> {
 export const historyNames = ["history-original-seal-drain-rollover-and-retained-replay",
   "history-record-bound-control-reserve-and-cutoff", "history-byte-bound-control-reserve-and-cutoff",
   "history-incarnation-and-unadmitted-publication", "history-control-record-saturation-preserves-rollover",
-  "history-control-byte-saturation-preserves-rollover"] as const;
+  "history-control-byte-saturation-preserves-rollover", "history-concurrent-original-rollover-single-transition"] as const;
 export async function runHistoryCases(campaign: Campaign,
   report: (rows: readonly EvidenceRow[]) => Promise<void>): Promise<readonly EvidenceRow[]> {
   const rows: EvidenceRow[] = [];
   for (const [name, run] of [[historyNames[0], originalControls], [historyNames[1], (owner: Campaign) => boundedHistory(owner, "records")],
     [historyNames[2], (owner: Campaign) => boundedHistory(owner, "bytes")], [historyNames[3], incarnationBinding],
     [historyNames[4], (owner: Campaign) => controlSaturation(owner, "records")],
-    [historyNames[5], (owner: Campaign) => controlSaturation(owner, "bytes")]] as const) {
+    [historyNames[5], (owner: Campaign) => controlSaturation(owner, "bytes")],
+    [historyNames[6], concurrentRollover]] as const) {
     rows.push({ name, outcome: "passed", evidence: await run(campaign) }); await report(rows);
   }
   return rows;

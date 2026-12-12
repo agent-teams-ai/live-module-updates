@@ -19,6 +19,7 @@ import { digest, root } from "./pack-operation.ts";
 import { cohortOwnerControls, cohortOwnerNames, runCohortOwnerCases } from "./postgres-cohort-owner-cases.ts";
 import { capacityNames, runCapacityCases } from "./postgres-capacity-cases.ts";
 import { historyNames, runHistoryCases } from "./postgres-history-cases.ts";
+import { historyNativeNames, runHistoryNativeCases } from "./postgres-history-native-cases.ts";
 import { preparePostgresFixture } from "./postgres-package-fixture.ts";
 import { installedArtifactReference as reference, installedPluginInputs } from "./postgres-plugin-inputs.ts";
 
@@ -140,6 +141,7 @@ async function nativeSourceHashes(schema: string): Promise<Record<string, string
   const sources: Record<string, string> = { "schema.sql": digest(schema) };
   for (const path of ["tests/qualification/postgres-authority/scenarios.ts", "tests/qualification/postgres-authority/renewal-scenarios.ts",
     "tests/qualification/postgres-authority/history.ts", "tests/module/postgres-history-cases.ts",
+    "tests/module/postgres-history-native-cases.ts",
     "tests/qualification/postgres-authority/scenario-support.ts", "tests/qualification/postgres-authority/installed-lifecycle-cases.ts",
     "tests/qualification/postgres-authority/installed-plugin-assertions.ts",
     "tests/qualification/postgres-authority/cohort-scenarios.ts", "tests/qualification/postgres-authority/cohort-owner.ts",
@@ -259,6 +261,13 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
     });
     assert.deepEqual(historyRows.map(row => row.name), historyNames); assert.ok(historyRows.every(row => row.outcome === "passed"));
     rows = [...beforeHistory, ...historyRows];
+    const beforeHistoryNative = rows;
+    const historyNativeRows = await runHistoryNativeCases(campaign, input, async progress => {
+      context.diagnostic(progress.at(-1)?.name ?? "native history era lifecycle campaign");
+      await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows: [...beforeHistoryNative, ...progress] }, null, 2) + "\n");
+    });
+    assert.deepEqual(historyNativeRows.map(row => row.name), historyNativeNames); assert.ok(historyNativeRows.every(row => row.outcome === "passed"));
+    rows = [...beforeHistoryNative, ...historyNativeRows];
     const lifecycleRows = rows;
     const desktopRows = await runDesktopCases(campaign, desktop, input, async progress => {
       context.diagnostic(progress.at(-1)?.name ?? "native Desktop campaign");
@@ -281,7 +290,7 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
     rows = [...rows, ...ownerRows];
     await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows }, null, 2) + "\n");
     assert.equal(new Set(rows.map(row => row.name)).size, rows.length, "native evidence rows must name distinct executed cases");
-    assert.equal(rows.filter(row => row.outcome === "passed").length, 41 + cohortNames.length + cohortOwnerNames.length + historyNames.length);
+    assert.equal(rows.filter(row => row.outcome === "passed").length, 41 + cohortNames.length + cohortOwnerNames.length + historyNames.length + historyNativeNames.length);
     assert.equal(rows.filter(row => row.outcome === "rejected").length, 8 + cohortControls.length + cohortOwnerControls.length);
     assert.equal(campaign.orphanClients.size, 0, "a deliberately orphaned native SQL client is still unsettled");
     await writeFile(join(fixture.destination, "postgres-server.log"), await cluster.log());
