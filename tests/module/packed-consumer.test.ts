@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 import { basename, dirname, join, relative, sep } from "node:path";
 import test from "node:test";
 import { contractVarianceRejections } from "./contract-variance-cases.ts";
-import { captureEmittedConsumer } from "./emitted-consumer-baseline.ts";
+import { replayEmittedConsumer } from "./emitted-consumer-baseline.ts";
 import { loadFrozenConsumerInput, type FrozenConsumerInput } from "./frozen-consumer-input.ts";
 import { qualifyFirstLiveUpdateGuide } from "./first-live-update-guide.ts";
 import { compiler, compilerVersion, digest, evidence, nativeNodeVersions, object, pack, root, run } from "./pack-operation.ts";
@@ -120,7 +120,7 @@ async function verifyInstalled(consumer: string, artifact: Artifact): Promise<vo
   }
   assert.deepEqual(inventory, artifact.hashes, artifact.kind + " installed bytes differ from their complete owning inventory");
   const installed = object(JSON.parse(await readFile(join(directory, "package.json"), "utf8")));
-  assert.equal(installed["version"], artifact.kind === "retained" ? "0.1.0" : "0.2.0");
+  assert.equal(installed["version"], artifact.kind === "current" ? "0.3.0" : artifact.kind === "retained" ? "0.1.0" : "0.2.0");
 }
 async function copyConsumerSource(consumer: string, filename: string, imported: string, specifier: string): Promise<void> {
   const source = await readFile(join(root, "tests/module", filename), "utf8");
@@ -231,14 +231,6 @@ async function qualifyFrozenConsumer(consumer: string, destination: string, arti
         assert.deepEqual(result, baseline.expected, "historical caller behavior changed: " + entry);
       }
       observations["status"] = "passed";
-      if (artifact.kind === "retained-current") {
-        const compiledStdout = observations["compiledStdout"];
-        assert.ok(typeof compiledStdout === "string");
-        const generated = await captureEmittedConsumer({ consumer, destination, compiler: actualCompiler, artifact, input: baseline, compiledStdout });
-        observations["emittedCandidate"] = { sha256: generated.sha256, bytes: generated.bytes, receipt: "emitted-consumer-candidate.json" };
-        // Temporary capture receipt: retain genuine compiler output before freezing the baseline.
-        console.info("LMU_EMITTED_CONSUMER_CAPTURE " + JSON.stringify(generated));
-      }
     }
   } catch (cause) {
     observations["status"] = "failed";
@@ -418,6 +410,12 @@ await test("packed ordinary root and optional Resources entry work in separate a
           if (artifact.kind !== "retained-current") { observations["contracts"] = await qualifyContractVariance(consumer, destination); }
           observations["publication"] = await qualifyPublication(consumer, destination, artifact, observations[kind]);
           observations["frozen"] = await qualifyFrozenConsumer(consumer, destination, artifact, actualCompiler, frozen);
+          if (artifact.kind !== "retained") {
+            observations["emitted"] = await replayEmittedConsumer({ consumer, destination, artifact, baseline: {
+              path: "tests/module/fixtures/lmu/emitted-consumer-20261212.json",
+              sha256: "be0a5af416010eeb67c9b90494d3a1abb663314f46b5072595f131ad85a5e55f",
+            } });
+          }
           if (artifact.kind === "current") { await installedHistory(consumer, destination, artifact, actualCompiler); }
           if (artifact.kind !== "retained-current") {
             await writeFile(join(consumer, "invalid.ts"), 'import type { UpdateRuntime } from "live-module-updates";\ndeclare const runtime: UpdateRuntime<readonly [number], number>;\nruntime.invoke("wrong");\n');

@@ -11,7 +11,9 @@ The [selected profile](../decisions/0001-cooperative-update-profile.md) and
 [qualification matrix](../research/foundation-qualification-matrix.md) own its
 support limits and executed evidence. The package is not published to npm.
 Installed consumers use an exact qualified tarball and its integrity receipt.
-The current private 0.2.0 archive provides `UpdateHandle.firstPublication`.
+The retained private 0.2.0 archive provides `UpdateHandle.firstPublication`.
+The current private 0.3.0 source cohort additionally corrects the complete
+invocation-refusal vocabulary; see the [migration and change log](#private-03-migration-and-change-log).
 Its [original successful-main CI archive and receipts](../../tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/README.md)
 are retained unchanged, and the tutorial pins their merged retention commit
 separately from its example source. The retained 0.1.0 archive does not provide
@@ -669,6 +671,49 @@ emitted JavaScript. Keep the baseline immutable; an intentional support change
 requires an explicit reviewed policy rather than silently rewriting old callers.
 The [DX/compatibility plan](../reference/lmu-dx-and-compatibility-implementation-plan.md)
 owns the detailed implementation and delivery record.
+
+### Private 0.3 migration and change log
+
+The private 0.3 source cohort deliberately corrects the public refusal vocabulary
+before broad adoption. `InvocationRefusal` now includes `authority-unavailable`,
+which already existed in `InvocationOutcome`. The authority-failure outcome
+continues to require `cause`. This makes a complete reason handler expressible
+with the exported alias without weakening the discriminated outcome.
+
+When upgrading an exact consumer pin:
+
+1. Add `authority-unavailable` to an exhaustive `InvocationRefusal` switch or
+   reason map. Read `cause` only after narrowing the actual refused outcome to
+   that reason; do not manufacture a cause for the other refusals.
+2. Compile the consumer and its Host ports against the installed 0.3 declarations.
+   Use the current [positive reason consumer](../../tests/module/invocation-refusal-contract.ts)
+   and the [missing-cause rejection](../../tests/module/contract-variance-cases.ts)
+   as the focused type-contract examples.
+3. Preserve the consumer's old archive/lock and select the new qualified artifact
+   by its actual integrity, not the source version alone. Run its useful update
+   and authority/cleanup checks through its existing dependency-upgrade route.
+
+The change log for this cohort also adds the
+[installed authoring scenarios](#author-decisions-exercised-by-the-installed-examples)
+and the emitted-JavaScript compatibility guard. Existing 0.1 and 0.2 archives
+and their original evidence remain immutable. The tutorial still names the
+retained 0.2 delivery; this source-version change does not silently replace
+its archive or claim a public registry release.
+
+The [emitted baseline](../../tests/module/fixtures/lmu/emitted-consumer-20261212.json)
+was generated on 12 December 2026 by TypeScript 7.0.2 from the sealed
+root/publication TS caller against the genuine retained 0.2 installation.
+[Capture run](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48997701252)
+used source `78cc5cb4dcbb8acb50e1f3a5db4d68f1d45cb72d`; Node 24.22.3 and
+26.12.1 emitted identical caller JS bytes. This is the first newly captured
+baseline, not JavaScript preserved by the original historical delivery.
+Its producer/compiler/configuration/source/archive hashes accompany the bytes.
+
+The installed gate executes those unchanged JS bytes directly against retained
+0.2 and the fresh artifact, without recompiling that baseline. Missing or changed
+baseline bytes fail. The separate historical TS/declaration guard and retained
+0.1 negative-property check remain in place; no all-version compatibility or
+permanent testing-law census is inferred from this one caller.
 
 ### Pre-adoption contract changes
 
