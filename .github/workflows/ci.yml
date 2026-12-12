@@ -77,6 +77,13 @@ jobs:
           run_install: false
       - name: Install the exact development graph
         run: pnpm install --frozen-lockfile --ignore-scripts --engine-strict --strict-peer-dependencies
+      - name: Preview the foundation implementation document
+        if: matrix.node == '24.22.3'
+        shell: bash
+        run: |
+          mkdir -p .qualification/evidence
+          pnpm exec agent-teams-docs find --consumer . --profile docs.config.yaml --text 'pre-adoption foundation' --json | tee .qualification/evidence/foundation-docs-find.json
+          pnpm exec agent-teams-docs new --consumer . --profile docs.config.yaml --type reference --id docs.reference.lmu-pre-adoption-foundation-implementation-plan --title 'LMU pre-adoption foundation implementation plan' --owner live-module-updates/maintainers --summary 'Scoped pre-adoption contract changes, practical authoring examples, bounded native TEST history and qualified private delivery.' --dry-run --json | tee .qualification/evidence/foundation-docs-preview.json
       - name: Read the qualified producer's native tool installer
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
