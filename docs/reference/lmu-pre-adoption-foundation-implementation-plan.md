@@ -52,7 +52,7 @@ H2 из исследования истории в этом PR называет�
 
 ### Selected decision inventory
 
-| Область | Предварительное решение | Условие окончательного выбора |
+| Область | Выбранное решение | Контракт и критерий проверки |
 | --- | --- | --- |
 | `InvocationRefusal` и actual outcome reasons | **Выбрано и закодировано:** alias включает `authority-unavailable`; plain arm исключает эту причину, authority arm сохраняет required `cause` | Fresh-only installed positive consumer; negative missing-cause assignment действует также для retained 0.1; historical caller неизменен |
 | Closed semantic outcome unions | Сохранить полезную типовую проверку и явно определить breaking evolution | Не превращать все причины в произвольный string ради свободного minor |
@@ -228,7 +228,7 @@ Credentials/trusted publishing authority не заменяются тестов�
 - [x] Re-read current main/source ownership; no other open LMU PR.
 - [x] Record latest pre-adoption breaking authorization in usage policy.
 - [x] Three independent source/plan audits: contracts/breaks, history/recovery, DX/reuse; substantive corrections below.
-- [ ] Review integrated implementation plan again against actual code/acceptance.
+- [x] Review integrated implementation plan again against actual code/acceptance.
 - [x] Select complete refusal alias; keep semantic unions, ordinary ports and Node support explicit; reject speculative registries/SDK/automatic retry.
 - [x] Create maintained Markdown plan through actual Docs Protocol find/new dry-run/reviewed apply/context/check; preserve actual receipt and remove the temporary creation step.
 
@@ -243,8 +243,8 @@ Credentials/trusted publishing authority не заменяются тестов�
 ### P2 — HIST-2 reference
 - [x] Implement owner identity/era/retention semantics without a second store; first six PostgreSQL cases qualified on `4dff5ac5`, exact runtime evidence below.
 - [x] Implement actual E2/native close/finalization route with independent source review; actual final candidate execution remains the next gate.
-- [ ] Execute the finite native journeys, including crash/race/budget negatives.
-- [ ] Preserve scoped qualification: private native reference vs public library vs production Host.
+- [x] Execute the finite native journeys, including crash/race/budget negatives.
+- [x] Preserve scoped qualification: private native reference vs public library vs production Host.
 
 ### P3 — delivery and final review
 - [ ] Complete actual repository Docs/compiler/source/packed/native gates on the final head.
@@ -283,7 +283,7 @@ Scores are engineering judgement: selected HIST-2 reliability9/10, architectural
 
 The PR remains Draft until the selected implementation and required evidence exist. Every ledger entry records exact source/profile and distinguishes implemented, executed, reviewed, merged and published.
 
-Current confirmed result: the ordinary refusal correction, 11 authoring cases, private0.3 compatibility checks and genuine emitted-JS replay passed their source-bound dual-Node checkpoints. HIST-2 B1 passed on `4dff5ac5` as recorded below. B2 is implemented and independently source-reviewed; its first integrated run on `6057ba1a77992491106f693b9ebaa973146f26e1` ([49003170637](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49003170637)) reached 158/159 on each runtime, with the PostgreSQL journey blocked by five actual lint findings before native scenarios began: Host file length, two function-complexity limits and two unnecessary optional chains. Admission and packed headless qualification passed. The next narrow correction extracts existing lifecycle/cleanup helpers without relaxing limits or changing the selected behavior. It requires a new source-bound execution; earlier PASS does not substitute for it. Final resulting-main and private0.3 external delivery remain unfinished. Runtime/Keeper and real products have not been resumed.
+Current confirmed result: on `820b3daf6eb5c9f41d062d9c0c8d02ca3af31a3d`, Node24.22.3 and Node26.12.1 each executed 159/159 tests with zero failures, cancellations, skips or TODOs, including all seven SQL/control history rows and all ten native history rows. The final Foundation check then rejected the new native case's import of the existing renewal helper because that intentional private TEST entrypoint was not declared. Consequently the workflow is **not successful** yet. The next correction declares that one existing development-boundary entrypoint, with independent architecture review; public package exports and dependency rules remain unchanged. Final-head gates, resulting-main validation and immutable private0.3 delivery remain unfinished. Runtime/Keeper and real products remain paused/out of scope.
 
 ### Review record — round 1, 12 December 2026
 
@@ -333,3 +333,9 @@ The first B2 execution stopped at five lint diagnostics before PostgreSQL/native
 The integrated lint correction `2c6682aa1f381aeed48912464728e83e47665f2a` passed source/type/architecture checks and executed all seven SQL/control history rows and the first four native rows on Node24 and Node26. [Native run 49004416803](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49004416803), jobs `150728586316` and `150728586437`, then reported 158/159: the recovery-reserve case observed four blocked lookups where it required six. The cause was the fixture's synchronous burst through the existing four-pending-write transport, before two requests could reach the Host. It was not a PostgreSQL pool ceiling.
 
 The narrow correction waits for each actual PostgreSQL blocked-backend witness before sending the next frame while retaining all six original lookup promises concurrently. It still requires refusal of a seventh ordinary recovery request, an actual seventh reserved seal backend, independent held-call release and the original six receipts. No transport/Host capacity, timeout or oracle is weakened. Both failed runtime runs completed normally; the source change receives a fresh run instead of a blind rerun.
+
+### Executed checkpoint — complete B2 behavior and final boundary correction
+
+[Run 49005294217](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49005294217), source `820b3daf6eb5c9f41d062d9c0c8d02ca3af31a3d`, attempt1: Node24 job `150731446509` and Node26 job `150731446411` each passed 159/159 and emitted all 17 expected HIST-2 case names. The actual control-reserve case observed all six original SQL lookups and the seventh reserved seal. The later signed-catalogue, capacity, held-invocation crash, post-rollover crash and failed-reconstruction cases also completed.
+
+The full workflow still failed its subsequent Foundation boundary gate. `renewal-scenarios.ts` already belongs to the private PostgreSQL reference, and `module-tests` already permits that boundary. Its explicitly reused `renewalCaseSupport` is now declared as one exact TEST entrypoint, matching the existing lifecycle/cohort scenario entrypoints. This avoids a second façade or copied scenarios. No wildcard, package export, allowed dependency, quality limit or public runtime boundary changes. Two independent source reviews accepted this correction; the next normal CI run is the acceptance gate.

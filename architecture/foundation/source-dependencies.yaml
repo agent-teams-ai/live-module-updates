@@ -145,6 +145,7 @@ boundaries:
       - tests/qualification/postgres-authority/infrastructure.ts
       - tests/qualification/postgres-authority/process-fixture.ts
       - tests/qualification/postgres-authority/scenarios.ts
+      - tests/qualification/postgres-authority/renewal-scenarios.ts
       - tests/qualification/postgres-authority/scenario-support.ts
       - tests/qualification/postgres-authority/artifact-loader.ts
       - tests/qualification/postgres-authority/artifact-generation.ts
