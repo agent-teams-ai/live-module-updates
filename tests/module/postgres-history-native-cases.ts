@@ -229,11 +229,17 @@ async function nativeControlReserve(campaign: Campaign): Promise<unknown> {
   try {
     await blocker.sendSql("BEGIN;\nLOCK TABLE test_lmu_authority.intents IN ACCESS EXCLUSIVE MODE;\nSELECT pg_backend_pid();");
     const blockerPid = Number(await blocker.nextLine()); assert.ok(Number.isSafeInteger(blockerPid) && blockerPid > 0);
-    const lookups = Array.from({ length: 6 }, () => owner.call("lookup", { request: originalRequest }));
+    const lookups: Promise<unknown>[] = [];
     const blocked = () => sql(campaign.connection,
       "SELECT count(*) FROM pg_stat_activity WHERE wait_event_type='Lock' AND position(:'domain' in query)>0 AND :'blocker'::integer=ANY(pg_blocking_pids(pid));",
       { domain, blocker: String(blockerPid) });
-    await eventually("six actual original lookups occupy all ordinary recovery slots", blocked, value => value === "6");
+    // Write credit is released before Host-operation credit. Observe each real
+    // native admission while all original lookup replies remain pending.
+    for (let index = 0; index < 6; index++) {
+      lookups.push(owner.call("lookup", { request: originalRequest }));
+      await eventually("original native lookup " + (index + 1) + " occupies its recovery slot",
+        blocked, value => value === String(index + 1));
+    }
     assert.deepEqual(await owner.call("history-state"), { status: "refused", reason: "host-command-capacity" });
     const closing = owner.call("close"); await owner.event("close-draining");
     await eventually("reserved seal reaches PostgreSQL while ordinary recovery is full", blocked, value => value === "7");
