@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "kind": "original-ci-archive-source-inputs",
+  "sourceCommit": "90b43f060f8c1d6ff92947577202f9eb2db27771",
+  "node": "v24.22.3",
+  "compiler": "7.0.2",
+  "inputSha256": {
+    "package.json": "d0b66993697a400dc8fac74ae419ee543d667b4eb3789fd8e07587d605a1b028",
+    "pnpm-lock.yaml": "63772db132f0b84382275e75c12f59a1d06dc0869610eecc007d4465c9ef0b73",
+    "tsconfig.build.json": "a30f66f06f91edb7162de8578257b801cd925ad46ddb65e89b8639210a7733d5",
+    "tsconfig.json": "87af3cbf8c76702e44278678789b4e12b23f3cdc535e23d7109ab5e3c6195c3f",
+    "toolchain.config.json": "cd8f173cba29f1afd0415755140a49d36184dea8d67d1b8cb419db7fe1d209ea",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "README.md": "326e5c797435f8b302763086d71a304bc8b8ad65d320532821ccda2dcde659dc"
+  },
+  "archive": "live-module-updates-0.3.0.tgz",
+  "archiveSha256": "b2f174322d352b764a44681f1b1a4b5feac2b7ecf6b2c31d0e4d0f9199d54f91",
+  "archiveIntegrity": "sha512-WZJwjU7YyY/+MHaq6ai/K8cOGmiuWZKwpZx0j6f1OOMlNVyS3h5VIrom1HdchMWoQK3IvDCKt6ulfWb8HYyb0A==",
+  "archiveBytes": 32773,
+  "originalArchivePaths": [
+    "live-module-updates-0.3.0.tgz",
+    "postgres-authority/live-module-updates-0.3.0.tgz"
+  ],
+  "originalArchivesIdentical": true,
+  "signedAttestation": false
+}
