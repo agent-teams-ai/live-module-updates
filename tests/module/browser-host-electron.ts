@@ -94,6 +94,8 @@ async function launch(fixture: BrowserHostFixture, prepared: Awaited<ReturnType<
       const window = new BrowserWindow({ show: false, webPreferences: { partition: options.partition, preload: options.preload,
         sandbox: true, contextIsolation: true, nodeIntegration: false, nodeIntegrationInSubFrames: false, webSecurity: true, webviewTag: false } });
       window.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
+      // Native navigation creates the renderer before Playwright can expose its Page.
+      return window.loadURL("about:blank");
     }, { partition, preload: prepared.preload });
     return await opened;
   });

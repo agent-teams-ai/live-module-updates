@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
+import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { setTimeout } from "node:timers/promises";
 import { chromium, type Page } from "playwright";
 import { composedBrowserPin } from "./composed-browser.ts";
 import { browserHostOrigin, connectBrowserHost, type BrowserHostEnvironment, type BrowserHostFixture } from "./browser-host-fixture.ts";
-import { object } from "./pack-operation.ts";
+import { digest, object } from "./pack-operation.ts";
 
 type Message = Readonly<Record<string, unknown>>;
 interface Row { readonly name: string; readonly outcome: "passed"; readonly evidence: unknown }
@@ -355,9 +356,8 @@ async function incompatibleVersionChange(environment: BrowserHostEnvironment): P
 }
 
 async function actualPersistentStorage(environment: BrowserHostEnvironment): Promise<Row> {
-  const page = await environment.page(); const cdp = await environment.context.newCDPSession(page);
-  try { await cdp.send("Browser.grantPermissions", { origin: browserHostOrigin, permissions: ["durableStorage"] }); }
-  finally { await cdp.detach(); }
+  const page = await environment.page();
+  assert.equal(await page.evaluate(() => navigator.storage.persisted()), true, "native profile grant was not retained across browser launch");
   assert.equal(await page.evaluate(() => navigator.storage.persist()), true, "native persistent storage grant was not accepted");
   const observed = await call(page, { command: "store", database: "persistent-required" });
   assert.deepEqual(observed, { persistence: "persistent", nativePersistent: true });
@@ -366,11 +366,34 @@ async function actualPersistentStorage(environment: BrowserHostEnvironment): Pro
   return row("required-persistence-observes-real-browser-storage-grant", observed);
 }
 
+/** Provision the native browser setting only while its original process is closed. */
+async function grantPersistentStorage(profile: string) {
+  const path = join(profile, "Default", "Preferences");
+  const before = await readFile(path, "utf8"); const preferences = object(JSON.parse(before));
+  const configuredProfile = object(preferences["profile"] ?? {});
+  const content = object(configuredProfile["content_settings"] ?? {});
+  const exceptions = object(content["exceptions"] ?? {});
+  const durable = object(exceptions["durable_storage"] ?? {});
+  const pattern = browserHostOrigin + ":443,*";
+  assert.equal(durable[pattern], undefined, "the native grant must be provisioned once, before the durable journey");
+  // Chromium 159 registers PERSISTENT_STORAGE as durable-storage, maps '-' to
+  // '_' in Preferences, and uses CONTENT_SETTING_ALLOW=1. Unlike a CDP override,
+  // this actual profile permission remains after every DevTools session is gone.
+  const after = JSON.stringify({ ...preferences, profile: { ...configuredProfile,
+    content_settings: { ...content, exceptions: { ...exceptions,
+      durable_storage: { ...durable, [pattern]: { setting: 1 } } } } } });
+  await writeFile(path, after);
+  return { source: "native-profile-content-setting", preference: "profile.content_settings.exceptions.durable_storage",
+    pattern, setting: 1, beforeSha256: digest(before), afterSha256: digest(after) };
+}
+
 export async function runBrowserHostCases(fixture: BrowserHostFixture) {
-  const pin = await composedBrowserPin(); const profile = join(fixture.directory, "persistent-profile");
+  const pin = { ...await composedBrowserPin(), launch: { browser: "chromium", channel: "chromium", headless: true,
+    selection: "Playwright pinned full Chromium with native profile permissions" } };
+  const profile = join(fixture.directory, "persistent-profile");
   const versions: unknown[] = []; const modules: unknown[] = []; const rows: Row[] = [];
   async function launch(): Promise<BrowserHostEnvironment> {
-    const context = await chromium.launchPersistentContext(profile, { headless: true });
+    const context = await chromium.launchPersistentContext(profile, { channel: "chromium", headless: true });
     try {
       const environment = await connectBrowserHost(context, fixture); const page = await environment.page();
       const cdp = await context.newCDPSession(page);
@@ -383,7 +406,10 @@ export async function runBrowserHostCases(fixture: BrowserHostFixture) {
   }
   let environment = await launch();
   try {
-    rows.push(await persistencePolicy(environment), await actualPersistentStorage(environment));
+    rows.push(await persistencePolicy(environment));
+    modules.push(await environment.report()); await environment.close();
+    const permission = await grantPersistentStorage(profile);
+    environment = await launch(); rows.push(await actualPersistentStorage(environment));
     rows.push(...await usefulOverlap(environment), ...await contentionAndDebt(environment), ...await failedAndClosingBoot(environment));
     const checkpoint = await realmLoss(environment); rows.push(...checkpoint.rows);
     modules.push(await environment.report()); await environment.close(); environment = await launch();
@@ -391,6 +417,6 @@ export async function runBrowserHostCases(fixture: BrowserHostFixture) {
     rows.push(await reservationCompletion(environment), await publicationAbort(environment), await olderReadback(environment));
     rows.push(await recoverableVersionChange(environment), await incompatibleVersionChange(environment));
     modules.push(await environment.report());
-    return { complete: true, pin, versions, modules, rows };
+    return { complete: true, pin, permission, versions, modules, rows };
   } finally { await environment.close(); }
 }

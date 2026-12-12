@@ -1042,3 +1042,57 @@ The final strict tests project and stock 200-rule typed lint passed for all nine
 new browser/Electron files. The isolated Electron main/preload compiler also
 passed against the exact official declarations. Those source checks do not
 replace the outstanding native executions.
+
+### 15.8 First combined native execution and fixture correction
+
+Combined source `56e550ec6f03263b341aee8d4c5c678d7d22e395` ran in
+[49037694140](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49037694140).
+Node24/job `150836428504` and Node26/job `150836428453` each reported **163 tests,
+161 passed, two failed**. Both overall campaigns failed. The previous composed
+installation failures are resolved; the unchanged installed PostgreSQL Host
+passed in 37.720s and 31.937s. Existing native Desktop execution also passed.
+Neither new suite reached its complete 19/7-case census: its setup failures must
+not be presented as authority or restart qualification.
+
+The Electron fixture created a hidden native BrowserWindow, waited for its
+Playwright Page, and only then attempted its first navigation. Without that
+navigation Electron had not materialized the renderer. The correction performs
+the initial native `loadURL("about:blank")` before waiting for the Page, matching
+the already passing Desktop fixture. The instrumented secure-origin navigation
+still follows, with unchanged sandbox, origin, partition and time bounds.
+Independent review and the stock typed lint passed for this two-line correction;
+another native execution remains required.
+
+The Chromium fixture granted a DevTools permission override and detached the
+session before requesting persistence. More fundamentally, an override is not a
+stored browser permission: native `persist()` requests a permission and
+`persisted()` reads its status. The headless shell does not implement the full
+browser profile's durable permission store. Simply moving the detach or
+reapplying an override after restart would not prove the planned persistent
+profile. The correction therefore provisions the actual pinned full Chromium
+profile and its native stored permission, retains the fresh-profile refusal,
+and requires an unmodified native observation after a complete browser restart.
+The one-time test input is the exact origin's `CONTENT_SETTING_ALLOW=1` in
+`Default/Preferences` under `profile.content_settings.exceptions.durable_storage`,
+written only after the original browser closes. The result retains the setting
+and before/after file digests. Chromium's permission and storage APIs are not
+replaced, and the later durable restart neither rewrites the profile nor grants a
+DevTools override. This qualifies a provisioned persistent origin, not Chrome's
+user-facing permission-grant heuristics.
+The exact native inputs follow Chromium 159's
+[permission registration](https://github.com/chromium/chromium/blob/159.0.8154.6/components/content_settings/core/browser/content_settings_registry.cc),
+[preference-name mapping](https://github.com/chromium/chromium/blob/159.0.8154.6/components/content_settings/core/browser/website_settings_info.cc)
+and [origin scope](https://github.com/chromium/chromium/blob/159.0.8154.6/components/content_settings/core/browser/host_content_settings_map.cc).
+No JavaScript StorageManager replacement, production fallback, shortened census
+or relaxed assertion is permitted. That corrected native result is still pending.
+
+Release review also found that the existing workflow compared registry bytes to
+its own newly packed archive, without comparing that archive to native CI's
+installed inputs. The prepare phase now downloads the successful exact-main run's
+two existing evidence artifacts and requires source, Node version, root lock,
+SHA-256, integrity and actual archive bytes to match the Browser, Electron and
+PostgreSQL Host inputs before publication. This adds no runtime matrix, secret,
+dependency or repeated native campaign. The six archived inputs from the failed
+combined run were compared and all have SHA-256
+`5e954ab31632ae7b559511cf00463feefb3bfc02728c472a9d98fda1bc5c053b`;
+that establishes cross-runtime packing equality only, not a native PASS.

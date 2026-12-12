@@ -23,6 +23,9 @@ line for that version, as recorded in
 - That commit has a successful push run of **Native library checks** and of
   **Repository admission**: `native-library`, `native-library-node26`,
   `native-qualification-gate` and `admission / repository-admission`.
+- The successful native run retains both `native-library-evidence` and
+  `native-library-evidence-node26`, including the Browser, Electron and PostgreSQL
+  Host identities and installed archives. Missing evidence prevents publication.
 - The GitHub environment `npm` exists in this repository and admits only `main`.
 - The npm trusted publisher is configured for the package. The package settings
   must show **GitHub Actions** with repository `agent-teams-ai/live-module-updates`,
@@ -41,8 +44,11 @@ line for that version, as recorded in
 ## Steps
 
 1. Open **Actions**, choose **npm release** and run it on `main`.
-2. `prepare` checks the exact-source qualification, builds, packs the archive once
-   and writes `release.json` with its SHA-256 and SHA-512 integrity.
+2. `prepare` selects the successful exact-main native run and downloads its two
+   evidence artifacts. It builds and packs once, then requires the release bytes,
+   source, Node version, root lock hash, SHA-256 and SHA-512 integrity to match all
+   six installed Browser, Electron and PostgreSQL Host archives. It writes
+   `release.json` only after those comparisons succeed.
 3. `publish` calls the central workflow, which uploads the absent version under a
    candidate tag and reads the archive back from the registry.
 4. `installed-consumer` runs on Node 24.22.3 and 26.12.1. It installs the registry
@@ -54,6 +60,11 @@ line for that version, as recorded in
 Do not merge anything into `main` until `promote` has finished: the central
 workflow re-reads `main` before every registry write and stops if the release
 commit is no longer its tip.
+
+The native profiles execute in source CI. Their archive identity is carried
+through preparation and registry readback; the installed-consumer jobs add the
+maintained Node scenarios using those same registry bytes. If native evidence has
+expired, rerun source CI on the exact main commit before starting a release.
 
 ## If a run fails
 

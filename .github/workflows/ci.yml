@@ -91,7 +91,7 @@ jobs:
           node .qualification/ef-native-source/tests/qualification/artifact/install-native-tools.ts "$RUNNER_TEMP/lmu-ef-native-tools"
           printf 'EF_ARTIFACT_TOOLS_DIR=%s/lmu-ef-native-tools\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - name: Install the pinned native browser
-        run: pnpm exec playwright install --with-deps chromium --only-shell
+        run: pnpm exec playwright install --with-deps chromium
       - name: Install the exact stable native PostgreSQL qualification tools
         shell: bash
         env:
