@@ -1,0 +1,197 @@
+name: npm release
+
+# Publishes the reviewed package archive through the central tokenless npm
+# workflow. The release is started by hand from main: prepare -> publish ->
+# installed-consumer -> promote. See docs/how-to/publish-to-npm.md.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-release-main
+  cancel-in-progress: false
+
+env:
+  PACKAGE_NAME: live-module-updates
+  RELEASE_ARTIFACT: npm-release-${{ github.run_id }}-${{ github.run_attempt }}
+
+jobs:
+  prepare:
+    if: github.repository == 'agent-teams-ai/live-module-updates' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24.22.3
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+        with:
+          version: 11.28.10
+          run_install: false
+      - name: Require exact-source native qualification
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          test "$(git rev-parse refs/remotes/origin/main)" = "$SOURCE_SHA"
+          runs="$(gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/actions/runs?head_sha=${SOURCE_SHA}&per_page=100")"
+          jq -e --arg sha "$SOURCE_SHA" '
+            [ .[].workflow_runs[] | select(
+              .name == "Native library checks" and .head_sha == $sha and
+              .event == "push" and .head_branch == "main" and
+              .status == "completed" and .conclusion == "success") ] | length > 0
+          ' <<<"$runs" >/dev/null || { echo "::error::no successful push CI run on this exact source"; exit 1; }
+          checks="$(gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/commits/${SOURCE_SHA}/check-runs?per_page=100")"
+          for required in native-library native-library-node26 native-qualification-gate; do
+            jq -e --arg name "$required" '
+              [ .[].check_runs[] | select(.name == $name and .status == "completed" and .conclusion == "success") ] | length > 0
+            ' <<<"$checks" >/dev/null || { echo "::error::required check $required did not succeed on this source"; exit 1; }
+          done
+      - name: Install the exact development graph
+        run: pnpm install --frozen-lockfile --ignore-scripts --engine-strict --strict-peer-dependencies
+      - name: Build the package
+        run: pnpm build
+      - name: Pack the archive and write the release manifest
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/npm-release"
+          mkdir -p "$out"
+          name="$(node -p 'require("./package.json").name')"
+          version="$(node -p 'require("./package.json").version')"
+          test "$name" = "$PACKAGE_NAME"
+          [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          test "$(node -p 'require("./package.json").private === true')" = false
+          npm pack --ignore-scripts --json --pack-destination "$out" > "$RUNNER_TEMP/pack.json"
+          file="$(jq -er '.[0].filename' "$RUNNER_TEMP/pack.json")"
+          test "$file" = "$(basename "$file")"
+          # The archive must contain only the published surface.
+          jq -e '[.[0].files[].path] | all(. == "package.json" or . == "LICENSE" or . == "README.md" or startswith("dist/"))' "$RUNNER_TEMP/pack.json" >/dev/null
+          jq -e '[.[0].files[].path] | (index("dist/index.js") != null and index("dist/resources.js") != null and index("dist/testing.js") != null)' "$RUNNER_TEMP/pack.json" >/dev/null
+          sha256="$(openssl dgst -sha256 "$out/$file" | awk '{print $NF}')"
+          integrity="sha512-$(openssl dgst -sha512 -binary "$out/$file" | openssl base64 -A)"
+          test "$integrity" = "$(jq -er '.[0].integrity' "$RUNNER_TEMP/pack.json")"
+          jq -n --arg repo "$GITHUB_REPOSITORY" --arg source "$SOURCE_SHA" --arg name "$name" --arg version "$version" \
+            --arg file "$file" --arg sha256 "$sha256" --arg integrity "$integrity" \
+            '{schemaVersion: 1, repository: $repo, source: $source, packages: [{name: $name, version: $version, file: $file, sha256: $sha256, integrity: $integrity}]}' \
+            > "$out/release.json"
+          cat "$out/release.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ env.RELEASE_ARTIFACT }}
+          path: ${{ runner.temp }}/npm-release
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    needs: prepare
+    permissions:
+      contents: read
+      actions: write
+      id-token: write
+    uses: agent-teams-ai/.github/.github/workflows/npm-publish.yml@ff94f77116923d7842a37a8004a5f4e31d65201e
+    with:
+      phase: publish
+      artifact-name: npm-release-${{ github.run_id }}-${{ github.run_attempt }}
+      environment: npm
+
+  installed-consumer:
+    needs: [prepare, publish]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24.22.3
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: ${{ env.RELEASE_ARTIFACT }}
+          path: ${{ runner.temp }}/original
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: ${{ env.RELEASE_ARTIFACT }}-registry
+          path: ${{ runner.temp }}/registry
+      - name: Verify the receipt and the registry archive
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          original="$RUNNER_TEMP/original"
+          registry="$RUNNER_TEMP/registry"
+          jq -e --arg repo "$GITHUB_REPOSITORY" --arg source "$SOURCE_SHA" --arg run "$RUN_ID" --arg name "$PACKAGE_NAME" '
+            .complete == true and .runId == $run and .repository == $repo and .source == $source and
+            (.packages | length == 1) and .packages[0].name == $name
+          ' "$registry/receipt.json" >/dev/null
+          cmp "$original/release.json" "$registry/release.json"
+          file="$(jq -er '.packages[0].file' "$original/release.json")"
+          sha256="$(jq -er '.packages[0].sha256' "$original/release.json")"
+          integrity="$(jq -er '.packages[0].integrity' "$original/release.json")"
+          test "$(jq -er '.packages[0].sha256' "$registry/receipt.json")" = "$sha256"
+          test "$(jq -er '.packages[0].integrity' "$registry/receipt.json")" = "$integrity"
+          test "$(openssl dgst -sha256 "$registry/$file" | awk '{print $NF}')" = "$sha256"
+          test "sha512-$(openssl dgst -sha512 -binary "$registry/$file" | openssl base64 -A)" = "$integrity"
+          cmp "$original/$file" "$registry/$file"
+          printf 'ARCHIVE=%s/%s\n' "$registry" "$file" >> "$GITHUB_ENV"
+      - name: Install the registry archive in a clean consumer and run it
+        shell: bash
+        run: |
+          set -euo pipefail
+          consumer="$RUNNER_TEMP/consumer"
+          mkdir -p "$consumer"
+          cd "$consumer"
+          peer="$(node -p 'require(process.env.GITHUB_WORKSPACE + "/package.json").peerDependencies["@get-modular/resources"]')"
+          printf '{"name":"lmu-installed-consumer","private":true,"type":"module"}\n' > package.json
+          npm install --ignore-scripts --no-audit --no-fund "$ARCHIVE" "@get-modular/resources@$peer"
+          cat > smoke.mjs <<'EOF'
+          import assert from "node:assert/strict";
+          import { readFile } from "node:fs/promises";
+          const root = await import("live-module-updates");
+          const resources = await import("live-module-updates/resources");
+          const testing = await import("live-module-updates/testing");
+          assert.equal(typeof root.createUpdateRuntime, "function");
+          assert.equal(typeof resources.createResourcesPreparation, "function");
+          assert.equal(typeof testing.authorityContractCases, "function");
+          assert.equal(typeof testing.AuthorityContractViolation, "function");
+          const manifest = JSON.parse(await readFile(new URL("./node_modules/live-module-updates/package.json", import.meta.url), "utf8"));
+          assert.equal(manifest.name, "live-module-updates");
+          assert.equal(manifest.private, undefined);
+          assert.equal(manifest.engines.node, "24.22.3 || 26.12.1");
+          console.log("installed consumer ok", manifest.version);
+          EOF
+          node smoke.mjs
+
+  promote:
+    needs: [prepare, installed-consumer]
+    permissions:
+      contents: read
+      actions: write
+      id-token: write
+    uses: agent-teams-ai/.github/.github/workflows/npm-publish.yml@ff94f77116923d7842a37a8004a5f4e31d65201e
+    with:
+      phase: promote
+      artifact-name: npm-release-${{ github.run_id }}-${{ github.run_attempt }}
+      environment: npm
