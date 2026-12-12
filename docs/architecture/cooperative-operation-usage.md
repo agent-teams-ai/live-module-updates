@@ -14,8 +14,10 @@ the central trusted workflow ([ADR-0008](../decisions/0008-public-npm-trusted-pu
 public 0.4.0 was released from
 [`1bdad463`](https://github.com/agent-teams-ai/live-module-updates/commit/1bdad4636500efd4adad0270d6f1aa18494dfab2)
 by successful [release run 49031265815](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49031265815).
-The 0.5.0 browser entry described below is a source candidate awaiting native
-qualification and its own release. The historical recipe below installs the
+The 0.5.0 API adds the browser authority described below. Its exact qualification
+and publication receipts are recorded separately in the
+[foundation plan](../reference/lmu-pre-adoption-foundation-implementation-plan.md)
+and [release status](../status.md). The historical recipe below installs the
 retained, separately verified 0.3.0 tarball and its
 integrity receipt. The 0.3 line, including 0.3.1, provides `UpdateHandle.firstPublication` and
 corrects the complete invocation-refusal vocabulary; see the
@@ -60,8 +62,8 @@ load them. This release is distinct from the previously retained
 0.3.0 archive and 0.3.1 release baseline, which do not contain that entry. Select the exact providing
 artifact and its qualification receipt, not the version string alone.
 
-The 0.5.0 source candidate adds `live-module-updates/browser` for the
-[browser-local durable authority](#browser-local-durable-authority-candidate).
+The 0.5.0 API adds `live-module-updates/browser` for the
+[browser-local durable authority](#browser-local-durable-authority).
 It uses platform IndexedDB/Web Locks and adds no ORM or other runtime package.
 All entries belong to the same `live-module-updates` npm package. PostgreSQL and
 browser adapters share the private durable state, preparation, recovery and
@@ -406,15 +408,24 @@ effects, stale database backups or competing Hosts on different machines.
 The earlier HIST-2 TEST turnover below remains a separate owner/profile; it is
 not an unbounded-history claim for this adapter.
 
-## Browser-local durable authority candidate
+## Browser-local durable authority
 
-**Availability:** `live-module-updates/browser` is implemented in the 0.5.0
-source candidate. Native browser qualification and npm publication are pending
-in [plan section 15](../reference/lmu-pre-adoption-foundation-implementation-plan.md)
-and [ADR-0010](../decisions/0010-browser-durable-authority-and-shared-recovery.md).
-The already-published 0.4.0 package does not export this entry. Use the exact
-providing candidate artifact for qualification; the source API alone is not a
-browser support receipt.
+**Providing version:** `live-module-updates/browser` is part of the 0.5.0 API.
+The qualified native profiles and exact installed artifacts are recorded in
+[plan section 15.11](../reference/lmu-pre-adoption-foundation-implementation-plan.md#1511-complete-browser-electron-and-postgresql-source-qualification),
+under [ADR-0010](../decisions/0010-browser-durable-authority-and-shared-recovery.md).
+Select a published version or an explicitly identified qualification artifact
+that provides this entry; [release status](../status.md) records publication
+separately. Version 0.4.0 does not export it.
+
+The installed Chromium 159.0.8154.6 campaign covers 19 native cases, including
+transaction abort/recovery, original work and cleanup, real ownership contention
+and persistent-profile restart. The same installed entry is exercised by the
+separate Linux Electron renderer profile described below. Chromium persistence
+evidence uses an explicitly provisioned native origin grant; applications own
+permission requests and refusal handling. These receipts bind
+the exact library artifact and Host/runtime inputs; they do not adopt a product's
+plugin loader, business state or application lifecycle.
 
 `openBrowserAuthorityStore` stores the LMU journal in native IndexedDB: immutable
 creation identity, current candidate/head, owner epoch, enabled state and bounded
@@ -503,8 +514,9 @@ evaluation, external awaits and resource cleanup run outside that transaction.
 The requested `strict` durability mode is a browser hint, not an absolute
 power-loss guarantee. See the [IndexedDB transaction contract](https://w3c.github.io/IndexedDB/)
 and the [Storage Standard](https://storage.spec.whatwg.org/) for persistence and
-eviction boundaries. The native campaign must exercise the actual providing
-artifact and browser before these candidate semantics become a qualified profile.
+eviction boundaries. Native receipts qualify the exact providing artifact and
+selected browser; changed inputs or a stronger profile require their own
+execution evidence.
 
 ### Shutdown, connection loss and Desktop placement
 
@@ -533,12 +545,21 @@ shutdown. A new realm reopens the retained domain and reconstructs its committed
 descriptor. Surviving remote effects or work escaped to another realm need their
 own lifecycle contract.
 
-A Desktop renderer could use this path only with a stable standard secure origin
-and a persistent session partition. Changing either changes the storage and lock
-scope. This increment documents that placement contract; it does not qualify an
-Electron renderer, a native main-process database or every Desktop OS. The existing
-Electron/PostgreSQL reference is separate evidence. Desktop support for this
-browser adapter requires its own actual installed/native profile.
+The same entry is qualified in a sandboxed **Electron 45.5.0 renderer on Linux
+x64**. The [installed renderer campaign](../../tests/module/browser-host-electron.test.ts)
+reuses the browser worker and seven ownership/recovery cases, including original
+process exit and an actual application restart with committed B, disabled state,
+original receipts and lifetime history preserved. Its main process supplies the
+[application-owned storage permission policy](../../tests/module/browser-host-electron-main.ts);
+LMU executes in the renderer with context isolation and no exposed Node APIs.
+
+This profile requires the same stable HTTPS origin and persistent session
+partition after restart. Changing either changes the storage and lock scope.
+The receipt records Electron's embedded Node 24.22.3 and Chromium 156.0.8078.109
+separately from the outer test runners. Other Desktop operating systems and
+native main-process authority require their own qualification. The earlier
+Electron/PostgreSQL management reference remains separate evidence, and a product
+still owns its actual artifact, state and lifecycle integration.
 
 ## Calling, updating and observing results
 
@@ -990,9 +1011,12 @@ behavior rather than checking whether documentation contains a keyword:
   keeps a borrowed native FD while a publish reply or lookup remains active,
   even after the original terminal receipt is known.
 
-For crash/restart or Desktop incidents, use the selected
-[PostgreSQL/process profile](../decisions/0005-postgresql-authority-reference.md)
-and [native document management reference](../../tests/qualification/desktop-document/README.md).
+For browser or renderer recovery, use the
+[browser authority contract](#browser-local-durable-authority) and its exact
+native receipts in plan section 15. PostgreSQL/process incidents follow the
+[selected profile](#selected-single-host-postgresql-authority); the earlier
+[native document management reference](../../tests/qualification/desktop-document/README.md)
+retains its own separate PostgreSQL/IPC lifecycle.
 The ordinary in-process tutorial does not add durable recovery. Capture the
 exact installed artifact/lock, runtime/profile, domain and attempt IDs, original
 request/result, current snapshot, owner and attempted action in the consumer's
@@ -1002,9 +1026,10 @@ according to their owner's policy; diagnostics are not a second authority store.
 ## Support and independent consumer upgrades
 
 The supported unit is an exact artifact with its accepted contracts, optional
-peers and executed Host/runtime profile. The current public release is 0.4.0;
-its PostgreSQL profile and [release receipt](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49031265815)
-are distinct from the unqualified 0.5.0 browser candidate. The
+peers and executed Host/runtime profile. The 0.4.0 PostgreSQL entry and 0.5.0
+browser entry have separate providing-version and qualification records;
+published availability is established by the corresponding
+[release receipt](../status.md). The
 [retained 0.2 archive and original receipts](../../tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/README.md)
 preserve immutable historical install inputs, and the
 [qualification matrix](../research/foundation-qualification-matrix.md) records
@@ -1247,6 +1272,8 @@ stable public package has already been published.
 | `live-module-updates` | Portable runtime contracts. Keep ordinary installed consumers independent of GM/EF and organization tooling in their runtime closure. |
 | `live-module-updates/resources` | Optional adapter to the selected public Resources peer. Qualify its actual version and native ownership; changing this peer must preserve ordinary root use without it. |
 | `live-module-updates/testing` | Development-time authority laws for each real adapter. Passing them does not add persistence, effect authorization or physical-cleanup guarantees. |
+| `live-module-updates/postgres` | Provided by 0.4.0. Preserve the selected Linux/PostgreSQL profile, matched optional MikroORM peers and durable record compatibility. |
+| `live-module-updates/browser` | Provided by 0.5.0. Preserve the selected browser/renderer profile, stable origin and partition, explicit storage policy and absence of Node/ORM dependencies. |
 
 Use a consumer-owned dependency PR to upgrade LMU itself:
 

@@ -1176,3 +1176,70 @@ fixture control port. Installed bytes, native storage operations and architectur
 policy are unchanged. Foundation full coverage then passed with zero diagnostics,
 including source dependencies, coverage and suppression governance. Independent
 review and typed lint of both modified fixture files also passed.
+
+### 15.11 Complete browser, Electron and PostgreSQL source qualification
+
+On 2026-12-13 (Europe/Kiev), source
+[`c14149f3c01b09ef7e3c8d317d44a8284bc1b550`](https://github.com/agent-teams-ai/live-module-updates/commit/c14149f3c01b09ef7e3c8d317d44a8284bc1b550)
+completed [native run 49041708442](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49041708442)
+successfully, including the final aggregate gate `150851626976`.
+The earlier failures in sections 15.7–15.10 remain failed historical attempts.
+
+| Executed receipt | Node 24.22.3 | Node 26.12.1 |
+| --- | --- | --- |
+| Native job | `150849476315` | `150849476351` |
+| Complete test census | 163/163; zero failed, cancelled or skipped | 163/163; zero failed, cancelled or skipped |
+| Installed Chromium Host | 19/19; 9.912s | 19/19; 12.796s |
+| Installed Electron renderer Host | 7/7; 8.794s | 7/7; 9.695s |
+| Unchanged installed PostgreSQL Host | 19/19; 33.164s | 19/19; 36.389s |
+| Native evidence artifact | `16645452700` | `16646240234` |
+| Downloaded ZIP SHA-256 | `ec95fe96a26dfe58343bf87d9854384956d71a7e931f0a196a096db29ab38cec` | `9daded0fee1f575a93cc8e1c3951baaa58067c90d4bc8420a432a00caaf3f2d4` |
+
+Both native jobs also passed the actual post-test Foundation 4.0.3 full check
+with zero diagnostics, including source dependencies, source coverage and
+suppression governance, followed by DEV_ONLY and REGISTRY assertions.
+[Packed qualification 49041708459](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49041708459)
+and [admission 49041708612](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49041708612)
+also succeeded on this source. Admission retains its repository-onboarding
+meaning; it is not a claim of completed ordinary Central qualification.
+
+The downloaded artifacts were independently read and their ZIP digests verified.
+Both `browser-host/native-results.json` records have `complete: true` and all
+19 rows passed with real Chromium 159.0.8154.6, Playwright 1.65.1/revision 1255
+and three actual profile launches. Both Electron records have `complete: true`
+and all seven reused rows passed. Their two original application processes
+(`6530` then `6907` on Node24; `6813` then `7120` on Node26) exited with code zero
+and no signal, preserving each profile's same storage path and persistent
+partition across application restart. The renderer had a secure origin, native
+sandbox and context isolation, with no exposed Node API. Electron 45.5.0 embeds
+Node 24.22.3 and Chromium 156.0.8078.109 in both outer runner profiles; the Node26
+job does not imply an Electron build embedding Node26.
+
+Each PostgreSQL artifact retains its 13 authority rows plus six process rows,
+all passed, against server version `190000` / PostgreSQL 19.0. For all six
+Browser/Electron/PostgreSQL installations, the actual package bytes have
+SHA-256 `5e954ab31632ae7b559511cf00463feefb3bfc02728c472a9d98fda1bc5c053b`
+and integrity `sha512-HdeUN2k5XNC8SmD3PcRktOtkm1UlwKjf0sggrywDjtejzoy3l0nj1o08SVPuH1fqRfjAGgsc2H63iZd1eK+P/Q==`.
+Each identity binds the exact source, selected outer Node and root lock digest
+`1e157db2eae7997e8847ffd0dde21a03d7a2690d1637adf9946aef035c9467d1`.
+These archive identities belong to this source checkpoint; later README changes
+require their own final artifact qualification rather than reusing this hash.
+
+Independent final source and release-chain review found no remaining material
+issue within the selected profiles. Browser/SQL exclusion and transactions remain
+native, while validation, original transitions, recovery, preparation and Host
+boot/close share the private durable implementation. No protection or native
+assertion was relaxed to obtain these results.
+
+The resulting support claim is the selected Chromium profile and Linux x64
+Electron renderer with a stable secure origin and persistent partition. It does
+not extend to every browser or OS, multiple serving realms for one domain,
+cross-device synchronization, an Electron main-process database, product
+adoption or absolute power-loss durability. The Chromium grant receipt qualifies
+the provisioned persistent origin, not user-facing grant heuristics.
+
+[PR #74](https://github.com/agent-teams-ai/live-module-updates/pull/74) owns final
+documentation, exact-head requirements, maintainer exception verification and
+merge. Its resulting-main push and the manual npm release are separate delivery
+receipts. Version 0.4.0's completed public release remains recorded in
+[status](../status.md); this source qualification does not itself publish 0.5.0.

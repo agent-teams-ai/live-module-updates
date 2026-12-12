@@ -5,7 +5,7 @@ documents:
     type: index
     status: active
     owner: live-module-updates/maintainers
-    summary: Task-oriented navigation for the published cooperative runtime, optional native adapters, plans and retained research.
+    summary: Task-oriented navigation for versioned LMU APIs, native profiles, release receipts and retained research.
   docs/architecture/agent-module-reference.md:
     id: docs.architecture.agent-module-reference
     type: reference
@@ -29,7 +29,7 @@ documents:
     type: how-to
     status: active
     owner: live-module-updates/maintainers
-    summary: Usage contracts for the published cooperative operation, PostgreSQL Host and browser authority source candidate.
+    summary: Usage and ownership contracts for portable LMU, PostgreSQL and browser authority, including the selected Linux renderer profile.
   docs/architecture/cross-repository-review.md:
     id: docs.architecture.cross-repository-review
     type: explanation
@@ -59,7 +59,7 @@ documents:
     type: reference
     status: active
     owner: live-module-updates/maintainers
-    summary: Adopted production source ownership, FMS topology and native quality gates for the single LMU library module.
+    summary: Production source ownership, shared durable coordination and native adapter boundaries for the single LMU library module.
   docs/decisions/0001-cooperative-update-profile.md:
     id: ADR-0001
     type: adr
@@ -287,4 +287,4 @@ documents:
     type: reference
     status: active
     owner: live-module-updates/maintainers
-    summary: Dated navigation snapshot linking current implementation handoff and preserved exact-source qualification checkpoints.
+    summary: Dated source qualification and publication receipts with preserved history and product adoption boundaries.

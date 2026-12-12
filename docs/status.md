@@ -1,20 +1,39 @@
 # Foundation status and source map
 
-Public **0.4.0** was released from
+**Recorded release verification — 13 December 2026 (Europe/Kyiv).** Public
+**0.4.0** was released from
 [`1bdad4636500efd4adad0270d6f1aa18494dfab2`](https://github.com/agent-teams-ai/live-module-updates/commit/1bdad4636500efd4adad0270d6f1aa18494dfab2)
 through successful [npm release run 49031265815](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49031265815).
 It contains the optional PostgreSQL Host. The released artifact remains immutable.
 
-The active **0.5.0 source candidate** adds the optional
-[`live-module-updates/browser` entry](architecture/cooperative-operation-usage.md#browser-local-durable-authority-candidate)
+**Source checkpoint — 13 December 2026.** The 0.5.0 API adds the optional
+[`live-module-updates/browser` entry](architecture/cooperative-operation-usage.md#browser-local-durable-authority)
 and shares durable validation, transitions, preparation, recovery and boot/close
 with PostgreSQL. Its selected profile uses native IndexedDB and a held Web Lock,
-with explicit creation/reopen and storage policy. This is implemented source;
-browser native qualification, source delivery and 0.5.0 publication are still
-pending in [plan section 15](reference/lmu-pre-adoption-foundation-implementation-plan.md)
-and [ADR-0010](decisions/0010-browser-durable-authority-and-shared-recovery.md).
-Desktop renderer reuse has an origin/partition contract, not an executed support
-claim for this adapter. The 0.4.0 npm release does not export `/browser`.
+with explicit creation/reopen and storage policy. Source
+[`c14149f3c01b09ef7e3c8d317d44a8284bc1b550`](https://github.com/agent-teams-ai/live-module-updates/commit/c14149f3c01b09ef7e3c8d317d44a8284bc1b550)
+passed [native run 49041708442](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49041708442):
+**163/163 tests on each exact Node 24.22.3 and Node 26.12.1**, including all
+**19 installed Chromium, 7 Linux Electron renderer and 19 PostgreSQL Host cases**.
+Both jobs passed the complete Foundation, development-only and registry gates.
+The independently read artifacts confirm complete native receipts, actual
+original Electron process exits and retained partition/history across restart.
+[Plan section 15.11](reference/lmu-pre-adoption-foundation-implementation-plan.md#1511-complete-browser-electron-and-postgresql-source-qualification)
+records exact inputs, artifact identities and earlier failed executions under
+[ADR-0010](decisions/0010-browser-durable-authority-and-shared-recovery.md).
+
+The executed browser profiles are Chromium 159.0.8154.6 and sandboxed Electron
+45.5.0 on Linux x64. Electron embeds Node 24.22.3 and Chromium 156.0.8078.109;
+the outer Node26 runner does not change those embedded versions. Other browser
+engines, Desktop operating systems, native main-process authority and actual
+product integration remain outside this qualification. The final documentation
+commit, merge and resulting-main checks retain their own exact-source receipts.
+
+**Publication boundary.** Source qualification, merge and npm publication have
+separate receipts. Registry availability and published-byte verification are
+established by the successful
+[release workflow](https://github.com/agent-teams-ai/live-module-updates/actions/workflows/npm-release.yml)
+for the selected version. The recorded 0.4.0 release does not export `/browser`.
 
 The earlier [reusable Host and coherent graph delivery](reference/lmu-pre-adoption-foundation-implementation-plan.md#14-active-successor--reusable-host-and-coherent-graph-2026-12-12)
 qualified source `8a157396` with

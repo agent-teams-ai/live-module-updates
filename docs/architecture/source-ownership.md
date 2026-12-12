@@ -59,17 +59,18 @@ store pool, operation-scoped EntityManagers and explicit create-only schema
 installation. It does not own product permissions, artifact admission, business
 state, graph construction or arbitrary external effects.
 
-The 0.5.0 source candidate adds `live-module-updates/browser` under
+The 0.5.0 API adds `live-module-updates/browser` under
 [ADR-0010](../decisions/0010-browser-durable-authority-and-shared-recovery.md).
 Its concrete adapter owns IndexedDB transaction completion and one held Web Lock
 per origin/storage-partition/database/domain. Its plain public contract exposes
 no Node, ORM or native database objects, and it adds no runtime package dependency.
-The [browser usage contract](cooperative-operation-usage.md#browser-local-durable-authority-candidate)
+The [browser usage contract](cooperative-operation-usage.md#browser-local-durable-authority)
 defines persistence policy, explicit create/reopen, connection-loss sealing and
-the Desktop renderer limits. Native browser qualification and 0.5.0 publication
-remain pending; a source boundary alone does not establish support.
+the qualified Chromium/Linux renderer limits. Exact native execution and release
+receipts remain in the [delivery ledger](../reference/lmu-pre-adoption-foundation-implementation-plan.md#1511-complete-browser-electron-and-postgresql-source-qualification)
+and [publication status](../status.md); a source boundary alone does not establish support.
 
-Both candidate native adapters reuse
+Both native adapters reuse
 [`application/durable`](../../src/features/update-operation/application/durable)
 for finite journal validation, UTF-8 accounting, conditional state transitions,
 original receipts, authority call accounting, reconciliation and preparation

@@ -36,7 +36,7 @@ publication refusal. No product repository is needed for this path.
 | A GM-composed feature graph | [Composed Document reference](tests/qualification/composed-document/README.md); GM retains composition and runtime ownership |
 | Signed extension delivery | [Signed EF qualification](docs/research/foundation-qualification-matrix.md#3d-signed-ef-artifact-through-the-complete-operation); EF retains verification and artifact preparation |
 | PostgreSQL authority on the selected Linux Host | [Published optional PostgreSQL entry](docs/architecture/cooperative-operation-usage.md#selected-single-host-postgresql-authority); supply preparation and compatibility |
-| Browser-local durable authority | [Browser candidate API and ownership](docs/architecture/cooperative-operation-usage.md#browser-local-durable-authority-candidate); 0.5.0 source implementation, native qualification pending |
+| Browser-local durable authority | [Browser API and ownership](docs/architecture/cooperative-operation-usage.md#browser-local-durable-authority); provided by 0.5.0, with qualified Chromium and Linux Electron renderer profiles |
 | Durable or native resources | [Owner/profile map](docs/architecture/agent-module-reference.md); choose the PostgreSQL/process or Electron/Linux evidence explicitly |
 | An update that refused, remains unknown or has cleanup debt | [Public-fact runbooks](docs/architecture/cooperative-operation-usage.md#diagnosing-and-recovering-an-operation) |
 
@@ -45,27 +45,35 @@ Package/runtime support and independent upgrades are defined in the
 The [adoption programme](docs/reference/lmu-adoption-programme.md) records the
 implementation and its acceptance evidence in one place.
 
-Public **0.4.0** was released from
-[`1bdad463`](https://github.com/agent-teams-ai/live-module-updates/commit/1bdad4636500efd4adad0270d6f1aa18494dfab2)
-by the successful [npm release run](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49031265815).
-It provides the optional
-[`live-module-updates/postgres` Host](docs/architecture/cooperative-operation-usage.md#selected-single-host-postgresql-authority)
-and was qualified with the
-[connected 256-processor GM reference](tests/qualification/composed-document/README.md#one-connected-256-processor-closure).
-The [delivery ledger](docs/reference/lmu-pre-adoption-foundation-implementation-plan.md#14-active-successor--reusable-host-and-coherent-graph-2026-12-12)
-retains its exact source, installed artifacts and native checks.
+**Versioned authority entries.** Version 0.4.0 provides the optional
+[`live-module-updates/postgres` Host](docs/architecture/cooperative-operation-usage.md#selected-single-host-postgresql-authority).
+Version 0.5.0 adds
+[`live-module-updates/browser`](docs/architecture/cooperative-operation-usage.md#browser-local-durable-authority),
+using native IndexedDB and one held Web Lock per activation domain.
 
-The active **0.5.0 source candidate** adds
-[`live-module-updates/browser`](docs/architecture/cooperative-operation-usage.md#browser-local-durable-authority-candidate),
-using IndexedDB and one held Web Lock per activation domain. Both native
-adapters reuse the same private durable authority, preparation and boot/close
-coordination and the ordinary LMU runtime. There is still **one npm package**:
-MikroORM remains optional for `/postgres`; `/browser` adds no runtime package
-dependency. Browser native qualification and 0.5.0 publication are pending in
-the [current implementation plan](docs/reference/lmu-pre-adoption-foundation-implementation-plan.md)
-and [ADR-0010](docs/decisions/0010-browser-durable-authority-and-shared-recovery.md).
-The published 0.4.0 and retained private 0.3.0 artifacts remain unchanged and do
-not export `/browser`; the 0.3.0 archive also does not export `/postgres`.
+The qualified browser profiles are Chromium 159.0.8154.6 and the sandboxed
+Electron 45.5.0 renderer on Linux x64. They cover useful replacement with retained
+original work, native ownership and cleanup, and reconstruction after actual
+browser/application restart. Electron uses a stable HTTPS origin and persistent
+session partition. Exact source, installed archive identities and native receipts
+are recorded in the
+[qualification ledger](docs/reference/lmu-pre-adoption-foundation-implementation-plan.md#1511-complete-browser-electron-and-postgresql-source-qualification).
+
+All entries belong to **one npm package**. MikroORM is optional for `/postgres`;
+`/browser` adds no runtime package dependency. Both adapters share the same
+private durable coordination and ordinary LMU runtime. Applications retain
+artifact loading, business state, permissions and their own integration checks.
+
+Select an installed version that provides the required entry. Published versions
+and their verification receipts are tracked separately in
+[publication status](https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/status.md)
+and the
+[npm release workflow](https://github.com/agent-teams-ai/live-module-updates/actions/workflows/npm-release.yml).
+Version 0.4.0 does not export `/browser`; the retained 0.3.0 archive exports neither
+native authority entry. The immutable
+[0.4.0 release receipt](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49031265815)
+and [connected GM qualification](tests/qualification/composed-document/README.md#one-connected-256-processor-closure)
+remain available in the ledger.
 
 ## Current status
 
