@@ -1,16 +1,14 @@
-import type { AuthoritySnapshot, PublicationRequest, PublicationResult, ReceiptLookup } from "../../application/models.ts";
-import type { UpdateAuthority } from "../../application/ports/authority.ts";
-import type { PostgresHostSnapshot, PostgresOriginalLookup } from "./contract.ts";
-import type { ProcessLockClaim } from "./lock.ts";
-import { basis, readState, request, reservedBytes, sameRequest, type DomainState } from "./state.ts";
-import type { AuthorityDatabase } from "./storage.ts";
+import type { AuthoritySnapshot, PublicationRequest, PublicationResult, ReceiptLookup } from "../models.ts";
+import type { UpdateAuthority } from "../ports/authority.ts";
+import type { AuthorityClaim, AuthorityPersistence, HostSnapshot, OriginalLookup } from "./contract.ts";
+import { basis, candidate, readState, request, reservedBytes, sameRequest, type DomainState } from "./state.ts";
 
 interface Mutation { readonly kind: "reserve" | "publish" | "control" | "recovery" | "release"; readonly epoch: string; readonly request?: PublicationRequest }
 
 /** Private canonical projection, usable only inside the selected Host composition. */
 export class AuthoritySession implements UpdateAuthority {
-  readonly #database: AuthorityDatabase;
-  readonly #lock: ProcessLockClaim;
+  readonly #database: AuthorityPersistence;
+  readonly #claim: AuthorityClaim;
   readonly #owner: string;
   readonly #domain: string;
   readonly #calls = new Set<Promise<unknown>>();
@@ -21,31 +19,31 @@ export class AuthoritySession implements UpdateAuthority {
   #recovering = false;
   #recovery: Promise<void> | undefined;
 
-  constructor(database: AuthorityDatabase, state: DomainState, lock: ProcessLockClaim) {
-    this.#database = database; this.#state = readState(state); this.#lock = lock;
+  constructor(database: AuthorityPersistence, state: DomainState, claim: AuthorityClaim) {
+    this.#database = database; this.#state = readState(state); this.#claim = claim;
     this.#owner = state.owner; this.#domain = state.domainId;
   }
 
   current(): DomainState { return readState(this.#state); }
   admit(): void {
-    this.#lock.check();
+    this.#claim.check();
     if (this.#sealed || this.#recovering || this.#mutations.size > 0 || this.#state.released) { throw new Error("The Host is not ready for admission"); }
     this.#admitted = true;
   }
   seal(): void { this.#sealed = true; this.#admitted = false; }
 
   read = (): AuthoritySnapshot => {
-    this.#lock.check();
+    this.#claim.check();
     if (!this.#admitted || this.#sealed || this.#recovering || this.#mutations.size > 0 || !this.#state.enabled || this.#state.released) {
-      throw new Error("PostgreSQL authority admission is closed");
+      throw new Error("Durable authority admission is closed");
     }
     return { domainId: this.#domain, head: { ...this.#state.head }, basis: basis(this.#state) };
   };
 
-  inspect(): PostgresHostSnapshot {
+  inspect(): HostSnapshot {
     const state = this.#state;
     return Object.freeze({ domainId: this.#domain, incarnation: state.incarnation, ownerEpoch: state.epoch,
-      candidate: structuredClone(state.candidate), head: { ...state.head }, basis: basis(state), enabled: state.enabled,
+      candidate: candidate(state.candidate), head: { ...state.head }, basis: basis(state), enabled: state.enabled,
       serving: this.#admitted && !this.#sealed && !this.#recovering && this.#mutations.size === 0 && state.enabled && !state.released,
       sealed: this.#sealed, pendingCalls: this.#calls.size, uncertainMutations: this.#mutations.size,
       history: { ...state.history, attempts: state.originals.length, reservedBytes: reservedBytes(state) } });
@@ -58,15 +56,15 @@ export class AuthoritySession implements UpdateAuthority {
   }
 
   #install(state: DomainState | undefined): void {
-    this.#lock.check();
+    this.#claim.check();
     if (!state || state.domainId !== this.#domain || state.owner !== this.#owner) {
-      this.seal(); throw new Error("The canonical PostgreSQL owner changed");
+      this.seal(); throw new Error("The canonical authority owner changed");
     }
     if (BigInt(state.revision) >= BigInt(this.#state.revision)) { this.#state = readState(state); }
   }
 
   #mutate<T>(mutation: Mutation, action: () => Promise<T>): Promise<T> {
-    this.#lock.check();
+    this.#claim.check();
     const token = Symbol(mutation.kind); this.#mutations.set(token, mutation);
     const flight = (async () => {
       const result = await action();
@@ -102,7 +100,7 @@ export class AuthoritySession implements UpdateAuthority {
       ? { status: "known", receipt: result.receipt } : { status: "unknown" };
   };
 
-  async original(attemptId: string): Promise<PostgresOriginalLookup> {
+  async original(attemptId: string): Promise<OriginalLookup> {
     try { return await this.#track(this.#database.original(this.#domain, attemptId)); }
     catch { return { status: "unknown" }; }
   }
@@ -131,7 +129,7 @@ export class AuthoritySession implements UpdateAuthority {
   }
 
   async #recover(): Promise<void> {
-    await this.join(); this.#lock.check();
+    await this.join(); this.#claim.check();
     const state = await this.#track(this.#database.read(this.#domain)); this.#install(state);
     if (!state) { throw new Error("The durable domain is absent"); }
     if (!state.released) {
@@ -152,10 +150,10 @@ export class AuthoritySession implements UpdateAuthority {
     await this.#mutate({ kind: "release", epoch }, () => this.#database.release(this.#domain, this.#owner, epoch));
   }
 
-  releaseLockClaim(): void {
+  async releaseClaim(): Promise<void> {
     if (!this.#sealed || !this.#state.released || this.#calls.size > 0 || this.#mutations.size > 0 || this.#recovering) {
       throw new Error("The authority owner still retains custody");
     }
-    this.#lock.release();
+    await this.#claim.release();
   }
 }

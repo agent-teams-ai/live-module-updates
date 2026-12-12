@@ -1,4 +1,4 @@
-import type { PreparationContext, PreparationCustody, PreparationPort, PreparedGeneration } from "../../application/ports/preparation.ts";
+import type { PreparationContext, PreparationCustody, PreparationPort, PreparedGeneration } from "../ports/preparation.ts";
 import type { AuthoritySession } from "./session.ts";
 
 export function captureCustody<Args extends readonly unknown[], Result>(

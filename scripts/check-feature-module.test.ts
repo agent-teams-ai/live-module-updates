@@ -153,8 +153,17 @@ await test("Foundation enforces the ordinary runtime, optional testing and exter
     // without importing its runtime dependencies into the ordinary root.
     await put(root, "src/postgres.ts", 'export { native } from "./features/update-operation/composition/create-postgres-host.js";\n');
     await put(root, "src/features/update-operation/composition/create-postgres-host.ts", 'export const native = () => "postgres";\n');
-    for (const name of ["contract", "state", "storage", "session", "preparation", "lock"]) {
+    for (const name of ["contract", "state", "storage", "lock"]) {
       await put(root, "src/features/update-operation/adapters/postgres/" + name + ".ts", 'export const adapter = "postgres";\n');
+    }
+    await put(root, "src/browser.ts", 'export { native } from "./features/update-operation/composition/create-browser-host.js";\n');
+    await put(root, "src/features/update-operation/composition/create-browser-host.ts", 'export const native = () => "browser";\n');
+    await put(root, "src/features/update-operation/composition/create-durable-host.ts", 'export const shared = () => "durable";\n');
+    for (const name of ["contract", "storage", "lock"]) {
+      await put(root, "src/features/update-operation/adapters/browser/" + name + ".ts", 'export const adapter = "browser";\n');
+    }
+    for (const name of ["contract", "state", "transitions", "session", "preparation"]) {
+      await put(root, "src/features/update-operation/application/durable/" + name + ".ts", 'export const durable = "shared";\n');
     }
     await put(root, "package.json", JSON.stringify(manifest));
     await cp(join(repositoryRoot, "scripts"), join(root, "scripts"), { recursive: true });

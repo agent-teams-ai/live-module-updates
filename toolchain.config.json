@@ -5,6 +5,7 @@
     "projects": [
       "tsconfig.json",
       "tsconfig.portable.json",
+      "tsconfig.browser.json",
       "tsconfig.tools.json",
       "tsconfig.tests.json"
     ]

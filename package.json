@@ -1,6 +1,6 @@
 {
   "name": "live-module-updates",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Portable cooperative update operations with explicit Host authority and resource ownership.",
   "type": "module",
   "license": "Apache-2.0",
@@ -29,6 +29,10 @@
     "./postgres": {
       "types": "./dist/postgres.d.ts",
       "import": "./dist/postgres.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.js"
     }
   },
   "files": [
@@ -49,7 +53,7 @@
     "docs:check": "agent-teams-docs check",
     "docs:protocol:check": "pnpm run docs:check && pnpm run check:fast",
     "build": "stack-toolchain compile --project tsconfig.build.json",
-    "typecheck": "stack-toolchain compile --project tsconfig.json && stack-toolchain compile --project tsconfig.portable.json && stack-toolchain compile --project tsconfig.tools.json && stack-toolchain compile --project tsconfig.tests.json",
+    "typecheck": "stack-toolchain compile --project tsconfig.json && stack-toolchain compile --project tsconfig.portable.json && stack-toolchain compile --project tsconfig.browser.json && stack-toolchain compile --project tsconfig.tools.json && stack-toolchain compile --project tsconfig.tests.json",
     "quality:compiler-floor": "node scripts/check-compiler-floor.ts",
     "quality:fms": "node scripts/check-feature-module.ts",
     "quality:topology": "node scripts/check-quality-topology.ts --check",
