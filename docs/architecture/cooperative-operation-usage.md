@@ -11,18 +11,21 @@ The [selected profile](../decisions/0001-cooperative-update-profile.md) and
 [qualification matrix](../research/foundation-qualification-matrix.md) own its
 support limits and executed evidence. The package is not published to npm.
 Installed consumers use an exact qualified tarball and its integrity receipt.
-The retained private 0.2.0 archive provides `UpdateHandle.firstPublication`.
-The current private 0.3.0 source cohort additionally corrects the complete
-invocation-refusal vocabulary; see the [migration and change log](#private-03-migration-and-change-log).
-Its [original successful-main CI archive and receipts](../../tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/README.md)
-are retained unchanged, and the tutorial pins their merged retention commit
-separately from its example source. The retained 0.1.0 archive does not provide
-that field; its historical installed recipe remains usable. The
-[scale and continuity delivery record](../reference/lmu-scale-and-continuity-plan.md#11-acceptance-and-review-ledger)
-owns source qualification, retention and published-installation results; a
-source version alone does not establish those results.
+The current private 0.3.0 archive provides `UpdateHandle.firstPublication` and
+corrects the complete invocation-refusal vocabulary; see the
+[migration and change log](#private-03-migration-and-change-log) and the
+[exact installed recipe](#install-and-exercise-the-retained-private-03-archive).
+The [retained private 0.2.0 archive and receipts](../../tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/README.md)
+and its [historical tutorial](../tutorials/first-live-update.md) remain unchanged.
+The retained 0.1.0 archive does not provide `firstPublication`; its historical
+installed recipe remains usable. The [foundation plan](../reference/lmu-pre-adoption-foundation-implementation-plan.md)
+owns the current source, review and delivery record; the
+[scale and continuity ledger](../reference/lmu-scale-and-continuity-plan.md#11-acceptance-and-review-ledger)
+preserves its earlier results. Each delivery binds its source and merged
+retention commit separately; source version alone does not identify the archive.
 
-For the shortest runnable path, follow [your first live update](../tutorials/first-live-update.md).
+For the shortest current runnable path, follow the
+[private 0.3 installed example](#install-and-exercise-the-retained-private-03-archive).
 It uses the ordinary installed package and the existing consumer example. Return
 here for Host obligations, [incident actions](#diagnosing-and-recovering-an-operation)
 and [dependency upgrades](#support-and-independent-consumer-upgrades).
@@ -768,6 +771,133 @@ The installed gate executes those unchanged JS bytes directly against retained
 baseline bytes fail. The separate historical TS/declaration guard and retained
 0.1 negative-property check remain in place; no all-version compatibility or
 permanent testing-law census is inferred from this one caller.
+
+### Install and exercise the retained private 0.3 archive
+
+Use Node 24.22.3 or 26.12.1 and a fresh directory outside the LMU checkout.
+The library archive and the four maintained consumer files below are fixed to
+the same qualified source commit. A separate retention commit supplies the
+original archive over HTTPS; package version alone does not identify its bytes.
+
+Create the consumer, verify the archive, and relink each example's one public
+import to the installed package:
+
+```sh
+mkdir lmu-private-0.3-reader
+cd lmu-private-0.3-reader
+node --input-type=module <<'JS'
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { mkdir, writeFile } from "node:fs/promises";
+
+const input = {
+  "sourceCommit": "90b43f060f8c1d6ff92947577202f9eb2db27771",
+  "retentionCommit": "06c1a44ca36638a49e327188693ef32bf227f4bf",
+  "version": "0.3.0",
+  "archiveSha256": "b2f174322d352b764a44681f1b1a4b5feac2b7ecf6b2c31d0e4d0f9199d54f91",
+  "archiveIntegrity": "sha512-WZJwjU7YyY/+MHaq6ai/K8cOGmiuWZKwpZx0j6f1OOMlNVyS3h5VIrom1HdchMWoQK3IvDCKt6ulfWb8HYyb0A==",
+  "archiveBytes": 32773
+};
+assert.ok(["24.22.3", "26.12.1"].includes(process.versions.node));
+const base = "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/";
+const filename = "live-module-updates-" + input.version + ".tgz";
+const archivePath = "tests/module/fixtures/lmu/" + input.sourceCommit + "/" + filename;
+const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
+async function download(url) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+  assert.ok(response.ok, "download " + response.status + " " + url);
+  return Buffer.from(await response.arrayBuffer());
+}
+const archive = await download(base + input.retentionCommit + "/" + archivePath);
+assert.equal(archive.length, input.archiveBytes);
+assert.equal(sha256(archive), input.archiveSha256);
+assert.equal("sha512-" + createHash("sha512").update(archive).digest("base64"), input.archiveIntegrity);
+await mkdir("vendor");
+await writeFile("vendor/" + filename, archive, { flag: "wx" });
+const sources = [];
+for (const [filename, originalEntry, installedEntry] of [
+  ["consumer-contract.ts", "../../src/index.ts", "live-module-updates"],
+  ["consumer-authority.ts", "../../src/index.ts", "live-module-updates"],
+  ["consumer-testing.ts", "../../src/testing.ts", "live-module-updates/testing"],
+  ["publication-contract.ts", "../../src/index.ts", "live-module-updates"],
+]) {
+  const url = base + input.sourceCommit + "/tests/module/" + filename;
+  const original = await download(url), text = original.toString("utf8");
+  assert.equal(text.split(originalEntry).length, 2, "one deliberate public entry: " + filename);
+  const rewritten = Buffer.from(text.replace(originalEntry, installedEntry));
+  await writeFile(filename, rewritten, { flag: "wx" });
+  sources.push({ filename, url, originalEntry, installedEntry, replacements: 1,
+    originalBytes: original.length, originalSha256: sha256(original),
+    rewrittenBytes: rewritten.length, rewrittenSha256: sha256(rewritten) });
+}
+await writeFile("package.json", JSON.stringify({ name: "lmu-private-foundation-reader", private: true, type: "module",
+  dependencies: { "live-module-updates": "file:vendor/" + filename } }, null, 2) + "\n", { flag: "wx" });
+await writeFile("inputs.json", JSON.stringify(input, null, 2) + "\n", { flag: "wx" });
+await writeFile("source-rewrites.json", JSON.stringify(sources, null, 2) + "\n", { flag: "wx" });
+JS
+npm install --ignore-scripts --no-audit --no-fund
+```
+
+Verify the installed identity and ordinary dependency graph:
+
+```sh
+node --input-type=module <<'JS'
+import assert from "node:assert/strict";
+import { lstat, readFile } from "node:fs/promises";
+const input = JSON.parse(await readFile("inputs.json", "utf8"));
+const lock = JSON.parse(await readFile("package-lock.json", "utf8"));
+assert.equal((await lstat("node_modules/live-module-updates")).isDirectory(), true);
+const installed = JSON.parse(await readFile("node_modules/live-module-updates/package.json", "utf8"));
+assert.equal(installed.name, "live-module-updates");
+assert.equal(installed.version, input.version);
+assert.deepEqual(Object.keys(lock.packages).toSorted(), ["", "node_modules/live-module-updates"]);
+assert.equal(lock.packages["node_modules/live-module-updates"].version, input.version);
+assert.equal(lock.packages["node_modules/live-module-updates"].integrity, input.archiveIntegrity);
+console.log(JSON.stringify({ version: installed.version, integrity: lock.packages["node_modules/live-module-updates"].integrity }));
+JS
+```
+
+Run the maintained useful replacement and the package's existing eight
+authority laws. These are the same native Node programs used by the published
+reader qualification:
+
+```sh
+node --input-type=module <<'JS'
+import assert from "node:assert/strict";
+import { runPublicationConsumer } from "./publication-contract.ts";
+const result = await runPublicationConsumer();
+assert.deepEqual(result, { value: 42, next: 63, retained: 42, nestedGeneration: "A", successor: 84,
+  exactOwnerBinding: true, incompatibleBeforeEvaluation: true, refusedAfterClose: true,
+  releases: 3, initialFailureReleases: 1, publicationRefusalRecovered: true });
+console.log(JSON.stringify(result, null, 2));
+JS
+node --input-type=module <<'JS'
+import assert from "node:assert/strict";
+import { runTestingConsumer } from "./consumer-testing.ts";
+const result = await runTestingConsumer();
+assert.equal(result.passed, 8);
+assert.equal(result.disposed, 8);
+assert.equal(result.acquisitionFailurePreserved, true);
+console.log(JSON.stringify(result, null, 2));
+JS
+```
+
+The useful result observes B before releasing A, preserves the original A
+operation, performs a second replacement, and closes each original owner.
+The authority result must report eight passed and eight disposed fixtures.
+The memory example exercises the public law runner; a project's actual Host
+still supplies its own authority fixture and native observations as described
+in [authority qualification](#qualifying-an-actual-authority-integration).
+
+Keep `vendor/`, the four consumer files, `inputs.json`, `source-rewrites.json`,
+`package.json` and `package-lock.json` together. Reinstall this exact consumer
+with `npm ci --ignore-scripts --no-audit --no-fund`. The original producer and
+published-reader receipts retain their source hashes, lock and command output;
+this private immutable delivery does not imply an npm registry release or a
+human adoption trial. The historical 0.2 tutorial and its evidence remain unchanged.
+
+Original [producer provenance](../../tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/provenance.json), resulting-main reader receipts for [Node 24.22.3](../../tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/reader.json) and [Node 26.12.1](../../tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/reader.json), and the [original-file retention mapping](../../tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/retention.json) record the exact executed inputs and outputs.
+
 
 ### Pre-adoption contract changes
 

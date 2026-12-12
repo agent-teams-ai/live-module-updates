@@ -11,15 +11,15 @@ composition systems, resource scopes and executors retain their responsibilities
 
 ## Start with one useful update
 
-Use [Your first installed live update](docs/tutorials/first-live-update.md) to
-install the exact private archive in an empty directory, keep an A call alive,
+Use the [current private 0.3 installed example](docs/architecture/cooperative-operation-usage.md#install-and-exercise-the-retained-private-03-archive) to
+download and install the exact archive in an empty directory, keep an A call alive,
 publish B, serve a new call through B and finish the original call through A.
 The maintained example also qualifies initial-owner cleanup and a definite
 publication refusal. No product repository is needed for this path.
 
 | What you own | Next route |
 | --- | --- |
-| An ordinary cooperative application | [Installed tutorial](docs/tutorials/first-live-update.md), then [three Host ports and authority laws](docs/architecture/cooperative-operation-usage.md) |
+| An ordinary cooperative application | [Current private 0.3 installed example](docs/architecture/cooperative-operation-usage.md#install-and-exercise-the-retained-private-03-archive), then [three Host ports and authority laws](docs/architecture/cooperative-operation-usage.md) |
 | A GM-composed feature graph | [Composed Document reference](tests/qualification/composed-document/README.md); GM retains composition and runtime ownership |
 | Signed extension delivery | [Signed EF qualification](docs/research/foundation-qualification-matrix.md#3d-signed-ef-artifact-through-the-complete-operation); EF retains verification and artifact preparation |
 | Durable or native resources | [Owner/profile map](docs/architecture/agent-module-reference.md); choose the PostgreSQL/process or Electron/Linux evidence explicitly |
@@ -42,7 +42,7 @@ for repository admission.
 plugin, execution or product responsibilities into LMU. Runtime and Custody
 Keeper development are paused until the owner explicitly says **“ГО”**.
 
-The current private **0.3.0** source cohort includes the pre-adoption refusal-type
+The current private **0.3.0** cohort includes the pre-adoption refusal-type
 correction described in the [migration and change log](docs/architecture/cooperative-operation-usage.md#private-03-migration-and-change-log).
 It also provides `UpdateHandle.firstPublication`, introduced in 0.2: await the
 first actual publication or lookup observation without waiting for predecessor
@@ -52,16 +52,24 @@ The [usage guide](docs/architecture/cooperative-operation-usage.md#observe-publi
 and [maintained providing consumer](tests/module/publication-contract.ts) show
 the narrow integration. Existing retained 0.1.0 artifacts do not provide this field.
 
+The [retained private 0.3.0 archive](tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/live-module-updates-0.3.0.tgz)
+preserves the original package produced from
+[`90b43f06`](https://github.com/agent-teams-ai/live-module-updates/commit/90b43f060f8c1d6ff92947577202f9eb2db27771)
+and served from the [merged retention commit](https://github.com/agent-teams-ai/live-module-updates/commit/06c1a44ca36638a49e327188693ef32bf227f4bf).
+The [current installed recipe](docs/architecture/cooperative-operation-usage.md#install-and-exercise-the-retained-private-03-archive)
+pins source and retention separately and verifies size, SHA-256, SRI, installed
+version and ordinary lock before useful replacement and the eight authority laws.
+
 The [retained 0.2.0 archive](tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/README.md)
-preserves the original successful-main package under merged retention commit
-[`2f027518`](https://github.com/agent-teams-ai/live-module-updates/commit/2f02751878869634353806d83ce2420bac1ef6a0).
-The installed tutorial pins that archive and the maintained example source
-separately, with SHA-256 and lockfile integrity verification.
+and its [historical installed tutorial](docs/tutorials/first-live-update.md)
+remain pinned to their original source and
+[merged retention](https://github.com/agent-teams-ai/live-module-updates/commit/2f02751878869634353806d83ce2420bac1ef6a0).
+Their original archive and evidence remain unchanged.
 
 The [scale and continuity ledger](docs/reference/lmu-scale-and-continuity-plan.md#11-acceptance-and-review-ledger)
-owns exact source, review, 100/500 independent-domain, history, native CI and
-artifact-delivery evidence. Select the separately pinned qualified archive and
-compatible example from the [installed tutorial](docs/tutorials/first-live-update.md);
+preserves its exact source, review, 100/500 independent-domain, history, native CI
+and earlier artifact-delivery evidence. For current adoption, select the separately
+pinned archive and compatible example from the [private 0.3 recipe](docs/architecture/cooperative-operation-usage.md#install-and-exercise-the-retained-private-03-archive);
 keep the full merged retention commit and recorded integrity in the consumer's
 ordinary lock. A source version alone is not an installed-artifact qualification.
 [ADR-0001](docs/decisions/0001-cooperative-update-profile.md) and
@@ -72,8 +80,8 @@ admission still need that consumer's own evidence.
 
 The independent [A.1 human author trial](https://github.com/agent-teams-ai/live-module-updates/issues/46)
 remains open. Machine timings and agent reproductions do not satisfy it.
-The LMU-only map distinguishes that gate from repository onboarding
-and the paused or separately owned product profiles.
+The LMU-only map distinguishes this separate human observation from technical
+delivery, repository onboarding and the paused or separately owned product profiles.
 
 ### Retained earlier qualification checkpoints
 

@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "kind": "private-lmu-published-reader",
+  "status": "passed",
+  "input": {
+    "sourceCommit": "90b43f060f8c1d6ff92947577202f9eb2db27771",
+    "version": "0.3.0",
+    "archiveSha256": "b2f174322d352b764a44681f1b1a4b5feac2b7ecf6b2c31d0e4d0f9199d54f91",
+    "archiveIntegrity": "sha512-WZJwjU7YyY/+MHaq6ai/K8cOGmiuWZKwpZx0j6f1OOMlNVyS3h5VIrom1HdchMWoQK3IvDCKt6ulfWb8HYyb0A==",
+    "archiveBytes": 32773,
+    "retentionCommit": "06c1a44ca36638a49e327188693ef32bf227f4bf"
+  },
+  "node": "v26.12.1",
+  "paths": {
+    "reader": "/tmp/lmu-published-reader-2OyA0P",
+    "checkoutRoots": [
+      "/home/runner/work/live-module-updates/live-module-updates"
+    ]
+  },
+  "downloads": [
+    {
+      "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/06c1a44ca36638a49e327188693ef32bf227f4bf/tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/live-module-updates-0.3.0.tgz",
+      "responseUrl": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/06c1a44ca36638a49e327188693ef32bf227f4bf/tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/live-module-updates-0.3.0.tgz",
+      "status": 200,
+      "bytes": 32773,
+      "sha256": "b2f174322d352b764a44681f1b1a4b5feac2b7ecf6b2c31d0e4d0f9199d54f91"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/90b43f060f8c1d6ff92947577202f9eb2db27771/tests/module/consumer-contract.ts",
+      "responseUrl": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/90b43f060f8c1d6ff92947577202f9eb2db27771/tests/module/consumer-contract.ts",
+      "status": 200,
+      "bytes": 12448,
+      "sha256": "983c0cdf3028ed1bc18521c894d36ce229d09da3af40aefc2e4b8f0de537cd71"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/90b43f060f8c1d6ff92947577202f9eb2db27771/tests/module/consumer-authority.ts",
+      "responseUrl": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/90b43f060f8c1d6ff92947577202f9eb2db27771/tests/module/consumer-authority.ts",
+      "status": 200,
+      "bytes": 4650,
+      "sha256": "f37476d45a67e551ab517c2194468a8948538093a4be30909972003733dcd5aa"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/90b43f060f8c1d6ff92947577202f9eb2db27771/tests/module/consumer-testing.ts",
+      "responseUrl": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/90b43f060f8c1d6ff92947577202f9eb2db27771/tests/module/consumer-testing.ts",
+      "status": 200,
+      "bytes": 1447,
+      "sha256": "1ba79c0c076c1a2f84379a88169b604acaf2080e668e10fc81746d53fbc9b64f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/90b43f060f8c1d6ff92947577202f9eb2db27771/tests/module/publication-contract.ts",
+      "responseUrl": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/90b43f060f8c1d6ff92947577202f9eb2db27771/tests/module/publication-contract.ts",
+      "status": 200,
+      "bytes": 720,
+      "sha256": "ad7cb7ab003b5d2a810eb89dc2afe1d5a706b1901cdf995421a18f89c43878f6"
+    }
+  ],
+  "sources": [
+    {
+      "filename": "consumer-contract.ts",
+      "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/90b43f060f8c1d6ff92947577202f9eb2db27771/tests/module/consumer-contract.ts",
+      "originalEntry": "../../src/index.ts",
+      "installedEntry": "live-module-updates",
+      "replacements": 1,
+      "originalBytes": 12448,
+      "originalSha256": "983c0cdf3028ed1bc18521c894d36ce229d09da3af40aefc2e4b8f0de537cd71",
+      "rewrittenBytes": 12449,
+      "rewrittenSha256": "be6bb2671721d186355f15ded1c9d7fdcff7c1946172c401c2c742d3217ad83d"
+    },
+    {
+      "filename": "consumer-authority.ts",
+      "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/90b43f060f8c1d6ff92947577202f9eb2db27771/tests/module/consumer-authority.ts",
+      "originalEntry": "../../src/index.ts",
+      "installedEntry": "live-module-updates",
+      "replacements": 1,
+      "originalBytes": 4650,
+      "originalSha256": "f37476d45a67e551ab517c2194468a8948538093a4be30909972003733dcd5aa",
+      "rewrittenBytes": 4651,
+      "rewrittenSha256": "408820b443fdbd9aec5904ad39030543c9cb891e336f0a2e7914331dc17c2629"
+    },
+    {
+      "filename": "consumer-testing.ts",
+      "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/90b43f060f8c1d6ff92947577202f9eb2db27771/tests/module/consumer-testing.ts",
+      "originalEntry": "../../src/testing.ts",
+      "installedEntry": "live-module-updates/testing",
+      "replacements": 1,
+      "originalBytes": 1447,
+      "originalSha256": "1ba79c0c076c1a2f84379a88169b604acaf2080e668e10fc81746d53fbc9b64f",
+      "rewrittenBytes": 1454,
+      "rewrittenSha256": "ebb56f3dc5d8901ffaa9eefbdfdeb2a4e326802ed344d9c59806145f8c01509b"
+    },
+    {
+      "filename": "publication-contract.ts",
+      "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/90b43f060f8c1d6ff92947577202f9eb2db27771/tests/module/publication-contract.ts",
+      "originalEntry": "../../src/index.ts",
+      "installedEntry": "live-module-updates",
+      "replacements": 1,
+      "originalBytes": 720,
+      "originalSha256": "ad7cb7ab003b5d2a810eb89dc2afe1d5a706b1901cdf995421a18f89c43878f6",
+      "rewrittenBytes": 721,
+      "rewrittenSha256": "93432c4ce0663d57f8f4f1f69068ca337e5d8f1d3c5076052396ee9f03b60ebd"
+    }
+  ],
+  "commands": [
+    {
+      "name": "npm-version",
+      "executable": "npm",
+      "args": [
+        "--version"
+      ],
+      "cwd": "clean-reader",
+      "status": 0,
+      "signal": null
+    },
+    {
+      "name": "npm-install",
+      "executable": "npm",
+      "args": [
+        "install",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "/tmp/lmu-published-reader-2OyA0P/npm-cache"
+      ],
+      "cwd": "clean-reader",
+      "status": 0,
+      "signal": null
+    },
+    {
+      "name": "useful-publication",
+      "executable": "/opt/hostedtoolcache/node/26.12.1/x64/bin/node",
+      "args": [
+        "--input-type=module"
+      ],
+      "cwd": "clean-reader",
+      "status": 0,
+      "signal": null,
+      "stdinSha256": "97c50a66428c929ae6ca8dda9473aecb19cfe029012f4e85642518b01f2d82bd"
+    },
+    {
+      "name": "authority-laws",
+      "executable": "/opt/hostedtoolcache/node/26.12.1/x64/bin/node",
+      "args": [
+        "--input-type=module"
+      ],
+      "cwd": "clean-reader",
+      "status": 0,
+      "signal": null,
+      "stdinSha256": "25e21d6452371cde05032e3e1ebcf8ef794d1c2e00ce0692b39b9df1c1a031e0"
+    }
+  ],
+  "observations": {
+    "publication": {
+      "value": 42,
+      "next": 63,
+      "retained": 42,
+      "nestedGeneration": "A",
+      "successor": 84,
+      "exactOwnerBinding": true,
+      "incompatibleBeforeEvaluation": true,
+      "refusedAfterClose": true,
+      "releases": 3,
+      "initialFailureReleases": 1,
+      "publicationRefusalRecovered": true
+    },
+    "authority": {
+      "names": [
+        "detached-read",
+        "canonical-publication",
+        "original-payload",
+        "stale-head",
+        "stale-basis",
+        "pending-original",
+        "lost-acknowledgement",
+        "immutable-receipt"
+      ],
+      "frozen": true,
+      "passed": 8,
+      "disposed": 8,
+      "acquisitionFailurePreserved": true,
+      "diagnostic": "lmu.testing.authority.detached-read"
+    }
+  },
+  "scope": "HTTPS immutable 0.3 archive, current maintained ordinary caller and eight public authority laws; native Node execution.",
+  "humanTrial": false,
+  "npm": "11.20.0",
+  "installed": {
+    "name": "live-module-updates",
+    "version": "0.3.0",
+    "integrity": "sha512-WZJwjU7YyY/+MHaq6ai/K8cOGmiuWZKwpZx0j6f1OOMlNVyS3h5VIrom1HdchMWoQK3IvDCKt6ulfWb8HYyb0A==",
+    "lockSha256": "2961665d6e6b4a74dce4b1e975dc1a5586aa0edde8b47a6535c35bb28bf0a4aa"
+  }
+}
