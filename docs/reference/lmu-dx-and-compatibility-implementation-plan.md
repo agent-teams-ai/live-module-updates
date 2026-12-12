@@ -28,9 +28,12 @@ summary: Scoped implementation and delivery plan for frozen 0.2 caller compatibi
 полезный live case; интегратор видит заполненный профиль реального TEST Host,
 а не вынужден заново выводить правила из девяти пустых полей.
 
-Текущий статус этого документа: **A–D реализованы; локальные exact-Node проверки
-прошли; implementation reviews и hosted delivery продолжаются**. Review и
-delivery ledger ниже меняются только после соответствующего наблюдения. Plan не является
+Текущий статус этого документа: **A–D реализованы; локальные exact-Node gates,
+hosted source CI на обоих Node и реальный published reader прошли**.
+Три implementation/evidence review rounds завершены без открытых material
+findings. Final-head gates и resulting-main delivery
+закрываются в [PR #68](https://github.com/agent-teams-ai/live-module-updates/pull/68).
+Review и delivery ledger ниже меняются только после соответствующего наблюдения. Plan не является
 доказательством успешного CI, опубликованной установки или product readiness.
 
 Владельцы правил: [AGENTS](../../AGENTS.md),
@@ -533,9 +536,12 @@ format без связи с важным package/consumer contract.
 | Plan round 2 | Три независимых failure/executability reviews; 0 P1, один новый P2 исправлен | Legacy control теперь явно `--noEmit --pretty false` / exit 1; уточнены три static-vs-runtime формулировки C и exact commands |
 | Plan round 3 | Три fresh-implementer readthrough PASS, material findings 0 | DX/C проверили `9e9bad0a…`, B после final noEmit/minimal-JS/path уточнений — `613e9f26…`; файлы, commands, static/runtime distinctions и exact delivery join определены |
 | Implementation B/C/A/D | Реализованы; local Node 26.12.1 / TS 7.0.2: Docs, fast/typed source gates, build и packed consumer PASS | B: historical useful native/compiled результаты fresh+retained0.2, exact legacy rejection; C: actual observations, четыре controls; A/D: ссылки и concrete profile |
-| Implementation reviews | Первый contracts pass: 0 P1, два P2 исправлены; cross-review продолжается | Full compiler inventory теперь включает `.d.mts`/`.d.cts`; raw stdout сохраняется до JSON parse; C controls ограничены owning recipe, не prose |
-| Final-head checks + published reader | Pending | Exact source and actual published input |
-| Merge + resulting main | Pending | Actual merge/readback and successful selected checks |
+| Implementation review rounds 1–2 | Source cross-review и повторный contracts pass PASS; два независимых reader-byte reviews PASS; незакрытых P1/P2 нет | Первый pass нашёл два P2, исправленные до source CI: full compiler inventory включает `.d.mts`/`.d.cts`; raw stdout сохраняется до JSON parse; C controls ограничены owning recipe, не prose |
+| Implementation/evidence round 3 | Независимый native ZIP/source audit и closure review PASS, открытых P1/P2 нет | Проверены provider→ZIP→original members→source/runtime joins, locks, compiler inputs, archived expected JSON, scope и LOC. Уточнена одна фраза evidence: legacy receipt хранит rejecting diagnostic, positive receipts — declarations/runtime stdout |
+| Source hosted CI | `2b1da7b0…`, [run 48914484887](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48914484887), attempt 1: Node 24.22.3 и 26.12.1 — по 159/159, zero fail/cancel/skip/TODO; aggregate PASS | B fresh/retained0.2 и genuine0.1 rejection; C seven checks/four controls; полный existing native campaign. Portable, admission, identity и analysis также PASS |
+| Published reader | Actual HTTPS replay guide на `2b1da7b0…`, Node 26.12.1 / npm 11.21.3, четыре literal shell blocks PASS | Empty consumer/cache; 41 installed files; useful result и 8 authority laws; 115-file sealed bundle. Optional `npm ci`, Node24 reader и human trial не заявлены |
+| Final-head checks | Следующий обязательный delivery gate после evidence retention | Executable/guide input join с reviewed source, actual final-head checks; receipt — PR #68 Conversation |
+| Merge + resulting main | Последующий обязательный delivery gate | Actual squash source/identity/message, successful selected main checks и published-input byte join; receipt — PR #68 Conversation |
 
 Первый локальный запуск fast gate правильно отказал из-за symlink на
 `node_modules` соседнего checkout: installed lint config выходил за consumer
@@ -544,6 +550,17 @@ root. Обычная frozen installation внутри текущего root пе
 или ослабления policy. Это исправление локального окружения, не дефект core.
 Полный native Linux/Chromium/PostgreSQL/Electron campaign принадлежит штатному
 CI обоих выбранных Node, а локальный packed run не выдаётся за него.
+
+[Dated source evidence](../research/evidence/lmu-dx-compatibility-20261212/README.md)
+сохраняет исходные provider receipts/logs и реальный published reader; его
+идентичности не переименовываются в evidence будущего final head или main.
+Original design notes, три plan review rounds и implementation/evidence reports
+сохранены в указанном evidence directory как checksum-verified `reviews.tar.xz`.
+Actual test/helper diff: **290 added / 11 removed lines**, net 279; core 0,
+new frozen caller lines 0. Диапазон §13 соблюдён. Последующий evidence-only
+commit меняет только этот ledger и сохранение наблюдений; финальный delivery
+receipt в Conversation позволяет закрыть фактический merge/main без цикла
+коммитов, которые должны были бы заранее предсказать собственный CI.
 
 ## 16. Источники для исполнителя
 
