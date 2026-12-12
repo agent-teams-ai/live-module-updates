@@ -385,6 +385,10 @@ await test("packed ordinary root and optional Resources entry work in separate a
           await writeFile(join(consumer, "contract-variance-cases.ts"), contracts.replace(imported, specifier));
           sources.push("contract-variance-cases.ts");
         }
+        if (kind === "ordinary" && artifact.kind === "current") {
+          await copyConsumerSource(consumer, "invocation-refusal-contract.ts", imported, specifier);
+          sources.push("invocation-refusal-contract.ts");
+        }
         await writeFile(join(consumer, "tsconfig.json"), JSON.stringify({
           compilerOptions: { target: "ES2024", module: "NodeNext", moduleResolution: "NodeNext",
             lib: kind === "resources" ? ["ES2024", "ESNext.Disposable", "DOM"] : ["ES2024"], types: [],
