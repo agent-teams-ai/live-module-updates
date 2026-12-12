@@ -17,7 +17,7 @@ Selected source implementation и private0.3 delivery реализованы и 
 Исходный base: `a9ec4a45584c2c491d29ae40a3f2a74ed057745d`.
 Implementation branch: `feat/lmu-foundation-before-adoption` (merged).
 
-**Active successor:** [section 14](#14-active-successor--reusable-host-and-coherent-graph-2026-12-12) owns the remaining Host and coherent-graph assignment after the completed baseline below.
+**Active successor:** section 15 owns the browser durable-authority assignment. Section 14 retains the completed PostgreSQL Host and coherent-graph evidence without changing its qualified scope.
 
 ## 1. Scope и владельцы
 
@@ -833,3 +833,161 @@ and resulting-main receipt belongs to that PR so this pre-merge source record
 does not predate or invent those outcomes. Public 0.4.0 npm promotion remains
 with its separate owner; Runtime/Custody Keeper and product integration remain
 outside this assignment.
+
+## 15. Browser durable authority — owner assignment 2026-12-13
+
+### 15.1 Decision, evidence and scope
+
+The owner requests current PostgreSQL, a useful browser-first durable adapter,
+Desktop reuse where justified, and no duplicated PostgreSQL recovery machinery.
+The selected implementation is **native IndexedDB plus Web Locks**, in the same
+package under `live-module-updates/browser`. PostgreSQL remains the optional
+MikroORM adapter. The ordinary root remains portable and dependency-free.
+PostgreSQL **19.0 is the current stable release** on this research date; LMU
+already pins its actual CI/native authority to 19.0. No deployed database or
+unrelated repository is silently migrated by this assignment.
+
+MikroORM really supports browser PGlite (`idb://` persistence) and sql.js. A
+shared ORM is therefore possible, but it would add SQL/WASM/assets/engine and
+filesystem lifetime for a bounded JSON authority record. Native IDB needs one
+short conditional transaction. Share the correctness model, boot/recovery and
+cleanup, while retaining each backend's native transaction and ownership proof.
+Do not claim a measured performance advantage: no comparative benchmark was run.
+
+Primary research: [MikroORM/PGlite](https://mikro-orm.io/docs/usage-with-pglite),
+[MikroORM/sql.js](https://mikro-orm.io/docs/usage-with-sql-js),
+[PGlite filesystems](https://pglite.dev/docs/filesystems),
+[IndexedDB](https://w3c.github.io/IndexedDB/),
+[Web Locks](https://w3c.github.io/web-locks/),
+[Storage Standard](https://storage.spec.whatwg.org/), and
+[PostgreSQL version policy](https://www.postgresql.org/support/versioning/).
+PGlite's explicit `syncToFs()` can provide an additional persistence barrier;
+its source-level transaction flush caveat is not proof that PGlite is unusable.
+It remains a reasonable future choice for a consumer already needing browser SQL.
+
+**IN:** one Window/realm per origin/storage-partition/database/domain; bounded
+canonical head, immutable originals/receipts and disabled state; useful hot
+updates and restart reconstruction; shared private durable engine; installed
+browser consumer; explicit storage policy; documentation and native regression.
+
+**OUT:** cross-device/server synchronization, business data storage, multiple
+serving tabs for one domain, automatic leader election, SharedWorker/RPC host,
+new registry/resolver/grant store, service-worker background execution, arbitrary
+plugin isolation, native Desktop main-process database, all-OS Desktop claims,
+Runtime/Custody Keeper, unrelated product implementation and fleet migrations.
+A frozen tab is not dead. A destroyed realm is a native ownership boundary, not
+proof that remote effects or escaped work in other realms have completed.
+
+### 15.2 Public API and retained compatibility
+
+- `openBrowserAuthorityStore({ databaseName, persistence? })` creates an owned
+  connection. `persistence` defaults to `required`; explicit `best-effort` permits
+  browser eviction risk. The store reports the actual observed persistence mode.
+  That report is the actual observation at opening, not continuous monitoring.
+  It never requests a browser permission automatically and never falls back to
+  memory. Applications may call `navigator.storage.persist()` in their own UX.
+- `store.create({ domainId, incarnation, initial, history })` is an explicit
+  first-creation operation. Existing identity is refused. `store.openExisting`
+  requires the retained record and identical immutable creation descriptor and
+  lifetime limits. Missing state is refused, never reset to initial A. A caller
+  must not turn every reopen error into create; full user-cleared origin data
+  cannot be detected by a marker in that same origin.
+- The returned session has the established attach/inspect/original/reconcile,
+  setEnabled/invalidateBasis and close/retryCleanup facade. Candidate code is
+  reconstructed through the existing preparation port from the committed
+  descriptor. JavaScript stacks, business data and artifact availability are
+  not persisted by LMU.
+- One deterministic exclusive Web Lock is held for the complete domain session.
+  Busy contenders get a typed refusal without an indefinite queue. There is no
+  timeout, heartbeat or `steal` takeover. Different domains can work concurrently.
+- Close completes only after runtime work, bootstrap custody, real storage calls,
+  original publication recovery, durable release and actual Web Lock request
+  settlement. Explicit cleanup debt retains the original owner and lock.
+- No existing PostgreSQL public type or v1 durable JSON record changes meaning.
+  Optional peers stay optional and isolated to `/postgres`. New browser exports
+  contain no Node or ORM types; ordinary portable compilation remains ES-only.
+  The new package candidate is 0.5.0; already-published 0.4.0 remains immutable.
+
+### 15.3 Native commit and recovery rules
+
+One short readwrite transaction owns get, synchronous validated transition and
+put. It requests `durability: strict`; transaction `complete` is the successful
+boundary, not request success or return from `commit()`. No external await,
+preparation, cleanup or user callback executes inside the transaction. Head and
+receipt are one atomic aggregate. Abort/error is retained until the actual
+transaction terminates. Strict durability is a browser hint, not an absolute
+power-loss guarantee. Persistent mode protects against automatic eviction;
+explicit user deletion and origin/partition changes remain outside that promise.
+
+The shared synchronous authority projection is usable only under the exclusive
+claim. Every mutation closes admission before dispatch. An individual mutation
+token clears only after its canonical observation; older readback never replaces
+a newer revision. Unknown outcomes preserve original request binding, calls and
+cleanup custody. Recovery joins physical calls, observes the original aggregate
+and fences old epochs before reopening admission. A connection/version change
+invalidates serving for all active and opening sessions, including late open and
+attachment completions, and prevents new sessions on that store. A private
+reconnect may only open an existing v1 schema for recovery/close; it cannot re-admit
+a sealed runtime or initialize missing history. A storage failure cannot silently
+clear ownership or create replacement history. Unavailable storage may require
+explicit page restart after cleanup rather than inventing a successful close.
+Normal application/schema replacement first closes all sessions and the store.
+
+### 15.4 Implementation slices and estimates
+
+| Slice | Owned changes | Estimated changed LOC | Complexity / reliability / confidence (1–10) |
+| --- | --- | --- | --- |
+| Shared durable engine | Portable state/UTF-8 accounting, pure transitions, persistence/claim ports, authority session and boot/close reuse; preserve PG record | 650–850 mostly moved; 100–200 new | 7 / 9 / 8 |
+| Browser native binding | IDB terminal transaction transport, schema/open policy, Web Lock claim and store composition | 300–500 new | 7 / 9 / 8 |
+| Installed native proof | Packed isolated browser consumer, real ownership/restart/failure schedules and typed consumer | 500–800 new | 8 / 9 / 8 |
+| Documentation and ownership | ADR, usage, policy, exports, FMS/coverage/topology and release candidate | 200–350 | 4 / 9 / 9 |
+
+These are planning estimates, not delivered counts or a probability of success.
+Avoid a general public storage framework. Extract only semantics already shared
+by two concrete bindings. The selected adapters own native connection lifecycle;
+application domain/candidate preparation and GM/EF boundaries remain unchanged.
+
+### 15.5 Acceptance and review gates
+
+1. Strict root ES-only, browser ES+DOM without Node/ORM and installed declarations;
+   ordinary import inventory cannot reach either native adapter.
+2. Installed Chromium: held useful A invocation, publish/useful B, original A
+   result and exact listener release; foreign sentinel remains. Failed C cleans
+   the original owner and leaves B canonical.
+3. Two same-origin pages: one owner, explicit contention, independent domain
+   useful; cleanup debt retains the lock until the original explicit retry.
+4. Real realm destruction and persistent-profile browser restart reconstruct
+   committed B and disabled state; history/byte budgets and generation anti-reuse
+   survive. Guard cases use spare capacity so one limit cannot mask another.
+5. Native transaction abort/connection disruption and delayed observations:
+   preparation starts only after reservation completion; no premature admission,
+   false publication receipt, old-head rollback or fabricated close success.
+   Actual versionchange seals every session, retains the lock during cleanup
+   debt, and refuses late/new sessions. Explicit database.close does not generate
+   a close event, so versionchange seals directly. The persistent restart case
+   uses a real browser grant; fresh false-observed persistence tests typed refusal.
+6. Exact historical request/receipt remains detached and stable after newer
+   generations. Reopen missing state refuses; explicit create cannot overwrite.
+7. Failed initial attachment, close during boot, repeated attach and cleanup debt
+   retain one original custody owner and the real native claim.
+8. Existing 19-case PostgreSQL Host suite, ordinary/signed/GM/native regressions
+   and both exact Node CI runtimes remain mandatory. A queue or skipped job is not
+   PASS; independent work continues while those gates run.
+9. Independent plan/source/native-oracle reviews, fix material findings, publish
+   each coordinated commit, exact-head checks, then the already-authorized merge
+   through the existing owner route without changing protection or assigning a
+   reviewer. Verify resulting main. Release uses the established separate trusted
+   publication workflow; source merge is not npm publication.
+
+Desktop renderer reuse requires a stable standard secure origin and persistent
+partition. This increment documents that integration contract; support is claimed
+only for a concrete executed Electron profile, never inferred from Chromium.
+
+### 15.6 Live delivery record
+
+Independent plan review accepted the storage choice and bounded scope. Its three
+corrections are incorporated: store-wide connection-loss invalidation, actual
+versionchange/late-open evidence and a real observed persistence grant. Shared
+extraction and native fixture work are running in parallel. No new browser native PASS, source merge or public
+0.5.0 publication is claimed at this planning checkpoint. Review corrections and
+actual execution receipts will be appended here as they occur.
