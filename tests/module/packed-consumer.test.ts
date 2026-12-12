@@ -321,6 +321,7 @@ async function installedWorkload(consumer: string, destination: string, artifact
     ...(artifact.kind === "current" ? [
       { source: "domain-scale-workload", run: "runDomainScaleWorkload" },
       { source: "state-readiness-workload", run: "runStateReadinessWorkload" },
+      { source: "authoring-contract-workload", run: "runAuthoringContractWorkload" },
     ] : []),
   ];
   const sources = [...cases.map(value => value.source + ".ts"), "adoption-workload-host.ts", "native-node-authority.ts", "host-contract.ts"];

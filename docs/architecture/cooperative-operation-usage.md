@@ -243,6 +243,15 @@ a failed provider call.
 Returned and failed provider outcomes include their actual generation ID;
 pre-admission refusals do not invent one.
 
+The current pre-adoption `InvocationRefusal` vocabulary includes every refused
+outcome, including `authority-unavailable`. That authority-failure branch still
+requires its original `cause`; the other refusal branches do not fabricate one.
+The older retained declarations contain an incomplete reason alias. Updating an
+exhaustive caller to handle the existing authority-failure reason is the explicit
+source migration; runtime invocation behavior has not changed. The
+[current installed type consumer](../../tests/module/invocation-refusal-contract.ts)
+and missing-cause rejection cover both sides of this correction.
+
 | Invocation observation | What the caller may conclude |
 | --- | --- |
 | `returned` | The provider returned its value. Business success and domain refusal remain defined by the capability result. |
@@ -325,6 +334,33 @@ Read the independent facts rather than one success flag:
 | `holds` | Remaining preparation, publication uncertainty, actual authority calls, work, cleanup or reservation obligations |
 | `settled` | The original logical operation observation is terminal; authority calls or cleanup debt may still remain |
 | `RuntimeSnapshot.ownershipReleased` | Current closed-runtime ownership is discharged according to captured native reports, including actual authority calls and unregistered custody |
+
+### Author decisions exercised by the installed examples
+
+The [authoring workload](../../tests/module/authoring-contract-workload.ts)
+runs inside the existing current-artifact packed consumer gate. It reuses the
+native file owner and authority; it is a set of executable choices for an
+integrator, not a second Host SDK to copy into a product.
+
+| Decision before authoring many modules | Executable case and its useful observation |
+| --- | --- |
+| Give the result an explicit meaning and unit | `explicit-semantic-units` measures seven UTF-8 bytes for the multilingual sample; the same-shaped wrong implementation is rejected by the result oracle. Unsupported revision is refused before preparation or acquisition. |
+| Choose one admitted business operation | `one-semantic-unit` keeps both bound steps on A while separate new calls use B. The capability captures the scalar input before awaiting; later caller mutation does not rewrite it. |
+| Return independently owned data, or name the longer-lived owner | `detached-result-and-unleased-closure` keeps a useful DTO after A's actual descriptor closes. An escaped closure over A fails the native-owner check; returning it creates no lease. |
+| Choose the boundary of consistency | `independent-domains-in-one-journey` combines retained primary A with fresh secondary B. Its useful result demonstrates independent domains, not a global version snapshot. |
+| Bind publication to actual preparation dependencies | State-derived cache includes data revision. A current-view provider may omit that revision only because each invocation reads the current canonical view. The deliberately cached current-view variant is rejected by the freshness oracle. Schema and write-grant changes during preparation still reject B. |
+| Define retry at the actual business receiver | `business-replay-after-lost-result` performs the effect before losing A's reply, then returns the original receipt on B for the same key/payload. Changed payload refuses, a new key creates a new effect, and revoked authority also refuses receipt access in this selected profile. |
+
+The selected TEST write grant does not revoke its read-only projection.
+The in-memory business receipt demonstrates synchronous receiver ownership;
+it does not promise process-crash durability. Native descriptor observations
+identify the actual device/inode as well as the descriptor number.
+
+These cases complement the existing configuration, readiness, scoped-stream,
+retained-state, capacity and recovery references. They use the ordinary public
+entry after installation, and their reports are retained by `pnpm check`.
+A useful negative control detects the intentionally invalid example; it is
+not evidence that the library can infer arbitrary capability semantics.
 
 ### Observe publication without waiting for retirement
 
