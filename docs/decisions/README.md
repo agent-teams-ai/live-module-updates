@@ -19,6 +19,7 @@ MADR-compatible decision records capture durable architectural choices, their co
 - [ADR-0005: PostgreSQL authority reference](0005-postgresql-authority-reference.md)
 - [ADR-0006: current tooling and module reuse](0006-current-tooling-adoption.md)
 - [ADR-0007: exact dual Node private qualification](0007-dual-node-private-qualification.md)
+- [ADR-0008: Single-host durable authority and coherent closure qualification](0008-single-host-durable-authority-and-coherent-closure-qualification.md)
 
 Each record owns its bounded decision. Acceptance does not imply a public
 release, product adoption or qualification beyond its recorded evidence.

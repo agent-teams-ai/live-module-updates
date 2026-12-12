@@ -3,7 +3,7 @@ id: docs.reference.lmu-pre-adoption-foundation-implementation-plan
 type: reference
 status: active
 owner: live-module-updates/maintainers
-summary: Scoped pre-adoption contract changes, practical authoring examples, bounded native TEST history and qualified private delivery.
+summary: Completed private baseline and active reusable single-host authority plus coherent GM graph delivery.
 ---
 
 # LMU pre-adoption foundation implementation plan
@@ -16,6 +16,8 @@ Selected source implementation и private0.3 delivery реализованы и 
 
 Исходный base: `a9ec4a45584c2c491d29ae40a3f2a74ed057745d`.
 Implementation branch: `feat/lmu-foundation-before-adoption` (merged).
+
+**Active successor:** [section 14](#14-active-successor--reusable-host-and-coherent-graph-2026-12-12) owns the remaining Host and coherent-graph assignment after the completed baseline below.
 
 ## 1. Scope и владельцы
 
@@ -364,3 +366,235 @@ Both readers installed the original source-main archive (32,773 bytes; SHA-256 `
 Original [Node24 reader](../../tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-24.22.3/reader.json), [Node26 reader](../../tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/node-26.12.1/reader.json) and [retention mapping](../../tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/published-reader/06c1a44ca36638a49e327188693ef32bf227f4bf/retention.json) preserve inputs, downloaded originals, single-import rewrites, package/lock, exact programs and stdout/stderr. There are 24 original files per runtime, including valid zero-byte logs. Archived TS/MJS and nested package manifests receive only a `.txt` filename suffix so current source discovery does not compile historical evidence; their bytes and original logical names are unchanged. The separately authored mapping is unsigned and binds originalName → retainedPath, original SHA-256/size and Git blob identity.
 
 README now starts with the [current installed recipe](../architecture/cooperative-operation-usage.md#install-and-exercise-the-retained-private-03-archive). Historical0.1/0.2 inputs, the sealed emitted-JS baseline and actual failed-run records remain unchanged. Final source/provenance/recipe and scope reviews are recorded with this finishing PR; no independent GitHub APPROVED is fabricated. Runtime/Keeper, real products, public npm and independent human first-use #46 remain in their stated separate scopes.
+
+## 14. Active successor — reusable Host and coherent graph (2026-12-12)
+
+**Authority:** the owner's follow-up after #69–#71 assigns the remaining LMU
+Host/profile and connected-graph work end-to-end, permits justified breaking
+changes before adoption, and assigns public publication/support to another
+agent. This section is the current execution map. Sections 1–13 retain the
+completed private 0.3 increment and original failures; their completed status
+does not complete this successor.
+
+**Observed starting point:** main `b4441cd67d880b88e7acb9ca39287413305c9978`,
+no open LMU PR, no later local implementation recovered from the handoff.
+The current native PostgreSQL class is a TEST owner, with document/installation,
+cohort and fault-injection responsibilities. It is not the reusable adapter.
+The ordinary `UpdateAuthority` contract already supports the required semantics.
+
+### 14.1 Outcome, owners and bounded exit
+
+Deliver one optional concrete Linux/single-machine/PostgreSQL authority profile
+that projects its own exclusive canonical state into the existing synchronous
+LMU authority port, plus a useful 256-component connected GM closure in the
+existing installed fixture. Projects must be able to reuse the adapter and
+ordinary operation without copying a test Host's SQL/protocol or a second update
+coordinator. The owning decision is
+[ADR-0008](../decisions/0008-single-host-durable-authority-and-coherent-closure-qualification.md).
+
+| Lane | Allowed changes and owner | Exit evidence |
+| --- | --- | --- |
+| H: reusable Host authority | Root integration owner: optional production adapter under `src/features/update-operation/adapters`, its curated entry, bounded persistence and boot/close wiring | Installed consumer, real PostgreSQL, exclusive native owner, exact original receipts, useful restart/recovery and physical resource observations |
+| G: coherent graph | Parallel writer: existing `tests/qualification/composed-document` reference and its existing installed consumer campaign | 256 useful processors with shared dependency and aggregate; whole A/B behavior, failed readiness, exact cleanup and independent rejecting oracle |
+| D: contracts and delivery | Root: this plan, ADR-0008, maintained usage/ownership/navigation, package/lock/profile/compiler files, PR and evidence | Multiple real review rounds, fast/full native gates on actual candidate, protected merge and resulting-main verification |
+
+Runtime/Custody Keeper development remains paused. No GM or EF implementation,
+product repository, public npm/support policy, arbitrary external effects,
+untrusted execution, multi-host failover or stale-backup restoration is assigned.
+The selected resource/restart profile covers resources whose lifetime ends with
+the actual serving process; surviving remote registrations need their owner.
+No central governance/identity fix is folded into this PR.
+
+### 14.2 Decisions before implementation
+
+| Option | Incremental production/integration LOC / tests LOC; engineer-days | U/N/C | Decision and falsifying risk |
+| --- | --- | --- | --- |
+| Optional concrete authority; existing LMU/GM contracts | 900–1,600 / 800–1,400; 4–7 | 8/8/6 | Selected. One writer, explicit native exclusion, ORM-owned transactions and original receipts. Must reject a contender and any stale epoch; unknown transport cannot reopen serving. |
+| Generic durable-store framework with separately implemented backends | 600–1,100 / 1,000–1,700; 5–9 | 6/7/7 | Not selected. It postpones the actual storage proof and makes every project assemble correctness primitives; no second qualified backend currently justifies that abstraction. |
+| New asynchronous distributed authority/core API | 2,500–4,500 / 2,500–4,500; 10–20 | 5/7/9 | Outside the selected profile. Needed only for independently serving Hosts; it expands failure semantics and threatens the synchronous admission invariant. |
+
+Scores are engineering judgments for each stated scope, not measured SLAs.
+Graph work is 0 production LMU LOC and approximately 500–900 fixture/test LOC;
+documentation, generated files, vendor packages and runtime installation are
+excluded. Estimates are planning ranges, not quotas. Largest risk is wrongly
+equating a known receipt or a lost database connection with serving readiness.
+
+**Breaking-change audit:** retain root module-author and `UpdateAuthority`
+contracts unless execution demonstrates an actual missing seam. A concrete
+optional adapter may impose and document its own narrower identifiers, storage,
+native ownership and restart policy; this is not silently imposed on ordinary
+consumers. No compatibility shim, duplicate root API or speculative callback.
+An optional Node/ORM entry must not add those dependencies to ordinary imports.
+
+### 14.3 Host contract and persistence
+
+Use exact matched stable MikroORM core/PostgreSQL 7.2.13, observed again from the
+official registry during this task, with the already-qualified declaration-only
+patch if still needed. The [central ORM qualification](https://github.com/agent-teams-ai/.github/blob/main/docs/backend-stack-versions.md#mikroorm--selected-stable-orm)
+is the dependency authority; native LMU semantics still need their own evidence.
+Use explicit entities and operation-scoped EntityManagers. No new direct-pg
+CRUD, global EntityManager, generic repository framework or pool per module.
+Schema installation/migration is an explicit administrative action before
+serving; opening an existing domain must not run destructive schema sync.
+
+The concrete profile has one fixed domain, durable incarnation, monotonic owner
+epoch, full committed candidate/head, publication basis, enabled state and exact
+original receipts. Relevant limits are explicit and persisted so reopen cannot
+silently enlarge or change the accepted profile. Ordinary business data,
+permissions, artifact admission and resource ownership stay outside this schema.
+
+Native ownership uses the same stable Linux flock inode and one serving process,
+not a timeout lease. Verify actual process-held exclusive ownership before boot
+and synchronously at admission. Record the lock identity with the domain; a
+different inode/path or a second local attachment must not create another
+canonical writer. A paused process retains exclusion. A successor starts only
+after actual predecessor exit or a complete in-process close of its runtime,
+authority flights and owned resources. Do not unlink or replace the lockfile.
+
+Every durable mutation closes local admission synchronously before any await.
+Its transaction locks the same domain row and checks epoch, full original
+binding, head, basis and profile. Publication and immutable receipt commit
+together. Candidate code, loader evaluation and resource disposal run outside
+that transaction. Commit acknowledgement and canonical visibility/readback are
+separate; no older snapshot may overwrite newer state.
+
+A transport error retains `unknown`. Historical lookup cannot clear unrelated
+original work. If reconciliation retries an admitted conditional publication,
+it repeats only that same deterministic, idempotent database transition under
+the original request; it never reruns preparation or a business effect.
+Repeated ID with changed meaning cannot inherit another request's receipt.
+No absent row, local timeout or driver Promise settlement proves a still-possible
+write was rejected. Keep physical database-call custody until actual settlement.
+
+Boot stays closed while obtaining exclusion/epoch and canonical state. Rebuild
+only the exact committed descriptor, establish actual readiness, and transfer
+the initial owner once. Disabled state reconstructs no callable generation.
+Failed reconstruction retains/cleans its actual partial owner. Never replay a
+crashed `startUpdate`; old preparations belong to the old process-bound profile.
+
+The first concrete adapter uses a **persisted lifetime count/byte cap for the
+whole domain, with no purge**. Exact replay precedes capacity checks. Reopening
+refreshes process-local state and allocates a new epoch; it does not reset the
+durable cap, forget generation identities or extend the accepted profile. At
+capacity, fresh publication refuses before effect and retained original lookup
+continues. Generation identity remains bound to its original full descriptor
+across restart. HIST-2 remains a separately qualified TEST history profile; its
+turnover machinery is not silently promoted into this adapter. A later explicit
+quiescent turnover implementation can use the existing opaque authority port
+without changing module authors' contracts. No unlimited-history or continuous
+availability claim is made by this bounded adapter.
+
+The boot helper owns this exact handshake: native exclusion and canonical epoch
+while externally closed → reconstruct the committed descriptor and ready owner
+→ construct ordinary LMU without exposing its facade → successful one-time
+initial transfer → expose serving. This allows the factory's synchronous
+internal authority read without permitting an external early invocation.
+Failed construction keeps/cleans the untransferred owner. Same-process
+reattachment stays blocked until the old session is permanently sealed,
+ordinary runtime ownershipReleased is true, and every original authority call
+and actual resource cleanup has settled; closing only the adapter is insufficient.
+
+### 14.4 Host acceptance and independent oracles
+
+Reuse the existing disposable PostgreSQL19 infrastructure and packed-artifact
+helpers. The new suite exercises the actual exported adapter, not a test clone.
+
+| Case | Independent observation |
+| --- | --- |
+| Useful A→B while A held | B useful output before A finishes; retained A output and exact native owner survive; A disposal follows actual settlement |
+| Exclusive live/SIGSTOP owner | Contender cannot boot/evaluate/serve; stable inode and process identities observed |
+| Lost publication reply / readback failure | Actual database has original outcome; gate closed while uncertain; original lookup/recovery makes no second publication |
+| Queued/overlapping mutations | First result cannot open while another original may mutate; older readback cannot undo disable/basis |
+| Restart before/after commit | Successor rebuilds exact committed descriptor; never repeats crashed preparation |
+| Old database backend around takeover | A pre-epoch commit is observed; a post-epoch old writer cannot overwrite successor |
+| Disabled restart | No callable generation or new generation resources; history still truthful |
+| Changed request, stale basis/head, reused generation | Definite rejection without duplicate effect; original receipt unchanged |
+| Capacity across restart | Persisted count/bytes stay bounded and unchanged on reopen; exact replay works at capacity; no purge or generation reuse |
+| Boot/initial transfer/shutdown failure | Failed initial attachment cleans its own owner; held or incomplete old runtime blocks second attachment in the same process; close joins original calls |
+| Ordinary root isolation | Existing dependency-free root and optional Resources/testing consumers keep their actual installed closure |
+
+Where an existing authority law requires synchronous test controls, drive the
+same owner through the existing native harness rather than blocking an ORM
+Promise in the serving process. Eight law names remain meaningful obligations,
+not a reason to invent a second implementation just for the law runner.
+
+### 14.5 Coherent GM graph acceptance
+
+Use existing public `defineContract`, `declareModule`, `implement`,
+`many`/explicit bindings, `assemblyFor().prepare()` and `prepared.run()`.
+One graph contains **256 section processors + a shared normalization/resource
+dependency + one aggregate** (and any explicitly counted injected input).
+This is one update domain, distinct from the already-qualified 100/500
+independent domains. No source forest or 256 no-op services merely for a count.
+
+Every section contributes ordered useful output; one generation-specific shared
+dependency affects all results and is constructed once. The independent oracle
+uses input text and handwritten A/B expectations, not the implementation's plan
+or returned census. Capture actual plan membership/edges separately.
+
+Hold A after real work, construct B and hold final readiness: fresh calls still
+return complete A. After B publication, fresh calls return complete B while
+held A finishes with A's entire dependency closure. Actual A/B descriptors
+remain separately owned. Failure of a distinct C candidate after acquisition/readiness cleans only C;
+incompatible contract refuses before acquisition. Final shutdown releases
+original resources exactly once and leaves an unrelated sentinel intact.
+A deliberately mixed/missing section must fail the useful-result oracle.
+
+Run the new coherent graph once in the existing installed Node campaign.
+Maintain existing Chromium regressions; do not describe this new graph as
+browser-qualified without running that specific profile.
+
+### 14.6 Industry evidence and deliberate limits
+
+- [PostgreSQL connection status](https://www.postgresql.org/docs/19/libpq-status.html):
+  a broken connection may have unknown transaction status. This motivates the
+  lost-reply/readback discriminator, not a new retry framework.
+- [PostgreSQL locking](https://www.postgresql.org/docs/19/explicit-locking.html):
+  row locks serialize state transitions; advisory locks are session/transaction
+  scoped. A dropped database session does not prove the old JS process stopped.
+- [PostgreSQL durable acknowledgement](https://www.postgresql.org/docs/19/wal-async-commit.html):
+  retain fsync/full_page_writes/synchronous_commit qualification; local successful
+  calls alone are not a power-loss claim.
+- [MikroORM transactions](https://mikro-orm.io/docs/transactions):
+  use operation-local EntityManager and pessimistic transaction locking rather
+  than a new storage abstraction or global identity map.
+- [OSGi Core 8 wiring](https://docs.osgi.org/specification/osgi.core/8.0.0/framework.wiring.html):
+  in-use old revisions retain their wiring. The useful analogy is closure
+  affinity; OSGi refresh may stop dependent bundles, so it does not establish
+  uninterrupted LMU replacement.
+- Existing [LMU research index](../research/README.md) retains OpenClaw, Piral,
+  Effect and Resources observations. Reuse their owner distinctions; do not
+  treat feature lists or marketing as implementation guarantees.
+
+### 14.7 Review, verification and delivery ledger
+
+1. [x] Refresh main, open PRs, handoff and existing source/ownership.
+2. [x] Independent preliminary reviews: Host boundary/unknown outcomes and
+   useful large-graph implementation. Both found no justified root API break.
+3. [ ] Open one Draft PR with this plan and ADR; no implementation claimed.
+4. [x] Independent concrete-plan review accepted the architecture and identified
+   readiness handshake, same-process reattachment and durable lifetime-cap
+   clarifications. All three are incorporated above. Graph review corrected the
+   separate C failure identity and confirmed existing installed routes.
+5. [ ] Implement H and G in non-overlapping paths; root owns shared integration.
+6. [ ] Focused strict compile/real PostgreSQL/installed graph checks and self-review.
+7. [ ] Independent implementation reviews; fix all material findings and rerun
+   only affected local checks before final gates.
+8. [ ] Existing Docs/FMS/topology/typed/source gates and complete native Node24/26
+   CI on exact candidate, including existing native/Chromium regressions.
+9. [ ] Inspect exact head, source attribution, threads, actor and live rulesets;
+   use existing owner merge route with protections unchanged.
+10. [ ] Verify actual merged commit/author/tree and applicable resulting-main CI;
+    record source/artifact identities and remaining profile limits.
+
+Focused commands: installed `docs:find/context/check`, `check:fast`, `build`,
+the added native authority suite, existing composed installed suite, then
+`quality:typed` and complete `pnpm check` through the existing CI.
+Local PostgreSQL19 source build is additional evidence; the selected Ubuntu
+PGDG packages, Electron/Chromium and exact Node24.22.3/26.12.1 remain native CI
+gates. No new required workflow or branch-protection change is planned.
+
+Rollback is the ordinary reviewed source revert before consumer adoption.
+Never roll back the durable database by restoring an old backup as if it were
+an ordinary process restart. Preserve migration/schema identity and original
+evidence; do not overwrite previously retained 0.1/0.2/0.3 archives.
