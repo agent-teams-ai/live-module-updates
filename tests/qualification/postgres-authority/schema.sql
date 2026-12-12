@@ -796,15 +796,24 @@ CREATE FUNCTION test_lmu_authority.history_usage(d test_lmu_authority.domains) R
       +CASE WHEN d.history_next_reserved THEN 16384+CASE WHEN d.profile='signed-document' THEN 131072 ELSE 0 END ELSE 0 END
       +CASE WHEN d.history_bootstrap_reserved THEN 131072 ELSE 0 END);
 $$;
-CREATE FUNCTION test_lmu_authority.history_fits(d test_lmu_authority.domains, slots bigint, charge bigint, control boolean)
+CREATE FUNCTION test_lmu_authority.history_fits(d test_lmu_authority.domains, slots bigint, charge bigint, admission text)
 RETURNS boolean LANGUAGE plpgsql AS $$
-DECLARE usage jsonb;
+DECLARE usage jsonb; protected_slots bigint; protected_charge bigint;
 BEGIN
   usage := test_lmu_authority.history_usage(d);
-  -- Eight ordinary management completions, a next-era checkpoint and a physical
-  -- bootstrap remain available to control. All are real charged reservations.
-  RETURN (usage->>'records')::bigint+slots+CASE WHEN control THEN 0 ELSE 10 END <= (d.history_policy->>'maxRecords')::bigint
-    AND (usage->>'bytes')::bigint+charge+CASE WHEN control THEN 0 ELSE 671744 END <= (d.history_policy->>'maxBytes')::bigint;
+  -- Ordinary admission preserves eight management completions and the largest
+  -- next-era transfer. Controls cannot spend the checkpoint/bootstrap floor.
+  -- Seal moves that floor into history_next_reserved, charged exactly once.
+  CASE admission
+    WHEN 'ordinary' THEN protected_slots := 10; protected_charge := 671744;
+    WHEN 'control' THEN
+      protected_slots := CASE WHEN d.history_next_reserved THEN 0 ELSE 1+CASE WHEN d.profile='signed-document' THEN 1 ELSE 0 END END;
+      protected_charge := CASE WHEN d.history_next_reserved THEN 0 ELSE 16384+CASE WHEN d.profile='signed-document' THEN 131072 ELSE 0 END END;
+    WHEN 'seal' THEN protected_slots := 0; protected_charge := 0;
+    ELSE RAISE EXCEPTION 'invalid-history-admission-class';
+  END CASE;
+  RETURN (usage->>'records')::bigint+slots+protected_slots <= (d.history_policy->>'maxRecords')::bigint
+    AND (usage->>'bytes')::bigint+charge+protected_charge <= (d.history_policy->>'maxBytes')::bigint;
 END;
 $$;
 CREATE FUNCTION test_lmu_authority.history_state(id text) RETURNS jsonb LANGUAGE sql VOLATILE AS $$
@@ -864,7 +873,7 @@ BEGIN
     THEN RETURN '{"status":"refused","reason":"generation-reused"}'::jsonb; END IF;
   charge := 65536+CASE WHEN d.profile='signed-document' THEN 131072 ELSE 0 END;
   slots := 1+CASE WHEN d.profile='signed-document' THEN 1 ELSE 0 END;
-  IF NOT test_lmu_authority.history_fits(d,slots,charge,false) THEN RETURN '{"status":"refused","reason":"history-capacity"}'::jsonb; END IF;
+  IF NOT test_lmu_authority.history_fits(d,slots,charge,'ordinary') THEN RETURN '{"status":"refused","reason":"history-capacity"}'::jsonb; END IF;
   result := test_lmu_authority.finite_accept(id,epoch,r,selected_binding);
   IF result->>'status'='accepted' THEN
     UPDATE test_lmu_authority.intents SET history_era=d.history_era,history_charge=charge,history_slots=slots WHERE domain_id=id AND attempt_id=r->>'attemptId';
@@ -918,7 +927,7 @@ BEGIN
     RETURN '{"status":"refused","reason":"catalogue-capacity"}'::jsonb; END IF;
   charge := 65536+CASE WHEN r->>'action'='install' THEN 196608 ELSE 0 END;
   slots := 1+CASE WHEN r->>'action'='install' THEN 2 ELSE 0 END;
-  IF NOT test_lmu_authority.history_fits(d,slots,charge,control) THEN RETURN '{"status":"refused","reason":"history-capacity"}'::jsonb; END IF;
+  IF NOT test_lmu_authority.history_fits(d,slots,charge,CASE WHEN control THEN 'control' ELSE 'ordinary' END) THEN RETURN '{"status":"refused","reason":"history-capacity"}'::jsonb; END IF;
   result := test_lmu_authority.finite_manage(id,epoch,r);
   IF result->>'status' IN ('accepted','applied','rejected') THEN
     UPDATE test_lmu_authority.intents SET history_era=d.history_era,
@@ -947,7 +956,7 @@ BEGIN
     IF d.history_phase <> 'open' THEN RETURN '{"status":"refused","reason":"history-sealed"}'::jsonb; END IF;
     reserved := d.history_bootstrap_reserved;
   ELSIF reserved IS NOT TRUE THEN RETURN '{"status":"refused","reason":"history-acquisition-not-admitted"}'::jsonb; END IF;
-  IF reserved IS NOT TRUE AND NOT test_lmu_authority.history_fits(d,1,131072,true) THEN
+  IF reserved IS NOT TRUE AND NOT test_lmu_authority.history_fits(d,1,131072,'control') THEN
     RETURN '{"status":"refused","reason":"history-capacity"}'::jsonb; END IF;
   result := test_lmu_authority.finite_begin_acquisition(id,epoch,chosen);
   IF result->>'status'='accepted' THEN
@@ -1004,7 +1013,7 @@ BEGIN
   IF (SELECT count(*) FROM test_lmu_authority.history_eras WHERE domain_id=id AND phase IN ('closed','purging'))
     >= (d.history_policy->>'maxClosedEras')::bigint THEN RETURN '{"status":"pending","reason":"history-retention-capacity"}'::jsonb; END IF;
   extra := CASE WHEN d.profile='signed-document' THEN 131072 ELSE 0 END;
-  IF NOT test_lmu_authority.history_fits(d,1+CASE WHEN extra>0 THEN 1 ELSE 0 END,16384+extra,true) THEN
+  IF NOT test_lmu_authority.history_fits(d,1+CASE WHEN extra>0 THEN 1 ELSE 0 END,16384+extra,'seal') THEN
     RETURN '{"status":"pending","reason":"history-capacity"}'::jsonb; END IF;
   receipt := jsonb_build_object('status','sealed','action','seal','request',r,'head',test_lmu_authority.snapshot(d)->'head');
   UPDATE test_lmu_authority.history_eras SET phase='draining',request=r,seal_receipt=receipt WHERE domain_id=id AND era=d.history_era;

@@ -48,7 +48,9 @@ export class PostgresAuthority implements UpdateAuthority {
     this.#connection = connection; this.#state = state; this.#domain = state.domainId;
     this.#epoch = state.ownerEpoch; this.#emit = emit; this.#unsafeGate = unsafeGate;
   }
-  static async acquire(connection: PgConnection, domain: string, emit: Emit, unsafeGate = false, profile: InstalledProfile = "pure-document", history?: HistoryPolicy): Promise<PostgresAuthority> {
+  static async acquire(connection: PgConnection, domain: string, emit: Emit, unsafeGate = false,
+    options: { readonly profile?: InstalledProfile; readonly history?: HistoryPolicy } = {}): Promise<PostgresAuthority> {
+    const { profile = "pure-document", history } = options;
     const applicationName = "lmu/acquire/" + process.pid + "/" + randomUUID().slice(0, 16);
     const expression = history === undefined ? "test_lmu_authority.acquire(:'domain', :'profile')"
       : "test_lmu_authority.acquire_history(:'domain', :'profile', :'policy'::jsonb)";

@@ -1,17 +1,19 @@
 import assert from "node:assert/strict";
 import { PostgresAuthority } from "../qualification/postgres-authority/authority.ts";
 import { historyGeneration, historyId, historyRequest, type HistoryPolicy } from "../qualification/postgres-authority/history.ts";
+import type { InstalledProfile, ManagementReceipt, ManagementRequest } from "../qualification/postgres-authority/installed-contract.ts";
 import { record, requestFor, string } from "../qualification/postgres-authority/protocol.ts";
 import { openSqlSession, sql } from "../qualification/postgres-authority/infrastructure.ts";
 import { originalManagementObservation } from "../qualification/postgres-authority/management.ts";
 import { backend, eventually, type Campaign } from "../qualification/postgres-authority/scenario-support.ts";
 import type { EvidenceRow } from "../qualification/postgres-authority/scenarios.ts";
 
+function discardEvent(): void { /* These cases assert canonical state directly. */ }
 const policy: HistoryPolicy = { incarnation: "HIST2", retentionMilliseconds: 1,
   maxClosedEras: 2, maxRecords: 128, maxBytes: 8_388_608 };
 async function owned(campaign: Campaign, domain: string, selected: HistoryPolicy,
-  run: (owner: PostgresAuthority) => Promise<unknown>): Promise<unknown> {
-  const owner = await PostgresAuthority.acquire(campaign.connection, domain, () => undefined, false, "pure-document", selected);
+  run: (owner: PostgresAuthority) => Promise<unknown>, profile: InstalledProfile = "pure-document"): Promise<unknown> {
+  const owner = await PostgresAuthority.acquire(campaign.connection, domain, discardEvent, false, { profile, history: selected });
   const failures: unknown[] = []; let evidence: unknown;
   try { evidence = await run(owner); } catch (cause) { failures.push(cause); }
   try { assert.equal((await owner.close()).complete, true, "history case left actual SQL/uncertainty custody"); }
@@ -82,8 +84,8 @@ async function boundedHistory(campaign: Campaign, metric: "records" | "bytes"): 
     assert.equal(await owner.findIntent(overflow.attemptId), undefined);
     const full = await owner.historyState(); const usage = record(full["usage"]);
     assert.equal(usage["records"], 6); assert.equal(usage["bytes"], 16_384 + 5 * 65_536);
-    if (metric === "records") { assert.ok(Number(usage["bytes"]) + 65_536 + 671_744 < selected.maxBytes); }
-    else { assert.ok(Number(usage["records"]) + 1 + 10 < selected.maxRecords); }
+    if (metric === "records") { assert.ok(usage["bytes"] + 65_536 + 671_744 < selected.maxBytes); }
+    else { assert.ok(usage["records"] + 1 + 10 < selected.maxRecords); }
     const currentHead = owner.inspect().head;
     const control = await sealAndRollover(owner);
     const before = await owner.historyState(); const oldest = originals[0]; assert.ok(oldest);
@@ -121,6 +123,49 @@ async function boundedHistory(campaign: Campaign, metric: "records" | "bytes"): 
     return { metric, full, beforeCutoff: before, cut, purged, fresh, final: owner.inspect(), oldIdentityNotReissued: true };
   });
 }
+async function controlSaturation(campaign: Campaign, metric: "records" | "bytes"): Promise<unknown> {
+  const selected: HistoryPolicy = { ...policy,
+    maxRecords: metric === "records" ? 16 : 128, maxBytes: metric === "bytes" ? 1_048_576 : 8_388_608 };
+  return await owned(campaign, "history-control-bound-" + metric, selected, async owner => {
+    const initial = owner.inspect(); const originals: { request: ManagementRequest; receipt: ManagementReceipt }[] = [];
+    let overflow: ManagementRequest | undefined;
+    for (let index = 0; index < 32; index++) {
+      const current = owner.inspect();
+      const original: ManagementRequest = { domainId: current.domainId, attemptId: historyId(current, "disable/" + index),
+        expectedHead: current.head, basis: current.basis, action: "disable" };
+      const receipt = await owner.manage(original);
+      if (receipt.status === "refused") {
+        assert.equal(receipt.reason, "history-capacity"); overflow = original; break;
+      }
+      assert.ok(receipt.status === "applied");
+      originals.push({ request: original, receipt });
+    }
+    assert.ok(overflow, "control admission exhausted a finite count instead of preserving rollover capacity");
+    assert.equal(originals.length, 13); assert.equal(await owner.findIntent(overflow.attemptId), undefined);
+    const full = await owner.historyState(); const usage = record(full["usage"]);
+    assert.deepEqual(usage, { records: 14, bytes: 16_384 + 13 * 65_536 });
+    if (metric === "records") { assert.ok(usage["bytes"] + 65_536 + 147_456 < selected.maxBytes); }
+    else { assert.ok(usage["records"] + 1 + 2 < selected.maxRecords); }
+    const first = originals[0]; assert.ok(first);
+    assert.deepEqual(await owner.manage(first.request), { status: "replayed", phase: "settled", receipt: first.receipt });
+    assert.deepEqual(record((await owner.historyState())["usage"]), usage, "refusal/replay allocated another history record");
+
+    const control = historyRequest(owner.inspect());
+    assert.equal((await owner.historyControl("seal", control))["status"], "sealed", "controls spent the next-era reserve");
+    const sealed = await owner.historyState();
+    assert.deepEqual(sealed["usage"], { records: usage["records"] + 2, bytes: usage["bytes"] + 147_456 },
+      "seal failed to transfer the protected checkpoint/bootstrap capacity exactly once");
+    assert.equal((await owner.historyControl("rollover", control))["status"], "rolled");
+    assert.deepEqual(await owner.lookupManagement(first.request), { status: "known", receipt: first.receipt });
+    assert.equal((await owner.historyControl("cutoff", control))["status"], "cutoff");
+    assert.equal((await owner.historyControl("delete", control))["status"], "purged");
+    const final = await owner.historyState();
+    assert.deepEqual(final["usage"], { records: 1, bytes: 16_384 });
+    assert.deepEqual(owner.inspect().head, initial.head); assert.equal(owner.inspect().ownerEpoch, initial.ownerEpoch);
+    return { metric, controls: originals.length, refused: overflow, full, sealed, final,
+      controlSaturationPreservedRollover: true };
+  }, "signed-document");
+}
 async function initializationRace(campaign: Campaign): Promise<unknown> {
   const domain = "history-initialization-race"; const session = await openSqlSession(campaign.connection);
   campaign.orphanClients.add(session.pid);
@@ -154,9 +199,9 @@ async function initializationRace(campaign: Campaign): Promise<unknown> {
 async function incarnationBinding(campaign: Campaign): Promise<unknown> {
   return await owned(campaign, "history-incarnation", policy, async owner => {
     const before = owner.inspect();
-    await assert.rejects(PostgresAuthority.acquire(campaign.connection, before.domainId, () => undefined, false, "pure-document",
-      { ...policy, incarnation: "OTHER" }), /history-policy-mismatch/u);
-    await assert.rejects(PostgresAuthority.acquire(campaign.connection, before.domainId, () => undefined), /history-profile-required/u);
+    await assert.rejects(PostgresAuthority.acquire(campaign.connection, before.domainId, discardEvent, false,
+      { history: { ...policy, incarnation: "OTHER" } }), /history-policy-mismatch/u);
+    await assert.rejects(PostgresAuthority.acquire(campaign.connection, before.domainId, discardEvent), /history-profile-required/u);
     assert.deepEqual(record(await owner.historyState())["ownerEpoch"], before.ownerEpoch, "refused policy change acquired an owner epoch");
     assert.deepEqual(await owner.historyControl("seal", { ...historyRequest(before), incarnation: "OTHER" }),
       { status: "refused", reason: "history-original-mismatch" });
@@ -167,12 +212,15 @@ async function incarnationBinding(campaign: Campaign): Promise<unknown> {
 }
 export const historyNames = ["history-original-seal-drain-rollover-and-retained-replay",
   "history-record-bound-control-reserve-and-cutoff", "history-byte-bound-control-reserve-and-cutoff",
-  "history-incarnation-and-unadmitted-publication"] as const;
+  "history-incarnation-and-unadmitted-publication", "history-control-record-saturation-preserves-rollover",
+  "history-control-byte-saturation-preserves-rollover"] as const;
 export async function runHistoryCases(campaign: Campaign,
   report: (rows: readonly EvidenceRow[]) => Promise<void>): Promise<readonly EvidenceRow[]> {
   const rows: EvidenceRow[] = [];
   for (const [name, run] of [[historyNames[0], originalControls], [historyNames[1], (owner: Campaign) => boundedHistory(owner, "records")],
-    [historyNames[2], (owner: Campaign) => boundedHistory(owner, "bytes")], [historyNames[3], incarnationBinding]] as const) {
+    [historyNames[2], (owner: Campaign) => boundedHistory(owner, "bytes")], [historyNames[3], incarnationBinding],
+    [historyNames[4], (owner: Campaign) => controlSaturation(owner, "records")],
+    [historyNames[5], (owner: Campaign) => controlSaturation(owner, "bytes")]] as const) {
     rows.push({ name, outcome: "passed", evidence: await run(campaign) }); await report(rows);
   }
   return rows;

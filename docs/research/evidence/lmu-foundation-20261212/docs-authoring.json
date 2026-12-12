@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "scope": "Actual Docs Protocol creation evidence; subsequent maintained-document edits are separate.",
+  "preview": {
+    "source": "9c776327b2a8568caa037f12397ab687ffb9535b",
+    "run": 48999497068,
+    "job": 150712630312,
+    "output": {
+      "schemaVersion": 2,
+      "protocol": {
+        "id": "agent-teams.docs-protocol",
+        "version": 1
+      },
+      "command": "docs.new",
+      "outcome": "success",
+      "diagnostics": [],
+      "result": {
+        "kind": "new",
+        "reservation": "none",
+        "writeState": "preview",
+        "documentPath": "docs/reference/lmu-pre-adoption-foundation-implementation-plan.md",
+        "planDigest": "sha256:1d3a1bd32ce90d9ca61a27adbdf9175c4518c97653adc070d9ba75e2929ffedf",
+        "compiled": {
+          "schemaVersion": 1,
+          "document": {
+            "content": "---\nid: docs.reference.lmu-pre-adoption-foundation-implementation-plan\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: Scoped pre-adoption contract changes, practical authoring examples, bounded native TEST history and qualified private delivery.\n---\n\n# LMU pre-adoption foundation implementation plan\n\n## Overview\n\nREPLACE_ME\n\n## Contract\n\nREPLACE_ME\n\n## Examples\n\nREPLACE_ME\n",
+            "digest": "sha256:41db44922d86cb8313679ad0ba9de5be1ccbef5e8e8d6b6596df268fc8a90060",
+            "mediaType": "text/markdown; charset=utf-8",
+            "size": 410
+          },
+          "frontmatter": "id: docs.reference.lmu-pre-adoption-foundation-implementation-plan\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: Scoped pre-adoption contract changes, practical authoring examples, bounded native TEST history and qualified private delivery.",
+          "metadata": {
+            "id": "docs.reference.lmu-pre-adoption-foundation-implementation-plan",
+            "type": "reference",
+            "status": "proposed",
+            "owner": "live-module-updates/maintainers",
+            "summary": "Scoped pre-adoption contract changes, practical authoring examples, bounded native TEST history and qualified private delivery."
+          },
+          "relations": {
+            "blockedBy": [],
+            "related": []
+          },
+          "anchors": []
+        },
+        "reachability": {
+          "state": "not-required",
+          "reason": "Deterministic catalog and context projection provide reachability without duplicating manual indexes."
+        }
+      }
+    }
+  },
+  "apply": {
+    "source": "612d58d69290cc59c3545e90e7d1be2495707550",
+    "run": 49000566195,
+    "job": 150716117553,
+    "path": "docs/reference/lmu-pre-adoption-foundation-implementation-plan.md",
+    "filledDocumentBytes": 38471,
+    "filledDocumentSha256": "b28fe68e73b627e885c87d8d350ff648adab33b6a649e27ea1ff496a9e1bd470",
+    "output": {
+      "schemaVersion": 2,
+      "protocol": {
+        "id": "agent-teams.docs-protocol",
+        "version": 1
+      },
+      "command": "docs.new",
+      "outcome": "success",
+      "diagnostics": [],
+      "result": {
+        "kind": "new",
+        "reservation": "none",
+        "writeState": "applied",
+        "documentPath": "docs/reference/lmu-pre-adoption-foundation-implementation-plan.md",
+        "planDigest": "sha256:1d3a1bd32ce90d9ca61a27adbdf9175c4518c97653adc070d9ba75e2929ffedf",
+        "compiled": {
+          "schemaVersion": 1,
+          "document": {
+            "content": "---\nid: docs.reference.lmu-pre-adoption-foundation-implementation-plan\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: Scoped pre-adoption contract changes, practical authoring examples, bounded native TEST history and qualified private delivery.\n---\n\n# LMU pre-adoption foundation implementation plan\n\n## Overview\n\nREPLACE_ME\n\n## Contract\n\nREPLACE_ME\n\n## Examples\n\nREPLACE_ME\n",
+            "digest": "sha256:41db44922d86cb8313679ad0ba9de5be1ccbef5e8e8d6b6596df268fc8a90060",
+            "mediaType": "text/markdown; charset=utf-8",
+            "size": 410
+          },
+          "frontmatter": "id: docs.reference.lmu-pre-adoption-foundation-implementation-plan\ntype: reference\nstatus: proposed\nowner: live-module-updates/maintainers\nsummary: Scoped pre-adoption contract changes, practical authoring examples, bounded native TEST history and qualified private delivery.",
+          "metadata": {
+            "id": "docs.reference.lmu-pre-adoption-foundation-implementation-plan",
+            "type": "reference",
+            "status": "proposed",
+            "owner": "live-module-updates/maintainers",
+            "summary": "Scoped pre-adoption contract changes, practical authoring examples, bounded native TEST history and qualified private delivery."
+          },
+          "relations": {
+            "blockedBy": [],
+            "related": []
+          },
+          "anchors": []
+        },
+        "receiptDigest": "sha256:bb6d8fa7b713d21400634dddd5768c56df2fed40e1390dc9e3625093ca0e8850",
+        "receiptOutcome": "applied",
+        "receipt": {
+          "outcome": "applied",
+          "commit": {
+            "state": "committed",
+            "publication": "published",
+            "recoverability": "not-required"
+          },
+          "directoryMaterialization": {
+            "observedCreatedDirectories": [],
+            "plannedDirectories": [],
+            "state": "none-created"
+          }
+        },
+        "reachability": {
+          "state": "not-required",
+          "reason": "Deterministic catalog and context projection provide reachability without duplicating manual indexes."
+        }
+      }
+    }
+  },
+  "verification": {
+    "command": "pnpm docs:protocol:check",
+    "outcome": "success",
+    "catalogDocuments": 63,
+    "workflowConclusion": "failure",
+    "unrelatedWorkflowFailures": [
+      "architecture boundary classification for history.ts",
+      "native qualification lint integration"
+    ],
+    "nativeHistoryQualification": "not executed on this source"
+  },
+  "evidenceUrls": [
+    "https://github.com/agent-teams-ai/live-module-updates/actions/runs/48999497068/job/150712630312",
+    "https://github.com/agent-teams-ai/live-module-updates/actions/runs/49000566195/job/150716117553"
+  ]
+}

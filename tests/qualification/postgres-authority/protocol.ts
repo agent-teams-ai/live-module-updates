@@ -136,10 +136,17 @@ export function parseReceipt(value: unknown): PublicationReceipt {
   assert.equal(r["status"], "rejected");
   return { status: "rejected", request, previousHead, reason: string(r["reason"]) };
 }
+function configuredHistory(config: Readonly<Record<string, unknown>>, mode: HostConfig["mode"]): HistoryPolicy | undefined {
+  const input = config["history"];
+  if (input === undefined) { return undefined; }
+  assert.ok(mode === "runtime" && config["processCohort"] !== true, "history-profile-combination-unqualified");
+  return parseHistoryPolicy(input);
+}
+
 export function parseConfig(value: unknown): HostConfig {
   const r = record(value); const p = record(r["connection"]); const mode = r["mode"];
   assert.ok(mode === "runtime" || mode === "laws");
-  assert.ok(r["history"] === undefined || (mode === "runtime" && r["processCohort"] !== true), "history-profile-combination-unqualified");
+  const history = configuredHistory(r, mode);
   const connection: PgConnection = { bin: string(p["bin"]), socket: string(p["socket"]), database: string(p["database"]), user: string(p["user"]) };
   const maxAttempts = r["maxAttempts"]; assert.ok(maxAttempts === undefined || (typeof maxAttempts === "number" && Number.isSafeInteger(maxAttempts) && maxAttempts >= 1 && maxAttempts <= 32));
   const ingress = r["ingress"] === undefined ? undefined : record(r["ingress"]);
@@ -147,7 +154,7 @@ export function parseConfig(value: unknown): HostConfig {
   return { connection, domain: identifier(r["domain"]), directory: string(r["directory"]), mode,
     ...(mode === "laws" ? { law: identifier(r["law"]) } : {}),
     ...(maxAttempts === undefined ? {} : { maxAttempts }),
-    ...(r["history"] === undefined ? {} : { history: parseHistoryPolicy(r["history"]) }),
+    ...(history === undefined ? {} : { history }),
     ...(ingress === undefined ? {} : { ingress: { path: string(ingress["path"]), document: string(ingress["document"]) } }),
     ...(management === undefined ? {} : { management: { path: string(management["path"]), credential: string(management["credential"]) } }),
     ...(r["unsafeEarlyIngressRelease"] === true ? { unsafeEarlyIngressRelease: true } : {}),

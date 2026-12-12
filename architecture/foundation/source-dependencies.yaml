@@ -118,6 +118,7 @@ boundaries:
       - tests/qualification/postgres-authority/cohort-scenarios.ts
       - tests/qualification/postgres-authority/cohort-wire.ts
       - tests/qualification/postgres-authority/exclusive-ingress.ts
+      - tests/qualification/postgres-authority/history.ts
       - tests/qualification/postgres-authority/host.ts
       - tests/qualification/postgres-authority/infrastructure.ts
       - tests/qualification/postgres-authority/installed-contract.ts
@@ -138,6 +139,8 @@ boundaries:
       - tests/qualification/postgres-authority/scenario-support.ts
       - tests/qualification/postgres-authority/scenarios.ts
     entrypoints:
+      - tests/qualification/postgres-authority/authority.ts
+      - tests/qualification/postgres-authority/history.ts
       - tests/qualification/postgres-authority/infrastructure.ts
       - tests/qualification/postgres-authority/process-fixture.ts
       - tests/qualification/postgres-authority/scenarios.ts

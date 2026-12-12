@@ -10,9 +10,10 @@ release, stable plugin SDK or product admission is established by this index.
 
 **Agent starting point:** use the [module authoring and live-replacement reference](architecture/agent-module-reference.md) to select ordinary, GM, signed or native ownership, then the [usage runbooks and maintenance policy](architecture/cooperative-operation-usage.md). The [adoption programme](reference/lmu-adoption-programme.md) retains completed W0–W8; the [scale and continuity ledger](reference/lmu-scale-and-continuity-plan.md#11-acceptance-and-review-ledger) owns the delivered scale increment and current private delivery evidence.
 
-**Current implementation:** the [DX and compatibility plan](reference/lmu-dx-and-compatibility-implementation-plan.md)
-owns the assigned work on consumer compatibility, guide consistency and author
-navigation. The [LMU-only map](plans/competitive-extension-implementation-plan.md#lmu-only-continuation--2026-12-11)
+**Current implementation:** the [pre-adoption foundation plan](reference/lmu-pre-adoption-foundation-implementation-plan.md)
+owns the selected 0.3 contract correction, practical author scenarios, opt-in bounded
+native TEST history and exact private delivery. The [prior DX/compatibility plan](reference/lmu-dx-and-compatibility-implementation-plan.md)
+retains the delivered 0.2 caller and guide increment. The [LMU-only map](plans/competitive-extension-implementation-plan.md#lmu-only-continuation--2026-12-11)
 retains owner boundaries and earlier checkpoints; the wider competitive plan
 retains its cross-owner architecture decisions. Runtime and Custody Keeper development is paused
 until the owner's explicit **“ГО”**; generic E2E continuation does not resume
@@ -29,7 +30,7 @@ maintained paths; reproduced results use immutable source and run identities.
 | Your task | Read in this order | Concrete outcome |
 | --- | --- | --- |
 | Inspect delivered scale and publication observation | [Scale and continuity plan](reference/lmu-scale-and-continuity-plan.md), its contracts and [delivery ledger](reference/lmu-scale-and-continuity-plan.md#11-acceptance-and-review-ledger) | Find the qualified finite-history, passive observation and native scale scope with its exact delivery evidence |
-| Implement or review the current DX and compatibility increment | [Implementation plan](reference/lmu-dx-and-compatibility-implementation-plan.md), then the owning source and acceptance for its selected lane | Improve the existing caller/guide guards and author route; preserve completed adoption/scale evidence |
+| Implement or review the pre-adoption foundation increment | [Implementation plan](reference/lmu-pre-adoption-foundation-implementation-plan.md), then its owning source and useful/rejecting acceptance | Correct selected contracts before adoption, qualify bounded history and preserve earlier caller/guide/adoption/scale evidence |
 | Review LMU owner boundaries and earlier checkpoints | [LMU-only completion map](plans/competitive-extension-implementation-plan.md#lmu-only-continuation--2026-12-11), then the linked accepted profile | Distinguish retained qualification, human acceptance and separately owned or paused work |
 | Maintain repository documentation | [Portable authoring instructions](../.agents/skills/docs-authoring/SKILL.md), [inert profile](../docs.config.yaml), [bootstrap status](../BOOTSTRAP.md) | Find existing material, preserve accepted source bytes, preview new documents, and run the installed Docs and native semantic checks |
 | Qualify the foundation before applications exist | [Current status](status.md), [foundation guide](architecture/application-foundation.md), [qualification matrix](research/foundation-qualification-matrix.md) | Select representative behavior, independent test Hosts and evidence for the claimed profile |

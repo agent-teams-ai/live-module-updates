@@ -1,0 +1,311 @@
+---
+id: docs.reference.lmu-pre-adoption-foundation-implementation-plan
+type: reference
+status: proposed
+owner: live-module-updates/maintainers
+summary: Scoped pre-adoption contract changes, practical authoring examples, bounded native TEST history and qualified private delivery.
+---
+
+# LMU pre-adoption foundation implementation plan
+
+## Цель и поручение владельца
+
+Подготовить LMU к широкому использованию независимыми авторами модулей: согласованные публичные контракты, понятный authoring path, длительная эксплуатация без неограниченной истории и проверяемое поведение при обновлении. Владелец 12 декабря 2026 явно разрешил **breaking changes до внедрения** и поручил план → реализацию → E2E → несколько независимых review → исправления → штатный merge.
+
+Это **Draft implementation PR**. Первый commit фиксирует pre-adoption policy в existing usage guide; последующие commits реализуют выбранные изменения. Пока не заявляются выполненная HIST-2 qualification, новый стабильный npm release или product admission.
+
+Base: `a9ec4a45584c2c491d29ae40a3f2a74ed057745d`.
+Ветка: `feat/lmu-foundation-before-adoption`.
+
+## 1. Scope и владельцы
+
+**IN:** ordinary LMU operation/API; его documented optional/testing exports; existing LMU-local in-process и native PostgreSQL TEST owners; installed consumer pipeline; meaningful authoring examples; support policy и подготовка штатной внешней поставки.
+
+**OUT:** Runtime/Custody Keeper development, включая новые dependent TEST/integration — пауза до отдельного «ГО» сохраняется; GM/EF/plugins implementation; изменения реальных проектов; новый registry/resolver/grants store; universal Host; перенос JS stack; fleet-wide atomic rollout; hostile-code isolation; произвольный renderer; бессрочный audit/exact replay.
+
+H2 из исследования истории в этом PR называется **HIST-2**, чтобы не смешивать его с прежним H2 agent-handoff/Runtime programme. Это разные задачи и owners.
+
+Исторические archives, callers, accepted ADR bytes и sealed evidence неизменны. При выбранном breaking change меняются актуальные source consumers и явная support/qualification policy; старые артефакты не переписываются и красная проверка не просто удаляется.
+
+## 2. Что уже есть и чего не нужно делать повторно
+
+- Одна reusable cooperative operation с authority, compatibility и preparation ports, actual invocation custody, original receipts/reconciliation и cleanup.
+- Ordinary installed consumer route, private 0.1/0.2 archives, immutable historical TS caller, десять variance rejection cases, native source/packed checks.
+- Настройки поколений, readiness, scoped stream, retained-state evolution, saturation, lost acknowledgement и cleanup debt уже имеют meaningful examples.
+- Existing native E2 renewal действительно joins admitted work/authority flights/native ownership и восстанавливает тот же canonical head. Он **не** сбрасывает durable lifetime history/acquisition caps.
+- Нет необходимости создавать ещё один демонстрационный Host или общий framework для каждой строки плана.
+
+Исследовательская лаборатория на точном base source прошла 14/14 на Node24.22.3/TS7.0.2; один case намеренно обнаруживает unsafe narrowed-basis policy. Это источник discriminators, **не** installed/HIST-2/native durability qualification этого PR. Её research scaffold целиком в repository не переносится.
+
+## 3. Сначала breaking-change audit, затем stable baseline
+
+Разрешение ломать сейчас используется для устранения доказанных проблем. Оно не требует косметически менять все names/types.
+
+Для каждого candidate break фиксируются:
+1. конкретный неверный/неудобный контракт;
+2. старое и выбранное новое поведение;
+3. текущие source consumers и qualified profiles;
+4. minimum migration либо definite unsupported-profile response;
+5. positive useful scenario и точный rejecting control;
+6. причина, почему existing seam недостаточен;
+7. LOC и риск, без общего «future proof» framework.
+
+### Selected decision inventory
+
+| Область | Предварительное решение | Условие окончательного выбора |
+| --- | --- | --- |
+| `InvocationRefusal` и actual outcome reasons | **Выбрано и закодировано:** alias включает `authority-unavailable`; plain arm исключает эту причину, authority arm сохраняет required `cause` | Fresh-only installed positive consumer; negative missing-cause assignment действует также для retained 0.1; historical caller неизменен |
+| Closed semantic outcome unions | Сохранить полезную типовую проверку и явно определить breaking evolution | Не превращать все причины в произвольный string ради свободного minor |
+| Host-implemented ports | Изменять, если доказана лишняя обязанность/двойное владение; не добавлять required callback «на будущее» | Старый implementer не должен незаметно игнорировать новую обязательную semantics |
+| `AuthorityLawName` | **Оставить нынешний closed contract** в этом инкременте; broad diagnostic opening не исправляет доказанный дефект core | Новые semantic obligations/testing cases рассматриваются отдельно; вечный census восьми laws не обещается |
+| Identity/era fields | Existing opaque owner bindings сначала | Новый core field только если actual history contract невозможно выразить корректно; не добавлять автоматически в PublicationRequest |
+| Result ownership | Owned data и existing scoped work shapes | Generic lease registry не нужен без реального escaped-resource use case |
+| Cancellation/deadline | Capability/adapter-owned request; actual settlement сохраняется | Timeout observer не становится release/withdrawal proof |
+| Core/runtime support | **Сохранить exact Node pins и accepted ADR-0007.** Более широкий consumer engine range — отдельная будущая квалификация | Producer reproducibility и runtime support различаются; текущий PR не выдумывает доказательств для непроверенных Node versions |
+
+После audit выбран **private 0.3.0**: существующий 0.x version policy требует minor bump для pre-adoption breaking correction. В owning usage guide есть migration/change log; прежний private0.2 не объявляется вечным stable SPI. Полнота `InvocationRefusal` может потребовать обновить exhaustive type caller; это намеренная pre-adoption correction, даже при неизменном runtime. Новая схема history касается opt-in TEST Host profile, а не автоматической новой обязанности ordinary Host.
+
+## 4. Публичный контракт, который закрепляем
+
+### 4.1. API roles и SemVer
+
+- Caller-facing facade и Host-implemented ports проверяются отдельно.
+- Новый required callback/input и новый member documented closed union — реальная breaking change.
+- Optional field безопасен только если отсутствие сохраняет поведение, а новые значения не навязывают старому implementer необъявленную obligation. Нужны explicit support/revision или refusal до effect.
+- Original firstPublication/completion/cleanup, definite refusal vs unknown, initial owner transfer и generation-bound descendants — семантика API, даже если TS signatures не поменялись.
+- Compiler/runtime profile changes оформляются явно. Version label не заменяет immutable artifact identity.
+- Ordinary root не получает organization-specific runtime dependencies.
+
+### 4.2. Три разные identity
+
+LMU package version определяет library API; capability id/revision определяет смысл операций; artifact/config/generation binding определяет конкретный код и configuration. Совпадающая TS shape не доказывает семантическую совместимость.
+
+Генерация, physical acquisition, owner epoch, domain incarnation и history era не взаимозаменяемы. Same-head renewal не переименовывает logical generation.
+
+### 4.3. Args/results, state, effects
+
+- Owned DTO остаётся полезным после retirement; borrowed/escaped resource требует собственного явного owner contract.
+- Mutable input после await не считается snapshot; capability фиксирует только нужные ей данные.
+- Один canonical state owner; compatible views покрывают все ещё разрешённые accesses retained generations.
+- Publication basis содержит действительные prerequisites подготовки. Current-view port может не зависеть от обычной data revision; prepared data cache зависит.
+- Schema/grants/current authorization не удаляются из условий ради throughput.
+- Update attempt ID и business idempotency key различаются. Failed provider может уже выполнить effect.
+- Retained A не получает устаревшее право записи автоматически.
+
+### 4.4. Late mutation profiles
+
+Current-generation-only остаётся честной policy existing example. Если consumer обещает завершение старого intent после switch, это определяет actual effect receiver по current grants/revision/payload/idempotency. Альтернатива drain mutations требует seal **новой** mutation admission → join принятой работы → conditional publication against same fence; наблюдения «pending writes сейчас 0» недостаточно.
+
+Новый permit/grants/receipt store в LMU не появляется.
+
+## 5. Полезные authoring scenarios
+
+Один новый focused workload в existing current-artifact packed pipeline; новые native owners не копируются из research lab. Используются existing fileOwner/observeNativeFile и actual authority helpers.
+
+| Family | Новое доказательство / reuse | Oracle |
+| --- | --- | --- |
+| Semantic units | Новый маленький useful provider | UTF-8 bytes на multilingual input; incompatible revision refused before preparation; deliberately wrong implementation fails independent useful oracle |
+| Owned result / input snapshot | Новый focused case | DTO полезен после A retirement; closure над retired native resource не получает implicit lease; selected snapshot сохраняет нужные данные через await |
+| Mixed domains | Добавить call-chain illustration | X/A continuation остаётся A, fresh Y после Y→B использует B; полезный результат, независимый cleanup |
+| Current-view preparation | Явная TEST policy в existing authority | Ordinary edit во время prepare разрешён только для current-view port; B читает fresh value; schema/grant edits still refuse |
+| Wrong narrowed basis | Negative control рядом с предыдущим | Cached old data + omitted data revision даёт stale result, который handwritten oracle обнаруживает |
+| Lost business result | Receiver-owned in-process effect example | Effect committed до throw; same business key/payload на B возвращает прежний receipt без второго effect; mismatch denied; new key is new command |
+| Config/readiness | Reuse existing | Immutable old/new config, held readiness, ABA, late preview, invalid→repair |
+| Scoped stream/cancel | Reuse existing | Actual pull/finalizer lifetime, bounded work, cancellation request отдельно от physical stop |
+| Retained state | Reuse existing | A→B→C сохраняет разрешённые accesses; incompatible removal refused |
+| History/capacity/recovery | Reuse, добавлять только реально отсутствующий discriminator | Replay до capacity refusal, unknown и native cleanup остаются truthful |
+
+Никаких 500 no-op providers ради красивого числа. Independent domain count, catalog provider count, coherent closure size, active work и history per coordinator — разные dimensions.
+
+## 6. HIST-2: ограниченная долговечная история
+
+### 6.1. Selected profile
+
+HIST-2 v1 использует **quiescent transition** без переноса unresolved custody между eras. Короткий TTL 1 ms и небольшие quota values в accelerated cases — параметры тестирования, не рекомендуемые production defaults. Если promised replay window ещё открыт при исчерпанном cap, fresh admission получает backpressure до eligible cutoff/delete; early eviction и непрерывная доступность этого domain не обещаются. Owner-scoped factory используется для нового original; retry сохраняет уже созданный полный request, а не пересоздаёт его в текущей era. Реализуется у existing canonical authority/Host owner в LMU-local reference; root не получает собственный database/supervisor.
+
+Комбинация HIST-2 с `processCohort` явно отклоняется при разборе конфигурации до startup; новый внешний supervisor/custody handoff не внедряется. Existing finite process-cohort сохраняет собственную отдельную квалификацию. Поддерживаемые здесь ordinary/signed direct TEST профили не получают обещание доказуемого disposal после произвольного process crash.
+
+Результат native TEST reference не называется production PostgreSQL adapter. Новый общий runtime package не создаётся без actual duplication и ownership evidence.
+
+### 6.2. Owner state
+
+Current incarnation, owner fence, active era, monotonic minimum replay era, admission phase, canonical head/basis, original bindings/outcomes, closed-era metadata и count/bytes/control budgets. Existing bounded reader limits сохраняются: catalogue 24, management window 32, current-era/native acquisition view 64. Общий maxRecords не заменяет эти per-kind caps; admission отказывает до записи нового original/начала acquisition. Старые disposed acquisition rows остаются charged до purge, хотя они больше не входят в active/native inventory; любая non-disposed debt остаётся видимой. У существующего owner один источник истины; checkpoint не дублирует mutable head и не сериализует JS promises/native handles.
+
+Current lifetime intent/install/acquisition tables нельзя просто очистить: они сегодня обеспечивают generation anti-reuse. Перед purge новый contract обязан сохранить anti-ABA через scoped owner-issued identities/incarnation/fence.
+
+Installed catalogue не является history: действующая cold installation может быть установлена в E и использована позже. Current source/reconstruction сохраняются отдельно. Факт уже использованной generation остаётся у installation/identity owner; purge intents не возвращает право её повторной публикации. Same-head bootstrap сохраняет logical generation, но получает новый physical acquisition ID. Подтверждённый disposal позволяет снять `active_acquisition_id` только вместе с сохранением reconstruction facts; FK не обходится.
+
+### 6.3. Admission/replay order
+
+1. Validate incarnation/envelope.
+2. Old era ниже cutoff → Host-level expired, без effects/acquisition.
+3. Future era → definite refusal.
+4. Retained original → exact replay/join либо payload mismatch.
+5. Missing original in sealed/closed era → era-closed.
+6. Только current OPEN era допускает fresh request после current policy/budget checks.
+7. Original identity закрепляется actual owner до защищённого effect.
+
+Current LMU ReceiptLookup не получает скрытый expired variant. Пока coordinator имеет право на original lookup, receipt нельзя purge. Missing/timeout/storage unavailable остаётся unknown, пока original может завершиться.
+
+### 6.4. Final-effect fence
+
+Admission check недостаточен. Перед новым protected publication/acquisition effect actual owner атомарно проверяет incarnation, era и исходный admitted disposition. Late E command после E→E+1 не создаёт effect даже при прежних head/owner epoch.
+
+Known retained original в promised window возвращается без повторного effect gate и не переписывается. Admitted work может завершаться в DRAINING до cutoff. Same-head bootstrap имеет своё current acquisition binding, не проверку «generation родилась в current era».
+
+### 6.5. Два durable commit
+
+- **Seal commit:** original rollover identity + закрытие fresh admission E, до необратимого drain/close. Seal не меняет old publication basis так, чтобы прежняя admitted operation не могла закончиться в DRAINING; era/basis меняется на final rollover commit. Retention cutoff — отдельное, более позднее прекращение replay eligibility.
+- Existing drain/finalization joins actual work/preparation/publication/authority/native obligations.
+- **Rollover commit:** E+1 + canonical reconstruction facts после quiescence.
+- Successor remains closed until actual readiness and one-admitter ownership confirmed.
+
+Crash до первого commit: E OPEN, transition effects ещё не начаты. Между commits: sealed E и тот же original. После второго: Host остаётся RECONSTRUCTING(E+1); durable current era сама по себе не доказывает runtime readiness. Unknown commit outcome reconciles original, не создаёт новый rollover. Failed reconstruction не увеличивает era на каждый retry и не теряет custody debt.
+
+Existing Host close ordering проверяется отдельно: нельзя просто добавить SQL call после authority.close.
+
+### 6.6. Budgets и purge
+
+Bound одновременно receipt count, bytes, retained eras и ordinary/control admission. TTL без count/bytes caps не ограничивает storage. Replay horizon первого профиля отсчитывается после terminal era closure.
+
+При admission резервируется bounded terminal receipt/cleanup growth, а не только уже сериализованный request: завершение принятого original не должно зависеть от случайно оставшихся bytes. Метрика — явно выбранные logical serialized bytes/reservations, не размер PostgreSQL data directory/WAL/indexes.
+
+Если cap достигнут до конца promised retention, применяем backpressure, не early eviction. Cutoff фиксируется до удаления details либо одной atomic transaction. Delete-pending records остаются charged до подтверждённого удаления.
+
+Audit retention и executable replay различаются. ESM evaluation/cache, process/native resources и history имеют разные budgets. Ограниченный owner working set не доказывает общий RSS/WAL/backup bound.
+
+### 6.7. Recovery reserve
+
+Ordinary requests не занимают reserved control slots; original reconcile не пишет новую durable command на каждый poll; repeat joins original. Actual execution lane должна оставаться доступной у native owner. Finalization seals новые observers/recovery calls, затем joins already admitted calls.
+
+Unknown/cleanup debt не исчезают от deadline. Зависший domain не блокирует independent sibling, пока их реальные shared budgets позволяют работать.
+
+### 6.8. Acceptance journeys
+
+- Held A, B committed, actual pending authority flight/native close; rollover не раньше quiescence.
+- Original replay/mismatch, late old effect after cutoff при прежнем head, generation anti-ABA.
+- Capacity saturation и control reserve; deletion debt charged; no early expiry.
+- Lost seal/rollover reply; два concurrent rollover; crash до/между/после commits; reconstruction retry.
+- Late-settled original получает обещанное replay window.
+- 20 sequential native same-head eras с useful work после каждого reconstruction и independent sibling: bounded active inventory и реально удалённая eligible history, без hidden old handles.
+- Restore admission contract: selected TEST profile **не обнаруживает rollback старого backup самостоятельно и не поддерживает in-place restore автоматически**. Startup требует выданной внешним owner актуальной incarnation; policy mismatch/finite→HIST conversion отказываются до epoch/effects. Проверка таких отказов не объявляется доказательством обнаружения rollback. Production restore/fencing procedure принадлежит actual outer owner и отдельно квалифицируется.
+- Era не изображает освобождение ESM: existing native renewal boundary проверяется отдельно.
+
+## 7. Compatibility qualification после selected changes
+
+1. Сопоставить support promises с current frozen TS caller, rolling variance cases и semantic/native assertions.
+2. Existing frozen packet не копировать и не исправлять задним числом.
+3. Если выбран break, определить current cohort/migration/unsupported result; historical artifact продолжает проходить свой исторический contract.
+4. При необходимости закрепить missing role-sensitive variance/exhaustiveness input через existing harness.
+5. Создать один реально emitted ESM caller baseline для выбранной stable line; фиксировать compiler/config/source/bytes/hash и исполнять без recompilation.
+6. Не выдавать сегодняшнюю компиляцию старого TS за исторический emitted JS. Retained current reader packet содержит TS callers, а не такой emitted baseline.
+7. Existing clean install/public declarations/precise negative diagnostics/useful output проверяются на candidate artifact.
+8. CommonJS, каждый bundler, все historical Node/TS tuples и browser distribution автоматически не обещаются.
+
+## 8. DX и documentation
+
+Автор модуля видит capability contract, implementation/config и useful acceptance. Host integrator один раз реализует authority/state/effects/native ownership и lifecycle. Release owner хранит immutable inputs/support profile.
+
+Навигация: module author → add domain → implement Host. Один existing docs map/agent reference, scenario → command → owner → exact scope. Не новый mutable ledger или CMS/FMS copy.
+
+Два независимо построенных representative TEST consumers могут доказать shared adapter semantics; production integration для этого не требуется. Не создаём два одинаковых demo ради formal extraction.
+
+Этот maintained reference создан через installed Docs Protocol 0.6.2 в existing native CI. Actual find/new dry-run: source `9c776327b2a8568caa037f12397ab687ffb9535b`, run `48999497068`, job `150712630312`; reviewed plan digest `sha256:1d3a1bd32ce90d9ca61a27adbdf9175c4518c97653adc070d9ba75e2929ffedf`. Apply с тем же digest, заполнение шаблона, bounded context и `pnpm docs:protocol:check`: source `612d58d69290cc59c3545e90e7d1be2495707550`, run `49000566195`, job `150716117553`, catalog 63. Actual authoring receipt хранится в [creation evidence](../research/evidence/lmu-foundation-20261212/docs-authoring.json). Это доказательство процедуры создания документа; полный run `612d58d` завершился failure по отдельным source/lint gates и не объявляется native PASS. Последующие изменения этого maintained документа не переписывают исходные creation bytes/receipt.
+
+## 9. Внешняя поставка
+
+Выбран текущий private **0.3.0** source cohort; его version bump ещё не доказывает фактическую поставку архива. README/BOOTSTRAP допускают проверенную private archive delivery, public npm не является prerequisite этого increment.
+
+Accepted delivery: сохранить исходный `.tgz` из успешного resulting-main CI вместе с source/lock/compiler/hash/receipt identity в existing retained-artifact route; затем выполнить clean installed consumer journey на этих exact bytes. Не repack, не overwrite genuine 0.1/0.2 inputs и не выдавать branch source за опубликованный package. Existing 0.2 published tutorial остаётся корректным историческим маршрутом, пока новая фактическая доставка не квалифицирована.
+
+Namespace уже `live-module-updates`, новый не нужен. В LMU сейчас шесть active workflows, publisher среди них нет. Будущая public npm route должна переиспользовать [central trusted-publishing workflow](https://github.com/agent-teams-ai/.github/blob/ff94f77116923d7842a37a8004a5f4e31d65201e/docs/npm-trusted-publishing.md), как existing Get Modular caller; не создавать отдельный release framework. Для неё потребуются фактические npm package write rights и exact trusted publisher/environment. GitHub owner account и anonymous package read не доказывают такие права; public publish не заявляется и не добавляется как искусственный technical merge blocker.
+
+Credentials/trusted publishing authority не заменяются тестовыми. Отдельный independent human first-use остаётся genuine human observation; 14 agent research cases его не заменяют. Existing issue #46 сохраняет свою область и **не является обязательным gate технического merge LMU**: исходный A.1 допускает agent author journey. Не повторять прежнюю ошибку, объявляя всю техническую работу заблокированной из-за human trial.
+
+## 10. Последовательность исполнения и gates
+
+### P0 — plan и contract audit
+- [x] Re-read current main/source ownership; no other open LMU PR.
+- [x] Record latest pre-adoption breaking authorization in usage policy.
+- [x] Three independent source/plan audits: contracts/breaks, history/recovery, DX/reuse; substantive corrections below.
+- [ ] Review integrated implementation plan again against actual code/acceptance.
+- [x] Select complete refusal alias; keep semantic unions, ordinary ports and Node support explicit; reject speculative registries/SDK/automatic retry.
+- [x] Create maintained Markdown plan through actual Docs Protocol find/new dry-run/reviewed apply/context/check; preserve actual receipt and remove the temporary creation step.
+
+### P1 — ordinary contract and useful examples
+- [x] Code selected refusal inconsistency and fresh installed positive / shared negative type cases (`5079765230b823bf01fc16449690b9d8167f7bda`).
+- [ ] Confirm all applicable gates for this correction on the integrated final head.
+- [x] Implement one focused authoring workload using existing owners/packed pipeline: 11 cases, commit `e237e3e5dce134ee52835cd2c14f9634720a83b6`.
+- [x] Qualify positive/negative semantics, current-view preparation and business retry on `e237e3e`: native Node24/26 both 159/159, zero failed/cancelled/skipped/TODO; admission and packed workflow success.
+- [x] Select private 0.3 cohort; retain actual emitted-JS baseline from run `48997701252`/attempt1 on genuine 0.2. Node24/26 emitted members match. Integrate frozen-byte replay for fresh0.3 and retained0.2 at `c4642ca`; final-head execution is tracked separately.
+- [x] Update owning usage/navigation and 0.3 migration guide for implemented ordinary scenarios; HIST-2 explanation follows actual native evidence.
+
+### P2 — HIST-2 reference
+- [ ] Implement owner identity/era/retention semantics without a second store.
+- [ ] Join actual E2/native close/finalization route.
+- [ ] Execute the finite native journeys, including crash/race/budget negatives.
+- [ ] Preserve scoped qualification: private native reference vs public library vs production Host.
+
+### P3 — delivery and final review
+- [ ] Complete actual repository Docs/compiler/source/packed/native gates on the final head.
+- [ ] Independent source, lifecycle and DX reviews; fix all critical/material findings.
+- [ ] Resolve actual review threads/conflicts; recheck identity/rulesets/checks for exact head.
+- [ ] Existing authorized merge route; no protection changes and no fabricated separate approval.
+- [ ] Verify resulting main and its required checks.
+- [ ] Retain the exact resulting-main private0.3 archive through the existing route; qualify clean external installation/useful behavior and record immutable identity. Public npm remains a separate, unselected delivery profile.
+
+No repeated full native runs without a changed relevant input or diagnosed failure. Existing CI is reused, including draft-PR checks. Queue/running jobs are waited normally. Skipped/missing/stale does not mean PASS.
+
+## 11. LOC and complexity
+
+The earlier research estimate is an envelope, not a code quota. Selected breaks may change it. Existing config/stream/state/recovery cases are reuse, not new debt.
+
+- API policy / uncovered immutable variance integration: 0–140 new T/helper, 80–150 D.
+- Useful semantic/ownership/mixed-domain/current-view/business-retry/emitted-JS work: 670–1200 T/helper, 150–280 D.
+- HIST-2 existing-owner implementation: prior envelope 450–900 owner code +700–1400 qualification T +160–260 D, assuming actual authority/storage/native seams. In the current repository this owner is a **private TEST reference**, not a production adapter.
+- Generated/frozen JS200–330 and retained variance source are counted separately.
+- Reference algorithms/laws transferred into native qualification are not counted twice.
+- Missing production Host, supervisor, multi-host failover, public publisher rights and human trial are not hidden inside these LOC.
+- A real core correction such as complete refusal alias is counted as changed source; no artificial goal of zero core LOC.
+
+Scores are engineering judgement: selected HIST-2 reliability9/10, architectural confidence8/10, complexity6/10; precise owner implementation size confidence5–6/10.
+
+## 12. Market evidence, applied critically
+
+- [OSGi](https://docs.osgi.org/whitepaper/semantic-versioning/030-background.html): API user and implementer compatibility differs; apply role distinction, not Java-specific version rules.
+- [Temporal Continue-As-New](https://docs.temporal.io/develop/typescript/workflows/continue-as-new) and [entity workflow](https://docs.temporal.io/design-patterns/entity-workflow): history boundaries and handler join; Update ID dedup is not automatically cross-run. No workflow engine is added to LMU.
+- [AWS idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/): late retries, payload mismatch and actual receiver atomicity; no blanket exactly-once claim.
+- [Envoy hot restart](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/operations/hot_restart): separate new admission/readiness from old drain and physical process lifetime.
+- [OpenClaw hot reload](https://docs.openclaw.ai/gateway/configuration/hot-reload): current targeted lifecycle, queued request wait and generation retention already exist. Superiority requires useful evidence, not a restart-only caricature.
+- Existing repository research also covers OSGi/JetBrains unload, VSCode/Backstage/Grafana authoring and Paperclip plugin ownership. Reuse relevant ownership lessons; do not clone their platforms.
+
+## 13. Completion truth
+
+The PR remains Draft until the selected implementation and required evidence exist. Every ledger entry records exact source/profile and distinguishes implemented, executed, reviewed, merged and published.
+
+Current confirmed result: detailed plan, selected refusal correction, 11 authoring cases and genuine emitted baseline. Commits `5079765`, `78cc5cb` and `e237e3e` passed both native campaigns, 159/159 each, with no failures/skips/cancellations. Exact `e237e3e` run is [48998251993](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48998251993). Commit `c4642ca0481815e0db726b6b045eb502b1c68f15` adds private0.3 and immutable-byte replay and passed all three workflows; [native run 48998686645](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48998686645) passed 159/159 on each Node, with zero failed/cancelled/skipped/TODO. Actual Docs Protocol 0.6.2 find/new preview was executed on `9c776327`: no existing matching document, one proposed reference at the selected path, reviewed digest `sha256:1d3a1bd32ce90d9ca61a27adbdf9175c4518c97653adc070d9ba75e2929ffedf`. HIST-2 B1 was committed at `612d58d69290cc59c3545e90e7d1be2495707550`. Its CI reported 157/159 with two failures: source-boundary classification and existing lint limits; native PostgreSQL scenarios did not start. These are being corrected without weakening gates. No B1 native PASS is claimed. No final-head, resulting-main or 0.3 delivery PASS is implied. Runtime/Keeper and real products have not been resumed.
+
+### Review record — round 1, 12 December 2026
+
+- **Contracts:** fixed incomplete refusal vocabulary while preserving required cause; positive test is fresh-only because genuine older archives contain the old alias. Keep historical variance/archives intact. Avoid broad semantic union opening and unqualified Node range changes.
+- **DX/reuse:** use one current-artifact workload and existing native owner helpers. Current-view policy must be identical at read and conditional commit. Business receipt is bound to receiver/business key/payload, not LMU attempt or executing generation; replay still checks selected current authorization.
+- **History/custody:** preserve two durable commit points, allow earlier admitted work in DRAINING, reserve terminal growth, distinguish installation catalogue from purgeable history, protect anti-reuse after deletion, and commit rollover before final authority close.
+- **Evidence:** old retained caller is TS, not historical emitted JavaScript. Establish first actual emitted-JS baseline from an executed compiler/CI result; never attribute handwritten/recompiled bytes to an old delivery.
+- **Scope:** legacy H2 Runtime handoff remains paused; HIST-2 is LMU-local. Human first-use is separate research, not a newly invented merge gate.
+
+Every remaining item above still needs its own implementation/qualification; prior main and research lab results are not substituted.
+
+### Review record — round 2, 12 December 2026
+
+- **Authoring oracles:** replaced weak shape-only checks with actual UTF-8 output and semantic revision refusal; added caller input mutation after await, schema/grants changes during B preparation, useful A while B is held, and receiver-owned business idempotency. Independent reviewers found no remaining material finding in the committed workload.
+- **Emitted evidence:** an independent reader fetched both official job logs and the committed fixture. Reconstructed Node24 capture equals the committed 23,563-byte JSON exactly; three emitted JS members have identical hashes/bytes on Node26. The replay path has no compilation or regeneration fallback.
+- **HIST-2 source findings, being fixed before integration:** initial finite/history acquire must choose policy under the same canonical row lock before advancing epoch; cutoff ends Host exact-replay eligibility before physical deletion. During the cutoff→delete window, the historical effect is not undone and storage remains charged. Public lookup remains unknown rather than gaining a hidden expired variant. Scope refusal prohibits a later effect and never fabricates a rejected receipt for an earlier committed original.
+- **Long-lived catalogue:** live installation/reconstruction facts remain separate from expired command history. Per-era publication uses scoped generation identity; a reusable local label in a new era is valid, while an old complete generation identity cannot resurrect after purge.
+- **Delivery boundary:** private0.3 archive qualification is accepted; unconfigured public npm and human first-use are not substituted for or appended to technical merge gates.
+
+### Review record — round 3, 12 December 2026
+
+- **Durable recovery reserve:** a second quota audit found that control requests could consume the next-era checkpoint/bootstrap reserve. The correction separates ordinary/control/seal admission classes: controls preserve the transition floor; seal transfers it once into charged reservation. Real signed control-saturation cases cover record and byte limits independently, exact old receipt replay, absence of an overflow intent and successful seal/rollover/purge. These new cases require actual CI execution.
+- **Integration findings from CI:** classify the new helper within the existing development-only PostgreSQL boundary, retain exact entrypoints, simplify the private acquire signature and parser, and extract the existing evidence inventory from the long native test. Do not suppress diagnostics or raise limits. Remaining source/runtime errors remain normal implementation work.
+- **Native Host recovery:** source review found a retry after known rollover could attempt to join an already closed authority when endpoint close had failed. B2 must retain the known rollover and retry the original endpoint cleanup; its native discriminator displaces/restores the actual owner-marker inode. B2 is not complete merely because B1 SQL cases exist.
+- **Scope guard:** the new bounded-history profile refuses the unqualified process-cohort combination before startup. There is no claim of recovery-only supervisor adoption or automatic restore detection.

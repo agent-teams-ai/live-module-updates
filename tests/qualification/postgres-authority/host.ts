@@ -332,7 +332,7 @@ async function dispatchHostCommand(
 
 async function runtimeHost(config: HostConfig, emit: Emit, output: ReturnType<typeof createBoundedWriter>): Promise<void> {
   const authority = await PostgresAuthority.acquire(config.connection, config.domain, emit, config.unsafeGate,
-    config.installed === undefined ? "pure-document" : "signed-document");
+    { profile: config.installed === undefined ? "pure-document" : "signed-document" });
   if (config.processCohort === true) { assert.ok(config.installed, "cohort.requires-signed-document-profile"); }
   const cohorts = config.processCohort === true ? new CohortProxy((message, lane) => output.write(message, lane), emit) : undefined;
   if (cohorts !== undefined) {
