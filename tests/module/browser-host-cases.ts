@@ -13,12 +13,11 @@ const history = { maxAttempts: 8, maxBytes: 65_536 };
 
 async function reply(page: Page, message: Message): Promise<Record<string, unknown>> {
   return object(await page.evaluate(async input => {
-    const path = "/out/browser-host-worker.js";
-    const module: unknown = await import(path);
-    if (typeof module !== "object" || module === null || !("command" in module) || typeof module.command !== "function") {
+    const exposed: unknown = Reflect.get(globalThis, "lmuBrowserHostCommand");
+    if (typeof exposed !== "function") {
       throw new Error("The installed browser worker did not export its command");
     }
-    const command = module.command as (message: Message) => Promise<unknown>;
+    const command = exposed as (message: Message) => Promise<unknown>;
     return await command(input);
   }, message));
 }

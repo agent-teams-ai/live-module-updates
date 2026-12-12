@@ -1143,3 +1143,36 @@ Electron main/preload compiler passed against the same official declarations
 `fbe3b7297efbdbb49ccb981cf171052fd8fd8847a01830077dbc61c6ea0231be`.
 The next exact-source native campaign must still complete both runtimes and the
 complete browser/Electron/PostgreSQL censuses before merge or publication.
+
+### 15.10 Both browser profiles pass; original Electron process cleanup correction
+
+Source `2690705c83ccb5523eb9bfa5e2d9cae353656698` ran in
+[49040413756](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49040413756).
+Node24/job `150845295873` and Node26/job `150845295877` each report **162/163
+passed**. The complete 19-case browser census passed on both, in 10.483s and
+10.973s; the unchanged 19-case PostgreSQL Host also passed, in 32.459s and
+32.029s. Both overall campaigns still failed because final Electron fixture
+cleanup queried `ElectronApplication.process()` again after Playwright had
+disposed that application wrapper. The two reported errors came from final
+cleanup of the already-closed original applications; this is not yet a complete
+Electron or aggregate PASS.
+
+The runner now retains the real `ChildProcess` when it first acquires each
+application. Repeated cleanup observes that same original child and joins its
+original exit Promise, retaining the exact PID and the required
+`{ code: 0, signal: null }` result. It does not reconstruct process identity from a
+disposed wrapper, suppress an exception or assume release after a timeout.
+Independent review, typed lint and whitespace checks passed. Main/preload and the
+published runtime sources did not change. Both native runtime campaigns remain
+mandatory on the next source before delivery is declared complete.
+
+The remaining post-test Foundation gates were also executed locally instead of
+waiting for the next complete native campaign. Dependency ownership and registry
+mode passed. Full architecture checking found a non-literal browser URL import
+inside the Node fixture's page callback. The maintained HTML module entry now
+imports the real worker through its existing literal URL and exposes that same
+command before the ready signal; the page callback validates and calls this
+fixture control port. Installed bytes, native storage operations and architectural
+policy are unchanged. Foundation full coverage then passed with zero diagnostics,
+including source dependencies, coverage and suppression governance. Independent
+review and typed lint of both modified fixture files also passed.

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import type { ChildProcess } from "node:child_process";
 import { cp, mkdir, readFile, realpath, writeFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { _electron, type ElectronApplication } from "playwright";
@@ -13,6 +14,7 @@ const names = ["browser-host-electron-main.ts", "browser-host-electron-preload.t
 interface Exit { readonly code: number | null; readonly signal: NodeJS.Signals | null }
 interface OwnedElectron {
   readonly application: ElectronApplication;
+  readonly child: ChildProcess;
   readonly pid: number;
   readonly exited: Promise<Exit>;
   readonly output: () => unknown;
@@ -59,11 +61,11 @@ function own(application: ElectronApplication): OwnedElectron {
   let output = ""; let truncated = false;
   const capture = (chunk: Buffer) => { const text = chunk.toString("utf8"); truncated ||= output.length + text.length > 65_536; output = (output + text).slice(0, 65_536); };
   child.stdout?.on("data", capture); child.stderr?.on("data", capture);
-  return { application, pid, exited: completion.promise, output: () => ({ output, truncated }), runtime: null, renderer: null, exit: undefined };
+  return { application, child, pid, exited: completion.promise, output: () => ({ output, truncated }), runtime: null, renderer: null, exit: undefined };
 }
 
 async function closeNative(owner: OwnedElectron): Promise<void> {
-  const child = owner.application.process();
+  const child = owner.child;
   if (child.exitCode === null && child.signalCode === null) { await owner.application.close(); }
   owner.exit = await owner.exited; assert.deepEqual(owner.exit, { code: 0, signal: null }, JSON.stringify(owner.output()));
 }

@@ -90,7 +90,7 @@ export async function connectBrowserHost(context: BrowserContext, fixture: Brows
       const imports = { "live-module-updates": "/packages/live-module-updates/index.js",
         "live-module-updates/browser": "/packages/live-module-updates/browser.js" };
       await route.fulfill({ contentType: "text/html", body: '<!doctype html><meta charset="utf-8"><title>Durable Browser Host</title><script type="importmap">'
-        + JSON.stringify({ imports }) + '</script><script type="module">import "/out/browser-host-worker.js"; document.documentElement.dataset.ready="yes";</script>' });
+        + JSON.stringify({ imports }) + '</script><script type="module">import { command } from "/out/browser-host-worker.js"; globalThis.lmuBrowserHostCommand=command; document.documentElement.dataset.ready="yes";</script>' });
       return;
     }
     const asset = assets.get(path);
