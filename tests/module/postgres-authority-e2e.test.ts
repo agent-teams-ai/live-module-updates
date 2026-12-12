@@ -141,6 +141,7 @@ async function nativeSourceHashes(schema: string): Promise<Record<string, string
   const sources: Record<string, string> = { "schema.sql": digest(schema) };
   for (const path of ["tests/qualification/postgres-authority/scenarios.ts", "tests/qualification/postgres-authority/renewal-scenarios.ts",
     "tests/qualification/postgres-authority/history.ts", "tests/module/postgres-history-cases.ts",
+    "tests/qualification/postgres-authority/host-close.ts",
     "tests/module/postgres-history-native-cases.ts",
     "tests/qualification/postgres-authority/scenario-support.ts", "tests/qualification/postgres-authority/installed-lifecycle-cases.ts",
     "tests/qualification/postgres-authority/installed-plugin-assertions.ts",

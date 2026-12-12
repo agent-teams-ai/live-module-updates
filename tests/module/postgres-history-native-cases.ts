@@ -83,7 +83,7 @@ async function renewedHistory(campaign: Campaign): Promise<unknown> {
     const history = record(await next.call("history-state")); const usage = record(history["usage"]);
     assert.ok(number(usage["records"]) <= policy.maxRecords && number(usage["bytes"]) <= policy.maxBytes);
     assert.ok(number(history["closedEras"]) <= policy.maxClosedEras);
-    eras.push({ pid: next.native.pid, epoch: observed.ownerEpoch, era: observed.history?.era, usage });
+    eras.push({ pid: next.native.pid, epoch: observed.ownerEpoch, era: observed.history.era, usage });
     renewal.releasedDescriptors(await next.finish());
   }
   assert.equal(new Set(eras.map(value => record(value)["epoch"])).size, 20);
@@ -187,7 +187,7 @@ async function pendingPublication(campaign: Campaign): Promise<unknown> {
     await beforeDurableSeal(owner, generation); await renewal.exclusive(ingress.path);
     assert.deepEqual(await owner.call("lookup", { request: start["request"] }), { status: "unknown" });
     const before = await state(campaign.connection, domain);
-    assert.equal(before.history?.era, "0"); assert.equal(before.history?.phase, "open");
+    assert.equal(before.history?.era, "0"); assert.equal(before.history.phase, "open");
     assert.ok(!["gone", "Z", "X"].includes(await processState(client))); await useful(sibling, "A");
     await blocker.sendSql("SELECT pg_advisory_unlock(62005);"); assert.equal(await blocker.nextLine(), "t");
     await owner.event("history-draining"); await renewal.retained(owner, "A");

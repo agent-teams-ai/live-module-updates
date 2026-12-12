@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { closeSync, openSync, readFileSync, readSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { createUpdateRuntime, type CleanupReport, type CloseSnapshot, type PublicationRequest, type UpdateHandle, type UpdateSnapshot } from "../../../src/index.ts";
+import { createUpdateRuntime, type CleanupReport, type PublicationRequest, type UpdateHandle, type UpdateSnapshot } from "../../../src/index.ts";
 import { PostgresAuthority } from "./authority.ts";
 import { historyRequest, parseHistoryRequest } from "./history.ts";
+import { createHostClose } from "./host-close.ts";
 import { ExclusiveDocumentIngress } from "./exclusive-ingress.ts";
 import { installedDocuments, parseManagementRequest } from "./installed-owner.ts";
 import { parseNativeBinding, parseNativeKey, type PublicationInstallation } from "./installed-contract.ts";
@@ -452,75 +453,10 @@ async function runtimeHost(config: HostConfig, emit: Emit, output: ReturnType<ty
   // A disabled reboot retains only management/history; no callable runtime or
   // descriptor is constructed merely to satisfy LMU's initial read contract.
 
-  let originalRuntimeClose: Promise<CloseSnapshot> | undefined;
-  let originalClose: Promise<Record<string, unknown>> | undefined;
-  let finalization: Promise<Record<string, unknown>> | undefined;
   const originalHistory = initial.history === undefined ? undefined : historyRequest(initial);
-  let historySealed = false; let historyDrainStarted = false;
-  let historyRollover: Record<string, unknown> | undefined;
-  function currentOwners() {
-    return { currentRuntime: runtime?.inspect() ?? null, ingress: ingress?.inspect() ?? null, management: management?.inspect() ?? null };
-  }
-  async function finishClosing(): Promise<Record<string, unknown>> {
-    if (originalHistory !== undefined && !historySealed) {
-      const sealed = await authority.historyControl("seal", originalHistory);
-      if (sealed["status"] !== "sealed") {
-        return { complete: false, runtime: null, ...currentOwners(), native: { complete: false, joined: false }, history: sealed, issues: [], phase };
-      }
-      historySealed = true;
-    }
-    if (originalHistory !== undefined && !historyDrainStarted) {
-      historyDrainStarted = true; observation.close(); originalRuntimeClose = runtime?.close();
-      emit({ type: "history-draining", request: originalHistory });
-    }
-    const original = await originalRuntimeClose ?? null;
-    if (runtime !== undefined && !runtime.inspect().ownershipReleased) {
-      return { complete: false, runtime: original, currentRuntime: runtime.inspect(), native: { complete: false, joined: false }, issues: [], phase };
-    }
-    await observation.drain();
-    // Seal new history/recovery SQL before joining the original commands.
-    // Existing release gates remain usable; they admit no new operation.
-    phase = "finalizing"; management?.sealRecovery(); emit({ type: "close-finalizing" });
-    const commands = await Promise.allSettled(originalCommands);
-    const updates = await Promise.allSettled(completions.values());
-    const cold = await installed?.closeCold() ?? complete;
-    const issues = [...commands, ...updates].flatMap(outcome => outcome.status === "rejected"
-      ? [outcome.reason instanceof Error ? outcome.reason.message : String(outcome.reason)] : []);
-    if (!cold.complete || issues.length > 0) { phase = "draining"; management?.recover(); return { complete: false, runtime: original, cold, native: { complete: false, joined: false }, issues, phase }; }
-    if (originalHistory !== undefined && historyRollover?.["status"] !== "rolled") {
-      const joined = await authority.joinHistoryCalls();
-      if (!joined.complete) { phase = "draining"; management?.recover(); return { complete: false, runtime: original, native: joined, issues, phase }; }
-      historyRollover = await authority.historyControl("rollover", originalHistory);
-      if (historyRollover["status"] !== "rolled") {
-        phase = "draining"; management?.recover();
-        return { complete: false, runtime: original, native: { complete: false, joined: true }, history: historyRollover, issues, phase };
-      }
-    }
-    const native = await authority.close();
-    if (!native.complete || issues.length > 0) { phase = "draining"; management?.recover(); return { complete: false, runtime: original, native, issues, phase }; }
-    try { await ingress?.close(); await management?.close(); }
-    catch (cause) { phase = "draining"; management?.recover(); return { complete: false, runtime: original, native, issues: [cause instanceof Error ? cause.message : String(cause)], phase }; }
-    phase = "closed";
-    return { complete: true, runtime: original, ...currentOwners(), native, descriptors, issues, phase,
-      ...(historyRollover === undefined ? {} : { history: historyRollover }) };
-  }
-  function closeHost(recover: boolean): Promise<Record<string, unknown>> {
-    if (!recover && originalClose !== undefined) { return originalClose; }
-    if (finalization !== undefined) { return finalization; }
-    assert.ok(phase === "open" || phase === "draining");
-    if (phase === "open") {
-      phase = "draining"; ingress?.seal(); management?.seal();
-      if (originalHistory === undefined) { observation.close(); originalRuntimeClose = runtime?.close(); }
-      if (config.unsafeEarlyIngressRelease === true) { ingress?.deliberatelyReleasePath(); }
-      emit({ type: "close-draining" });
-    }
-    // Held admitted work is released only by its actual caller/control, never
-    // by shutdown convenience. Incomplete close keeps the endpoint and owner.
-    const current = finishClosing(); finalization = current; originalClose ??= current;
-    void current.then(() => { finalization = undefined; return null; }, () => { finalization = undefined; return null; });
-    return current;
-  }
-
+  const closeHost = createHostClose({ authority, runtime, ingress, observation, installed, originalCommands,
+    completions, originalHistory, descriptors, emit, unsafeEarlyIngressRelease: config.unsafeEarlyIngressRelease === true,
+    management: () => management, getPhase: () => phase, setPhase: value => { phase = value; } });
 
   const handlers = hostHandlers({ authority, runtime, requests, handles, completions, servingRefusal,
     domain: config.domain, gates, observation, installed, cohorts, originalHistory, closeHost,

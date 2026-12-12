@@ -119,6 +119,7 @@ boundaries:
       - tests/qualification/postgres-authority/cohort-wire.ts
       - tests/qualification/postgres-authority/exclusive-ingress.ts
       - tests/qualification/postgres-authority/history.ts
+      - tests/qualification/postgres-authority/host-close.ts
       - tests/qualification/postgres-authority/host.ts
       - tests/qualification/postgres-authority/infrastructure.ts
       - tests/qualification/postgres-authority/installed-contract.ts

@@ -234,6 +234,21 @@ export async function disabledIngressRestart(campaign: Campaign): Promise<unknow
   return { boot, ingressAcquisitionsAfterDisabledRestart: 0, originalReceipt: original, userBytesPreserved: true };
 }
 
+interface SocketIdentity { readonly dev: number; readonly ino: number }
+/** Called only after the original process and any successor have actually stopped. */
+async function clearStoppedIngress(path: string, original: SocketIdentity, successor?: SocketIdentity): Promise<void> {
+  try {
+    const remaining = await lstat(path);
+    assert.ok(remaining.isSocket(), "stale-ingress-cleanup-path-is-socket");
+    const originalSocket = remaining.dev === original.dev && remaining.ino === original.ino;
+    const successorSocket = successor !== undefined && remaining.dev === successor.dev && remaining.ino === successor.ino;
+    assert.ok(originalSocket || successorSocket, "stale-ingress-cleanup-refuses-unowned-path");
+    await unlink(path);
+  } catch (cause) {
+    if (!(cause instanceof Error && "code" in cause && cause.code === "ENOENT")) { throw cause; }
+  }
+}
+
 /** SIGKILL leaves the owned pathname behind even though the kernel listener is gone. */
 export async function staleIngressRecovery(campaign: Campaign, history?: HistoryPolicy): Promise<unknown> {
   const domain = history === undefined ? "renewal-crash-ingress" : "hist-open-crash"; const ingress = await paths(campaign, domain);
@@ -254,7 +269,7 @@ export async function staleIngressRecovery(campaign: Campaign, history?: History
   assert.equal(ownerMarker["socketDevice"], String(stale.dev)); assert.equal(ownerMarker["socketInode"], String(stale.ino));
   assert.deepEqual(record(JSON.parse(await readFile(owner.lockFile, "utf8"))), ownerMarker, "the stable lock inode retains the exact crashed owner marker");
   let successor: HostClient | undefined; let result: unknown; let primary: unknown;
-  let successorSocketIdentity: { readonly dev: number; readonly ino: number } | undefined;
+  let successorSocketIdentity: SocketIdentity | undefined;
   try {
     successor = await launch(campaign, domain, options);
     const boot = await successor.ready();
@@ -284,16 +299,8 @@ export async function staleIngressRecovery(campaign: Campaign, history?: History
   // inode, and only after every owner process has exited. Never unlink a foreign
   // replacement just because it occupies this fixture pathname.
   if (successorStopped) {
-    try {
-      const remaining = await lstat(ingress.path);
-      assert.ok(remaining.isSocket(), "stale-ingress-cleanup-path-is-socket");
-      const originalSocket = remaining.dev === stale.dev && remaining.ino === stale.ino;
-      const successorSocket = successorSocketIdentity !== undefined && remaining.dev === successorSocketIdentity.dev && remaining.ino === successorSocketIdentity.ino;
-      assert.ok(originalSocket || successorSocket, "stale-ingress-cleanup-refuses-unowned-path");
-      await unlink(ingress.path);
-    } catch (cause) {
-      if (!(cause instanceof Error && "code" in cause && cause.code === "ENOENT")) { cleanupFailures.push(cause); }
-    }
+    try { await clearStoppedIngress(ingress.path, stale, successorSocketIdentity); }
+    catch (cause) { cleanupFailures.push(cause); }
   }
   if (primary !== undefined) {
     const failure = primary instanceof Error ? primary : new Error("stale ingress recovery failed", { cause: primary });

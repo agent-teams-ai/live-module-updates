@@ -168,6 +168,8 @@ jobs:
           const sri = bytes => "sha512-" + createHash("sha512").update(bytes).digest("base64");
           const packedBytes = await readFile(evidence + "packed-consumers.json");
           const producerBytes = await readFile(evidence + "postgres-authority/archive-provenance.json");
+          const nativeResults = await readFile(evidence + "postgres-authority/results.json");
+          assert.equal(JSON.parse(nativeResults.toString("utf8")).complete, true);
           const packed = JSON.parse(packedBytes.toString("utf8"));
           const producer = JSON.parse(producerBytes.toString("utf8"));
           assert.equal(packed.source, source);
@@ -215,6 +217,7 @@ jobs:
             { name: "packed-consumers.json", bytes: packedBytes },
             { name: "archive-provenance.json", bytes: producerBytes },
             { name: "archive-source-inputs.json", bytes: sourceInputs },
+            { name: "postgres-results.json", bytes: nativeResults },
           ].map(file => ({ ...file, encoded: file.bytes.toString("base64") }));
           const identity = { source, node: process.version, run: process.env.GITHUB_RUN_ID,
             attempt: process.env.GITHUB_RUN_ATTEMPT, event: process.env.GITHUB_EVENT_NAME };

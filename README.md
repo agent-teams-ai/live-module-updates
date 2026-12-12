@@ -34,7 +34,7 @@ implementation and its acceptance evidence in one place.
 
 The active assignment is **LMU only**, under the existing cooperative and
 dual-Node private profiles. Use the
-[DX and compatibility implementation plan](docs/reference/lmu-dx-and-compatibility-implementation-plan.md)
+[pre-adoption foundation implementation plan](docs/reference/lmu-pre-adoption-foundation-implementation-plan.md)
 for the assigned increment, the [LMU-only map](docs/plans/competitive-extension-implementation-plan.md#lmu-only-continuation--2026-12-11)
 for owner boundaries and earlier checkpoints, and [bootstrap status](BOOTSTRAP.md)
 for repository admission.
