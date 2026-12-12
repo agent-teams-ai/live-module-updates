@@ -3,6 +3,7 @@ import { lstat, mkdir, readFile, rename, unlink, writeFile } from "node:fs/promi
 import { createConnection, createServer, type Server, type Socket } from "node:net";
 import { dirname, join } from "node:path";
 import { openSqlSession, sql } from "./infrastructure.ts";
+import { historyGeneration, historyId, type HistoryPolicy } from "./history.ts";
 import { nativeDescriptors } from "./process-fixture.ts";
 import { record, string } from "./protocol.ts";
 import { backend, eventually, launch, number, originalIntent, processState, state, update, useful,
@@ -181,24 +182,40 @@ export async function incompleteCloseRecovery(campaign: Campaign): Promise<unkno
   return result;
 }
 
-export async function foreignEndpoint(campaign: Campaign): Promise<unknown> {
-  const domain = "renewal-foreign"; const ingress = await paths(campaign, domain);
-  const seed = await launch(campaign, domain); await seed.ready(); const start = await update(seed, "before-collision", "B"); const original = await receipt(seed, start["request"]); await seed.finish();
+export async function foreignEndpoint(campaign: Campaign, history?: HistoryPolicy): Promise<unknown> {
+  const domain = history === undefined ? "renewal-foreign" : "hist-reconstruction"; const ingress = await paths(campaign, domain);
+  const options: { readonly history?: HistoryPolicy } = history === undefined ? {} : { history };
+  const seed = await launch(campaign, domain, options); const initial = await seed.ready();
+  const generation = historyGeneration(initial, "B");
+  const start = await update(seed, historyId(initial, "before-collision"), generation);
+  const original = await receipt(seed, start["request"]); await seed.finish();
+  const checkpoint = await state(campaign.connection, domain);
   const sockets = new Set<Socket>();
   const foreign = createServer(socket => { sockets.add(socket); socket.on("error", () => null); socket.once("close", () => { sockets.delete(socket); }); socket.once("data", () => { socket.end('{"status":"foreign"}\n'); }); });
   await listen(foreign, ingress.path); let closing: Promise<void> | undefined;
   const close = () => { for (const socket of sockets) { socket.destroy(); } closing ??= closeServer(foreign); return closing; };
-  const failures: unknown[] = []; let result: unknown;
+  const failures: unknown[] = []; const failedReconstructions: unknown[] = []; let result: unknown;
   try {
     const originalNode = await lstat(ingress.path);
-    const failed = await launch(campaign, domain, { ingress }); assert.deepEqual(await failed.native.exited, { code: 1, signal: null }); assert.match(failed.native.stderr(), /ingress-existing-path-unowned/u);
-    assert.equal((await failed.event("descriptor-open", { generation: "B" }))["opened"], 1); assert.equal((await failed.event("descriptor-closed", { generation: "B" }))["closed"], 1);
-    const retainedNode = await lstat(ingress.path); assert.equal(retainedNode.ino, originalNode.ino); assert.equal(retainedNode.dev, originalNode.dev);
-    assert.deepEqual(await exchange(ingress.path), { status: "foreign" }); assert.equal((await state(campaign.connection, domain)).head.generationId, "B");
+    for (let index = 0; index < (history === undefined ? 1 : 2); index++) {
+      const failed = await launch(campaign, domain, { ...options, ingress });
+      assert.deepEqual(await failed.native.exited, { code: 1, signal: null }); assert.match(failed.native.stderr(), /ingress-existing-path-unowned/u);
+      assert.equal((await failed.event("descriptor-open", { generation }))["opened"], 1);
+      assert.equal((await failed.event("descriptor-closed", { generation }))["closed"], 1);
+      const retainedNode = await lstat(ingress.path); assert.equal(retainedNode.ino, originalNode.ino); assert.equal(retainedNode.dev, originalNode.dev);
+      assert.deepEqual(await exchange(ingress.path), { status: "foreign" });
+      const unchanged = await state(campaign.connection, domain); assert.deepEqual(unchanged.head, checkpoint.head);
+      assert.deepEqual(unchanged.history, checkpoint.history, "failed reconstruction advanced or reset the durable era");
+      failedReconstructions.push({ pid: failed.native.pid, head: unchanged.head, history: unchanged.history });
+    }
     await close();
-    const successor = await launch(campaign, domain, { ingress }); const boot = await successor.ready(); assert.equal(boot.head.generationId, "B"); await document(ingress.path, "B");
-    assert.deepEqual(await receipt(successor, start["request"]), original); releasedDescriptors(await successor.finish()); assert.deepEqual(await readFile(ingress.document), documentBytes);
-    result = { failedExit: 1, refusal: "ingress-existing-path-unowned", foreignEndpointPreserved: true, canonicalReconstruction: boot.head, originalReceipt: original };
+    const successor = await launch(campaign, domain, { ...options, ingress }); const boot = await successor.ready();
+    assert.deepEqual(boot.head, checkpoint.head); assert.deepEqual(boot.history, checkpoint.history);
+    await document(ingress.path, generation); assert.deepEqual(await receipt(successor, start["request"]), original);
+    releasedDescriptors(await successor.finish()); assert.deepEqual(await readFile(ingress.document), documentBytes);
+    if (history !== undefined) { assert.equal((await state(campaign.connection, domain)).history?.era, "2"); }
+    result = { failedExit: 1, failedReconstructions, refusal: "ingress-existing-path-unowned", foreignEndpointPreserved: true,
+      canonicalReconstruction: boot.head, historyAtReconstruction: boot.history, originalReceipt: original };
   } catch (cause) { failures.push(cause); }
   try { await close(); } catch (cause) { failures.push(cause); }
   if (failures.length === 1) { throw failures[0]; }
@@ -217,17 +234,34 @@ export async function disabledIngressRestart(campaign: Campaign): Promise<unknow
   return { boot, ingressAcquisitionsAfterDisabledRestart: 0, originalReceipt: original, userBytesPreserved: true };
 }
 
+interface SocketIdentity { readonly dev: number; readonly ino: number }
+/** Called only after the original process and any successor have actually stopped. */
+async function clearStoppedIngress(path: string, original: SocketIdentity, successor?: SocketIdentity): Promise<void> {
+  try {
+    const remaining = await lstat(path);
+    assert.ok(remaining.isSocket(), "stale-ingress-cleanup-path-is-socket");
+    const originalSocket = remaining.dev === original.dev && remaining.ino === original.ino;
+    const successorSocket = successor !== undefined && remaining.dev === successor.dev && remaining.ino === successor.ino;
+    assert.ok(originalSocket || successorSocket, "stale-ingress-cleanup-refuses-unowned-path");
+    await unlink(path);
+  } catch (cause) {
+    if (!(cause instanceof Error && "code" in cause && cause.code === "ENOENT")) { throw cause; }
+  }
+}
+
 /** SIGKILL leaves the owned pathname behind even though the kernel listener is gone. */
-export async function staleIngressRecovery(campaign: Campaign): Promise<unknown> {
-  const domain = "renewal-crash-ingress"; const ingress = await paths(campaign, domain);
-  const owner = await launch(campaign, domain, { ingress }); const initial = await owner.ready();
+export async function staleIngressRecovery(campaign: Campaign, history?: HistoryPolicy): Promise<unknown> {
+  const domain = history === undefined ? "renewal-crash-ingress" : "hist-open-crash"; const ingress = await paths(campaign, domain);
+  const options = { ingress, ...(history === undefined ? {} : { history }) };
+  const owner = await launch(campaign, domain, options); const initial = await owner.ready();
   const lockIdentity = await lstat(owner.lockFile);
   const ownerMarker = record(JSON.parse(await readFile(owner.lockFile, "utf8")));
   assert.equal(ownerMarker["phase"], "bound"); assert.equal(ownerMarker["path"], ingress.path);
   assert.equal(ownerMarker["ownerEpoch"], initial.ownerEpoch);
   assert.equal(ownerMarker["lockDevice"], String(lockIdentity.dev)); assert.equal(ownerMarker["lockInode"], String(lockIdentity.ino));
   await document(ingress.path, "A");
-  const updateResult = await update(owner, "before-crash", "B");
+  const generation = historyGeneration(initial, "B");
+  const updateResult = await update(owner, historyId(initial, "before-crash"), generation);
   const canonical = await state(campaign.connection, domain); const original = await receipt(owner, updateResult["request"]);
   const held = exchange(ingress.path, "crash-held"); await owner.event("invoke-held", { name: "crash-held" });
   await owner.kill(); await assert.rejects(held);
@@ -235,24 +269,27 @@ export async function staleIngressRecovery(campaign: Campaign): Promise<unknown>
   assert.equal(ownerMarker["socketDevice"], String(stale.dev)); assert.equal(ownerMarker["socketInode"], String(stale.ino));
   assert.deepEqual(record(JSON.parse(await readFile(owner.lockFile, "utf8"))), ownerMarker, "the stable lock inode retains the exact crashed owner marker");
   let successor: HostClient | undefined; let result: unknown; let primary: unknown;
-  let successorSocketIdentity: { readonly dev: number; readonly ino: number } | undefined;
+  let successorSocketIdentity: SocketIdentity | undefined;
   try {
-    successor = await launch(campaign, domain, { ingress });
+    successor = await launch(campaign, domain, options);
     const boot = await successor.ready();
     assert.deepEqual(boot.head, canonical.head); assert.ok(BigInt(boot.ownerEpoch) > BigInt(initial.ownerEpoch));
+    assert.deepEqual(boot.history, canonical.history, "crash before seal changed the current era");
     const successorMarker = record(JSON.parse(await readFile(successor.lockFile, "utf8")));
     assert.notEqual(successorMarker["nonce"], ownerMarker["nonce"]); assert.equal(successorMarker["ownerEpoch"], boot.ownerEpoch);
     const successorSocket = await lstat(ingress.path);
     successorSocketIdentity = { dev: successorSocket.dev, ino: successorSocket.ino };
     assert.equal(successorMarker["socketDevice"], String(successorSocket.dev)); assert.equal(successorMarker["socketInode"], String(successorSocket.ino));
     assert.equal(successorMarker["lockDevice"], String(lockIdentity.dev)); assert.equal(successorMarker["lockInode"], String(lockIdentity.ino));
-    await document(ingress.path, "B"); assert.deepEqual(await receipt(successor, updateResult["request"]), original);
-    const next = await update(successor, "after-crash", "C"); await document(ingress.path, "C");
+    await document(ingress.path, generation); assert.deepEqual(await receipt(successor, updateResult["request"]), original);
+    const nextGeneration = historyGeneration(boot, "C");
+    const next = await update(successor, historyId(boot, "after-crash"), nextGeneration); await document(ingress.path, nextGeneration);
     releasedDescriptors(await successor.finish()); successor = undefined;
     assert.equal(await readFile(owner.lockFile, "utf8"), "", "normal close clears only the ingress owner record");
+    if (history !== undefined) { assert.equal((await state(campaign.connection, domain)).history?.era, "1"); }
     assert.deepEqual(await readFile(ingress.document), documentBytes);
     result = { killedPid: owner.native.pid, staleSocket: { device: stale.dev, inode: stale.ino },
-      canonicalHead: canonical.head, recoveredHead: boot.head, originalReceipt: original,
+      canonicalHead: canonical.head, recoveredHead: boot.head, historyBeforeAndAfterCrash: boot.history, originalReceipt: original,
       nextPublication: next["request"], oldHeldInvocationRejected: true, userBytesPreserved: true };
   } catch (cause) { primary = cause; }
   const cleanupFailures: unknown[] = [];
@@ -262,16 +299,8 @@ export async function staleIngressRecovery(campaign: Campaign): Promise<unknown>
   // inode, and only after every owner process has exited. Never unlink a foreign
   // replacement just because it occupies this fixture pathname.
   if (successorStopped) {
-    try {
-      const remaining = await lstat(ingress.path);
-      assert.ok(remaining.isSocket(), "stale-ingress-cleanup-path-is-socket");
-      const originalSocket = remaining.dev === stale.dev && remaining.ino === stale.ino;
-      const successorSocket = successorSocketIdentity !== undefined && remaining.dev === successorSocketIdentity.dev && remaining.ino === successorSocketIdentity.ino;
-      assert.ok(originalSocket || successorSocket, "stale-ingress-cleanup-refuses-unowned-path");
-      await unlink(ingress.path);
-    } catch (cause) {
-      if (!(cause instanceof Error && "code" in cause && cause.code === "ENOENT")) { cleanupFailures.push(cause); }
-    }
+    try { await clearStoppedIngress(ingress.path, stale, successorSocketIdentity); }
+    catch (cause) { cleanupFailures.push(cause); }
   }
   if (primary !== undefined) {
     const failure = primary instanceof Error ? primary : new Error("stale ingress recovery failed", { cause: primary });
@@ -397,3 +426,6 @@ export async function prematureIngressRelease(campaign: Campaign): Promise<unkno
   releasedDescriptors(await owner.finish(closing)); assert.deepEqual(await readFile(ingress.document), documentBytes);
   return { defect: "unlink-only-before-original-work-drained", independentNativeBind: "unexpectedly-acquired", witness: "rejected", normalOriginalSettlement: true };
 }
+
+/** Existing native E2 oracles shared with the opt-in history profile. */
+export const renewalCaseSupport = { paths, exchange, document, retained, exclusive, releasedDescriptors, foreignEndpoint, staleIngressRecovery };

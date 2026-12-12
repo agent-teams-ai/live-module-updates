@@ -3,7 +3,9 @@ import type { Head } from "./models.ts";
 import type { InvocationOutcome, InvocationRefusal, ModuleEntry } from "./ports/invocation.ts";
 import type { CleanupReport, GenerationControl, GenerationReservation } from "./ports/lifetime.ts";
 
-function refused(reason: InvocationRefusal): Promise<{ readonly status: "refused"; readonly reason: InvocationRefusal }> {
+type RefusalWithoutCause = Exclude<InvocationRefusal, "authority-unavailable">;
+
+function refused(reason: RefusalWithoutCause): Promise<{ readonly status: "refused"; readonly reason: RefusalWithoutCause }> {
   return Promise.resolve({ status: "refused", reason });
 }
 

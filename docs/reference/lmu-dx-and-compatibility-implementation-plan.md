@@ -31,8 +31,10 @@ summary: Scoped implementation and delivery plan for frozen 0.2 caller compatibi
 Текущий статус этого документа: **A–D реализованы; локальные exact-Node gates,
 hosted source CI на обоих Node и реальный published reader прошли**.
 Три implementation/evidence review rounds завершены без открытых material
-findings. Final-head gates и resulting-main delivery
-закрываются в [PR #68](https://github.com/agent-teams-ai/live-module-updates/pull/68).
+findings. [PR #68](https://github.com/agent-teams-ai/live-module-updates/pull/68)
+слит в main как `a9ec4a45584c2c491d29ae40a3f2a74ed057745d`.
+Следующий назначенный increment принадлежит [pre-adoption foundation plan](lmu-pre-adoption-foundation-implementation-plan.md);
+он не открывает заново завершённые A–D.
 Review и delivery ledger ниже меняются только после соответствующего наблюдения. Plan не является
 доказательством успешного CI, опубликованной установки или product readiness.
 

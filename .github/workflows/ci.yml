@@ -151,6 +151,89 @@ jobs:
           test "$(sudo systemctl show "$LMU_DISPLAY_UNIT" --value -p MainPID)" -gt 0
       - name: Execute every native library gate
         run: pnpm check
+      - name: Capture the original qualified private archive
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { createHash } from "node:crypto";
+          import { execFileSync } from "node:child_process";
+          import { readFile, writeFile } from "node:fs/promises";
+          import { basename } from "node:path";
+          const source = process.env.QUALIFICATION_SOURCE_SHA;
+          assert.match(source, /^[a-f0-9]{40}$/u);
+          assert.equal(execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(), source);
+          const evidence = ".qualification/evidence/";
+          const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
+          const sri = bytes => "sha512-" + createHash("sha512").update(bytes).digest("base64");
+          const packedBytes = await readFile(evidence + "packed-consumers.json");
+          const producerBytes = await readFile(evidence + "postgres-authority/archive-provenance.json");
+          const nativeResults = await readFile(evidence + "postgres-authority/results.json");
+          assert.equal(JSON.parse(nativeResults.toString("utf8")).complete, true);
+          const packed = JSON.parse(packedBytes.toString("utf8"));
+          const producer = JSON.parse(producerBytes.toString("utf8"));
+          assert.equal(packed.source, source);
+          assert.equal(producer.sourceCommit, source);
+          assert.equal(packed.node, process.version);
+          assert.equal(producer.node, process.version);
+          assert.equal(packed.compiler, producer.compiler);
+          assert.equal(packed.input.kind, "freshly-packed-producer");
+          const filename = packed.artifact.filename;
+          assert.equal(filename, basename(filename));
+          assert.equal(filename, "live-module-updates-0.3.0.tgz");
+          assert.equal(producer.archive, filename);
+          const ordinaryArchive = await readFile(evidence + filename);
+          const postgresArchive = await readFile(evidence + "postgres-authority/" + filename);
+          assert.deepEqual(ordinaryArchive, postgresArchive, "ordinary and PostgreSQL original archives differ");
+          assert.equal(sha256(ordinaryArchive), packed.artifact.sha256);
+          assert.equal(sri(ordinaryArchive), packed.artifact.integrity);
+          assert.equal(producer.archiveSha256, packed.artifact.sha256);
+          assert.equal(producer.archiveIntegrity, packed.artifact.integrity);
+          assert.deepEqual(Object.keys(producer.packedSha256).toSorted(),
+            packed.artifact.files.map(path => "package/" + path).toSorted());
+          const inputSha256 = {};
+          for (const path of ["package.json", "pnpm-lock.yaml", "tsconfig.build.json",
+            "tsconfig.json", "toolchain.config.json", "LICENSE", "README.md"]) {
+            const bytes = await readFile(path);
+            assert.deepEqual(bytes, execFileSync("git", ["show", source + ":" + path]),
+              "source input changed after checkout: " + path);
+            inputSha256[path] = sha256(bytes);
+          }
+          assert.equal(inputSha256["pnpm-lock.yaml"], packed.rootLockSha256);
+          for (const path of ["package.json", "LICENSE", "README.md"]) {
+            assert.equal(inputSha256[path], producer.packedSha256["package/" + path]);
+          }
+          const sourceInputs = Buffer.from(JSON.stringify({
+            schemaVersion: 1, kind: "original-ci-archive-source-inputs", sourceCommit: source,
+            node: process.version, compiler: producer.compiler, inputSha256,
+            archive: filename, archiveSha256: packed.artifact.sha256,
+            archiveIntegrity: packed.artifact.integrity, archiveBytes: ordinaryArchive.length,
+            originalArchivePaths: [filename, "postgres-authority/" + filename],
+            originalArchivesIdentical: true, signedAttestation: false,
+          }, null, 2) + "\n");
+          await writeFile(evidence + "archive-source-inputs.json", sourceInputs, { flag: "wx" });
+          const files = [
+            { name: filename, bytes: ordinaryArchive },
+            { name: "packed-consumers.json", bytes: packedBytes },
+            { name: "archive-provenance.json", bytes: producerBytes },
+            { name: "archive-source-inputs.json", bytes: sourceInputs },
+            { name: "postgres-results.json", bytes: nativeResults },
+          ].map(file => ({ ...file, encoded: file.bytes.toString("base64") }));
+          const identity = { source, node: process.version, run: process.env.GITHUB_RUN_ID,
+            attempt: process.env.GITHUB_RUN_ATTEMPT, event: process.env.GITHUB_EVENT_NAME };
+          console.log("LMU_DELIVERY_MANIFEST " + JSON.stringify({ ...identity,
+            files: files.map(file => ({ name: file.name, bytes: file.bytes.length,
+              sha256: sha256(file.bytes), chunks: Math.ceil(file.encoded.length / 12000) })),
+            scope: "Original post-check bytes; workflow conclusion must be verified separately.",
+          }));
+          for (const file of files) {
+            const chunks = Math.ceil(file.encoded.length / 12000);
+            for (let index = 0; index < chunks; index += 1) {
+              console.log("LMU_DELIVERY_CHUNK " + JSON.stringify({ ...identity, name: file.name,
+                index, chunks, data: file.encoded.slice(index * 12000, (index + 1) * 12000) }));
+            }
+          }
+          JS
       - name: Stop the original native display and retain its journal
         if: always() && steps.desktop_display.outcome != 'skipped'
         shell: bash

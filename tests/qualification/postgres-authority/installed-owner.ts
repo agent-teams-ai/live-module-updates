@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { historyId } from "./history.ts";
 import { randomUUID } from "node:crypto";
 import { closeSync, fstatSync, openSync, readSync } from "node:fs";
 import { mkdir, rmdir } from "node:fs/promises";
@@ -74,7 +75,7 @@ class InstalledGeneration {
   #verification: Promise<ArtifactDescription> | undefined;
   #preparation: Promise<void> | undefined;
   #verificationFailure: unknown;
-  #preEffectCapacityRefused = false;
+  #preEffectCapacityRefusal: "acquisition-capacity" | "history-capacity" | undefined;
   constructor(owners: Owners, environment: ArtifactEnvironment, installation: InstallationSelection, options: GenerationOptions) {
     this.#owners = owners; this.#environment = environment; this.#selection = installation;
     this.#acquisition = options.acquisition; this.#baseline = options.baseline; this.#retainFirstClose = options.retainFirstClose;
@@ -101,7 +102,7 @@ class InstalledGeneration {
         const admitted = await this.#owners.authority.beginAcquisition(this.#acquisition);
         if (admitted.status === "refused") {
           this.#reservation = "none";
-          this.#preEffectCapacityRefused = admitted.reason === "acquisition-capacity";
+          if (admitted.reason === "acquisition-capacity" || admitted.reason === "history-capacity") { this.#preEffectCapacityRefusal = admitted.reason; }
         }
         requireAcquisition(admitted); this.#reservation = "accepted"; this.#requireOpen();
         await mkdir(dirname(this.#acquisition.path), { mode: 0o700 }); this.#directory = true; this.#requireOpen();
@@ -272,13 +273,13 @@ class InstalledGeneration {
   }
   observationProbe = (): void => { assert.ok(this.#native && this.#cohort === undefined); this.#native.probe(); };
   release = (): Promise<CleanupReport> => this.#scope.control.close();
-  preEffectCapacityRefused(): boolean {
-    return this.#preEffectCapacityRefused && this.#reservation === "none" && !this.#directory && this.#native === undefined;
+  preEffectCapacityRefusal(): "acquisition-capacity" | "history-capacity" | undefined {
+    return this.#reservation === "none" && !this.#directory && this.#native === undefined ? this.#preEffectCapacityRefusal : undefined;
   }
 }
 
 export type BootstrapResult = { readonly status: "ready"; readonly owner: InstalledGeneration }
-  | { readonly status: "refused"; readonly reason: "acquisition-capacity" };
+  | { readonly status: "refused"; readonly reason: "acquisition-capacity" | "history-capacity" };
 
 /** Purpose-specific signed document Host policy over the same canonical authority. */
 export function installedDocuments(owners: Owners) {
@@ -308,9 +309,9 @@ export function installedDocuments(owners: Owners) {
   // original acquisition IDs. Failed cleanup never drops its concrete owner.
   const coldOwners = new Map<string, InstalledGeneration>();
   function acquisition(installation: InstallationSelection, purpose: AcquisitionSelection["purpose"],
-    commandId: string | null, acquisitionId = "acq-" + randomUUID()): AcquisitionSelection {
+    commandId: string | null, acquisitionId = historyId(owners.authority.inspect(), "acq-" + randomUUID())): AcquisitionSelection {
     return { acquisitionId, purpose, commandId, artifactId: installation.artifactId, sourceId: installation.sourceId,
-      generation: installation.generation, path: join(owners.config.directory, acquisitionId, "note.txt") };
+      generation: installation.generation, path: join(owners.config.directory, encodeURIComponent(acquisitionId), "note.txt") };
   }
   async function byGeneration(generation: string): Promise<InstallationRecord> {
     const state = await owners.authority.installedState();
@@ -351,12 +352,13 @@ export function installedDocuments(owners: Owners) {
           "installed bootstrap failed with retained custody", { cause });
       }
       coldOwners.delete(original.acquisitionId);
-      if (owner.preEffectCapacityRefused() && cleanup.value.settled) { return { status: "refused", reason: "acquisition-capacity" }; }
+      const refusal = owner.preEffectCapacityRefusal();
+      if (refusal !== undefined && cleanup.value.settled) { return { status: "refused", reason: refusal }; }
       throw cause;
     }
   }
   async function publication(generation: string): Promise<PublicationInstallation> {
-    const installation = await byGeneration(generation); const acquisitionId = "acq-" + randomUUID();
+    const installation = await byGeneration(generation); const acquisitionId = historyId(owners.authority.inspect(), "acq-" + randomUUID());
     return { sourceId: installation.sourceId, acquisitionId };
   }
   function preparation(request: PublicationRequest) {

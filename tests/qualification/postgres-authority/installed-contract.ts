@@ -116,7 +116,7 @@ function head(value: unknown): AuthoritySnapshot["head"] {
   const r = fields(value, ["generationId", "revision"]); const revision = string(r["revision"]);
   assert.match(revision, /^head\/\d+$/u); return { generationId: generation(r["generationId"]), revision };
 }
-function basis(value: unknown): string { const result = string(value); assert.match(result, /^basis\/\d+$/u); return result; }
+function basis(value: unknown): string { const result = string(value); assert.match(result, /^basis\/(?:[A-Z0-9]{1,8}\/\d+\/)?\d+$/u); return result; }
 
 export function parseArtifactReference(value: unknown): ArtifactReference {
   bytes(value, 16 * 1024);

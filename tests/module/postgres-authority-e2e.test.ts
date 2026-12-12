@@ -18,6 +18,8 @@ import { createEfRegistry, nativeReleases, selectedRegistryTools } from "./ef-re
 import { digest, root } from "./pack-operation.ts";
 import { cohortOwnerControls, cohortOwnerNames, runCohortOwnerCases } from "./postgres-cohort-owner-cases.ts";
 import { capacityNames, runCapacityCases } from "./postgres-capacity-cases.ts";
+import { historyNames, runHistoryCases } from "./postgres-history-cases.ts";
+import { historyNativeNames, runHistoryNativeCases } from "./postgres-history-native-cases.ts";
 import { preparePostgresFixture } from "./postgres-package-fixture.ts";
 import { installedArtifactReference as reference, installedPluginInputs } from "./postgres-plugin-inputs.ts";
 
@@ -135,6 +137,43 @@ async function settleCampaign(fixture: Fixture, native: NativeOwners, failures: 
   if (failures.length > 0) { await reportCampaignFailure(fixture, failures, { ...custody, removed }); }
 }
 
+async function nativeSourceHashes(schema: string): Promise<Record<string, string>> {
+  const sources: Record<string, string> = { "schema.sql": digest(schema) };
+  for (const path of ["tests/qualification/postgres-authority/scenarios.ts", "tests/qualification/postgres-authority/renewal-scenarios.ts",
+    "tests/qualification/postgres-authority/history.ts", "tests/module/postgres-history-cases.ts",
+    "tests/qualification/postgres-authority/host-close.ts",
+    "tests/module/postgres-history-native-cases.ts",
+    "tests/qualification/postgres-authority/scenario-support.ts", "tests/qualification/postgres-authority/installed-lifecycle-cases.ts",
+    "tests/qualification/postgres-authority/installed-plugin-assertions.ts",
+    "tests/qualification/postgres-authority/cohort-scenarios.ts", "tests/qualification/postgres-authority/cohort-owner.ts",
+    "tests/qualification/postgres-authority/cohort-owner-check.ts", "tests/qualification/postgres-authority/cohort-owner-probe.ts",
+    "tests/qualification/postgres-authority/cohort-proxy.ts", "tests/qualification/postgres-authority/cohort-wire.ts",
+    "tests/qualification/postgres-authority/cohort-child.ts", "tests/qualification/postgres-authority/cohort-generation.ts",
+    "tests/qualification/composed-document/src/features/document-runtime/application/use-cases/consume-document-stream.ts",
+    "tests/qualification/composed-document/src/features/document-runtime/application/ports/document-stream/contract.ts",
+    "tests/qualification/composed-document/hosts/observation/policy.ts", "tests/qualification/composed-document/hosts/decoration/policy.ts",
+    "tests/qualification/plugin-contract/plugin-contract.ts", "tests/qualification/plugin-contract/plugin-points.ts",
+    "tests/qualification/plugin-contract/plugin-planning.ts", "tests/qualification/plugin-contract/plugin-author.ts",
+    "tests/qualification/postgres-authority/observation-bridge.ts", "tests/module/postgres-plugin-inputs.ts",
+    "tests/module/postgres-cohort-owner-cases.ts",
+    "tests/qualification/postgres-authority/installed-owner.ts", "tests/qualification/postgres-authority/installed-contract.ts",
+    "tests/qualification/postgres-authority/management.ts", "tests/qualification/postgres-authority/management-cases.ts",
+    "tests/qualification/postgres-authority/management-wire.ts", "tests/qualification/postgres-authority/management-ingress.ts",
+    "tests/qualification/desktop-document/main.ts", "tests/qualification/desktop-document/preload.ts",
+    "tests/qualification/desktop-document/renderer.ts", "tests/qualification/desktop-document/management-client.ts",
+    "tests/module/desktop-cases.ts", "tests/module/desktop-lifecycle-cases.ts", "tests/module/desktop-receiver-cases.ts",
+    "tests/module/desktop-support.ts", "tests/module/desktop-package-fixture.ts", "tests/module/desktop-inputs.ts",
+    "tests/module/desktop-custom-view-case.ts", "tests/qualification/desktop-guest/delivery.ts",
+    "tests/qualification/postgres-authority/artifact-generation.ts", "tests/qualification/postgres-authority/artifact-loader.ts",
+    "tests/qualification/postgres-authority/signed-document-composition.ts",
+    "tests/module/postgres-authority-e2e.test.ts", "tests/module/postgres-capacity-cases.ts", "tests/module/postgres-package-fixture.ts", "tests/module/ef-registry.ts",
+    "tests/module/ef-package-fixture.ts", "tests/qualification/portable-document/consumer/author-document.ts",
+    "tests/module/fixtures/author/document-view.ts.txt"]) {
+    sources[path] = digest(await readFile(join(root, path)));
+  }
+  return sources;
+}
+
 await test("installed LMU with PostgreSQL authority, signed lifecycle and native Desktop management", { timeout: 600_000 }, async context => {
   assert.equal(process.platform, "linux"); assert.equal(process.arch, "x64");
   const directory = process.env["EF_ARTIFACT_TOOLS_DIR"];
@@ -156,36 +195,7 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
     cluster = await startPostgres();
     const schema = await readFile(join(root, "tests/qualification/postgres-authority/schema.sql"), "utf8");
     await sql(cluster.connection, schema);
-    const sources: Record<string, string> = { "schema.sql": digest(schema) };
-    for (const path of ["tests/qualification/postgres-authority/scenarios.ts", "tests/qualification/postgres-authority/renewal-scenarios.ts",
-      "tests/qualification/postgres-authority/scenario-support.ts", "tests/qualification/postgres-authority/installed-lifecycle-cases.ts",
-      "tests/qualification/postgres-authority/installed-plugin-assertions.ts",
-      "tests/qualification/postgres-authority/cohort-scenarios.ts", "tests/qualification/postgres-authority/cohort-owner.ts",
-      "tests/qualification/postgres-authority/cohort-owner-check.ts", "tests/qualification/postgres-authority/cohort-owner-probe.ts",
-      "tests/qualification/postgres-authority/cohort-proxy.ts", "tests/qualification/postgres-authority/cohort-wire.ts",
-      "tests/qualification/postgres-authority/cohort-child.ts", "tests/qualification/postgres-authority/cohort-generation.ts",
-      "tests/qualification/composed-document/src/features/document-runtime/application/use-cases/consume-document-stream.ts",
-      "tests/qualification/composed-document/src/features/document-runtime/application/ports/document-stream/contract.ts",
-      "tests/qualification/composed-document/hosts/observation/policy.ts", "tests/qualification/composed-document/hosts/decoration/policy.ts",
-      "tests/qualification/plugin-contract/plugin-contract.ts", "tests/qualification/plugin-contract/plugin-points.ts",
-      "tests/qualification/plugin-contract/plugin-planning.ts", "tests/qualification/plugin-contract/plugin-author.ts",
-      "tests/qualification/postgres-authority/observation-bridge.ts", "tests/module/postgres-plugin-inputs.ts",
-      "tests/module/postgres-cohort-owner-cases.ts",
-      "tests/qualification/postgres-authority/installed-owner.ts", "tests/qualification/postgres-authority/installed-contract.ts",
-      "tests/qualification/postgres-authority/management.ts", "tests/qualification/postgres-authority/management-cases.ts",
-      "tests/qualification/postgres-authority/management-wire.ts", "tests/qualification/postgres-authority/management-ingress.ts",
-      "tests/qualification/desktop-document/main.ts", "tests/qualification/desktop-document/preload.ts",
-      "tests/qualification/desktop-document/renderer.ts", "tests/qualification/desktop-document/management-client.ts",
-      "tests/module/desktop-cases.ts", "tests/module/desktop-lifecycle-cases.ts", "tests/module/desktop-receiver-cases.ts",
-      "tests/module/desktop-support.ts", "tests/module/desktop-package-fixture.ts", "tests/module/desktop-inputs.ts",
-      "tests/module/desktop-custom-view-case.ts", "tests/qualification/desktop-guest/delivery.ts",
-      "tests/qualification/postgres-authority/artifact-generation.ts", "tests/qualification/postgres-authority/artifact-loader.ts",
-      "tests/qualification/postgres-authority/signed-document-composition.ts",
-      "tests/module/postgres-authority-e2e.test.ts", "tests/module/postgres-capacity-cases.ts", "tests/module/postgres-package-fixture.ts", "tests/module/ef-registry.ts",
-      "tests/module/ef-package-fixture.ts", "tests/qualification/portable-document/consumer/author-document.ts",
-      "tests/module/fixtures/author/document-view.ts.txt"]) {
-      sources[path] = digest(await readFile(join(root, path)));
-    }
+    const sources = await nativeSourceHashes(schema);
     await writeFile(join(fixture.destination, "native-identities.json"), JSON.stringify({ ...fixture.identities,
       postgres: cluster.versions, flock: execFileSync("flock", ["--version"], { encoding: "utf8" }).trim(), sources,
       tools: nativeReleases, desktop: desktopFixture.evidence,
@@ -245,6 +255,20 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
     });
     assert.deepEqual(capacityRows.map(row => row.name), capacityNames); assert.ok(capacityRows.every(row => row.outcome === "passed"));
     rows = [...installedHistory, ...capacityRows];
+    const beforeHistory = rows;
+    const historyRows = await runHistoryCases(campaign, async progress => {
+      context.diagnostic(progress.at(-1)?.name ?? "quiescent history eras campaign");
+      await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows: [...beforeHistory, ...progress] }, null, 2) + "\n");
+    });
+    assert.deepEqual(historyRows.map(row => row.name), historyNames); assert.ok(historyRows.every(row => row.outcome === "passed"));
+    rows = [...beforeHistory, ...historyRows];
+    const beforeHistoryNative = rows;
+    const historyNativeRows = await runHistoryNativeCases(campaign, input, async progress => {
+      context.diagnostic(progress.at(-1)?.name ?? "native history era lifecycle campaign");
+      await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows: [...beforeHistoryNative, ...progress] }, null, 2) + "\n");
+    });
+    assert.deepEqual(historyNativeRows.map(row => row.name), historyNativeNames); assert.ok(historyNativeRows.every(row => row.outcome === "passed"));
+    rows = [...beforeHistoryNative, ...historyNativeRows];
     const lifecycleRows = rows;
     const desktopRows = await runDesktopCases(campaign, desktop, input, async progress => {
       context.diagnostic(progress.at(-1)?.name ?? "native Desktop campaign");
@@ -267,7 +291,7 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
     rows = [...rows, ...ownerRows];
     await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows }, null, 2) + "\n");
     assert.equal(new Set(rows.map(row => row.name)).size, rows.length, "native evidence rows must name distinct executed cases");
-    assert.equal(rows.filter(row => row.outcome === "passed").length, 41 + cohortNames.length + cohortOwnerNames.length);
+    assert.equal(rows.filter(row => row.outcome === "passed").length, 41 + cohortNames.length + cohortOwnerNames.length + historyNames.length + historyNativeNames.length);
     assert.equal(rows.filter(row => row.outcome === "rejected").length, 8 + cohortControls.length + cohortOwnerControls.length);
     assert.equal(campaign.orphanClients.size, 0, "a deliberately orphaned native SQL client is still unsettled");
     await writeFile(join(fixture.destination, "postgres-server.log"), await cluster.log());

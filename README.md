@@ -34,7 +34,7 @@ implementation and its acceptance evidence in one place.
 
 The active assignment is **LMU only**, under the existing cooperative and
 dual-Node private profiles. Use the
-[DX and compatibility implementation plan](docs/reference/lmu-dx-and-compatibility-implementation-plan.md)
+[pre-adoption foundation implementation plan](docs/reference/lmu-pre-adoption-foundation-implementation-plan.md)
 for the assigned increment, the [LMU-only map](docs/plans/competitive-extension-implementation-plan.md#lmu-only-continuation--2026-12-11)
 for owner boundaries and earlier checkpoints, and [bootstrap status](BOOTSTRAP.md)
 for repository admission.
@@ -42,7 +42,9 @@ for repository admission.
 plugin, execution or product responsibilities into LMU. Runtime and Custody
 Keeper development are paused until the owner explicitly says **“ГО”**.
 
-The private **0.2.0** implementation provides `UpdateHandle.firstPublication`: await the
+The current private **0.3.0** source cohort includes the pre-adoption refusal-type
+correction described in the [migration and change log](docs/architecture/cooperative-operation-usage.md#private-03-migration-and-change-log).
+It also provides `UpdateHandle.firstPublication`, introduced in 0.2: await the
 first actual publication or lookup observation without waiting for predecessor
 retirement. An `unknown` result remains the original first observation; current
 knowledge, useful adoption and actual resource release have separate contracts.

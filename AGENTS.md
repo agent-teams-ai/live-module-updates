@@ -9,7 +9,7 @@ first. For application foundation and reusable plugins, read the
 [delivery plan](docs/plans/foundation-delivery-plan.md). Read the
 [operation proposal](docs/architecture/operation.md) and
 [open decisions](docs/decisions/open-decisions.md) before changing dynamic scope.
-For the assigned increment, start with the [DX and compatibility implementation plan](docs/reference/lmu-dx-and-compatibility-implementation-plan.md),
+For the assigned increment, start with the [pre-adoption foundation implementation plan](docs/reference/lmu-pre-adoption-foundation-implementation-plan.md),
 then its selected lane and exact unfinished step. The [LMU-only continuation](docs/plans/competitive-extension-implementation-plan.md#lmu-only-continuation--2026-12-11)
 retains owner boundaries and earlier completion checkpoints.
 Runtime and Custody Keeper development, including new TEST or integration work,

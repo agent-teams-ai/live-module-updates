@@ -9,8 +9,10 @@ import { parseAcquisition, parseAcquisitionResult, parseCleanup, parseDescriptio
   type InstallOutcome, type ManagementLookup, type ManagementRequest, type ManagementResult, type NativeBinding, type PublicationInstallation } from "./installed-contract.ts";
 import { identifier, parseReceipt, parseRequest, parseState, record, string, transaction, type BarrierPhase, type Emit, type MutationKind, type NativeBarrier, type State } from "./protocol.ts";
 import { managementSnapshotSql, parseCanonicalManagement, type CanonicalManagement } from "./management.ts";
+import { parseHistoryPolicy, parseHistoryRequest, type HistoryAction, type HistoryPolicy, type HistoryRequest } from "./history.ts";
 
 type NativePayload = PublicationRequest | ManagementRequest
+  | { readonly operation: "history"; readonly action: HistoryAction; readonly request: HistoryRequest }
   | { readonly operation: "accept"; readonly request: PublicationRequest; readonly binding: PublicationInstallation | null }
   | { readonly operation: "finalize"; readonly request: ManagementRequest; readonly acquisitionId: string; readonly outcome: InstallOutcome }
   | { readonly operation: "acquire"; readonly selection: AcquisitionSelection }
@@ -46,10 +48,15 @@ export class PostgresAuthority implements UpdateAuthority {
     this.#connection = connection; this.#state = state; this.#domain = state.domainId;
     this.#epoch = state.ownerEpoch; this.#emit = emit; this.#unsafeGate = unsafeGate;
   }
-  static async acquire(connection: PgConnection, domain: string, emit: Emit, unsafeGate = false, profile: InstalledProfile = "pure-document"): Promise<PostgresAuthority> {
+  static async acquire(connection: PgConnection, domain: string, emit: Emit, unsafeGate = false,
+    options: { readonly profile?: InstalledProfile; readonly history?: HistoryPolicy } = {}): Promise<PostgresAuthority> {
+    const { profile = "pure-document", history } = options;
     const applicationName = "lmu/acquire/" + process.pid + "/" + randomUUID().slice(0, 16);
-    const input = transaction("test_lmu_authority.acquire(:'domain', :'profile')", applicationName);
-    const original = startSql(connection, input.text, { ...input.variables, domain, profile });
+    const expression = history === undefined ? "test_lmu_authority.acquire(:'domain', :'profile')"
+      : "test_lmu_authority.acquire_history(:'domain', :'profile', :'policy'::jsonb)";
+    const input = transaction(expression, applicationName);
+    const original = startSql(connection, input.text, { ...input.variables, domain, profile,
+      ...(history === undefined ? {} : { policy: JSON.stringify(parseHistoryPolicy(history)) }) });
     emit({ type: "acquire-started", pid: original.pid, applicationName });
     const state = parseState(JSON.parse(await original.completed));
     return new PostgresAuthority(connection, state, emit, unsafeGate);
@@ -69,6 +76,14 @@ export class PostgresAuthority implements UpdateAuthority {
   async close(): Promise<{ readonly complete: boolean; readonly unresolved: number }> {
     this.#closed = true;
     this.#held?.resolve(); this.#held = undefined;
+    return await this.#joinCalls();
+  }
+  /** Host seals command admission before this join; SQL owner remains for rollover. */
+  async joinHistoryCalls(): Promise<{ readonly complete: boolean; readonly unresolved: number }> {
+    assert.ok(!this.#closed && this.#state.history !== undefined);
+    return await this.#joinCalls();
+  }
+  async #joinCalls(): Promise<{ readonly complete: boolean; readonly unresolved: number }> {
     // Joining the original native calls is separate from visibility. A failed
     // client still leaves its uncertainty token; client exit is not SQL absence.
     while (this.#calls.size > 0) {
@@ -176,20 +191,21 @@ export class PostgresAuthority implements UpdateAuthority {
   lookup = (request: PublicationRequest): Promise<ReceiptLookup> => this.#track(this.#lookup(request));
   async #lookup(request: PublicationRequest): Promise<ReceiptLookup> {
     const value: unknown = JSON.parse(await sql(this.#connection,
-      "SELECT coalesce((SELECT receipt FROM test_lmu_authority.intents WHERE domain_id=:'domain' AND kind='publication' AND attempt_id=:'attempt' AND request=:'request'::jsonb),'null'::jsonb);",
+      "SELECT coalesce((SELECT receipt FROM test_lmu_authority.intents WHERE domain_id=:'domain' AND kind='publication' AND attempt_id=:'attempt' AND request=:'request'::jsonb AND (history_era IS NULL OR history_era>(SELECT history_expired_through FROM test_lmu_authority.domains WHERE domain_id=:'domain'))),'null'::jsonb);",
       { domain: this.#domain, attempt: request.attemptId, request: JSON.stringify(request) }));
     return value === null ? { status: "unknown" } : { status: "known", receipt: parseReceipt(value) };
   }
   intent(request: PublicationRequest): Promise<Record<string, unknown> | undefined> { return this.#track(this.#intent(request)); }
   findIntent(attempt: string): Promise<Record<string, unknown> | undefined> {
     return this.#track(sql(this.#connection,
-      "SELECT coalesce((SELECT jsonb_build_object('phase',phase,'receipt',receipt,'request',request,'kind',kind,'binding',binding) FROM test_lmu_authority.intents WHERE domain_id=:'domain' AND attempt_id=:'attempt'),'null'::jsonb);",
+      "SELECT coalesce((SELECT jsonb_build_object('phase',phase,'receipt',receipt,'request',request,'kind',kind,'binding',binding) FROM test_lmu_authority.intents WHERE domain_id=:'domain' AND attempt_id=:'attempt' AND (history_era IS NULL OR history_era>(SELECT history_expired_through FROM test_lmu_authority.domains WHERE domain_id=:'domain'))),'null'::jsonb);",
       { domain: this.#domain, attempt }).then(text => { const value: unknown = JSON.parse(text); return value === null ? undefined : record(value); }));
   }
-  async #intent(request: PublicationRequest | ManagementRequest, binding?: PublicationInstallation | null): Promise<Record<string, unknown> | undefined> {
+  async #intent(request: PublicationRequest | ManagementRequest, binding?: PublicationInstallation | null, includeExpired = false): Promise<Record<string, unknown> | undefined> {
     const value: unknown = JSON.parse(await sql(this.#connection,
       "SELECT coalesce((SELECT jsonb_build_object('phase',phase,'receipt',receipt,'request',request) FROM test_lmu_authority.intents WHERE domain_id=:'domain' AND attempt_id=:'attempt' AND request=:'request'::jsonb"
-      + (binding === undefined ? "" : " AND binding IS NOT DISTINCT FROM nullif(:'binding'::jsonb,'null'::jsonb)") + "),'null'::jsonb);",
+      + (binding === undefined ? "" : " AND binding IS NOT DISTINCT FROM nullif(:'binding'::jsonb,'null'::jsonb)")
+      + (includeExpired ? "" : " AND (history_era IS NULL OR history_era>(SELECT history_expired_through FROM test_lmu_authority.domains WHERE domain_id=:'domain'))") + "),'null'::jsonb);",
       { domain: this.#domain, attempt: request.attemptId, request: JSON.stringify(request), ...(binding === undefined ? {} : { binding: JSON.stringify(binding) }) }));
     return value === null ? undefined : record(value);
   }
@@ -206,8 +222,8 @@ export class PostgresAuthority implements UpdateAuthority {
     catch { return { status: "unknown" }; }
   }
   lookupManagement(input: ManagementRequest): Promise<ManagementLookup> { return this.#track(this.#lookupManagement(parseManagement(input))); }
-  async #lookupManagement(request: ManagementRequest): Promise<ManagementLookup> {
-    const original = await this.#intent(request);
+  async #lookupManagement(request: ManagementRequest, includeExpired = false): Promise<ManagementLookup> {
+    const original = await this.#intent(request, undefined, includeExpired);
     return original === undefined || original["receipt"] === null ? { status: "unknown" }
       : { status: "known", receipt: parseManagementReceipt(original["receipt"]) };
   }
@@ -267,15 +283,46 @@ export class PostgresAuthority implements UpdateAuthority {
       { domain: this.#domain, request: JSON.stringify(payload) });
     assert.ok(value === "t" || value === "f"); return value === "t";
   }
+  expiredHistory(attempt: string): Promise<boolean> {
+    if (this.#state.history === undefined) { return Promise.resolve(false); }
+    return this.#track(sql(this.#connection,
+      "SELECT test_lmu_authority.history_expired(d,:'attempt') FROM test_lmu_authority.domains d WHERE domain_id=:'domain';",
+    { domain: this.#domain, attempt: identifier(attempt) }).then(value => { assert.ok(value === "t" || value === "f"); return value === "t"; }));
+  }
+  historyState(): Promise<Record<string, unknown>> {
+    return this.#track(sql(this.#connection, "SELECT test_lmu_authority.history_state(:'domain');", { domain: this.#domain })
+      .then(value => record(JSON.parse(value))));
+  }
+  async historyControl(action: HistoryAction, request: HistoryRequest): Promise<Record<string, unknown>> {
+    if ([...this.#flights.values()].some(flight => flight.kind === "history")) { return { status: "pending", reason: "history-control-unsettled" }; }
+    const functions = { seal: "history_seal", rollover: "history_rollover", cutoff: "history_cutoff", delete: "history_delete" } as const;
+    try {
+      return record(await this.#mutation("history", "test_lmu_authority." + functions[action]
+        + "(:'domain', :'epoch'::bigint, :'request'::jsonb->'request')",
+      { operation: "history", action, request: parseHistoryRequest(request) }));
+    } catch { return { status: "unknown" }; }
+  }
+  async #historyWitness(payload: Extract<NativePayload, { readonly operation: "history" }>): Promise<boolean> {
+    const selected = payload.action === "seal" || payload.action === "rollover"
+      ? "EXISTS(SELECT 1 FROM test_lmu_authority.history_eras e WHERE e.domain_id=d.domain_id AND e.request=:'request'::jsonb->'request' AND "
+        + (payload.action === "seal" ? "e.seal_receipt" : "e.rollover_receipt") + " IS NOT NULL)"
+      : "(:'request'::jsonb#>>'{request,era}')::bigint <= "
+        + (payload.action === "cutoff" ? "d.history_expired_through" : "d.history_purged_through");
+    const value = await sql(this.#connection, "SELECT EXISTS(SELECT 1 FROM test_lmu_authority.domains d WHERE d.domain_id=:'domain'"
+      + " AND d.history_policy->>'incarnation'=:'request'::jsonb#>>'{request,incarnation}' AND " + selected + ");",
+    { domain: this.#domain, request: JSON.stringify(payload) });
+    assert.ok(value === "t" || value === "f"); return value === "t";
+  }
   async #witness(flight: Flight): Promise<boolean> {
     const payload = flight.payload;
     if (payload === undefined) { return false; }
     if ("operation" in payload) {
-      if (payload.operation === "accept") { return await this.#intent(payload.request, payload.binding) !== undefined; }
-      if (payload.operation === "finalize") { return (await this.#lookupManagement(payload.request)).status === "known"; }
+      if (payload.operation === "history") { return await this.#historyWitness(payload); }
+      if (payload.operation === "accept") { return await this.#intent(payload.request, payload.binding, true) !== undefined; }
+      if (payload.operation === "finalize") { return (await this.#lookupManagement(payload.request, true)).status === "known"; }
       return this.#acquisitionWitness(payload);
     }
-    const original = await this.#intent(payload);
+    const original = await this.#intent(payload, undefined, true);
     if (original === undefined) { return false; }
     if (flight.kind === "intent") { return true; }
     if (flight.kind === "preparation") { return original["phase"] !== "accepted"; }

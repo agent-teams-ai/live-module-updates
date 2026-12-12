@@ -58,6 +58,12 @@ const header = [
 /** Each diagnostic belongs to its own concrete assignment; unrelated errors cannot satisfy it. */
 export const contractVarianceRejections = [
   {
+    name: "authority-refusal-requires-cause",
+    setup: "// A canonical authority read failure retains its cause.",
+    assignment: "export const result: InvocationOutcome<SemanticResult> = { status: 'refused', reason: 'authority-unavailable' };",
+    code: "TS2322",
+  },
+  {
     name: "narrow-facade",
     setup: "declare const narrow: InvocationFacade<readonly [ReadCommand], SemanticResult>;",
     assignment: "export const wide: InvocationFacade<readonly [Command], SemanticResult> = narrow;",

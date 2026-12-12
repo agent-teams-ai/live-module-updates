@@ -10,7 +10,14 @@ CREATE TABLE test_lmu_authority.domains (
   enabled boolean NOT NULL DEFAULT true,
   profile text NOT NULL DEFAULT 'pure-document' CHECK (profile IN ('pure-document','signed-document')),
   current_source_id text,
-  active_acquisition_id text
+  active_acquisition_id text,
+  history_policy jsonb,
+  history_era bigint NOT NULL DEFAULT 0,
+  history_phase text NOT NULL DEFAULT 'open' CHECK (history_phase IN ('open','draining')),
+  history_expired_through bigint NOT NULL DEFAULT -1,
+  history_purged_through bigint NOT NULL DEFAULT -1,
+  history_next_reserved boolean NOT NULL DEFAULT false,
+  history_bootstrap_reserved boolean NOT NULL DEFAULT false
 );
 
 CREATE TABLE test_lmu_authority.intents (
@@ -23,6 +30,11 @@ CREATE TABLE test_lmu_authority.intents (
   receipt jsonb,
   kind text NOT NULL DEFAULT 'publication' CHECK (kind IN ('publication','management')),
   binding jsonb,
+  history_era bigint,
+  history_charge bigint NOT NULL DEFAULT 0,
+  history_slots integer NOT NULL DEFAULT 1,
+  CHECK (history_era IS NULL OR octet_length(request::text) + coalesce(octet_length(receipt::text),0)
+    + coalesce(octet_length(binding::text),0) + 1024 <= history_charge),
   PRIMARY KEY (domain_id, attempt_id),
   UNIQUE (domain_id, generation_id),
   CHECK ((phase = 'settled') = (receipt IS NOT NULL))
@@ -35,6 +47,8 @@ CREATE TABLE test_lmu_authority.installations (
   domain_id text NOT NULL REFERENCES test_lmu_authority.domains,
   source_id text NOT NULL, artifact_id text NOT NULL, generation_id text NOT NULL,
   installation jsonb NOT NULL, description jsonb NOT NULL, removed boolean NOT NULL DEFAULT false,
+  history_era bigint, history_charge bigint NOT NULL DEFAULT 0, generation_used boolean NOT NULL DEFAULT false,
+  CHECK (history_era IS NULL OR octet_length(installation::text) + octet_length(description::text) + 1024 <= history_charge),
   PRIMARY KEY(domain_id,source_id), UNIQUE(domain_id,artifact_id), UNIQUE(domain_id,generation_id)
 );
 CREATE TABLE test_lmu_authority.acquisitions (
@@ -43,6 +57,10 @@ CREATE TABLE test_lmu_authority.acquisitions (
   basis_revision bigint NOT NULL, head jsonb NOT NULL,
   disposition text NOT NULL CHECK (disposition IN ('held','ready','active','retained','disposed')),
   description jsonb, native_binding jsonb, original_cleanup jsonb, current_cleanup jsonb,
+  history_era bigint, history_charge bigint NOT NULL DEFAULT 0,
+  CHECK (history_era IS NULL OR octet_length(selection::text) + octet_length(head::text)
+    + coalesce(octet_length(description::text),0) + coalesce(octet_length(native_binding::text),0)
+    + coalesce(octet_length(original_cleanup::text),0) + coalesce(octet_length(current_cleanup::text),0) + 1024 <= history_charge),
   PRIMARY KEY(domain_id,acquisition_id)
 );
 ALTER TABLE test_lmu_authority.domains ADD FOREIGN KEY(domain_id,current_source_id)
@@ -50,18 +68,39 @@ ALTER TABLE test_lmu_authority.domains ADD FOREIGN KEY(domain_id,current_source_
 ALTER TABLE test_lmu_authority.domains ADD FOREIGN KEY(domain_id,active_acquisition_id)
   REFERENCES test_lmu_authority.acquisitions(domain_id,acquisition_id);
 
+CREATE TABLE test_lmu_authority.history_eras (
+  domain_id text NOT NULL REFERENCES test_lmu_authority.domains,
+  era bigint NOT NULL, phase text NOT NULL CHECK (phase IN ('open','draining','closed','purging')),
+  request jsonb, seal_receipt jsonb, rollover_receipt jsonb, closed_at timestamptz,
+  PRIMARY KEY(domain_id,era),
+  CHECK (coalesce(octet_length(request::text),0) + coalesce(octet_length(seal_receipt::text),0)
+    + coalesce(octet_length(rollover_receipt::text),0) + 1024 <= 16384)
+);
+CREATE FUNCTION test_lmu_authority.basis_for(d test_lmu_authority.domains, revision bigint, era bigint)
+RETURNS text LANGUAGE sql IMMUTABLE AS $$
+  SELECT 'basis/' || CASE WHEN d.history_policy IS NULL THEN '' ELSE d.history_policy->>'incarnation' || '/' || era || '/' END || revision;
+$$;
+
+CREATE FUNCTION test_lmu_authority.history_expired(d test_lmu_authority.domains, value text) RETURNS boolean LANGUAGE sql IMMUTABLE AS $$
+  SELECT CASE WHEN d.history_policy IS NOT NULL AND split_part(value,'/',1)='h'
+    AND split_part(value,'/',2)=d.history_policy->>'incarnation' AND split_part(value,'/',3) ~ '^(0|[1-9][0-9]{0,8})$'
+    THEN split_part(value,'/',3)::bigint <= d.history_expired_through ELSE false END;
+$$;
 CREATE FUNCTION test_lmu_authority.snapshot(d test_lmu_authority.domains)
 RETURNS jsonb LANGUAGE sql IMMUTABLE AS $$
   SELECT jsonb_build_object('domainId', d.domain_id,
     'head', jsonb_build_object('generationId', d.generation_id, 'revision', 'head/' || d.head_revision),
-    'basis', 'basis/' || d.basis_revision, 'stateRevision', d.state_revision::text,
+    'basis', test_lmu_authority.basis_for(d,d.basis_revision,d.history_era), 'stateRevision', d.state_revision::text,
     'ownerEpoch', d.owner_epoch::text, 'enabled', d.enabled,
-    'profile',d.profile,'currentSource',d.current_source_id);
+    'profile',d.profile,'currentSource',d.current_source_id)
+    || CASE WHEN d.history_policy IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('history',jsonb_build_object(
+      'incarnation',d.history_policy->>'incarnation','era',d.history_era::text,'phase',d.history_phase,
+      'expiredThrough',d.history_expired_through::text,'purgedThrough',d.history_purged_through::text)) END;
 $$;
 
 CREATE FUNCTION test_lmu_authority.management_snapshot(d test_lmu_authority.domains)
 RETURNS jsonb LANGUAGE sql IMMUTABLE AS $$
-  SELECT jsonb_build_object('head',test_lmu_authority.snapshot(d)->'head','basis','basis/'||d.basis_revision,
+  SELECT jsonb_build_object('head',test_lmu_authority.snapshot(d)->'head','basis',test_lmu_authority.basis_for(d,d.basis_revision,d.history_era),
     'enabled',d.enabled,'currentSource',d.current_source_id);
 $$;
 CREATE FUNCTION test_lmu_authority.acquisition_snapshot(a test_lmu_authority.acquisitions)
@@ -73,7 +112,8 @@ CREATE FUNCTION test_lmu_authority.installed_state(id text) RETURNS jsonb LANGUA
   SELECT jsonb_build_object('installations',coalesce((SELECT jsonb_agg(installation||jsonb_build_object('description',description,'removed',removed)
       ORDER BY source_id COLLATE "C") FROM test_lmu_authority.installations WHERE domain_id=id),'[]'::jsonb),
     'acquisitions',coalesce((SELECT jsonb_agg(test_lmu_authority.acquisition_snapshot(a) ORDER BY acquisition_id COLLATE "C")
-      FROM test_lmu_authority.acquisitions a WHERE domain_id=id),'[]'::jsonb));
+      FROM test_lmu_authority.acquisitions a WHERE domain_id=id AND (a.history_era IS NULL
+      OR a.history_era=(SELECT history_era FROM test_lmu_authority.domains WHERE domain_id=id) OR a.disposition<>'disposed')),'[]'::jsonb));
 $$;
 
 CREATE FUNCTION test_lmu_authority.valid_request(r jsonb) RETURNS boolean
@@ -85,7 +125,7 @@ LANGUAGE sql IMMUTABLE AS $$
     jsonb_typeof(r->'basis') = 'string' AND
     (r->>'domainId') ~ '^[A-Za-z0-9:/._-]{1,128}$' AND
     (r->>'attemptId') ~ '^[A-Za-z0-9:/._-]{1,128}$' AND
-    (r->>'basis') ~ '^basis/[0-9]+$' AND
+    (r->>'basis') ~ '^basis/([A-Z0-9]{1,8}/[0-9]+/)?[0-9]+$' AND
     jsonb_typeof(r->'candidate') = 'object' AND
     (r->'candidate') ?& ARRAY['generationId','closureId','contract','profile'] AND
     (r->'candidate') - ARRAY['generationId','closureId','contract','profile'] = '{}'::jsonb AND
@@ -332,9 +372,9 @@ BEGIN
   IF test_lmu_authority.valid_request(r) IS NOT TRUE OR r->>'domainId' <> id THEN reason := 'invalid-request';
   ELSIF d.owner_epoch IS DISTINCT FROM epoch THEN reason := 'stale-owner';
   ELSIF NOT d.enabled THEN reason := 'disabled';
-  ELSIF r->'expectedHead' <> (test_lmu_authority.snapshot(d)->'head') OR r->>'basis' <> 'basis/' || d.basis_revision THEN reason := 'stale-basis';
+  ELSIF r->'expectedHead' <> (test_lmu_authority.snapshot(d)->'head') OR r->>'basis' <> test_lmu_authority.basis_for(d,d.basis_revision,d.history_era) THEN reason := 'stale-basis';
   ELSIF EXISTS(SELECT 1 FROM test_lmu_authority.intents WHERE domain_id=id AND phase IN ('accepted','preparing')) THEN reason := 'pending-intent';
-  ELSIF (SELECT count(*) FROM test_lmu_authority.intents WHERE domain_id=id) >= (CASE WHEN d.profile='signed-document' THEN 24 ELSE 32 END) THEN reason := 'intent-capacity';
+  ELSIF (SELECT count(*) FROM test_lmu_authority.intents WHERE domain_id=id AND (d.history_policy IS NULL OR history_era=d.history_era)) >= (CASE WHEN d.profile='signed-document' THEN 24 ELSE 32 END) THEN reason := 'intent-capacity';
   ELSIF r#>>'{candidate,generationId}' = 'A' OR (d.profile='signed-document' AND r#>>'{candidate,generationId}'=d.generation_id)
     OR EXISTS(SELECT 1 FROM test_lmu_authority.intents WHERE domain_id=id AND generation_id=r#>>'{candidate,generationId}') THEN reason := 'generation-reused';
   ELSIF d.profile='pure-document' AND selected_binding IS NOT NULL THEN reason := 'unexpected-installation-binding';
@@ -356,7 +396,7 @@ BEGIN
   SELECT * INTO i FROM test_lmu_authority.intents WHERE domain_id=id AND attempt_id=r->>'attemptId';
   IF d.owner_epoch IS DISTINCT FROM epoch OR i.kind <> 'publication' OR i.request IS DISTINCT FROM r OR i.owner_epoch IS DISTINCT FROM epoch
     OR i.phase <> 'accepted' OR NOT d.enabled OR r->'expectedHead' <> (test_lmu_authority.snapshot(d)->'head')
-    OR r->>'basis' <> 'basis/' || d.basis_revision THEN
+    OR r->>'basis' <> test_lmu_authority.basis_for(d,d.basis_revision,d.history_era) THEN
     RETURN jsonb_build_object('status','refused','reason','preparation-not-admitted');
   END IF;
   UPDATE test_lmu_authority.intents SET phase='preparing' WHERE domain_id=id AND attempt_id=r->>'attemptId';
@@ -394,7 +434,7 @@ BEGIN
   IF reason IS NOT NULL THEN RETURN jsonb_build_object('status','refused','request',r,'reason',reason); END IF;
   original_head := test_lmu_authority.snapshot(d)->'head';
   IF r->'expectedHead' <> original_head THEN reason := 'head-conflict';
-  ELSIF r->>'basis' <> 'basis/' || d.basis_revision THEN reason := 'basis-conflict';
+  ELSIF r->>'basis' <> test_lmu_authority.basis_for(d,d.basis_revision,d.history_era) THEN reason := 'basis-conflict';
   ELSIF NOT d.enabled THEN reason := 'disabled';
   ELSIF d.profile='signed-document' THEN
     SELECT * INTO a FROM test_lmu_authority.acquisitions WHERE domain_id=id AND acquisition_id=i.binding->>'acquisitionId';
@@ -444,11 +484,11 @@ BEGIN
   IF test_lmu_authority.valid_management(r) IS NOT TRUE OR r->>'domainId' <> id THEN reason := 'invalid-management-request';
   ELSIF d.owner_epoch IS DISTINCT FROM epoch THEN reason := 'stale-owner';
   ELSIF d.profile <> 'signed-document' THEN reason := 'wrong-profile';
-  ELSIF (SELECT count(*) FROM test_lmu_authority.intents WHERE domain_id=id) >= (CASE WHEN action IN ('disable','remove') THEN 32 ELSE 24 END) THEN reason := 'intent-capacity';
+  ELSIF (SELECT count(*) FROM test_lmu_authority.intents WHERE domain_id=id AND (d.history_policy IS NULL OR history_era=d.history_era)) >= (CASE WHEN action IN ('disable','remove') THEN 32 ELSE 24 END) THEN reason := 'intent-capacity';
   END IF;
   IF reason IS NOT NULL THEN RETURN jsonb_build_object('status','refused','reason',reason); END IF;
   previous := test_lmu_authority.management_snapshot(d);
-  IF r->'expectedHead' <> (previous->'head') OR r->>'basis' <> 'basis/'||d.basis_revision THEN reason := 'stale-basis';
+  IF r->'expectedHead' <> (previous->'head') OR r->>'basis' <> test_lmu_authority.basis_for(d,d.basis_revision,d.history_era) THEN reason := 'stale-basis';
   ELSIF action='install' THEN
     IF EXISTS(SELECT 1 FROM test_lmu_authority.intents WHERE domain_id=id AND phase IN ('accepted','preparing')) THEN
       RETURN jsonb_build_object('status','refused','reason','pending-intent');
@@ -504,7 +544,7 @@ BEGIN
   IF test_lmu_authority.valid_acquisition(chosen) IS NOT TRUE THEN reason := 'invalid-acquisition';
   ELSIF d.owner_epoch IS DISTINCT FROM epoch THEN reason := 'stale-owner';
   ELSIF d.profile <> 'signed-document' THEN reason := 'wrong-profile';
-  ELSIF (SELECT count(*) FROM test_lmu_authority.acquisitions WHERE domain_id=id) >= 64 THEN reason := 'acquisition-capacity';
+  ELSIF (SELECT count(*) FROM test_lmu_authority.acquisitions WHERE domain_id=id AND (d.history_policy IS NULL OR history_era=d.history_era)) >= 64 THEN reason := 'acquisition-capacity';
   ELSIF purpose='bootstrap' AND EXISTS(SELECT 1 FROM test_lmu_authority.acquisitions WHERE domain_id=id AND owner_epoch <> epoch AND disposition <> 'disposed') THEN reason := 'unresolved-prior-acquisition';
   ELSIF purpose <> 'install' AND NOT d.enabled THEN reason := 'disabled';
   END IF;
@@ -520,7 +560,7 @@ BEGIN
   ELSIF reason IS NULL THEN
     SELECT * INTO i FROM test_lmu_authority.intents WHERE domain_id=id AND attempt_id=chosen->>'commandId';
     IF i.owner_epoch IS DISTINCT FROM epoch OR i.request->'expectedHead' IS DISTINCT FROM test_lmu_authority.snapshot(d)->'head'
-      OR i.request->>'basis' IS DISTINCT FROM 'basis/'||d.basis_revision THEN reason := 'acquisition-intent-not-current';
+      OR i.request->>'basis' IS DISTINCT FROM test_lmu_authority.basis_for(d,d.basis_revision,d.history_era) THEN reason := 'acquisition-intent-not-current';
     ELSIF purpose='install' AND (i.kind <> 'management' OR i.phase <> 'accepted' OR i.request->>'action' <> 'install'
       OR i.request#>>'{installation,sourceId}' <> chosen->>'sourceId' OR i.request#>>'{installation,artifactId}' <> chosen->>'artifactId'
       OR i.request#>>'{installation,generation}' <> chosen->>'generation') THEN reason := 'install-acquisition-not-admitted';
@@ -543,6 +583,7 @@ DECLARE d test_lmu_authority.domains; a test_lmu_authority.acquisitions; install
   reference jsonb; reason text; purpose text;
 BEGIN
   SELECT * INTO STRICT d FROM test_lmu_authority.domains WHERE domain_id=id FOR UPDATE;
+  IF test_lmu_authority.history_expired(d,acquisition) THEN RETURN '{"status":"refused","reason":"history-expired"}'::jsonb; END IF;
   SELECT * INTO a FROM test_lmu_authority.acquisitions WHERE domain_id=id AND acquisition_id=acquisition;
   IF a.description IS NOT NULL THEN
     IF a.description <> description THEN RETURN jsonb_build_object('status','refused','reason','acquisition-description-mismatch'); END IF;
@@ -566,7 +607,7 @@ BEGIN
   IF test_lmu_authority.valid_description(description,reference) IS NOT TRUE THEN reason := 'invalid-verified-description';
   ELSIF description ? 'planning' THEN
     IF ((description#>>'{planning,canonical}')::jsonb)->>'scope' IS DISTINCT FROM id
-      OR (purpose='install' AND ((description#>>'{planning,canonical}')::jsonb)->>'expectedRevision' IS DISTINCT FROM 'basis/'||a.basis_revision::text)
+      OR (purpose='install' AND ((description#>>'{planning,canonical}')::jsonb)->>'expectedRevision' IS DISTINCT FROM test_lmu_authority.basis_for(d,a.basis_revision,a.history_era))
     THEN reason := 'planning-basis-mismatch'; END IF;
   END IF;
   IF reason IS NOT NULL THEN RETURN jsonb_build_object('status','refused','reason',reason); END IF;
@@ -585,6 +626,7 @@ CREATE FUNCTION test_lmu_authority.bind_native_acquisition(id text, epoch bigint
 DECLARE d test_lmu_authority.domains; a test_lmu_authority.acquisitions; reason text;
 BEGIN
   SELECT * INTO STRICT d FROM test_lmu_authority.domains WHERE domain_id=id FOR UPDATE;
+  IF test_lmu_authority.history_expired(d,acquisition) THEN RETURN '{"status":"refused","reason":"history-expired"}'::jsonb; END IF;
   SELECT * INTO a FROM test_lmu_authority.acquisitions WHERE domain_id=id AND acquisition_id=acquisition;
   IF a.native_binding IS NOT NULL THEN
     IF a.native_binding <> binding THEN RETURN jsonb_build_object('status','refused','reason','native-binding-mismatch'); END IF;
@@ -609,6 +651,7 @@ CREATE FUNCTION test_lmu_authority.cleanup_acquisition(id text, epoch bigint, ac
 DECLARE d test_lmu_authority.domains; a test_lmu_authority.acquisitions; disposed boolean;
 BEGIN
   SELECT * INTO STRICT d FROM test_lmu_authority.domains WHERE domain_id=id FOR UPDATE;
+  IF test_lmu_authority.history_expired(d,acquisition) THEN RETURN '{"status":"refused","reason":"history-expired"}'::jsonb; END IF;
   SELECT * INTO a FROM test_lmu_authority.acquisitions WHERE domain_id=id AND acquisition_id=acquisition;
   IF a.current_cleanup=cleanup OR a.original_cleanup=cleanup THEN
     RETURN jsonb_build_object('status','replayed','acquisition',test_lmu_authority.acquisition_snapshot(a));
@@ -633,6 +676,7 @@ CREATE FUNCTION test_lmu_authority.recover_native_cleanup(id text, epoch bigint,
 DECLARE d test_lmu_authority.domains; a test_lmu_authority.acquisitions;
 BEGIN
   SELECT * INTO STRICT d FROM test_lmu_authority.domains WHERE domain_id=id FOR UPDATE;
+  IF test_lmu_authority.history_expired(d,acquisition) THEN RETURN '{"status":"refused","reason":"history-expired"}'::jsonb; END IF;
   SELECT * INTO a FROM test_lmu_authority.acquisitions WHERE domain_id=id AND acquisition_id=acquisition;
   IF d.owner_epoch IS DISTINCT FROM epoch OR a.owner_epoch IS DISTINCT FROM prior_epoch OR prior_epoch >= epoch THEN
     RETURN jsonb_build_object('status','refused','reason','stale-recovery-owner'); END IF;
@@ -664,7 +708,7 @@ BEGIN
   IF i.phase <> 'accepted' THEN RETURN jsonb_build_object('status','unknown'); END IF;
   SELECT * INTO a FROM test_lmu_authority.acquisitions WHERE domain_id=id AND acquisition_id=acquisition;
   previous := test_lmu_authority.management_snapshot(d);
-  IF r->'expectedHead' <> previous->'head' OR r->>'basis' <> 'basis/'||d.basis_revision THEN reason := 'stale-basis';
+  IF r->'expectedHead' <> previous->'head' OR r->>'basis' <> test_lmu_authority.basis_for(d,d.basis_revision,d.history_era) THEN reason := 'stale-basis';
   ELSIF a.owner_epoch IS DISTINCT FROM epoch OR a.selection->>'commandId' IS DISTINCT FROM r->>'attemptId'
     OR a.selection->>'purpose' IS DISTINCT FROM 'install' OR a.selection->>'sourceId' IS DISTINCT FROM r#>>'{installation,sourceId}'
     OR a.selection->>'artifactId' IS DISTINCT FROM r#>>'{installation,artifactId}' OR a.selection->>'generation' IS DISTINCT FROM r#>>'{installation,generation}' THEN reason := 'install-acquisition-mismatch';
@@ -705,5 +749,348 @@ BEGIN
   UPDATE test_lmu_authority.intents SET phase='interrupted'
     WHERE domain_id=id AND kind='publication' AND request=r AND receipt IS NULL AND phase IN ('accepted','preparing');
   RETURN jsonb_build_object('status','interrupted');
+END;
+$$;
+
+-- HIST-2: quiescent eras of this same canonical TEST owner. The finite profile
+-- remains the default; no LMU coordinator or native custody owner is duplicated.
+CREATE FUNCTION test_lmu_authority.valid_history_policy(p jsonb) RETURNS boolean LANGUAGE plpgsql IMMUTABLE AS $$
+DECLARE key text;
+BEGIN
+  IF jsonb_typeof(p) IS DISTINCT FROM 'object' OR NOT (p ?& ARRAY['incarnation','retentionMilliseconds','maxClosedEras','maxRecords','maxBytes'])
+    OR p-ARRAY['incarnation','retentionMilliseconds','maxClosedEras','maxRecords','maxBytes'] <> '{}'::jsonb
+    OR jsonb_typeof(p->'incarnation') IS DISTINCT FROM 'string' OR (p->>'incarnation') !~ '^[A-Z0-9]{1,8}$' THEN RETURN false; END IF;
+  FOREACH key IN ARRAY ARRAY['retentionMilliseconds','maxClosedEras','maxRecords','maxBytes'] LOOP
+    IF jsonb_typeof(p->key) IS DISTINCT FROM 'number' OR (p->>key) !~ '^[0-9]{1,9}$' THEN RETURN false; END IF;
+  END LOOP;
+  RETURN (p->>'retentionMilliseconds')::bigint BETWEEN 1 AND 86400000
+    AND (p->>'maxClosedEras')::bigint BETWEEN 1 AND 8
+    AND (p->>'maxRecords')::bigint BETWEEN 16 AND 1024
+    AND (p->>'maxBytes')::bigint BETWEEN 1048576 AND 268435456;
+END;
+$$;
+CREATE FUNCTION test_lmu_authority.history_scope(d test_lmu_authority.domains, value text) RETURNS boolean LANGUAGE sql IMMUTABLE AS $$
+  SELECT value ~ ('^h/'||(d.history_policy->>'incarnation')||'/'||d.history_era||'/[A-Za-z0-9:/._-]{1,90}$');
+$$;
+CREATE FUNCTION test_lmu_authority.history_generation(d test_lmu_authority.domains, value text) RETURNS boolean LANGUAGE sql IMMUTABLE AS $$
+  SELECT value ~ ('^H'||(d.history_policy->>'incarnation')||'_E'||d.history_era||'_[A-Z][A-Z0-9]{0,7}$');
+$$;
+CREATE FUNCTION test_lmu_authority.history_original(d test_lmu_authority.domains, r jsonb) RETURNS boolean LANGUAGE sql IMMUTABLE AS $$
+  SELECT jsonb_typeof(r)='object' AND r ?& ARRAY['domainId','incarnation','era']
+    AND r-ARRAY['domainId','incarnation','era']='{}'::jsonb AND r->>'domainId'=d.domain_id
+    AND jsonb_typeof(r->'incarnation')='string' AND r->>'incarnation'=d.history_policy->>'incarnation'
+    AND jsonb_typeof(r->'era')='string' AND (r->>'era') ~ '^(0|[1-9][0-9]{0,8})$';
+$$;
+CREATE FUNCTION test_lmu_authority.history_usage(d test_lmu_authority.domains) RETURNS jsonb LANGUAGE sql VOLATILE AS $$
+  SELECT jsonb_build_object(
+    'records',coalesce((SELECT sum(history_slots) FROM test_lmu_authority.intents WHERE domain_id=d.domain_id),0)
+      +(SELECT count(*) FROM test_lmu_authority.acquisitions WHERE domain_id=d.domain_id)
+      +(SELECT count(*) FROM test_lmu_authority.installations WHERE domain_id=d.domain_id)
+      +(SELECT count(*) FROM test_lmu_authority.history_eras WHERE domain_id=d.domain_id)
+      +CASE WHEN d.history_next_reserved THEN 1+CASE WHEN d.profile='signed-document' THEN 1 ELSE 0 END ELSE 0 END
+      +CASE WHEN d.history_bootstrap_reserved THEN 1 ELSE 0 END,
+    'bytes',coalesce((SELECT sum(history_charge) FROM test_lmu_authority.intents WHERE domain_id=d.domain_id),0)
+      +coalesce((SELECT sum(history_charge) FROM test_lmu_authority.acquisitions WHERE domain_id=d.domain_id),0)
+      +coalesce((SELECT sum(history_charge) FROM test_lmu_authority.installations WHERE domain_id=d.domain_id),0)
+      +16384*(SELECT count(*) FROM test_lmu_authority.history_eras WHERE domain_id=d.domain_id)
+      +CASE WHEN d.history_next_reserved THEN 16384+CASE WHEN d.profile='signed-document' THEN 131072 ELSE 0 END ELSE 0 END
+      +CASE WHEN d.history_bootstrap_reserved THEN 131072 ELSE 0 END);
+$$;
+CREATE FUNCTION test_lmu_authority.history_fits(d test_lmu_authority.domains, slots bigint, charge bigint, admission text)
+RETURNS boolean LANGUAGE plpgsql AS $$
+DECLARE usage jsonb; protected_slots bigint; protected_charge bigint;
+BEGIN
+  usage := test_lmu_authority.history_usage(d);
+  -- Ordinary admission preserves eight management completions and the largest
+  -- next-era transfer. Controls cannot spend the checkpoint/bootstrap floor.
+  -- Seal moves that floor into history_next_reserved, charged exactly once.
+  CASE admission
+    WHEN 'ordinary' THEN protected_slots := 10; protected_charge := 671744;
+    WHEN 'control' THEN
+      protected_slots := CASE WHEN d.history_next_reserved THEN 0 ELSE 1+CASE WHEN d.profile='signed-document' THEN 1 ELSE 0 END END;
+      protected_charge := CASE WHEN d.history_next_reserved THEN 0 ELSE 16384+CASE WHEN d.profile='signed-document' THEN 131072 ELSE 0 END END;
+    WHEN 'seal' THEN protected_slots := 0; protected_charge := 0;
+    ELSE RAISE EXCEPTION 'invalid-history-admission-class';
+  END CASE;
+  RETURN (usage->>'records')::bigint+slots+protected_slots <= (d.history_policy->>'maxRecords')::bigint
+    AND (usage->>'bytes')::bigint+charge+protected_charge <= (d.history_policy->>'maxBytes')::bigint;
+END;
+$$;
+CREATE FUNCTION test_lmu_authority.history_state(id text) RETURNS jsonb LANGUAGE sql VOLATILE AS $$
+  SELECT test_lmu_authority.snapshot(d)||jsonb_build_object('usage',test_lmu_authority.history_usage(d),
+    'closedEras',(SELECT count(*) FROM test_lmu_authority.history_eras e WHERE e.domain_id=id AND e.phase IN ('closed','purging')))
+    FROM test_lmu_authority.domains d WHERE domain_id=id;
+$$;
+
+ALTER FUNCTION test_lmu_authority.acquire(text,text) RENAME TO finite_acquire;
+CREATE FUNCTION test_lmu_authority.acquire(id text, selected_profile text DEFAULT 'pure-document') RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE d test_lmu_authority.domains;
+BEGIN
+  IF id IS NULL OR id !~ '^[A-Za-z0-9:/._-]{1,128}$' OR selected_profile IS NULL
+    OR selected_profile NOT IN ('pure-document','signed-document') THEN RAISE EXCEPTION 'invalid domain'; END IF;
+  INSERT INTO test_lmu_authority.domains(domain_id,generation_id,profile,enabled)
+    VALUES(id,'A',selected_profile,selected_profile='pure-document') ON CONFLICT DO NOTHING;
+  SELECT * INTO STRICT d FROM test_lmu_authority.domains WHERE domain_id=id FOR UPDATE;
+  IF d.history_policy IS NOT NULL THEN RAISE EXCEPTION 'history-profile-required'; END IF;
+  RETURN test_lmu_authority.finite_acquire(id,selected_profile);
+END;
+$$;
+CREATE FUNCTION test_lmu_authority.acquire_history(id text, selected_profile text, policy jsonb) RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE d test_lmu_authority.domains;
+BEGIN
+  IF test_lmu_authority.valid_history_policy(policy) IS NOT TRUE THEN RAISE EXCEPTION 'invalid-history-policy'; END IF;
+  IF id IS NULL OR id !~ '^[A-Za-z0-9:/._-]{1,128}$' OR selected_profile IS NULL
+    OR selected_profile NOT IN ('pure-document','signed-document') THEN RAISE EXCEPTION 'invalid history domain'; END IF;
+  INSERT INTO test_lmu_authority.domains(domain_id,generation_id,profile,enabled)
+    VALUES(id,'A',selected_profile,selected_profile='pure-document') ON CONFLICT DO NOTHING;
+  SELECT * INTO STRICT d FROM test_lmu_authority.domains WHERE domain_id=id FOR UPDATE;
+  IF d.history_policy IS NULL AND d.owner_epoch=0 THEN
+    UPDATE test_lmu_authority.domains SET history_policy=policy WHERE domain_id=id RETURNING * INTO d;
+    INSERT INTO test_lmu_authority.history_eras(domain_id,era,phase) VALUES(id,0,'open');
+  ELSIF d.history_policy IS DISTINCT FROM policy THEN RAISE EXCEPTION 'history-policy-mismatch'; END IF;
+  PERFORM test_lmu_authority.finite_acquire(id,selected_profile);
+  SELECT * INTO STRICT d FROM test_lmu_authority.domains WHERE domain_id=id FOR UPDATE;
+  -- Epoch fencing may settle an original, but it never disposes native custody.
+  UPDATE test_lmu_authority.intents SET history_charge=65536,history_slots=1
+    WHERE domain_id=id AND history_era IS NOT NULL AND phase IN ('settled','interrupted');
+  RETURN test_lmu_authority.snapshot(d);
+END;
+$$;
+
+ALTER FUNCTION test_lmu_authority.accept(text,bigint,jsonb,jsonb) RENAME TO finite_accept;
+CREATE FUNCTION test_lmu_authority.accept(id text, epoch bigint, r jsonb, selected_binding jsonb DEFAULT NULL) RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE d test_lmu_authority.domains; result jsonb; charge bigint; slots integer;
+BEGIN
+  SELECT * INTO STRICT d FROM test_lmu_authority.domains WHERE domain_id=id FOR UPDATE;
+  IF test_lmu_authority.history_expired(d,r->>'attemptId') THEN RETURN '{"status":"refused","reason":"history-expired"}'::jsonb; END IF;
+  IF d.history_policy IS NULL OR EXISTS(SELECT 1 FROM test_lmu_authority.intents WHERE domain_id=id AND attempt_id=r->>'attemptId') THEN
+    RETURN test_lmu_authority.finite_accept(id,epoch,r,selected_binding); END IF;
+  IF d.history_phase <> 'open' THEN RETURN '{"status":"refused","reason":"history-sealed"}'::jsonb; END IF;
+  IF test_lmu_authority.history_scope(d,r->>'attemptId') IS NOT TRUE OR r->>'basis' <> test_lmu_authority.basis_for(d,d.basis_revision,d.history_era)
+    THEN RETURN '{"status":"refused","reason":"history-scope"}'::jsonb; END IF;
+  IF (d.profile='pure-document' AND test_lmu_authority.history_generation(d,r#>>'{candidate,generationId}') IS NOT TRUE)
+    OR EXISTS(SELECT 1 FROM test_lmu_authority.installations WHERE domain_id=id AND generation_id=r#>>'{candidate,generationId}' AND generation_used)
+    THEN RETURN '{"status":"refused","reason":"generation-reused"}'::jsonb; END IF;
+  charge := 65536+CASE WHEN d.profile='signed-document' THEN 131072 ELSE 0 END;
+  slots := 1+CASE WHEN d.profile='signed-document' THEN 1 ELSE 0 END;
+  IF NOT test_lmu_authority.history_fits(d,slots,charge,'ordinary') THEN RETURN '{"status":"refused","reason":"history-capacity"}'::jsonb; END IF;
+  result := test_lmu_authority.finite_accept(id,epoch,r,selected_binding);
+  IF result->>'status'='accepted' THEN
+    UPDATE test_lmu_authority.intents SET history_era=d.history_era,history_charge=charge,history_slots=slots WHERE domain_id=id AND attempt_id=r->>'attemptId';
+    -- Admission consumes a generation even if preparation/publication later fails.
+    UPDATE test_lmu_authority.installations SET generation_used=true WHERE domain_id=id AND generation_id=r#>>'{candidate,generationId}';
+  END IF;
+  RETURN result;
+END;
+$$;
+
+ALTER FUNCTION test_lmu_authority.publish(text,bigint,jsonb) RENAME TO finite_publish;
+CREATE FUNCTION test_lmu_authority.publish(id text, epoch bigint, r jsonb) RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE d test_lmu_authority.domains; i test_lmu_authority.intents; result jsonb;
+BEGIN
+  -- Keep the actual native barrier before the final canonical row lock.
+  PERFORM test_lmu_authority.test_barrier('before-row');
+  SELECT * INTO STRICT d FROM test_lmu_authority.domains WHERE domain_id=id FOR UPDATE;
+  IF test_lmu_authority.history_expired(d,r->>'attemptId') THEN RETURN jsonb_build_object('status','refused','request',r,'reason','history-expired'); END IF;
+  SELECT * INTO i FROM test_lmu_authority.intents WHERE domain_id=id AND attempt_id=r->>'attemptId';
+  IF d.history_policy IS NULL OR i.receipt IS NOT NULL OR (i.request IS NOT NULL AND i.request <> r) THEN
+    RETURN test_lmu_authority.finite_publish(id,epoch,r); END IF;
+  IF test_lmu_authority.history_scope(d,r->>'attemptId') IS NOT TRUE OR (i.request IS NOT NULL AND i.history_era IS DISTINCT FROM d.history_era) THEN
+    RETURN jsonb_build_object('status','refused','request',r,'reason','history-scope'); END IF;
+  result := test_lmu_authority.finite_publish(id,epoch,r);
+  IF result->>'status' IN ('committed','rejected') THEN
+    UPDATE test_lmu_authority.intents SET history_charge=65536,history_slots=1 WHERE domain_id=id AND attempt_id=r->>'attemptId';
+    IF result->>'status'='committed' THEN
+      UPDATE test_lmu_authority.installations SET generation_used=true WHERE domain_id=id AND generation_id=r#>>'{candidate,generationId}';
+    END IF;
+  END IF;
+  RETURN result;
+END;
+$$;
+
+ALTER FUNCTION test_lmu_authority.manage(text,bigint,jsonb) RENAME TO finite_manage;
+CREATE FUNCTION test_lmu_authority.manage(id text, epoch bigint, r jsonb) RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE d test_lmu_authority.domains; result jsonb; control boolean; charge bigint; slots integer;
+BEGIN
+  SELECT * INTO STRICT d FROM test_lmu_authority.domains WHERE domain_id=id FOR UPDATE;
+  IF test_lmu_authority.history_expired(d,r->>'attemptId') THEN RETURN '{"status":"refused","reason":"history-expired"}'::jsonb; END IF;
+  IF d.history_policy IS NULL OR EXISTS(SELECT 1 FROM test_lmu_authority.intents WHERE domain_id=id AND attempt_id=r->>'attemptId') THEN
+    RETURN test_lmu_authority.finite_manage(id,epoch,r); END IF;
+  control := r->>'action' IN ('disable','remove');
+  IF d.history_phase <> 'open' AND NOT control THEN RETURN '{"status":"refused","reason":"history-sealed"}'::jsonb; END IF;
+  IF test_lmu_authority.history_scope(d,r->>'attemptId') IS NOT TRUE THEN RETURN '{"status":"refused","reason":"history-scope"}'::jsonb; END IF;
+  IF r->>'action'='install' AND (test_lmu_authority.history_scope(d,r#>>'{installation,sourceId}') IS NOT TRUE
+    OR test_lmu_authority.history_scope(d,r#>>'{installation,artifactId}') IS NOT TRUE
+    OR test_lmu_authority.history_generation(d,r#>>'{installation,generation}') IS NOT TRUE) THEN
+    RETURN '{"status":"refused","reason":"installation-identity-reused"}'::jsonb; END IF;
+  IF r->>'action'='install' AND (SELECT count(*) FROM test_lmu_authority.installations WHERE domain_id=id)>=24 THEN
+    RETURN '{"status":"refused","reason":"catalogue-capacity"}'::jsonb; END IF;
+  charge := 65536+CASE WHEN r->>'action'='install' THEN 196608 ELSE 0 END;
+  slots := 1+CASE WHEN r->>'action'='install' THEN 2 ELSE 0 END;
+  IF NOT test_lmu_authority.history_fits(d,slots,charge,CASE WHEN control THEN 'control' ELSE 'ordinary' END) THEN RETURN '{"status":"refused","reason":"history-capacity"}'::jsonb; END IF;
+  result := test_lmu_authority.finite_manage(id,epoch,r);
+  IF result->>'status' IN ('accepted','applied','rejected') THEN
+    UPDATE test_lmu_authority.intents SET history_era=d.history_era,
+      history_charge=CASE WHEN phase='accepted' THEN charge ELSE 65536 END,
+      history_slots=CASE WHEN phase='accepted' THEN slots ELSE 1 END WHERE domain_id=id AND attempt_id=r->>'attemptId';
+    IF result->>'status'='applied' AND r->>'action'='enable' THEN
+      UPDATE test_lmu_authority.installations SET generation_used=true WHERE domain_id=id AND source_id=r->>'sourceId';
+    END IF;
+  END IF;
+  RETURN result;
+END;
+$$;
+
+ALTER FUNCTION test_lmu_authority.begin_acquisition(text,bigint,jsonb) RENAME TO finite_begin_acquisition;
+CREATE FUNCTION test_lmu_authority.begin_acquisition(id text, epoch bigint, chosen jsonb) RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE d test_lmu_authority.domains; i test_lmu_authority.intents; result jsonb; reserved boolean;
+BEGIN
+  SELECT * INTO STRICT d FROM test_lmu_authority.domains WHERE domain_id=id FOR UPDATE;
+  IF test_lmu_authority.history_expired(d,chosen->>'acquisitionId') THEN RETURN '{"status":"refused","reason":"history-expired"}'::jsonb; END IF;
+  IF d.history_policy IS NULL OR EXISTS(SELECT 1 FROM test_lmu_authority.acquisitions WHERE domain_id=id AND acquisition_id=chosen->>'acquisitionId') THEN
+    RETURN test_lmu_authority.finite_begin_acquisition(id,epoch,chosen); END IF;
+  IF test_lmu_authority.history_scope(d,chosen->>'acquisitionId') IS NOT TRUE THEN RETURN '{"status":"refused","reason":"history-scope"}'::jsonb; END IF;
+  SELECT * INTO i FROM test_lmu_authority.intents WHERE domain_id=id AND attempt_id=chosen->>'commandId';
+  reserved := i.history_era=d.history_era AND i.history_slots>1 AND i.phase IN ('accepted','preparing');
+  IF chosen->>'purpose'='bootstrap' THEN
+    IF d.history_phase <> 'open' THEN RETURN '{"status":"refused","reason":"history-sealed"}'::jsonb; END IF;
+    reserved := d.history_bootstrap_reserved;
+  ELSIF reserved IS NOT TRUE THEN RETURN '{"status":"refused","reason":"history-acquisition-not-admitted"}'::jsonb; END IF;
+  IF reserved IS NOT TRUE AND NOT test_lmu_authority.history_fits(d,1,131072,'control') THEN
+    RETURN '{"status":"refused","reason":"history-capacity"}'::jsonb; END IF;
+  result := test_lmu_authority.finite_begin_acquisition(id,epoch,chosen);
+  IF result->>'status'='accepted' THEN
+    UPDATE test_lmu_authority.acquisitions SET history_era=d.history_era,history_charge=131072 WHERE domain_id=id AND acquisition_id=chosen->>'acquisitionId';
+    IF chosen->>'purpose'='bootstrap' THEN UPDATE test_lmu_authority.domains SET history_bootstrap_reserved=false WHERE domain_id=id;
+    ELSE UPDATE test_lmu_authority.intents SET history_charge=history_charge-131072,history_slots=history_slots-1
+      WHERE domain_id=id AND attempt_id=chosen->>'commandId'; END IF;
+  END IF;
+  RETURN result;
+END;
+$$;
+
+ALTER FUNCTION test_lmu_authority.finalize_install(text,bigint,jsonb,text,jsonb) RENAME TO finite_finalize_install;
+CREATE FUNCTION test_lmu_authority.finalize_install(id text, epoch bigint, r jsonb, acquisition text, outcome jsonb) RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE d test_lmu_authority.domains; result jsonb;
+BEGIN
+  SELECT * INTO STRICT d FROM test_lmu_authority.domains WHERE domain_id=id FOR UPDATE;
+  IF test_lmu_authority.history_expired(d,r->>'attemptId') THEN RETURN '{"status":"refused","reason":"history-expired"}'::jsonb; END IF;
+  result := test_lmu_authority.finite_finalize_install(id,epoch,r,acquisition,outcome);
+  IF d.history_policy IS NOT NULL AND result->>'status' IN ('applied','rejected') THEN
+    IF result->>'status'='applied' THEN
+      UPDATE test_lmu_authority.installations SET history_era=d.history_era,history_charge=65536
+        WHERE domain_id=id AND source_id=r#>>'{installation,sourceId}' AND history_era IS NULL;
+    END IF;
+    UPDATE test_lmu_authority.intents SET history_charge=65536,history_slots=1 WHERE domain_id=id AND attempt_id=r->>'attemptId';
+  END IF;
+  RETURN result;
+END;
+$$;
+
+ALTER FUNCTION test_lmu_authority.interrupt_intent(text,bigint,jsonb) RENAME TO finite_interrupt_intent;
+CREATE FUNCTION test_lmu_authority.interrupt_intent(id text, epoch bigint, r jsonb) RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE result jsonb;
+BEGIN
+  result := test_lmu_authority.finite_interrupt_intent(id,epoch,r);
+  UPDATE test_lmu_authority.intents SET history_charge=65536,history_slots=1
+    WHERE domain_id=id AND request=r AND history_era IS NOT NULL AND phase='interrupted';
+  RETURN result;
+END;
+$$;
+
+CREATE FUNCTION test_lmu_authority.history_seal(id text, epoch bigint, r jsonb) RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE d test_lmu_authority.domains; e test_lmu_authority.history_eras; receipt jsonb; extra bigint;
+BEGIN
+  SELECT * INTO STRICT d FROM test_lmu_authority.domains WHERE domain_id=id FOR UPDATE;
+  IF test_lmu_authority.history_original(d,r) IS NOT TRUE THEN RETURN '{"status":"refused","reason":"history-original-mismatch"}'::jsonb; END IF;
+  SELECT * INTO e FROM test_lmu_authority.history_eras WHERE domain_id=id AND era=(r->>'era')::bigint;
+  IF e.seal_receipt IS NOT NULL THEN
+    IF e.request <> r THEN RETURN '{"status":"refused","reason":"history-original-mismatch"}'::jsonb; END IF;
+    RETURN e.seal_receipt;
+  END IF;
+  IF d.owner_epoch <> epoch OR (r->>'era')::bigint <> d.history_era OR d.history_era >= 999999999 THEN
+    RETURN '{"status":"refused","reason":"history-scope"}'::jsonb; END IF;
+  IF (SELECT count(*) FROM test_lmu_authority.history_eras WHERE domain_id=id AND phase IN ('closed','purging'))
+    >= (d.history_policy->>'maxClosedEras')::bigint THEN RETURN '{"status":"pending","reason":"history-retention-capacity"}'::jsonb; END IF;
+  extra := CASE WHEN d.profile='signed-document' THEN 131072 ELSE 0 END;
+  IF NOT test_lmu_authority.history_fits(d,1+CASE WHEN extra>0 THEN 1 ELSE 0 END,16384+extra,'seal') THEN
+    RETURN '{"status":"pending","reason":"history-capacity"}'::jsonb; END IF;
+  receipt := jsonb_build_object('status','sealed','action','seal','request',r,'head',test_lmu_authority.snapshot(d)->'head');
+  UPDATE test_lmu_authority.history_eras SET phase='draining',request=r,seal_receipt=receipt WHERE domain_id=id AND era=d.history_era;
+  -- Do not invalidate basis: originals admitted before seal may finish draining.
+  UPDATE test_lmu_authority.domains SET history_phase='draining',history_next_reserved=true,state_revision=state_revision+1 WHERE domain_id=id;
+  RETURN receipt;
+END;
+$$;
+
+CREATE FUNCTION test_lmu_authority.history_rollover(id text, epoch bigint, r jsonb) RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE d test_lmu_authority.domains; e test_lmu_authority.history_eras; receipt jsonb;
+BEGIN
+  SELECT * INTO STRICT d FROM test_lmu_authority.domains WHERE domain_id=id FOR UPDATE;
+  IF test_lmu_authority.history_original(d,r) IS NOT TRUE THEN RETURN '{"status":"refused","reason":"history-original-mismatch"}'::jsonb; END IF;
+  SELECT * INTO e FROM test_lmu_authority.history_eras WHERE domain_id=id AND era=(r->>'era')::bigint;
+  IF e.rollover_receipt IS NOT NULL THEN
+    IF e.request <> r THEN RETURN '{"status":"refused","reason":"history-original-mismatch"}'::jsonb; END IF;
+    RETURN e.rollover_receipt;
+  END IF;
+  IF d.owner_epoch <> epoch OR (r->>'era')::bigint <> d.history_era OR e.request IS DISTINCT FROM r
+    OR d.history_phase <> 'draining' OR NOT d.history_next_reserved THEN RETURN '{"status":"pending","reason":"history-not-sealed"}'::jsonb; END IF;
+  IF EXISTS(SELECT 1 FROM test_lmu_authority.intents WHERE domain_id=id AND phase IN ('accepted','preparing'))
+    OR EXISTS(SELECT 1 FROM test_lmu_authority.acquisitions WHERE domain_id=id AND disposition <> 'disposed') THEN
+    RETURN '{"status":"pending","reason":"history-not-quiescent"}'::jsonb; END IF;
+  receipt := jsonb_build_object('status','rolled','action','rollover','request',r,'head',test_lmu_authority.snapshot(d)->'head',
+    'nextEra',(d.history_era+1)::text);
+  UPDATE test_lmu_authority.history_eras SET phase='closed',rollover_receipt=receipt,closed_at=clock_timestamp() WHERE domain_id=id AND era=d.history_era;
+  INSERT INTO test_lmu_authority.history_eras(domain_id,era,phase) VALUES(id,d.history_era+1,'open');
+  UPDATE test_lmu_authority.domains SET history_era=history_era+1,history_phase='open',history_next_reserved=false,
+    history_bootstrap_reserved=profile='signed-document' AND enabled,active_acquisition_id=NULL,state_revision=state_revision+1 WHERE domain_id=id;
+  RETURN receipt;
+END;
+$$;
+
+CREATE FUNCTION test_lmu_authority.history_cutoff(id text, epoch bigint, r jsonb) RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE d test_lmu_authority.domains; e test_lmu_authority.history_eras; selected bigint;
+BEGIN
+  SELECT * INTO STRICT d FROM test_lmu_authority.domains WHERE domain_id=id FOR UPDATE;
+  IF test_lmu_authority.history_original(d,r) IS NOT TRUE THEN RETURN '{"status":"refused","reason":"history-original-mismatch"}'::jsonb; END IF;
+  selected := (r->>'era')::bigint;
+  IF selected <= d.history_expired_through THEN RETURN jsonb_build_object('status','cutoff','action','cutoff','request',r); END IF;
+  IF d.owner_epoch <> epoch THEN RETURN '{"status":"refused","reason":"stale-owner"}'::jsonb; END IF;
+  SELECT * INTO e FROM test_lmu_authority.history_eras WHERE domain_id=id AND era=selected;
+  IF e.request IS DISTINCT FROM r OR e.phase <> 'closed' OR selected <> d.history_purged_through+1
+    OR d.history_expired_through <> d.history_purged_through THEN RETURN '{"status":"pending","reason":"history-purge-order"}'::jsonb; END IF;
+  IF e.closed_at IS NULL OR clock_timestamp() < e.closed_at+((d.history_policy->>'retentionMilliseconds')::text||' milliseconds')::interval THEN
+    RETURN '{"status":"pending","reason":"history-retention-window"}'::jsonb; END IF;
+  UPDATE test_lmu_authority.history_eras SET phase='purging' WHERE domain_id=id AND era=selected;
+  UPDATE test_lmu_authority.domains SET history_expired_through=selected,state_revision=state_revision+1 WHERE domain_id=id;
+  RETURN jsonb_build_object('status','cutoff','action','cutoff','request',r);
+END;
+$$;
+
+CREATE FUNCTION test_lmu_authority.history_delete(id text, epoch bigint, r jsonb) RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE d test_lmu_authority.domains; e test_lmu_authority.history_eras; selected bigint;
+BEGIN
+  SELECT * INTO STRICT d FROM test_lmu_authority.domains WHERE domain_id=id FOR UPDATE;
+  IF test_lmu_authority.history_original(d,r) IS NOT TRUE THEN RETURN '{"status":"refused","reason":"history-original-mismatch"}'::jsonb; END IF;
+  selected := (r->>'era')::bigint;
+  IF selected <= d.history_purged_through THEN RETURN jsonb_build_object('status','purged','action','delete','request',r); END IF;
+  IF d.owner_epoch <> epoch THEN RETURN '{"status":"refused","reason":"stale-owner"}'::jsonb; END IF;
+  SELECT * INTO e FROM test_lmu_authority.history_eras WHERE domain_id=id AND era=selected;
+  IF e.request IS DISTINCT FROM r OR e.phase <> 'purging' OR selected <> d.history_purged_through+1
+    OR selected > d.history_expired_through THEN RETURN '{"status":"pending","reason":"history-cutoff-required"}'::jsonb; END IF;
+  IF EXISTS(SELECT 1 FROM test_lmu_authority.intents WHERE domain_id=id AND history_era=selected AND phase IN ('accepted','preparing'))
+    OR EXISTS(SELECT 1 FROM test_lmu_authority.acquisitions WHERE domain_id=id AND history_era=selected AND disposition <> 'disposed') THEN
+    RETURN '{"status":"pending","reason":"history-custody-held"}'::jsonb; END IF;
+  DELETE FROM test_lmu_authority.intents WHERE domain_id=id AND history_era=selected;
+  DELETE FROM test_lmu_authority.acquisitions WHERE domain_id=id AND history_era=selected AND disposition='disposed'
+    AND acquisition_id IS DISTINCT FROM d.active_acquisition_id;
+  -- Live catalogue/current reconstruction outlives its birth era. A later
+  -- eligible purge may reclaim an already removed catalogue entry.
+  DELETE FROM test_lmu_authority.installations installed WHERE domain_id=id AND history_era<=selected AND removed
+    AND source_id IS DISTINCT FROM d.current_source_id AND NOT EXISTS(
+      SELECT 1 FROM test_lmu_authority.acquisitions a WHERE a.domain_id=id AND a.selection->>'sourceId'=installed.source_id AND a.disposition <> 'disposed');
+  DELETE FROM test_lmu_authority.history_eras WHERE domain_id=id AND era=selected;
+  UPDATE test_lmu_authority.domains SET history_purged_through=selected,state_revision=state_revision+1 WHERE domain_id=id;
+  RETURN jsonb_build_object('status','purged','action','delete','request',r);
 END;
 $$;

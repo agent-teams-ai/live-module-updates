@@ -11,7 +11,10 @@ interface OwnerRecord {
   readonly history: ReadonlyMap<string, PublicationReceipt>;
   readonly generations: ReadonlySet<string>;
 }
-const basis = (value: OwnerRecord): string => JSON.stringify([value.schema, value.document.revision, value.grantRevision]);
+/** TEST policy: omit data revision only when preparation does not cache data-derived state. */
+export type NodePublicationBasis = "state-sensitive" | "current-view";
+const basis = (value: OwnerRecord, policy: NodePublicationBasis): string => JSON.stringify(policy === "current-view"
+  ? [value.schema, value.grantRevision] : [value.schema, value.document.revision, value.grantRevision]);
 
 export interface ExpandedDocument extends DocumentState { readonly lineCount: number }
 /** Selected Node TEST state expansion; ordinary and browser authority contracts stay unchanged. */
@@ -23,7 +26,10 @@ export interface NodeStateAuthority extends NativeAuthority {
 const lineCount = (text: string): number => text.split("\n").length;
 
 /** One complete native Map record owns canonical state and original receipts. */
-export function createNodeAuthority(domain: string, unsafeEffects = false): NodeStateAuthority {
+export function createNodeAuthority(domain: string, unsafeEffects = false,
+  options: { readonly publicationBasis?: NodePublicationBasis } = {},
+): NodeStateAuthority {
+  const publicationBasis = options.publicationBasis ?? "state-sensitive";
   const state = new Map<string, OwnerRecord>([[domain, {
     head: { generationId: "A", revision: "node/head/0" }, document: { revision: 0, text: "seed" },
     schema: "schema/1", granted: true, grantRevision: 0, serial: 0, history: new Map(), generations: new Set(["A"]),
@@ -40,7 +46,7 @@ export function createNodeAuthority(domain: string, unsafeEffects = false): Node
   }
   function read(): AuthoritySnapshot {
     const current = owned();
-    return { domainId: domain, head: { ...current.head }, basis: basis(current) };
+    return { domainId: domain, head: { ...current.head }, basis: basis(current, publicationBasis) };
   }
   function commit(request: PublicationRequest): PublicationResult {
     const current = owned();
@@ -53,7 +59,7 @@ export function createNodeAuthority(domain: string, unsafeEffects = false): Node
     let reason: string | undefined;
     if (request.domainId !== domain) { reason = "wrong-domain"; }
     else if (request.expectedHead.generationId !== current.head.generationId || request.expectedHead.revision !== current.head.revision) { reason = "head-conflict"; }
-    else if (request.basis !== basis(current)) { reason = "basis-conflict"; }
+    else if (request.basis !== basis(current, publicationBasis)) { reason = "basis-conflict"; }
     else if (!current.granted) { reason = "grant-denied"; }
     else if (current.generations.has(request.candidate.generationId)) { reason = "generation-reused"; }
     const previousHead = { ...current.head };

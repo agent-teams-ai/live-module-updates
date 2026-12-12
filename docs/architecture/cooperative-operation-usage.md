@@ -11,7 +11,9 @@ The [selected profile](../decisions/0001-cooperative-update-profile.md) and
 [qualification matrix](../research/foundation-qualification-matrix.md) own its
 support limits and executed evidence. The package is not published to npm.
 Installed consumers use an exact qualified tarball and its integrity receipt.
-The current private 0.2.0 archive provides `UpdateHandle.firstPublication`.
+The retained private 0.2.0 archive provides `UpdateHandle.firstPublication`.
+The current private 0.3.0 source cohort additionally corrects the complete
+invocation-refusal vocabulary; see the [migration and change log](#private-03-migration-and-change-log).
 Its [original successful-main CI archive and receipts](../../tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/README.md)
 are retained unchanged, and the tutorial pins their merged retention commit
 separately from its example source. The retained 0.1.0 archive does not provide
@@ -243,6 +245,15 @@ a failed provider call.
 Returned and failed provider outcomes include their actual generation ID;
 pre-admission refusals do not invent one.
 
+The current pre-adoption `InvocationRefusal` vocabulary includes every refused
+outcome, including `authority-unavailable`. That authority-failure branch still
+requires its original `cause`; the other refusal branches do not fabricate one.
+The older retained declarations contain an incomplete reason alias. Updating an
+exhaustive caller to handle the existing authority-failure reason is the explicit
+source migration; runtime invocation behavior has not changed. The
+[current installed type consumer](../../tests/module/invocation-refusal-contract.ts)
+and missing-cause rejection cover both sides of this correction.
+
 | Invocation observation | What the caller may conclude |
 | --- | --- |
 | `returned` | The provider returned its value. Business success and domain refusal remain defined by the capability result. |
@@ -325,6 +336,33 @@ Read the independent facts rather than one success flag:
 | `holds` | Remaining preparation, publication uncertainty, actual authority calls, work, cleanup or reservation obligations |
 | `settled` | The original logical operation observation is terminal; authority calls or cleanup debt may still remain |
 | `RuntimeSnapshot.ownershipReleased` | Current closed-runtime ownership is discharged according to captured native reports, including actual authority calls and unregistered custody |
+
+### Author decisions exercised by the installed examples
+
+The [authoring workload](../../tests/module/authoring-contract-workload.ts)
+runs inside the existing current-artifact packed consumer gate. It reuses the
+native file owner and authority; it is a set of executable choices for an
+integrator, not a second Host SDK to copy into a product.
+
+| Decision before authoring many modules | Executable case and its useful observation |
+| --- | --- |
+| Give the result an explicit meaning and unit | `explicit-semantic-units` measures seven UTF-8 bytes for the multilingual sample; the same-shaped wrong implementation is rejected by the result oracle. Unsupported revision is refused before preparation or acquisition. |
+| Choose one admitted business operation | `one-semantic-unit` keeps both bound steps on A while separate new calls use B. The capability captures the scalar input before awaiting; later caller mutation does not rewrite it. |
+| Return independently owned data, or name the longer-lived owner | `detached-result-and-unleased-closure` keeps a useful DTO after A's actual descriptor closes. An escaped closure over A fails the native-owner check; returning it creates no lease. |
+| Choose the boundary of consistency | `independent-domains-in-one-journey` combines retained primary A with fresh secondary B. Its useful result demonstrates independent domains, not a global version snapshot. |
+| Bind publication to actual preparation dependencies | State-derived cache includes data revision. A current-view provider may omit that revision only because each invocation reads the current canonical view. The deliberately cached current-view variant is rejected by the freshness oracle. Schema and write-grant changes during preparation still reject B. |
+| Define retry at the actual business receiver | `business-replay-after-lost-result` performs the effect before losing A's reply, then returns the original receipt on B for the same key/payload. Changed payload refuses, a new key creates a new effect, and revoked authority also refuses receipt access in this selected profile. |
+
+The selected TEST write grant does not revoke its read-only projection.
+The in-memory business receipt demonstrates synchronous receiver ownership;
+it does not promise process-crash durability. Native descriptor observations
+identify the actual device/inode as well as the descriptor number.
+
+These cases complement the existing configuration, readiness, scoped-stream,
+retained-state, capacity and recovery references. They use the ordinary public
+entry after installation, and their reports are retained by `pnpm check`.
+A useful negative control detects the intentionally invalid example; it is
+not evidence that the library can infer arbitrary capability semantics.
 
 ### Observe publication without waiting for retirement
 
@@ -519,6 +557,60 @@ prove physical cleanup, effect policy, isolation, persistence, arbitrary
 concurrency or product admission. Those remain native/application scenarios;
 passing a simulated fixture is not qualification of its proposed real adapter.
 
+### Opt-in bounded history in the native reference
+
+The existing private PostgreSQL TEST owner has an opt-in HIST-2 profile for
+bounded command history across quiescent same-head renewals. Its
+[identity and policy helpers](../../tests/qualification/postgres-authority/history.ts),
+[canonical SQL owner](../../tests/qualification/postgres-authority/schema.sql) and
+[selected contract and acceptance](../reference/lmu-pre-adoption-foundation-implementation-plan.md)
+belong to that reference. The ordinary package does not acquire a database,
+new required Host port or a public production adapter.
+
+The Host binds its existing opaque attempt, generation and acquisition
+identities to an externally issued incarnation and a current history era.
+Create a request once and retain its complete original tuple for retry.
+Constructing a new current-era request is a new operation. A logical generation,
+a physical acquisition, the LMU package version and the business receiver's
+idempotency key remain separate identities.
+
+A known durable seal stops fresh admission while earlier accepted work can
+settle. The Host joins actual invocations, preparation, authority calls and
+native cleanup before the original rollover commits. The successor reconstructs
+the same logical head with a fresh physical acquisition and serves only after
+readiness. This transition can pause its domain; an independent sibling remains
+useful within its actual shared-resource limits. A cleanup report, timeout or
+process exit is never silently substituted for proof of disposal of arbitrary
+external custody.
+
+Originals remain replayable until the explicit retention cutoff. The promised
+minimum retention window starts after terminal era closure, including late
+settlement. After cutoff, the Host observation is `expired` and the ordinary
+receipt lookup remains `unknown`; neither says an earlier business effect was
+undone. Physical deletion follows the durable cutoff, and the retained rows
+remain charged until deletion is confirmed. Live cold-installation/reconstruction
+facts outlive their birth era; an already admitted generation cannot become
+unused when its command receipt is deleted.
+
+Admission accounts for records, conservative serialized metadata bytes and
+closed eras, with separate working-view limits. Accepted work reserves its
+terminal growth. Ordinary requests and management controls cannot consume the
+checkpoint/bootstrap floor; seal transfers that reservation once. If the
+promised window is still open at capacity, fresh admission receives backpressure.
+The short TTL and small capacities in the cases are accelerated TEST values,
+not production defaults or claims about PostgreSQL disk/WAL/RSS usage.
+
+This profile explicitly refuses `history + processCohort` before startup.
+In-place backup rollback detection and a production restore/fencing procedure
+remain the outer owner's responsibility; the SQL store cannot independently
+prove that its own old snapshot was restored. Controlled pure-document crashes,
+metadata-only restart and known released-resource restart have distinct evidence.
+The [native cases](../../tests/module/postgres-history-native-cases.ts) and
+[SQL/control cases](../../tests/module/postgres-history-cases.ts) exercise these
+boundaries through the existing combined `pnpm check` campaign and its documented
+native prerequisites. The owning plan records which exact source has executed;
+a new source row or this reference text alone is not a PASS.
+
 ## Diagnosing and recovering an operation
 
 Keep the original `UpdateHandle`, its request, first publication observation and
@@ -633,6 +725,88 @@ emitted JavaScript. Keep the baseline immutable; an intentional support change
 requires an explicit reviewed policy rather than silently rewriting old callers.
 The [DX/compatibility plan](../reference/lmu-dx-and-compatibility-implementation-plan.md)
 owns the detailed implementation and delivery record.
+
+### Private 0.3 migration and change log
+
+The private 0.3 source cohort deliberately corrects the public refusal vocabulary
+before broad adoption. `InvocationRefusal` now includes `authority-unavailable`,
+which already existed in `InvocationOutcome`. The authority-failure outcome
+continues to require `cause`. This makes a complete reason handler expressible
+with the exported alias without weakening the discriminated outcome.
+
+When upgrading an exact consumer pin:
+
+1. Add `authority-unavailable` to an exhaustive `InvocationRefusal` switch or
+   reason map. Read `cause` only after narrowing the actual refused outcome to
+   that reason; do not manufacture a cause for the other refusals.
+2. Compile the consumer and its Host ports against the installed 0.3 declarations.
+   Use the current [positive reason consumer](../../tests/module/invocation-refusal-contract.ts)
+   and the [missing-cause rejection](../../tests/module/contract-variance-cases.ts)
+   as the focused type-contract examples.
+3. Preserve the consumer's old archive/lock and select the new qualified artifact
+   by its actual integrity, not the source version alone. Run its useful update
+   and authority/cleanup checks through its existing dependency-upgrade route.
+
+The change log for this cohort also adds the
+[installed authoring scenarios](#author-decisions-exercised-by-the-installed-examples)
+and the emitted-JavaScript compatibility guard. Existing 0.1 and 0.2 archives
+and their original evidence remain immutable. The tutorial still names the
+retained 0.2 delivery; this source-version change does not silently replace
+its archive or claim a public registry release.
+
+The [emitted baseline](../../tests/module/fixtures/lmu/emitted-consumer-20261212.json)
+was generated on 12 December 2026 by TypeScript 7.0.2 from the sealed
+root/publication TS caller against the genuine retained 0.2 installation.
+[Capture run](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48997701252)
+used source `78cc5cb4dcbb8acb50e1f3a5db4d68f1d45cb72d`; Node 24.22.3 and
+26.12.1 emitted identical caller JS bytes. This is the first newly captured
+baseline, not JavaScript preserved by the original historical delivery.
+Its producer/compiler/configuration/source/archive hashes accompany the bytes.
+
+The installed gate executes those unchanged JS bytes directly against retained
+0.2 and the fresh artifact, without recompiling that baseline. Missing or changed
+baseline bytes fail. The separate historical TS/declaration guard and retained
+0.1 negative-property check remain in place; no all-version compatibility or
+permanent testing-law census is inferred from this one caller.
+
+### Pre-adoption contract changes
+
+Owner direction, 2026-12-12: LMU and its modules are not yet broadly adopted.
+Reviewed breaking changes are permitted now when they remove a demonstrated
+contract defect or materially simplify long-term use. Audit the ordinary root,
+Host-implemented ports, optional exports and real lifetime/state semantics before
+choosing the first stable baseline. Preserving the present private 0.2 shape is
+not an independent requirement for that selected pre-adoption change.
+
+Every selected break names the old and new behavior, affected current source
+consumers, migration or definite unsupported-profile result, and useful positive
+and rejecting acceptance. Update maintained source consumers in the same scoped
+increment. Keep historical archives, frozen callers and their original evidence
+unchanged; an intentional support change updates the reviewed qualification
+policy instead of rewriting history or weakening a check without a replacement.
+
+Compatibility is role-sensitive. A new required Host callback, a new member of
+a documented closed outcome union, or a changed ownership/settlement obligation
+can break a consumer despite looking additive. An optional input is compatible
+only when omission preserves the old behavior and new values do not silently
+require an old implementer to perform a new obligation. Required new behavior
+needs explicit support, a new contract revision or a definite refusal before
+effects. Package API compatibility, capability semantic revision and the exact
+artifact/config/generation binding remain different contracts.
+
+Select owned data or an explicitly qualified borrowed/scoped result; neither an
+escaped callback nor an observer timeout changes actual generation custody.
+Keep one canonical business-state/effect owner and a declared policy for
+previously admitted mutations after cutover. Retained computation does not
+itself grant a stale write. Reuse the existing Host, installed-consumer and
+native qualification routes; add only scenarios that discriminate an actual
+missing contract property. The ordinary root does not acquire a registry,
+permission store, generic lease service or product supervisor from this policy.
+
+After the selected contract audit and implementation, record the stable support
+line and its exact tested consumer/runtime boundaries before broad external
+adoption. Permission to change the private contract is not a claim that a
+stable public package has already been published.
 
 | Consumer surface | Maintenance boundary |
 | --- | --- |

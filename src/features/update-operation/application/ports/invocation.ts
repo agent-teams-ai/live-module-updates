@@ -6,13 +6,14 @@ export type InvocationRefusal =
   | "admission-closed"
   | "continuation-closed"
   | "work-capacity"
-  | "boundary-closed";
+  | "boundary-closed"
+  | "authority-unavailable";
 
 /** Provider failure does not prove absence of an effect or authorize a retry. */
 export type InvocationOutcome<Result> =
   | { readonly status: "returned"; readonly generationId: string; readonly value: Result }
   | { readonly status: "failed"; readonly generationId: string; readonly cause: unknown }
-  | { readonly status: "refused"; readonly reason: InvocationRefusal }
+  | { readonly status: "refused"; readonly reason: Exclude<InvocationRefusal, "authority-unavailable"> }
   | { readonly status: "refused"; readonly reason: "authority-unavailable"; readonly cause: unknown };
 
 /**

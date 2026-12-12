@@ -6,6 +6,7 @@ import { createRequire } from "node:module";
 import { basename, dirname, join, relative, sep } from "node:path";
 import test from "node:test";
 import { contractVarianceRejections } from "./contract-variance-cases.ts";
+import { replayEmittedConsumer } from "./emitted-consumer-baseline.ts";
 import { loadFrozenConsumerInput, type FrozenConsumerInput } from "./frozen-consumer-input.ts";
 import { qualifyFirstLiveUpdateGuide } from "./first-live-update-guide.ts";
 import { compiler, compilerVersion, digest, evidence, nativeNodeVersions, object, pack, root, run } from "./pack-operation.ts";
@@ -119,7 +120,7 @@ async function verifyInstalled(consumer: string, artifact: Artifact): Promise<vo
   }
   assert.deepEqual(inventory, artifact.hashes, artifact.kind + " installed bytes differ from their complete owning inventory");
   const installed = object(JSON.parse(await readFile(join(directory, "package.json"), "utf8")));
-  assert.equal(installed["version"], artifact.kind === "retained" ? "0.1.0" : "0.2.0");
+  assert.equal(installed["version"], artifact.kind === "current" ? "0.3.0" : artifact.kind === "retained" ? "0.1.0" : "0.2.0");
 }
 async function copyConsumerSource(consumer: string, filename: string, imported: string, specifier: string): Promise<void> {
   const source = await readFile(join(root, "tests/module", filename), "utf8");
@@ -312,6 +313,7 @@ async function installedWorkload(consumer: string, destination: string, artifact
     ...(artifact.kind === "current" ? [
       { source: "domain-scale-workload", run: "runDomainScaleWorkload" },
       { source: "state-readiness-workload", run: "runStateReadinessWorkload" },
+      { source: "authoring-contract-workload", run: "runAuthoringContractWorkload" },
     ] : []),
   ];
   const sources = [...cases.map(value => value.source + ".ts"), "adoption-workload-host.ts", "native-node-authority.ts", "host-contract.ts"];
@@ -385,6 +387,10 @@ await test("packed ordinary root and optional Resources entry work in separate a
           await writeFile(join(consumer, "contract-variance-cases.ts"), contracts.replace(imported, specifier));
           sources.push("contract-variance-cases.ts");
         }
+        if (kind === "ordinary" && artifact.kind === "current") {
+          await copyConsumerSource(consumer, "invocation-refusal-contract.ts", imported, specifier);
+          sources.push("invocation-refusal-contract.ts");
+        }
         await writeFile(join(consumer, "tsconfig.json"), JSON.stringify({
           compilerOptions: { target: "ES2024", module: "NodeNext", moduleResolution: "NodeNext",
             lib: kind === "resources" ? ["ES2024", "ESNext.Disposable", "DOM"] : ["ES2024"], types: [],
@@ -404,6 +410,12 @@ await test("packed ordinary root and optional Resources entry work in separate a
           if (artifact.kind !== "retained-current") { observations["contracts"] = await qualifyContractVariance(consumer, destination); }
           observations["publication"] = await qualifyPublication(consumer, destination, artifact, observations[kind]);
           observations["frozen"] = await qualifyFrozenConsumer(consumer, destination, artifact, actualCompiler, frozen);
+          if (artifact.kind !== "retained") {
+            observations["emitted"] = await replayEmittedConsumer({ consumer, destination, artifact, baseline: {
+              path: "tests/module/fixtures/lmu/emitted-consumer-20261212.json",
+              sha256: "be0a5af416010eeb67c9b90494d3a1abb663314f46b5072595f131ad85a5e55f",
+            } });
+          }
           if (artifact.kind === "current") { await installedHistory(consumer, destination, artifact, actualCompiler); }
           if (artifact.kind !== "retained-current") {
             await writeFile(join(consumer, "invalid.ts"), 'import type { UpdateRuntime } from "live-module-updates";\ndeclare const runtime: UpdateRuntime<readonly [number], number>;\nruntime.invoke("wrong");\n');
