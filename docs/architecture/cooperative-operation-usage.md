@@ -9,9 +9,10 @@ and prepared-receiver correction require the corresponding C implementation;
 they are not present in the original #9 artifact.
 The [selected profile](../decisions/0001-cooperative-update-profile.md) and
 [qualification matrix](../research/foundation-qualification-matrix.md) own its
-support limits and executed evidence. The package is not published to npm.
-Installed consumers use an exact qualified tarball and its integrity receipt.
-The current private 0.3.0 archive provides `UpdateHandle.firstPublication` and
+support limits and executed evidence. The package is published to npm through
+the central trusted workflow ([ADR-0008](../decisions/0008-public-npm-trusted-publication.md));
+the recipe below installs the retained, separately verified 0.3.0 tarball and its
+integrity receipt. The 0.3 line, including 0.3.1, provides `UpdateHandle.firstPublication` and
 corrects the complete invocation-refusal vocabulary; see the
 [migration and change log](#private-03-migration-and-change-log) and the
 [exact installed recipe](#install-and-exercise-the-retained-private-03-archive).

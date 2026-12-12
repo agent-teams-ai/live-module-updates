@@ -27,8 +27,9 @@ uses the [one FMS profile](architecture/feature-module-profile.json) and
 [native quality adoption](docs/decisions/0002-production-source-adoption.md).
 Read [source ownership](docs/architecture/source-ownership.md) before changing
 its public surface and [usage contracts](docs/architecture/cooperative-operation-usage.md)
-before changing invocation or Host obligations. The root package is private; source implementation, native
-qualification, managed admission and public npm release remain separate.
+before changing invocation or Host obligations. The root package is public on npm and is released only through the
+manual `npm-release` workflow and the central trusted publisher ([ADR-0008](docs/decisions/0008-public-npm-trusted-publication.md));
+source implementation, native qualification, managed admission and each npm release remain separate.
 The delivered [Programme C](docs/plans/composed-module-adoption-plan.md) records
 GM composition/adoption after completed B0–B7. Reuse its ownership and
 lifetime/abstraction discriminator before adding public APIs. Executor A retains
