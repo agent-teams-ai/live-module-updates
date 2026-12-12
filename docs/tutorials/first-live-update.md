@@ -62,10 +62,10 @@ own shell; this exact shell transcript is the POSIX path.
 
 The maintained sources use erasable TypeScript, executed here by Node's native
 TypeScript support. Native execution does not typecheck them. The repository's
-installed-consumer gate separately compiles these same files against the
-installed declarations with **TypeScript 7.0.2**, strict checking, ES2024 only
-and no Node/DOM ambient types. Integrations must retain their own strict compiler
-gate. The exact pins and support limits are in the
+installed-consumer gate separately compiles the maintained scenario's current
+consumer files against the installed declarations with **TypeScript 7.0.2**,
+strict checking, ES2024 only and no Node/DOM ambient types. Integrations must
+retain their own strict compiler gate. The exact pins and support limits are in the
 [maintenance policy](../architecture/cooperative-operation-usage.md#support-and-independent-consumer-upgrades).
 
 ## Steps
@@ -143,8 +143,10 @@ changing the pinned dependency to `latest`.
 
 ### 2. Run the useful replacement
 
-The same maintained source is executed by the repository's isolated installed
-harness. Check the installed identity and run it:
+The repository's isolated installed harness also qualifies the maintained
+scenario. These downloaded files remain fixed at the example commit above;
+published reader evidence records their actual source hashes. Check the
+installed identity and run it:
 
 ```sh
 node --input-type=module <<'JS'

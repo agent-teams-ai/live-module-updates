@@ -622,6 +622,18 @@ direct-publication and public testing consumers; it preserves the existing
 fresh-versus-legacy dependency-pin proof without adding another application or
 duplicating native workload campaigns for the retained artifact label.
 
+The same installed gate also replays the unchanged historical **root/publication
+caller** from the sealed 0.2 reader packet against its original 0.2 artifact and
+the freshly built library. It checks strict ES-only declarations and both native
+TypeScript and newly compiled execution against the original useful output.
+Genuine retained 0.1 must reject precisely the caller's `firstPublication` access;
+its supported ordinary caller still passes. This bounded source/behavior guard
+does not freeze every historical caller, the testing-law census or previously
+emitted JavaScript. Keep the baseline immutable; an intentional support change
+requires an explicit reviewed policy rather than silently rewriting old callers.
+The [DX/compatibility plan](../reference/lmu-dx-and-compatibility-implementation-plan.md)
+owns the detailed implementation and delivery record.
+
 | Consumer surface | Maintenance boundary |
 | --- | --- |
 | `live-module-updates` | Portable runtime contracts. Keep ordinary installed consumers independent of GM/EF and organization tooling in their runtime closure. |

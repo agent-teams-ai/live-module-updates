@@ -1,19 +1,24 @@
 # Foundation status and source map
 
-Navigation refreshed: **2026-12-11**. The
-[current LMU-only completion map](plans/competitive-extension-implementation-plan.md#lmu-only-continuation--2026-12-11)
-supersedes the older cross-owner continuation instructions for this assignment.
-It separates the qualified private operation and exact retained archive from
+Navigation refreshed: **2026-12-12**. The assigned
+[DX and compatibility increment](reference/lmu-dx-and-compatibility-implementation-plan.md)
+continues the delivered adoption/scale work. The
+[LMU-only map](plans/competitive-extension-implementation-plan.md#lmu-only-continuation--2026-12-11)
+retains the owner boundaries and earlier checkpoints. It separates private qualification from
 ordinary repository onboarding, the real A.1 human trial and separately owned
 product profiles. Runtime and Custody Keeper development remain paused until
 the owner's explicit **“ГО”**. `Live-update-first` remains a common architecture
 principle, not a transfer of owner responsibilities.
 
-The verified `e525b133` checkpoint is Native **138/138 on each exact Node
+For current private installation, use the [tutorial](tutorials/first-live-update.md).
+The [scale and continuity ledger](reference/lmu-scale-and-continuity-plan.md#11-acceptance-and-review-ledger)
+owns its source, retained 0.2 archive and published-reader evidence.
+
+The historical private 0.1 `e525b133` checkpoint is Native **138/138 on each exact Node
 24.22.3 and 26.12.1**, Packed **49/49**, and the native PostgreSQL report's eight
-authority laws and **64 rows (53 positive, 11 expected refusals)**. The current
-completion map links the original runs and the
-[private delivery tuple](../tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/README.md).
+authority laws and **64 rows (53 positive, 11 expected refusals)**. The LMU-only
+map preserves the original runs and the
+[retained legacy delivery tuple](../tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/README.md).
 [Bootstrap status](../BOOTSTRAP.md) owns repository-readiness observations;
 [A.1 #46](https://github.com/agent-teams-ai/live-module-updates/issues/46) still
 requires an independent previously unexposed human participant.

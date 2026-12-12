@@ -12,6 +12,13 @@ related:
 
 # LMU and OpenClaw comparison
 
+Обновление навигации, **2026-12-12**: W1 и W4 доставлены в
+[adoption programme](../reference/lmu-adoption-programme.md#execution-ledger--2026-12-11).
+Текущая частная поставка и её installed-reader evidence принадлежат
+[scale ledger](../reference/lmu-scale-and-continuity-plan.md#11-acceptance-and-review-ledger).
+Закреплённые источники сравнения ниже сохраняют исходный срез 2026-12-11;
+[независимый human trial #46](https://github.com/agent-teams-ai/live-module-updates/issues/46) остаётся отдельным acceptance.
+
 ## 1. Ответ на вопрос «кто лучше»
 
 **У LMU уже содержательный движок живого обновления. Его основные сильные свойства не уникальны относительно актуального OpenClaw.** OpenClaw тоже поддерживает удержание начатой работы, условное перекрытие поколений, публикацию нового runtime, раздельный committed result, настоящую cleanup ownership и восстановление.
@@ -20,7 +27,7 @@ related:
 
 Общий вывод «LMU мощнее/безопаснее/надёжнее OpenClaw» по этому исследованию не доказан. Обратное утверждение о корректности ядра LMU также не следует из большей продуктовой поверхности OpenClaw.
 
-Для множества независимых собственных приложений LMU соответствует требуемой роли библиотеки. Чтобы его было столь же удобно подключать, следующий [adoption programme](../reference/lmu-adoption-programme.md) сосредоточен на first-use, owner recipes, diagnostics, compatibility и independently installed consumers.
+Для множества независимых собственных приложений LMU соответствует требуемой роли библиотеки. Выполненный [adoption programme](../reference/lmu-adoption-programme.md) связал first-use, owner recipes, diagnostics, compatibility и independently installed consumers; его bounded evidence не заменяет человеческую проверку удобства.
 
 ## 2. Что именно сравнивалось
 
@@ -109,13 +116,13 @@ LMU itself не является package installer. Его signed EF join и pre
 
 Есть последовательность init/build/validate/lint/pack, generated scaffolds, проверка согласованности manifest/entry, machine-readable output, build --check и digest/activation request у packed artifact. Это подтверждённая продуктовая поверхность. [Authoring source docs](https://github.com/openclaw/openclaw/blob/3da5e7b6e085cefbe278953b7dc98fad383cb061/docs/cli/plugins/authoring.md)
 
-LMU ordinary installed consumer пока не даёт такой короткий полноценный first live update. W1 исправляет этот конкретный разрыв. Это не поручение LMU создавать копию всех OpenClaw authoring commands или EF packaging.
+W1 уже доставил [первый полезный installed live update](../tutorials/first-live-update.md) с обычным LMU consumer. Его границы и результаты записаны в owning ledger; он не создаёт копию всех OpenClaw authoring commands или EF packaging.
 
 ### Диагностика
 
 Static inspect, CLI runtime import и running Gateway observations различаются; doctor и live health не подменяют друг друга. Пользователь может понять, установлены ли файлы, зарегистрировался ли модуль и работает ли нужный процесс. [Inspect/diagnose](https://github.com/openclaw/openclaw/blob/3da5e7b6e085cefbe278953b7dc98fad383cb061/docs/cli/plugins/inspect-and-diagnose.md), [inspect owner](https://github.com/openclaw/openclaw/blob/3da5e7b6e085cefbe278953b7dc98fad383cb061/src/cli/plugins-inspect-command.ts)
 
-LMU уже имеет нужные low-level facts; W4 делает их понятным маршрутом действий для собственного Host.
+W4 связал существующие LMU facts с [public-fact runbooks](../architecture/cooperative-operation-usage.md#diagnosing-and-recovering-an-operation) для диагностики и действий владельца Host.
 
 ### Конфигурация
 

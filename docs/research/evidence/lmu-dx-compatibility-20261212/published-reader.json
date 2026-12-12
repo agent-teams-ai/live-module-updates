@@ -1,0 +1,549 @@
+{
+  "workspace": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212",
+  "created_at": "2026-12-12T01:42:31.534371+00:00",
+  "initial_workspace_empty": true,
+  "initial_npm_cache_empty": true,
+  "immutable_guide_url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/2b1da7b0ff2a46151c7cb807eeaab29ed3a0135a/docs/tutorials/first-live-update.md",
+  "requested_node": "v26.12.1",
+  "exact_tools_directory": "/workspace/scratch/34de708cc2a3/lmu-exact-tools",
+  "commands": [
+    {
+      "label": "01_node_version",
+      "command": "node --version",
+      "cwd": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212",
+      "environment_overrides": {
+        "PATH_prefix": "/workspace/scratch/34de708cc2a3/lmu-exact-tools",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212/npm-cache"
+      },
+      "started_at": "2026-12-12T01:42:45.806534+00:00",
+      "finished_at": "2026-12-12T01:42:45.816028+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_path": "logs/01_node_version.stdout",
+      "stderr_path": "logs/01_node_version.stderr",
+      "stdout_sha256": "b26441604894a1a4e4cac96bfb464737575d9b6a2e8b9d3e996283005bd67b37",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 9,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "02_node_identity",
+      "command": "node -p 'JSON.stringify({version:process.version,execPath:process.execPath,platform:process.platform,arch:process.arch})'",
+      "cwd": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212",
+      "environment_overrides": {
+        "PATH_prefix": "/workspace/scratch/34de708cc2a3/lmu-exact-tools",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212/npm-cache"
+      },
+      "started_at": "2026-12-12T01:42:45.816964+00:00",
+      "finished_at": "2026-12-12T01:42:45.893471+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_path": "logs/02_node_identity.stdout",
+      "stderr_path": "logs/02_node_identity.stderr",
+      "stdout_sha256": "98d08f8dc3de7eb0f35e0ee39c6de8a2ad8a0d6cc303ba6c8412fe0c977830bf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 143,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "03_npm_version",
+      "command": "npm --version",
+      "cwd": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212",
+      "environment_overrides": {
+        "PATH_prefix": "/workspace/scratch/34de708cc2a3/lmu-exact-tools",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212/npm-cache"
+      },
+      "started_at": "2026-12-12T01:42:45.894095+00:00",
+      "finished_at": "2026-12-12T01:42:46.025288+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_path": "logs/03_npm_version.stdout",
+      "stderr_path": "logs/03_npm_version.stderr",
+      "stdout_sha256": "7e4aa9d98050b37cb1b6c15be8025386cf609c8be5b990b91f5385f4cbd53a11",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 8,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "04_guide_download",
+      "command": "curl --fail --show-error --location --proto '=https' --proto-redir '=https' --dump-header downloads/guide.headers.txt --output downloads/first-live-update.md 'https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/2b1da7b0ff2a46151c7cb807eeaab29ed3a0135a/docs/tutorials/first-live-update.md'",
+      "cwd": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212",
+      "environment_overrides": {
+        "PATH_prefix": "/workspace/scratch/34de708cc2a3/lmu-exact-tools",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212/npm-cache"
+      },
+      "started_at": "2026-12-12T01:42:46.026323+00:00",
+      "finished_at": "2026-12-12T01:42:49.563420+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_path": "logs/04_guide_download.stdout",
+      "stderr_path": "logs/04_guide_download.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e23325e60c6731d3bcceeb3715dc5b561511e0259a9d4416c776f3b301efcdb9",
+      "stdout_bytes": 0,
+      "stderr_bytes": 633
+    },
+    {
+      "label": "05_step1_initial",
+      "command": "mkdir lmu-first-update\ncd lmu-first-update\nnode --version\nnpm --version",
+      "cwd": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212",
+      "environment_overrides": {
+        "PATH_prefix": "/workspace/scratch/34de708cc2a3/lmu-exact-tools",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212/npm-cache"
+      },
+      "started_at": "2026-12-12T01:43:21.364689+00:00",
+      "finished_at": "2026-12-12T01:43:21.522010+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_path": "logs/05_step1_initial.stdout",
+      "stderr_path": "logs/05_step1_initial.stderr",
+      "stdout_sha256": "0011cf4827248ba7e78df12cc6a466e0967c7a2792787022da0159ccb8284a73",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 17,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "06_setup_file_literal",
+      "command": "cat > setup.mjs <<'JS'\nimport { createHash } from 'node:crypto';\nimport { mkdir, writeFile } from 'node:fs/promises';\n\nif (!['24.22.3', '26.12.1'].includes(process.versions.node)) {\n  throw new Error('Use qualified Node 24.22.3 or 26.12.1 for this reproduction.');\n}\nconst base = 'https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/';\nconst retention = '2f02751878869634353806d83ce2420bac1ef6a0';\nconst examples = '67bea1f3b8a914e9fa10e649191bf61c4f86299a';\nconst archivePath = 'tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/live-module-updates-0.2.0.tgz';\nconst expectedSha256 = '2f1120f039a40f92aff15c9d1857b9772b054a509f17802a93d4bce82ae94e05';\nconst integrity = 'sha512-9yXSaFDnoZkeqrwfh/LsrhDaRAhvTYBE04QpMuKgV2ne6TW88wW2M1VMP3jd4kw7/TjjMGh/nCBA1mE/sbvr4A==';\nasync function download(url) {\n  const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });\n  if (!response.ok) throw new Error(`Download failed: ${response.status} ${url}`);\n  return Buffer.from(await response.arrayBuffer());\n}\nconst archive = await download(base + retention + '/' + archivePath);\nconst sha256 = createHash('sha256').update(archive).digest('hex');\nconst sri = 'sha512-' + createHash('sha512').update(archive).digest('base64');\nif (archive.length !== 32474 || sha256 !== expectedSha256 || sri !== integrity) throw new Error('Archive identity mismatch.');\nawait mkdir('vendor', { recursive: true });\nawait writeFile('vendor/live-module-updates-0.2.0.tgz', archive);\nfor (const [name, oldEntry, entry] of [\n  ['consumer-contract.ts', '../../src/index.ts', 'live-module-updates'],\n  ['consumer-authority.ts', '../../src/index.ts', 'live-module-updates'],\n  ['consumer-testing.ts', '../../src/testing.ts', 'live-module-updates/testing'],\n  ['publication-contract.ts', '../../src/index.ts', 'live-module-updates'],\n]) {\n  const source = (await download(base + examples + '/tests/module/' + name)).toString('utf8');\n  if (source.split(oldEntry).length !== 2) throw new Error('Unexpected public entry in ' + name);\n  await writeFile(name, source.replace(oldEntry, entry));\n}\nawait writeFile('package.json', JSON.stringify({\n  name: 'lmu-first-update', private: true, type: 'module',\n  dependencies: { 'live-module-updates': 'file:vendor/live-module-updates-0.2.0.tgz' },\n}, null, 2) + '\\n');\nawait writeFile('inputs.json', JSON.stringify({\n  retention, examples, archivePath, archiveBytes: archive.length, sha256, integrity, node: process.version,\n}, null, 2) + '\\n');\nconsole.log('Verified retained archive and downloaded four maintained consumer files.');\nJS",
+      "cwd": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212/lmu-first-update",
+      "environment_overrides": {
+        "PATH_prefix": "/workspace/scratch/34de708cc2a3/lmu-exact-tools",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212/npm-cache"
+      },
+      "started_at": "2026-12-12T01:43:21.522944+00:00",
+      "finished_at": "2026-12-12T01:43:21.528165+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_path": "logs/06_setup_file_literal.stdout",
+      "stderr_path": "logs/06_setup_file_literal.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "07_node_setup_literal",
+      "command": "node setup.mjs",
+      "cwd": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212/lmu-first-update",
+      "environment_overrides": {
+        "PATH_prefix": "/workspace/scratch/34de708cc2a3/lmu-exact-tools",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212/npm-cache"
+      },
+      "started_at": "2026-12-12T01:43:21.528783+00:00",
+      "finished_at": "2026-12-12T01:43:27.636786+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_path": "logs/07_node_setup_literal.stdout",
+      "stderr_path": "logs/07_node_setup_literal.stderr",
+      "stdout_sha256": "b318494d6fa42ab5f016c12ac08d0bf48beaee69184ff70dca9f36f91b87e7cc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 73,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "08_npm_install_literal",
+      "command": "npm install --ignore-scripts --no-audit --no-fund",
+      "cwd": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212/lmu-first-update",
+      "environment_overrides": {
+        "PATH_prefix": "/workspace/scratch/34de708cc2a3/lmu-exact-tools",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212/npm-cache"
+      },
+      "started_at": "2026-12-12T01:43:27.637979+00:00",
+      "finished_at": "2026-12-12T01:43:28.093610+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_path": "logs/08_npm_install_literal.stdout",
+      "stderr_path": "logs/08_npm_install_literal.stderr",
+      "stdout_sha256": "4dd1c7daf3ea1b32481b0c5ad0a36ee8bb39b87d951ea2fa9c4861e98f81e6d3",
+      "stderr_sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829",
+      "stdout_bytes": 26,
+      "stderr_bytes": 150
+    },
+    {
+      "label": "09_useful_replacement_literal",
+      "command": "node --input-type=module <<'JS'\nimport assert from 'node:assert/strict';\nimport { readFile } from 'node:fs/promises';\nimport { runPublicationConsumer } from './publication-contract.ts';\nconst inputs = JSON.parse(await readFile('inputs.json', 'utf8'));\nconst lock = JSON.parse(await readFile('package-lock.json', 'utf8'));\nconst installed = JSON.parse(await readFile('node_modules/live-module-updates/package.json', 'utf8'));\nassert.equal(installed.name, 'live-module-updates');\nassert.equal(installed.version, '0.2.0');\nassert.equal(lock.packages['node_modules/live-module-updates'].version, '0.2.0');\nassert.equal(lock.packages['node_modules/live-module-updates'].integrity, inputs.integrity);\nassert.deepEqual(Object.keys(lock.packages).sort(), ['', 'node_modules/live-module-updates']);\nconsole.log(JSON.stringify(await runPublicationConsumer(), null, 2));\nJS",
+      "cwd": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212/lmu-first-update",
+      "environment_overrides": {
+        "PATH_prefix": "/workspace/scratch/34de708cc2a3/lmu-exact-tools",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212/npm-cache"
+      },
+      "started_at": "2026-12-12T01:43:36.488921+00:00",
+      "finished_at": "2026-12-12T01:43:36.660084+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_path": "logs/09_useful_replacement_literal.stdout",
+      "stderr_path": "logs/09_useful_replacement_literal.stderr",
+      "stdout_sha256": "8bd9f77705d51770370278b4ca14707fb10dfeefbb2a5b630ceb0af1967a2103",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 281,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "10_authority_laws_literal",
+      "command": "node --input-type=module <<'JS'\nimport assert from 'node:assert/strict';\nimport { runTestingConsumer } from './consumer-testing.ts';\nconst result = await runTestingConsumer();\nassert.equal(result.passed, 8);\nassert.equal(result.disposed, 8);\nassert.equal(result.acquisitionFailurePreserved, true);\nconsole.log(JSON.stringify(result, null, 2));\nJS",
+      "cwd": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212/lmu-first-update",
+      "environment_overrides": {
+        "PATH_prefix": "/workspace/scratch/34de708cc2a3/lmu-exact-tools",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212/npm-cache"
+      },
+      "started_at": "2026-12-12T01:43:36.661651+00:00",
+      "finished_at": "2026-12-12T01:43:36.827063+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_path": "logs/10_authority_laws_literal.stdout",
+      "stderr_path": "logs/10_authority_laws_literal.stderr",
+      "stdout_sha256": "5d83a9a1b4d5c3a5dc4742be1ac0bb83b9f3628a78a598703a88828c25d13553",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 352,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "11_original_consumer_contract",
+      "command": "curl --fail --show-error --location --proto '=https' --proto-redir '=https' --dump-header downloads/consumer-contract.ts.headers.txt --output downloads/consumer-contract.ts 'https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/67bea1f3b8a914e9fa10e649191bf61c4f86299a/tests/module/consumer-contract.ts'",
+      "cwd": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212",
+      "environment_overrides": {
+        "PATH_prefix": "/workspace/scratch/34de708cc2a3/lmu-exact-tools",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212/npm-cache"
+      },
+      "started_at": "2026-12-12T01:44:01.031521+00:00",
+      "finished_at": "2026-12-12T01:44:03.836265+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_path": "logs/11_original_consumer_contract.stdout",
+      "stderr_path": "logs/11_original_consumer_contract.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "1371c7e69407d362b657e5d913ef5e0521b7bf117633802059ead4a69643d895",
+      "stdout_bytes": 0,
+      "stderr_bytes": 554
+    },
+    {
+      "label": "12_original_consumer_authority",
+      "command": "curl --fail --show-error --location --proto '=https' --proto-redir '=https' --dump-header downloads/consumer-authority.ts.headers.txt --output downloads/consumer-authority.ts 'https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/67bea1f3b8a914e9fa10e649191bf61c4f86299a/tests/module/consumer-authority.ts'",
+      "cwd": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212",
+      "environment_overrides": {
+        "PATH_prefix": "/workspace/scratch/34de708cc2a3/lmu-exact-tools",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212/npm-cache"
+      },
+      "started_at": "2026-12-12T01:44:03.838474+00:00",
+      "finished_at": "2026-12-12T01:44:06.530160+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_path": "logs/12_original_consumer_authority.stdout",
+      "stderr_path": "logs/12_original_consumer_authority.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c2e54f123adf118b0ff221441508b900e80fd7280e27243eb844e2ce7d6ad749",
+      "stdout_bytes": 0,
+      "stderr_bytes": 554
+    },
+    {
+      "label": "13_original_consumer_testing",
+      "command": "curl --fail --show-error --location --proto '=https' --proto-redir '=https' --dump-header downloads/consumer-testing.ts.headers.txt --output downloads/consumer-testing.ts 'https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/67bea1f3b8a914e9fa10e649191bf61c4f86299a/tests/module/consumer-testing.ts'",
+      "cwd": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212",
+      "environment_overrides": {
+        "PATH_prefix": "/workspace/scratch/34de708cc2a3/lmu-exact-tools",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212/npm-cache"
+      },
+      "started_at": "2026-12-12T01:44:06.531426+00:00",
+      "finished_at": "2026-12-12T01:44:08.635514+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_path": "logs/13_original_consumer_testing.stdout",
+      "stderr_path": "logs/13_original_consumer_testing.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ea35e91bc56e5656ac71562c6b13e905d875c11ceae31c4f175736940cd91806",
+      "stdout_bytes": 0,
+      "stderr_bytes": 475
+    },
+    {
+      "label": "14_original_publication_contract",
+      "command": "curl --fail --show-error --location --proto '=https' --proto-redir '=https' --dump-header downloads/publication-contract.ts.headers.txt --output downloads/publication-contract.ts 'https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/67bea1f3b8a914e9fa10e649191bf61c4f86299a/tests/module/publication-contract.ts'",
+      "cwd": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212",
+      "environment_overrides": {
+        "PATH_prefix": "/workspace/scratch/34de708cc2a3/lmu-exact-tools",
+        "npm_config_cache": "/workspace/scratch/34de708cc2a3/lmu-adoption-published-reader-20261212/npm-cache"
+      },
+      "started_at": "2026-12-12T01:44:08.636758+00:00",
+      "finished_at": "2026-12-12T01:44:10.780101+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_path": "logs/14_original_publication_contract.stdout",
+      "stderr_path": "logs/14_original_publication_contract.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "0eaa685a21dd4a11875a6c61352c5adce50bf9cf4076a44bab634039e9141784",
+      "stdout_bytes": 0,
+      "stderr_bytes": 475
+    }
+  ],
+  "guide": {
+    "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/2b1da7b0ff2a46151c7cb807eeaab29ed3a0135a/docs/tutorials/first-live-update.md",
+    "path": "downloads/first-live-update.md",
+    "bytes": 16187,
+    "sha256": "8b96ac5d0b16e8261178c3ec1ded15d73735e267766f8324f631b0cc52aa8db0",
+    "sha512": "6f7e87389558107c883ebf5d253c9459dfdc87514afbe93989c30f93a768033769b02bae017b0ef2a7e1e5d84482ea03e3a6acfb562f5f9cbac4d7d364023165",
+    "headers_path": "downloads/guide.headers.txt"
+  },
+  "actual_node_version": "v26.12.1",
+  "actual_npm_version": "11.21.3",
+  "actual_node_identity": {
+    "version": "v26.12.1",
+    "execPath": "/tmp/foundation-bootstrap-toolchain-20261212/node-26.12.1/package/bin/node",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "literal_shell_blocks": [
+    {
+      "index": 1,
+      "path": "literal-guide-commands/01.sh",
+      "sha256": "2bc9e5d0e7b357cfdac20e01b667544371a96fdcf432336c8b4a57e62ff00550"
+    },
+    {
+      "index": 2,
+      "path": "literal-guide-commands/02.sh",
+      "sha256": "16068df3a334fd04d3b51bbb0f5cdbb9d8a0f403a67946989d84561e9e8d4413"
+    },
+    {
+      "index": 3,
+      "path": "literal-guide-commands/03.sh",
+      "sha256": "a4fc240021b13c70ef8cc643c26e66414210436c508632fe2a28164e6960a269"
+    },
+    {
+      "index": 4,
+      "path": "literal-guide-commands/04.sh",
+      "sha256": "1d23c39fd68b2b6c42e4b9b44179b62767475b08e53600e59b8c42d8a9269248"
+    }
+  ],
+  "network_environment_flags": {
+    "HTTP_PROXY": true,
+    "HTTPS_PROXY": true,
+    "ALL_PROXY": true,
+    "NODE_USE_ENV_PROXY": true,
+    "NODE_OPTIONS": false
+  },
+  "completed_at": "2026-12-12T01:44:58.945468+00:00",
+  "outcome": "passed",
+  "all_literal_numbered_executable_guide_steps_passed": true,
+  "setup_source_exactly_matches_published_heredoc": true,
+  "setup_source": {
+    "path": "lmu-first-update/setup.mjs",
+    "bytes": 2566,
+    "sha256": "ee84399af7cdb258113d4d5163d033d93ef267101f6a25ab788acc64218e1582"
+  },
+  "source_substitution_or_repair": false,
+  "http_network_inputs_used": true,
+  "archive": {
+    "path": "lmu-first-update/vendor/live-module-updates-0.2.0.tgz",
+    "bytes": 32474,
+    "sha256": "2f1120f039a40f92aff15c9d1857b9772b054a509f17802a93d4bce82ae94e05",
+    "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/2f02751878869634353806d83ce2420bac1ef6a0/tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/live-module-updates-0.2.0.tgz",
+    "retention_commit": "2f02751878869634353806d83ce2420bac1ef6a0",
+    "source_commit": "67bea1f3b8a914e9fa10e649191bf61c4f86299a",
+    "sri": "sha512-9yXSaFDnoZkeqrwfh/LsrhDaRAhvTYBE04QpMuKgV2ne6TW88wW2M1VMP3jd4kw7/TjjMGh/nCBA1mE/sbvr4A==",
+    "sha512": "f725d26850e7a1991eaabc1f87f2ecae10da44086f4d8044d3842932e2a05769dee935bcf305b633554c3f78dde24c3bfd38e330687f9c2040d6613fb1bbebe0",
+    "identity_matches_guide": true
+  },
+  "consumer_sources": [
+    {
+      "name": "consumer-contract.ts",
+      "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/67bea1f3b8a914e9fa10e649191bf61c4f86299a/tests/module/consumer-contract.ts",
+      "original": {
+        "path": "downloads/consumer-contract.ts",
+        "bytes": 12448,
+        "sha256": "983c0cdf3028ed1bc18521c894d36ce229d09da3af40aefc2e4b8f0de537cd71"
+      },
+      "transformed": {
+        "path": "lmu-first-update/consumer-contract.ts",
+        "bytes": 12449,
+        "sha256": "be6bb2671721d186355f15ded1c9d7fdcff7c1946172c401c2c742d3217ad83d"
+      },
+      "replacement": {
+        "from": "../../src/index.ts",
+        "to": "live-module-updates",
+        "occurrences": 1
+      },
+      "transformed_matches_independently_downloaded_original": true,
+      "original_capture_note": "Original bytes were downloaded independently from the exact immutable HTTPS URL after literal setup; their single prescribed public-import replacement matches the actual setup output byte-for-byte.",
+      "headers_path": "downloads/consumer-contract.ts.headers.txt"
+    },
+    {
+      "name": "consumer-authority.ts",
+      "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/67bea1f3b8a914e9fa10e649191bf61c4f86299a/tests/module/consumer-authority.ts",
+      "original": {
+        "path": "downloads/consumer-authority.ts",
+        "bytes": 4650,
+        "sha256": "f37476d45a67e551ab517c2194468a8948538093a4be30909972003733dcd5aa"
+      },
+      "transformed": {
+        "path": "lmu-first-update/consumer-authority.ts",
+        "bytes": 4651,
+        "sha256": "408820b443fdbd9aec5904ad39030543c9cb891e336f0a2e7914331dc17c2629"
+      },
+      "replacement": {
+        "from": "../../src/index.ts",
+        "to": "live-module-updates",
+        "occurrences": 1
+      },
+      "transformed_matches_independently_downloaded_original": true,
+      "original_capture_note": "Original bytes were downloaded independently from the exact immutable HTTPS URL after literal setup; their single prescribed public-import replacement matches the actual setup output byte-for-byte.",
+      "headers_path": "downloads/consumer-authority.ts.headers.txt"
+    },
+    {
+      "name": "consumer-testing.ts",
+      "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/67bea1f3b8a914e9fa10e649191bf61c4f86299a/tests/module/consumer-testing.ts",
+      "original": {
+        "path": "downloads/consumer-testing.ts",
+        "bytes": 1447,
+        "sha256": "1ba79c0c076c1a2f84379a88169b604acaf2080e668e10fc81746d53fbc9b64f"
+      },
+      "transformed": {
+        "path": "lmu-first-update/consumer-testing.ts",
+        "bytes": 1454,
+        "sha256": "ebb56f3dc5d8901ffaa9eefbdfdeb2a4e326802ed344d9c59806145f8c01509b"
+      },
+      "replacement": {
+        "from": "../../src/testing.ts",
+        "to": "live-module-updates/testing",
+        "occurrences": 1
+      },
+      "transformed_matches_independently_downloaded_original": true,
+      "original_capture_note": "Original bytes were downloaded independently from the exact immutable HTTPS URL after literal setup; their single prescribed public-import replacement matches the actual setup output byte-for-byte.",
+      "headers_path": "downloads/consumer-testing.ts.headers.txt"
+    },
+    {
+      "name": "publication-contract.ts",
+      "url": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/67bea1f3b8a914e9fa10e649191bf61c4f86299a/tests/module/publication-contract.ts",
+      "original": {
+        "path": "downloads/publication-contract.ts",
+        "bytes": 720,
+        "sha256": "ad7cb7ab003b5d2a810eb89dc2afe1d5a706b1901cdf995421a18f89c43878f6"
+      },
+      "transformed": {
+        "path": "lmu-first-update/publication-contract.ts",
+        "bytes": 721,
+        "sha256": "93432c4ce0663d57f8f4f1f69068ca337e5d8f1d3c5076052396ee9f03b60ebd"
+      },
+      "replacement": {
+        "from": "../../src/index.ts",
+        "to": "live-module-updates",
+        "occurrences": 1
+      },
+      "transformed_matches_independently_downloaded_original": true,
+      "original_capture_note": "Original bytes were downloaded independently from the exact immutable HTTPS URL after literal setup; their single prescribed public-import replacement matches the actual setup output byte-for-byte.",
+      "headers_path": "downloads/publication-contract.ts.headers.txt"
+    }
+  ],
+  "lock": {
+    "path": "lmu-first-update/package-lock.json",
+    "bytes": 800,
+    "sha256": "6d8ab0c3eabb585d584b43872cc9197ea87a536660947b5ddb740a4a38090bfa",
+    "lockfile_version": 3,
+    "graph": {
+      "": {
+        "name": "lmu-first-update",
+        "dependencies": {
+          "live-module-updates": "file:vendor/live-module-updates-0.2.0.tgz"
+        }
+      },
+      "node_modules/live-module-updates": {
+        "version": "0.2.0",
+        "resolved": "file:vendor/live-module-updates-0.2.0.tgz",
+        "integrity": "sha512-9yXSaFDnoZkeqrwfh/LsrhDaRAhvTYBE04QpMuKgV2ne6TW88wW2M1VMP3jd4kw7/TjjMGh/nCBA1mE/sbvr4A==",
+        "license": "Apache-2.0",
+        "engines": {
+          "node": "24.22.3 || 26.12.1"
+        },
+        "peerDependencies": {
+          "@get-modular/resources": "^0.2.2"
+        },
+        "peerDependenciesMeta": {
+          "@get-modular/resources": {
+            "optional": true
+          }
+        }
+      }
+    },
+    "package_keys": [
+      "",
+      "node_modules/live-module-updates"
+    ],
+    "archive_integrity_matches": true,
+    "links": []
+  },
+  "package_json": {
+    "path": "lmu-first-update/package.json",
+    "bytes": 168,
+    "sha256": "2fb489edfd28c542c3a4a9a3df2b03239193aac70c3bdaf834ff82543b900c14"
+  },
+  "inputs_json": {
+    "path": "lmu-first-update/inputs.json",
+    "bytes": 478,
+    "sha256": "640aa853a1f64b30378384d85ae8cc07426f59b6d840dfc50b3bcf9f29bc28a8"
+  },
+  "installed_package_json": {
+    "path": "lmu-first-update/node_modules/live-module-updates/package.json",
+    "bytes": 4436,
+    "sha256": "c94999c7e26829d2cebb87d3b5fb55221a04787b46a31a5e0a9ef74f9ce24388"
+  },
+  "installed": {
+    "name": "live-module-updates",
+    "version": "0.2.0",
+    "ordinary_directory": true,
+    "links": [],
+    "file_count": 41,
+    "archive_matches_installed_inventory_and_bytes": true,
+    "inventory": {
+      "path": "installed-inventory.json",
+      "bytes": 10504,
+      "sha256": "c8c90f4ad7b3e5867d9fce0225800cb83f60be93e74fcc3615739108860e2ebf"
+    },
+    "archive_inventory": {
+      "path": "archive-inventory.json",
+      "bytes": 9787,
+      "sha256": "28105693c1ec41a28a16cc3ccf53b95ac46f62aede39a000b0e72eea277659ab"
+    }
+  },
+  "useful_result": {
+    "value": 42,
+    "next": 63,
+    "retained": 42,
+    "nestedGeneration": "A",
+    "successor": 84,
+    "exactOwnerBinding": true,
+    "incompatibleBeforeEvaluation": true,
+    "refusedAfterClose": true,
+    "releases": 3,
+    "initialFailureReleases": 1,
+    "publicationRefusalRecovered": true
+  },
+  "authority_laws_result": {
+    "names": [
+      "detached-read",
+      "canonical-publication",
+      "original-payload",
+      "stale-head",
+      "stale-basis",
+      "pending-original",
+      "lost-acknowledgement",
+      "immutable-receipt"
+    ],
+    "frozen": true,
+    "passed": 8,
+    "disposed": 8,
+    "acquisitionFailurePreserved": true,
+    "diagnostic": "lmu.testing.authority.detached-read"
+  },
+  "selected_npm_logs": [
+    {
+      "path": "logs/npm-debug/2026-12-12T01_43_27_754Z-debug-0.log",
+      "bytes": 1878,
+      "sha256": "8babbb46814cf0b36f3d2f9c03472039dcdc4f335e5aade96b3004004b62cbc7"
+    }
+  ],
+  "limitations": [
+    "One automated published HTTPS reader on Linux x64, Node v26.12.1 and npm 11.21.3; not a human-author or UX trial.",
+    "No Node 24 execution, strict TypeScript compile, full repository CI, native workload, database authority, browser, or production Host qualification was performed in this workspace.",
+    "The inline optional reinstall command npm ci was not run; all four shell blocks covering numbered setup/useful/law steps were run literally.",
+    "Original source bodies were retained by a separate fetch from each exact immutable URL after successful literal setup and proven to match its transformed output.",
+    "npm install emitted only an inherited http-proxy environment-config deprecation warning; it exited zero.",
+    "The dedicated initially empty npm cache is excluded from the evidence bundle; only selected npm debug logs are retained."
+  ]
+}
