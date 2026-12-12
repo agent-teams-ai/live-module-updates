@@ -576,10 +576,13 @@ browser-qualified without running that specific profile.
    readiness handshake, same-process reattachment and durable lifetime-cap
    clarifications. All three are incorporated above. Graph review corrected the
    separate C failure identity and confirmed existing installed routes.
-5. [ ] Implement H and G in non-overlapping paths; root owns shared integration.
-6. [ ] Focused strict compile/real PostgreSQL/installed graph checks and self-review.
-7. [ ] Independent implementation reviews; fix all material findings and rerun
-   only affected local checks before final gates.
+5. [x] Implement H and G in non-overlapping paths; root owns shared integration.
+6. [ ] Complete focused qualification: strict source/installed-consumer compilation,
+   installed graph checks and self-review passed; the new installed PostgreSQL
+   Host campaign still requires its first native CI execution.
+7. [x] Independent implementation reviews completed; material source and oracle
+   findings corrected, with affected local compilation/lint/source gates passed.
+   This records source review, not execution of the pending Host campaign.
 8. [ ] Existing Docs/FMS/topology/typed/source gates and complete native Node24/26
    CI on exact candidate, including existing native/Chromium regressions.
 9. [ ] Inspect exact head, source attribution, threads, actor and live rulesets;
@@ -622,8 +625,8 @@ evidence is in the current worktree's .qualification/evidence/composed-document
 identities and coherent-focused reports; uncommitted Host packaging changes mean
 this is not represented as a final-head full-package CI result. The existing
 CI subtest will retain coherent-node.json bound to its actual candidate archive,
-lock, emitted consumer and installed JavaScript inventory. Host implementation
-and final combined native/merge gates remain pending.
+lock, emitted consumer and installed JavaScript inventory. At that checkpoint,
+Host implementation and final combined native/merge gates were still pending.
 
 The published graph checkpoint
 [`af89be9d1339dfd6dc9440b62c61a8ed8cdaa825`](https://github.com/agent-teams-ai/live-module-updates/commit/af89be9d1339dfd6dc9440b62c61a8ed8cdaa825)
@@ -674,3 +677,68 @@ fixture was extended to materialize the new adapter paths and passed its valid
 and rejecting controls. A concurrent initial topology-fixture run raced the
 unfinished build; a later isolated install was SIGKILL. Those are retained local
 failures, not substituted gate successes.
+
+### 14.10 Executed checkpoint — production source before the installed Host campaign
+
+Source
+[`cd0ea6a0088e361689e50622c1f76d01d050c8db`](https://github.com/agent-teams-ai/live-module-updates/commit/cd0ea6a0088e361689e50622c1f76d01d050c8db)
+completed the existing native tests in
+[run 49020398442](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49020398442):
+Node24.22.3/job `150780520251` and Node26.12.1/job `150780520261` each passed
+**160/160**, with zero failed/cancelled/skipped/TODO tests. The
+[packed campaign 49020398449](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49020398449)
+and [repository admission 49020398684](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49020398684)
+also passed on that source.
+
+The overall native workflow **failed** at the subsequent Foundation source-boundary
+check: the Host bootstrap helper imported the internal cleanup-report module
+directly. The narrow correction routes those existing helpers through the
+authorized application entry. Its local Foundation check then passed source
+boundaries, complete source coverage and suppression checks with zero diagnostics;
+no policy waiver or rule relaxation was introduced. This correction does not
+relabel the failed `cd0ea6` workflow as successful. That source did not contain
+the forthcoming installed Host suite, so its 160/160 results do not qualify the
+new 18 cases below. The corrected combined candidate still needs its own CI.
+
+### 14.11 Installed PostgreSQL Host census — implemented and reviewed, native pending
+
+The seven new Host test files are implemented. The top-level test requires an
+exact **12 authority + 6 process = 18 case** census, each with a passed outcome,
+and a complete process receipt. Both workers compile against the actual packed
+0.4.0 public exports with ordinary unpatched MikroORM7.2.13 peers. The latest
+full tests project strict compilation, strict installed compilation of both
+workers and stock type-aware lint on all seven files passed; lint used the
+existing 200 rules without suppressions. These are local source/consumer gates.
+**All 18 native cases remain pending before the next push and CI execution.**
+
+| Lane | Exact case name | Main discriminator |
+| --- | --- | --- |
+| Authority | `lost-acquisition-keeps-original-owner-and-closed-startup` | Lost acquire reply retains the original epoch; separate same-PID Worker realm cannot attach |
+| Authority | `lost-commit-ack-exact-replay-at-full-capacity` | Exact original receipt/replay at capacity; first publication observation remains unknown |
+| Authority | `lost-canonical-readback-close-recovers-before-runtime-join` | Close recovers the original publication before awaiting runtime shutdown |
+| Authority | `admitted-old-native-commit-serializes-before-successor-epoch` | Original backend blocks the successor; delayed actual COMMIT precedes epoch acquisition |
+| Authority | `old-admitted-preparation-cannot-publish-after-recovery-epoch` | Held original preparation cannot publish after its epoch is fenced |
+| Authority | `conditional-publication-rejects-stale-head` | A different winner preserves its receipt and rejects the stale candidate |
+| Authority | `conditional-publication-rejects-stale-basis` | Changed authority basis produces an exact rejection receipt |
+| Authority | `lost-durable-reservation-never-enters-preparation` | Committed reservation with lost reply enters no user preparation |
+| Authority | `finite-byte-budget-refuses-before-native-preparation` | Byte capacity refuses before acquiring a native owner |
+| Authority | `reconstruction-rechecks-current-basis-after-native-readiness` | Fresh compatibility check releases an untransferred native owner |
+| Authority | `maximum-domain-identifier-is-a-valid-durable-key` | The accepted 256-byte domain key reaches real persistence |
+| Authority | `each-mutation-overrides-role-asynchronous-commit` | Independent trigger observes synchronous commit despite an asynchronous role default |
+| Process | `postgres-host-original-A-work-overlaps-useful-B` | Useful B while original A is held; exact A result and descriptor drain afterward |
+| Process | `postgres-host-stopped-owner-excludes-contender` | Actual SIGSTOP retains flock exclusion and unchanged durable authority |
+| Process | `postgres-host-killed-owner-reconstructs-canonical-original` | Actual death, same-inode restart and durable identity refusals with spare capacity |
+| Process | `postgres-host-disabled-and-full-history-survive-restart` | Disabled restart captures no generation; full history remains bounded after re-enable |
+| Process | `postgres-host-explicit-cleanup-retry-releases-original-descriptor` | Original FD and durable ownership remain until explicit cleanup retry |
+| Process | `postgres-host-failed-initial-attachment-retains-cleanup-custody` | Failed boot retains its own cleanup debt and blocks repeated attachment |
+
+Independent implementation and oracle reviews covered native wire targeting,
+actual backend/PID/row-lock settlement, same-process reattachment, unknown
+publication gating, boot/close custody and held invocation affinity. Corrections
+include keeping admission closed after an exact historical lookup and a different
+acknowledged mutation, tying the successor wait to the captured original backend,
+and testing attempt/generation reuse with spare capacity so a full cap cannot mask
+either guard. The held-A case now suspends actual invocation work, not preparation.
+Cleanup cases independently observe both the original descriptor and the durable
+released flag. No remaining material source finding was reported after those
+corrections; actual native execution and final combined/merge gates remain open.

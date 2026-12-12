@@ -41,8 +41,8 @@ function containsControl(value: string): boolean {
 }
 
 export function identifier(value: unknown, label: string): string {
-  if (typeof value !== "string" || value.length < 1 || Buffer.byteLength(value) > 256 || containsControl(value)) {
-    throw new TypeError(label + " must be a nonempty identifier of at most 256 UTF-8 bytes without controls");
+  if (typeof value !== "string" || value.length < 1 || !value.isWellFormed() || Buffer.byteLength(value) > 256 || containsControl(value)) {
+    throw new TypeError(label + " must be a nonempty well-formed identifier of at most 256 UTF-8 bytes without controls");
   }
   return value;
 }

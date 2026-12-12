@@ -1,7 +1,7 @@
 import type { AdoptionProbe } from "../application/ports/adoption.ts";
 import type { CompatibilityPort, PreparationPort } from "../application/ports/preparation.ts";
 import type { CleanupReport } from "../application/ports/lifetime.ts";
-import { captureCleanupReport, InvalidCleanupReportError } from "../application/cleanup-report.ts";
+import { captureCleanupReport, InvalidCleanupReportError } from "../application/update-operation.ts";
 import type { CloseSnapshot, RuntimeSnapshot, UpdateHandle, UpdateLimits, UpdateRequest } from "../application/models.ts";
 import { AuthorityDatabase, AuthorityOpenRefused } from "../adapters/postgres/storage.ts";
 import { AuthoritySession } from "../adapters/postgres/session.ts";
