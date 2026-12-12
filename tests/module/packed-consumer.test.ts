@@ -6,6 +6,7 @@ import { createRequire } from "node:module";
 import { basename, dirname, join, relative, sep } from "node:path";
 import test from "node:test";
 import { contractVarianceRejections } from "./contract-variance-cases.ts";
+import { captureEmittedConsumer } from "./emitted-consumer-baseline.ts";
 import { loadFrozenConsumerInput, type FrozenConsumerInput } from "./frozen-consumer-input.ts";
 import { qualifyFirstLiveUpdateGuide } from "./first-live-update-guide.ts";
 import { compiler, compilerVersion, digest, evidence, nativeNodeVersions, object, pack, root, run } from "./pack-operation.ts";
@@ -230,6 +231,14 @@ async function qualifyFrozenConsumer(consumer: string, destination: string, arti
         assert.deepEqual(result, baseline.expected, "historical caller behavior changed: " + entry);
       }
       observations["status"] = "passed";
+      if (artifact.kind === "retained-current") {
+        const compiledStdout = observations["compiledStdout"];
+        assert.ok(typeof compiledStdout === "string");
+        const generated = await captureEmittedConsumer({ consumer, destination, compiler: actualCompiler, artifact, input: baseline, compiledStdout });
+        observations["emittedCandidate"] = { sha256: generated.sha256, bytes: generated.bytes, receipt: "emitted-consumer-candidate.json" };
+        // Temporary capture receipt: retain genuine compiler output before freezing the baseline.
+        console.info("LMU_EMITTED_CONSUMER_CAPTURE " + JSON.stringify(generated));
+      }
     }
   } catch (cause) {
     observations["status"] = "failed";
