@@ -21,10 +21,10 @@ merely to complete a folder template.
 | --- | --- |
 | Feature application | Portable operation and consumer-owned ports; no platform, GM, EF or organization runtime imports |
 | Feature domain, when materialized | Deterministic identities, outcomes and invariants from explicit facts |
-| Feature adapters | Narrow external bindings, including the optional public Resources cleanup mechanism; depend inward on application ports |
+| Feature adapters | Narrow external bindings, including optional Resources cleanup and the concrete PostgreSQL authority; depend inward on application ports |
 | Feature composition | Bind actual ports and expose the feature's factory without a global container |
 | Feature testing | Portable authority laws and independent observations; application contracts only, with no runner or native dependency |
-| Curated module entries | Export the supported ordinary root, optional resource integration and test-only contract suite separately |
+| Curated module entries | Export the ordinary root, optional Resources/PostgreSQL integrations and test-only contract suite separately |
 | `tests/features/update-operation` | Invocation, update, failure and adapter contracts owned by this feature |
 | `tests/module` | Public exports, declarations, packed external consumers and independently wired native Hosts |
 | `scripts` | Development-only source/quality checks and their focused rejection controls |
@@ -45,6 +45,18 @@ declared optional entry; its peer installation and declaration closure have
 their own installed consumer proof. No code deep-imports a private lifecycle
 kernel or checkout source. Published artifacts exclude source tests and
 development tooling.
+
+The optional `live-module-updates/postgres` entry composes one Linux process
+owner, a canonical PostgreSQL authority and the existing ordinary operation.
+Its [ADR-0009](../decisions/0009-single-host-durable-authority-and-coherent-closure-qualification.md)
+and [usage contract](cooperative-operation-usage.md#selected-single-host-postgresql-authority)
+define the selected native profile. MikroORM and Node belong only to this
+adapter boundary; its plain public types do not expose ORM configuration or
+entities. The ordinary application, testing entry and root composition still
+compile with ES libraries and no Node/DOM declarations. The adapter uses one
+store pool, operation-scoped EntityManagers and explicit create-only schema
+installation. It does not own product permissions, artifact admission, business
+state, graph construction or arbitrary external effects.
 
 The optional `live-module-updates/testing` export owns the runner-neutral Host
 authority cases. Its implementation belongs to the actual feature testing role,
@@ -86,8 +98,11 @@ Foundation's typed production check and the strict tools/test compilers have
 different scopes; the former is not described as typed lint of every tool/test. `tsconfig.portable.json` additionally compiles
 the actual application/composition implementation with ES libraries only and no
 Node or DOM globals, including the testing entry and its implementation.
-The complete compiler also covers the optional Resources
-adapter and its native declaration requirements.
+The complete compiler also covers the optional Resources and PostgreSQL
+adapters and their native declaration requirements. The PostgreSQL dependency
+cohort is MikroORM core/PostgreSQL 7.2.13 with the central declaration-only
+CleanTypeConfig patch, `@types/pg` 8.23.1 and `ESNext.Temporal` declarations.
+Those development-time compiler inputs do not enter the portable public closure.
 
 ## Complete native route
 

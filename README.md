@@ -9,9 +9,21 @@ uncertainty, manages supported continuity and reports remaining cleanup.
 Applications supply narrow authorization and state primitives. Existing loaders,
 composition systems, resource scopes and executors retain their responsibilities.
 
+## Install
+
+```sh
+npm install live-module-updates
+```
+
+The package requires Node 24.22.3 or 26.12.1 exactly. It is published to npm only
+through the manual [npm release workflow](.github/workflows/npm-release.yml) and
+the central trusted publishing route recorded in
+[ADR-0008](docs/decisions/0008-public-npm-trusted-publication.md). Follow the
+[release how-to](docs/how-to/publish-to-npm.md) to publish or recover a release.
+
 ## Start with one useful update
 
-Use the [current private 0.3 installed example](docs/architecture/cooperative-operation-usage.md#install-and-exercise-the-retained-private-03-archive) to
+Use the [installed 0.3 example](docs/architecture/cooperative-operation-usage.md#install-and-exercise-the-retained-private-03-archive) to
 download and install the exact archive in an empty directory, keep an A call alive,
 publish B, serve a new call through B and finish the original call through A.
 The maintained example also qualifies initial-owner cleanup and a definite
@@ -19,7 +31,7 @@ publication refusal. No product repository is needed for this path.
 
 | What you own | Next route |
 | --- | --- |
-| An ordinary cooperative application | [Current private 0.3 installed example](docs/architecture/cooperative-operation-usage.md#install-and-exercise-the-retained-private-03-archive), then [three Host ports and authority laws](docs/architecture/cooperative-operation-usage.md) |
+| An ordinary cooperative application | [Installed 0.3 example](docs/architecture/cooperative-operation-usage.md#install-and-exercise-the-retained-private-03-archive), then [three Host ports and authority laws](docs/architecture/cooperative-operation-usage.md) |
 | A GM-composed feature graph | [Composed Document reference](tests/qualification/composed-document/README.md); GM retains composition and runtime ownership |
 | Signed extension delivery | [Signed EF qualification](docs/research/foundation-qualification-matrix.md#3d-signed-ef-artifact-through-the-complete-operation); EF retains verification and artifact preparation |
 | Durable or native resources | [Owner/profile map](docs/architecture/agent-module-reference.md); choose the PostgreSQL/process or Electron/Linux evidence explicitly |
@@ -30,10 +42,20 @@ Package/runtime support and independent upgrades are defined in the
 The [adoption programme](docs/reference/lmu-adoption-programme.md) records the
 implementation and its acceptance evidence in one place.
 
+The active **0.4.0 source successor** adds the optional
+[`live-module-updates/postgres` Host](docs/architecture/cooperative-operation-usage.md#selected-single-host-postgresql-authority)
+and a [connected 256-processor GM graph](tests/qualification/composed-document/README.md#one-connected-256-processor-closure).
+Their [delivery ledger](docs/reference/lmu-pre-adoption-foundation-implementation-plan.md#14-active-successor--reusable-host-and-coherent-graph-2026-12-12)
+distinguishes exact source, installed artifacts, native checks and merge.
+The previously retained private 0.3.0 archive remains unchanged and does not
+provide the new PostgreSQL entry.
+Its npm publication remains a separate manual release under the existing
+trusted workflow; source merge does not publish it.
+
 ## Current status
 
 The active assignment is **LMU only**, under the existing cooperative and
-dual-Node private profiles. Use the
+dual-Node profiles. Use the
 [pre-adoption foundation implementation plan](docs/reference/lmu-pre-adoption-foundation-implementation-plan.md)
 for the assigned increment, the [LMU-only map](docs/plans/competitive-extension-implementation-plan.md#lmu-only-continuation--2026-12-11)
 for owner boundaries and earlier checkpoints, and [bootstrap status](BOOTSTRAP.md)
@@ -42,7 +64,7 @@ for repository admission.
 plugin, execution or product responsibilities into LMU. Runtime and Custody
 Keeper development are paused until the owner explicitly says **“ГО”**.
 
-The current private **0.3.0** cohort includes the pre-adoption refusal-type
+The **0.3** line (public release 0.3.1) includes the pre-adoption refusal-type
 correction described in the [migration and change log](docs/architecture/cooperative-operation-usage.md#private-03-migration-and-change-log).
 It also provides `UpdateHandle.firstPublication`, introduced in 0.2: await the
 first actual publication or lookup observation without waiting for predecessor
@@ -59,6 +81,10 @@ and served from the [merged retention commit](https://github.com/agent-teams-ai/
 The [current installed recipe](docs/architecture/cooperative-operation-usage.md#install-and-exercise-the-retained-private-03-archive)
 pins source and retention separately and verifies size, SHA-256, SRI, installed
 version and ordinary lock before useful replacement and the eight authority laws.
+The public npm release 0.3.1 is built from the same source line; its archive has a
+different SHA-256 because the package metadata and this README changed (the
+`private` flag is removed and public access is set), as recorded in
+[ADR-0008](docs/decisions/0008-public-npm-trusted-publication.md).
 
 The [retained 0.2.0 archive](tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/README.md)
 and its [historical installed tutorial](docs/tutorials/first-live-update.md)
@@ -69,13 +95,13 @@ Their original archive and evidence remain unchanged.
 The [scale and continuity ledger](docs/reference/lmu-scale-and-continuity-plan.md#11-acceptance-and-review-ledger)
 preserves its exact source, review, 100/500 independent-domain, history, native CI
 and earlier artifact-delivery evidence. For current adoption, select the separately
-pinned archive and compatible example from the [private 0.3 recipe](docs/architecture/cooperative-operation-usage.md#install-and-exercise-the-retained-private-03-archive);
+pinned archive and compatible example from the [0.3 recipe](docs/architecture/cooperative-operation-usage.md#install-and-exercise-the-retained-private-03-archive);
 keep the full merged retention commit and recorded integrity in the consumer's
 ordinary lock. A source version alone is not an installed-artifact qualification.
 [ADR-0001](docs/decisions/0001-cooperative-update-profile.md) and
 [ADR-0007](docs/decisions/0007-dual-node-private-qualification.md) define the
-selected profile. Public npm publication is not required by this private
-delivery decision. Consumer-specific authority, native behavior and product
+selected profile. [ADR-0008](docs/decisions/0008-public-npm-trusted-publication.md)
+records the public npm release route. Consumer-specific authority, native behavior and product
 admission still need that consumer's own evidence.
 
 The independent [A.1 human author trial](https://github.com/agent-teams-ai/live-module-updates/issues/46)
@@ -96,8 +122,8 @@ are not added together as separate test totals. Its original
 [retained 0.1.0 archive and support contract](tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/README.md)
 remain reproducible; they do not qualify the successor API.
 
-**Qualified private implementation delivered through [PR #9](https://github.com/agent-teams-ai/live-module-updates/pull/9).
-No npm release or product adoption is claimed.** The selected
+**Qualified implementation delivered through [PR #9](https://github.com/agent-teams-ai/live-module-updates/pull/9) and
+released to npm through the central trusted workflow. No product adoption is claimed.** The selected
 [cooperative operation profile](docs/decisions/0001-cooperative-update-profile.md)
 supports finite trusted work in one Node process or Chromium realm, with
 explicit Host authority, generation-bound calls and borrowed state. The primary
@@ -174,7 +200,7 @@ was created by the owner on November 23, 2026. Initial main source is
 CLAUDE.md due to the owner's global gitignore. Creation is not admission:
 organization classification, applicable quality/Docs gates and production
 qualification remain distinct. Read [bootstrap status](BOOTSTRAP.md)
-before any adoption; no public npm runtime is shipped.
+before any adoption; npm releases follow [ADR-0008](docs/decisions/0008-public-npm-trusted-publication.md).
 
 ## Strategic direction and product scope
 

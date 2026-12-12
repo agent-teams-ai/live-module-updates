@@ -390,13 +390,13 @@ LMU authority port, plus a useful 256-component connected GM closure in the
 existing installed fixture. Projects must be able to reuse the adapter and
 ordinary operation without copying a test Host's SQL/protocol or a second update
 coordinator. The owning decision is
-[ADR-0008](../decisions/0008-single-host-durable-authority-and-coherent-closure-qualification.md).
+[ADR-0009](../decisions/0009-single-host-durable-authority-and-coherent-closure-qualification.md).
 
 | Lane | Allowed changes and owner | Exit evidence |
 | --- | --- | --- |
 | H: reusable Host authority | Root integration owner: optional production adapter under `src/features/update-operation/adapters`, its curated entry, bounded persistence and boot/close wiring | Installed consumer, real PostgreSQL, exclusive native owner, exact original receipts, useful restart/recovery and physical resource observations |
 | G: coherent graph | Parallel writer: existing `tests/qualification/composed-document` reference and its existing installed consumer campaign | 256 useful processors with shared dependency and aggregate; whole A/B behavior, failed readiness, exact cleanup and independent rejecting oracle |
-| D: contracts and delivery | Root: this plan, ADR-0008, maintained usage/ownership/navigation, package/lock/profile/compiler files, PR and evidence | Multiple real review rounds, fast/full native gates on actual candidate, protected merge and resulting-main verification |
+| D: contracts and delivery | Root: this plan, ADR-0009, maintained usage/ownership/navigation, package/lock/profile/compiler files, PR and evidence | Multiple real review rounds, fast/full native gates on actual candidate, protected merge and resulting-main verification |
 
 Runtime/Custody Keeper development remains paused. No GM or EF implementation,
 product repository, public npm/support policy, arbitrary external effects,
@@ -624,3 +624,53 @@ this is not represented as a final-head full-package CI result. The existing
 CI subtest will retain coherent-node.json bound to its actual candidate archive,
 lock, emitted consumer and installed JavaScript inventory. Host implementation
 and final combined native/merge gates remain pending.
+
+The published graph checkpoint
+[`af89be9d1339dfd6dc9440b62c61a8ed8cdaa825`](https://github.com/agent-teams-ai/live-module-updates/commit/af89be9d1339dfd6dc9440b62c61a8ed8cdaa825)
+subsequently passed the complete
+[native campaign 49018160611](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49018160611)
+on both Node24.22.3 and Node26.12.1: **160/160 per runtime**, with zero failures,
+cancellations, skips or TODOs. The
+[packed headless campaign](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49018160578)
+and [repository admission](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49018160858)
+also passed. That source does not yet contain the optional PostgreSQL production
+adapter; the combined candidate must run its own full gates.
+
+### 14.9 Implementation review and concurrent main integration
+
+The two independent implementation reviews corrected prepared-method receiver
+binding, post-readiness compatibility against fresh canonical state, explicit
+durability configuration, retained original acquisition after lost replies,
+truthful pool-close retry, closed history-observer admission and readiness after
+ordinary runtime close. The source review then found no remaining material
+issue; native installed fault/ownership qualification remains its independent
+gate. Full strict source/portable/tools/tests compilation and source topology
+passed. Stock typed lint reported eleven local findings, all corrected; its
+rerun passed all 27 source files and 200 rules without suppressions or rule
+changes. The distribution build also passed. Two initial local compiler runs were
+SIGKILL; the identical compiler/options passed with bounded Go worker/memory
+settings. One source-coverage observation correctly rejected concurrent input
+edits and was rerun on stable source.
+
+The separate public-publication lane merged
+[#72](https://github.com/agent-teams-ai/live-module-updates/pull/72) as
+[`51b1d9c5`](https://github.com/agent-teams-ai/live-module-updates/commit/51b1d9c5a56d40e87feffdbaf2f2de420b41fbb7)
+while this draft was in progress. Integrate that main unchanged: retain its
+manual trusted workflow, public manifest policy and accepted ADR-0008. This
+draft's concurrent Host decision is renumbered ADR-0009 without changing its
+decision. The providing source is **0.4.0**, separating the added optional entry
+from the immutable 0.3.1 release baseline. Its independent npm release remains
+outside this assignment. Before merge, check that no in-flight npm promotion
+still depends on the previous main tip.
+
+The actual 0.4.0 archive installed with ordinary unpatched MikroORM 7.2.13 peers
+in an isolated consumer. Its strict worker/public declaration compilation
+passed, with no checkout source or ORM types in the public declaration closure.
+The local PostgreSQL19 server then failed before scenarios because this executor
+denied creation of its Unix socket (`Operation not permitted`). No native row
+is claimed from that attempt; use the existing CI PostgreSQL/Linux environment
+for the required fault and process campaign. The synthetic source-dependency
+fixture was extended to materialize the new adapter paths and passed its valid
+and rejecting controls. A concurrent initial topology-fixture run raced the
+unfinished build; a later isolated install was SIGKILL. Those are retained local
+failures, not substituted gate successes.

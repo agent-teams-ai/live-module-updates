@@ -1,12 +1,12 @@
 ---
-id: ADR-0008
+id: ADR-0009
 type: adr
 status: accepted
 owner: live-module-updates/maintainers
 summary: Optional PostgreSQL authority with exclusive Linux ownership and unchanged cooperative operation contracts.
 ---
 
-# ADR-0008: Single-host durable authority and coherent closure qualification
+# ADR-0009: Single-host durable authority and coherent closure qualification
 
 ## Context
 
