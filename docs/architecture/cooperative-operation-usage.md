@@ -634,6 +634,45 @@ requires an explicit reviewed policy rather than silently rewriting old callers.
 The [DX/compatibility plan](../reference/lmu-dx-and-compatibility-implementation-plan.md)
 owns the detailed implementation and delivery record.
 
+### Pre-adoption contract changes
+
+Owner direction, 2026-12-12: LMU and its modules are not yet broadly adopted.
+Reviewed breaking changes are permitted now when they remove a demonstrated
+contract defect or materially simplify long-term use. Audit the ordinary root,
+Host-implemented ports, optional exports and real lifetime/state semantics before
+choosing the first stable baseline. Preserving the present private 0.2 shape is
+not an independent requirement for that selected pre-adoption change.
+
+Every selected break names the old and new behavior, affected current source
+consumers, migration or definite unsupported-profile result, and useful positive
+and rejecting acceptance. Update maintained source consumers in the same scoped
+increment. Keep historical archives, frozen callers and their original evidence
+unchanged; an intentional support change updates the reviewed qualification
+policy instead of rewriting history or weakening a check without a replacement.
+
+Compatibility is role-sensitive. A new required Host callback, a new member of
+a documented closed outcome union, or a changed ownership/settlement obligation
+can break a consumer despite looking additive. An optional input is compatible
+only when omission preserves the old behavior and new values do not silently
+require an old implementer to perform a new obligation. Required new behavior
+needs explicit support, a new contract revision or a definite refusal before
+effects. Package API compatibility, capability semantic revision and the exact
+artifact/config/generation binding remain different contracts.
+
+Select owned data or an explicitly qualified borrowed/scoped result; neither an
+escaped callback nor an observer timeout changes actual generation custody.
+Keep one canonical business-state/effect owner and a declared policy for
+previously admitted mutations after cutover. Retained computation does not
+itself grant a stale write. Reuse the existing Host, installed-consumer and
+native qualification routes; add only scenarios that discriminate an actual
+missing contract property. The ordinary root does not acquire a registry,
+permission store, generic lease service or product supervisor from this policy.
+
+After the selected contract audit and implementation, record the stable support
+line and its exact tested consumer/runtime boundaries before broad external
+adoption. Permission to change the private contract is not a claim that a
+stable public package has already been published.
+
 | Consumer surface | Maintenance boundary |
 | --- | --- |
 | `live-module-updates` | Portable runtime contracts. Keep ordinary installed consumers independent of GM/EF and organization tooling in their runtime closure. |
