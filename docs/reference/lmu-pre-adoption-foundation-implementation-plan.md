@@ -3,7 +3,7 @@ id: docs.reference.lmu-pre-adoption-foundation-implementation-plan
 type: reference
 status: active
 owner: live-module-updates/maintainers
-summary: Completed private baseline and active reusable single-host authority plus coherent GM graph delivery.
+summary: Completed private and PostgreSQL baselines with active browser durable authority and shared recovery delivery.
 ---
 
 # LMU pre-adoption foundation implementation plan
@@ -868,7 +868,8 @@ It remains a reasonable future choice for a consumer already needing browser SQL
 **IN:** one Window/realm per origin/storage-partition/database/domain; bounded
 canonical head, immutable originals/receipts and disabled state; useful hot
 updates and restart reconstruction; shared private durable engine; installed
-browser consumer; explicit storage policy; documentation and native regression.
+browser consumer and the existing Linux Electron 45.5.0 renderer cohort; explicit
+storage policy; documentation and native regression.
 
 **OUT:** cross-device/server synchronization, business data storage, multiple
 serving tabs for one domain, automatic leader election, SharedWorker/RPC host,
@@ -939,7 +940,7 @@ Normal application/schema replacement first closes all sessions and the store.
 | --- | --- | --- | --- |
 | Shared durable engine | Portable state/UTF-8 accounting, pure transitions, persistence/claim ports, authority session and boot/close reuse; preserve PG record | 650–850 mostly moved; 100–200 new | 7 / 9 / 8 |
 | Browser native binding | IDB terminal transaction transport, schema/open policy, Web Lock claim and store composition | 300–500 new | 7 / 9 / 8 |
-| Installed native proof | Packed isolated browser consumer, real ownership/restart/failure schedules and typed consumer | 500–800 new | 8 / 9 / 8 |
+| Installed native proof | Packed isolated browser consumer, real ownership/restart/failure schedules, typed consumer and reuse in the selected Linux Electron renderer | 700–1100 new | 8 / 9 / 8 |
 | Documentation and ownership | ADR, usage, policy, exports, FMS/coverage/topology and release candidate | 200–350 | 4 / 9 / 9 |
 
 These are planning estimates, not delivered counts or a probability of success.
@@ -980,14 +981,64 @@ application domain/candidate preparation and GM/EF boundaries remain unchanged.
    publication workflow; source merge is not npm publication.
 
 Desktop renderer reuse requires a stable standard secure origin and persistent
-partition. This increment documents that integration contract; support is claimed
-only for a concrete executed Electron profile, never inferred from Chromium.
+partition. A bounded companion test reuses the installed browser worker and useful
+ownership cases in the existing Linux Electron 45.5.0/Xvfb cohort, including an
+actual application restart. It introduces no second adapter, SQL engine or
+main-process authority. Support is claimed only after that exact Electron profile
+executes, never inferred from Chromium or extended to every Desktop OS.
 
 ### 15.6 Live delivery record
 
 Independent plan review accepted the storage choice and bounded scope. Its three
 corrections are incorporated: store-wide connection-loss invalidation, actual
 versionchange/late-open evidence and a real observed persistence grant. Shared
-extraction and native fixture work are running in parallel. No new browser native PASS, source merge or public
+extraction and native fixture work are running in parallel. The selected source
+implementation was pushed as `299dcc3c5054354761279fb85a61eccbeb39aa72` in
+[PR #74](https://github.com/agent-teams-ai/live-module-updates/pull/74). Local strict
+root/portable/browser/tools/tests compilation, stock typed production quality,
+source boundary/scope checks, Docs Protocol and the packed ordinary/Resources
+consumer passed. A local quality-isolation test could not install from its
+separate offline cache; its mandatory CI gate remains unchanged. The pinned
+Chromium download returned CDN 403 locally, so native evidence must come from the
+existing CI route, not a substituted browser. No new browser native PASS, source merge or public
 0.5.0 publication is claimed at this planning checkpoint. Review corrections and
 actual execution receipts will be appended here as they occur.
+
+### 15.7 First source execution and retained correction
+
+Source `299dcc3c5054354761279fb85a61eccbeb39aa72` ran in
+[49036366115](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49036366115).
+Node24/job `150832176318` and Node26/job `150832176364` each passed 156/158
+reported tests. Both **failed** the overall native campaign. The installed
+PostgreSQL Host's unchanged 19-case census passed in 33.013s and 31.773s,
+respectively. Source compiler, stock typed quality and the quality-isolation
+checks also passed there; this does not label the whole workflow successful.
+
+The two failures were the composed and signed-composed package installations:
+the maintained reference manifest still requested LMU 0.4.0 while the actual
+new artifact is 0.5.0. Offline npm correctly refused the unsatisfied binding.
+Update that current authored manifest to the exact candidate version, preserving
+offline installation, byte checks and all sealed historical inputs. The new
+browser and Electron suites were not yet in this source; their native results
+require a later combined candidate.
+
+Independent browser oracle review corrected four pre-execution findings:
+original publication is actually retried after an aborted write; persistent
+storage must be granted before the real browser restart; historical B receipt
+must remain unchanged after a newer committed C; and refused identity reuse must
+be observed through fresh canonical records. The original first-publication
+Promise is read again in the renderer after recovery, rather than rechecking a
+previously serialized copy. No production semantics were weakened to fit tests.
+
+The combined native fixture now requires **19 Chromium + 7 reused Electron
+renderer rows**. The latter has a separate 180-second test and evidence directory,
+real sandboxed BrowserWindows, a persistent partition and original child exit
+before application restart. Independent source/oracle reviews closed their
+material findings. Local packing and offline installation of the browser consumer
+succeeded, but its isolated compiler hit the existing 60-second process limit
+while this environment was responding slowly. This is not a consumer-compile or
+native PASS; the bound and all mandatory CI assertions remain unchanged.
+The final strict tests project and stock 200-rule typed lint passed for all nine
+new browser/Electron files. The isolated Electron main/preload compiler also
+passed against the exact official declarations. Those source checks do not
+replace the outstanding native executions.

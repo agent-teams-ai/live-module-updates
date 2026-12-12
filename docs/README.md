@@ -1,8 +1,10 @@
 # Documentation map
 
-Status: maintained navigation for the private cooperative implementation and
-its retained research. Executed profiles are in the qualification matrix; no npm
-release, stable plugin SDK or product admission is established by this index.
+Status: maintained navigation for the public cooperative library, candidate
+profiles and retained research. The [status page](status.md) distinguishes the
+published 0.4.0 release from the unqualified 0.5.0 browser source candidate.
+Executed profiles retain their exact evidence; this index establishes neither
+a stable plugin SDK nor product admission.
 
 ## Choose a task
 
@@ -10,9 +12,14 @@ release, stable plugin SDK or product admission is established by this index.
 
 **Agent starting point:** use the [module authoring and live-replacement reference](architecture/agent-module-reference.md) to select ordinary, GM, signed or native ownership, then the [usage runbooks and maintenance policy](architecture/cooperative-operation-usage.md). The [adoption programme](reference/lmu-adoption-programme.md) retains completed W0–W8; the [scale and continuity ledger](reference/lmu-scale-and-continuity-plan.md#11-acceptance-and-review-ledger) owns the delivered scale increment and current private delivery evidence.
 
-**Current implementation:** the [pre-adoption foundation plan](reference/lmu-pre-adoption-foundation-implementation-plan.md)
-owns the selected 0.3 contract correction, practical author scenarios, opt-in bounded
-native TEST history and exact private delivery. The [prior DX/compatibility plan](reference/lmu-dx-and-compatibility-implementation-plan.md)
+**Current implementation:** section 15 of the
+[pre-adoption foundation plan](reference/lmu-pre-adoption-foundation-implementation-plan.md)
+owns the browser durable authority and shared recovery candidate. Its earlier
+sections retain the delivered PostgreSQL Host, connected GM graph, 0.3 contract
+correction and bounded native TEST history. Follow the
+[browser usage contract](architecture/cooperative-operation-usage.md#browser-local-durable-authority-candidate)
+and [ADR-0010](decisions/0010-browser-durable-authority-and-shared-recovery.md)
+for the selected IndexedDB/Web Locks scope. The [prior DX/compatibility plan](reference/lmu-dx-and-compatibility-implementation-plan.md)
 retains the delivered 0.2 caller and guide increment. The [LMU-only map](plans/competitive-extension-implementation-plan.md#lmu-only-continuation--2026-12-11)
 retains owner boundaries and earlier checkpoints; the wider competitive plan
 retains its cross-owner architecture decisions. Runtime and Custody Keeper development is paused
@@ -39,6 +46,8 @@ maintained paths; reproduced results use immutable source and run identities.
 | Understand the long-term objective | [Continuous evolution vision](architecture/continuous-evolution-vision-2026-11-23.md), then the delivery plan | Preserve broad replaceability while choosing one bounded first delivery |
 | Coordinate the two foundation implementation streams | [Executor assignments and project milestones](plans/foundation-delivery-plan.md#two-executor-assignment-2026-11-26), then each owning plan | A owns EF/artifact/adoption work; B owns the external consumer and complete LMU operation; shared edits and the final join have one owner |
 | Use the implemented cooperative operation | [Usage and ownership contracts](architecture/cooperative-operation-usage.md), [selected profile](decisions/0001-cooperative-update-profile.md), [complete packed evidence](research/foundation-qualification-matrix.md#3c-complete-packed-operation) | Adopt the actual facade and narrow Host ports with their qualified limits |
+| Reuse durable authority in a Node Host | [Published PostgreSQL entry](architecture/cooperative-operation-usage.md#selected-single-host-postgresql-authority), [ADR-0009](decisions/0009-single-host-durable-authority-and-coherent-closure-qualification.md), then exact installed evidence | Reuse the Linux/PostgreSQL profile without copying TEST SQL or the update coordinator |
+| Qualify browser-local durable authority | [Browser candidate usage](architecture/cooperative-operation-usage.md#browser-local-durable-authority-candidate), [ADR-0010](decisions/0010-browser-durable-authority-and-shared-recovery.md), then plan section 15 | Select persistence, explicit create/reopen and one realm per domain; preserve native qualification and publication as separate pending facts |
 | Install the current private TEST package | [Installed tutorial](tutorials/first-live-update.md), [current delivery evidence](reference/lmu-scale-and-continuity-plan.md#11-acceptance-and-review-ledger), then the usage contract | Pin the separately identified archive/example inputs and integrity; [retained 0.1](../tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/README.md) remains a historical route without `firstPublication` |
 | Adopt the private library in a Node26 fixture | [Exact dual-runtime selection](decisions/0007-dual-node-private-qualification.md), then the [current installed tutorial](tutorials/first-live-update.md); the [2026-12-10 producer continuation](plans/competitive-extension-implementation-plan.md#node26-private-consumer-continuation-2026-12-10) is historical | Preserve strict engines and qualify the consumer's actual installed join against the selected providing artifact |
 | Compose and own LMU through actual GM modules | [Composed reference](../tests/qualification/composed-document/README.md), [Programme C](plans/composed-module-adoption-plan.md), [native evidence](research/foundation-qualification-matrix.md#3e-composed-modules-and-gm-owned-lmu), then owning usage contracts | Reuse a coherent replaceable closure and truthful external Host ownership; keep EF admission and product choices with their owners |
@@ -74,8 +83,10 @@ live qualification ledger or turn a planning estimate into a readiness gate.
   resource mechanisms, plus separately qualified optional candidates.
 - **Extension Foundation:** extension artifact/trust/distribution and applicable
   host-protocol obligations. Its production package materialization is separate.
-- **Live Module Updates:** the complete cooperative update operation over
-  those existing mechanisms; no second resolver or cleanup manager.
+- **Live Module Updates:** the complete cooperative update operation and optional
+  concrete authority adapters. The shared durable machinery owns only the LMU
+  journal and its coordination; it adds no resolver, artifact store, business
+  database or cleanup manager.
 - **Test Hosts, later products and executors:** the selected scope's semantic
   contract, grants, canonical state, active-head authority, execution and
   recovery. A test Host owns test state and proves no product adoption.

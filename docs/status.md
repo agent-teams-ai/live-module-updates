@@ -1,8 +1,23 @@
 # Foundation status and source map
 
-Navigation refreshed: **2026-12-12**. The assigned
-[reusable Host and coherent graph successor](reference/lmu-pre-adoption-foundation-implementation-plan.md#14-active-successor--reusable-host-and-coherent-graph-2026-12-12)
-continues the completed private foundation baseline. Source `8a157396` passed
+Public **0.4.0** was released from
+[`1bdad4636500efd4adad0270d6f1aa18494dfab2`](https://github.com/agent-teams-ai/live-module-updates/commit/1bdad4636500efd4adad0270d6f1aa18494dfab2)
+through successful [npm release run 49031265815](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49031265815).
+It contains the optional PostgreSQL Host. The released artifact remains immutable.
+
+The active **0.5.0 source candidate** adds the optional
+[`live-module-updates/browser` entry](architecture/cooperative-operation-usage.md#browser-local-durable-authority-candidate)
+and shares durable validation, transitions, preparation, recovery and boot/close
+with PostgreSQL. Its selected profile uses native IndexedDB and a held Web Lock,
+with explicit creation/reopen and storage policy. This is implemented source;
+browser native qualification, source delivery and 0.5.0 publication are still
+pending in [plan section 15](reference/lmu-pre-adoption-foundation-implementation-plan.md)
+and [ADR-0010](decisions/0010-browser-durable-authority-and-shared-recovery.md).
+Desktop renderer reuse has an origin/partition contract, not an executed support
+claim for this adapter. The 0.4.0 npm release does not export `/browser`.
+
+The earlier [reusable Host and coherent graph delivery](reference/lmu-pre-adoption-foundation-implementation-plan.md#14-active-successor--reusable-host-and-coherent-graph-2026-12-12)
+qualified source `8a157396` with
 **161/161 tests on each exact Node24.22.3 and Node26.12.1**, including all 19
 installed PostgreSQL Host cases and the connected 256-processor GM closure.
 The [combined source checkpoint](reference/lmu-pre-adoption-foundation-implementation-plan.md#1413-qualified-combined-source--both-native-runtimes)
@@ -11,7 +26,7 @@ identities. [PR #73](https://github.com/agent-teams-ai/live-module-updates/pull/
 owns the final exact-head, merge and resulting-main delivery observations.
 The optional 0.4.0 PostgreSQL source and its packed artifact were qualified
 together; the unchanged retained private 0.3 archive does not provide that entry.
-Public 0.4.0 npm promotion remains a separately owned action. The
+The successful public release is recorded above. The
 [LMU-only map](plans/competitive-extension-implementation-plan.md#lmu-only-continuation--2026-12-11)
 retains the owner boundaries and earlier checkpoints. It separates private qualification from
 ordinary repository onboarding, the real A.1 human trial and separately owned

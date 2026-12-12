@@ -19,12 +19,12 @@ merely to complete a folder template.
 
 | Source area | Responsibility and permitted dependencies |
 | --- | --- |
-| Feature application | Portable operation and consumer-owned ports; no platform, GM, EF or organization runtime imports |
+| Feature application | Portable operation, shared durable authority coordination and consumer-owned ports; no platform, GM, EF or organization runtime imports |
 | Feature domain, when materialized | Deterministic identities, outcomes and invariants from explicit facts |
-| Feature adapters | Narrow external bindings, including optional Resources cleanup and the concrete PostgreSQL authority; depend inward on application ports |
+| Feature adapters | Narrow external bindings: optional Resources cleanup, PostgreSQL transactions/flock and browser IndexedDB/Web Locks; depend inward on application ports |
 | Feature composition | Bind actual ports and expose the feature's factory without a global container |
 | Feature testing | Portable authority laws and independent observations; application contracts only, with no runner or native dependency |
-| Curated module entries | Export the ordinary root, optional Resources/PostgreSQL integrations and test-only contract suite separately |
+| Curated module entries | One npm package with the ordinary root, separate Resources/PostgreSQL/browser integrations and test-only contract suite |
 | `tests/features/update-operation` | Invocation, update, failure and adapter contracts owned by this feature |
 | `tests/module` | Public exports, declarations, packed external consumers and independently wired native Hosts |
 | `scripts` | Development-only source/quality checks and their focused rejection controls |
@@ -48,6 +48,7 @@ development tooling.
 
 The optional `live-module-updates/postgres` entry composes one Linux process
 owner, a canonical PostgreSQL authority and the existing ordinary operation.
+It is available in the published 0.4.0 release.
 Its [ADR-0009](../decisions/0009-single-host-durable-authority-and-coherent-closure-qualification.md)
 and [usage contract](cooperative-operation-usage.md#selected-single-host-postgresql-authority)
 define the selected native profile. MikroORM and Node belong only to this
@@ -57,6 +58,30 @@ compile with ES libraries and no Node/DOM declarations. The adapter uses one
 store pool, operation-scoped EntityManagers and explicit create-only schema
 installation. It does not own product permissions, artifact admission, business
 state, graph construction or arbitrary external effects.
+
+The 0.5.0 source candidate adds `live-module-updates/browser` under
+[ADR-0010](../decisions/0010-browser-durable-authority-and-shared-recovery.md).
+Its concrete adapter owns IndexedDB transaction completion and one held Web Lock
+per origin/storage-partition/database/domain. Its plain public contract exposes
+no Node, ORM or native database objects, and it adds no runtime package dependency.
+The [browser usage contract](cooperative-operation-usage.md#browser-local-durable-authority-candidate)
+defines persistence policy, explicit create/reopen, connection-loss sealing and
+the Desktop renderer limits. Native browser qualification and 0.5.0 publication
+remain pending; a source boundary alone does not establish support.
+
+Both candidate native adapters reuse
+[`application/durable`](../../src/features/update-operation/application/durable)
+for finite journal validation, UTF-8 accounting, conditional state transitions,
+original receipts, authority call accounting, reconciliation and preparation
+custody. The private persistence and claim ports describe those concrete
+operations; they are not a consumer-facing storage framework. Native transaction
+and exclusion evidence remain at each adapter. The shared
+[`create-durable-host.ts`](../../src/features/update-operation/composition/create-durable-host.ts)
+owns initial reconstruction, one-time transfer into the ordinary runtime and
+close/retry. Native claim release is awaited before the Host reports completion.
+PostgreSQL retains its public names and v1 record, including native lock/process
+identity. The browser journal has no PostgreSQL lock fields. These records own
+LMU authority metadata, not plugin artifacts or canonical business data.
 
 The optional `live-module-updates/testing` export owns the runner-neutral Host
 authority cases. Its implementation belongs to the actual feature testing role,
@@ -92,14 +117,16 @@ starts with no waivers. The
 [source coverage policy](../../architecture/foundation/source-coverage.yaml)
 binds those files to the generated neutral topology, Stack type-aware lint preset
 and mandatory native script routes. The [Stack configuration](../../toolchain.config.json)
-owns the four actual compiler projects. The [public FMS projection helper](../../scripts/check-quality-topology.ts)
+owns the actual compiler projects. The [public FMS projection helper](../../scripts/check-quality-topology.ts)
 checks exact FMS/coverage input bytes and the complete committed topology.
 Foundation's typed production check and the strict tools/test compilers have
 different scopes; the former is not described as typed lint of every tool/test. `tsconfig.portable.json` additionally compiles
 the actual application/composition implementation with ES libraries only and no
 Node or DOM globals, including the testing entry and its implementation.
-The complete compiler also covers the optional Resources and PostgreSQL
-adapters and their native declaration requirements. The PostgreSQL dependency
+The complete compiler also covers the optional Resources, PostgreSQL and browser
+adapters and their native declaration requirements. The dedicated browser project
+uses ES and DOM declarations with no Node types; its installed consumer must
+also compile without the ORM peers. The PostgreSQL dependency
 cohort is MikroORM core/PostgreSQL 7.2.13 with the central declaration-only
 CleanTypeConfig patch, `@types/pg` 8.23.1 and `ESNext.Temporal` declarations.
 Those development-time compiler inputs do not enter the portable public closure.

@@ -5,7 +5,7 @@ documents:
     type: index
     status: active
     owner: live-module-updates/maintainers
-    summary: Task-oriented navigation for the private cooperative implementation, owner decisions, plans and retained research.
+    summary: Task-oriented navigation for the published cooperative runtime, optional native adapters, plans and retained research.
   docs/architecture/agent-module-reference.md:
     id: docs.architecture.agent-module-reference
     type: reference
@@ -29,7 +29,7 @@ documents:
     type: how-to
     status: active
     owner: live-module-updates/maintainers
-    summary: Usage and ownership contracts for the implemented private cooperative update operation and its narrow Host ports.
+    summary: Usage contracts for the published cooperative operation, PostgreSQL Host and browser authority source candidate.
   docs/architecture/cross-repository-review.md:
     id: docs.architecture.cross-repository-review
     type: explanation
