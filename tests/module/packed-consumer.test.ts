@@ -2,10 +2,20 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { cp, lstat, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, join, relative, sep } from "node:path";
+import { createRequire } from "node:module";
+import { basename, dirname, join, relative, sep } from "node:path";
 import test from "node:test";
 import { contractVarianceRejections } from "./contract-variance-cases.ts";
-import { compiler, compilerVersion, digest, evidence, object, pack, root, run } from "./pack-operation.ts";
+import { loadFrozenConsumerInput, type FrozenConsumerInput } from "./frozen-consumer-input.ts";
+import { qualifyFirstLiveUpdateGuide } from "./first-live-update-guide.ts";
+import { compiler, compilerVersion, digest, evidence, nativeNodeVersions, object, pack, root, run } from "./pack-operation.ts";
+
+function compilerDiagnostics(output: string) {
+  const diagnostics = [...output.matchAll(/^([^\r\n]+\.ts)\((\d+),\d+\): error (TS\d+):/gmu)]
+    .map(match => ({ filename: match[1], line: Number(match[2]), code: match[3] }));
+  assert.equal([...output.matchAll(/error TS\d+:/gu)].length, diagnostics.length, "unmatched compiler diagnostic: " + output);
+  return diagnostics;
+}
 
 async function qualifyContractVariance(consumer: string, destination: string) {
   const filenames: string[] = [];
@@ -18,9 +28,7 @@ async function qualifyContractVariance(consumer: string, destination: string) {
     extends: "./tsconfig.json", compilerOptions: { noEmit: true }, include: filenames,
   }));
   const output = run(compiler, ["-p", "tsconfig.variance.json", "--pretty", "false"], consumer, 1);
-  const diagnostics = [...output.matchAll(/^([^\r\n]+\.ts)\((\d+),\d+\): error (TS\d+):/gmu)]
-    .map(match => ({ filename: match[1], line: Number(match[2]), code: match[3] }));
-  assert.equal([...output.matchAll(/error TS\d+:/gu)].length, diagnostics.length, "unmatched compiler diagnostic: " + output);
+  const diagnostics = compilerDiagnostics(output);
   assert.deepEqual(diagnostics.toSorted((a, b) => String(a.filename).localeCompare(String(b.filename))),
     contractVarianceRejections.map(specification => ({ filename: specification.name + ".ts", line: specification.line, code: specification.code }))
       .toSorted((a, b) => a.filename.localeCompare(b.filename)), output);
@@ -119,11 +127,12 @@ async function copyConsumerSource(consumer: string, filename: string, imported: 
   await writeFile(join(consumer, filename), source.replace(imported, specifier));
 }
 
-function compileConsumer(consumer: string, configuration: string, sources: readonly string[], entry: string): void {
-  const listed = run(compiler, ["-p", configuration, "--listFiles"], consumer).split(/\r?\n/u).filter(path => path.endsWith(".ts"));
+function compileConsumer(consumer: string, configuration: string, sources: readonly string[], entry: string): readonly string[] {
+  const listed = run(compiler, ["-p", configuration, "--listFiles"], consumer).split(/\r?\n/u).filter(path => path.length > 0);
   assert.ok(listed.includes(join(consumer, "node_modules/live-module-updates/dist", entry)), "compiler did not consume the installed public declarations");
-  assert.deepEqual(listed.filter(path => !path.endsWith(".d.ts")).toSorted(), sources.map(path => join(consumer, path)).toSorted(),
+  assert.deepEqual(listed.filter(path => !/\.d\.[cm]?ts$/u.test(path)).toSorted(), sources.map(path => join(consumer, path)).toSorted(),
     "compiler consumed implementation source outside the isolated consumer");
+  return listed;
 }
 
 async function qualifyPublication(consumer: string, destination: string, artifact: Artifact, ordinary: unknown) {
@@ -134,9 +143,7 @@ async function qualifyPublication(consumer: string, destination: string, artifac
   }));
   const diagnostic = run(compiler, ["-p", "tsconfig.publication-property.json", "--pretty", "false"], consumer, artifact.kind === "retained" ? 1 : 0);
   if (artifact.kind === "retained") {
-    const errors = [...diagnostic.matchAll(/^([^\r\n]+\.ts)\((\d+),\d+\): error (TS\d+):/gmu)]
-      .map(match => ({ filename: match[1], line: Number(match[2]), code: match[3] }));
-    assert.equal([...diagnostic.matchAll(/error TS\d+:/gu)].length, errors.length, diagnostic);
+    const errors = compilerDiagnostics(diagnostic);
     assert.deepEqual(errors, [{ filename: "publication-property.ts", line: 3, code: "TS2339" }], diagnostic);
     assert.match(diagnostic, /Property 'firstPublication' does not exist on type 'UpdateHandle'/u);
     await writeFile(join(destination, "publication-property-diagnostics.txt"), diagnostic);
@@ -157,6 +164,79 @@ async function qualifyPublication(consumer: string, destination: string, artifac
   assert.deepEqual(compiled, ordinary); assert.deepEqual(native, ordinary);
   return { providingArtifact: true, directAwait: "passed", ordinaryResultUnchanged: true,
     sourceSha256: digest(await readFile(join(consumer, "publication-contract.ts"))) };
+}
+
+async function frozenDeclarations(consumer: string, listed: readonly string[]): Promise<readonly string[]> {
+  const requireCompiler = createRequire(await realpath(join(root, "node_modules/typescript/package.json")));
+  const nativePackage = requireCompiler.resolve("@typescript/typescript-" + process.platform + "-" + process.arch + "/package.json");
+  const compilerLib = join(dirname(nativePackage), "lib");
+  const installed = join(consumer, "node_modules/live-module-updates/dist") + sep;
+  return listed.filter(path => /\.d\.[cm]?ts$/u.test(path)).map(path => {
+    if (path.startsWith(installed)) { return "installed/" + path.slice(installed.length); }
+    assert.ok(dirname(path) === compilerLib && /^lib\.(?:es[\w.]*|decorators(?:\.legacy)?)\.d\.ts$/u.test(basename(path)),
+      "frozen consumer admitted an unexpected declaration: " + path);
+    return "compiler/" + basename(path);
+  });
+}
+
+async function qualifyFrozenConsumer(consumer: string, destination: string, artifact: Artifact,
+  actualCompiler: string, baseline: FrozenConsumerInput) {
+  const observations: Record<string, unknown> = { status: "running" };
+  const receipt = { source: process.env["QUALIFICATION_SOURCE_SHA"] ?? "local-unpublished", node: process.version,
+    compiler: actualCompiler, baseline: { packet: baseline.packet, memberHashes: baseline.memberHashes, provenance: baseline.provenance },
+    artifact: { kind: artifact.kind, sha256: artifact.sha256, integrity: artifact.integrity },
+    consumerLockSha256: digest(await readFile(join(consumer, "package-lock.json"))), observations,
+    scope: "Historical root TS and useful behavior; current native/compiled execution, not historical emitted JS or frozen testing API" };
+  try {
+    if (artifact.kind === "retained-current") {
+      assert.ok(artifact.input.kind === "retained-archive");
+      const { node: _historicalNode, ...original } = baseline.provenance;
+      assert.deepEqual(original, { retention: artifact.input.retentionCommit, examples: artifact.input.sourceCommit,
+        archivePath: "tests/module/fixtures/lmu/" + artifact.input.sourceCommit + "/" + basename(artifact.path),
+        archiveBytes: (await readFile(artifact.path)).length, sha256: artifact.sha256, integrity: artifact.integrity },
+      "frozen reference must reproduce its original package input");
+    }
+    await mkdir(join(consumer, "frozen-consumer"));
+    const sources: string[] = [];
+    const hashes: Record<string, string> = {};
+    for (const item of baseline.sources) {
+      const filename = "frozen-consumer/" + item.filename;
+      await writeFile(join(consumer, filename), item.source, { flag: "wx" });
+      hashes[filename] = digest(await readFile(join(consumer, filename)));
+      assert.equal(hashes[filename], item.sha256, "frozen caller was rewritten during staging");
+      sources.push(filename);
+    }
+    observations["sourceSha256"] = hashes;
+    await writeFile(join(consumer, "tsconfig.frozen.json"), JSON.stringify({ extends: "./tsconfig.json",
+      compilerOptions: { rootDir: "frozen-consumer", outDir: "frozen-out" }, include: sources }));
+    if (artifact.kind === "retained") {
+      const diagnostic = run(compiler, ["-p", "tsconfig.frozen.json", "--noEmit", "--pretty", "false"], consumer, 1);
+      await writeFile(join(destination, "frozen-consumer-diagnostics.txt"), diagnostic);
+      const errors = compilerDiagnostics(diagnostic);
+      observations["diagnostics"] = errors;
+      assert.deepEqual(errors, [{ filename: "frozen-consumer/publication-contract.ts", line: 8, code: "TS2339" }], diagnostic);
+      assert.match(diagnostic, /Property 'firstPublication' does not exist on type 'UpdateHandle'/u);
+      observations["status"] = "expected-rejection";
+    } else {
+      const listed = compileConsumer(consumer, "tsconfig.frozen.json", sources, "index.d.ts");
+      observations["declarations"] = await frozenDeclarations(consumer, listed);
+      for (const entry of ["frozen-consumer/publication-contract.ts", "frozen-out/publication-contract.js"]) {
+        const kind = entry.endsWith(".ts") ? "native" : "compiled";
+        const stdout = run(process.execPath, ["--input-type=module", "-e",
+          'import { runPublicationConsumer } from "./' + entry + '"; console.log(JSON.stringify(await runPublicationConsumer()));'], consumer);
+        observations[kind + "Stdout"] = stdout;
+        const result: unknown = JSON.parse(stdout);
+        observations[kind] = result;
+        assert.deepEqual(result, baseline.expected, "historical caller behavior changed: " + entry);
+      }
+      observations["status"] = "passed";
+    }
+  } catch (cause) {
+    observations["status"] = "failed";
+    observations["cause"] = cause instanceof Error ? cause.stack ?? cause.message : String(cause);
+    throw cause;
+  } finally { await writeFile(join(destination, "frozen-consumer.json"), JSON.stringify(receipt, null, 2) + "\n"); }
+  return { status: observations["status"], receipt: "frozen-consumer.json" };
 }
 
 async function independentPins(temporary: string, fresh: Artifact, retained: Artifact): Promise<void> {
@@ -263,6 +343,7 @@ await test("packed ordinary root and optional Resources entry work in separate a
     const fresh: Artifact = { ...current, kind: "current", hashes: currentHashes, input: { kind: "freshly-packed-producer" } };
     const retained = await retainedArtifact(legacyInput);
     const retainedCurrent = await retainedArtifact(retainedCurrentInput);
+    const frozen = await loadFrozenConsumerInput();
     const peerRoot = await realpath(join(root, "node_modules/@get-modular/resources"));
     const peerStage = join(temporary, "registry-peer");
     // pnpm deduplicates identical bytes as hardlinks; stage ordinary files for npm pack/install.
@@ -322,6 +403,7 @@ await test("packed ordinary root and optional Resources entry work in separate a
           assert.deepEqual(JSON.parse(native), observations[kind]);
           if (artifact.kind !== "retained-current") { observations["contracts"] = await qualifyContractVariance(consumer, destination); }
           observations["publication"] = await qualifyPublication(consumer, destination, artifact, observations[kind]);
+          observations["frozen"] = await qualifyFrozenConsumer(consumer, destination, artifact, actualCompiler, frozen);
           if (artifact.kind === "current") { await installedHistory(consumer, destination, artifact, actualCompiler); }
           if (artifact.kind !== "retained-current") {
             await writeFile(join(consumer, "invalid.ts"), 'import type { UpdateRuntime } from "live-module-updates";\ndeclare const runtime: UpdateRuntime<readonly [number], number>;\nruntime.invoke("wrong");\n');
@@ -342,6 +424,15 @@ await test("packed ordinary root and optional Resources entry work in separate a
         names: ["detached-read", "canonical-publication", "original-payload", "stale-head", "stale-basis", "pending-original", "lost-acknowledgement", "immutable-receipt"],
         frozen: true, passed: 8, disposed: 8, acquisitionFailurePreserved: true, diagnostic: "lmu.testing.authority.detached-read",
       });
+      if (artifact.kind === "retained-current") {
+        assert.ok(artifact.input.kind === "retained-archive");
+        observations["tutorial"] = qualifyFirstLiveUpdateGuide(await readFile(join(root, "docs/tutorials/first-live-update.md"), "utf8"), {
+          sha256: artifact.sha256, integrity: artifact.integrity, archiveBytes: (await readFile(artifact.path)).length,
+          publishedUrl: artifact.input.publishedUrl, archiveFilename: basename(artifact.path),
+          exampleCommit: retainedCurrentInput.sourceCommit, nodeVersions: nativeNodeVersions,
+          ordinary: observations["ordinary"], publication: observations["publication"], testing: observations["testing"],
+        });
+      }
       await cp(artifact.path, join(destination, basename(artifact.path)));
       if (artifact.kind !== "retained-current") { await cp(peer.path, join(destination, basename(peer.path))); }
       await writeFile(join(destination, "packed-consumers.json"), JSON.stringify({

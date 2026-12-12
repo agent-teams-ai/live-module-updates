@@ -28,8 +28,9 @@ summary: Scoped implementation and delivery plan for frozen 0.2 caller compatibi
 полезный live case; интегратор видит заполненный профиль реального TEST Host,
 а не вынужден заново выводить правила из девяти пустых полей.
 
-Текущий статус этого документа: **три plan-review rounds завершены; реализация
-начинается**. Review и delivery ledger ниже меняются только после соответствующего наблюдения. Plan не является
+Текущий статус этого документа: **A–D реализованы; локальные exact-Node проверки
+прошли; implementation reviews и hosted delivery продолжаются**. Review и
+delivery ledger ниже меняются только после соответствующего наблюдения. Plan не является
 доказательством успешного CI, опубликованной установки или product readiness.
 
 Владельцы правил: [AGENTS](../../AGENTS.md),
@@ -531,10 +532,18 @@ format без связи с важным package/consumer contract.
 | Plan round 1 | Три независимых contracts / guide / DX reviews; 0 P1, 9 P2 исправлены | Разделены frozen emit dirs; original-input join и declaration inventory; vendor/law/caller controls; pinned-vs-rolling и immutable reader/main join; current cleanup и concrete state/effect profile |
 | Plan round 2 | Три независимых failure/executability reviews; 0 P1, один новый P2 исправлен | Legacy control теперь явно `--noEmit --pretty false` / exit 1; уточнены три static-vs-runtime формулировки C и exact commands |
 | Plan round 3 | Три fresh-implementer readthrough PASS, material findings 0 | DX/C проверили `9e9bad0a…`, B после final noEmit/minimal-JS/path уточнений — `613e9f26…`; файлы, commands, static/runtime distinctions и exact delivery join определены |
-| Implementation B/C/A/D | Pending | Code/docs, meaningful focused checks |
-| Implementation reviews | Pending | Independent source/oracle/docs evidence review |
+| Implementation B/C/A/D | Реализованы; local Node 26.12.1 / TS 7.0.2: Docs, fast/typed source gates, build и packed consumer PASS | B: historical useful native/compiled результаты fresh+retained0.2, exact legacy rejection; C: actual observations, четыре controls; A/D: ссылки и concrete profile |
+| Implementation reviews | Первый contracts pass: 0 P1, два P2 исправлены; cross-review продолжается | Full compiler inventory теперь включает `.d.mts`/`.d.cts`; raw stdout сохраняется до JSON parse; C controls ограничены owning recipe, не prose |
 | Final-head checks + published reader | Pending | Exact source and actual published input |
 | Merge + resulting main | Pending | Actual merge/readback and successful selected checks |
+
+Первый локальный запуск fast gate правильно отказал из-за symlink на
+`node_modules` соседнего checkout: installed lint config выходил за consumer
+root. Обычная frozen installation внутри текущего root переиспользовала 155
+пакетов из store без изменения lock/pins; повторный gate прошёл без исключений
+или ослабления policy. Это исправление локального окружения, не дефект core.
+Полный native Linux/Chromium/PostgreSQL/Electron campaign принадлежит штатному
+CI обоих выбранных Node, а локальный packed run не выдаётся за него.
 
 ## 16. Источники для исполнителя
 

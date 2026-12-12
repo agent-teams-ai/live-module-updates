@@ -34,8 +34,10 @@ implementation and its acceptance evidence in one place.
 
 The active assignment is **LMU only**, under the existing cooperative and
 dual-Node private profiles. Use the
-[current LMU completion map](docs/plans/competitive-extension-implementation-plan.md#lmu-only-continuation--2026-12-11)
-for remaining work and [bootstrap status](BOOTSTRAP.md) for repository admission.
+[DX and compatibility implementation plan](docs/reference/lmu-dx-and-compatibility-implementation-plan.md)
+for the assigned increment, the [LMU-only map](docs/plans/competitive-extension-implementation-plan.md#lmu-only-continuation--2026-12-11)
+for owner boundaries and earlier checkpoints, and [bootstrap status](BOOTSTRAP.md)
+for repository admission.
 `Live-update-first` applies across the architecture; it does not move composition,
 plugin, execution or product responsibilities into LMU. Runtime and Custody
 Keeper development are paused until the owner explicitly says **“ГО”**.
@@ -68,7 +70,7 @@ admission still need that consumer's own evidence.
 
 The independent [A.1 human author trial](https://github.com/agent-teams-ai/live-module-updates/issues/46)
 remains open. Machine timings and agent reproductions do not satisfy it.
-The current completion map distinguishes that gate from repository onboarding
+The LMU-only map distinguishes that gate from repository onboarding
 and the paused or separately owned product profiles.
 
 ### Retained earlier qualification checkpoints

@@ -26,6 +26,7 @@ separate observations; this README does not promote a pending run to success.
 | `hosts/cohort-preview.ts` and `hosts/cohort-cases.ts` | Bounded inert impact from actual GM plans, artifact/state/owner facts and complete admitted borrowers; independent reverse-dependency, whole-owner, stale-apply and native retention witnesses. |
 | `application/use-cases/consume-document-stream.ts` within the runtime feature | Scoped local consumption, captured callbacks, byte/item bounds, cancellation latch and one original finalization join. No public LMU API or new generation owner. |
 | `hosts/document-stream-source.ts` and stream cases | Actual async generators over document content, independent native probes, controlled pull/acknowledgement/finalizer barriers and handwritten stream expectations. |
+| [observation policy](hosts/observation/policy.ts), [Host join](hosts/observation-host.ts) and [cases](hosts/observation-cases.ts) | Private bounded notification delivery through fresh admitted roots, current authority checks and native shutdown. The policy owns neither native cleanup nor LMU work accounting. |
 | `hosts/node-environment.ts` | Independent file descriptors, file delivery and the existing native Map authority. |
 | `hosts/browser-environment.ts` | Independent DOM listeners, DOM delivery and the existing native Storage authority. |
 | Other `hosts/` files | Handwritten behavior expectations, explicit lifecycle and capacity scenarios, and the same installed `live-module-updates/testing` authority laws in both native environments. |
@@ -51,6 +52,28 @@ adapter and Summary retain their existing owner profiles. All copied Host
 implementations receive independent Node/browser compiler coverage; newly
 maintained Host infrastructure also receives stock typed quality, without
 pretending that test orchestration is a GM application feature.
+
+## Declared TEST consumer profile
+
+This fills the [existing nine-field declaration](../../../docs/architecture/agent-module-reference.md#declare-the-consumer-profile-before-implementing-its-adapter)
+for this trusted reference. The values describe the selected TEST Host;
+accepting a product profile requires that product's owners and evidence.
+
+| Field | Selected policy and owning source |
+| --- | --- |
+| Domain, closure and owners | One document activation domain per constructed Host in the [native cases](hosts/host-cases.ts); the complete Document/Format/Export/Summary closure changes together. [Host construction](hosts/runtime-host.ts) uses one [GM-owned runtime](src/features/document-runtime/composition/document-runtime.owner.ts). Node and Chromium have separate authority, state and native resources. |
+| Capability, useful result and values | The Host-owned [DocumentInvocation contract](src/features/document-runtime/application/ports/document-operation.ts) defines the complete command/reply union; LMU owns admission outcomes. The external [Format provider](../portable-document/consumer/author-format.ts) supplies strings. `whole-closure-transitions` in [live cases](hosts/live-cases.ts) observes useful authored C delivery through that contract. |
+| Code/config identity and readiness | The [generation owner](hosts/generation-owner.ts) binds actual factories, archive/source identities and checked configuration to the candidate. GM construction, native acquisition and mandatory preparation settle before publication. [Configure cases](hosts/configure-cases.ts) exercise the selected config binding; signed EF preparation has its separate profile. |
+| Work shape | Finite invocations and their retained descendants; [scoped streams](#bounded-scoped-document-streams) keep pull/ack/finalization inside admitted work. [Observation delivery](hosts/observation/policy.ts) uses fresh roots with at most two registrations, two queued events per registration and two observer slots, preserving foreground capacity. |
+| State, retained access, grants and effects | Native authority owns document/revision/schema/grants. Retained A keeps its original closure; the [Node](hosts/node-environment.ts) and [Chromium](hosts/browser-environment.ts) receivers check current generation/grant/revision before delivery. Automatic business retry is not selected: `observe-outer-failure-preserves-effect` in [observation cases](hosts/observation-cases.ts) demonstrates failure after an actual effect. |
+| Native custody and release witness | The [runtime owner](src/features/document-runtime/composition/document-runtime.owner.ts) transfers initial custody only after successful runtime construction. The [generation owner](hosts/generation-owner.ts) reuses Resources preparation for partial, late and retired custody. Node probes the original FD device/inode; Chromium probes the actual listener independently of retirement bookkeeping. |
+| Publication, current knowledge, usefulness and release | `published()` in [live cases](hosts/live-cases.ts) observes native authority. Original `completion`, latest `inspect()`, the closed runtime's `ownershipReleased`, useful delivery and physical FD/listener release remain separate facts; cleanup debt or authority flight can remain. The [ordinary providing caller](../../module/publication-contract.ts) separately demonstrates `firstPublication`. |
+| Budgets, saturation and session end | [Constructor defaults](hosts/runtime-host.ts): 16 active work, 32 attempts, 2 candidates and 2 retained predecessors; named cases override them explicitly. `finite-session-history` preserves receipts on capacity refusal. [Case teardown](hosts/host-cases.ts) closes the actual owners before a separate case environment; this profile selects finite sessions, not automatic renewal or history eviction. |
+| Inputs and acceptance | The [root cohort](../../../package.json), [reference manifest](reference.package.json) and [fixture staging](../../module/composed-fixture.ts) own exact dependency and source identities. The [installed campaign](../../module/composed-e2e.test.ts) checks useful, rejecting and recovery cases in actual Node/Chromium with independent native witnesses. Use the [existing execution command](#isolated-build-and-execution); its results retain the [profile limits](#evidence-and-limits). |
+
+The author changes the provider or capability it owns and reuses this Host.
+Its `@fixture/*` packages remain private qualification inputs; the profile adds
+no product SDK, new coordinator or production defaults.
 
 ## Constructing and owning the runtime
 
@@ -256,23 +279,25 @@ integrations.
 
 ## Evidence and limits
 
-The campaign contains 59 positive scenarios covering useful A/B/external-provider behavior, complete
+The [independent case census](../../module/composed-e2e.test.ts) and generated
+native reports own the current scenario names and counts. The campaign covers
+useful A/B/external-provider behavior, complete
 held closures, retained nested work, final edit/grant/schema guards, exact factory
 identity despite equal plans, missing and incompatible dependencies, initial and
 candidate preparation failures, original lost acknowledgement recovery, external
 parent shutdown and cleanup debt, finite work/candidate/retention/history limits,
-independent domains and the eight installed authority laws. Fifteen scoped-stream
-scenarios add useful Unicode round trips, actual A/B binding across acknowledged
+independent domains and the eight installed authority laws. Scoped-stream
+cases add useful Unicode round trips, actual A/B binding across acknowledged
 delivery, cancellation before producer work and after a queued acknowledgement,
 ignored cancellation, blocked finalization, simultaneous failure evidence,
 bounded bytes/items, native cleanup debt, shutdown and control at capacity.
 The existing independent-domain case includes both streaming and finite work
-through the actual preview/apply path. Three impact scenarios cover actual GM
+through the actual preview/apply path. Impact cases cover actual GM
 ordered-many and removal facts, scoped identities, incomplete census, exact
 artifact identity despite equal plans, whole-owner expansion, native retention
 and current-state revalidation.
 
-Eleven negative controls change actual installed or emitted bytes, or select one
+Negative controls change actual installed or emitted bytes, or select one
 deliberately faulty native owner: wrong wiring, mixed closure, plan-only factory
 reuse, effect guard omission, parent-before-admission shutdown, wrong-instance
 removal and omitted physical disposal despite retired bookkeeping, plus detached

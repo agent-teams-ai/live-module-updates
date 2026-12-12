@@ -29,6 +29,13 @@ own implementation owners. `Live-update-first` applies across these systems
 without making them mandatory runtime dependencies of LMU’s portable core
 or implementation responsibilities of LMU.
 
+Successor, 2026-12-12: current private installation follows the
+[tutorial](../tutorials/first-live-update.md); the [scale and continuity ledger](../reference/lmu-scale-and-continuity-plan.md#11-acceptance-and-review-ledger)
+owns the delivered 0.2 source/archive/reader evidence. The assigned
+[DX and compatibility increment](../reference/lmu-dx-and-compatibility-implementation-plan.md)
+has its own execution ledger. The table below preserves the earlier checkpoint,
+including retained 0.1 delivery; its original results remain historical.
+
 | LMU completion axis | Verified state and remaining acceptance |
 | --- | --- |
 | Selected cooperative operation and native fixtures | Main `e525b13352b2f17c3e04750797ec4fe899eacd5b` passed [Native 48583365598/1](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48583365598): 138/138 separately on Node 24.22.3 and 26.12.1, zero failures/cancellations/skips/TODOs. [Packed 48583365474/1](https://github.com/agent-teams-ai/live-module-updates/actions/runs/48583365474) passed 49/49. The PostgreSQL/native report is complete, with eight authority laws and 64 rows: 53 positive and 11 expected refusals. Nested reports are not extra runner-test totals. No new independent missing LMU mechanism has been identified in this accepted profile. |

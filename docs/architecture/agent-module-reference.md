@@ -22,9 +22,20 @@ complementary routes with explicit owners and package pins:
 | Build the first ordinary LMU Host | [First live update](../tutorials/first-live-update.md), then the [three Host ports](cooperative-operation-usage.md#the-three-host-ports) and [authority contract kit](cooperative-operation-usage.md#qualifying-an-actual-authority-integration). Use the pinned archive and supported Node/compiler; optional GM/EF/native infrastructure is not a prerequisite. |
 | Add an independent domain to an existing Host integration | [Domain entry path](../tutorials/first-live-update.md#choose-the-work-you-actually-own) and the [initial-owner/domain contract](cooperative-operation-usage.md#constructing-and-transferring-the-initial-owner). Reuse qualified construction with distinct authority/state and limits; qualify sibling work and exact teardown. Domain count, coherent closure size and history per coordinator are separate workloads. |
 | Replace a complete GM-built capability | [Composed Document](../../tests/qualification/composed-document/README.md): one Host-owned LMU runtime and Document/Format/Export/Summary closure; held work and actual resources in independent Node/Chromium Hosts. Use that reference's accepted GM/Resources cohort. |
+| Add bounded event/observation delivery | The composed [private observation policy](../../tests/qualification/composed-document/hosts/observation/policy.ts) and [native cases](../../tests/qualification/composed-document/hosts/observation-cases.ts) show fresh admitted roots, bounded queues, authority checks and actual shutdown. This TEST route does not define a public event SDK or autonomous worker profile. |
 | Verify an artifact before activation | [Signed Format in the composed Node Host](../../tests/qualification/composed-document/signed-node/README.md), executed by [the installed EF/GM campaign](../../tests/module/ef-composed-e2e.test.ts). Follow its verified signing/registry-tool prerequisites; support is the selected private Linux x64 Node profile. |
 | Qualify durable authority or process recovery | [PostgreSQL authority/process reference](../decisions/0005-postgresql-authority-reference.md) and [source-bound qualification](../research/foundation-qualification-matrix.md#3f-postgresql-authority-and-crashed-host-ingress-recovery). Use its actual database, process and original-receipt owners and exact native tools. |
 | Observe and recover a Desktop management action | [Native document management](../../tests/qualification/desktop-document/README.md): the J0/E3 Electron/Linux successor over the signed PostgreSQL Host. Its documented gate requires the verified Electron distribution, sandbox, display and native Host inputs; the [combined campaign](../../tests/module/postgres-authority-e2e.test.ts) owns its actual census. |
+
+To follow a module from authoring to live replacement in the composed Host:
+
+1. Author the typed behavior in [the small Format provider](../../tests/qualification/portable-document/consumer/author-format.ts).
+2. Follow its generation C binding in [the existing generation owner](../../tests/qualification/composed-document/hosts/generation-owner.ts).
+3. Read `whole-closure-transitions` in [the live cases](../../tests/qualification/composed-document/hosts/live-cases.ts): A → B → authored C, useful delivery and exact B retirement.
+
+The [fixture staging](../../tests/module/composed-fixture.ts) preserves the original
+author source and hash. Reuse the Host's construction and owners for the next
+provider. These `@fixture/*` packages are private qualification inputs.
 
 The references are connected by documentation and reused source, but they are
 not one identical FMS/CMS or dependency cohort. The portable authoring reference
@@ -83,6 +94,10 @@ registry or status ledger. Resolve these fields for the actual consumer:
 | First publication observation, latest knowledge, useful result and fully released facts; optional progress transport | [Publication observation](cooperative-operation-usage.md#observe-publication-without-waiting-for-retirement); `firstPublication` requires the providing private 0.2 artifact, while retained 0.1 uses the existing owner recipe |
 | Finite budgets, competing requests, saturation and outer renewal/fallback policy | [Limits](cooperative-operation-usage.md#constructing-and-transferring-the-initial-owner), [update ordering](cooperative-operation-usage.md#calling-updating-and-observing-results), selected native profile |
 | Runtime/artifact/adapter pins and applicable positive, rejecting and recovery cases | [Support policy](cooperative-operation-usage.md#support-and-independent-consumer-upgrades), qualification matrix and cases below |
+
+The [filled composed TEST profile](../../tests/qualification/composed-document/README.md#declared-test-consumer-profile)
+shows concrete owners, selected state/effect policy, budgets and existing checks
+for these same nine fields. Each product fills its own accepted choices.
 
 Passing the eight public authority laws qualifies that authority contract only.
 Readiness, state/effect semantics and physical release require this consumer's

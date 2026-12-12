@@ -372,11 +372,14 @@ Run from `tests/qualification/portable-document` with the exact frozen cohort:
 
 | Role | Pin |
 | --- | --- |
-| Runtime / package manager | Node 24.22.3 / pnpm 11.25.0 |
+| Runtime / package manager | Node 24.22.3 / pnpm 11.28.10 |
 | Compiler / Node declarations | TypeScript 7.0.2 / `@types/node` 24.19.1 |
 | Browser tooling | Playwright 1.65.1; use its pinned Chromium build |
 | Host runtime selection | Core 0.8.0 / Assembly 0.8.0 / Resources 0.2.2 |
 | Development checks | Engineering Foundation 4.0.3 / FMS tooling 0.4.4 / GM Conformance 0.5.2 |
+
+The [local package metadata](package.json) owns the package-manager selection;
+the [dedicated workflow](../../../.github/workflows/portable-document-qualification.yml) verifies the actual toolchain inputs.
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts --engine-strict --strict-peer-dependencies
