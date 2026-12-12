@@ -13,11 +13,17 @@ assert.ok(origin !== undefined && new URL(origin).origin === origin && new URL(o
 mkdirSync(userData, { recursive: true, mode: 0o700 }); app.setPath("userData", userData);
 assert.equal(app.commandLine.hasSwitch("no-sandbox") || app.commandLine.hasSwitch("disable-setuid-sandbox"), false);
 app.on("window-all-closed", () => {});
+function allowStorage(kind: "check" | "request", permission: string, requestedUrl: string): boolean {
+  // Electron's check callback serializes GURL.spec(), not JavaScript URL.origin.
+  const allowed = permission === "persistent-storage" && URL.canParse(requestedUrl) && new URL(requestedUrl).origin === origin;
+  process.stdout.write(JSON.stringify({ type: "native-permission", kind, permission, requestedUrl, allowed }) + "\n");
+  return allowed;
+}
 const configurePermissions = () => {
   const selected = session.fromPartition(partition);
-  selected.setPermissionCheckHandler((_contents, permission, requestingOrigin) => permission === "persistent-storage" && requestingOrigin === origin);
+  selected.setPermissionCheckHandler((_contents, permission, requestingOrigin) => allowStorage("check", permission, requestingOrigin));
   selected.setPermissionRequestHandler((_contents, permission, callback, details) => {
-    callback(permission === "persistent-storage" && new URL(details.requestingUrl).origin === origin);
+    callback(allowStorage("request", permission, details.requestingUrl));
   });
   return null;
 };

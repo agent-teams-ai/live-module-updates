@@ -1096,3 +1096,50 @@ dependency or repeated native campaign. The six archived inputs from the failed
 combined run were compared and all have SHA-256
 `5e954ab31632ae7b559511cf00463feefb3bfc02728c472a9d98fda1bc5c053b`;
 that establishes cross-runtime packing equality only, not a native PASS.
+
+### 15.9 First complete browser receipt and remaining native corrections
+
+Corrected source `22586da65e1697274d4ff8292bd15c46b84b069e` ran in
+[49038932353](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49038932353).
+Node26/job `150840511192` reports **162/163 passed**, including the first complete
+**19-case installed Chromium PASS** in 11.881s. Node24/job `150840511083` reports
+**161/163 passed**. Both aggregate campaigns still failed. The local isolated
+consumer compiler limitation is now covered by actual offline installed-consumer
+compilation in both CI runtimes, with unchanged strictness and process bounds.
+
+The Node26 artifact `16643688524` was downloaded and its ZIP SHA-256 checked as
+`4735fd9e430dfa0bdd09eb0c3fceefac1d2ea5984fb8ce71d55e4542252c93ca`.
+Its `browser-host/native-results.json` has `complete: true`, all 19 rows passed,
+full Chromium 159.0.8154.6/revision 1255 across three real launches, the one-time
+native profile grant receipt and the installed archive identity
+`5e954ab31632ae7b559511cf00463feefb3bfc02728c472a9d98fda1bc5c053b`.
+This is a browser receipt, not an Electron, aggregate workflow, merge or release
+receipt.
+
+Node24 reached the last browser case but immediately queried Web Locks after
+closing both owner pages, before the browser service had processed release.
+The corrected assertion uses the existing bounded observation helper to wait
+for the real held-lock query to become empty. The two prior retained claims,
+actual page destruction, exact empty result and failure on timeout are unchanged.
+Elapsed time itself is never accepted as release evidence.
+
+Electron now creates its renderer and passed the secure-origin, sandbox,
+context-isolation, no-exposed-Node and persistent-partition checks. The first
+application process then observed `persist() === true` but `persisted() === false`.
+Electron serializes the check callback's requesting URL through `GURL.spec()`,
+whereas the fixture compared it directly to JavaScript's `URL.origin`. The request
+callback already normalized the same origin. Both callbacks now use the same
+exact-origin predicate, rejecting unparseable and foreign URLs, and retain native
+permission observations in the already bounded process output. The actual
+artifact shows one original process exiting cleanly, so no application restart
+or seven-case Electron PASS is claimed for this failed attempt.
+The native contract is visible in Electron 45.5.0's
+[permission manager](https://github.com/electron/electron/blob/v45.5.0/shell/browser/electron_permission_manager.cc)
+and [GURL conversion](https://github.com/electron/electron/blob/v45.5.0/shell/common/gin_converters/gurl_converter.h).
+
+Independent review and typed lint passed for both corrections. The isolated
+Electron main/preload compiler passed against the same official declarations
+(184 inputs); its new main output SHA-256 is
+`fbe3b7297efbdbb49ccb981cf171052fd8fd8847a01830077dbc61c6ea0231be`.
+The next exact-source native campaign must still complete both runtimes and the
+complete browser/Electron/PostgreSQL censuses before merge or publication.

@@ -350,7 +350,8 @@ async function incompatibleVersionChange(environment: BrowserHostEnvironment): P
   assert.deepEqual(heldLocks(await call(observer, { command: "native-locks" })), before);
   await refused(observer, { command: "store", database: "schema-change", persistence: "best-effort" }, "schema-incompatible");
   await environment.closePage(left); await environment.closePage(right);
-  const after = heldLocks(await call(observer, { command: "native-locks" })); assert.deepEqual(after, []);
+  const after = heldLocks(await eventually(() => call(observer, { command: "native-locks" }), value => heldLocks(value).length === 0));
+  assert.deepEqual(after, []);
   await environment.closePage(observer);
   return row("committed-versionchange-seals-every-owner-and-retains-real-cleanup-claims", { before, leftClose, rightClose, after });
 }
