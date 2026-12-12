@@ -35,7 +35,8 @@
       "moduleComposition": [
         "src/index.ts",
         "src/resources.ts",
-        "src/testing.ts"
+        "src/testing.ts",
+        "src/postgres.ts"
       ],
       "features": [
         {
@@ -71,10 +72,12 @@
           "src/features/update-operation/application/ports/lifetime.ts",
           "src/features/update-operation/application/ports/preparation.ts",
           "src/features/update-operation/testing/authority-contract.ts",
-          "src/features/update-operation/testing/authority-evidence.ts"
+          "src/features/update-operation/testing/authority-evidence.ts",
+          "src/features/update-operation/adapters/postgres/contract.ts"
         ],
         "compositionSurface": [
-          "src/features/update-operation/composition/create-update-runtime.ts"
+          "src/features/update-operation/composition/create-update-runtime.ts",
+          "src/features/update-operation/composition/create-postgres-host.ts"
         ],
         "testing": [
           "src/features/update-operation/testing/authority-contract.ts",
@@ -101,7 +104,8 @@
   "decisionRecords": [
     "docs/decisions/0002-production-source-adoption.md",
     "docs/decisions/0003-composed-runtime-ownership.md",
-    "docs/decisions/0006-current-tooling-adoption.md"
+    "docs/decisions/0006-current-tooling-adoption.md",
+    "docs/decisions/0009-single-host-durable-authority-and-coherent-closure-qualification.md"
   ],
   "enforcementCommands": [
     "pnpm run quality:fms",

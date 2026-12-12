@@ -5,3 +5,5 @@ minimumReleaseAgeExclude:
   - stack-toolchain@0.4.0
 overrides:
   minimatch: 11.0.11
+patchedDependencies:
+  "@mikro-orm/core@7.2.13": patches/@mikro-orm__core@7.2.13.patch

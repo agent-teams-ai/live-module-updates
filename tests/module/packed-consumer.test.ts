@@ -120,7 +120,7 @@ async function verifyInstalled(consumer: string, artifact: Artifact): Promise<vo
   }
   assert.deepEqual(inventory, artifact.hashes, artifact.kind + " installed bytes differ from their complete owning inventory");
   const installed = object(JSON.parse(await readFile(join(directory, "package.json"), "utf8")));
-  assert.equal(installed["version"], artifact.kind === "current" ? "0.3.1" : artifact.kind === "retained" ? "0.1.0" : "0.2.0");
+  assert.equal(installed["version"], artifact.kind === "current" ? "0.4.0" : artifact.kind === "retained" ? "0.1.0" : "0.2.0");
 }
 async function copyConsumerSource(consumer: string, filename: string, imported: string, specifier: string): Promise<void> {
   const source = await readFile(join(root, "tests/module", filename), "utf8");

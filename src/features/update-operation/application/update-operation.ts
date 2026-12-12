@@ -11,6 +11,7 @@ import type { CleanupState, GenerationControl } from "./ports/lifetime.ts";
 import type { CompatibilityPort, PreparationPort } from "./ports/preparation.ts";
 import type { AdoptionProbe } from "./ports/adoption.ts";
 export type { AdoptionProbe } from "./ports/adoption.ts";
+export { captureCleanupReport, InvalidCleanupReportError } from "./cleanup-report.ts";
 import { authorityInFlight, originalCleanupObserved, snapshot, terminal, type Attempt, type OperationOwner, type Owner } from "./operation-state.ts";
 
 export interface UpdateCoordinatorOptions<Args extends readonly unknown[], Result> {

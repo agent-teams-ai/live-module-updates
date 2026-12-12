@@ -134,7 +134,7 @@ await test("FMS keeps the public testing role out of production application code
 
 await test("Foundation enforces the ordinary runtime, optional testing and external package boundaries", async () => {
   await fixture(async root => {
-    for (const path of ["package.json", "pnpm-workspace.yaml", "foundation.config.yaml", "architecture/foundation",
+    for (const path of ["package.json", "pnpm-workspace.yaml", "patches", "foundation.config.yaml", "architecture/foundation",
       "tests/qualification/composed-document/src/features/document-runtime/application/ports/document-stream",
       "tests/qualification/composed-document/hosts/observation",
       "tests/qualification/composed-document/hosts/decoration",
@@ -149,6 +149,13 @@ await test("Foundation enforces the ordinary runtime, optional testing and exter
     assert.ok(typeof manifest === "object" && manifest !== null && "exports" in manifest);
     assert.ok(typeof manifest.exports === "object" && manifest.exports !== null);
     Reflect.set(manifest.exports, "./resources", { types: "./dist/resources.d.ts", import: "./dist/resources.js" });
+    // This source-policy fixture models the additional curated native entry
+    // without importing its runtime dependencies into the ordinary root.
+    await put(root, "src/postgres.ts", 'export { native } from "./features/update-operation/composition/create-postgres-host.js";\n');
+    await put(root, "src/features/update-operation/composition/create-postgres-host.ts", 'export const native = () => "postgres";\n');
+    for (const name of ["contract", "state", "storage", "session", "preparation", "lock"]) {
+      await put(root, "src/features/update-operation/adapters/postgres/" + name + ".ts", 'export const adapter = "postgres";\n');
+    }
     await put(root, "package.json", JSON.stringify(manifest));
     await cp(join(repositoryRoot, "scripts"), join(root, "scripts"), { recursive: true });
     await cp(join(repositoryRoot, "tests/qualification/postgres-authority"),

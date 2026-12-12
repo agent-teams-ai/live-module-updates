@@ -48,6 +48,13 @@ contract kit. It is not imported by either runtime entry; its
 [clean consumer](../../tests/module/consumer-testing.ts) compiles without the
 optional Resources peer or Node/DOM declarations.
 
+The 0.4.0 source successor's separate `live-module-updates/postgres` entry supplies the selected
+[single-host authority](#selected-single-host-postgresql-authority). It requires
+its matched optional MikroORM peers and native profile; ordinary imports do not
+load them. This source successor is distinct from the previously retained
+0.3.0 archive and 0.3.1 release baseline, which do not contain that entry. Select the exact providing
+artifact and its qualification receipt, not the version string alone.
+
 The stable call surface is `UpdateRuntime.invoke`. A module receives a
 `BoundInvocation` as its first argument and uses that context for nested work
 belonging to the same operation. A fresh global invocation selects the current
@@ -239,6 +246,149 @@ The candidate is registered before publication. Therefore, if publication
 commits but its reply is lost, new calls can already use B. LMU retains B and
 the predecessor obligation while the update result remains unknown. A later
 B → C does not release B until B's own original publication is resolved.
+
+## Selected single-host PostgreSQL authority
+
+`openPostgresAuthorityStore` supplies reusable persistence and boot/close
+composition for the existing update operation. The selected profile is trusted
+cooperative work in one Linux Node process, PostgreSQL 19.0, and matched
+`@mikro-orm/core`/`@mikro-orm/postgresql` 7.2.13 peers. The
+[active delivery ledger](../reference/lmu-pre-adoption-foundation-implementation-plan.md#14-active-successor--reusable-host-and-coherent-graph-2026-12-12)
+records the exact implemented and verified checkpoint. Native fixture results
+qualify this profile; each product still owns its resource and effect contract.
+
+The adapter supplies the canonical authority and keeps it private. The Host
+supplies the existing inert `PreparationPort`, compatibility, finite runtime
+limits and, optionally, adoption probe. All updates use the returned ordinary
+`UpdateRuntime`; there is no second update protocol to implement. A trusted
+catalogue must bind each complete candidate descriptor to its exact prepared
+closure. Business state, permissions and verified artifact admission remain
+with their owners.
+
+### Exclusion, installation and initial attachment
+
+Open one authority store for a connection configuration. Its pool is shared
+across that store's domains; the default maximum is four connections, with an
+explicit supported range of 1–32. Run `store.install()` while the store is idle
+to create the versioned table. This is explicit, create-only administration;
+opening a domain never performs destructive schema synchronization. The
+database account needs the corresponding table permissions. The selected
+durability profile requires `fsync` and `full_page_writes`, and mutations use
+synchronous commit. A failed or unresolved database mutation keeps admission
+closed until reconciliation. Pure invocations use the exclusive local canonical
+projection; this profile does not continuously monitor database connectivity.
+
+Before `store.open`, the process supervisor must acquire an exclusive Linux
+`flock` on the domain's stable regular file and exec the actual serving process
+without an intermediate lock-owning parent. Supply its inherited descriptor
+and absolute canonical path as `lock`. The adapter verifies the descriptor,
+inode, link count and `/proc/self/fdinfo` exclusive write lock held by this PID;
+it also records the boot ID, PID and process start time with the durable owner.
+A symlink, replaced inode, unlocked descriptor, different lock identity or
+second live attachment is rejected. A stopped process still owns its lock.
+The supervisor must preserve that descriptor until the session fully closes
+or the actual process exits. Never unlink or replace the domain's lockfile.
+
+The calling shape is:
+
+```ts
+import { openPostgresAuthorityStore } from "live-module-updates/postgres";
+
+const store = await openPostgresAuthorityStore(connection);
+await store.install(); // explicit deployment step, before opening sessions
+const session = await store.open({
+  domainId: "document-analysis",
+  incarnation: "document-analysis-v1",
+  initial: originalInitialDescriptor,
+  history: { maxAttempts: 512, maxBytes: 4 * 1024 * 1024 },
+  lock: inheritedExclusiveProcessLock,
+});
+const attached = await session.attach({ preparation, compatibility, limits });
+if (attached.status === "attached") {
+  const result = await attached.runtime.invoke(input);
+  // Expose this facade only after attach resolves successfully.
+}
+```
+
+`connection`, descriptors, ports, limits and lock in this fragment are the
+Host's typed inputs, not defaults to copy into a product. The executable
+installed consumer is the acceptance source. `initial` must remain the
+**original creation descriptor**, including after B becomes current; reopening
+validates that baseline, incarnation, lock identity and lifetime limits. It
+reconstructs the stored current descriptor, never the caller's replacement for
+it. Changing these inputs is not an implicit migration or capacity reset.
+
+If `store.open` loses the acquisition result, keep that same store and retry
+`open` with the exact original inputs. It retains the original owner token and
+native claim and resolves that acquisition idempotently; changing its payload
+or closing the store cannot discard uncertain ownership. A definite profile
+refusal releases the local claim. Repeated acquisition is not permission to
+start a second serving runtime.
+
+Admission stays closed while the store obtains the canonical owner epoch and
+while `attach` reconstructs the committed generation. Preparation is captured
+before evaluation; successful readiness and one-time initial transfer precede
+exposure of the runtime. A disabled domain returns `{ status: "disabled" }`
+without preparing a generation. It may be enabled explicitly and then attached.
+A failed or interrupted reconstruction keeps the partial owner for cleanup and
+does not authorize another attachment. Use `session.close()` and any eligible
+cleanup retry before considering a new session.
+
+### Original requests, bounds and recovery
+
+Before candidate evaluation, the adapter durably reserves its original full
+request and enough capacity for the worst-case terminal receipt. Publication
+checks the current epoch, basis, head and enabled state under the same domain
+row lock; the exact receipt and new head commit together. Neither candidate
+evaluation nor physical resource cleanup runs in that transaction.
+
+The lifetime envelope is explicit: 1–4,096 original attempts and 1,024–16,777,216
+reserved UTF-8 bytes. Failed or interrupted preparations consume their original
+reservation. These bytes bound reserved history payload; the canonical record
+also permits 8 KiB of fixed metadata. They do not bound PostgreSQL disk, WAL or
+memory. History is never purged and restart never refreshes this
+budget. At capacity, a fresh attempt cannot acquire candidate resources;
+existing original lookup continues. In-process replay uses the original LMU
+handle. After restart, use `session.original(attemptId)` to observe the retained
+request and receipt; do not replay a crashed `startUpdate` to reconstruct its
+operation. An interrupted reservation is explicitly `interrupted`, without a
+fabricated rejection receipt. Generation identifiers cannot be reused after
+restart, including identifiers of failed preparations.
+
+`setEnabled` and `invalidateBasis` close local admission before awaiting the
+database. They return `applied` or `unknown`. Concurrent mutations all remain
+accounted for: one completed call cannot open admission while another outcome
+is uncertain, and an older readback cannot overwrite a newer projection.
+An exception or missing receipt does not establish that a write was rejected.
+
+Use `session.reconcile()` to join admitted database calls, recover exact original
+publication outcomes and fence delayed old database work before reopening the
+same session. It may repeat the same idempotent conditional database transition;
+it never repeats preparation, candidate evaluation or a business effect. It
+invalidates earlier uncommitted preparation reservations. Merely observing an
+old receipt through `original` or an individual handle is not equivalent to
+restoring current Host admission. `inspect()` separates serving, pending calls,
+uncertain mutations, current head and retained history.
+
+### Closing and the supported restart boundary
+
+Close through `session.close()`. It seals admission, joins the ordinary runtime,
+reconciles unknown publication before awaiting final retirement, and retains
+each actual resource/authority flight. `complete: false` preserves ownership;
+`retryCleanup()` retries only eligible settled cleanup and then completes the
+same shutdown. Repeated close does not invent a second resource owner. Only a
+complete session close releases the durable process claim; only after every
+session closes may `store.close()` discharge its pool. Closing the returned
+runtime alone does not release the Host session.
+
+A successor process may reconstruct the exact committed generation after the
+old serving process actually exits and releases native exclusion. The supported
+resources must die with that process, or be fully released by a successful
+same-process close. Database disconnection and elapsed time do not prove either
+fact. This profile does not recover surviving remote registrations, arbitrary
+effects, stale database backups or competing Hosts on different machines.
+The earlier HIST-2 TEST turnover below remains a separate owner/profile; it is
+not an unbounded-history claim for this adapter.
 
 ## Calling, updating and observing results
 

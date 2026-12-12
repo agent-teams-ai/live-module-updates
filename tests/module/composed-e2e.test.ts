@@ -44,6 +44,9 @@ const expectedCases = [
   "authority-stale-head", "authority-stale-basis", "authority-pending-original",
   "authority-lost-acknowledgement", "authority-immutable-receipt",
 ] as const;
+const coherentCases = ["coherent-complete-graph", "coherent-readiness-before-publication", "coherent-A-B-overlap",
+  "coherent-original-A-drain", "coherent-failed-candidate", "coherent-contract-before-acquisition",
+  "coherent-oracle-rejects-mixed", "coherent-owned-shutdown"] as const;
 
 function checkRows(value: unknown, names: readonly string[]): void {
   assert.ok(Array.isArray(value));
@@ -82,6 +85,24 @@ async function runNode(consumer: string, artifactInputs: Fixture["artifactInputs
   return { ...result, node: process.version, driverSha256: digest(program),
     emittedInventory: Object.fromEntries(await javascriptInventory(join(consumer, "out/node"))),
     packageJavascript: await packageJavascript(consumer) };
+}
+
+async function coherentGraph(fixture: Fixture): Promise<void> {
+  await verifyArchives(fixture);
+  const original = await composedInventory(fixture.consumer);
+  const program = 'import { runCoherentGraphCases } from "./out/node/node-host.js";\n'
+    + 'const finish = value => console.log(JSON.stringify(value));\n'
+    + composedReportProgram("await runCoherentGraphCases(" + JSON.stringify(fixture.artifactInputs) + ")");
+  await writeFile(join(fixture.consumer, "coherent-node-entry.mjs"), program);
+  const report = object(JSON.parse(run(process.execPath, ["coherent-node-entry.mjs"], fixture.consumer)));
+  await writeFile(join(fixture.destination, "coherent-node.json"), JSON.stringify({ ...fixture.identities,
+    target: "node", node: process.version, expectedCases: coherentCases, driverSha256: digest(program), report,
+    emittedInventory: Object.fromEntries(await javascriptInventory(join(fixture.consumer, "out/node"))),
+    packageJavascript: await packageJavascript(fixture.consumer),
+    installedInputInventorySha256: digest(JSON.stringify(original)) }, null, 2) + "\n");
+  requirePassed(report, coherentCases);
+  assert.deepEqual(await composedInventory(fixture.consumer), original, "coherent graph changed installed or emitted input bytes");
+  await verifyArchives(fixture);
 }
 
 function requireMutatedBytes(target: "node" | "chromium", observed: Record<string, unknown>,
@@ -162,6 +183,9 @@ await test("one installed composed module closure qualifies in Node and Chromium
   context.after(() => fixture.dispose());
   await context.test("native Node qualifies the whole closure and all eleven independent controls", { timeout: 120_000 }, async () => {
     await campaign(fixture, "node", (consumer, options) => runNode(consumer, fixture.artifactInputs, options));
+  });
+  await context.test("native Node replaces one connected 259-entry document graph with retained original work", { timeout: 60_000 }, async () => {
+    await coherentGraph(fixture);
   });
   await context.test("native Chromium loads the same archives and rejects all eleven controls", { timeout: 120_000 }, async () => {
     const pin = await composedBrowserPin();

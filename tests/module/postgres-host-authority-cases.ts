@@ -1,0 +1,334 @@
+import assert from "node:assert/strict";
+import { mkdir, stat, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { openSqlSession, sql, type PostgresCluster } from "../qualification/postgres-authority/infrastructure.ts";
+import { nativeDescriptors, startOwner, type OwnedProcess } from "../qualification/postgres-authority/process-fixture.ts";
+import { eventually, processState } from "../qualification/postgres-authority/scenario-support.ts";
+import { object } from "./pack-operation.ts";
+import type { PostgresHostFixture } from "./postgres-host-fixture.ts";
+import { startPostgresHostProxy, type PostgresFault } from "./postgres-host-proxy.ts";
+
+interface WorkerClient {
+  readonly ask: (command: string, fields?: Readonly<Record<string, unknown>>) => Promise<unknown>;
+  readonly event: () => Promise<Record<string, unknown>>;
+}
+async function observed<T>(flight: Promise<T>): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try { return await Promise.race([flight, new Promise<never>((_resolve, reject) => {
+    timer = setTimeout(() => { reject(new Error("Installed PostgreSQL Host native observation timed out")); }, 15_000); timer.unref();
+  })]); } finally { if (timer !== undefined) { clearTimeout(timer); } }
+}
+function client(owner: OwnedProcess): WorkerClient {
+  const pending = new Map<number, PromiseWithResolvers<unknown>>();
+  const events: Record<string, unknown>[] = []; const readers: PromiseWithResolvers<Record<string, unknown>>[] = [];
+  let id = 0; let failure: unknown;
+  void (async () => {
+    try {
+      while (owner.running()) {
+        const message = object(await owner.nextMessage()); const responseId = message["id"];
+        if (typeof responseId === "number") {
+          const receiver = pending.get(responseId); assert.ok(receiver); pending.delete(responseId);
+          if (message["error"] !== undefined) { const error = message["error"]; assert.ok(typeof error === "string"); receiver.reject(new Error(error)); }
+          else { receiver.resolve(message["value"]); }
+        } else {
+          const receiver = readers.shift();
+          if (receiver) { receiver.resolve(message); }
+          else { assert.ok(events.length < 64); events.push(message); }
+        }
+      }
+    } catch (cause) { failure = cause; for (const receiver of pending.values()) { receiver.reject(cause); } for (const receiver of readers) { receiver.reject(cause); } }
+  })();
+  return {
+    ask: (command, fields = {}) => {
+      if (failure !== undefined) { return Promise.reject(failure); }
+      assert.ok(pending.size < 32); const receiver = Promise.withResolvers<unknown>(); id += 1; pending.set(id, receiver);
+      void owner.send({ id, command, ...fields }).catch((cause: unknown) => { receiver.reject(cause); });
+      return observed(receiver.promise);
+    },
+    event: () => {
+      const queued = events.shift(); if (queued) { return Promise.resolve(queued); }
+      if (failure !== undefined) { return Promise.reject(failure); }
+      const receiver = Promise.withResolvers<Record<string, unknown>>(); readers.push(receiver); return observed(receiver.promise);
+    },
+  };
+}
+interface AuthorityCase { readonly name: string; readonly outcome: "passed"; readonly evidence: unknown }
+function original(stored: Record<string, unknown>): Record<string, unknown> {
+  const values = stored["originals"]; assert.ok(Array.isArray(values) && values.length === 1); return object(values[0]);
+}
+async function closeWorker(worker: { readonly channel: WorkerClient; readonly owner: OwnedProcess }): Promise<void> {
+  assert.equal(object(await worker.channel.ask("close"))["complete"], true);
+  await worker.channel.ask("close-store"); await worker.owner.close();
+}
+
+interface AuthorityWorker {
+  readonly owner: OwnedProcess; readonly channel: WorkerClient; readonly lock: string; readonly resource: string; readonly name: string;
+  readonly configuration: Readonly<Record<string, unknown>>;
+}
+interface AuthorityContext {
+  readonly launch: (name: string, limits?: { maxAttempts: number; maxBytes: number }) => Promise<AuthorityWorker>;
+  readonly restart: (previous: AuthorityWorker) => Promise<AuthorityWorker>;
+  readonly state: (domain: string) => Promise<Record<string, unknown>>;
+  readonly proxy: Awaited<ReturnType<typeof startPostgresHostProxy>>;
+  readonly cluster: PostgresCluster;
+  readonly rows: AuthorityCase[];
+}
+async function holdOriginalPublication(worker: AuthorityWorker, attempt: string): Promise<{ readonly result: Promise<unknown> }> {
+  assert.equal((await worker.channel.event())["generation"], "A");
+  await worker.channel.ask("hold", { generation: "B" });
+  const result = worker.channel.ask("update", { attempt, generation: "B" });
+  assert.equal((await worker.channel.event())["generation"], "B");
+  return { result };
+}
+async function outOfOrderReadbackCase({ launch, state, proxy, rows }: Pick<AuthorityContext, "launch" | "state" | "proxy" | "rows">): Promise<void> {
+  const worker = await launch("older-readback");
+  const initial = object(await worker.channel.ask("open")); await worker.channel.ask("attach");
+  const publication = await holdOriginalPublication(worker, "old-readback-B");
+  const responseHeld = proxy.arm("held-publish-readback"); await worker.channel.ask("release", { generation: "B" });
+  assert.deepEqual(await observed(responseHeld), { fault: "held-publish-readback", commitObserved: true, commitReplyForwarded: true });
+  const older = await state(worker.name); assert.equal(older["enabled"], true); assert.equal(object(older["head"])["generationId"], "B");
+  assert.equal(await worker.channel.ask("disable"), "applied");
+  assert.equal(await worker.channel.ask("invalidate"), "applied");
+  const newer = object(object(await worker.channel.ask("inspect"))["host"]);
+  assert.equal(newer["enabled"], false); assert.notEqual(newer["basis"], initial["basis"]);
+  assert.equal(newer["pendingCalls"], 1); assert.equal(newer["uncertainMutations"], 1); assert.equal(newer["serving"], false);
+  const canonical = await state(worker.name); assert.equal(canonical["enabled"], false); assert.notEqual(canonical["basisRevision"], older["basisRevision"]);
+  const backend = proxy.releaseHeldReadback();
+  assert.equal(object(object(await publication.result)["first"])["status"], "committed");
+  const delivered = object(object(await worker.channel.ask("inspect"))["host"]);
+  assert.equal(delivered["pendingCalls"], 0); assert.equal(delivered["uncertainMutations"], 0);
+  assert.equal(delivered["enabled"], false); assert.equal(delivered["serving"], false);
+  assert.equal(delivered["basis"], newer["basis"]); assert.deepEqual(delivered["head"], newer["head"]);
+  assert.deepEqual(await state(worker.name), canonical, "delivery of older bytes must not alter canonical authority");
+  assert.equal(object(await worker.channel.ask("invoke", { text: "must-stay-disabled" }))["reason"], "authority-unavailable");
+  await closeWorker(worker);
+  rows.push({ name: "older-canonical-readback-cannot-undo-newer-disable-or-basis", outcome: "passed",
+    evidence: { backend, before: initial["basis"], after: newer["basis"], canonicalHead: newer["head"], disabledAfterAllCalls: true } });
+}
+async function publicationCases({ launch, restart, state, proxy, cluster, rows }: AuthorityContext): Promise<void> {
+  for (const fault of ["publish-commit", "publish-readback"] satisfies readonly PostgresFault[]) {
+    const worker = await launch(fault, { maxAttempts: 1, maxBytes: 64_000 });
+    await worker.channel.ask("open"); await worker.channel.ask("attach");
+    const publication = await holdOriginalPublication(worker, "to-B");
+    const loss = proxy.arm(fault); await worker.channel.ask("release", { generation: "B" });
+    const updated = object(await publication.result);
+    assert.equal(object(updated["first"])["status"], "unknown", fault + " must lose the actual original publication observation");
+    assert.deepEqual(await observed(loss), { fault, commitObserved: true, commitReplyForwarded: fault === "publish-readback" });
+    const committed = await state(fault); const receipt = original(committed)["receipt"];
+    assert.equal(object(committed["head"])["generationId"], "B"); assert.equal(object(receipt)["status"], "committed");
+    const waiting = object(await worker.channel.ask("inspect")); const host = object(waiting["host"]);
+    assert.equal(host["serving"], false); assert.equal(host["uncertainMutations"], 1);
+    assert.equal(object(waiting["prepared"])["B"], 1);
+    assert.equal(object(await worker.channel.ask("invoke", { text: "closed" }))["reason"], "authority-unavailable");
+    assert.deepEqual(object(await worker.channel.ask("original", { attempt: "to-B" }))["receipt"], receipt);
+    assert.equal(await worker.channel.ask("invalidate"), "applied");
+    const independent = object(object(await worker.channel.ask("inspect"))["host"]);
+    assert.equal(independent["uncertainMutations"], 1); assert.equal(independent["serving"], false);
+    assert.equal(object(await worker.channel.ask("invoke", { text: "still-closed" }))["reason"], "authority-unavailable");
+    if (fault === "publish-commit") {
+      assert.equal(object(await worker.channel.ask("reconcile"))["serving"], true);
+      const known = object(await worker.channel.ask("original", { attempt: "to-B" })); assert.deepEqual(known["receipt"], receipt);
+      const replay = object(await worker.channel.ask("update", { attempt: "to-B", generation: "B" }));
+      assert.equal(replay["status"], "replayed"); assert.equal(object(replay["first"])["status"], "unknown");
+      assert.equal(object(replay["snapshot"])["attemptId"], "to-B");
+      assert.equal(object(object(replay["snapshot"])["publication"])["status"], "committed");
+      assert.deepEqual(await worker.channel.ask("update", { attempt: "to-B", generation: "C" }), { status: "refused", reason: "attempt-payload-mismatch" });
+      assert.deepEqual(await worker.channel.ask("invoke", { text: "published" }), { status: "returned", generationId: "B", value: "B:native-text:published" });
+    }
+    // Direct close of an unknown publication must recover before awaiting the ordinary runtime close flight.
+    await closeWorker(worker);
+    assert.deepEqual(original(await state(fault))["receipt"], receipt);
+    rows.push({ name: fault === "publish-commit" ? "lost-commit-ack-exact-replay-at-full-capacity" : "lost-canonical-readback-close-recovers-before-runtime-join",
+      outcome: "passed", evidence: { receipt, firstPublicationRemainsUnknown: true } });
+  }
+
+  const delayed = await launch("held-native-backend");
+  await delayed.channel.ask("open"); await delayed.channel.ask("attach");
+  const nativeLock = await stat(delayed.lock, { bigint: true });
+  const delayedPublication = await holdOriginalPublication(delayed, "delayed-B");
+  const delayedCommit = proxy.arm("held-publish-commit"); await delayed.channel.ask("release", { generation: "B" });
+  const unresolved = object(await delayedPublication.result);
+  assert.equal(object(unresolved["first"])["status"], "unknown");
+  assert.deepEqual(await observed(delayedCommit), { fault: "held-publish-commit", commitObserved: false, commitReplyForwarded: false });
+  const oldBackend = proxy.heldBackend();
+  assert.equal(object((await state(delayed.name))["head"])["generationId"], "A");
+  delayed.owner.signal("SIGKILL"); assert.deepEqual(await observed(delayed.owner.exited), { code: null, signal: "SIGKILL" });
+  assert.equal(await processState(delayed.owner.pid), "gone");
+  assert.equal(await sql(cluster.connection, "SELECT EXISTS (SELECT 1 FROM pg_stat_activity WHERE pid = :'pid'::integer);", { pid: String(oldBackend) }), "t",
+    "process death alone did not settle its admitted PostgreSQL transaction");
+  const successor = await restart(delayed); const opening = successor.channel.ask("open");
+  let successorOpened = false; void opening.then(() => { successorOpened = true; return null; }, () => { successorOpened = true; return null; });
+  await eventually("successor epoch acquisition waits for the actual old backend row lock", () => sql(cluster.connection,
+    "SELECT EXISTS (SELECT 1 FROM pg_stat_activity WHERE application_name = :'application' AND wait_event_type = 'Lock' AND :'old'::integer = ANY(pg_blocking_pids(pid)));",
+    { application: "lmu-authority/" + successor.owner.pid, old: String(oldBackend) }), value => value === "t");
+  assert.equal(successorOpened, false);
+  assert.equal(await observed(proxy.releaseHeldCommit()), oldBackend);
+  const acquiredSuccessor = object(await opening); assert.equal(acquiredSuccessor["ownerEpoch"], "2");
+  assert.equal(object(acquiredSuccessor["head"])["generationId"], "B");
+  const retainedLock = await stat(successor.lock, { bigint: true }); assert.equal(retainedLock.ino, nativeLock.ino); assert.equal(retainedLock.dev, nativeLock.dev);
+  await successor.channel.ask("attach");
+  assert.deepEqual(await successor.channel.ask("invoke", { text: "after-native-commit" }), { status: "returned", generationId: "B", value: "B:native-text:after-native-commit" });
+  const delayedOriginal = object(await successor.channel.ask("original", { attempt: "delayed-B" }));
+  assert.equal(object(delayedOriginal["receipt"])["status"], "committed");
+  await closeWorker(successor);
+  rows.push({ name: "admitted-old-native-commit-serializes-before-successor-epoch", outcome: "passed",
+    evidence: { oldBackend, originalOwner: delayed.owner.pid, successorOwner: successor.owner.pid, ownerEpoch: "2", original: delayedOriginal } });
+
+  const oldPreparation = await launch("fenced-preparation");
+  const oldEpoch = object(await oldPreparation.channel.ask("open"))["ownerEpoch"];
+  await oldPreparation.channel.ask("attach"); assert.equal((await oldPreparation.channel.event())["generation"], "A");
+  await oldPreparation.channel.ask("hold", { generation: "B" });
+  const oldRequest = oldPreparation.channel.ask("update", { attempt: "old-preparation-B", generation: "B" });
+  assert.equal((await oldPreparation.channel.event())["generation"], "B");
+  assert.equal((await nativeDescriptors(oldPreparation.owner.pid, oldPreparation.resource)).length, 2);
+  const newEpoch = object(await oldPreparation.channel.ask("reconcile"))["ownerEpoch"]; assert.notEqual(newEpoch, oldEpoch);
+  await oldPreparation.channel.ask("release", { generation: "B" });
+  const fenced = object(await oldRequest); assert.equal(object(fenced["first"])["status"], "refused");
+  assert.equal(object(fenced["first"])["reason"], "owner-fenced");
+  const oldOriginal = object(await oldPreparation.channel.ask("original", { attempt: "old-preparation-B" }));
+  assert.equal(oldOriginal["disposition"], "interrupted"); assert.equal(oldOriginal["receipt"], undefined);
+  assert.equal(object((await state(oldPreparation.name))["head"])["generationId"], "A");
+  await eventually("fenced prepared candidate releases its original descriptor", () => nativeDescriptors(oldPreparation.owner.pid, oldPreparation.resource), value => value.length === 1);
+  await closeWorker(oldPreparation);
+  rows.push({ name: "old-admitted-preparation-cannot-publish-after-recovery-epoch", outcome: "passed", evidence: { oldEpoch, newEpoch, original: oldOriginal } });
+
+  for (const changedCondition of ["head", "basis"] as const) {
+    const stale = await launch("stale-" + changedCondition);
+    await stale.channel.ask("open"); await stale.channel.ask("attach"); assert.equal((await stale.channel.event())["generation"], "A");
+    await stale.channel.ask("hold", { generation: "B" });
+    const pendingB = stale.channel.ask("update", { attempt: "stale-B", generation: "B" });
+    assert.equal((await stale.channel.event())["generation"], "B");
+    let winningReceipt: unknown;
+    if (changedCondition === "head") {
+      const winner = object(await stale.channel.ask("update", { attempt: "winner-C", generation: "C" }));
+      const first = object(winner["first"]); assert.equal(first["status"], "committed"); winningReceipt = first["receipt"];
+    } else { assert.equal(await stale.channel.ask("invalidate"), "applied"); }
+    await stale.channel.ask("release", { generation: "B" });
+    const rejected = object(object(await pendingB)["first"]); assert.equal(rejected["status"], "rejected");
+    const receipt = object(rejected["receipt"]); assert.equal(receipt["reason"], "stale-" + changedCondition);
+    assert.deepEqual(object(await stale.channel.ask("original", { attempt: "stale-B" }))["receipt"], receipt);
+    if (changedCondition === "head") { assert.deepEqual(object(await stale.channel.ask("original", { attempt: "winner-C" }))["receipt"], winningReceipt); }
+    assert.equal(object((await state(stale.name))["head"])["generationId"], changedCondition === "head" ? "C" : "A");
+    await closeWorker(stale);
+    rows.push({ name: "conditional-publication-rejects-stale-" + changedCondition, outcome: "passed", evidence: { receipt } });
+  }
+
+}
+ 
+export async function runPostgresHostAuthorityCases(input: { readonly fixture: PostgresHostFixture; readonly cluster: PostgresCluster }): Promise<readonly AuthorityCase[]> {
+  const { fixture, cluster } = input;
+  const proxy = await startPostgresHostProxy(cluster.connection.socket);
+  const owners: OwnedProcess[] = []; const rows: AuthorityCase[] = []; const failures: unknown[] = []; let sequence = 0;
+  const directory = join(fixture.directory, "authority-cases"); await mkdir(directory);
+  const launch = async (name: string, limits = { maxAttempts: 4, maxBytes: 64_000 }): Promise<AuthorityWorker> => {
+    sequence += 1; const prefix = join(directory, String(sequence));
+    const lock = prefix + ".lock"; const resource = prefix + ".resource";
+    await writeFile(resource, "native-text");
+    const configuration = {
+      connection: { host: proxy.host, port: proxy.port, database: cluster.connection.database, user: cluster.connection.user },
+      domain: name, lock, resource, history: limits,
+    };
+    const owner = await startOwner({ lockFile: lock, script: fixture.worker("postgres-host-authority-worker.ts"), args: [JSON.stringify(configuration)] });
+    owners.push(owner); const channel = client(owner);
+    assert.deepEqual(await channel.event(), { ready: true, pid: owner.pid });
+    return { owner, channel, lock, resource, name, configuration };
+  };
+  const restart = async (previous: AuthorityWorker): Promise<AuthorityWorker> => {
+    const owner = await startOwner({ lockFile: previous.lock, script: fixture.worker("postgres-host-authority-worker.ts"), args: [JSON.stringify({ ...previous.configuration, install: false })] });
+    owners.push(owner); const channel = client(owner); assert.deepEqual(await channel.event(), { ready: true, pid: owner.pid });
+    return { ...previous, owner, channel };
+  };
+  const state = async (domain: string): Promise<Record<string, unknown>> => object(JSON.parse(await sql(cluster.connection,
+    "SELECT document::text FROM lmu_authority_domains_v1 WHERE domain_id = :'domain';", { domain })));
+  try {
+    await sql(cluster.connection, "ALTER ROLE lmu_owner SET synchronous_commit = off;");
+    const uncertainOpen = await launch("lost-open");
+    await sql(cluster.connection, `CREATE TABLE lmu_durability_observations (setting text NOT NULL);
+      CREATE FUNCTION lmu_observe_durability() RETURNS trigger LANGUAGE plpgsql AS $$
+      BEGIN INSERT INTO lmu_durability_observations VALUES (current_setting('synchronous_commit')); RETURN NEW; END $$;
+      CREATE TRIGGER lmu_observe_durability BEFORE INSERT OR UPDATE ON lmu_authority_domains_v1
+      FOR EACH ROW EXECUTE FUNCTION lmu_observe_durability();`);
+    assert.equal(await sql(cluster.connection, "SELECT current_setting('synchronous_commit');"), "off");
+    const openFault = proxy.arm("acquire-commit");
+    await assert.rejects(uncertainOpen.channel.ask("open"));
+    assert.deepEqual(await observed(openFault), { fault: "acquire-commit", commitObserved: true, commitReplyForwarded: false });
+    const acquired = await state("lost-open"); assert.equal(acquired["epoch"], "1");
+    await assert.rejects(uncertainOpen.channel.ask("close-store"), /still owns/u);
+    await assert.rejects(uncertainOpen.channel.ask("open-different"), /exact unresolved acquisition/u);
+    const retried = object(await uncertainOpen.channel.ask("open"));
+    assert.equal(retried["ownerEpoch"], "1"); assert.equal(retried["serving"], false);
+    assert.equal(object(await uncertainOpen.channel.ask("attach"))["status"], "attached");
+    assert.deepEqual(await uncertainOpen.channel.ask("invoke", { text: "receiver" }), { status: "returned", generationId: "A", value: "A:native-text:receiver" });
+    const duplicate = object(await uncertainOpen.channel.ask("thread-reentry"));
+    assert.equal(duplicate["opened"], false); const duplicateError = duplicate["error"]; assert.ok(typeof duplicateError === "string");
+    assert.match(duplicateError, /already owns the durable domain/u);
+    assert.deepEqual(await uncertainOpen.channel.ask("invoke", { text: "still-owned" }), { status: "returned", generationId: "A", value: "A:native-text:still-owned" });
+    await closeWorker(uncertainOpen);
+    rows.push({ name: "lost-acquisition-keeps-original-owner-and-closed-startup", outcome: "passed", evidence: { epoch: retried["ownerEpoch"], preparedReceiver: true } });
+
+    await publicationCases({ launch, restart, state, proxy, cluster, rows });
+    await outOfOrderReadbackCase({ launch, state, proxy, rows });
+
+    const reservation = await launch("lost-reservation", { maxAttempts: 1, maxBytes: 64_000 });
+    await reservation.channel.ask("open"); await reservation.channel.ask("attach");
+    const reserveFault = proxy.arm("reserve-commit");
+    const reserveResult = object(await reservation.channel.ask("update", { attempt: "reserved-B", generation: "B" }));
+    assert.equal(object(reserveResult["first"])["status"], "not-requested");
+    assert.deepEqual(await observed(reserveFault), { fault: "reserve-commit", commitObserved: true, commitReplyForwarded: false });
+    const beforeRecovery = object(await reservation.channel.ask("inspect"));
+    assert.equal(object(beforeRecovery["captures"])["B"], 1); assert.equal(object(beforeRecovery["prepared"])["B"], undefined);
+    assert.equal(object(beforeRecovery["host"])["serving"], false);
+    assert.equal(original(await state("lost-reservation"))["disposition"], "reserved");
+    await reservation.channel.ask("reconcile");
+    const interrupted = original(await state("lost-reservation")); assert.equal(interrupted["disposition"], "interrupted");
+    assert.equal(interrupted["receipt"], undefined, "Host interruption must not invent a core publication receipt");
+    await reservation.channel.ask("update", { attempt: "over-cap", generation: "C" });
+    const saturated = object(await reservation.channel.ask("inspect"));
+    assert.equal(object(saturated["prepared"])["C"], undefined); assert.equal(object(object(saturated["host"])["history"])["attempts"], 1);
+    await closeWorker(reservation);
+    rows.push({ name: "lost-durable-reservation-never-enters-preparation", outcome: "passed", evidence: { disposition: "interrupted", actualPreparationsB: 0, durableAttempts: 1 } });
+
+    const bytes = await launch("byte-cap", { maxAttempts: 4, maxBytes: 1024 });
+    await bytes.channel.ask("open"); await bytes.channel.ask("attach");
+    const refused = object(await bytes.channel.ask("update", { attempt: "no-byte-capacity", generation: "B" }));
+    assert.equal(object(refused["first"])["status"], "not-requested");
+    const byteSnapshot = object(await bytes.channel.ask("inspect"));
+    assert.equal(object(byteSnapshot["prepared"])["B"], undefined);
+    assert.deepEqual(object(object(byteSnapshot["host"])["history"]), { maxAttempts: 4, maxBytes: 1024, attempts: 0, reservedBytes: 0 });
+    await closeWorker(bytes);
+    rows.push({ name: "finite-byte-budget-refuses-before-native-preparation", outcome: "passed", evidence: { maxBytes: 1024, attempts: 0, nativePreparationsB: 0 } });
+
+    const changed = await launch("reconstruction-basis");
+    const before = object(await changed.channel.ask("open"));
+    await changed.channel.ask("require-basis", { basis: before["basis"] }); await changed.channel.ask("hold", { generation: "A" });
+    const blocker = await openSqlSession(cluster.connection);
+    try {
+      await blocker.sendSql("BEGIN; SELECT domain_id FROM lmu_authority_domains_v1 WHERE domain_id = 'reconstruction-basis' FOR UPDATE;");
+      assert.equal(await blocker.nextLine(), "reconstruction-basis");
+      const control = changed.channel.ask("invalidate");
+      const attaching = assert.rejects(changed.channel.ask("attach"), /became incompatible/u);
+      const prepared = await changed.channel.event(); assert.equal(prepared["generation"], "A");
+      assert.equal((await nativeDescriptors(changed.owner.pid, changed.resource)).length, 1);
+      await blocker.sendSql("COMMIT;"); assert.equal(await control, "applied");
+      await changed.channel.ask("release", { generation: "A" });
+      await attaching;
+      assert.deepEqual(await nativeDescriptors(changed.owner.pid, changed.resource), []);
+      await closeWorker(changed);
+    } finally { await blocker.close(); }
+    rows.push({ name: "reconstruction-rechecks-current-basis-after-native-readiness", outcome: "passed", evidence: { untransferredDescriptorReleased: true } });
+
+    const boundary = await launch("d".repeat(256));
+    assert.equal(object(await boundary.channel.ask("open"))["domainId"], "d".repeat(256));
+    await closeWorker(boundary);
+    rows.push({ name: "maximum-domain-identifier-is-a-valid-durable-key", outcome: "passed", evidence: { bytes: 256 } });
+    const durabilityObserved = await sql(cluster.connection, "SELECT count(*) > 0 AND bool_and(setting = 'on') FROM lmu_durability_observations;");
+    assert.equal(durabilityObserved, "t");
+    rows.push({ name: "each-mutation-overrides-role-asynchronous-commit", outcome: "passed", evidence: { roleDefault: "off", allObservedMutations: "on" } });
+  } catch (cause) { failures.push(cause); }
+  const joined = await Promise.allSettled(owners.map(owner => owner.close()));
+  const remaining = await Promise.allSettled([proxy.close(), sql(cluster.connection, "ALTER ROLE lmu_owner SET synchronous_commit = on;")]);
+  for (const result of [...joined, ...remaining]) { if (result.status === "rejected") { failures.push(result.reason); } }
+  if (failures.length === 1) { throw failures[0]; }
+  if (failures.length > 1) { throw new AggregateError(failures, "installed authority custody did not complete"); }
+  return rows;
+}

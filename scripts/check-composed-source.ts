@@ -19,14 +19,15 @@ export const composedAuthority = {
   scope: "private composed-document reference, not the ordinary LMU library or a product adoption",
 } as const;
 
-const features = ["export-summary", "document-runtime"] as const;
+const features = ["export-summary", "document-runtime", "document-analysis"] as const;
 const application = features.map(feature => "src/features/" + feature + "/application");
 const composition = features.map(feature => "src/features/" + feature + "/composition");
 const publicPorts = [
   "src/features/export-summary/application/ports/export-summary.ts",
   "src/features/document-runtime/application/ports/document-operation.ts",
+  "src/features/document-analysis/application/ports/document-analysis.ts",
 ];
-const moduleComposition = ["src/index.ts", "src/summary.ts", "src/composition/closure.root.ts", "src/composition/runtime.root.ts"];
+const moduleComposition = ["src/index.ts", "src/summary.ts", "src/composition/closure.root.ts", "src/composition/runtime.root.ts", "src/composition/coherent.root.ts"];
 const compositionSurface = [
   "src/features/export-summary/composition/export-summary.group.ts",
   "src/features/export-summary/composition/export-summary.module.ts",
@@ -35,6 +36,11 @@ const compositionSurface = [
   "src/features/document-runtime/composition/document-runtime.module.ts",
   "src/features/document-runtime/composition/document-client.module.ts",
   "src/features/document-runtime/composition/document-runtime.inputs.ts",
+  "src/features/document-analysis/composition/document-analysis.module.ts",
+  "src/features/document-analysis/composition/document-normalization.module.ts",
+  "src/features/document-analysis/composition/document-section.module.ts",
+  "src/features/document-analysis/composition/document-analysis.inputs.ts",
+  "src/features/document-analysis/composition/document-analysis.group.ts",
 ];
 const allow = (boundaries: readonly string[], packages: readonly string[]) => ({ boundaries, packages, builtins: [], runtimeReferences: [] });
 
@@ -49,7 +55,9 @@ async function dependencyCheck(directory: string, execute: Execute) {
     boundaries: [
       { id: "reference-application", roots: application, entrypoints: [...publicPorts,
         "src/features/export-summary/application/use-cases/create-export-summary.ts",
-        "src/features/document-runtime/application/use-cases/consume-document-stream.ts"],
+        "src/features/document-runtime/application/use-cases/consume-document-stream.ts",
+        "src/features/document-analysis/application/use-cases/create-section-processor.ts",
+        "src/features/document-analysis/application/use-cases/create-document-analysis.ts"],
         allow: allow([], ["@fixture/portable-document", "live-module-updates"]) },
       { id: "reference-composition", roots: [...composition, ...moduleComposition], entrypoints: [...compositionSurface, ...moduleComposition],
         allow: allow(["reference-application"], ["@fixture/portable-document", "@fixture/portable-document-gm", "live-module-updates",
@@ -80,7 +88,8 @@ export async function checkComposedSource(directory: string, sources: readonly s
     moduleComposition,
     surfaces: { public: publicPorts, compositionSurface,
       compositionContract: ["src/features/export-summary/composition/export-summary.contracts.ts",
-        "src/features/document-runtime/composition/document-runtime.contracts.ts"] },
+        "src/features/document-runtime/composition/document-runtime.contracts.ts",
+        "src/features/document-analysis/composition/document-analysis.contracts.ts"] },
     useEdges: [{ from: "document-runtime", to: "export-summary" }],
     imports: graph.edges.map(edge => ({ from: edge.from, to: edge.to, mode: edge.mode, line: edge.line,
       reexport: edge.kind === "export" || edge.kind === "export-type" })),

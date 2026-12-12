@@ -42,6 +42,16 @@ Package/runtime support and independent upgrades are defined in the
 The [adoption programme](docs/reference/lmu-adoption-programme.md) records the
 implementation and its acceptance evidence in one place.
 
+The active **0.4.0 source successor** adds the optional
+[`live-module-updates/postgres` Host](docs/architecture/cooperative-operation-usage.md#selected-single-host-postgresql-authority)
+and a [connected 256-processor GM graph](tests/qualification/composed-document/README.md#one-connected-256-processor-closure).
+Their [delivery ledger](docs/reference/lmu-pre-adoption-foundation-implementation-plan.md#14-active-successor--reusable-host-and-coherent-graph-2026-12-12)
+distinguishes exact source, installed artifacts, native checks and merge.
+The previously retained private 0.3.0 archive remains unchanged and does not
+provide the new PostgreSQL entry.
+Its npm publication remains a separate manual release under the existing
+trusted workflow; source merge does not publish it.
+
 ## Current status
 
 The active assignment is **LMU only**, under the existing cooperative and

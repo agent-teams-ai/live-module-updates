@@ -11,3 +11,5 @@ export type { DocumentStreamCommand, DocumentStreamPort, DocumentStreamResult } 
 export { runtimeComposition, prepareRuntime } from "./composition/runtime.root.js";
 export { Invocation } from "./features/document-runtime/composition/document-runtime.contracts.js";
 export type { DocumentRuntimeInputs, DocumentRuntimeRecovery, DocumentRuntimeSettings, RuntimeCapabilities, RuntimeContracts } from "./features/document-runtime/composition/document-runtime.contracts.js";
+export { prepareCoherentClosure } from "./composition/coherent.root.js";
+export type { DocumentAnalysis, DocumentAnalysisReport, AnalyzedSection, NormalizationPort } from "./features/document-analysis/application/ports/document-analysis.js";

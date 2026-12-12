@@ -75,6 +75,35 @@ The author changes the provider or capability it owns and reuses this Host.
 Its `@fixture/*` packages remain private qualification inputs; the profile adds
 no product SDK, new coordinator or production defaults.
 
+## One connected 256-processor closure
+
+The [document-analysis feature](src/features/document-analysis/) is a second
+useful capability in this existing private reference. Its public GM composition
+selects **259 entries and 513 dependency edges**: 256 ordered section processors,
+one shared normalization dependency, one aggregate and one native resource input.
+The graph uses `compileComposition`, explicit bindings and the public
+`assemblyFor().prepare()`/`prepared.run()` lifecycle. It does not create 256
+independent update domains or a second resolver.
+
+Each processor contributes a useful Unicode text result. The aggregate captures
+input before its asynchronous barrier and returns all sections from its own
+generation's closure. The [native cases](hosts/coherent-cases.ts) hold A after
+128 actual sections, hold B readiness, and compare useful outputs before and
+after publication. Fresh B completes while held A still owns its exact native
+descriptor. Failed C readiness releases only C; an otherwise valid incompatible
+D is refused before acquisition. A handwritten oracle rejects both a mixed
+generation result and a missing section. A, B and C each release their actual
+FD exactly once while a foreign sentinel survives.
+
+The eight new rows run once in the existing installed **Node** campaign; they
+do not add a browser claim. Existing Chromium checks remain required. Source,
+FMS/CMS, strict consumer compilation and typed checks use the same staging
+route as the other maintained features. `coherent-node.json` retains actual
+graph census, useful results and native observations, bound through the
+campaign identities to archive, ordinary lock and emitted/installed bytes.
+The [active delivery ledger](../../../docs/reference/lmu-pre-adoption-foundation-implementation-plan.md#148-graph-checkpoint--isolated-installed-node24-qualification)
+records completed local and hosted checks without changing historical evidence.
+
 ## Constructing and owning the runtime
 
 The Host exists before acquisition and coalesces its original construction

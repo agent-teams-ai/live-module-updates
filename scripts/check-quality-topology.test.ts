@@ -85,7 +85,7 @@ async function consumer(run: (root: string) => Promise<void>): Promise<void> {
   const root = await mkdtemp(join(tmpdir(), "lmu-quality-v5-"));
   try {
     const inputs = ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "foundation.config.yaml",
-      "toolchain.config.json", ".oxlintrc.json", "architecture", "src", "scripts", "dist",
+      "toolchain.config.json", ".oxlintrc.json", "architecture", "src", "scripts", "dist", "patches",
       "tsconfig.json", "tsconfig.portable.json", "tsconfig.tools.json", "tsconfig.tests.json",
       "tsconfig.build.json", "tests/tsconfig.json", "tests/features", "tests/module",
       "tests/qualification/postgres-authority"];

@@ -1,8 +1,17 @@
 # Foundation status and source map
 
 Navigation refreshed: **2026-12-12**. The assigned
-[DX and compatibility increment](reference/lmu-dx-and-compatibility-implementation-plan.md)
-continues the delivered adoption/scale work. The
+[reusable Host and coherent graph successor](reference/lmu-pre-adoption-foundation-implementation-plan.md#14-active-successor--reusable-host-and-coherent-graph-2026-12-12)
+continues the completed private foundation baseline. Source `8a157396` passed
+**161/161 tests on each exact Node24.22.3 and Node26.12.1**, including all 19
+installed PostgreSQL Host cases and the connected 256-processor GM closure.
+The [combined source checkpoint](reference/lmu-pre-adoption-foundation-implementation-plan.md#1413-qualified-combined-source--both-native-runtimes)
+records independent reviews, actual runs, original failures and retained artifact
+identities. [PR #73](https://github.com/agent-teams-ai/live-module-updates/pull/73)
+owns the final exact-head, merge and resulting-main delivery observations.
+The optional 0.4.0 PostgreSQL source and its packed artifact were qualified
+together; the unchanged retained private 0.3 archive does not provide that entry.
+Public 0.4.0 npm promotion remains a separately owned action. The
 [LMU-only map](plans/competitive-extension-implementation-plan.md#lmu-only-continuation--2026-12-11)
 retains the owner boundaries and earlier checkpoints. It separates private qualification from
 ordinary repository onboarding, the real A.1 human trial and separately owned
@@ -10,7 +19,8 @@ product profiles. Runtime and Custody Keeper development remain paused until
 the owner's explicit **“ГО”**. `Live-update-first` remains a common architecture
 principle, not a transfer of owner responsibilities.
 
-For current private installation, use the [tutorial](tutorials/first-live-update.md).
+For current retained private installation, use the
+[0.3 installed recipe](architecture/cooperative-operation-usage.md#install-and-exercise-the-retained-private-03-archive).
 The [scale and continuity ledger](reference/lmu-scale-and-continuity-plan.md#11-acceptance-and-review-ledger)
 owns its source, retained 0.2 archive and published-reader evidence.
 

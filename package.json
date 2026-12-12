@@ -1,6 +1,6 @@
 {
   "name": "live-module-updates",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Portable cooperative update operations with explicit Host authority and resource ownership.",
   "type": "module",
   "license": "Apache-2.0",
@@ -25,6 +25,10 @@
     "./testing": {
       "types": "./dist/testing.d.ts",
       "import": "./dist/testing.js"
+    },
+    "./postgres": {
+      "types": "./dist/postgres.d.ts",
+      "import": "./dist/postgres.js"
     }
   },
   "files": [
@@ -70,8 +74,11 @@
     "@get-modular/conformance": "0.5.2",
     "@get-modular/core": "0.8.0",
     "@get-modular/resources": "0.2.2",
+    "@mikro-orm/core": "7.2.13",
+    "@mikro-orm/postgresql": "7.2.13",
     "@private/c6a-resolver-spike": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/private-c6a-resolver-spike-0.0.0.tgz",
     "@types/node": "24.19.1",
+    "@types/pg": "8.23.1",
     "electron": "45.5.0",
     "oxlint": "1.83.0",
     "oxlint-tsgolint": "7.0.2001",
@@ -81,10 +88,18 @@
     "yaml": "2.9.0"
   },
   "peerDependencies": {
-    "@get-modular/resources": "^0.2.2"
+    "@get-modular/resources": "^0.2.2",
+    "@mikro-orm/core": "7.2.13",
+    "@mikro-orm/postgresql": "7.2.13"
   },
   "peerDependenciesMeta": {
     "@get-modular/resources": {
+      "optional": true
+    },
+    "@mikro-orm/core": {
+      "optional": true
+    },
+    "@mikro-orm/postgresql": {
       "optional": true
     }
   }
