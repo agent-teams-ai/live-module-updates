@@ -1,6 +1,6 @@
 # Foundation qualification through representative fixtures
 
-Status: maintained qualification design; current checkpoint refreshed 2026-11-26.
+Status: maintained qualification design; current checkpoint refreshed 2026-12-12.
 The current exact-source result and independent review are recorded below.
 Earlier exact results remain preserved as separate checkpoints.
 The owner's clarified sequence is foundation first, applications afterward.
@@ -51,7 +51,7 @@ does not erase that requirement or block unrelated qualified static work.
 | Desktop — selected shell and privileged receiver | Actual renderer/main or native boundary, versioned IPC, malformed/denied calls, native resources, recovery and observed shutdown on selected OS | Required design boundary; exact shell/profile and native qualification remain open. Node plus browser tests do not qualify Desktop. |
 | Untrusted code — selected executor/authority | Denied file/network/IPC and privilege access, current grants at the real effect receiver, quotas and actual termination under adversarial behavior | Required design boundary; selected enforceable mechanism and native evidence remain open. A grant toggle, Worker, process label or signed artifact does not prove containment. |
 | Optional portable UI — semantic owner and presentation adapters | One declared interaction through independent presentations; unsupported required contribution, action identity, stale results, keyboard/focus and accessible behavior | Current raw DOM interaction is one bounded presentation. No shared UI vocabulary, renderer, vendor library or cross-presentation/a11y qualification is selected. |
-| Durable recovery / broader load — actual state and execution owners | Real transaction/receiver recovery, interruption schedule, declared concurrency and retention budgets, bounded long-lived work | The private PostgreSQL/Linux Host now qualifies selected single-host process-crash recovery of its exact owned stale document-ingress socket (section 3f). This does not establish power-loss durability, hostile same-UID protection, distributed exactly-once, multi-tab CAS or thousand-concurrent-operation behavior. |
+| Durable recovery / broader load — actual state and execution owners | Real transaction/receiver recovery, interruption schedule, declared concurrency and retention budgets, bounded long-lived work | The private PostgreSQL/Linux Host now qualifies selected single-host process-crash recovery of its exact owned stale document-ingress socket (section 3f). The separate opt-in HIST-2 source result and resulting-main evidence are scoped in section 3g. This does not establish power-loss durability, hostile same-UID protection, distributed exactly-once, multi-tab CAS or thousand-concurrent-operation behavior. |
 
 An ordinary library may qualify without a public extension SPI. Stable SPI
 publication retains its independently authored implementations and conformance
@@ -571,6 +571,40 @@ foreign cases fail closed. The binding-phase crash window remains intentionally
 unrecovered. This is a private trusted Linux TEST Host result, not power-loss
 recovery, hostile same-UID containment, native-owner restart, multi-host
 failover, production adoption or public package release.
+
+## 3g. Bounded history in the private PostgreSQL reference (HIST-2)
+
+The [pre-adoption foundation plan](../reference/lmu-pre-adoption-foundation-implementation-plan.md)
+owns the exact profile and completion ledger. [PR #69](https://github.com/agent-teams-ai/live-module-updates/pull/69)
+merged its source implementation to
+`90b43f060f8c1d6ff92947577202f9eb2db27771`. HIST-2 reuses the existing
+canonical PostgreSQL owner and native Host; ordinary LMU does not acquire a
+database, registry or supervisor dependency.
+
+| Evidence field | Source-bound observation |
+| --- | --- |
+| Final implementation head | `b11f3d539504633494c1285a357c1b031efc2332`; [native run 49006196524](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49006196524) succeeded on exact Node 24.22.3 and 26.12.1, each 159/159 with zero failed/cancelled/skipped/TODO |
+| Case census on that head | Full native receipt: 81 rows, 70 passed and 11 expected rejecting controls; all 17 HIST-2 rows (seven SQL/control and ten native), plus eight public authority laws |
+| Resulting-main validation | `90b43f060f8c1d6ff92947577202f9eb2db27771`, [native run 49007317233](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49007317233): **success**; Node24 job `150737886399` and Node26 job `150737886312` each 159/159, zero failed/cancelled/skipped/TODO, all 17 HIST-2 rows; all applicable main push checks succeeded |
+| Original resulting-main native receipts | Original CI bytes retained: [Node 24.22.3](../../tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/node-24.22.3-postgres-results.json) and [Node 26.12.1](../../tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/node-26.12.1-postgres-results.json) |
+| External private 0.3 delivery | **PENDING**: the original successful-main archive is retained with [provenance](../../tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/provenance.json); clean HTTPS installation from the merged retention commit is the next gate. No npm release is inferred |
+
+The discriminators cover exact replay before cutoff, honest expired/unknown
+observations after cutoff while stored details remain charged, anti-reuse after
+deletion, real concurrent initialization/rollover, independent record/byte
+budgets and terminal reserve. Native rows observe held original work and actual
+FDs, same-head reconstruction through twenty transitions, signed catalogue
+identity/capacity, controlled crash windows and retry after failed construction.
+A post-rollover crash observes closed descriptors while the original process is
+still alive; a later process exit is not used as synthetic quiescence evidence.
+
+This is an opt-in, trusted single-host Linux TEST profile with quiescent
+transitions. Retention backpressure can pause fresh admission. The selected
+crash cases do not prove arbitrary native disposal, in-place backup rollback
+detection, power-loss durability or multi-host failover. HIST-2 with
+`processCohort` is rejected before startup; Runtime/Custody Keeper remains paused.
+A production adapter, public package release and human adoption trial keep their
+separate owners and evidence.
 
 ## 4. Independent oracles, negative controls and reset
 

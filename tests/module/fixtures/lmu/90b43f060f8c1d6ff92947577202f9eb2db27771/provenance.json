@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "kind": "private-lmu-original-main-archive-verification",
+  "sourceCommit": "90b43f060f8c1d6ff92947577202f9eb2db27771",
+  "sourceTree": "8889502ca7f68a9d6a6e2c24e29be41e96f7a1fb",
+  "productionSourceTree": "9098b75c971431c4f1919f3cb9a0a5a2efaaab4b",
+  "sourcePullRequest": 69,
+  "artifact": {
+    "filename": "live-module-updates-0.3.0.tgz",
+    "version": "0.3.0",
+    "bytes": 32773,
+    "sha256": "b2f174322d352b764a44681f1b1a4b5feac2b7ecf6b2c31d0e4d0f9199d54f91",
+    "integrity": "sha512-WZJwjU7YyY/+MHaq6ai/K8cOGmiuWZKwpZx0j6f1OOMlNVyS3h5VIrom1HdchMWoQK3IvDCKt6ulfWb8HYyb0A==",
+    "ordinaryMembers": 41
+  },
+  "producer": {
+    "workflowRun": 49007317233,
+    "attempt": 1,
+    "event": "push",
+    "conclusion": "success",
+    "compiler": "7.0.2",
+    "rootLockSha256": "63772db132f0b84382275e75c12f59a1d06dc0869610eecc007d4465c9ef0b73",
+    "runtimes": [
+      {
+        "node": "24.22.3",
+        "job": 150737886399,
+        "jobUrl": "https://github.com/agent-teams-ai/live-module-updates/actions/runs/49007317233/job/150737886399",
+        "tests": {
+          "total": 159,
+          "passed": 159,
+          "failed": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "native": {
+          "complete": true,
+          "publicAuthorityLaws": 8,
+          "rows": 81,
+          "passed": 70,
+          "expectedRejected": 11,
+          "historyRows": 17
+        },
+        "inputReceipts": [
+          "node-24.22.3-packed-consumers.json",
+          "node-24.22.3-archive-provenance.json",
+          "node-24.22.3-archive-source-inputs.json",
+          "node-24.22.3-postgres-results.json"
+        ]
+      },
+      {
+        "node": "26.12.1",
+        "job": 150737886312,
+        "jobUrl": "https://github.com/agent-teams-ai/live-module-updates/actions/runs/49007317233/job/150737886312",
+        "tests": {
+          "total": 159,
+          "passed": 159,
+          "failed": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "native": {
+          "complete": true,
+          "publicAuthorityLaws": 8,
+          "rows": 81,
+          "passed": 70,
+          "expectedRejected": 11,
+          "historyRows": 17
+        },
+        "inputReceipts": [
+          "node-26.12.1-packed-consumers.json",
+          "node-26.12.1-archive-provenance.json",
+          "node-26.12.1-archive-source-inputs.json",
+          "node-26.12.1-postgres-results.json"
+        ]
+      }
+    ]
+  },
+  "verification": {
+    "selectedOriginalArchiveJob": 150737886399,
+    "originalOrdinaryAndPostgresArchivesIdentical": true,
+    "originalArchivesIdenticalAcrossRuntimes": true,
+    "noRepack": true,
+    "sourceInputsCheckedByOriginalCI": true,
+    "transport": "Ordered base64 chunks emitted from original successful native CI files, source/run/attempt/runtime bound and decoded byte counts checked before Git blob creation.",
+    "signedAttestation": false,
+    "recordKind": "Separately authored verification record; listed original files keep their original CI bytes."
+  },
+  "originalFiles": [
+    {
+      "name": "live-module-updates-0.3.0.tgz",
+      "bytes": 32773,
+      "sha256": "b2f174322d352b764a44681f1b1a4b5feac2b7ecf6b2c31d0e4d0f9199d54f91",
+      "gitBlob": "97677e864cc1a83a7aee5b4da766682478b3db8b"
+    },
+    {
+      "name": "node-24.22.3-packed-consumers.json",
+      "bytes": 6059,
+      "sha256": "1ffb06e0af17145bc90637e483c434c63d5d32b0ed684af9b98542ece3ec7023",
+      "gitBlob": "afc59654f1d4ae7cdafdd6ee9763e0823e7f11ee"
+    },
+    {
+      "name": "node-24.22.3-archive-provenance.json",
+      "bytes": 5946,
+      "sha256": "be683b28d94a098bd25f690d94d6b05ea8746f328f72eb381becc0c8fd1a7607",
+      "gitBlob": "2625db7914e77a014674f6189335fa8cced6a6ca"
+    },
+    {
+      "name": "node-24.22.3-archive-source-inputs.json",
+      "bytes": 1300,
+      "sha256": "7cef1e284840443d561665e23fd5a75d657ed182494659362a1890b2e12429dc",
+      "gitBlob": "58992932006f5e2b601182b1407b59ae4ca4ce1d"
+    },
+    {
+      "name": "node-24.22.3-postgres-results.json",
+      "bytes": 1537663,
+      "sha256": "e606622148d338764c9ecd88a6005d18e9ec966075d02bae94348878af784480",
+      "gitBlob": "dc35d9eeb782e45de8f1132033d689d62dba0242"
+    },
+    {
+      "name": "node-26.12.1-packed-consumers.json",
+      "bytes": 6059,
+      "sha256": "2c9d038b137f293eefc3fde4d085e535a9ce68f6b04dd543a6bc68c72817a387",
+      "gitBlob": "606df3f13546f507a036bd575e812d900654ec2c"
+    },
+    {
+      "name": "node-26.12.1-archive-provenance.json",
+      "bytes": 5946,
+      "sha256": "e39634499ed1cacd8ff6f55cb7feb6c67687ed93a4a019b61d777523fbb5a0c8",
+      "gitBlob": "dad2a6e5cfe5b8ebb220e1dcd637df1206ef9e27"
+    },
+    {
+      "name": "node-26.12.1-archive-source-inputs.json",
+      "bytes": 1300,
+      "sha256": "b645a8bf16b32761ce9841845c554f7ecfb8abbcd82eb8e3a5038acd761271fa",
+      "gitBlob": "5259a7c898950186e43ada77f5d1d939e202fe22"
+    },
+    {
+      "name": "node-26.12.1-postgres-results.json",
+      "bytes": 1538268,
+      "sha256": "4ba0b748f06a1c02b40c0d09da9bfe5299eb876b2f01d75322cfb60ba8392c09",
+      "gitBlob": "48c30667f2284a1705cd0bd2695c9a80c5e82f2c"
+    }
+  ],
+  "providerArtifacts": [
+    {
+      "id": 16631036728,
+      "name": "native-library-evidence-node26",
+      "providerReportedZipDigest": "sha256:e5912314fca9dace7bc6105a47e9cda997aced7ebb139cd03aa9d6b00b6d587b",
+      "providerReportedZipBytes": 2824903,
+      "zipIndependentlyDownloaded": false
+    },
+    {
+      "id": 16630917261,
+      "name": "native-library-evidence",
+      "providerReportedZipDigest": "sha256:0e37dbc15ea3a6f6f43c238e71537cbce60df6f91a4e7ef707245867311028e4",
+      "providerReportedZipBytes": 2826419,
+      "zipIndependentlyDownloaded": false
+    }
+  ],
+  "deliveryScope": {
+    "profile": "trusted cooperative/private dual-Node",
+    "publicNpmRelease": false,
+    "productionHostAdmission": false,
+    "humanAdoptionTrial": false,
+    "runtimeCustodyKeeper": "paused pending explicit owner ГО",
+    "externalReader": "Recorded separately after executing against the actual merged retention commit."
+  }
+}

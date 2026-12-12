@@ -1,7 +1,7 @@
 ---
 id: docs.reference.lmu-pre-adoption-foundation-implementation-plan
 type: reference
-status: proposed
+status: active
 owner: live-module-updates/maintainers
 summary: Scoped pre-adoption contract changes, practical authoring examples, bounded native TEST history and qualified private delivery.
 ---
@@ -12,10 +12,10 @@ summary: Scoped pre-adoption contract changes, practical authoring examples, bou
 
 Подготовить LMU к широкому использованию независимыми авторами модулей: согласованные публичные контракты, понятный authoring path, длительная эксплуатация без неограниченной истории и проверяемое поведение при обновлении. Владелец 12 декабря 2026 явно разрешил **breaking changes до внедрения** и поручил план → реализацию → E2E → несколько независимых review → исправления → штатный merge.
 
-Это **Draft implementation PR**. Первый commit фиксирует pre-adoption policy в existing usage guide; последующие commits реализуют выбранные изменения. Пока не заявляются выполненная HIST-2 qualification, новый стабильный npm release или product admission.
+Source implementation завершена и merged через [PR #69](https://github.com/agent-teams-ai/live-module-updates/pull/69) в main `90b43f060f8c1d6ff92947577202f9eb2db27771`. Final-head qualification и независимые reviews завершены; точные результаты ниже. План остаётся **active** до подтверждения resulting-main checks и внешней private0.3 delivery. Public npm release и product admission не заявляются.
 
-Base: `a9ec4a45584c2c491d29ae40a3f2a74ed057745d`.
-Ветка: `feat/lmu-foundation-before-adoption`.
+Исходный base: `a9ec4a45584c2c491d29ae40a3f2a74ed057745d`.
+Implementation branch: `feat/lmu-foundation-before-adoption` (merged).
 
 ## 1. Scope и владельцы
 
@@ -234,24 +234,24 @@ Credentials/trusted publishing authority не заменяются тестов�
 
 ### P1 — ordinary contract and useful examples
 - [x] Code selected refusal inconsistency and fresh installed positive / shared negative type cases (`5079765230b823bf01fc16449690b9d8167f7bda`).
-- [ ] Confirm all applicable gates for this correction on the integrated final head.
+- [x] Confirm all applicable gates for this correction on final implementation head `b11f3d539504633494c1285a357c1b031efc2332`; exact execution below.
 - [x] Implement one focused authoring workload using existing owners/packed pipeline: 11 cases, commit `e237e3e5dce134ee52835cd2c14f9634720a83b6`.
 - [x] Qualify positive/negative semantics, current-view preparation and business retry on `e237e3e`: native Node24/26 both 159/159, zero failed/cancelled/skipped/TODO; admission and packed workflow success.
-- [x] Select private 0.3 cohort; retain actual emitted-JS baseline from run `48997701252`/attempt1 on genuine 0.2. Node24/26 emitted members match. Integrate frozen-byte replay for fresh0.3 and retained0.2 at `c4642ca`; final-head execution is tracked separately.
+- [x] Select private 0.3 cohort; retain actual emitted-JS baseline from run `48997701252`/attempt1 on genuine 0.2. Node24/26 emitted members match. Integrate frozen-byte replay for fresh0.3 and retained0.2 at `c4642ca`; final implementation-head replay passed with the complete installed gate.
 - [x] Update owning usage/navigation and 0.3 migration guide for implemented ordinary scenarios; HIST-2 explanation follows actual native evidence.
 
 ### P2 — HIST-2 reference
 - [x] Implement owner identity/era/retention semantics without a second store; first six PostgreSQL cases qualified on `4dff5ac5`, exact runtime evidence below.
-- [x] Implement actual E2/native close/finalization route with independent source review; actual final candidate execution remains the next gate.
+- [x] Implement actual E2/native close/finalization route with independent source review; all ten native history rows passed on the final implementation head.
 - [x] Execute the finite native journeys, including crash/race/budget negatives.
 - [x] Preserve scoped qualification: private native reference vs public library vs production Host.
 
 ### P3 — delivery and final review
-- [ ] Complete actual repository Docs/compiler/source/packed/native gates on the final head.
-- [ ] Independent source, lifecycle and DX reviews; fix all critical/material findings.
-- [ ] Resolve actual review threads/conflicts; recheck identity/rulesets/checks for exact head.
-- [ ] Existing authorized merge route; no protection changes and no fabricated separate approval.
-- [ ] Verify resulting main and its required checks.
+- [x] Complete actual repository Docs/compiler/source/packed/native gates on final implementation head `b11f3d539504633494c1285a357c1b031efc2332`.
+- [x] Independent source, lifecycle and DX reviews; fix all critical/material findings.
+- [x] Resolve actual review threads/conflicts; recheck identity/rulesets/checks for the exact implementation head.
+- [x] Existing authorized squash merge of PR #69; no protection changes and no fabricated separate approval.
+- [x] Verify resulting main `90b43f060f8c1d6ff92947577202f9eb2db27771`: all applicable push checks succeeded, including native [run 49007317233](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49007317233). Actual merged author/email were independently verified; the PR-only commit-author-identity status had passed on the exact source head.
 - [ ] Retain the exact resulting-main private0.3 archive through the existing route; qualify clean external installation/useful behavior and record immutable identity. Public npm remains a separate, unselected delivery profile.
 
 No repeated full native runs without a changed relevant input or diagnosed failure. Existing CI is reused, including draft-PR checks. Queue/running jobs are waited normally. Skipped/missing/stale does not mean PASS.
@@ -281,9 +281,9 @@ Scores are engineering judgement: selected HIST-2 reliability9/10, architectural
 
 ## 13. Completion truth
 
-The PR remains Draft until the selected implementation and required evidence exist. Every ledger entry records exact source/profile and distinguishes implemented, executed, reviewed, merged and published.
+PR #69 is merged. Every ledger entry records exact source/profile and distinguishes implemented, executed, reviewed, merged and published; this active plan remains open for the selected delivery work.
 
-Current confirmed result: on `820b3daf6eb5c9f41d062d9c0c8d02ca3af31a3d`, Node24.22.3 and Node26.12.1 each executed 159/159 tests with zero failures, cancellations, skips or TODOs, including all seven SQL/control history rows and all ten native history rows. The final Foundation check then rejected the new native case's import of the existing renewal helper because that intentional private TEST entrypoint was not declared. Consequently the workflow is **not successful** yet. The next correction declares that one existing development-boundary entrypoint, with independent architecture review; public package exports and dependency rules remain unchanged. Final-head gates, resulting-main validation and immutable private0.3 delivery remain unfinished. Runtime/Keeper and real products remain paused/out of scope.
+Current confirmed result: final implementation head `b11f3d539504633494c1285a357c1b031efc2332` passed its complete required checks and independent source/lifecycle/DX reviews before the authorized squash merge to `90b43f060f8c1d6ff92947577202f9eb2db27771`. The exact successful source checkpoint follows the preserved historical failures below. Resulting-main checks succeeded separately on `90b43f0`; original main archives and native receipts are retained in the private0.3 artifact folder. Clean external delivery against a merged retention commit remains **PENDING**. Runtime/Keeper and real products remain paused/out of scope.
 
 ### Review record — round 1, 12 December 2026
 
@@ -339,3 +339,17 @@ The narrow correction waits for each actual PostgreSQL blocked-backend witness b
 [Run 49005294217](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49005294217), source `820b3daf6eb5c9f41d062d9c0c8d02ca3af31a3d`, attempt1: Node24 job `150731446509` and Node26 job `150731446411` each passed 159/159 and emitted all 17 expected HIST-2 case names. The actual control-reserve case observed all six original SQL lookups and the seventh reserved seal. The later signed-catalogue, capacity, held-invocation crash, post-rollover crash and failed-reconstruction cases also completed.
 
 The full workflow still failed its subsequent Foundation boundary gate. `renewal-scenarios.ts` already belongs to the private PostgreSQL reference, and `module-tests` already permits that boundary. Its explicitly reused `renewalCaseSupport` is now declared as one exact TEST entrypoint, matching the existing lifecycle/cohort scenario entrypoints. This avoids a second façade or copied scenarios. No wildcard, package export, allowed dependency, quality limit or public runtime boundary changes. Two independent source reviews accepted this correction; the next normal CI run is the acceptance gate.
+
+### Executed checkpoint — final implementation head and merge
+
+Final source `b11f3d539504633494c1285a357c1b031efc2332`, [native run 49006196524](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49006196524), attempt1: Node24.22.3/job `150734314536` and Node26.12.1/job `150734314612` each passed **159/159**, with zero failed/cancelled/skipped/TODO. The complete workflow, including the corrected Foundation boundary, succeeded. Compiler/source/packed/portable-document/admission/identity and Actions analysis checks passed on that same implementation head. Independent contract, lifecycle and DX reviews found no remaining material source finding; these reviews are not represented as a separate GitHub APPROVED.
+
+The native receipt contains **81 rows: 70 passed and 11 expected rejecting controls**, with all seven SQL/control and ten native HIST-2 cases, plus the eight public authority laws. This source-bound result closes the implementation and review work without rewriting the earlier lint, transport-admission or Foundation failures.
+
+[PR #69](https://github.com/agent-teams-ai/live-module-updates/pull/69) was squash-merged to main `90b43f060f8c1d6ff92947577202f9eb2db27771`. Its resulting-main native [run 49007317233](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49007317233) completed successfully. Node24 job `150737886399` and Node26 job `150737886312` each passed 159/159, with zero failed/cancelled/skipped/TODO and all 17 HIST-2 rows. The aggregate, packed/portable, admission and Actions analysis also succeeded. Original resulting-main archive/receipts are retained without repack; HTTPS installation from a merged retention commit, final guide pins and removal of temporary capture/reader steps remain delivery work. A new archive is not reconstructed from branch bytes or labelled published before that route executes.
+
+### Original main archive retention
+
+The [private0.3 provenance record](../../tests/module/fixtures/lmu/90b43f060f8c1d6ff92947577202f9eb2db27771/provenance.json) binds the original 32,773-byte archive to main `90b43f060f8c1d6ff92947577202f9eb2db27771`, source/production trees, TypeScript 7.0.2, root lock, successful native run/attempt/jobs and all original receipt hashes. The archive SHA-256 is `b2f174322d352b764a44681f1b1a4b5feac2b7ecf6b2c31d0e4d0f9199d54f91`. Both runtimes' ordinary and PostgreSQL archives were byte-identical. Nine retained files preserve their original CI bytes; the provenance record is separately authored and unsigned. Provider ZIP digests are identified as provider-reported; no independent ZIP download is claimed.
+
+The temporary reader in the existing native workflow uses this fixed producer source and archive identity, downloads the archive from the actual checked-out retention SHA via HTTPS, and runs outside the physical checkout. A PR candidate reader result does not stand in for the merged retention result. Final delivery remains open until that main reader succeeds and its actual receipts and literal source/retention recipe are retained.
