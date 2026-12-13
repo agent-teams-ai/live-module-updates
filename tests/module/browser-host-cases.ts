@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { chromium } from "playwright";
+import { chromium, firefox, webkit, type Page } from "playwright";
 import { composedBrowserPin } from "./composed-browser.ts";
 import { browserHostOrigin, connectBrowserHost, type BrowserHostEnvironment, type BrowserHostFixture } from "./browser-host-fixture.ts";
 import { digest, object } from "./pack-operation.ts";
@@ -97,9 +97,17 @@ async function failedAndClosingBoot(environment: BrowserHostEnvironment): Promis
     row("close-during-boot-joins-original-preparation-and-refuses-reattach", { settled, complete: true })];
 }
 
-export async function realmLoss(environment: BrowserHostEnvironment) {
+async function openRestartStore(page: Page, policy: "required" | "best-effort"): Promise<void> {
+  const nativePersistent = await page.evaluate(() => navigator.storage.persisted());
+  if (policy === "required") { assert.equal(nativePersistent, true); }
+  const opened = await call(page, { command: "store", database: "restart",
+    ...(policy === "best-effort" ? { persistence: policy } : {}) });
+  assert.deepEqual(opened, { persistence: nativePersistent ? "persistent" : "best-effort", nativePersistent });
+}
+
+export async function realmLoss(environment: BrowserHostEnvironment, policy: "required" | "best-effort" = "required") {
   const page = await environment.page();
-  assert.deepEqual(await call(page, { command: "store", database: "restart" }), { persistence: "persistent", nativePersistent: true });
+  await openRestartStore(page, policy);
   const initial = object(await call(page, { command: "create", ...domain("document") })); await attach(page);
   committed(await update(page, "to-B", "B")); const original = await call(page, { command: "original", attempt: "to-B" });
   await call(page, { command: "hold-prepare", generation: "C" }); const held = keep(update(page, "interrupted-C", "C"));
@@ -132,9 +140,9 @@ export async function realmLoss(environment: BrowserHostEnvironment) {
     row("durable-attempt-and-generation-identities-refuse-reuse-with-spare-capacity", { generationReuse, attemptReuse })] };
 }
 
-export async function afterBrowserRestart(environment: BrowserHostEnvironment, checkpoint: Awaited<ReturnType<typeof realmLoss>>): Promise<Row> {
+export async function afterBrowserRestart(environment: BrowserHostEnvironment, checkpoint: Awaited<ReturnType<typeof realmLoss>>, policy: "required" | "best-effort" = "required"): Promise<Row> {
   const page = await environment.page();
-  assert.deepEqual(await call(page, { command: "store", database: "restart" }), { persistence: "persistent", nativePersistent: true });
+  await openRestartStore(page, policy);
   const reopened = object(await call(page, { command: "existing", ...domain("document") }));
   assert.equal(reopened["enabled"], false); assert.equal(object(reopened["head"])["generationId"], "B");
   assert.deepEqual(reopened["history"], checkpoint.disabled["history"]);
@@ -330,6 +338,20 @@ async function grantPersistentStorage(profile: string) {
     pattern, setting: 1, beforeSha256: digest(before), afterSha256: digest(after) };
 }
 
+async function beforeNativeRestart(environment: BrowserHostEnvironment, rows: Row[], policy: "required" | "best-effort") {
+  rows.push(...await usefulOverlap(environment), ...await contentionAndDebt(environment), ...await failedAndClosingBoot(environment));
+  const checkpoint = await realmLoss(environment, policy); rows.push(...checkpoint.rows);
+  return checkpoint;
+}
+
+async function afterNativeRestart(environment: BrowserHostEnvironment, rows: Row[], checkpoint: Awaited<ReturnType<typeof realmLoss>>,
+  policy: "required" | "best-effort"): Promise<void> {
+  rows.push(await afterBrowserRestart(environment, checkpoint, policy), await missingAndExisting(environment), ...await capacity(environment));
+  rows.push(await reservationCompletion(environment), await publicationAbort(environment), await olderReadback(environment));
+  rows.push(await recoverableVersionChange(environment), await incompatibleVersionChange(environment));
+  rows.push(await lateAcquisitionVersionChange(environment), await lateAttachmentVersionChange(environment), await sharedStoreVersionChange(environment));
+}
+
 export async function runBrowserHostCases(fixture: BrowserHostFixture) {
   const pin = { ...await composedBrowserPin(), launch: { browser: "chromium", channel: "chromium", headless: true,
     selection: "Playwright pinned full Chromium with native profile permissions" } };
@@ -353,14 +375,47 @@ export async function runBrowserHostCases(fixture: BrowserHostFixture) {
     modules.push(await environment.report()); await environment.close();
     const permission = await grantPersistentStorage(profile);
     environment = await launch(); rows.push(await actualPersistentStorage(environment));
-    rows.push(...await usefulOverlap(environment), ...await contentionAndDebt(environment), ...await failedAndClosingBoot(environment));
-    const checkpoint = await realmLoss(environment); rows.push(...checkpoint.rows);
+    const checkpoint = await beforeNativeRestart(environment, rows, "required");
     modules.push(await environment.report()); await environment.close(); environment = await launch();
-    rows.push(await afterBrowserRestart(environment, checkpoint), await missingAndExisting(environment), ...await capacity(environment));
-    rows.push(await reservationCompletion(environment), await publicationAbort(environment), await olderReadback(environment));
-    rows.push(await recoverableVersionChange(environment), await incompatibleVersionChange(environment));
-    rows.push(await lateAcquisitionVersionChange(environment), await lateAttachmentVersionChange(environment), await sharedStoreVersionChange(environment));
+    await afterNativeRestart(environment, rows, checkpoint, "required");
     modules.push(await environment.report());
     return { complete: true, pin, permission, versions, modules, rows };
+  } finally { await environment.close(); }
+}
+
+// A separate engine qualification deliberately does not reproduce Chromium's
+// private grant provisioning. Observe the actual native permission and test
+// the explicit best-effort policy without inventing a persistent grant.
+export async function runPortableBrowserHostCases(fixture: BrowserHostFixture, engine: "firefox" | "webkit") {
+  const browserType = engine === "firefox" ? firefox : webkit;
+  const profile = join(fixture.directory, "persistent-profile");
+  const versions: unknown[] = []; const modules: unknown[] = []; const rows: Row[] = [];
+  async function launch(): Promise<BrowserHostEnvironment> {
+    const context = await browserType.launchPersistentContext(profile, { headless: true });
+    try {
+      const environment = await connectBrowserHost(context, fixture); const page = await environment.page();
+      versions.push(await page.evaluate(() => ({ userAgent: navigator.userAgent, secure: isSecureContext })));
+      assert.equal(await page.evaluate(() => isSecureContext), true);
+      await environment.closePage(page); return environment;
+    } catch (cause) { await context.close(); throw cause; }
+  }
+  let environment = await launch();
+  try {
+    const page = await environment.page();
+    const nativePersistent = await page.evaluate(() => navigator.storage.persisted());
+    if (nativePersistent) {
+      assert.deepEqual(await call(page, { command: "store", database: "portable-policy" }), { persistence: "persistent", nativePersistent: true });
+      await call(page, { command: "close-store" });
+    } else { await refused(page, { command: "store", database: "portable-policy" }, "persistence-required"); }
+    const explicit = await call(page, { command: "store", database: "portable-explicit", persistence: "best-effort" });
+    assert.deepEqual(explicit, { persistence: nativePersistent ? "persistent" : "best-effort", nativePersistent });
+    await call(page, { command: "close-store" }); await environment.closePage(page);
+    rows.push(row("actual-engine-persistence-policy", { nativePersistent, explicit }));
+    const checkpoint = await beforeNativeRestart(environment, rows, "best-effort");
+    modules.push(await environment.report()); await environment.close(); environment = await launch();
+    await afterNativeRestart(environment, rows, checkpoint, "best-effort");
+    modules.push(await environment.report());
+    return { complete: true, engine, platform: process.platform, architecture: process.arch,
+      executable: browserType.executablePath(), persistencePolicy: "best-effort", versions, modules, rows };
   } finally { await environment.close(); }
 }

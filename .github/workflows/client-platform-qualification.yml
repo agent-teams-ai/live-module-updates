@@ -1,0 +1,77 @@
+name: Native client platform qualification
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  client:
+    name: client-${{ matrix.profile }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: firefox-linux-x64
+            runner: ubuntu-24.04
+            engine: firefox
+          - profile: webkit-macos-arm64
+            runner: macos-15
+            engine: webkit
+          - profile: electron-windows-x64
+            runner: windows-2025
+            engine: electron
+          - profile: electron-macos-arm64
+            runner: macos-15
+            engine: electron
+          - profile: electron-macos-x64
+            runner: macos-15-intel
+            engine: electron
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    env:
+      QUALIFICATION_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24.22.3
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+        with:
+          version: 11.28.10
+          run_install: false
+      - name: Install exact graph and build
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts --engine-strict --strict-peer-dependencies
+          pnpm build
+      - name: Install selected native browser on Linux
+        if: matrix.engine == 'firefox'
+        run: pnpm exec playwright install --with-deps firefox
+      - name: Install selected native WebKit on macOS
+        if: matrix.engine == 'webkit'
+        run: pnpm exec playwright install webkit
+      - name: Exercise installed browser package
+        if: matrix.engine != 'electron'
+        env:
+          LMU_BROWSER_ENGINE: ${{ matrix.engine }}
+        run: node --test tests/module/browser-host-engine-check.ts
+      - name: Download exact official Electron archive
+        if: matrix.engine == 'electron'
+        shell: bash
+        run: |
+          node tests/module/desktop-inputs.ts install-portable "$RUNNER_TEMP/lmu-electron"
+          echo "LMU_ELECTRON_DIR=$RUNNER_TEMP/lmu-electron" >> "$GITHUB_ENV"
+      - name: Exercise installed renderer and app restart
+        if: matrix.engine == 'electron'
+        run: node --test tests/module/browser-host-electron.test.ts
+      - name: Retain exact native observations
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: client-${{ matrix.profile }}
+          path: .qualification/evidence
+          if-no-files-found: ignore

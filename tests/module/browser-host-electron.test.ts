@@ -19,6 +19,6 @@ await test("installed Browser Host runs in Electron's sandboxed renderer and sur
       "persistent-profile-browser-restart-preserves-B-disable-and-lifetime-bytes",
     ].toSorted());
     await writeFile(join(fixture.destination, "native-results.json"), JSON.stringify({ ...fixture.identities, ...result }, null, 2) + "\n");
-    context.diagnostic("Installed ./browser: actual Electron 45.5.0 Linux renderer, sandboxed DOM custody, same persistent partition and complete app restart passed.");
+    context.diagnostic("Installed ./browser: actual selected Electron 45.5.0 renderer, sandboxed DOM custody, same persistent partition and complete app restart passed.");
   } finally { await fixture.close(); }
 });

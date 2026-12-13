@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { lstat, mkdir, readFile, readdir, realpath } from "node:fs/promises";
+import { lstat, mkdir, readFile, readdir, realpath, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -77,7 +77,57 @@ export async function selectedElectron(directory: string) {
     expectedNode: text(input["node"]), expectedChromium: text(input["chromium"]), sandboxOwnerUid: helper.uid, sandboxMode: helper.mode & 0o7777 } };
 }
 
+
+// Independent native input pins from the official v45.5.0 GitHub release
+// asset metadata (13 December 2026). Linux retains its complete existing
+// file census and setuid helper proof; these are additional renderer profiles.
+const portableArchives: Readonly<Record<string, { readonly sha256: string; readonly bytes: number }>> = Object.freeze({
+  "darwin-arm64": { sha256: "00d345b061064de7e6e2c02bec7ffa1adb7ef488fe4b673bd8ad3e059a182245", bytes: 120872990 },
+  "darwin-x64": { sha256: "9ce4b0e25ce95e743b2d8f04ebfbfd76027060ff8b47829de22334fbdbdd4cc4", bytes: 125153068 },
+  "win32-x64": { sha256: "20155c8b8aa5b1f575f3757bdf21490e0bac2f19a65a26ce9ba99bcf9f2c69bd", bytes: 158528093 },
+});
+function portableArchive() {
+  const key = process.platform + "-" + process.arch; const selected = portableArchives[key];
+  assert.ok(selected !== undefined, "native Electron platform is not selected");
+  return { ...selected, url: "https://github.com/electron/electron/releases/download/v45.5.0/electron-v45.5.0-" + key + ".zip" };
+}
+async function installPortable(directory: string): Promise<void> {
+  const archive = portableArchive(); await mkdir(directory);
+  const response = await fetch(archive.url, { signal: AbortSignal.timeout(120_000) });
+  assert.equal(response.ok, true); const bytes = new Uint8Array(await response.arrayBuffer());
+  assert.equal(bytes.length, archive.bytes); assert.equal(digest(bytes), archive.sha256);
+  await writeFile(join(directory, "electron.zip"), bytes);
+}
+
+/** Actual archive and declarations are verified before launching the selected renderer. */
+export async function selectedBrowserElectron(directory: string) {
+  if (process.platform === "linux") {
+    const native = await selectedElectron(directory);
+    assert.equal(native.evidence.sandboxOwnerUid, 0); assert.equal(native.evidence.sandboxMode, 0o4755);
+    return native;
+  }
+  const archive = portableArchive();
+  const path = join(directory, "electron.zip");
+  const bytes = await readFile(path); assert.equal(bytes.length, archive.bytes); assert.equal(digest(bytes), archive.sha256);
+  const distribution = join(directory, "distribution"); await mkdir(distribution);
+  if (process.platform === "darwin") {
+    execFileSync("ditto", ["-x", "-k", path, distribution], { timeout: 120_000 });
+  } else {
+    execFileSync("tar.exe", ["-xf", path, "-C", distribution], { timeout: 120_000 });
+  }
+  const executablePath = await realpath(join(distribution, process.platform === "darwin" ? "Electron.app/Contents/MacOS/Electron" : "electron.exe"));
+  const packagePath = createRequire(import.meta.url).resolve("electron/package.json");
+  assert.equal(object(JSON.parse(await readFile(packagePath, "utf8")))["version"], "45.5.0");
+  const declarations = await readFile(join(dirname(packagePath), "electron.d.ts"));
+  assert.equal(declarations.length, 1197678);
+  assert.equal(digest(declarations), "2ef62a698a1da1cbec03f66c8cdc69e53f85c8f689c06d66c5010f199845ee94");
+  return { executablePath, evidence: { version: "45.5.0", expectedNode: "24.22.3", expectedChromium: "156.0.8078.109",
+    platform: process.platform, architecture: process.arch, archiveUrl: archive.url, archiveSha256: archive.sha256,
+    declarationsSha256: digest(declarations), executableSha256: digest(await readFile(executablePath)) } };
+}
+
 if (process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const mode = process.argv[2]; const directory = process.argv[3]; assert.ok(directory !== undefined && directory.length > 0 && (mode === "install" || mode === "verify"));
-  process.stdout.write(JSON.stringify(await selectedElectron(mode === "install" ? await install(directory) : directory), null, 2) + "\n");
+  const mode = process.argv[2]; const directory = process.argv[3]; assert.ok(directory !== undefined && directory.length > 0 && (mode === "install" || mode === "verify" || mode === "install-portable"));
+  if (mode === "install-portable") { await installPortable(directory); }
+  else { process.stdout.write(JSON.stringify(await selectedElectron(mode === "install" ? await install(directory) : directory), null, 2) + "\n"); }
 }

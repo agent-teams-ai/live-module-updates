@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import type { BrowserContext, Page } from "playwright";
@@ -11,8 +11,8 @@ const workers = ["browser-host-worker.ts", "browser-host-faults.ts"] as const;
 const sorted = (map: ReadonlyMap<string, string>) => [...map].toSorted((left, right) => left[0].localeCompare(right[0]));
 
 /** The browser consumes the actual archive, with no ORM peers or checkout source links. */
-export async function prepareBrowserHostFixture(destinationName: "browser-host" | "browser-host-electron" = "browser-host") {
-  const directory = await mkdtemp(join(tmpdir(), "lmu-installed-browser-host-"));
+export async function prepareBrowserHostFixture(destinationName: "browser-host" | "browser-host-electron" | "browser-host-portable" = "browser-host") {
+  const directory = await realpath(await mkdtemp(join(tmpdir(), "lmu-installed-browser-host-")));
   const destination = join(evidence, destinationName);
   await mkdir(destination, { recursive: true });
   try {
@@ -21,7 +21,7 @@ export async function prepareBrowserHostFixture(destinationName: "browser-host" 
     assert.ok(artifact.files.includes("dist/browser.js"));
     const consumer = join(directory, "consumer"); await mkdir(consumer);
     await writeFile(join(consumer, "package.json"), JSON.stringify({ name: "installed-browser-host", private: true, type: "module",
-      dependencies: { "live-module-updates": "file:" + artifact.path } }));
+      dependencies: { "live-module-updates": "file:" + artifact.path.replaceAll("\\", "/") } }));
     run("npm", ["install", "--offline", "--engine-strict", "--ignore-scripts", "--no-audit", "--no-fund"], consumer);
     const lock = await readFile(join(consumer, "package-lock.json"));
     const packages = object(object(JSON.parse(lock.toString("utf8")))["packages"]);
@@ -44,7 +44,7 @@ export async function prepareBrowserHostFixture(destinationName: "browser-host" 
     }, include: workers }));
     const files = run(compiler, ["-p", "tsconfig.json", "--listFiles"], consumer);
     for (const forbidden of [join(root, "src"), "@types/node", "@mikro-orm", "/adapters/postgres/"]) {
-      assert.equal(files.includes(forbidden), false, "browser declaration closure leaked " + forbidden);
+      assert.equal(files.replaceAll("\\", "/").includes(forbidden.replaceAll("\\", "/")), false, "browser declaration closure leaked " + forbidden);
     }
     await cp(artifact.path, join(destination, basename(artifact.path)));
     await cp(join(consumer, "package-lock.json"), join(destination, "consumer-lock.json"));

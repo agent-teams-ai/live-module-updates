@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import type { ChildProcess } from "node:child_process";
 import { cp, mkdir, readFile, realpath, writeFile } from "node:fs/promises";
-import { join, relative } from "node:path";
+import { isAbsolute, join, relative } from "node:path";
 import { _electron, type ElectronApplication } from "playwright";
 import { afterBrowserRestart, contentionAndDebt, realmLoss, usefulOverlap } from "./browser-host-cases.ts";
 import { browserHostOrigin, connectBrowserHost, type BrowserHostFixture } from "./browser-host-fixture.ts";
-import { selectedElectron } from "./desktop-inputs.ts";
+import { selectedBrowserElectron } from "./desktop-inputs.ts";
 import { javascriptInventory } from "./operation-fixture.ts";
 import { compiler, digest, object, root, run } from "./pack-operation.ts";
 
@@ -26,8 +26,7 @@ interface OwnedElectron {
 async function prepareElectron(fixture: BrowserHostFixture) {
   const selected = process.env["LMU_ELECTRON_DIR"];
   assert.ok(selected !== undefined && selected.length > 0, "the exact real Electron distribution is required");
-  const native = await selectedElectron(selected);
-  assert.equal(native.evidence.sandboxOwnerUid, 0); assert.equal(native.evidence.sandboxMode, 0o4755);
+  const native = await selectedBrowserElectron(selected);
   const maintained: Record<string, string> = {};
   for (const name of names) {
     const bytes = await readFile(join(root, "tests/module", name)); maintained[name] = digest(bytes);
@@ -40,8 +39,9 @@ async function prepareElectron(fixture: BrowserHostFixture) {
   }, include: names.map(name => name.replace("-preload.ts", "-preload.cts")) };
   await writeFile(join(fixture.consumer, "electron-tsconfig.json"), JSON.stringify(configuration));
   const inputs = run(compiler, ["-p", "electron-tsconfig.json", "--listFiles"], fixture.consumer).trim().split(/\r?\n/u);
-  assert.ok(inputs.includes(declarations));
-  assert.ok(inputs.every(path => /\.d\.[cm]?ts$/u.test(path) || path.startsWith(fixture.consumer + "/")));
+  const normalizedInputs = inputs.map(path => path.replaceAll("\\", "/"));
+  assert.ok(normalizedInputs.includes(declarations.replaceAll("\\", "/")));
+  assert.ok(normalizedInputs.every(path => /\.d\.[cm]?ts$/u.test(path) || path.startsWith(fixture.consumer.replaceAll("\\", "/") + "/")));
   const output = join(fixture.consumer, "electron-out");
   const emitted: Record<string, string> = Object.fromEntries(await javascriptInventory(output));
   const preload = join(output, "browser-host-electron-preload.cjs");
@@ -81,14 +81,17 @@ async function launch(fixture: BrowserHostFixture, prepared: Awaited<ReturnType<
   const actual = await application.evaluate(async ({ app, session }, selectedPartition) => {
     await app.whenReady(); const selected = session.fromPartition(selectedPartition);
     return { pid: process.pid, electron: process.versions.electron, node: process.versions.node, chromium: process.versions.chrome,
-      argv: process.argv, userData: app.getPath("userData"), persistent: selected.isPersistent(), storagePath: selected.storagePath };
+      platform: process.platform, architecture: process.arch, argv: process.argv, userData: app.getPath("userData"), persistent: selected.isPersistent(), storagePath: selected.storagePath };
   }, partition);
   owner.runtime = actual;
   assert.equal(actual.pid, owner.pid); assert.equal(actual.electron, prepared.native.evidence.version);
   assert.equal(actual.node, prepared.native.evidence.expectedNode); assert.equal(actual.chromium, prepared.native.evidence.expectedChromium);
   assert.equal(actual.argv.some(value => value === "--no-sandbox" || value === "--disable-setuid-sandbox"), false);
-  assert.equal(actual.userData, profile); assert.equal(actual.persistent, true);
-  assert.ok(actual.storagePath !== null && actual.storagePath.startsWith(profile + "/"));
+  assert.equal(actual.platform, process.platform); assert.equal(actual.architecture, process.arch);
+  assert.equal(await realpath(actual.userData), await realpath(profile)); assert.equal(actual.persistent, true);
+  assert.ok(actual.storagePath !== null);
+  const childPath = relative(actual.userData, actual.storagePath);
+  assert.ok(childPath.length > 0 && childPath !== ".." && !childPath.startsWith("../") && !childPath.startsWith("..\\") && !isAbsolute(childPath));
   const environment = await connectBrowserHost(application.context(), fixture, async () => {
     const opened = application.waitForEvent("window", { timeout: 15_000 });
     void opened.catch(() => null);
@@ -114,7 +117,7 @@ async function launch(fixture: BrowserHostFixture, prepared: Awaited<ReturnType<
   return { owner, environment, storagePath: actual.storagePath };
 }
 
-/** Same installed DOM worker and ownership cases, in a real sandboxed Linux renderer. */
+/** Same installed DOM worker and ownership cases, in a real sandboxed selected native renderer. */
 export async function runBrowserHostElectronCases(fixture: BrowserHostFixture): Promise<Record<string, unknown>> {
   const prepared = await prepareElectron(fixture); const owners: OwnedElectron[] = []; const failures: unknown[] = [];
   await writeFile(join(fixture.destination, "electron-identities.json"), JSON.stringify({ ...prepared.evidence, native: prepared.native.evidence }, null, 2) + "\n");
