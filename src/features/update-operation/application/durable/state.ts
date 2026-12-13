@@ -188,6 +188,15 @@ function validCounter(value: string): boolean {
   try { counter(value); return true; } catch { return false; }
 }
 
+function validateDurableInvariants(state: DomainState, value: unknown): void {
+  const attempts = new Set(state.originals.map(original => original.request.attemptId));
+  const generations = new Set([state.initial.generationId, ...state.originals.map(original => original.request.candidate.generationId)]);
+  if (attempts.size !== state.originals.length || generations.size !== state.originals.length + 1
+    || state.candidate.generationId !== state.head.generationId || reservedBytes(state) > state.history.maxBytes
+    || state.originals.some(original => original.request.domainId !== state.domainId)
+    || utf8ByteLength(JSON.stringify(value)) > state.history.maxBytes + 8192) { throw new Error("Durable authority invariants do not hold"); }
+}
+
 export function readState(value: unknown): DomainState {
   const row = record(value);
   const limits = record(row["history"]);
@@ -213,12 +222,7 @@ export function readState(value: unknown): DomainState {
     candidate: candidate(row["candidate"]), head: { generationId: identifier(head["generationId"], "Generation"), revision: counter(head["revision"]) },
     enabled: row["enabled"], originals: values.map(readOriginal),
   };
-  const attempts = new Set(state.originals.map(original => original.request.attemptId));
-  const generations = new Set([state.initial.generationId, ...state.originals.map(original => original.request.candidate.generationId)]);
-  if (attempts.size !== state.originals.length || generations.size !== state.originals.length + 1
-    || state.candidate.generationId !== state.head.generationId || reservedBytes(state) > history.maxBytes
-    || state.originals.some(original => original.request.domainId !== state.domainId)
-    || utf8ByteLength(JSON.stringify(value)) > history.maxBytes + 8192) { throw new Error("Durable authority invariants do not hold"); }
+  validateDurableInvariants(state, value);
   validateRecentState(state);
   return state;
 }

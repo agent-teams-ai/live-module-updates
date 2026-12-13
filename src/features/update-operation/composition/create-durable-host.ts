@@ -120,8 +120,8 @@ export class HostSession implements HostSessionContract {
           // Reserve even a later incompatible or failed planning attempt.
           await this.#authority.reserve({ domainId: context.domainId, ...context.request,
             expectedHead: context.baseline.head, basis: context.baseline.basis });
-          const current = this.#authority.read();
-          if (current.basis !== context.baseline.basis || JSON.stringify(current.head) !== JSON.stringify(context.baseline.head)) {
+          const afterReserve = this.#authority.read();
+          if (afterReserve.basis !== context.baseline.basis || JSON.stringify(afterReserve.head) !== JSON.stringify(context.baseline.head)) {
             throw new Error("The original intent basis changed before preparation");
           }
         } : undefined);
