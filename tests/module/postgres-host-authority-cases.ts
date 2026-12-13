@@ -278,9 +278,9 @@ export async function runPostgresHostAuthorityCases(input: { readonly fixture: P
     const receipt = await explicit.channel.ask("original", { attempt: "explicit-B" });
     await closeWorker(explicit);
     const reopened = await restart(explicit);
-    const before = await state(explicit.name);
+    const beforeDuplicate = await state(explicit.name);
     await assert.rejects(reopened.channel.ask("create"), /cannot replace an existing durable domain/u);
-    assert.deepEqual(await state(explicit.name), before);
+    assert.deepEqual(await state(explicit.name), beforeDuplicate);
     const existingFault = proxy.arm("acquire-commit");
     await assert.rejects(reopened.channel.ask("existing"));
     assert.deepEqual(await observed(existingFault), { fault: "acquire-commit", commitObserved: true, commitReplyForwarded: false });

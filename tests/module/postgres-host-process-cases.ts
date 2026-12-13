@@ -104,7 +104,7 @@ export async function runPostgresHostProcessCases({ fixture, cluster }: { readon
   const rows: { readonly name: string; readonly outcome: "passed"; readonly evidence: unknown }[] = [];
   const connection = { host: cluster.connection.socket, database: cluster.connection.database, user: cluster.connection.user };
   const script = fixture.worker("postgres-host-process-worker.ts");
-  async function configuration(domainId: string, options: Readonly<Record<string, unknown>> = {}) {
+  async function configuration(domainId: string, options: { readonly cleanupAllowed?: boolean; readonly failInitial?: boolean; readonly existing?: boolean } = {}) {
     const directory = join(fixture.directory, domainId); await mkdir(directory);
     await Promise.all(["A", "B", "C", "D", "E", "F"].map(generation => writeFile(join(directory, generation + ".txt"), "document-" + generation + " — Мир 🌍")));
     await writeFile(join(directory, "foreign.txt"), "foreign custody");
