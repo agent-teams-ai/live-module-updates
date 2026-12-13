@@ -7,6 +7,7 @@ let status: DurableStatus | undefined;
 let applied = 0;
 let unavailable = false;
 let failNextRead = false;
+let failNextApply = false;
 function text(value: unknown): string {
   if (typeof value !== "string") { throw new Error("Expected text"); }
   return value;
@@ -20,13 +21,18 @@ export async function projectionCommand(input: Record<string, unknown>): Promise
         if (failNextRead) { failNextRead = false; throw new Error("injected projection read failure"); }
         return observerStore.readStatus(domainId);
       } }, { domainId: text(input["domain"]), incarnation: text(input["incarnation"]),
-        topic: text(input["topic"]), apply: next => { status = next; applied += 1; },
+        topic: text(input["topic"]), async apply(next) {
+          await Promise.resolve();
+          if (failNextApply) { failNextApply = false; throw new Error("injected projection apply failure"); }
+          status = next; applied += 1;
+        },
         available: () => { unavailable = false; }, unavailable: () => { unavailable = true; } });
       await sync.start();
       return { status, applied, unavailable };
     }
     case "status": return { status, applied, unavailable };
     case "fail-next-read": failNextRead = true; return true;
+    case "fail-next-apply": failNextApply = true; return true;
     case "refresh": await sync?.refresh(); return { status, applied, unavailable };
     case "broadcast": {
       const channel = new BroadcastChannel(text(input["topic"]));

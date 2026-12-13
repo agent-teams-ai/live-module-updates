@@ -609,7 +609,7 @@ export function observeDomain(store: Pick<BrowserAuthorityStore, "readStatus">, 
   readonly domainId: string;
   readonly incarnation: string;
   readonly topic: string;
-  readonly apply: (status: DurableStatus) => void;
+  readonly apply: (status: DurableStatus) => void | Promise<void>;
   readonly available: () => void;
   readonly unavailable: (cause: unknown) => void;
 }) {
@@ -643,10 +643,12 @@ export function observeDomain(store: Pick<BrowserAuthorityStore, "readStatus">, 
         return { revision: status.revision, data: status };
       },
     },
-    applier: { apply: envelope => {
-      options.apply(envelope.data);
-      appliedRevision = envelope.revision;
-      if (!stopped) { options.available(); }
+    applier: { async apply(envelope) {
+      await options.apply(envelope.data);
+      if (!stopped) {
+        appliedRevision = envelope.revision;
+        options.available();
+      }
     } },
     onError: context => { if (!stopped) { options.unavailable(context.error); } },
   });
@@ -663,7 +665,9 @@ the native outcome and canonical status. No snapshot from a peer is trusted
 as a write. On wake/reconnect, refresh explicitly; mark displayed state
 unavailable if the provider cannot read the original installation. A successful
 read of the already displayed revision restores availability without applying
-the snapshot again; newer revisions restore it only after successful application.
+the snapshot again; newer revisions restore it only after successful application,
+including completion of an asynchronous applier. Rejecting that application
+leaves the previous revision intact so a later refresh can retry.
 Stop the handle before closing the observer store. The caller owns mount
 and unmount sequencing. Same-origin windows remain within the same trust
 boundary. This is a read-only UI projection, not concurrent execution,

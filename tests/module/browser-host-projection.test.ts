@@ -29,6 +29,21 @@ async function assertReadRecovery(page: Page, initial: Record<string, unknown>) 
   return { failed, recovered };
 }
 
+async function assertApplyRecovery(page: Page, previous: Record<string, unknown>, expected: Record<string, unknown>) {
+  await project(page, "fail-next-apply");
+  await assert.rejects(project(page, "refresh"), /injected projection apply failure/u);
+  const failed = object(await project(page, "status"));
+  assert.equal(failed["unavailable"], true);
+  assert.equal(failed["applied"], previous["applied"]);
+  assert.deepEqual(failed["status"], previous["status"]);
+  const recovered = object(await project(page, "refresh"));
+  assert.equal(recovered["unavailable"], false);
+  assert.equal(recovered["applied"], Number(previous["applied"]) + 1);
+  assert.equal(object(recovered["status"])["revision"], expected["revision"]);
+  assert.equal(object(recovered["status"])["enabled"], true);
+  return { failed, recovered };
+}
+
 await test("installed state-sync observes native LMU state in another tab without acquiring a runtime", { timeout: 180_000 }, async () => {
   const fixture = await prepareBrowserHostFixture("browser-host-projection");
   try {
@@ -63,15 +78,14 @@ await test("installed state-sync observes native LMU state in another tab withou
         assert.equal(object(disabled["status"])["revision"], disabledStatus["revision"]);
         assert.equal(disabled["applied"], 3);
         await call(owner, { command: "enable" });
-        // A missed notification is repaired by the ordinary state-sync refresh.
-        const refreshed = object(await project(observer, "refresh"));
-        assert.equal(object(refreshed["status"])["enabled"], true);
-        assert.equal(refreshed["applied"], 4);
+        // A missed notification is repaired by refresh, even if asynchronous application first rejects.
+        const applyRecovery = await assertApplyRecovery(observer, disabled, await host(owner));
+        const refreshed = applyRecovery.recovered;
         await project(observer, "stop");
         const modules = await environment.report();
         await closed(owner);
         await writeFile(join(fixture.destination, "native-results.json"), JSON.stringify({ ...fixture.identities, complete: true,
-          initial, readRecovery, current, disabled, refreshed, modules, stateSyncVersion: "1.1.0" }, null, 2) + "\n");
+          initial, readRecovery, current, disabled, applyRecovery, refreshed, modules, stateSyncVersion: "1.1.0" }, null, 2) + "\n");
       } finally { await environment.close(); }
     } finally { await browser.close(); }
   } finally { await fixture.close(); }

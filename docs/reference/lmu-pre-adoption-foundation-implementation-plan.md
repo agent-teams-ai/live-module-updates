@@ -1874,3 +1874,19 @@ local handle is reclaimed but its completed original is still retained, and
 reopening while the latest receipt remains retained. Receipt observation is
 `session.original`, not another update admission. No reconstructed handle or
 extra persistence is needed.
+
+### 16.14 Asynchronous projection application review
+
+The exact `3797e740` candidate completed [native library checks](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49149967909),
+[native client platforms](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49149968050),
+[packed fixture qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49149968370)
+and [repository admission](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49149968251).
+The independent commit-author-identity status is not green.
+Subsequent review found that a void-typed application callback could return a
+rejecting Promise. Await the callback in the documented consumer before
+recording an applied revision or restored availability; the state-sync engine
+then handles rejection without acknowledging a failed application. Extend the
+same installed two-tab test to reject asynchronously at a newer revision,
+retain the previous projection, and retry the unchanged canonical revision.
+No runtime or dependency changes; approximately 25–45 example/test LOC,
+complexity 2/10, confidence 8/10 pending exact-head native execution.
