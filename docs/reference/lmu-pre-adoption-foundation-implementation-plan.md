@@ -1372,3 +1372,567 @@ policy remains unchanged. Unpatched 7.2.14 still reports the same two strict
 `CleanTypeConfig` declaration errors. Retain the byte-identical development-only
 type correction under the new exact version instead of changing compiler
 strictness or shipping patched runtime peers to the installed consumer.
+
+## 16. Long-running history, cross-platform qualification and adoption audit (2026-12-13)
+
+Owner scope: design a practical bounded-history successor, record (do not implement)
+multi-tab serving, execute additional real browser/desktop profiles, and audit
+integration ergonomics before touching any product. This is a new LMU-only
+increment. No Runtime/Custody Keeper, EF, GM or product implementation,
+deployment, release permission, database migration or second resolver is
+authorized here. Keep one npm package and its optional native entries.
+
+### 16.1 Selected direction — reuse revision compaction, not a new epoch service
+
+The 2026-12-13 follow-up asks for concrete reusable implementations rather
+than another home-grown history framework. This supersedes the initial
+production-era proposal in section 16.1 (retained in commit
+`3ab0aaea06edddf2fe4ea2385c56106bb7671039` and the HIST-2 reference).
+HIST-2 remains a qualified TEST fallback, not the chosen production feature.
+Keep the existing ownership epoch for native fencing: that is a different
+mechanism and is not replaced by history compaction.
+
+**Evidence from the current source.** The shared `DomainState` already owns
+a transactionally incremented `revision`, a separate `basisRevision`, head,
+owner epoch, and original receipts. `reserveOriginal` increments the revision
+even for an attempt that never becomes the committed head. The ordinary
+`UpdateRequest` currently contains only caller-supplied attemptId/candidate;
+`startUpdate` obtains a fresh baseline internally. The in-memory attempt map
+and invocation usedIdentities set are lifetime-bounded, and the Host retains
+its reconciliation-handle map. A failed read/planning/preparation-open can
+create an in-memory attempt before a durable reservation. Merely trimming
+originals, or comparing only the head revision, does not solve these facts.
+
+#### Ready-to-use implementations considered
+
+| Existing implementation / source | What actually exists | Decision for LMU |
+| --- | --- | --- |
+| [etcd revision compaction](https://etcd.io/docs/v3.5/op-guide/maintenance/) | Count/time history compaction with an explicit compacted-revision error; transactional KV primitives | Best direct semantic reference; not an embeddable TypeScript browser/PG adapter. Running another server duplicates our storage/authority. Compaction alone does not deduplicate arbitrary new commands. |
+| [Redis Streams XADD](https://redis.io/docs/latest/commands/xadd/) / [XTRIM](https://redis.io/docs/latest/commands/xtrim/) | Ordered IDs, reject non-increasing explicit IDs, trim by count/ID; recent producer-id deduplication is bounded | Ready log implementation, not portable to existing IndexedDB or atomic with the current PG head. Do not add Redis, a stream mirror, or a separate broker. |
+| [DBOS workflow runtime](https://docs.dbos.dev/typescript/tutorials/workflow-tutorial) / [retention](https://docs.dbos.dev/production/retention/) | Workflow identities, step checkpointing, completed-history GC | A different durable execution model. Workflow retention is not the lifetime of live module/resource custody. Do not import a workflow runtime for a small journal. |
+| [Temporal Continue-As-New](https://docs.temporal.io/develop/typescript/workflows/continue-as-new) | Actual history rotation with a new workflow run | Replaces execution model and needs Temporal infrastructure; not appropriate for one live realm or browser. |
+| [PostgreSQL sequence](https://www.postgresql.org/docs/current/functions-sequence.html) | Atomic allocation, non-rollback sequence advance | Native sequence is available, but not portable and does not atomically bind intent to current JSON state. Reuse the counter already present inside each adapter transaction. |
+| [idb transaction completion](https://github.com/jakearchibald/idb#txdone) | Promise wrapper for actual IndexedDB transaction completion | Useful for a new IDB consumer, not a new retention implementation. LMU already implements and qualifies this primitive; no replacement dependency. |
+
+The narrower application protocol still needs a proof: deleting the only
+record of an arbitrary opaque ID makes it impossible to distinguish a replay
+from a fresh ID. No LRU/TTL cache, SQL DELETE, queue, CRDT, or transaction
+wrapper can restore that information. The selected solution is a monotone
+compare-and-reserve admission contract and bounded receipt reclamation using
+the existing native transactions. Do not implement distributed consensus,
+a second journal, timestamp-based leadership, or an unbounded tombstone
+table.
+
+#### Smallest implementation candidate and discriminating spike
+
+1. Use one stable installation/incarnation and the **existing durable
+   mutation revision** as the new-intent precondition. Capture the immutable
+   intent once (candidate closure and contract, original token, scoped
+   attempt and physical generation identities). Reuse the existing decimal
+   revision validation/increment and binding functions. No new sequence
+   service or history-epoch clock. An explicitly replanned request after a
+   conflict is a NEW operation; a retry never reads a fresh revision and
+   silently rebinds its old token. Keep artifact/version identity separate
+   from physical generation and business-effect idempotency.
+2. For the first durable profile, serialize **admission of new updates** per
+   domain (not user invocations). Atomically consume the expected revision
+   and reserve the exact original plus terminal capacity BEFORE external
+   preparation. At the persistence boundary, a retained matching original
+   wins over the stale-revision check; a different payload is refused.
+   The selected public Host keeps `startUpdate` synchronous: exact replay
+   joins a still-indexed local handle only. After local custody is reclaimed
+   or the process restarts, use `session.original(attemptId)` to observe the
+   retained durable result; a stale submission refuses before preparation,
+   even while its durable receipt remains known. An evicted old token cannot
+   be admitted. A future/unissued or malformed token is not accepted as a
+   fresh command. The selected narrow API may have an async durable submission
+   seam, with the same underlying ordinary update runtime. Do not add a
+   second updater or force every product to implement a two-phase protocol.
+3. Prove the pre-reservation failure boundary in a small source spike:
+   current ordinary startUpdate can retain failed attempts before durable
+   preparation reserves them. Decide whether to consume the durable revision
+   before ordinary registration, or keep a bounded exact current-token
+   refusal until that token is durably invalidated. Explicitly settle a
+   reserved-but-never-prepared original without fabricating a publication
+   receipt. If the spike cannot keep this narrow, stop and compare the
+   existing explicit HIST-2 maintenance path instead of silently weakening
+   replay semantics. Preserve ordinary root finite/arbitrary-ID consumers;
+   a durable-profile breaking change is acceptable if narrowly documented.
+4. Use bounded **recent terminal receipts** as the first retention policy:
+   keep the configured count/byte window, reclaim only eligible oldest
+   originals and preserve unresolved receipts, the active generation
+   descriptor, native custody and all cleanup/authority obligations.
+   A high-water cutoff is monotonic and durable. After compaction an old
+   lookup reports outside-retention/unknown, never a fabricated rejection
+   or evidence that a never-admitted gap once executed. Do not promise a
+   wall-clock retention interval or an eternal receipt; do not let adjustable
+   browser time authorize replay. Backpressure new updates if the protected
+   window/debt prevents freeing enough capacity. No periodic worker is
+   required: compact at existing safe update/management boundaries.
+5. Reclaim ordinary attempt/handle and used-generation indices only after
+   the applicable original authority and actual resource flights end.
+   Keep the current generation owner even if its receipt is eligible.
+   Preserve the existing handle's immutable observations and make a
+   detached old handle incapable of triggering preparation or new effects.
+   Avoid replacing the removed map with a second unbounded identity set.
+   If the underlying retained-attempt predicate is insufficient, refine
+   that predicate once, in the common coordinator. Use the existing
+   generation close/forget mechanism; never reset the invocation runtime
+   simply to reclaim records.
+6. Persist compaction and its cutoff with the canonical aggregate in the
+   same PG/IDB mutation transaction. On unknown commit acknowledgement,
+   reuse the existing reconciliation/readback path and compare monotonic
+   revisions; do not repeat an effect or trust an older projection. A real
+   successful compaction should not rebuild the currently selected module.
+   Current AuthoritySession closes *new* admission during uncertain native
+   calls; do not claim literally zero interruption during commit/readback.
+   Existing admitted invocations must remain valid. Measure admission pause
+   and avoid changing it merely to prove a stronger availability claim.
+7. Deliberately handle legacy v1 state and caller IDs. New-format IDs must
+   have a disjoint, validated namespace scoped to the installation; old
+   caller-chosen IDs must never become valid fresh IDs after migration.
+   An explicit idle conversion or explicit incompatibility refusal is
+   preferable to silently reinterpreting records. Preserve existing head,
+   enabled state, legacy originals and limits until authorized retention
+   permits removal. Ensure old writers cannot consume new-format state.
+   No migration of any deployed product is authorized in this plan.
+
+**Acceptance discriminator:** use a tiny bounded journal for at least 100
+attempts, many times its configured capacity, including failed/incompatible
+and interrupted attempts; observe bounded persisted bytes, ordinary attempt
+map, generation identities and Host handle map, with the exact current
+native owner still useful. Include exact duplicate/mismatched/stale/future
+intent, retry after cutoff/restart, current-generation receipt expiry, a
+failed pre-reservation step, held A work, cleanup debt, lost commit/readback,
+compaction versus close/control, legacy rejection/conversion, and an
+independent domain. Run the same semantic cases against both actual native
+adapters and existing portable tests. Count owned records separately from
+references deliberately retained by external callers. Retain exact native
+results and review the public request boundary before choosing a schema/API.
+
+Estimated **new** production LOC for the compact durable profile: 300–700
+target, 700–1,000 contingency if the live handle/ownership separation proves
+larger; 500–1,000 test LOC and 80–150 documentation LOC. Start with a
+60–120 LOC discriminating spike (not an additional shipping framework).
+No new storage/runtime dependency. Complexity 5–6/10; design confidence
+8/10, estimate confidence 6/10, target reliability 9/10 after native E2E.
+The previous 900–1,600 LOC era estimate is not the selected path. If actual
+work exceeds the contingency, re-review scope and maintenance fallback,
+rather than implement general epochs automatically.
+
+### 16.2 Reuse state-sync; shared execution remains optional
+
+Source audited: [777genius/state-sync at 0e0b11d7](https://github.com/777genius/state-sync/tree/0e0b11d7366a34c9b2532784fe701cc4e4c086a2).
+The source manifests name core 1.1.0, persistence 2.0.0 and electron 1.0.0.
+These are source observations, not a statement that those exact versions
+are published and qualified with LMU. Confirm installed artifacts before use.
+
+**Selected first increment: status/observation only.** Reuse
+`@statesync/core.createRevisionSync` to subscribe, fetch a canonical read-only
+snapshot, and apply newer state. Use its existing revision comparator and
+coalescing; no second sync loop. Browser messages use the existing
+`createCrossTabSync` only as invalidation hints (a minimal envelope with
+revision, not a peer's canonical state), or the platform BroadcastChannel
+subscriber if that is smaller. If repeated application glue needs a shared
+invalidations-only adapter, add that thin adapter to state-sync rather than
+to LMU. Do not ship both implementations. Electron can use existing
+`@statesync/electron` broadcaster/provider/handler for snapshots through a
+narrow app-owned IPC bridge; Zustand can use the existing applier. Browser
+and Electron renderer with a shared persistent partition can use the same
+BroadcastChannel route. Do not require IPC or Electron main placement.
+
+A follower cannot acquire/initialize the authority merely to see state. Add
+only a read-only snapshot projection using the existing store, or use the
+application's existing read endpoint. Scope identity to installation/domain
+and storage partition; use the canonical durable `revision` (not only head
+revision, which misses disable/control changes). The current HostSnapshot
+does not expose this durable counter, so expose only the needed observation
+and no receipt payloads. Ephemeral serving/debt/pending-call status may
+change without a durable revision; keep it owner-local or use an explicitly
+separate ephemeral observation, not a fabricated durable revision. Broadcast
+only after known committed state/readback; always re-fetch on wake, reconnect
+or uncertain outcome. A missed notification must not grant admission.
+Changing the installation or restoring stale backup needs an explicit
+owner decision, not revision reset. Keep the existing Web Lock as the only
+authority fence. No state-sync dependency in the ordinary LMU root, no
+second persistence layer, no generic RPC or grants store.
+
+**Confirmed source gaps and bounded upstream work.**
+
+* State-sync's `indexed-db.ts` save, clear, and paired metadata writes resolve
+  on successful individual requests rather than native transaction completion.
+  This is a concrete acknowledgement defect, independently worth fixing.
+  [State-sync PR #1](https://github.com/777genius/state-sync/pull/1) proposes
+  one shared transaction terminal helper and abort-after-success regression
+  cases. It is not yet qualified or released. LMU does not consume this
+  persistence backend even after the fix.
+* The generic persistence applier's incoming peer snapshot path directly
+  calls the inner applier, bypassing the core revision ordering. The core
+  is the correct reusable path for canonical projections. Do not use
+  peer snapshots as authoritative updates. If generic persistence is
+  subsequently selected, qualify monotonic asynchronous apply and error
+  handling separately rather than assume a CRDT merge or durability.
+* Inspect the core's start/stop and refresh coalescing boundaries: start can
+  finish subscribing after stop, concurrent refresh returns before the
+  queued refresh is applied, and an invalidation can be followed by a
+  provider returning an older (but locally newer) revision. These require
+  explicit lifecycle/freshness tests for the selected use, not a wholesale
+  state-sync rewrite. For first LMU use, use one canonical snapshot provider,
+  explicit mount/unmount ownership, stale UI indication and focus/reconnect
+  refresh. Fix any reproducible shared engine bug upstream with focused
+  tests. State-sync's inspected cross-tab tests use mocked BroadcastChannel
+  and Electron tests use mocked IPC; they do not qualify native LMU.
+* Electron preload's generic bridge accepts arbitrary channels. Narrow the
+  exposed app bridge to the exact snapshot/invalidation channels and validate
+  IPC sender/partition in the Host. No privileged general invoke proxy.
+  No claim that a same-origin hostile script can be isolated by state sync.
+
+**Deferred true multi-tab execution:** if a product needs headless operations
+from multiple tabs, use one native SharedWorker owner plus existing LMU
+Web Locks and [Comlink](https://github.com/GoogleChromeLabs/comlink#sharedworker)
+over MessagePort for a narrow command API. SharedWorker is broadly available
+in recent engines, but actual supported contexts and lifetime must be tested.
+Comlink solves transport, not authority, exactly-once business effects,
+recovery or queue capacity. Reconstruct the committed head before useful
+serving after worker exit; do not transparently replay an interrupted
+non-idempotent RPC. UI/DOM remains tab-local. Evaluate
+[broadcast-channel](https://github.com/pubkey/broadcast-channel) only if
+a fallback transport is necessary: its message-based leader fallback and
+documented duplicate-leader possibility cannot replace native Web Locks.
+Dexie/RxDB and CRDTs add storage/replication or merge models we do not need;
+no replacement for the existing single writer. For Electron main-process
+shared execution, qualify a separate native owner profile first. Keep
+current refusal of a competing serving tab as default.
+
+Estimates: state-sync projection integration 100–200 production LOC,
+150–350 native test LOC; optional reusable state-sync transport/lifecycle
+fixes 40–120 production LOC plus 100–250 tests, only on demonstrated need
+(the separate IndexedDB fix is smaller). Complexity 3–4/10, confidence
+8/10. Deferred SharedWorker + Comlink glue adds approximately 250–550
+production and 350–700 native tests; complexity 5–6/10, confidence 7/10 until
+spike. No custom generic leader election, RPC, cache or synchronization
+library. No commitment to implement the deferred feature before a consumer
+actually needs it.
+
+### 16.3 Actual native portability qualification
+
+Baseline: main `3bba8e666ad8b4a04a9e3a78b700de22df60699c` from PR #75,
+[native run 49113146780](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49113146780)
+passed 163/163 on each Node 24.22.3 and 26.12.1 (22 Chromium, seven Linux
+Electron, 19 PostgreSQL). Maintain these exact qualification and release gates.
+
+Use an additional installed-package campaign, **not** a new storage adapter:
+Firefox on Linux, Playwright WebKit on macOS arm64 (engine evidence, not branded
+Safari), Electron 45.5.0 Windows x64/macOS arm64, then macOS Intel if selected.
+[Playwright browser support](https://playwright.dev/docs/browsers) explains its
+patched engine builds; actual Safari/Firefox distribution claims remain
+separate. Native permission behavior varies by engine
+([Storage Manager](https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/persist),
+[storage quotas and eviction](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)).
+Exercise explicitly selected best-effort mode where a real persistent grant
+is absent, observe that default-required refuses, and never fabricate a grant.
+The existing Chromium native-grant/restart and Electron persistent-policy
+assertions must not be weakened. For each selected engine retain actual profile,
+version, installed bytes, receipt and restart evidence. Reuse existing useful
+A/B overlap, refused C, same-domain contention, debt, real realm/process
+restart and retained receipt/generation identity cases. Add native transaction
+fault schedules where supported; report unexecuted cases separately.
+Keep Windows/macOS Electron renderer sandbox, context isolation, no Node
+exposure, persistent partition, exact application exit and real restart.
+Use official pinned distribution checksums and platform path handling; do not
+disable sandbox, gatekeeper or use a different engine as evidence. Existing
+Linux proof remains unchanged. Product packaging/code signing, native
+main-process DB, mobile Safari and every browser version remain separate.
+Estimate 0–150 production LOC (only concrete portability defects),
+200–500 test/runner LOC, 80–150 workflow/docs LOC. Complexity 5/10,
+confidence 8/10 in plan, 6/10 in native fixture portability until executed.
+
+### 16.4 First-use and integration boundary audit (no product change)
+
+Source audit: both `/browser` and `/postgres` alias one HostSessionContract,
+HostAttachOptions, HostAttachment and common durable state/transition/preparation
+and recovery code. The ordinary root has no native DB/EF/GM dependency.
+Use the same application `PreparationPort`, `CompatibilityPort`,
+`UpdateRuntime`, original handles and Resources adapter across platforms.
+There is no reason to add a second runtime wrapper, resolver, manifest registry,
+grant store or ORM facade. The Host must retain its native owner, stable
+installation descriptor, artifact catalogue and original handle until cleanup
+is complete.
+
+Before wide adoption close these concrete ergonomics gaps:
+
+* PostgreSQL `store.open` currently combines first creation and reopening;
+  browser explicitly distinguishes `create` / `openExisting`. Audit lost or
+  restored PostgreSQL state and align explicit initialization semantics before
+  assuming they are equivalent. Never recreate missing committed history.
+  If a breaking API change is needed, do it before first adopters, preserve
+  record compatibility and qualify lost acquisition acknowledgement.
+* The server public connection has host/port/database/user/password/poolSize
+  and its own pool; it is not an existing MikroORM-instance injection or generic
+  TLS/schema/URI config. Validate actual deployment needs before adding only
+  necessary parameters. Exact PostgreSQL 19.0 and paired MikroORM 7.2.14 peers
+  are the tested cohort, not a claim for every database configuration.
+* README first-use still leads to immutable 0.3 while native entries require
+  newer providing versions. Provide one current installed example and a
+  concise lifecycle checklist (install, explicit first creation/reopen,
+  preparation/compatibility, stable facade, update/unknown/close/debt/restart).
+  Keep earlier archives historical. Publish status and source support are
+  separate; do not point a 0.4 consumer at an unavailable browser export.
+* Existing signed EF + GM closure qualification uses a separately wired
+  authority, and the new durable native tests use their own worker. Compose
+  a small **isolated installed-package reference** using the public native
+  store, existing verified EF handoff (Node profile), GM and Resources,
+  one authoritative catalog, useful A/B work, refusal, original cleanup and
+  reconstruction of B. Browser/renderer use the same LMU public seam with
+  browser-appropriate artifact loading, not a claim that Node EF tools execute
+  in browsers. Reuse existing examples and independent oracles; no product
+  repository integration. Check actual package lock, no cross-platform imports
+  or duplicate owners. Include a fresh-reader onboarding task; the independent
+  human A.1 trial is not claimed by agent self-review.
+* Keep adopted contracts, business state, permissions, external effect recovery,
+  artifact storage and inter-device synchronization with their existing owners.
+  The intended use is trusted cooperative finite work; it does not isolate
+  untrusted plugins or resume a dead JavaScript stack.
+
+Estimate for bounded integration improvements 150–450 production LOC only for
+confirmed contract gaps, 250–650 test/reference LOC, 100–250 docs LOC; complexity
+4–6/10, confidence 8/10. Actual product adoption remains separately owned.
+
+### 16.5 Delivery and review record
+
+The source review above found real lifecycle/capacity and portability-evidence
+gaps, rather than a reason to replace IndexedDB with PGlite. Work is separated:
+the smaller revision-compaction design must pass its identity/custody spike
+before production implementation; state-sync projections are selected and
+shared execution is deferred; cross-platform acceptance requires actual
+native results; integration audit/reference must not change a real product.
+Update this ledger with exact commits, runs and any remaining unsupported
+profiles. Pending, skipped or failed native execution is not support evidence.
+
+### 16.6 Reuse review checkpoint and work order (2026-12-13)
+
+Owner follow-up replaces the original era design by the narrower candidate
+above. The original section is preserved in its exact predecessor and the
+[reuse audit](https://github.com/agent-teams-ai/live-module-updates/pull/76#issuecomment-7675016038).
+Independent review must challenge stale intent rebinding, a failed
+pre-reservation attempt, receipt compaction while the serving owner remains
+live, and safe native restart before implementation. A second reviewer must
+challenge state-sync freshness, stop/subscribe ordering, lost notifications
+and ownership separation. Fix proven shared defects at their existing owner.
+
+Work order: (A) complete the three already authorized integration corrections
+in section 16.4 and the existing native Windows diagnosis independently of
+the research; (B) implement the revision-admission discriminator, then
+the smallest common compaction that passes it; (C) integrate optional
+read-only status projections with an exact installed state-sync cohort and
+native two-context tests; (D) defer shared execution until product demand.
+No actual product changes, no production history implementation or new
+LMU dependency is implied by this plan update. The upstream state-sync
+transaction patch is a separate Draft PR and its tests/release remain
+separate. Keep the existing full qualification, admission and review rules.
+
+### 16.7 Approved implementation: explicit durable domain initialization
+
+The owner approved the compact history/state-sync plan and earlier integration
+corrections. First fix the concrete PostgreSQL lifecycle asymmetry, without
+changing the stored v1 record or the common runtime. Replace the candidate
+PostgreSQL combined open with explicit create/openExisting. Bind acquisition
+mode and exact inputs to the original pending owner token, keep same-owner
+retry before duplicate-create refusal, and refuse missing existing state before
+any write. Preserve the existing Linux claim and native commit/readback proof.
+A separate native installed case exercises missing existing, duplicate creation,
+lost creation/reopen acknowledgement and original receipt after reopen. Update
+all maintained candidate consumers and the first-use guide; 0.4.0 remains
+historical and unchanged. No production database migration or product changes.
+Estimated 20–60 production lines and 50–100 tests/docs; verify exact-head CI.
+The history compaction and state-sync projection remain separate increments;
+this slice does not establish either one's native result.
+
+### 16.8 Compact revision-bound implementation candidate
+
+Review rounds before implementation: (1) opaque-ID replay after deletion is
+information loss, so use a permanent installation namespace plus the existing
+mutation revision as an immutable one-use token; (2) reserve before ordinary
+compatibility/planning, not after it, so a refused preparation cannot be
+forgotten and later rebound; (3) current-generation ownership and original
+caller handles are distinct from retired history; break only fully released
+predecessor links, prune the ordinary coordinator and Host handle indices,
+and remove the generation tombstone only under revision-bound admission.
+A separate namespace and schema 2 prevent older schema-1 writers from
+interpreting compacted records. Default lifetime behavior remains unchanged;
+existing domains refuse retention mismatch. No automatic schema migration.
+
+The selected candidate adds an explicit `retention: "recent"` history
+policy and `session.createIntent`. Both native stores persist the same
+record semantics and use their existing transaction. The ordinary updater
+and invocation boundary are still the sole implementation. The compact
+profile serializes updates through settled predecessor cleanup, not ordinary
+work. It preserves the exact current owner and uses the existing reconcile
+path for interrupted reservations. It has count/byte retention rather than a
+wall-clock or era-rotation service. It does not promise uninterrupted new
+admission during a native transaction. A retained original receipt remains
+observable even when the local released handle has been reclaimed. Old
+requests cannot be replanned by silently changing their token.
+
+The installed browser and PostgreSQL campaign shares a new semantic case:
+101 admissions against a three-row journal, including compatibility refusal
+and native reconcile, exact replay/mismatch, useful outputs, bounded record
+and runtime census, stale refusal, original completion stability and reopening
+with a fresh intent. No mocks substitute for actual native persistence.
+The earlier v1 fault/ownership gates stay intact. This initial source is a
+candidate; additional adverse schedules and exact native execution are
+required before the implementation is described as delivered. No products,
+new runtime dependencies or separate storage frameworks are added.
+
+### 16.9 Optional state-sync projection candidate
+
+Reuse the actual published core API, not a second sync engine. The existing
+stores gain only `readStatus` and a shared detached canonical projection.
+This returns no receipt payload, never acquires native domain custody and
+does not authorize execution. Owner-completed mutations publish revision
+hints through the existing BroadcastChannel transport. The installed example
+is the same code snippet maintained in the usage guide, compiled outside
+the checkout with exact LMU bytes and pinned `@statesync/core@1.1.0`
+(candidate registry input, verified at install). No state-sync dependency
+enters the root manifest or ordinary browser consumer. The additional
+native test exercises two actual same-origin pages, A→B, duplicate/stale
+hint, unchanged-head disable, missed-notification refresh and refusal of a
+second serving owner. Observers use a distinct read-only store and never
+own a generation. The upstream state-sync fixes remain separately qualified
+in [PR #1](https://github.com/777genius/state-sync/pull/1). This candidate
+does not qualify SharedWorker, new IPC protocols or multi-owner execution.
+
+### 16.10 Public Host adoption: one installed signed document journey
+
+Scope: compose the existing EF verified artifact generation and GM/Resources fixture with the **published PostgreSQL entry**, not the older private authority fixture. Reuse the exact packed author, registry, verification, composition and native-process support from the existing campaign; add the two unpatched pinned ORM peers to an isolated consumer. No application change, new authority, registry or loader. The child obtains the original real flock, creates A, refuses the signed artifact with an unknown required contribution, publishes B while an A invocation is held, serves the exact A and B outputs, releases A's real asset, closes, and exits. A new process opens the existing domain, reconstructs B and observes the exact previous receipt. Assert actual exits, asset and staging cleanup, lock and package integrity; retain the source and lock digest. The isolated journey adds only fixture composition, not production dependencies.
+
+### 16.11 Review and gate disposition
+
+The explicit-create/reopen and bounded-history changes passed the current strict compiler configurations and repository admission. The native library gate at c2d0485 stopped at Foundation typed lint (nine source diagnostics), before E2E. Refactor the affected state validation, receipt compaction and Host composition without changing their invariants. Print stock typed lint details after an unsuccessful gate for diagnosis. Do not relax a required check. Windows still needs actual Electron launch qualification; Firefox and macOS evidence must be tied to each exact candidate. The state-sync upstream changes retain their own native/CI acceptance; published core 1.1.0 is the independent consumer input until an upstream release is authorized. The previous implementation estimates remain estimates, not assertions of completed qualification. No merge is authorized by passing a subset of these checks.
+
+### 16.12 Native driver and final fixture review checkpoint
+
+On d64542b4, both native Node cohorts executed 163 of 164 tests successfully,
+including the installed browser recent-history campaign, native two-context
+state-sync observer, Linux Electron renderer and actual PostgreSQL Host. The
+single failed test stopped at its existing strict native fixture typed-lint
+census, before the signed public Host journey. Extracted the explicit-open
+and recent-history cases to satisfy the same lint limits without suppression.
+
+Windows proved the exact Electron distribution can start directly, while the
+Playwright 1.65.1 Windows shell-wrapper/inspector path repeatedly failed before
+renderer execution. Use a narrow native test-only driver on Windows: launch the
+verified executable directly (no shell and no debug listener), use the existing
+shared origin/installed byte inventory, Electron's partition protocol handler,
+actual sandboxed BrowserWindows, and the same seven lifecycle/restart oracles.
+The other native drivers reuse the extracted shared cases and profile setup.
+Observe destruction of the actual renderer before settling its outstanding
+command, verify both real application exit codes and exact process identities,
+reopen the original persistent partition, and retain the actual served module
+hashes. No production APIs, dependencies, sandbox flags or gate requirements
+change. Native execution on the new exact head is required before declaring
+Windows supported. The direct protocol evidence records bytes served to the
+fixture, not the previous Playwright response-body observer.
+
+State-sync upstream now also joins the actual coalesced refresh flight and its
+trailing cycle (b2691a5), with a regression test. It remains separate from the
+LMU installed published-core consumer until the upstream candidate qualifies.
+
+### 16.13 Final-review correction packet (2026-12-13)
+
+The exact 7b9fcd29 source completed all four qualification workflows. The
+subsequent review identified four concrete issues in the maintained consumer
+example, its native projection test, the public PostgreSQL receipt oracle,
+and the candidate installation route. Earlier successful evidence is retained
+but does not qualify changed archive bytes.
+
+1. Keep the published state-sync 1.1.0 consumer and narrow read-only seam.
+   Separate successful read health from snapshot application: an equal revision
+   recovers availability without duplicate application; a newer revision must
+   apply successfully; stopping the observer suppresses late health updates.
+   Exercise a one-shot provider read failure, recovery at the same revision,
+   and unchanged apply count/state in the existing two-tab Chromium case.
+2. Require both process reports to contain known, completed original publish-B
+   lookups with committed receipts and generation B before testing exact
+   equality. Identical unknown results must fail, not qualify persistence.
+3. Document the actual candidate archive, matching source and SHA-256, and the
+   distinction from published 0.4.0. No publication is implied.
+4. Re-run all applicable exact-head gates, inspect native evidence and review
+   disposition, then use the ordinary protected merge route only. State-sync
+   upstream PR #1 has separate transaction and refresh-flight qualification.
+
+Scope excludes production LMU runtime/storage/protocol changes, dependency
+upgrades, multi-owner execution, products, releases and gate relaxation.
+Estimated 0 production LOC, 35–75 example/test LOC, 30–65 documentation LOC;
+complexity 3/10, reliability target 9/10, implementation confidence 8/10 before
+native qualification. Review source/lifecycle, adverse-test discrimination,
+and installed artifact provenance separately; do not count queued jobs as pass.
+
+Architecture review: distinguish the durable reservation replay rule from
+public synchronous `startUpdate` replay. Test the interval after a released
+local handle is reclaimed but its completed original is still retained, and
+reopening while the latest receipt remains retained. Receipt observation is
+`session.original`, not another update admission. No reconstructed handle or
+extra persistence is needed.
+
+### 16.14 Asynchronous projection application review
+
+The exact `3797e740` candidate completed [native library checks](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49149967909),
+[native client platforms](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49149968050),
+[packed fixture qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49149968370)
+and [repository admission](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49149968251).
+The independent commit-author-identity status is not green.
+Subsequent review found that a void-typed application callback could return a
+rejecting Promise. Await the callback in the documented consumer before
+recording an applied revision or restored availability; the state-sync engine
+then handles rejection without acknowledging a failed application. Extend the
+same installed two-tab test to reject asynchronously at a newer revision,
+retain the previous projection, and retry the unchanged canonical revision.
+No runtime or dependency changes; approximately 25–45 example/test LOC,
+complexity 2/10, confidence 8/10 pending exact-head native execution.
+
+### 16.15 Observer custody and replacement closure
+
+All four qualification workflows completed successfully on 1d806b94. The
+remaining review finding concerns a callback already in flight when stop is
+called. Use an awaitable stop in the maintained example, not another runtime
+or cancellation protocol. Stop disconnects the actual BroadcastChannel even
+if core has not yet published its unsubscribe, prevents new adapter work,
+and drains the single admitted read/application through settlement. An older
+async applier may finish while stop is pending; starting a replacement that
+writes the same projection is allowed only after stop settles. Health callbacks
+are synchronous; an apply Promise owns all its writes, without detached work
+or reentrant awaiting of its own stop. A nonsettling callback retains custody.
+
+The installed two-tab case holds an older asynchronous application, advances
+the canonical revision, proves stop remains pending, releases it, then starts
+a replacement and verifies the latest projection. A second held-read case
+rejects after stop; drain must still complete, health remains unchanged, and
+replacement observes the latest committed revision. Preserve the previous
+read/apply failure, same-revision recovery, exclusive runtime and notification
+oracles. Review callback settlement, start/stop ownership, native fixture
+ordering and scope together. No production LMU API/storage changes or new
+runtime dependency; 25–50 example LOC and 50–90 test LOC, complexity 4/10,
+confidence 8/10 pending exact-head gates. The separately qualified upstream
+state-sync PR #1 is merged as 135f794b; LMU continues using published core 1.1.0.
+No release or branch protection change is included.
+
+### 16.16 Exact native gate correction and schema-2 recovery prerequisite
+
+On 4f7826c6, repository admission, packed fixture and native client platform
+workflows passed. Both native library jobs stopped in compilation with TS2345
+at the two projection helper control calls; they passed strings instead of
+the maintained command envelopes. Correct those calls without suppressing any
+typecheck or changing the test oracle; no native projection pass is claimed
+for that head. Observe the stop promise rejection immediately while retaining
+its actual settlement for the test assertions.
+
+The subsequent architecture review identified the deployment boundary:
+schema 2 is committed at creation, before attachment, and the merge-base
+reader intentionally rejects it. This is an opt-in, not a schema migration.
+Require an already qualified schema-2 recovery artifact, configuration, lock
+and candidate closure before first creation. Recovery reopens the original
+installation; no reset or schema downgrade. Existing schema-1 domains and
+runtime ownership are unchanged. The existing recent-history/reopen campaign
+qualifies same-schema restart, not backward-compatible downgrade. The adoption
+owner must qualify its own recovery artifact before production opt-in.

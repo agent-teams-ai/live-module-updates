@@ -130,7 +130,8 @@ export class BrowserAuthorityDatabase implements AuthorityPersistence {
       claim.check();
       if (!previous) {
         if (mode === "existing") { throw new BrowserAuthorityRefused("domain-missing", "Reopening requires the original durable domain"); }
-        const state: DomainState = { schemaVersion: 1, domainId, incarnation, initial, history, epoch: "1", owner,
+        const state: DomainState = { schemaVersion: history.retention === "recent" ? 2 : 1,
+          ...(history.retention === "recent" ? { intentNamespace: owner } : {}), domainId, incarnation, initial, history, epoch: "1", owner,
           released: false, revision: "1", basisRevision: "0", candidate: initial,
           head: { generationId: initial.generationId, revision: "0" }, enabled: true, originals: [] };
         return { result: state, write: state };

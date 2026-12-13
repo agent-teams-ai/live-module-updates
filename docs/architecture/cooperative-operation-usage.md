@@ -299,7 +299,7 @@ synchronous commit. A failed or unresolved database mutation keeps admission
 closed until reconciliation. Pure invocations use the exclusive local canonical
 projection; this profile does not continuously monitor database connectivity.
 
-Before `store.open`, the process supervisor must acquire an exclusive Linux
+Before `store.create` or `store.openExisting`, the process supervisor must acquire an exclusive Linux
 `flock` on the domain's stable regular file and exec the actual serving process
 without an intermediate lock-owning parent. Supply its inherited descriptor
 and absolute canonical path as `lock`. The adapter verifies the descriptor,
@@ -317,13 +317,14 @@ import { openPostgresAuthorityStore } from "live-module-updates/postgres";
 
 const store = await openPostgresAuthorityStore(connection);
 await store.install(); // explicit deployment step, before opening sessions
-const session = await store.open({
+const domain = {
   domainId: "document-analysis",
   incarnation: "document-analysis-v1",
   initial: originalInitialDescriptor,
   history: { maxAttempts: 512, maxBytes: 4 * 1024 * 1024 },
   lock: inheritedExclusiveProcessLock,
-});
+};
+const session = firstCreation ? await store.create(domain) : await store.openExisting(domain);
 const attached = await session.attach({ preparation, compatibility, limits });
 if (attached.status === "attached") {
   const result = await attached.runtime.invoke(input);
@@ -331,6 +332,9 @@ if (attached.status === "attached") {
 }
 ```
 
+`firstCreation` is an explicit application installation decision, never inferred from a failed reopen.
+`create` refuses an existing record; `openExisting` refuses a missing record without
+resetting history. This replaces the 0.4.0 combined `open` API in the 0.5.0 candidate.
 `connection`, descriptors, ports, limits and lock in this fragment are the
 Host's typed inputs, not defaults to copy into a product. The executable
 installed consumer is the acceptance source. `initial` must remain the
@@ -339,8 +343,8 @@ validates that baseline, incarnation, lock identity and lifetime limits. It
 reconstructs the stored current descriptor, never the caller's replacement for
 it. Changing these inputs is not an implicit migration or capacity reset.
 
-If `store.open` loses the acquisition result, keep that same store and retry
-`open` with the exact original inputs. It retains the original owner token and
+If a domain acquisition loses its result, keep that same store and retry
+the same method with the exact original inputs. It retains the original owner token and
 native claim and resolves that acquisition idempotently; changing its payload
 or closing the store cannot discard uncertain ownership. A definite profile
 refusal releases the local claim. Repeated acquisition is not permission to
@@ -363,7 +367,7 @@ checks the current epoch, basis, head and enabled state under the same domain
 row lock; the exact receipt and new head commit together. Neither candidate
 evaluation nor physical resource cleanup runs in that transaction.
 
-The lifetime envelope is explicit: 1–4,096 original attempts and 1,024–16,777,216
+The default lifetime envelope is explicit: 1–4,096 original attempts and 1,024–16,777,216
 reserved UTF-8 bytes. Failed or interrupted preparations consume their original
 reservation. These bytes bound reserved history payload; the canonical record
 also permits 8 KiB of fixed metadata. They do not bound PostgreSQL disk, WAL or
@@ -390,6 +394,81 @@ invalidates earlier uncommitted preparation reservations. Merely observing an
 old receipt through `original` or an individual handle is not equivalent to
 restoring current Host admission. `inspect()` separates serving, pending calls,
 uncertain mutations, current head and retained history.
+
+### Optional recent history for long-lived domains
+
+For a newly created durable domain, both native stores accept
+`history: { maxAttempts: 64, maxBytes: 1_048_576, retention: "recent" }`.
+This selects record schema 2. Existing schema-1 domains retain their original
+lifetime contract; they cannot be reopened under a different retention policy.
+There is no implicit migration, history reset, new history epoch, or separate
+database. A deployment that needs conversion must explicitly select and
+qualify a migration while preserving the installed domain identity.
+
+**Deployment and recovery prerequisite.** Schema 2 is committed by explicit
+creation, before runtime attachment. An older schema-1-only Host refuses that
+record; rolling back the executable to such a Host does not recover service.
+Before first opting in, retain a verified schema-2-capable installed package,
+compatible Host configuration, dependency lock and committed candidate artifacts
+for the same native profile. Qualify reopening that installation with those
+inputs, including after interrupted initialization. If deployment fails after
+creation, recover using a compatible artifact and `openExisting` against the
+same domain/incarnation. Do not delete, recreate, downgrade or relabel the
+record, reset history or restore stale state to make an old reader accept it.
+If this recovery prerequisite is not met, keep the lifetime/schema-1 profile.
+This is not a supported schema downgrade or migration.
+
+After successful attachment, capture the original update intent once:
+
+```ts
+const intent = session.createIntent({
+  closureId: approvedArtifactIdentity,
+  contract: { id: "document-analysis", revision: "1" },
+  profile: "cooperative-operation-v1",
+});
+const started = attached.runtime.startUpdate(intent);
+if (started.status !== "refused") {
+  const first = await started.handle.firstPublication;
+  // Keep the original intent and handle. Never issue a fresh intent for a retry.
+  const final = await started.handle.completion;
+}
+```
+
+The authority's existing monotonically increasing revision and permanent
+installation namespace bind the attempt and physical generation. Only the
+current revision can admit a previously unseen intent; a fresh plan is a
+different operation, not a retry of the old one. Keep the closure identity
+independent of this generated generation identity. Compatibility/preparation
+must resolve the approved closure, not assume that the generation string is
+an artifact version.
+
+The new profile serializes updates per domain through original predecessor
+release, without resetting the active runtime. In-flight invocations keep
+their existing generation. New ordinary admission can pause during native
+commit/reconciliation, just as with the lifetime profile. Runtime limits
+need at least two attempt slots. If an update is pending or old cleanup
+remains, do not reissue: wait for its original observation and complete the
+eligible cleanup. After an incompatible/failed attempt that reserved but
+never published, `session.reconcile()` fences the interrupted reservation
+before the next new update. Unknown publication must likewise be reconciled.
+An admitted intent reserves its durable receipt capacity before preparation.
+
+The journal keeps the newest terminal originals within its count and
+reserved-byte bounds; unfinished originals cannot be discarded. New
+reservation atomically reclaims the oldest eligible rows when needed.
+The current descriptor survives even if its original receipt expires.
+Old exact original lookup can return `unknown` after compaction; this
+is not evidence of rejection, absence of a business effect or permission to
+run the old update again. A retained local handle preserves its first and
+completion observations; once the runtime has reclaimed a released local
+record, use `session.original` for retained durable history. A stale intent
+refuses before preparation, including after restart. Only released local
+owners and their settled history are removed from the runtime indices.
+A caller retaining its own handles owns those references. No minimum
+wall-clock retention or arbitrary external effect recovery is claimed.
+
+Native installed acceptance is recorded in the exact-source qualification
+ledger; source availability alone does not establish a passed profile.
 
 ### Closing and the supported restart boundary
 
@@ -506,9 +585,7 @@ Use the returned ordinary `runtime.invoke`, `startUpdate` and handles. Initial
 and candidate preparation retain their original owners, and a disabled session
 returns `{ status: "disabled" }` from `attach` without opening preparation.
 `setEnabled`, `invalidateBasis`, `original`, `reconcile`, `close` and
-`retryCleanup` have the shared Host meanings. The persisted lifetime count/byte
-[envelope and original-request rules](#original-requests-bounds-and-recovery)
-also apply here: reload does not refresh capacity or permit a used generation ID.
+`retryCleanup` have the shared Host meanings. The same default lifetime or explicitly selected [recent-history profile](#optional-recent-history-for-long-lived-domains) applies here. Reload does not reset history, revision or installation identity.
 
 The adapter reserves an original before candidate preparation and commits head
 and receipt in one IndexedDB readwrite transaction. It waits for transaction
@@ -520,6 +597,128 @@ and the [Storage Standard](https://storage.spec.whatwg.org/) for persistence and
 eviction boundaries. Native receipts qualify the exact providing artifact and
 selected browser; changed inputs or a stronger profile require their own
 execution evidence.
+
+### Observe a durable domain from another tab
+
+`store.readStatus(domainId)` reads only the canonical committed projection.
+It does not acquire a domain claim, construct a runtime, publish a candidate,
+or expose its original receipt payloads. `revision` includes durable changes
+such as disabling a domain; head revision alone is insufficient. An absent
+record returns undefined. A newly created installation must use its own
+incarnation; do not silently reset a reader after restoring stale data.
+This observation is also available on the PostgreSQL store.
+
+Applications may opt into the existing [state-sync core](https://github.com/777genius/state-sync)
+for browser or Electron-renderer UI projections. It is not a dependency of
+the ordinary LMU package. The following maintained example is compiled
+against an actual separately installed state-sync consumer in native CI:
+
+<!-- lmu-state-sync-example:start -->
+```ts
+import { createRevisionSync, isCanonicalRevision } from "@statesync/core";
+import type { BrowserAuthorityStore, DurableStatus } from "live-module-updates/browser";
+
+export function observeDomain(store: Pick<BrowserAuthorityStore, "readStatus">, options: {
+  readonly domainId: string;
+  readonly incarnation: string;
+  readonly topic: string;
+  readonly apply: (status: DurableStatus) => void | Promise<void>;
+  readonly available: () => undefined;
+  readonly unavailable: (cause: unknown) => undefined;
+}) {
+  let appliedRevision: string | undefined;
+  let stopped = false;
+  let disconnect: (() => void) | undefined;
+  let pending: Promise<unknown> | undefined;
+
+  // The installed core serializes reads and applications. Publish the actual
+  // operation before calling application code, so stop can drain either phase.
+  function track<T>(operation: () => Promise<T>): Promise<T> {
+    const flight = Promise.resolve().then(operation);
+    pending = flight;
+    return flight.finally(() => {
+      if (pending === flight) { pending = undefined; }
+    });
+  }
+
+  const sync = createRevisionSync<DurableStatus>({
+    topic: options.topic,
+    subscriber: {
+      async subscribe(handler) {
+        if (stopped) { return () => {}; }
+        const channel = new BroadcastChannel(options.topic);
+        channel.onmessage = (event: MessageEvent<unknown>) => {
+          const value = event.data;
+          if (typeof value === "object" && value !== null && "revision" in value
+            && isCanonicalRevision(value.revision)) {
+            handler({ topic: options.topic, revision: value.revision });
+          }
+        };
+        // Own the exact channel even before core finishes awaiting subscribe.
+        const close = () => {
+          if (disconnect === close) { disconnect = undefined; channel.close(); }
+        };
+        disconnect = close;
+        return close;
+      },
+    },
+    provider: {
+      getSnapshot: () => track(async () => {
+        if (stopped) { throw new Error("Observer stopped"); }
+        const status = await store.readStatus(options.domainId);
+        if (status === undefined || status.incarnation !== options.incarnation
+          || !isCanonicalRevision(status.revision)) {
+          throw new Error("The original LMU installation is unavailable");
+        }
+        // Equal revisions are not applied again by state-sync. A validated read
+        // of the already displayed revision nevertheless restores read health.
+        if (!stopped && status.revision === appliedRevision) { options.available(); }
+        return { revision: status.revision, data: status };
+      }),
+    },
+    applier: { apply: envelope => track(async () => {
+      if (stopped) { return; }
+      await options.apply(envelope.data);
+      if (!stopped) {
+        appliedRevision = envelope.revision;
+        options.available();
+      }
+    }) },
+    onError: context => { if (!stopped) { options.unavailable(context.error); } },
+  });
+  return {
+    ...sync,
+    async stop() {
+      if (!stopped) { stopped = true; disconnect?.(); sync.stop(); }
+      // Settlement, not success, ends custody of the old callback.
+      await pending?.then(() => undefined, () => undefined);
+    },
+  };
+}
+```
+<!-- lmu-state-sync-example:end -->
+
+Use a topic scoped to the stable installation/domain and shared storage
+partition. Open an observer store, call `observeDomain`, and await its
+`start()`. The serving application's existing update/control completion
+path sends a revision hint through BroadcastChannel only after it knows
+the native outcome and canonical status. No snapshot from a peer is trusted
+as a write. On wake/reconnect, refresh explicitly; mark displayed state
+unavailable if the provider cannot read the original installation. A successful
+read of the already displayed revision restores availability without applying
+the snapshot again; newer revisions restore it only after successful application,
+including completion of an asynchronous applier. Rejecting that application
+leaves the previous revision intact so a later refresh can retry.
+Await `observer.stop()` before closing its store or starting a replacement
+observer that writes the same projection. It disconnects immediately, refuses
+new callback work and waits for an already admitted read or application to
+settle; repeated stops join that drain. An application callback must include
+all of its writes in the returned Promise (no detached work), and must not
+await its own observer's stop. Availability callbacks are synchronous and
+nonthrowing. There is no forced cancellation of a nonsettling callback.
+The caller owns mount/unmount sequencing. Same-origin windows remain within
+the same trust boundary. This is a read-only UI projection, not concurrent execution,
+remote RPC, a security isolation mechanism, or replacement of the Web Lock.
 
 ### Shutdown, connection loss and Desktop placement
 

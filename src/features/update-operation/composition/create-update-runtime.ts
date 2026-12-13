@@ -8,7 +8,7 @@ import {
 import type { UpdateAuthority } from "../application/ports/authority.ts";
 import type { InvocationOutcome, ModuleEntry } from "../application/ports/invocation.ts";
 import type { CleanupReport } from "../application/ports/lifetime.ts";
-import type { CompatibilityPort, PreparationPort } from "../application/ports/preparation.ts";
+import type { CompatibilityPort, PreparationContext, PreparationPort } from "../application/ports/preparation.ts";
 
 export interface InitialGeneration<Args extends readonly unknown[], Result> {
   readonly candidate: CandidateDescription;
@@ -52,6 +52,12 @@ function captureAdoption<Args extends readonly unknown[], Result>(input: Adoptio
  * failures occur before that transfer; the caller must close its untransferred owner.
  */
 export function createUpdateRuntime<Args extends readonly unknown[], Result>(input: UpdateRuntimeOptions<Args, Result>): UpdateRuntime<Args, Result> {
+  return createRuntimeParts(input).runtime;
+}
+
+/** Internal composition: the ordinary entry never exposes compaction. */
+export function createRuntimeParts<Args extends readonly unknown[], Result>(input: UpdateRuntimeOptions<Args, Result>,
+  beforePlan?: (context: PreparationContext) => Promise<void>) {
   const domainId = input.domainId;
   if (typeof domainId !== "string" || domainId.length === 0) {throw new TypeError("domainId must be a nonempty string");}
   const { maxAttempts, maxCandidates, maxRetainedPredecessors, maxActiveWork } = input.limits;
@@ -107,12 +113,14 @@ export function createUpdateRuntime<Args extends readonly unknown[], Result>(inp
     domainId, authority, compatibility, preparation, invocation, limits,
     initial: { candidate: initialRequest.candidate, control: attached.control },
     ...(adoption ? { adoption } : {}),
+    ...(beforePlan === undefined ? {} : { beforePlan }),
   });
-  return Object.freeze({
+  const runtime: UpdateRuntime<Args, Result> = Object.freeze({
     invoke: invocation.invoke,
     startUpdate: coordinator.startUpdate,
     inspect: coordinator.inspect,
     close: coordinator.close,
     retryCleanup: coordinator.retryCleanup,
   });
+  return { runtime, compact: coordinator.compact };
 }

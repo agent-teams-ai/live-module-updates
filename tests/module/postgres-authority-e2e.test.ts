@@ -21,6 +21,7 @@ import { capacityNames, runCapacityCases } from "./postgres-capacity-cases.ts";
 import { historyNames, runHistoryCases } from "./postgres-history-cases.ts";
 import { historyNativeNames, runHistoryNativeCases } from "./postgres-history-native-cases.ts";
 import { preparePostgresFixture } from "./postgres-package-fixture.ts";
+import { runPublicHostDocument } from "./postgres-public-host-document.ts";
 import { installedArtifactReference as reference, installedPluginInputs } from "./postgres-plugin-inputs.ts";
 
 type NativeRegistry = Awaited<ReturnType<typeof createEfRegistry>>;
@@ -220,6 +221,8 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
     registryConstructionStarted = true;
     registry = await createEfRegistry(publisher, tools);
     const input = await installedInputs(fixture, registry, tools);
+    await runPublicHostDocument(fixture, cluster, input);
+    context.diagnostic("Installed public PostgreSQL Host + EF + GM + Resources journey and restart passed");
     const installedRows = await runInstalledCases(campaign, input, async progress => {
       context.diagnostic(progress.at(-1)?.name ?? "installed lifecycle campaign");
       await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows: [...ordinaryRows, ...progress] }, null, 2) + "\n");

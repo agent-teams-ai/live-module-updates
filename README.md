@@ -24,18 +24,37 @@ the central trusted publishing route recorded in
 
 ## Start with one useful update
 
-Use the [installed 0.3 example](docs/architecture/cooperative-operation-usage.md#install-and-exercise-the-retained-private-03-archive) to
-download and install the exact archive in an empty directory, keep an A call alive,
-publish B, serve a new call through B and finish the original call through A.
-The maintained example also qualifies initial-owner cleanup and a definite
-publication refusal. No product repository is needed for this path.
+Start with the [current durable Host examples](docs/architecture/cooperative-operation-usage.md#selected-single-host-postgresql-authority)
+for PostgreSQL or [browser](docs/architecture/cooperative-operation-usage.md#browser-local-durable-authority).
+The published 0.4.0 has the earlier PostgreSQL `open` API. The examples below
+require the 0.5.0 candidate, with explicit `create` / `openExisting` on both
+durable entries. Until that version is published, obtain its installed archive
+from the [Native library checks workflow](https://github.com/agent-teams-ai/live-module-updates/actions/workflows/ci.yml):
+choose a successful run for the exact candidate commit and download its
+`native-library-evidence` artifact. Extract the ZIP; in `postgres-authority/`,
+check `archive-provenance.json` for the expected `sourceCommit`, archive name
+and SHA-256, and verify the archive digest before installation in your consumer:
+
+```sh
+npm install /path/to/postgres-authority/live-module-updates-0.5.0.tgz
+```
+
+This is a qualified candidate archive, not an npm publication. The published
+0.4.0 can instead be installed with `npm install live-module-updates@0.4.0`. Select first
+creation only during explicit installation; never fall back to creation
+after a missing or failed reopen. Attach the stored candidate before serving;
+keep the original update handle through unknown publication and cleanup.
+Close sessions before closing the store. No product repository is needed for
+the maintained installed-package tests. The
+[0.3 example](docs/architecture/cooperative-operation-usage.md#install-and-exercise-the-retained-private-03-archive)
+is an immutable historical ordinary-root example, not a native Host quickstart.
 
 | What you own | Next route |
 | --- | --- |
-| An ordinary cooperative application | [Installed 0.3 example](docs/architecture/cooperative-operation-usage.md#install-and-exercise-the-retained-private-03-archive), then [three Host ports and authority laws](docs/architecture/cooperative-operation-usage.md) |
+| An ordinary cooperative application | [Current usage and Host ports](docs/architecture/cooperative-operation-usage.md); historical standalone 0.3 archive remains available |
 | A GM-composed feature graph | [Composed Document reference](tests/qualification/composed-document/README.md); GM retains composition and runtime ownership |
 | Signed extension delivery | [Signed EF qualification](docs/research/foundation-qualification-matrix.md#3d-signed-ef-artifact-through-the-complete-operation); EF retains verification and artifact preparation |
-| PostgreSQL authority on the selected Linux Host | [Published optional PostgreSQL entry](docs/architecture/cooperative-operation-usage.md#selected-single-host-postgresql-authority); supply preparation and compatibility |
+| PostgreSQL authority on the selected Linux Host | [Versioned optional PostgreSQL entry](docs/architecture/cooperative-operation-usage.md#selected-single-host-postgresql-authority); supply preparation and compatibility |
 | Browser-local durable authority | [Browser API and ownership](docs/architecture/cooperative-operation-usage.md#browser-local-durable-authority); provided by 0.5.0, with qualified Chromium and Linux Electron renderer profiles |
 | Durable or native resources | [Owner/profile map](docs/architecture/agent-module-reference.md); choose the PostgreSQL/process or Electron/Linux evidence explicitly |
 | An update that refused, remains unknown or has cleanup debt | [Public-fact runbooks](docs/architecture/cooperative-operation-usage.md#diagnosing-and-recovering-an-operation) |

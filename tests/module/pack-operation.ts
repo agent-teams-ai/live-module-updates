@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { basename, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -12,7 +13,20 @@ export const digest = (bytes: Uint8Array | string) => createHash("sha256").updat
 export const nativeNodeVersions: readonly string[] = Object.freeze(["24.22.3", "26.12.1"]);
 
 export function run(command: string, args: readonly string[], cwd: string, status = 0): string {
-  const result = spawnSync(command, args, { cwd, encoding: "utf8", timeout: 60_000, maxBuffer: 2 * 1024 * 1024 });
+  // Windows npm and package-manager .cmd shims are not native executables.
+  // Invoke the selected installed CLI directly, without a shell.
+  let executable = command; let argumentsForProcess = args;
+  if (process.platform === "win32" && command === "npm") {
+    executable = process.execPath;
+    argumentsForProcess = [join(dirname(process.execPath), "node_modules", "npm", "bin", "npm-cli.js"), ...args];
+  } else if (process.platform === "win32" && command === compiler) {
+    const manifest = object(JSON.parse(readFileSync(join(root, "node_modules", "typescript", "package.json"), "utf8")));
+    const entry = object(manifest["bin"])["tsc"]; assert.ok(typeof entry === "string");
+    const selected = join(root, "node_modules", "typescript", entry);
+    if (selected.endsWith(".exe")) { executable = selected; }
+    else { executable = process.execPath; argumentsForProcess = [selected, ...args]; }
+  }
+  const result = spawnSync(executable, argumentsForProcess, { cwd, encoding: "utf8", timeout: 60_000, maxBuffer: 2 * 1024 * 1024 });
   assert.equal(result.error, undefined);
   assert.equal(result.signal, null);
   assert.equal(result.status, status, result.stdout + result.stderr);

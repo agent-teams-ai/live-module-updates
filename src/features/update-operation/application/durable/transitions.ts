@@ -1,7 +1,7 @@
 import type { PublicationReceipt, PublicationRequest, PublicationResult } from "../models.ts";
 import type { OriginalLookup } from "./contract.ts";
 import {
-  basis, charge, increment, interruptReservations, originalFor, reservedBytes, sameRequest, utf8ByteLength, type DomainState,
+  basis, charge, increment, intentRevision, interruptReservations, originalFor, reservedBytes, sameRequest, utf8ByteLength, type DomainState,
 } from "./state.ts";
 
 function assertOwner(state: DomainState, owner: string, epoch: string): void {
@@ -16,6 +16,18 @@ export function lookupOriginal(state: DomainState, attemptId: string): OriginalL
     status: "known", request: original.request, disposition: original.disposition,
     ...(original.receipt === undefined ? {} : { receipt: original.receipt }),
   };
+}
+
+function compactForReservation(state: DomainState, request: PublicationRequest, allocation: number): void {
+  if (state.schemaVersion !== 2) { return; }
+  if (intentRevision(state, request) !== state.revision) { throw new Error("The original update intent is stale or invalid"); }
+  if (state.originals.some(value => value.disposition === "reserved")) { throw new Error("Reconcile the previous original before admitting another update"); }
+  // Keep the newest receipts within the same count/byte budget. Revision
+  // equality still refuses an old token after its terminal row is reclaimed.
+  if (allocation <= state.history.maxBytes) {
+    while (state.originals.length > 0 && (state.originals.length >= state.history.maxAttempts
+      || reservedBytes(state) + allocation > state.history.maxBytes)) { state.originals.shift(); }
+  }
 }
 
 /** Apply only inside the native owner's atomic transaction, before any candidate preparation. */
@@ -35,8 +47,9 @@ export function reserveOriginal(state: DomainState, domain: string, owner: strin
     throw new Error("The candidate generation identity was already used");
   }
   const allocation = charge(request);
+  compactForReservation(state, request, allocation);
   if (state.originals.length >= state.history.maxAttempts || reservedBytes(state) + allocation > state.history.maxBytes) {
-    throw new Error("The durable lifetime history capacity is exhausted");
+    throw new Error(state.schemaVersion === 1 ? "The durable lifetime history capacity is exhausted" : "The durable recent history capacity is exhausted");
   }
   state.originals.push({ request, epoch, charge: allocation, disposition: "reserved" }); revision(state);
 }

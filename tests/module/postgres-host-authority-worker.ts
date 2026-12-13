@@ -22,9 +22,11 @@ const connection: PostgresAuthorityConnection = { host: string(connectionInput["
 const lock = string(input["lock"]); const resource = string(input["resource"]); const domainId = string(input["domain"]);
 const history = object(input["history"]);
 const options: PostgresDomainOptions = { domainId, incarnation: "incarnation/1", initial: candidate("A"),
-  history: { maxAttempts: number(history["maxAttempts"]), maxBytes: number(history["maxBytes"]) }, lock: { path: lock, fd: 3 } };
+  history: { maxAttempts: number(history["maxAttempts"]), maxBytes: number(history["maxBytes"]),
+    ...(history["retention"] === "recent" ? { retention: "recent" as const } : {}) }, lock: { path: lock, fd: 3 } };
 const store = await openPostgresAuthorityStore(connection);
 if (input["install"] !== false) { await store.install(); }
+const selectedOpen = input["install"] === false ? store.openExisting : store.create;
 let session: PostgresHostSession | undefined; let runtime: UpdateRuntime<[string], string> | undefined;
 let compatible = true; let cleanupDebt = false; let requiredBasis: string | undefined;
 const held = new Map<string, PromiseWithResolvers<void>>();
@@ -63,8 +65,10 @@ const preparation: PreparationPort<[string], string> = {
 };
 async function command(message: Record<string, unknown>): Promise<unknown> {
   switch (message["command"]) {
-    case "open": session = await store.open(options); return session.inspect();
-    case "open-different": return await store.open({ ...options, history: { ...options.history, maxAttempts: options.history.maxAttempts + 1 } });
+    case "open": session = await selectedOpen(options); return session.inspect();
+    case "open-different": return await selectedOpen({ ...options, history: { ...options.history, maxAttempts: options.history.maxAttempts + 1 } });
+    case "create": session = await store.create(options); return session.inspect();
+    case "existing": session = await store.openExisting(options); return session.inspect();
     case "attach": {
       const attached = await requiredSession().attach({ preparation, compatibility: { check: context => compatible && (requiredBasis === undefined || context.current.basis === requiredBasis)
         ? { status: "compatible" } : { status: "refused", reason: "schema-changed" } },
@@ -73,11 +77,16 @@ async function command(message: Record<string, unknown>): Promise<unknown> {
       return { status: attached.status, inspect: requiredSession().inspect() };
     }
     case "update": {
-      const result = requiredRuntime().startUpdate({ attemptId: string(message["attempt"]), candidate: candidate(string(message["generation"])) });
+      const description = candidate(string(message["generation"]));
+      const result = requiredRuntime().startUpdate({ attemptId: string(message["attempt"]), candidate: message["closure"] === undefined
+        ? description : { ...description, closureId: string(message["closure"]) } });
       if (result.status === "refused") { return result; }
       handles.set(result.handle.attemptId, result.handle);
       return { status: result.status, first: await result.handle.firstPublication, snapshot: result.handle.inspect() };
     }
+    case "create-intent": return requiredSession().createIntent({ closureId: string(message["closure"]), contract: { id: "text", revision: "1" }, profile: "cooperative-operation-v1" });
+    case "completion": { const handle = handles.get(string(message["attempt"])); assert.ok(handle); return await handle.completion; }
+    case "forget-handle": return handles.delete(string(message["attempt"]));
     case "invoke": return await requiredRuntime().invoke(string(message["text"]));
     case "inspect": return { host: requiredSession().inspect(), runtime: runtime?.inspect(), captures, prepared, released };
     case "original": return await requiredSession().original(string(message["attempt"]));
@@ -127,7 +136,7 @@ if (isMainThread) {
   emit({ ready: true, pid: process.pid });
 } else {
   let observation: unknown;
-  try { const duplicate = await store.open(options); await duplicate.close(); observation = { opened: true }; }
+  try { const duplicate = await store.openExisting(options); await duplicate.close(); observation = { opened: true }; }
   catch (cause) { observation = { opened: false, error: failure(cause) }; }
   await store.close(); assert.ok(parentPort); parentPort.postMessage(observation, []);
 }

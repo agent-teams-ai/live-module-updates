@@ -11,7 +11,7 @@ export function captureCustody<Args extends readonly unknown[], Result>(
 }
 
 export function durablePreparation<Args extends readonly unknown[], Result>(
-  session: AuthoritySession, port: PreparationPort<Args, Result>,
+  session: AuthoritySession, port: PreparationPort<Args, Result>, reserveBeforePrepare = true,
 ): PreparationPort<Args, Result> {
   return Object.freeze({ open: (context: PreparationContext): PreparationCustody<Args, Result> => {
     // Capture the original inert owner first; no external acquisition is allowed in open().
@@ -20,7 +20,7 @@ export function durablePreparation<Args extends readonly unknown[], Result>(
     return Object.freeze({
       prepare: () => {
         original ??= (async () => {
-          await session.reserve({ domainId: context.domainId, ...context.request, expectedHead: context.baseline.head, basis: context.baseline.basis });
+          if (reserveBeforePrepare) { await session.reserve({ domainId: context.domainId, ...context.request, expectedHead: context.baseline.head, basis: context.baseline.basis }); }
           return await owner.prepare();
         })();
         return original;

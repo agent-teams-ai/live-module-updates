@@ -81,7 +81,8 @@ const preparation: PreparationPort<[string], string> = {
 function domainOptions(message: Record<string, unknown>): BrowserDomainOptions {
   const history = record(message["history"]);
   return { domainId: string(message["domain"]), incarnation: string(message["incarnation"] ?? "incarnation/1"),
-    initial: candidate(string(message["initial"] ?? "A")), history: { maxAttempts: number(history["maxAttempts"]), maxBytes: number(history["maxBytes"]) } };
+    initial: candidate(string(message["initial"] ?? "A")), history: { maxAttempts: number(history["maxAttempts"]), maxBytes: number(history["maxBytes"]),
+      ...(history["retention"] === "recent" ? { retention: "recent" as const } : {}) } };
 }
 async function openDomain(message: Record<string, unknown>, existing: boolean) {
   const input = domainOptions(message);
@@ -106,7 +107,9 @@ async function createSibling(message: Record<string, unknown>) {
   return { status: attached.status, host: siblingSession.inspect() };
 }
 async function update(message: Record<string, unknown>) {
-  const result = requiredRuntime().startUpdate({ attemptId: string(message["attempt"]), candidate: candidate(string(message["generation"])) });
+  const description = candidate(string(message["generation"]));
+  const result = requiredRuntime().startUpdate({ attemptId: string(message["attempt"]), candidate: message["closure"] === undefined
+    ? description : { ...description, closureId: string(message["closure"]) } });
   if (result.status === "refused") { return result; }
   handles.set(result.handle.attemptId, result.handle);
   return { status: result.status, first: await result.handle.firstPublication, snapshot: result.handle.inspect() };
@@ -179,6 +182,9 @@ const actions: Readonly<Record<string, (message: Record<string, unknown>) => unk
   "invoke-sibling": message => { check(siblingRuntime !== undefined, "attach the sibling first"); return siblingRuntime.invoke(string(message["text"])); },
   "close-sibling": () => requiredSibling().close(),
   update, invoke: message => requiredRuntime().invoke(string(message["text"])), inspect, ping,
+  "create-intent": message => requiredSession().createIntent({ closureId: string(message["closure"]), contract: { id: "text", revision: "1" }, profile: "cooperative-operation-v1" }),
+  completion: message => { const handle = handles.get(string(message["attempt"])); check(handle !== undefined, "original update handle is absent"); return handle.completion; },
+  "forget-handle": message => handles.delete(string(message["attempt"])),
   "first-publication": message => {
     const original = handles.get(string(message["attempt"])); check(original !== undefined, "original update handle is absent");
     return original.firstPublication;

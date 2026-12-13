@@ -7,3 +7,4 @@ export type {
   ExclusiveProcessLock, PostgresAuthorityConnection, PostgresDomainOptions,
   PostgresHistoryLimits, PostgresHostCloseResult, PostgresHostSnapshot, PostgresOriginalLookup,
 } from "./features/update-operation/adapters/postgres/contract.ts";
+export type { DurableStatus } from "./features/update-operation/adapters/postgres/contract.ts";

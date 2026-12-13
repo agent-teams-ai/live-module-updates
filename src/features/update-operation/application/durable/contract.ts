@@ -2,16 +2,30 @@ import type { CandidateDescription, Head, PublicationReceipt, PublicationRequest
 import type { DomainState } from "./state.ts";
 
 export interface HistoryLimits {
-  /** Lifetime originals, including failed/interrupted preparations. Restart never resets this limit. */
+  /** Default is lifetime history. Recent history is explicit, with revision-bound update intents. */
+  readonly retention?: "recent";
+  /** Retained originals, including failed/interrupted preparations. Restart never resets the journal. */
   readonly maxAttempts: number;
   /** Reserved worst-case UTF-8 receipt bytes; not database/WAL/disk accounting. */
   readonly maxBytes: number;
+}
+
+/** Canonical committed metadata only. Reading it never acquires a serving owner. */
+export interface DurableStatus {
+  readonly domainId: string;
+  readonly incarnation: string;
+  readonly revision: string;
+  readonly candidate: CandidateDescription;
+  readonly head: Head;
+  readonly enabled: boolean;
 }
 
 export interface HostSnapshot {
   readonly domainId: string;
   readonly incarnation: string;
   readonly ownerEpoch: string;
+  /** Monotonic durable mutation revision, distinct from the committed head revision. */
+  readonly revision: string;
   readonly candidate: CandidateDescription;
   readonly head: Head;
   readonly basis: string;

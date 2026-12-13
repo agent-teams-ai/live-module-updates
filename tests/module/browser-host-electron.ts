@@ -1,16 +1,17 @@
 import assert from "node:assert/strict";
-import type { ChildProcess } from "node:child_process";
+import { spawnSync, type ChildProcess } from "node:child_process";
 import { cp, mkdir, readFile, realpath, writeFile } from "node:fs/promises";
-import { join, relative } from "node:path";
+import { isAbsolute, join, relative } from "node:path";
 import { _electron, type ElectronApplication } from "playwright";
 import { afterBrowserRestart, contentionAndDebt, realmLoss, usefulOverlap } from "./browser-host-cases.ts";
-import { browserHostOrigin, connectBrowserHost, type BrowserHostFixture } from "./browser-host-fixture.ts";
-import { selectedElectron } from "./desktop-inputs.ts";
+import { browserHostInputs, browserHostOrigin, connectBrowserHost, type BrowserHostFixture } from "./browser-host-fixture.ts";
+import { selectedBrowserElectron } from "./desktop-inputs.ts";
 import { javascriptInventory } from "./operation-fixture.ts";
 import { compiler, digest, object, root, run } from "./pack-operation.ts";
 
 const partition = "persist:lmu-browser-host";
-const names = ["browser-host-electron-main.ts", "browser-host-electron-preload.ts"] as const;
+const names = ["browser-host-electron-main.ts", "browser-host-electron-preload.ts", "browser-host-electron-profile.ts",
+  ...(process.platform === "win32" ? ["browser-host-electron-native.ts", "browser-host-lifecycle-cases.ts", "browser-host-commands.ts", "pack-operation.ts"] : [])];
 interface Exit { readonly code: number | null; readonly signal: NodeJS.Signals | null }
 interface OwnedElectron {
   readonly application: ElectronApplication;
@@ -26,8 +27,7 @@ interface OwnedElectron {
 async function prepareElectron(fixture: BrowserHostFixture) {
   const selected = process.env["LMU_ELECTRON_DIR"];
   assert.ok(selected !== undefined && selected.length > 0, "the exact real Electron distribution is required");
-  const native = await selectedElectron(selected);
-  assert.equal(native.evidence.sandboxOwnerUid, 0); assert.equal(native.evidence.sandboxMode, 0o4755);
+  const native = await selectedBrowserElectron(selected);
   const maintained: Record<string, string> = {};
   for (const name of names) {
     const bytes = await readFile(join(root, "tests/module", name)); maintained[name] = digest(bytes);
@@ -36,12 +36,13 @@ async function prepareElectron(fixture: BrowserHostFixture) {
   const declarations = await realpath(join(root, "node_modules/electron/electron.d.ts"));
   const configuration = { extends: "./tsconfig.json", compilerOptions: {
     lib: ["ES2024", "ESNext.Disposable", "DOM"], types: ["node"], typeRoots: [join(root, "node_modules/@types")],
-    paths: { electron: [declarations] }, verbatimModuleSyntax: false, outDir: "electron-out",
+    paths: { electron: [declarations], playwright: [join(root, "node_modules/playwright/index.d.ts")] }, verbatimModuleSyntax: false, outDir: "electron-out",
   }, include: names.map(name => name.replace("-preload.ts", "-preload.cts")) };
   await writeFile(join(fixture.consumer, "electron-tsconfig.json"), JSON.stringify(configuration));
   const inputs = run(compiler, ["-p", "electron-tsconfig.json", "--listFiles"], fixture.consumer).trim().split(/\r?\n/u);
-  assert.ok(inputs.includes(declarations));
-  assert.ok(inputs.every(path => /\.d\.[cm]?ts$/u.test(path) || path.startsWith(fixture.consumer + "/")));
+  const normalizedInputs = inputs.map(path => path.replaceAll("\\", "/"));
+  assert.ok(normalizedInputs.includes(declarations.replaceAll("\\", "/")));
+  assert.ok(normalizedInputs.every(path => /\.d\.[cm]?ts$/u.test(path) || path.startsWith(fixture.consumer.replaceAll("\\", "/") + "/")));
   const output = join(fixture.consumer, "electron-out");
   const emitted: Record<string, string> = Object.fromEntries(await javascriptInventory(output));
   const preload = join(output, "browser-host-electron-preload.cjs");
@@ -49,8 +50,54 @@ async function prepareElectron(fixture: BrowserHostFixture) {
   assert.match(preloadBytes.toString("utf8"), /require\("electron"\)/u);
   await mkdir(join(fixture.destination, "electron"), { recursive: true });
   await cp(output, join(fixture.destination, "electron"), { recursive: true });
-  return { native, script: join(output, "browser-host-electron-main.js"), preload,
+  return { native, script: join(output, "browser-host-electron-main.js"), direct: join(output, "browser-host-electron-native.js"), preload,
     evidence: { maintained, emitted, configuration, inputs: inputs.map(path => relative(fixture.consumer, path)) } };
+}
+
+/** Direct Windows native launch avoids the Playwright cmd.exe wrapper.
+ * The same installed JS worker and shared lifecycle cases execute in real windows.
+ */
+async function runWindowsNative(fixture: BrowserHostFixture, prepared: Awaited<ReturnType<typeof prepareElectron>>) {
+  const { assets, html } = await browserHostInputs(fixture);
+  const profile = join(fixture.directory, "electron-profile");
+  const config = join(fixture.directory, "native-input.json");
+  const output = join(fixture.directory, "native-output.json");
+  const reports: Record<string, unknown>[] = [];
+  let checkpoint: unknown;
+  assert.equal(digest(await readFile(prepared.direct)), prepared.evidence.emitted["browser-host-electron-native.js"]);
+  assert.equal(digest(await readFile(prepared.preload)), prepared.evidence.emitted["browser-host-electron-preload.cjs"]);
+  for (const phase of ["first", "second"] as const) {
+    await writeFile(config, JSON.stringify({ profile, partition, origin: browserHostOrigin,
+      preload: prepared.preload, assets: [...assets], html, phase, checkpoint, output }));
+    const child = spawnSync(prepared.native.executablePath, [prepared.direct, config], {
+      cwd: fixture.consumer, shell: false, timeout: 60_000, encoding: "utf8", maxBuffer: 1_048_576,
+      env: Object.fromEntries(Object.entries(process.env).filter(([key, value]) =>
+        !["ELECTRON_RUN_AS_NODE", "NODE_OPTIONS"].includes(key.toUpperCase()) && value !== undefined)),
+    });
+    const diagnostics = { pid: child.pid, code: child.status, signal: child.signal, error: child.error?.message,
+      stdout: child.stdout, stderr: child.stderr };
+    await writeFile(join(fixture.destination, "windows-" + phase + "-process.json"), JSON.stringify(diagnostics, null, 2) + "\n");
+    assert.equal(child.error, undefined, JSON.stringify(diagnostics));
+    assert.deepEqual({ code: child.status, signal: child.signal }, { code: 0, signal: null }, JSON.stringify(diagnostics));
+    const report = object(JSON.parse(await readFile(output, "utf8")));
+    assert.equal(report["phase"], phase); assert.equal(report["complete"], true);
+    const actual = object(report["runtime"]);
+    assert.equal(actual["pid"], child.pid); assert.equal(actual["platform"], process.platform); assert.equal(actual["architecture"], process.arch);
+    assert.equal(actual["electron"], prepared.native.evidence.version); assert.equal(actual["node"], prepared.native.evidence.expectedNode);
+    assert.equal(actual["chromium"], prepared.native.evidence.expectedChromium); assert.equal(actual["persistent"], true);
+    assert.ok(typeof actual["userData"] === "string" && typeof actual["storagePath"] === "string");
+    assert.equal(await realpath(actual["userData"]), await realpath(profile));
+    const storage = relative(actual["userData"], actual["storagePath"]);
+    assert.ok(storage.length > 0 && storage !== ".." && !storage.startsWith("..\\") && !isAbsolute(storage));
+    reports.push({ ...report, exit: { code: child.status, signal: child.signal } }); checkpoint = report["checkpoint"];
+  }
+  const first = object(reports[0]); const second = object(reports[1]);
+  assert.notEqual(object(first["runtime"])["pid"], object(second["runtime"])["pid"]);
+  assert.equal(object(first["runtime"])["storagePath"], object(second["runtime"])["storagePath"]);
+  assert.ok(Array.isArray(first["rows"]) && Array.isArray(second["rows"]));
+  return { complete: true, origin: browserHostOrigin, partition, native: prepared.native.evidence,
+    bootstrap: prepared.evidence, modules: [first["modules"], second["modules"]],
+    rows: [...first["rows"], ...second["rows"]], processes: reports, driver: "direct-native-electron" };
 }
 
 function own(application: ElectronApplication): OwnedElectron {
@@ -75,20 +122,23 @@ async function launch(fixture: BrowserHostFixture, prepared: Awaited<ReturnType<
   assert.equal(digest(await readFile(prepared.script)), prepared.evidence.emitted["browser-host-electron-main.js"]);
   assert.equal(digest(await readFile(prepared.preload)), prepared.evidence.emitted["browser-host-electron-preload.cjs"]);
   const application = await _electron.launch({ executablePath: prepared.native.executablePath, chromiumSandbox: true,
-    args: [prepared.script, profile, partition, browserHostOrigin], timeout: 30_000,
-    env: Object.fromEntries(Object.entries(process.env).filter((entry): entry is [string, string] => entry[0] !== "ELECTRON_RUN_AS_NODE" && entry[1] !== undefined)) });
+    args: [prepared.script, profile, partition, browserHostOrigin], cwd: fixture.consumer, timeout: 30_000,
+    env: Object.fromEntries(Object.entries(process.env).filter((entry): entry is [string, string] => entry[0].toUpperCase() !== "ELECTRON_RUN_AS_NODE" && entry[1] !== undefined)) });
   const owner = own(application); owners.push(owner);
   const actual = await application.evaluate(async ({ app, session }, selectedPartition) => {
     await app.whenReady(); const selected = session.fromPartition(selectedPartition);
     return { pid: process.pid, electron: process.versions.electron, node: process.versions.node, chromium: process.versions.chrome,
-      argv: process.argv, userData: app.getPath("userData"), persistent: selected.isPersistent(), storagePath: selected.storagePath };
+      platform: process.platform, architecture: process.arch, argv: process.argv, userData: app.getPath("userData"), persistent: selected.isPersistent(), storagePath: selected.storagePath };
   }, partition);
   owner.runtime = actual;
   assert.equal(actual.pid, owner.pid); assert.equal(actual.electron, prepared.native.evidence.version);
   assert.equal(actual.node, prepared.native.evidence.expectedNode); assert.equal(actual.chromium, prepared.native.evidence.expectedChromium);
   assert.equal(actual.argv.some(value => value === "--no-sandbox" || value === "--disable-setuid-sandbox"), false);
-  assert.equal(actual.userData, profile); assert.equal(actual.persistent, true);
-  assert.ok(actual.storagePath !== null && actual.storagePath.startsWith(profile + "/"));
+  assert.equal(actual.platform, process.platform); assert.equal(actual.architecture, process.arch);
+  assert.equal(await realpath(actual.userData), await realpath(profile)); assert.equal(actual.persistent, true);
+  assert.ok(actual.storagePath !== null);
+  const childPath = relative(actual.userData, actual.storagePath);
+  assert.ok(childPath.length > 0 && childPath !== ".." && !childPath.startsWith("../") && !childPath.startsWith("..\\") && !isAbsolute(childPath));
   const environment = await connectBrowserHost(application.context(), fixture, async () => {
     const opened = application.waitForEvent("window", { timeout: 15_000 });
     void opened.catch(() => null);
@@ -114,10 +164,11 @@ async function launch(fixture: BrowserHostFixture, prepared: Awaited<ReturnType<
   return { owner, environment, storagePath: actual.storagePath };
 }
 
-/** Same installed DOM worker and ownership cases, in a real sandboxed Linux renderer. */
+/** Same installed DOM worker and ownership cases, in a real sandboxed selected native renderer. */
 export async function runBrowserHostElectronCases(fixture: BrowserHostFixture): Promise<Record<string, unknown>> {
   const prepared = await prepareElectron(fixture); const owners: OwnedElectron[] = []; const failures: unknown[] = [];
   await writeFile(join(fixture.destination, "electron-identities.json"), JSON.stringify({ ...prepared.evidence, native: prepared.native.evidence }, null, 2) + "\n");
+  if (process.platform === "win32") { return await runWindowsNative(fixture, prepared); }
   let result: unknown;
   try {
     const first = await launch(fixture, prepared, owners, true);

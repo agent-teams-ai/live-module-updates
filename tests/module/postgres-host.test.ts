@@ -28,6 +28,8 @@ await test("installed PostgreSQL Host preserves durable originals, runtime custo
       const rows = await runPostgresHostAuthorityCases({ fixture, cluster });
       assertPassedCases(rows, [
         "lost-acquisition-keeps-original-owner-and-closed-startup",
+        "explicit-create-reopen-never-reinitializes-and-recovers-original-acquisition",
+        "recent-history-bounds-durable-and-live-indices-and-refuses-old-intents",
         "lost-commit-ack-exact-replay-at-full-capacity",
         "lost-canonical-readback-close-recovers-before-runtime-join",
         "older-canonical-readback-cannot-undo-newer-disable-or-basis",

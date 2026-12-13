@@ -1,0 +1,73 @@
+import { openBrowserAuthorityStore, type DurableStatus } from "live-module-updates/browser";
+import { observeDomain } from "./domain-observer.ts";
+
+let store: Awaited<ReturnType<typeof openBrowserAuthorityStore>> | undefined;
+let sync: ReturnType<typeof observeDomain> | undefined;
+let status: DurableStatus | undefined;
+let applied = 0;
+let unavailable = false;
+let failNextRead = false;
+let failNextApply = false;
+type Phase = "read" | "apply";
+let hold: { phase: Phase; entered: boolean; gate: Promise<void>; release: () => void } | undefined;
+let stopping = false;
+let stopped = false;
+async function pause(phase: Phase) {
+  const current = hold;
+  if (current?.phase !== phase) { return; }
+  current.entered = true;
+  await current.gate;
+  if (hold === current) { hold = undefined; }
+}
+function text(value: unknown): string {
+  if (typeof value !== "string") { throw new Error("Expected text"); }
+  return value;
+}
+export async function projectionCommand(input: Record<string, unknown>): Promise<unknown> {
+  switch (input["command"]) {
+    case "start": {
+      stopping = false; stopped = false;
+      const observerStore = await openBrowserAuthorityStore({ databaseName: text(input["database"]), persistence: "best-effort" });
+      store = observerStore;
+      sync = observeDomain({ async readStatus(domainId) {
+        await pause("read");
+        if (failNextRead) { failNextRead = false; throw new Error("injected projection read failure"); }
+        return observerStore.readStatus(domainId);
+      } }, { domainId: text(input["domain"]), incarnation: text(input["incarnation"]),
+        topic: text(input["topic"]), async apply(next) {
+          await pause("apply");
+          if (failNextApply) { failNextApply = false; throw new Error("injected projection apply failure"); }
+          status = next; applied += 1;
+        },
+        available: () => { unavailable = false; }, unavailable: () => { unavailable = true; } });
+      await sync.start();
+      return { status, applied, unavailable };
+    }
+    case "status": return { status, applied, unavailable };
+    case "fail-next-read": failNextRead = true; return true;
+    case "fail-next-apply": failNextApply = true; return true;
+    case "hold-next": {
+      const phase = input["phase"];
+      if (hold || (phase !== "read" && phase !== "apply")) { throw new Error("Invalid projection hold"); }
+      const { promise, resolve } = Promise.withResolvers<void>();
+      hold = { phase, entered: false, gate: promise, release: resolve };
+      return true;
+    }
+    case "lifecycle": return { entered: hold?.entered ?? false, stopping, stopped };
+    case "release": hold?.release(); return true;
+    case "refresh": await sync?.refresh(); return { status, applied, unavailable };
+    case "broadcast": {
+      const channel = new BroadcastChannel(text(input["topic"]));
+      try { channel.postMessage({ revision: input["revision"], data: input["data"] }); }
+      finally { channel.close(); }
+      return true;
+    }
+    case "stop": {
+      stopping = true;
+      await sync?.stop(); await store?.close();
+      stopped = true;
+      return true;
+    }
+    default: throw new Error("Unknown projection command");
+  }
+}

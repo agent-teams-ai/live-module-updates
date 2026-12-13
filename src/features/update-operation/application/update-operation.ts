@@ -8,11 +8,11 @@ import type { InvocationBoundary } from "./invocation.ts";
 import { captureCleanupReport } from "./cleanup-report.ts";
 import type { UpdateAuthority } from "./ports/authority.ts";
 import type { CleanupState, GenerationControl } from "./ports/lifetime.ts";
-import type { CompatibilityPort, PreparationPort } from "./ports/preparation.ts";
+import type { CompatibilityPort, PreparationContext, PreparationPort } from "./ports/preparation.ts";
 import type { AdoptionProbe } from "./ports/adoption.ts";
 export type { AdoptionProbe } from "./ports/adoption.ts";
 export { captureCleanupReport, InvalidCleanupReportError } from "./cleanup-report.ts";
-import { authorityInFlight, originalCleanupObserved, snapshot, terminal, type Attempt, type OperationOwner, type Owner } from "./operation-state.ts";
+import { authorityInFlight, compactSettled, originalCleanupObserved, snapshot, terminal, type Attempt, type OperationOwner, type Owner } from "./operation-state.ts";
 
 export interface UpdateCoordinatorOptions<Args extends readonly unknown[], Result> {
   readonly domainId: string;
@@ -26,6 +26,7 @@ export interface UpdateCoordinatorOptions<Args extends readonly unknown[], Resul
   };
   readonly limits: UpdateLimits;
   readonly adoption?: AdoptionProbe<Args, Result>;
+  readonly beforePlan?: (context: PreparationContext) => Promise<void>;
 }
 
 function isClosed<Args extends readonly unknown[], Result>(coordinator: OperationOwner<Args, Result>): boolean {
@@ -264,6 +265,7 @@ async function closeUnregistered<Args extends readonly unknown[], Result>(coordi
 async function prepare<Args extends readonly unknown[], Result>(coordinator: OperationOwner<Args, Result>, attempt: Attempt<Args, Result>, baseline: AuthoritySnapshot): Promise<void> {
   const { domainId, invocation, checkCompatibility, open } = coordinator;
   try {
+    if (coordinator.beforePlan) { await coordinator.beforePlan(Object.freeze({ domainId, request: attempt.request, baseline })); }
     const compatible = checkCompatibility(Object.freeze({ candidate: attempt.request.candidate, current: baseline }));
     if (compatible.status !== "compatible") {
       attempt.planning = Object.freeze({ status: "refused", reason: compatible.reason });
@@ -461,6 +463,7 @@ export function createUpdateCoordinator<Args extends readonly unknown[], Result>
     checkCompatibility: options.compatibility.check.bind(options.compatibility),
     open: options.preparation.open.bind(options.preparation),
     adoptionProbe: options.adoption,
+    beforePlan: options.beforePlan,
     attempts: new Map(),
     initialOwner: {
       generationId: options.initial.candidate.generationId,
@@ -480,6 +483,7 @@ export function createUpdateCoordinator<Args extends readonly unknown[], Result>
   return Object.freeze({
     startUpdate: (request: UpdateRequest) => startUpdate(coordinator, request),
     inspect: () => inspect(coordinator),
+    compact: (current: string) => compactSettled(coordinator, current),
     close: () => close(coordinator),
     retryCleanup: () => retryRuntimeCleanup(coordinator),
   });
