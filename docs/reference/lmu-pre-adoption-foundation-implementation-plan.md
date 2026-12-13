@@ -1916,3 +1916,23 @@ runtime dependency; 25–50 example LOC and 50–90 test LOC, complexity 4/10,
 confidence 8/10 pending exact-head gates. The separately qualified upstream
 state-sync PR #1 is merged as 135f794b; LMU continues using published core 1.1.0.
 No release or branch protection change is included.
+
+### 16.16 Exact native gate correction and schema-2 recovery prerequisite
+
+On 4f7826c6, repository admission, packed fixture and native client platform
+workflows passed. Both native library jobs stopped in compilation with TS2345
+at the two projection helper control calls; they passed strings instead of
+the maintained command envelopes. Correct those calls without suppressing any
+typecheck or changing the test oracle; no native projection pass is claimed
+for that head. Observe the stop promise rejection immediately while retaining
+its actual settlement for the test assertions.
+
+The subsequent architecture review identified the deployment boundary:
+schema 2 is committed at creation, before attachment, and the merge-base
+reader intentionally rejects it. This is an opt-in, not a schema migration.
+Require an already qualified schema-2 recovery artifact, configuration, lock
+and candidate closure before first creation. Recovery reopens the original
+installation; no reset or schema downgrade. Existing schema-1 domains and
+runtime ownership are unchanged. The existing recent-history/reopen campaign
+qualifies same-schema restart, not backward-compatible downgrade. The adoption
+owner must qualify its own recovery artifact before production opt-in.

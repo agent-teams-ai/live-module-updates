@@ -46,7 +46,7 @@ async function assertApplyRecovery(page: Page, previous: Record<string, unknown>
 
 async function assertStopDrain(owner: Page, observer: Page, topic: string, phase: "read" | "apply") {
   const previous = object(await project(observer, "status"));
-  await call(owner, "disable");
+  await call(owner, { command: "disable" });
   await project(observer, "hold-next", { phase });
   const refreshing = project(observer, "refresh").then(
     value => ({ status: "returned", value }), (cause: unknown) => ({ status: "failed", cause: String(cause) }));
@@ -54,9 +54,10 @@ async function assertStopDrain(owner: Page, observer: Page, topic: string, phase
   try {
     await eventually(() => project(observer, "lifecycle"), value => object(value)["entered"] === true);
     stopping = project(observer, "stop");
+    void stopping.catch(() => undefined);
     const closing = object(await eventually(() => project(observer, "lifecycle"), value => object(value)["stopping"] === true));
     assert.equal(closing["stopped"], false, "stop acknowledged while old callback still owns its work");
-    await call(owner, "enable");
+    await call(owner, { command: "enable" });
     const latest = await host(owner);
     if (phase === "read") { await project(observer, "fail-next-read"); }
     await project(observer, "release");

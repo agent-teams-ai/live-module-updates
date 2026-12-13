@@ -405,6 +405,19 @@ There is no implicit migration, history reset, new history epoch, or separate
 database. A deployment that needs conversion must explicitly select and
 qualify a migration while preserving the installed domain identity.
 
+**Deployment and recovery prerequisite.** Schema 2 is committed by explicit
+creation, before runtime attachment. An older schema-1-only Host refuses that
+record; rolling back the executable to such a Host does not recover service.
+Before first opting in, retain a verified schema-2-capable installed package,
+compatible Host configuration, dependency lock and committed candidate artifacts
+for the same native profile. Qualify reopening that installation with those
+inputs, including after interrupted initialization. If deployment fails after
+creation, recover using a compatible artifact and `openExisting` against the
+same domain/incarnation. Do not delete, recreate, downgrade or relabel the
+record, reset history or restore stale state to make an old reader accept it.
+If this recovery prerequisite is not met, keep the lifetime/schema-1 profile.
+This is not a supported schema downgrade or migration.
+
 After successful attachment, capture the original update intent once:
 
 ```ts
