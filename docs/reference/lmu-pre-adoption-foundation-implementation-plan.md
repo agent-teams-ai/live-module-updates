@@ -2082,3 +2082,27 @@ extra registry services and release-workflow permission expansion.
 Estimated ~120 tooling LOC, ~100 test LOC, ~45 workflow LOC and ~50 docs LOC;
 complexity 4/10, design confidence 8/10, reliability target 9/10 after native
 cross-platform evidence. No change to production source or dependencies.
+
+
+### 18.3 Review successor: attempt-bound evidence and original-byte recovery
+
+The five real client archives and both native campaigns passed on `0808366d`
+(runs 49166836861 and 49166836682). CodeRabbit identified that the old stable
+artifact names did not distinguish two attempts of the same workflow run.
+Keep the current release policy and fix the evidence handoff: append the
+GitHub attempt to native, selector and client artifact names, select that exact
+attempt in the release download, and make the client aggregate and verifier
+require those directories. The negative control refuses an otherwise identical
+archive available only from the wrong attempt. No overwrite or fallback.
+
+For release recovery retain the original attempt-1 preparation archive and
+manifest. Revalidate against the latest complete exact-main qualification,
+then hand the same bytes and manifest to the existing central reconciliation
+under the new release-attempt artifact name. No rebuild or pack on a retry.
+Expired source evidence requires a complete rerun of the applicable original
+push workflow; unavailable original release bytes require owner reconciliation.
+Do not admit historical success instead of the latest required attempt, relax
+qualification, or change the central publisher. Review the first-attempt and
+retry branches, refusal of missing/mismatched evidence, and unchanged
+registry/promotion boundaries. Estimated ~45 workflow LOC, ~12 tooling/test
+LOC and ~35 documentation LOC; complexity 3/10, confidence 8/10 before CI.

@@ -58,7 +58,7 @@ jobs:
             attempt="$(jq -er .attempt <<<"$selected")"
             jobs="$(gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}/attempts/${attempt}/jobs?per_page=100")"
             node scripts/release-qualification.ts jobs "$SOURCE_SHA" "$gate" "$run_id" "$attempt" <<<"$jobs"
-            printf '%s-run-id=%s\n' "$gate" "$run_id" >> "$GITHUB_OUTPUT"
+            printf '%s-run-id=%s\n%s-attempt=%s\n' "$gate" "$run_id" "$gate" "$attempt" >> "$GITHUB_OUTPUT"
           done
           checks="$(gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/commits/${SOURCE_SHA}/check-runs?per_page=100")"
           for required in native-library native-library-node26 native-qualification-gate "admission / repository-admission"; do
@@ -72,7 +72,7 @@ jobs:
         with:
           github-token: ${{ github.token }}
           run-id: ${{ steps.qualification.outputs.native-run-id }}
-          pattern: native-library-evidence*
+          pattern: native-library-evidence*-attempt-${{ steps.qualification.outputs.native-attempt }}
           merge-multiple: false
           path: ${{ runner.temp }}/native-qualified
       - name: Download the qualified client archives
@@ -80,17 +80,27 @@ jobs:
         with:
           github-token: ${{ github.token }}
           run-id: ${{ steps.qualification.outputs.clients-run-id }}
-          pattern: client-*
+          pattern: client-*-attempt-${{ steps.qualification.outputs.clients-attempt }}
           merge-multiple: false
           path: ${{ runner.temp }}/client-qualified
+      - name: Retain the original prepared bytes on release recovery
+        if: github.run_attempt != '1'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: npm-release-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/npm-release
       - name: Install the exact development graph
+        if: github.run_attempt == '1'
         run: pnpm install --frozen-lockfile --ignore-scripts --engine-strict --strict-peer-dependencies
       - name: Build the package
+        if: github.run_attempt == '1'
         run: pnpm build
-      - name: Pack the archive and write the release manifest
+      - name: Qualify the new or retained archive and write the release manifest
         shell: bash
         env:
           SOURCE_SHA: ${{ github.sha }}
+          NATIVE_ATTEMPT: ${{ steps.qualification.outputs.native-attempt }}
+          CLIENT_ATTEMPT: ${{ steps.qualification.outputs.clients-attempt }}
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/npm-release"
@@ -100,15 +110,19 @@ jobs:
           test "$name" = "$PACKAGE_NAME"
           [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
           test "$(node -p 'require("./package.json").private === true')" = false
-          npm pack --ignore-scripts --json --pack-destination "$out" > "$RUNNER_TEMP/pack.json"
-          file="$(jq -er '.[0].filename' "$RUNNER_TEMP/pack.json")"
-          test "$file" = "$(basename "$file")"
-          # The archive must contain only the published surface.
-          jq -e '[.[0].files[].path] | all(. == "package.json" or . == "LICENSE" or . == "README.md" or startswith("dist/"))' "$RUNNER_TEMP/pack.json" >/dev/null
-          jq -e '[.[0].files[].path] | (index("dist/index.js") != null and index("dist/resources.js") != null and index("dist/testing.js") != null)' "$RUNNER_TEMP/pack.json" >/dev/null
+          file="live-module-updates-$version.tgz"
+          if [[ "$GITHUB_RUN_ATTEMPT" == 1 ]]; then
+            npm pack --ignore-scripts --json --pack-destination "$out" > "$RUNNER_TEMP/pack.json"
+            test "$file" = "$(jq -er '.[0].filename' "$RUNNER_TEMP/pack.json")"
+            # The archive must contain only the published surface.
+            jq -e '[.[0].files[].path] | all(. == "package.json" or . == "LICENSE" or . == "README.md" or startswith("dist/"))' "$RUNNER_TEMP/pack.json" >/dev/null
+            jq -e '[.[0].files[].path] | (index("dist/index.js") != null and index("dist/resources.js") != null and index("dist/testing.js") != null)' "$RUNNER_TEMP/pack.json" >/dev/null
+          fi
           sha256="$(openssl dgst -sha256 "$out/$file" | awk '{print $NF}')"
           integrity="sha512-$(openssl dgst -sha512 -binary "$out/$file" | openssl base64 -A)"
-          test "$integrity" = "$(jq -er '.[0].integrity' "$RUNNER_TEMP/pack.json")"
+          if [[ "$GITHUB_RUN_ATTEMPT" == 1 ]]; then
+            test "$integrity" = "$(jq -er '.[0].integrity' "$RUNNER_TEMP/pack.json")"
+          fi
           lock_sha256="$(openssl dgst -sha256 pnpm-lock.yaml | awk '{print $NF}')"
           for native in native-library-evidence native-library-evidence-node26; do
             case "$native" in
@@ -116,7 +130,7 @@ jobs:
               native-library-evidence-node26) native_node=v26.12.1 ;;
             esac
             for profile in browser-host browser-host-electron postgres-host; do
-              qualified="$RUNNER_TEMP/native-qualified/$native/$profile"
+              qualified="$RUNNER_TEMP/native-qualified/$native-attempt-$NATIVE_ATTEMPT/$profile"
               jq -e --arg source "$SOURCE_SHA" --arg node "$native_node" \
                 --arg sha256 "$sha256" --arg integrity "$integrity" --arg lock "$lock_sha256" '
                 .source == $source and .node == $node and .archive == $sha256 and
@@ -125,11 +139,16 @@ jobs:
               cmp "$out/$file" "$qualified/$file"
             done
           done
-          node scripts/release-qualification.ts archives "$SOURCE_SHA" "$RUNNER_TEMP/client-qualified" "$out/$file"
+          node scripts/release-qualification.ts archives "$SOURCE_SHA" "$RUNNER_TEMP/client-qualified" "$out/$file" "$CLIENT_ATTEMPT"
           jq -n --arg repo "$GITHUB_REPOSITORY" --arg source "$SOURCE_SHA" --arg name "$name" --arg version "$version" \
             --arg file "$file" --arg sha256 "$sha256" --arg integrity "$integrity" \
             '{schemaVersion: 1, repository: $repo, source: $source, packages: [{name: $name, version: $version, file: $file, sha256: $sha256, integrity: $integrity}]}' \
-            > "$out/release.json"
+            > "$RUNNER_TEMP/release-manifest.json"
+          if [[ "$GITHUB_RUN_ATTEMPT" == 1 ]]; then
+            mv "$RUNNER_TEMP/release-manifest.json" "$out/release.json"
+          else
+            cmp "$RUNNER_TEMP/release-manifest.json" "$out/release.json"
+          fi
           cat "$out/release.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:

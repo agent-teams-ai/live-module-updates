@@ -26,10 +26,12 @@ line for that version, as recorded in
   including all five additional clients and `client-archive-identity`.
   A newer failed, queued or partial attempt cannot borrow earlier success.
   If needed, rerun all jobs of the applicable exact-main workflow.
-- The native run retains both `native-library-evidence` and
-  `native-library-evidence-node26`. The client run retains all five `client-*`
-  archives and completed native observations. Missing or mismatched evidence
-  prevents publication. Root package inputs use Git LF checkout bytes across
+- The native run retains both `native-library-evidence-attempt-N` and
+  `native-library-evidence-node26-attempt-N`. The client run retains all five
+  `client-*-attempt-N` archives and completed native observations. `N` is the
+  exact successful attempt selected separately for each workflow. Artifacts
+  are immutable; an earlier attempt cannot satisfy a later attempt. Missing
+  or mismatched evidence prevents publication. Root package inputs use Git LF checkout bytes across
   platforms, including Windows.
 - The GitHub environment `npm` exists in this repository and admits only `main`.
 - The npm trusted publisher is configured for the package. The package settings
@@ -51,7 +53,8 @@ line for that version, as recorded in
 1. Open **Actions**, choose **npm release** and run it on `main`.
 2. `prepare` selects the latest complete exact-main native, admission and client
    runs, verifies their required jobs, and downloads their native evidence. It
-   builds and packs once, then compares source, Node/compiler identities where
+   builds and packs once on the first attempt, or retrieves the original
+   attempt-1 archive and manifest on recovery. It compares source, Node/compiler identities where
    applicable, root lock hash, SHA-256, SHA-512 integrity and actual archive bytes
    with the six installed Browser/Electron/PostgreSQL Host archives and all five
    additional native client archives. Each client report must be complete and
@@ -86,8 +89,13 @@ owns the recovery rules; in short:
    effects artifacts of the run.
 2. If a job failed after the upload (for example the installed consumer), use
    **Re-run all jobs** on the same run. A rerun is attempt 2 or later: it
-   reconciles identical existing bytes without uploading again, then continues to
-   `promote`.
+   retrieves the original preparation artifact, verifies its manifest and
+   bytes against the latest exact-main successful qualification attempts,
+   reconciles identical existing registry bytes without repacking or uploading
+   again, then continues to `promote`. If source evidence has expired, rerun
+   all jobs of the applicable original exact-main push workflows first. If the
+   original preparation artifact is unavailable, stop for owner reconciliation;
+   do not reconstruct it by repacking or bypass the release gates.
 3. If the first attempt uploaded nothing (for example `prepare` or a central
    preflight failed), start a new dispatch from `main` instead. A rerun cannot
    upload an absent version.

@@ -63,33 +63,35 @@ function archiveFixture(exercise: (input: { root: string; archive: string; lock:
     const result = { ...common, native: { platform: "win32", architecture: "x64" } };
     writeFileSync(archive, bytes);
     for (const [name, folder, engine, platform, architecture] of profileInputs) {
-      const directory = join(root, name, folder); mkdirSync(directory, { recursive: true });
+      const directory = join(root, name + "-attempt-" + run.attempt, folder); mkdirSync(directory, { recursive: true });
       writeFileSync(join(directory, filename), bytes);
       writeFileSync(join(directory, "identities.json"), JSON.stringify(identity));
       writeFileSync(join(directory, "native-results.json"), JSON.stringify(engine === "electron"
         ? { ...common, native: { platform, architecture } } : { ...common, engine, platform, architecture }));
     }
-    exercise({ root, archive, lock, windows: join(root, "client-electron-windows-x64", "browser-host-electron"), identity, result });
+    exercise({ root, archive, lock, windows: join(root, "client-electron-windows-x64-attempt-" + run.attempt, "browser-host-electron"), identity, result });
   } finally { rmSync(root, { recursive: true, force: true }); }
 }
 await test("all platform evidence must match the real candidate bytes and source", () => {
   archiveFixture(({ root, archive, lock, windows, identity, result }) => {
-    verifyClientArchives(root, source, archive, lock);
+    verifyClientArchives(root, source, archive, lock, run.attempt);
+    assert.throws(() => verifyClientArchives(root, source, archive, lock, run.attempt + 1), /ENOENT/u);
+    assert.throws(() => verifyClientArchives(root, source, archive, lock, 0));
     const identityPath = join(windows, "identities.json");
     const resultPath = join(windows, "native-results.json");
     for (const change of [{ source: "b".repeat(40) }, { rootLockSha256: "d".repeat(64) }, { archive: "e".repeat(64) }]) {
       writeFileSync(identityPath, JSON.stringify({ ...identity, ...change }));
-      assert.throws(() => verifyClientArchives(root, source, archive, lock), /windows-x64 identity/u);
+      assert.throws(() => verifyClientArchives(root, source, archive, lock, run.attempt), /windows-x64 identity/u);
     }
     writeFileSync(identityPath, JSON.stringify(identity));
     for (const change of [{ complete: false }, { rows: [] }, { rows: [{ outcome: "failed" }] }, { native: { platform: "darwin", architecture: "x64" } }]) {
       writeFileSync(resultPath, JSON.stringify({ ...result, ...change }));
-      assert.throws(() => verifyClientArchives(root, source, archive, lock), /windows-x64/u);
+      assert.throws(() => verifyClientArchives(root, source, archive, lock, run.attempt), /windows-x64/u);
     }
     writeFileSync(resultPath, JSON.stringify(result));
     writeFileSync(join(windows, "live-module-updates-0.5.0.tgz"), "different-bytes");
-    assert.throws(() => verifyClientArchives(root, source, archive, lock), /archive bytes/u);
+    assert.throws(() => verifyClientArchives(root, source, archive, lock, run.attempt), /archive bytes/u);
     rmSync(join(windows, "live-module-updates-0.5.0.tgz"));
-    assert.throws(() => verifyClientArchives(root, source, archive, lock), /ENOENT/u);
+    assert.throws(() => verifyClientArchives(root, source, archive, lock, run.attempt), /ENOENT/u);
   });
 });

@@ -65,7 +65,8 @@ export function verifyQualifiedJobs(pages: unknown, source: string, gate: Gate, 
 function json(path: string): Record<string, unknown> {
   return record(JSON.parse(readFileSync(path, "utf8")));
 }
-export function verifyClientArchives(directory: string, source: string, archivePath: string, lock: string): void {
+export function verifyClientArchives(directory: string, source: string, archivePath: string, lock: string, attempt: number): void {
+  integer(attempt);
   validateSource(source);
   assert.match(lock, /^[a-f0-9]{64}$/u);
   const filename = basename(archivePath);
@@ -76,7 +77,7 @@ export function verifyClientArchives(directory: string, source: string, archiveP
     archive: createHash("sha256").update(bytes).digest("hex"),
     integrity: "sha512-" + createHash("sha512").update(bytes).digest("base64"), rootLockSha256: lock };
   for (const client of clients) {
-    const folder = join(directory, client.name, client.engine === "electron" ? "browser-host-electron" : "browser-host-portable");
+    const folder = join(directory, client.name + "-attempt-" + attempt, client.engine === "electron" ? "browser-host-electron" : "browser-host-portable");
     const identity = json(join(folder, "identities.json"));
     const result = json(join(folder, "native-results.json"));
     for (const [key, value] of Object.entries(expected)) {
@@ -98,8 +99,8 @@ if (import.meta.main) {
   const [mode, source, subject, first, second] = process.argv.slice(2);
   assert.ok(source && subject);
   if (mode === "archives") {
-    assert.ok(first && second === undefined);
-    verifyClientArchives(subject, source, first, createHash("sha256").update(readFileSync("pnpm-lock.yaml")).digest("hex"));
+    assert.ok(first && second);
+    verifyClientArchives(subject, source, first, createHash("sha256").update(readFileSync("pnpm-lock.yaml")).digest("hex"), integer(Number(second)));
     console.log("All five native clients qualified the same archive and root lock");
   } else {
     assert.ok(subject === "native" || subject === "admission" || subject === "clients");
