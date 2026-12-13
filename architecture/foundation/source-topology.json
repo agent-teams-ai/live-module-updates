@@ -25,7 +25,7 @@
   "derivedFrom": [
     {
       "path": "architecture/feature-module-profile.json",
-      "sha256": "29b654e6fdfecb9d765bb7ed6c1ccffcb1cff4ba1b3b960bef0bec6a4bacb7cb"
+      "sha256": "d5de5f57f8ff40ecb8c3bc97eb770697cf4417308f42e9965844068938e8e1fe"
     },
     {
       "path": "architecture/foundation/source-coverage.yaml",

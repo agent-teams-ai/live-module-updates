@@ -1,13 +1,13 @@
 import { randomUUID } from "node:crypto";
 import { defineEntity, IsolationLevel, LockMode, p } from "@mikro-orm/core";
 import { MikroORM } from "@mikro-orm/postgresql";
-import type { PublicationReceipt, PublicationRequest, PublicationResult } from "../../application/models.ts";
+import type { PublicationRequest, PublicationResult } from "../../application/models.ts";
 import type { PostgresAuthorityConnection, PostgresDomainOptions, PostgresOriginalLookup } from "./contract.ts";
 import type { ProcessLockClaim } from "./lock.ts";
-import {
-  basis, candidate, charge, historyLimits, identifier, increment, interruptReservations,
-  originalFor, readState, reservedBytes, sameRequest, type DomainState,
-} from "./state.ts";
+import type { AuthorityPersistence } from "../../application/durable/contract.ts";
+import { candidate, historyLimits, identifier, increment, interruptReservations } from "../../application/durable/state.ts";
+import { changeControl, fenceOwner, lookupOriginal, publishOriginal, releaseOwner, reserveOriginal } from "../../application/durable/transitions.ts";
+import { readState, type DomainState } from "./state.ts";
 
 const DomainRow = defineEntity({
   name: "LmuAuthorityDomain", tableName: "lmu_authority_domains_v1",
@@ -17,12 +17,6 @@ const DomainRow = defineEntity({
 /** A rejected acquisition dispatched no authority mutation; an ordinary transport error is not this result. */
 export class AuthorityOpenRefused extends Error {}
 
-function assertOwner(state: DomainState, owner: string, epoch: string): void {
-  if (state.owner !== owner || state.epoch !== epoch || state.released) { throw new Error("The PostgreSQL authority owner is fenced"); }
-}
-
-function revision(state: DomainState): void { state.revision = increment(state.revision); }
-
 function assertDurableServer(value: unknown): void {
   const row: unknown = Array.isArray(value) && value.length === 1 ? value[0] : undefined;
   if (typeof row !== "object" || row === null || !("version" in row) || row.version !== "190000"
@@ -31,38 +25,8 @@ function assertDurableServer(value: unknown): void {
   }
 }
 
-function originalLookup(state: DomainState, attemptId: string): PostgresOriginalLookup {
-  const original = state.originals.find(value => value.request.attemptId === attemptId);
-  return original === undefined ? { status: "unknown" } : {
-    status: "known", request: original.request, disposition: original.disposition,
-    ...(original.receipt === undefined ? {} : { receipt: original.receipt }),
-  };
-}
-
-function publication(state: DomainState, owner: string, epoch: string, request: PublicationRequest): PublicationResult {
-  const original = originalFor(state, request);
-  if (original && !sameRequest(original.request, request)) { return { status: "refused", request, reason: "attempt-payload-mismatch" }; }
-  if (original?.receipt) { return original.receipt; }
-  if (state.owner !== owner || state.epoch !== epoch || state.released || original?.disposition === "interrupted") {
-    return { status: "refused", request, reason: "owner-fenced" };
-  }
-  // A missing reservation is not proof that another in-flight reservation cannot appear.
-  if (!original) { return { status: "unknown" }; }
-  const reason = !state.enabled ? "disabled" : request.basis !== basis(state) ? "stale-basis"
-    : request.expectedHead.generationId !== state.head.generationId || request.expectedHead.revision !== state.head.revision ? "stale-head" : undefined;
-  const previousHead = { ...state.head };
-  const next = { generationId: request.candidate.generationId, revision: increment(state.head.revision) };
-  const receipt: PublicationReceipt = reason === undefined
-    ? { status: "committed", request: original.request, previousHead, head: next }
-    : { status: "rejected", request: original.request, previousHead, reason };
-  original.receipt = receipt; original.disposition = "completed";
-  if (receipt.status === "committed") { state.candidate = request.candidate; state.head = next; }
-  if (Buffer.byteLength(JSON.stringify(original)) > original.charge) { throw new Error("Reserved terminal receipt capacity was insufficient"); }
-  revision(state); return receipt;
-}
-
 /** Private persistence implementation. No ORM types cross the optional public entry. */
-export class AuthorityDatabase {
+export class AuthorityDatabase implements AuthorityPersistence {
   readonly #orm: MikroORM;
   constructor(orm: MikroORM) { this.#orm = orm; }
 
@@ -144,64 +108,34 @@ export class AuthorityDatabase {
       if (!state.released && state.processIdentity === claim.processIdentity) { throw new AuthorityOpenRefused("This process already owns the durable domain"); }
       claim.check(); interruptReservations(state);
       state.epoch = increment(state.epoch); state.owner = owner; state.processIdentity = claim.processIdentity; state.released = false;
-      revision(state); row.document = readState(state); await em.flush(); return state;
+      state.revision = increment(state.revision); row.document = readState(state); await em.flush(); return state;
       }, { isolationLevel: IsolationLevel.READ_COMMITTED });
     };
   }
 
   async reserve(domain: string, owner: string, epoch: string, request: PublicationRequest): Promise<void> {
-    await this.#change(domain, state => {
-      assertOwner(state, owner, epoch);
-      const original = originalFor(state, request);
-      if (original) {
-        if (!sameRequest(original.request, request) || original.epoch !== epoch || original.disposition !== "reserved") {
-          throw new Error("The original attempt cannot prepare again");
-        }
-        return;
-      }
-      if (!state.enabled || request.domainId !== domain || request.basis !== basis(state)
-        || JSON.stringify(request.expectedHead) !== JSON.stringify(state.head)) { throw new Error("Preparation basis is no longer current"); }
-      if (request.candidate.generationId === state.initial.generationId
-        || state.originals.some(value => value.request.candidate.generationId === request.candidate.generationId)) {
-        throw new Error("The candidate generation identity was already used");
-      }
-      const allocation = charge(request);
-      if (state.originals.length >= state.history.maxAttempts || reservedBytes(state) + allocation > state.history.maxBytes) {
-        throw new Error("The durable lifetime history capacity is exhausted");
-      }
-      state.originals.push({ request, epoch, charge: allocation, disposition: "reserved" }); revision(state);
-    });
+    await this.#change(domain, state => { reserveOriginal(state, domain, owner, epoch, request); });
   }
 
   async publish(domain: string, owner: string, epoch: string, request: PublicationRequest): Promise<PublicationResult> {
-    return await this.#change(domain, state => publication(state, owner, epoch, request));
+    return await this.#change(domain, state => publishOriginal(state, owner, epoch, request));
   }
 
   async original(domain: string, attemptId: string): Promise<PostgresOriginalLookup> {
     const state = await this.read(domain);
-    return state ? originalLookup(state, identifier(attemptId, "Attempt")) : { status: "unknown" };
+    return state ? lookupOriginal(state, identifier(attemptId, "Attempt")) : { status: "unknown" };
   }
 
   async control(domain: string, owner: string, epoch: string, enabled?: boolean): Promise<void> {
-    await this.#change(domain, state => {
-      assertOwner(state, owner, epoch);
-      if (enabled !== undefined) { state.enabled = enabled; }
-      state.basisRevision = increment(state.basisRevision); revision(state);
-    });
+    await this.#change(domain, state => { changeControl(state, owner, epoch, enabled); });
   }
 
   async fence(domain: string, owner: string, epoch: string): Promise<void> {
-    await this.#change(domain, state => {
-      assertOwner(state, owner, epoch); interruptReservations(state);
-      state.epoch = increment(state.epoch); revision(state);
-    });
+    await this.#change(domain, state => { fenceOwner(state, owner, epoch); });
   }
 
   async release(domain: string, owner: string, epoch: string): Promise<void> {
-    await this.#change(domain, state => {
-      if (state.owner === owner && state.epoch === epoch && state.released) { return; }
-      assertOwner(state, owner, epoch); interruptReservations(state); state.released = true; revision(state);
-    });
+    await this.#change(domain, state => { releaseOwner(state, owner, epoch); });
   }
 
   async close(): Promise<void> { await this.#orm.close(); }

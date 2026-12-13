@@ -17,6 +17,11 @@ boundaries:
       - src/features/update-operation/application/ports/preparation.ts
       - src/features/update-operation/application/ports/invocation.ts
       - src/features/update-operation/application/ports/lifetime.ts
+      - src/features/update-operation/application/durable/contract.ts
+      - src/features/update-operation/application/durable/state.ts
+      - src/features/update-operation/application/durable/transitions.ts
+      - src/features/update-operation/application/durable/session.ts
+      - src/features/update-operation/application/durable/preparation.ts
     allow:
       boundaries: []
       packages: []
@@ -36,19 +41,28 @@ boundaries:
       - src/features/update-operation/adapters/postgres/contract.ts
       - src/features/update-operation/adapters/postgres/state.ts
       - src/features/update-operation/adapters/postgres/storage.ts
-      - src/features/update-operation/adapters/postgres/session.ts
-      - src/features/update-operation/adapters/postgres/preparation.ts
       - src/features/update-operation/adapters/postgres/lock.ts
     allow:
       boundaries: [update-application]
       packages: ["@mikro-orm/core", "@mikro-orm/postgresql"]
       builtins: ["node:crypto", "node:fs", "node:path"]
       runtimeReferences: []
+  - id: update-browser-adapters
+    roots: [src/features/update-operation/adapters/browser]
+    entrypoints:
+      - src/features/update-operation/adapters/browser/contract.ts
+      - src/features/update-operation/adapters/browser/storage.ts
+      - src/features/update-operation/adapters/browser/lock.ts
+    allow:
+      boundaries: [update-application]
+      packages: []
+      builtins: []
+      runtimeReferences: []
   - id: update-composition
     roots: [src/features/update-operation/composition]
-    entrypoints: [src/features/update-operation/composition/create-update-runtime.ts, src/features/update-operation/composition/create-postgres-host.ts]
+    entrypoints: [src/features/update-operation/composition/create-update-runtime.ts, src/features/update-operation/composition/create-postgres-host.ts, src/features/update-operation/composition/create-durable-host.ts, src/features/update-operation/composition/create-browser-host.ts]
     allow:
-      boundaries: [update-application, update-adapters, update-postgres-adapters]
+      boundaries: [update-application, update-adapters, update-postgres-adapters, update-browser-adapters]
       packages: []
       builtins: []
       runtimeReferences: []
@@ -78,6 +92,15 @@ boundaries:
     packageExports: ["./postgres"]
     allow:
       boundaries: [update-composition, update-postgres-adapters]
+      packages: []
+      builtins: []
+      runtimeReferences: []
+  - id: module-browser
+    roots: [src/browser.ts]
+    entrypoints: [src/browser.ts]
+    packageExports: ["./browser"]
+    allow:
+      boundaries: [update-composition, update-browser-adapters]
       packages: []
       builtins: []
       runtimeReferences: []
@@ -123,8 +146,8 @@ boundaries:
     roots: [tests/module]
     entrypoints: []
     allow:
-      boundaries: [module-public, module-resources, module-testing, module-postgres, quality-tooling, postgres-authority-reference, desktop-document-reference, desktop-guest-http]
-      packages: ["@get-modular/resources", "@get-modular/core", "@get-modular/assembly", "@get-modular/conformance", "@extension-foundation/node-artifact", "playwright"]
+      boundaries: [module-public, module-resources, module-testing, module-postgres, module-browser, quality-tooling, postgres-authority-reference, desktop-document-reference, desktop-guest-http]
+      packages: ["@get-modular/resources", "@get-modular/core", "@get-modular/assembly", "@get-modular/conformance", "@extension-foundation/node-artifact", "playwright", "electron"]
       builtins: ["node:assert/strict", "node:child_process", "node:crypto", "node:fs", "node:fs/promises", "node:module", "node:net", "node:os", "node:path", "node:readline", "node:test", "node:timers/promises", "node:url", "node:util", "node:worker_threads"]
       runtimeReferences: []
   - id: postgres-authority-reference

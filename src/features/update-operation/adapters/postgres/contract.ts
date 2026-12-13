@@ -1,4 +1,9 @@
-import type { CandidateDescription, Head, PublicationReceipt, PublicationRequest } from "../../application/models.ts";
+import type { CandidateDescription } from "../../application/models.ts";
+import type { HistoryLimits as PostgresHistoryLimits } from "../../application/durable/contract.ts";
+export type {
+  HistoryLimits as PostgresHistoryLimits, HostSnapshot as PostgresHostSnapshot,
+  OriginalLookup as PostgresOriginalLookup, HostCloseResult as PostgresHostCloseResult,
+} from "../../application/durable/contract.ts";
 
 /** One selected Linux/Node PostgreSQL pool. These are ordinary connection values, not ORM configuration. */
 export interface PostgresAuthorityConnection {
@@ -8,13 +13,6 @@ export interface PostgresAuthorityConnection {
   readonly user: string;
   readonly password?: string;
   readonly poolSize?: number;
-}
-
-export interface PostgresHistoryLimits {
-  /** Lifetime originals, including failed/interrupted preparations. Restart never resets this limit. */
-  readonly maxAttempts: number;
-  /** Reserved worst-case UTF-8 receipt bytes; not database/WAL/disk accounting. */
-  readonly maxBytes: number;
 }
 
 export interface ExclusiveProcessLock {
@@ -31,32 +29,4 @@ export interface PostgresDomainOptions {
   readonly initial: CandidateDescription;
   readonly history: PostgresHistoryLimits;
   readonly lock: ExclusiveProcessLock;
-}
-
-export interface PostgresHostSnapshot {
-  readonly domainId: string;
-  readonly incarnation: string;
-  readonly ownerEpoch: string;
-  readonly candidate: CandidateDescription;
-  readonly head: Head;
-  readonly basis: string;
-  readonly enabled: boolean;
-  readonly serving: boolean;
-  readonly sealed: boolean;
-  readonly pendingCalls: number;
-  readonly uncertainMutations: number;
-  readonly history: PostgresHistoryLimits & { readonly attempts: number; readonly reservedBytes: number };
-}
-
-export type PostgresOriginalLookup =
-  | { readonly status: "unknown" }
-  | { readonly status: "known"; readonly request: PublicationRequest;
-      readonly disposition: "reserved" | "interrupted" | "completed"; readonly receipt?: PublicationReceipt };
-
-export interface PostgresHostCloseResult {
-  readonly complete: boolean;
-  readonly runtimeReleased: boolean;
-  readonly bootstrapReleased: boolean;
-  readonly pendingCalls: number;
-  readonly uncertainMutations: number;
 }

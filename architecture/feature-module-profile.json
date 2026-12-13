@@ -36,7 +36,8 @@
         "src/index.ts",
         "src/resources.ts",
         "src/testing.ts",
-        "src/postgres.ts"
+        "src/postgres.ts",
+        "src/browser.ts"
       ],
       "features": [
         {
@@ -73,11 +74,14 @@
           "src/features/update-operation/application/ports/preparation.ts",
           "src/features/update-operation/testing/authority-contract.ts",
           "src/features/update-operation/testing/authority-evidence.ts",
-          "src/features/update-operation/adapters/postgres/contract.ts"
+          "src/features/update-operation/adapters/postgres/contract.ts",
+          "src/features/update-operation/adapters/browser/contract.ts"
         ],
         "compositionSurface": [
           "src/features/update-operation/composition/create-update-runtime.ts",
-          "src/features/update-operation/composition/create-postgres-host.ts"
+          "src/features/update-operation/composition/create-postgres-host.ts",
+          "src/features/update-operation/composition/create-durable-host.ts",
+          "src/features/update-operation/composition/create-browser-host.ts"
         ],
         "testing": [
           "src/features/update-operation/testing/authority-contract.ts",
@@ -105,7 +109,8 @@
     "docs/decisions/0002-production-source-adoption.md",
     "docs/decisions/0003-composed-runtime-ownership.md",
     "docs/decisions/0006-current-tooling-adoption.md",
-    "docs/decisions/0009-single-host-durable-authority-and-coherent-closure-qualification.md"
+    "docs/decisions/0009-single-host-durable-authority-and-coherent-closure-qualification.md",
+    "docs/decisions/0010-browser-durable-authority-and-shared-recovery.md"
   ],
   "enforcementCommands": [
     "pnpm run quality:fms",

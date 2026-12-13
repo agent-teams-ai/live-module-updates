@@ -42,6 +42,7 @@ jobs:
           version: 11.28.10
           run_install: false
       - name: Require exact-source native qualification
+        id: qualification
         env:
           GH_TOKEN: ${{ github.token }}
           SOURCE_SHA: ${{ github.sha }}
@@ -51,12 +52,13 @@ jobs:
           git fetch --no-tags origin main
           test "$(git rev-parse refs/remotes/origin/main)" = "$SOURCE_SHA"
           runs="$(gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/actions/runs?head_sha=${SOURCE_SHA}&per_page=100")"
-          jq -e --arg sha "$SOURCE_SHA" '
+          qualified_run="$(jq -er --arg sha "$SOURCE_SHA" '
             [ .[].workflow_runs[] | select(
               .path == ".github/workflows/ci.yml" and .head_sha == $sha and
               .event == "push" and .head_branch == "main" and
-              .status == "completed" and .conclusion == "success") ] | length > 0
-          ' <<<"$runs" >/dev/null || { echo "::error::no successful push CI run of ci.yml on this exact source"; exit 1; }
+              .status == "completed" and .conclusion == "success") ] | max_by(.id) | .id // empty
+          ' <<<"$runs")" || { echo "::error::no successful push CI run of ci.yml on this exact source"; exit 1; }
+          printf 'run-id=%s\n' "$qualified_run" >> "$GITHUB_OUTPUT"
           checks="$(gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/commits/${SOURCE_SHA}/check-runs?per_page=100")"
           for required in native-library native-library-node26 native-qualification-gate "admission / repository-admission"; do
             jq -e --arg name "$required" '
@@ -64,6 +66,14 @@ jobs:
                 .status == "completed" and .conclusion == "success") ] | length > 0
             ' <<<"$checks" >/dev/null || { echo "::error::required check $required did not succeed on this source"; exit 1; }
           done
+      - name: Download the qualified native archives
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.qualification.outputs.run-id }}
+          pattern: native-library-evidence*
+          merge-multiple: false
+          path: ${{ runner.temp }}/native-qualified
       - name: Install the exact development graph
         run: pnpm install --frozen-lockfile --ignore-scripts --engine-strict --strict-peer-dependencies
       - name: Build the package
@@ -90,6 +100,22 @@ jobs:
           sha256="$(openssl dgst -sha256 "$out/$file" | awk '{print $NF}')"
           integrity="sha512-$(openssl dgst -sha512 -binary "$out/$file" | openssl base64 -A)"
           test "$integrity" = "$(jq -er '.[0].integrity' "$RUNNER_TEMP/pack.json")"
+          lock_sha256="$(openssl dgst -sha256 pnpm-lock.yaml | awk '{print $NF}')"
+          for native in native-library-evidence native-library-evidence-node26; do
+            case "$native" in
+              native-library-evidence) native_node=v24.22.3 ;;
+              native-library-evidence-node26) native_node=v26.12.1 ;;
+            esac
+            for profile in browser-host browser-host-electron postgres-host; do
+              qualified="$RUNNER_TEMP/native-qualified/$native/$profile"
+              jq -e --arg source "$SOURCE_SHA" --arg node "$native_node" \
+                --arg sha256 "$sha256" --arg integrity "$integrity" --arg lock "$lock_sha256" '
+                .source == $source and .node == $node and .archive == $sha256 and
+                .integrity == $integrity and .rootLockSha256 == $lock
+              ' "$qualified/identities.json" >/dev/null || { echo "::error::native archive identity mismatch: $native/$profile"; exit 1; }
+              cmp "$out/$file" "$qualified/$file"
+            done
+          done
           jq -n --arg repo "$GITHUB_REPOSITORY" --arg source "$SOURCE_SHA" --arg name "$name" --arg version "$version" \
             --arg file "$file" --arg sha256 "$sha256" --arg integrity "$integrity" \
             '{schemaVersion: 1, repository: $repo, source: $source, packages: [{name: $name, version: $version, file: $file, sha256: $sha256, integrity: $integrity}]}' \

@@ -1,13 +1,12 @@
 import { fstatSync, lstatSync, readFileSync, realpathSync } from "node:fs";
 import { resolve } from "node:path";
+import type { AuthorityClaim } from "../../application/durable/contract.ts";
 import type { ExclusiveProcessLock } from "./contract.ts";
 
 export interface LockIdentity { readonly path: string; readonly device: string; readonly inode: string }
-export interface ProcessLockClaim {
+export interface ProcessLockClaim extends AuthorityClaim {
   readonly identity: LockIdentity;
   readonly processIdentity: string;
-  readonly check: () => void;
-  readonly release: () => void;
 }
 
 // This is an exclusion guard for the selected package instance, not a resolver or capability registry.

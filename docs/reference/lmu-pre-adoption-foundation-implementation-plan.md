@@ -3,7 +3,7 @@ id: docs.reference.lmu-pre-adoption-foundation-implementation-plan
 type: reference
 status: active
 owner: live-module-updates/maintainers
-summary: Completed private baseline and active reusable single-host authority plus coherent GM graph delivery.
+summary: Completed private and PostgreSQL baselines with active browser durable authority and shared recovery delivery.
 ---
 
 # LMU pre-adoption foundation implementation plan
@@ -17,7 +17,7 @@ Selected source implementation и private0.3 delivery реализованы и 
 Исходный base: `a9ec4a45584c2c491d29ae40a3f2a74ed057745d`.
 Implementation branch: `feat/lmu-foundation-before-adoption` (merged).
 
-**Active successor:** [section 14](#14-active-successor--reusable-host-and-coherent-graph-2026-12-12) owns the remaining Host and coherent-graph assignment after the completed baseline below.
+**Active successor:** section 15 owns the browser durable-authority assignment. Section 14 retains the completed PostgreSQL Host and coherent-graph evidence without changing its qualified scope.
 
 ## 1. Scope и владельцы
 
@@ -833,3 +833,413 @@ and resulting-main receipt belongs to that PR so this pre-merge source record
 does not predate or invent those outcomes. Public 0.4.0 npm promotion remains
 with its separate owner; Runtime/Custody Keeper and product integration remain
 outside this assignment.
+
+## 15. Browser durable authority — owner assignment 2026-12-13
+
+### 15.1 Decision, evidence and scope
+
+The owner requests current PostgreSQL, a useful browser-first durable adapter,
+Desktop reuse where justified, and no duplicated PostgreSQL recovery machinery.
+The selected implementation is **native IndexedDB plus Web Locks**, in the same
+package under `live-module-updates/browser`. PostgreSQL remains the optional
+MikroORM adapter. The ordinary root remains portable and dependency-free.
+PostgreSQL **19.0 is the current stable release** on this research date; LMU
+already pins its actual CI/native authority to 19.0. No deployed database or
+unrelated repository is silently migrated by this assignment.
+
+MikroORM really supports browser PGlite (`idb://` persistence) and sql.js. A
+shared ORM is therefore possible, but it would add SQL/WASM/assets/engine and
+filesystem lifetime for a bounded JSON authority record. Native IDB needs one
+short conditional transaction. Share the correctness model, boot/recovery and
+cleanup, while retaining each backend's native transaction and ownership proof.
+Do not claim a measured performance advantage: no comparative benchmark was run.
+
+Primary research: [MikroORM/PGlite](https://mikro-orm.io/docs/usage-with-pglite),
+[MikroORM/sql.js](https://mikro-orm.io/docs/usage-with-sql-js),
+[PGlite filesystems](https://pglite.dev/docs/filesystems),
+[IndexedDB](https://w3c.github.io/IndexedDB/),
+[Web Locks](https://w3c.github.io/web-locks/),
+[Storage Standard](https://storage.spec.whatwg.org/), and
+[PostgreSQL version policy](https://www.postgresql.org/support/versioning/).
+PGlite's explicit `syncToFs()` can provide an additional persistence barrier;
+its source-level transaction flush caveat is not proof that PGlite is unusable.
+It remains a reasonable future choice for a consumer already needing browser SQL.
+
+**IN:** one Window/realm per origin/storage-partition/database/domain; bounded
+canonical head, immutable originals/receipts and disabled state; useful hot
+updates and restart reconstruction; shared private durable engine; installed
+browser consumer and the existing Linux Electron 45.5.0 renderer cohort; explicit
+storage policy; documentation and native regression.
+
+**OUT:** cross-device/server synchronization, business data storage, multiple
+serving tabs for one domain, automatic leader election, SharedWorker/RPC host,
+new registry/resolver/grant store, service-worker background execution, arbitrary
+plugin isolation, native Desktop main-process database, all-OS Desktop claims,
+Runtime/Custody Keeper, unrelated product implementation and fleet migrations.
+A frozen tab is not dead. A destroyed realm is a native ownership boundary, not
+proof that remote effects or escaped work in other realms have completed.
+
+### 15.2 Public API and retained compatibility
+
+- `openBrowserAuthorityStore({ databaseName, persistence? })` creates an owned
+  connection. `persistence` defaults to `required`; explicit `best-effort` permits
+  browser eviction risk. The store reports the actual observed persistence mode.
+  That report is the actual observation at opening, not continuous monitoring.
+  It never requests a browser permission automatically and never falls back to
+  memory. Applications may call `navigator.storage.persist()` in their own UX.
+- `store.create({ domainId, incarnation, initial, history })` is an explicit
+  first-creation operation. Existing identity is refused. `store.openExisting`
+  requires the retained record and identical immutable creation descriptor and
+  lifetime limits. Missing state is refused, never reset to initial A. A caller
+  must not turn every reopen error into create; full user-cleared origin data
+  cannot be detected by a marker in that same origin.
+- The returned session has the established attach/inspect/original/reconcile,
+  setEnabled/invalidateBasis and close/retryCleanup facade. Candidate code is
+  reconstructed through the existing preparation port from the committed
+  descriptor. JavaScript stacks, business data and artifact availability are
+  not persisted by LMU.
+- One deterministic exclusive Web Lock is held for the complete domain session.
+  Busy contenders get a typed refusal without an indefinite queue. There is no
+  timeout, heartbeat or `steal` takeover. Different domains can work concurrently.
+- Close completes only after runtime work, bootstrap custody, real storage calls,
+  original publication recovery, durable release and actual Web Lock request
+  settlement. Explicit cleanup debt retains the original owner and lock.
+- No existing PostgreSQL public type or v1 durable JSON record changes meaning.
+  Optional peers stay optional and isolated to `/postgres`. New browser exports
+  contain no Node or ORM types; ordinary portable compilation remains ES-only.
+  The new package candidate is 0.5.0; already-published 0.4.0 remains immutable.
+
+### 15.3 Native commit and recovery rules
+
+One short readwrite transaction owns get, synchronous validated transition and
+put. It requests `durability: strict`; transaction `complete` is the successful
+boundary, not request success or return from `commit()`. No external await,
+preparation, cleanup or user callback executes inside the transaction. Head and
+receipt are one atomic aggregate. Abort/error is retained until the actual
+transaction terminates. Strict durability is a browser hint, not an absolute
+power-loss guarantee. Persistent mode protects against automatic eviction;
+explicit user deletion and origin/partition changes remain outside that promise.
+
+The shared synchronous authority projection is usable only under the exclusive
+claim. Every mutation closes admission before dispatch. An individual mutation
+token clears only after its canonical observation; older readback never replaces
+a newer revision. Unknown outcomes preserve original request binding, calls and
+cleanup custody. Recovery joins physical calls, observes the original aggregate
+and fences old epochs before reopening admission. A connection/version change
+invalidates serving for all active and opening sessions, including late open and
+attachment completions, and prevents new sessions on that store. A private
+reconnect may only open an existing v1 schema for recovery/close; it cannot re-admit
+a sealed runtime or initialize missing history. A storage failure cannot silently
+clear ownership or create replacement history. Unavailable storage may require
+explicit page restart after cleanup rather than inventing a successful close.
+Normal application/schema replacement first closes all sessions and the store.
+
+### 15.4 Implementation slices and estimates
+
+| Slice | Owned changes | Estimated changed LOC | Complexity / reliability / confidence (1–10) |
+| --- | --- | --- | --- |
+| Shared durable engine | Portable state/UTF-8 accounting, pure transitions, persistence/claim ports, authority session and boot/close reuse; preserve PG record | 650–850 mostly moved; 100–200 new | 7 / 9 / 8 |
+| Browser native binding | IDB terminal transaction transport, schema/open policy, Web Lock claim and store composition | 300–500 new | 7 / 9 / 8 |
+| Installed native proof | Packed isolated browser consumer, real ownership/restart/failure schedules, typed consumer and reuse in the selected Linux Electron renderer | 700–1100 new | 8 / 9 / 8 |
+| Documentation and ownership | ADR, usage, policy, exports, FMS/coverage/topology and release candidate | 200–350 | 4 / 9 / 9 |
+
+These are planning estimates, not delivered counts or a probability of success.
+Avoid a general public storage framework. Extract only semantics already shared
+by two concrete bindings. The selected adapters own native connection lifecycle;
+application domain/candidate preparation and GM/EF boundaries remain unchanged.
+
+### 15.5 Acceptance and review gates
+
+1. Strict root ES-only, browser ES+DOM without Node/ORM and installed declarations;
+   ordinary import inventory cannot reach either native adapter.
+2. Installed Chromium: held useful A invocation, publish/useful B, original A
+   result and exact listener release; foreign sentinel remains. Failed C cleans
+   the original owner and leaves B canonical.
+3. Two same-origin pages: one owner, explicit contention, independent domain
+   useful; cleanup debt retains the lock until the original explicit retry.
+4. Real realm destruction and persistent-profile browser restart reconstruct
+   committed B and disabled state; history/byte budgets and generation anti-reuse
+   survive. Guard cases use spare capacity so one limit cannot mask another.
+5. Native transaction abort/connection disruption and delayed observations:
+   preparation starts only after reservation completion; no premature admission,
+   false publication receipt, old-head rollback or fabricated close success.
+   Actual versionchange seals every session, retains the lock during cleanup
+   debt, and refuses late/new sessions. Explicit database.close does not generate
+   a close event, so versionchange seals directly. The persistent restart case
+   uses a real browser grant; fresh false-observed persistence tests typed refusal.
+6. Exact historical request/receipt remains detached and stable after newer
+   generations. Reopen missing state refuses; explicit create cannot overwrite.
+7. Failed initial attachment, close during boot, repeated attach and cleanup debt
+   retain one original custody owner and the real native claim.
+8. Existing 19-case PostgreSQL Host suite, ordinary/signed/GM/native regressions
+   and both exact Node CI runtimes remain mandatory. A queue or skipped job is not
+   PASS; independent work continues while those gates run.
+9. Independent plan/source/native-oracle reviews, fix material findings, publish
+   each coordinated commit, exact-head checks, then the already-authorized merge
+   through the existing owner route without changing protection or assigning a
+   reviewer. Verify resulting main. Release uses the established separate trusted
+   publication workflow; source merge is not npm publication.
+
+Desktop renderer reuse requires a stable standard secure origin and persistent
+partition. A bounded companion test reuses the installed browser worker and useful
+ownership cases in the existing Linux Electron 45.5.0/Xvfb cohort, including an
+actual application restart. It introduces no second adapter, SQL engine or
+main-process authority. Support is claimed only after that exact Electron profile
+executes, never inferred from Chromium or extended to every Desktop OS.
+
+### 15.6 Live delivery record
+
+Independent plan review accepted the storage choice and bounded scope. Its three
+corrections are incorporated: store-wide connection-loss invalidation, actual
+versionchange/late-open evidence and a real observed persistence grant. Shared
+extraction and native fixture work are running in parallel. The selected source
+implementation was pushed as `299dcc3c5054354761279fb85a61eccbeb39aa72` in
+[PR #74](https://github.com/agent-teams-ai/live-module-updates/pull/74). Local strict
+root/portable/browser/tools/tests compilation, stock typed production quality,
+source boundary/scope checks, Docs Protocol and the packed ordinary/Resources
+consumer passed. A local quality-isolation test could not install from its
+separate offline cache; its mandatory CI gate remains unchanged. The pinned
+Chromium download returned CDN 403 locally, so native evidence must come from the
+existing CI route, not a substituted browser. No new browser native PASS, source merge or public
+0.5.0 publication is claimed at this planning checkpoint. Review corrections and
+actual execution receipts will be appended here as they occur.
+
+### 15.7 First source execution and retained correction
+
+Source `299dcc3c5054354761279fb85a61eccbeb39aa72` ran in
+[49036366115](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49036366115).
+Node24/job `150832176318` and Node26/job `150832176364` each passed 156/158
+reported tests. Both **failed** the overall native campaign. The installed
+PostgreSQL Host's unchanged 19-case census passed in 33.013s and 31.773s,
+respectively. Source compiler, stock typed quality and the quality-isolation
+checks also passed there; this does not label the whole workflow successful.
+
+The two failures were the composed and signed-composed package installations:
+the maintained reference manifest still requested LMU 0.4.0 while the actual
+new artifact is 0.5.0. Offline npm correctly refused the unsatisfied binding.
+Update that current authored manifest to the exact candidate version, preserving
+offline installation, byte checks and all sealed historical inputs. The new
+browser and Electron suites were not yet in this source; their native results
+require a later combined candidate.
+
+Independent browser oracle review corrected four pre-execution findings:
+original publication is actually retried after an aborted write; persistent
+storage must be granted before the real browser restart; historical B receipt
+must remain unchanged after a newer committed C; and refused identity reuse must
+be observed through fresh canonical records. The original first-publication
+Promise is read again in the renderer after recovery, rather than rechecking a
+previously serialized copy. No production semantics were weakened to fit tests.
+
+The combined native fixture now requires **19 Chromium + 7 reused Electron
+renderer rows**. The latter has a separate 180-second test and evidence directory,
+real sandboxed BrowserWindows, a persistent partition and original child exit
+before application restart. Independent source/oracle reviews closed their
+material findings. Local packing and offline installation of the browser consumer
+succeeded, but its isolated compiler hit the existing 60-second process limit
+while this environment was responding slowly. This is not a consumer-compile or
+native PASS; the bound and all mandatory CI assertions remain unchanged.
+The final strict tests project and stock 200-rule typed lint passed for all nine
+new browser/Electron files. The isolated Electron main/preload compiler also
+passed against the exact official declarations. Those source checks do not
+replace the outstanding native executions.
+
+### 15.8 First combined native execution and fixture correction
+
+Combined source `56e550ec6f03263b341aee8d4c5c678d7d22e395` ran in
+[49037694140](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49037694140).
+Node24/job `150836428504` and Node26/job `150836428453` each reported **163 tests,
+161 passed, two failed**. Both overall campaigns failed. The previous composed
+installation failures are resolved; the unchanged installed PostgreSQL Host
+passed in 37.720s and 31.937s. Existing native Desktop execution also passed.
+Neither new suite reached its complete 19/7-case census: its setup failures must
+not be presented as authority or restart qualification.
+
+The Electron fixture created a hidden native BrowserWindow, waited for its
+Playwright Page, and only then attempted its first navigation. Without that
+navigation Electron had not materialized the renderer. The correction performs
+the initial native `loadURL("about:blank")` before waiting for the Page, matching
+the already passing Desktop fixture. The instrumented secure-origin navigation
+still follows, with unchanged sandbox, origin, partition and time bounds.
+Independent review and the stock typed lint passed for this two-line correction;
+another native execution remains required.
+
+The Chromium fixture granted a DevTools permission override and detached the
+session before requesting persistence. More fundamentally, an override is not a
+stored browser permission: native `persist()` requests a permission and
+`persisted()` reads its status. The headless shell does not implement the full
+browser profile's durable permission store. Simply moving the detach or
+reapplying an override after restart would not prove the planned persistent
+profile. The correction therefore provisions the actual pinned full Chromium
+profile and its native stored permission, retains the fresh-profile refusal,
+and requires an unmodified native observation after a complete browser restart.
+The one-time test input is the exact origin's `CONTENT_SETTING_ALLOW=1` in
+`Default/Preferences` under `profile.content_settings.exceptions.durable_storage`,
+written only after the original browser closes. The result retains the setting
+and before/after file digests. Chromium's permission and storage APIs are not
+replaced, and the later durable restart neither rewrites the profile nor grants a
+DevTools override. This qualifies a provisioned persistent origin, not Chrome's
+user-facing permission-grant heuristics.
+The exact native inputs follow Chromium 159's
+[permission registration](https://github.com/chromium/chromium/blob/159.0.8154.6/components/content_settings/core/browser/content_settings_registry.cc),
+[preference-name mapping](https://github.com/chromium/chromium/blob/159.0.8154.6/components/content_settings/core/browser/website_settings_info.cc)
+and [origin scope](https://github.com/chromium/chromium/blob/159.0.8154.6/components/content_settings/core/browser/host_content_settings_map.cc).
+No JavaScript StorageManager replacement, production fallback, shortened census
+or relaxed assertion is permitted. That corrected native result is still pending.
+
+Release review also found that the existing workflow compared registry bytes to
+its own newly packed archive, without comparing that archive to native CI's
+installed inputs. The prepare phase now downloads the successful exact-main run's
+two existing evidence artifacts and requires source, Node version, root lock,
+SHA-256, integrity and actual archive bytes to match the Browser, Electron and
+PostgreSQL Host inputs before publication. This adds no runtime matrix, secret,
+dependency or repeated native campaign. The six archived inputs from the failed
+combined run were compared and all have SHA-256
+`5e954ab31632ae7b559511cf00463feefb3bfc02728c472a9d98fda1bc5c053b`;
+that establishes cross-runtime packing equality only, not a native PASS.
+
+### 15.9 First complete browser receipt and remaining native corrections
+
+Corrected source `22586da65e1697274d4ff8292bd15c46b84b069e` ran in
+[49038932353](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49038932353).
+Node26/job `150840511192` reports **162/163 passed**, including the first complete
+**19-case installed Chromium PASS** in 11.881s. Node24/job `150840511083` reports
+**161/163 passed**. Both aggregate campaigns still failed. The local isolated
+consumer compiler limitation is now covered by actual offline installed-consumer
+compilation in both CI runtimes, with unchanged strictness and process bounds.
+
+The Node26 artifact `16643688524` was downloaded and its ZIP SHA-256 checked as
+`4735fd9e430dfa0bdd09eb0c3fceefac1d2ea5984fb8ce71d55e4542252c93ca`.
+Its `browser-host/native-results.json` has `complete: true`, all 19 rows passed,
+full Chromium 159.0.8154.6/revision 1255 across three real launches, the one-time
+native profile grant receipt and the installed archive identity
+`5e954ab31632ae7b559511cf00463feefb3bfc02728c472a9d98fda1bc5c053b`.
+This is a browser receipt, not an Electron, aggregate workflow, merge or release
+receipt.
+
+Node24 reached the last browser case but immediately queried Web Locks after
+closing both owner pages, before the browser service had processed release.
+The corrected assertion uses the existing bounded observation helper to wait
+for the real held-lock query to become empty. The two prior retained claims,
+actual page destruction, exact empty result and failure on timeout are unchanged.
+Elapsed time itself is never accepted as release evidence.
+
+Electron now creates its renderer and passed the secure-origin, sandbox,
+context-isolation, no-exposed-Node and persistent-partition checks. The first
+application process then observed `persist() === true` but `persisted() === false`.
+Electron serializes the check callback's requesting URL through `GURL.spec()`,
+whereas the fixture compared it directly to JavaScript's `URL.origin`. The request
+callback already normalized the same origin. Both callbacks now use the same
+exact-origin predicate, rejecting unparseable and foreign URLs, and retain native
+permission observations in the already bounded process output. The actual
+artifact shows one original process exiting cleanly, so no application restart
+or seven-case Electron PASS is claimed for this failed attempt.
+The native contract is visible in Electron 45.5.0's
+[permission manager](https://github.com/electron/electron/blob/v45.5.0/shell/browser/electron_permission_manager.cc)
+and [GURL conversion](https://github.com/electron/electron/blob/v45.5.0/shell/common/gin_converters/gurl_converter.h).
+
+Independent review and typed lint passed for both corrections. The isolated
+Electron main/preload compiler passed against the same official declarations
+(184 inputs); its new main output SHA-256 is
+`fbe3b7297efbdbb49ccb981cf171052fd8fd8847a01830077dbc61c6ea0231be`.
+The next exact-source native campaign must still complete both runtimes and the
+complete browser/Electron/PostgreSQL censuses before merge or publication.
+
+### 15.10 Both browser profiles pass; original Electron process cleanup correction
+
+Source `2690705c83ccb5523eb9bfa5e2d9cae353656698` ran in
+[49040413756](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49040413756).
+Node24/job `150845295873` and Node26/job `150845295877` each report **162/163
+passed**. The complete 19-case browser census passed on both, in 10.483s and
+10.973s; the unchanged 19-case PostgreSQL Host also passed, in 32.459s and
+32.029s. Both overall campaigns still failed because final Electron fixture
+cleanup queried `ElectronApplication.process()` again after Playwright had
+disposed that application wrapper. The two reported errors came from final
+cleanup of the already-closed original applications; this is not yet a complete
+Electron or aggregate PASS.
+
+The runner now retains the real `ChildProcess` when it first acquires each
+application. Repeated cleanup observes that same original child and joins its
+original exit Promise, retaining the exact PID and the required
+`{ code: 0, signal: null }` result. It does not reconstruct process identity from a
+disposed wrapper, suppress an exception or assume release after a timeout.
+Independent review, typed lint and whitespace checks passed. Main/preload and the
+published runtime sources did not change. Both native runtime campaigns remain
+mandatory on the next source before delivery is declared complete.
+
+The remaining post-test Foundation gates were also executed locally instead of
+waiting for the next complete native campaign. Dependency ownership and registry
+mode passed. Full architecture checking found a non-literal browser URL import
+inside the Node fixture's page callback. The maintained HTML module entry now
+imports the real worker through its existing literal URL and exposes that same
+command before the ready signal; the page callback validates and calls this
+fixture control port. Installed bytes, native storage operations and architectural
+policy are unchanged. Foundation full coverage then passed with zero diagnostics,
+including source dependencies, coverage and suppression governance. Independent
+review and typed lint of both modified fixture files also passed.
+
+### 15.11 Complete browser, Electron and PostgreSQL source qualification
+
+On 2026-12-13 (Europe/Kiev), source
+[`c14149f3c01b09ef7e3c8d317d44a8284bc1b550`](https://github.com/agent-teams-ai/live-module-updates/commit/c14149f3c01b09ef7e3c8d317d44a8284bc1b550)
+completed [native run 49041708442](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49041708442)
+successfully, including the final aggregate gate `150851626976`.
+The earlier failures in sections 15.7–15.10 remain failed historical attempts.
+
+| Executed receipt | Node 24.22.3 | Node 26.12.1 |
+| --- | --- | --- |
+| Native job | `150849476315` | `150849476351` |
+| Complete test census | 163/163; zero failed, cancelled or skipped | 163/163; zero failed, cancelled or skipped |
+| Installed Chromium Host | 19/19; 9.912s | 19/19; 12.796s |
+| Installed Electron renderer Host | 7/7; 8.794s | 7/7; 9.695s |
+| Unchanged installed PostgreSQL Host | 19/19; 33.164s | 19/19; 36.389s |
+| Native evidence artifact | `16645452700` | `16646240234` |
+| Downloaded ZIP SHA-256 | `ec95fe96a26dfe58343bf87d9854384956d71a7e931f0a196a096db29ab38cec` | `9daded0fee1f575a93cc8e1c3951baaa58067c90d4bc8420a432a00caaf3f2d4` |
+
+Both native jobs also passed the actual post-test Foundation 4.0.3 full check
+with zero diagnostics, including source dependencies, source coverage and
+suppression governance, followed by DEV_ONLY and REGISTRY assertions.
+[Packed qualification 49041708459](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49041708459)
+and [admission 49041708612](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49041708612)
+also succeeded on this source. Admission retains its repository-onboarding
+meaning; it is not a claim of completed ordinary Central qualification.
+
+The downloaded artifacts were independently read and their ZIP digests verified.
+Both `browser-host/native-results.json` records have `complete: true` and all
+19 rows passed with real Chromium 159.0.8154.6, Playwright 1.65.1/revision 1255
+and three actual profile launches. Both Electron records have `complete: true`
+and all seven reused rows passed. Their two original application processes
+(`6530` then `6907` on Node24; `6813` then `7120` on Node26) exited with code zero
+and no signal, preserving each profile's same storage path and persistent
+partition across application restart. The renderer had a secure origin, native
+sandbox and context isolation, with no exposed Node API. Electron 45.5.0 embeds
+Node 24.22.3 and Chromium 156.0.8078.109 in both outer runner profiles; the Node26
+job does not imply an Electron build embedding Node26.
+
+Each PostgreSQL artifact retains its 13 authority rows plus six process rows,
+all passed, against server version `190000` / PostgreSQL 19.0. For all six
+Browser/Electron/PostgreSQL installations, the actual package bytes have
+SHA-256 `5e954ab31632ae7b559511cf00463feefb3bfc02728c472a9d98fda1bc5c053b`
+and integrity `sha512-HdeUN2k5XNC8SmD3PcRktOtkm1UlwKjf0sggrywDjtejzoy3l0nj1o08SVPuH1fqRfjAGgsc2H63iZd1eK+P/Q==`.
+Each identity binds the exact source, selected outer Node and root lock digest
+`1e157db2eae7997e8847ffd0dde21a03d7a2690d1637adf9946aef035c9467d1`.
+These archive identities belong to this source checkpoint; later README changes
+require their own final artifact qualification rather than reusing this hash.
+
+Independent final source and release-chain review found no remaining material
+issue within the selected profiles. Browser/SQL exclusion and transactions remain
+native, while validation, original transitions, recovery, preparation and Host
+boot/close share the private durable implementation. No protection or native
+assertion was relaxed to obtain these results.
+
+The resulting support claim is the selected Chromium profile and Linux x64
+Electron renderer with a stable secure origin and persistent partition. It does
+not extend to every browser or OS, multiple serving realms for one domain,
+cross-device synchronization, an Electron main-process database, product
+adoption or absolute power-loss durability. The Chromium grant receipt qualifies
+the provisioned persistent origin, not user-facing grant heuristics.
+
+[PR #74](https://github.com/agent-teams-ai/live-module-updates/pull/74) owns final
+documentation, exact-head requirements, maintainer exception verification and
+merge. Its resulting-main push and the manual npm release are separate delivery
+receipts. Version 0.4.0's completed public release remains recorded in
+[status](../status.md); this source qualification does not itself publish 0.5.0.
