@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { chromium, firefox, webkit } from "playwright";
 import { composedBrowserPin } from "./composed-browser.ts";
 import { exerciseRecentHistory, exerciseRecentReopen, issue, recentLimits } from "./recent-history-cases.ts";
+import { assertRecentCompaction, assertRecentCrashReopen, assertRecentNoReplay, assertRecentRecovered, fillRecentRecoveryWindow } from "./recent-history-recovery-cases.ts";
 import { browserHostOrigin, connectBrowserHost, type BrowserHostEnvironment, type BrowserHostFixture } from "./browser-host-fixture.ts";
 import { digest, object } from "./pack-operation.ts";
 import {
@@ -252,7 +253,7 @@ async function afterNativeRestart(environment: BrowserHostEnvironment, rows: Row
   rows.push(await reservationCompletion(environment), await publicationAbort(environment), await olderReadback(environment));
   rows.push(await recoverableVersionChange(environment), await incompatibleVersionChange(environment));
   rows.push(await lateAcquisitionVersionChange(environment), await lateAttachmentVersionChange(environment), await sharedStoreVersionChange(environment));
-  rows.push(await recentHistory(environment));
+  rows.push(await recentHistory(environment), await recentCrashRecovery(environment));
 }
 
 async function recentHeldWork(environment: BrowserHostEnvironment): Promise<void> {
@@ -286,7 +287,58 @@ async function recentHistory(environment: BrowserHostEnvironment): Promise<Row> 
   return row("recent-history-bounds-durable-and-live-indices-and-refuses-old-intents", { checkpoint, successor });
 }
 
+async function recentCrashRecovery(environment: BrowserHostEnvironment): Promise<Row> {
+  const database = "recent-crash-recovery";
+  const page = await environment.page();
+  await open(page, database, "document", false, recentLimits);
+  const created = object(await call(page, { command: "native-record" }));
+  assert.deepEqual(object((await observe(page))["prepared"]), {});
+  await environment.closePage(page); // Crash after durable creation, before attachment.
+  const reopen = async (before: Record<string, unknown>) => {
+    const next = await environment.page();
+    await open(next, database, "document", true, recentLimits);
+    const native = object(await call(next, { command: "native-record" }));
+    assertRecentCrashReopen(before, native);
+    await attach(next);
+    const command = (name: string, fields?: Readonly<Record<string, unknown>>) => call(next, { command: name, ...fields });
+    await assertRecentRecovered(command, native, "");
+    return { page: next, native, command };
+  };
+  const first = await reopen(created);
+  const window = await fillRecentRecoveryWindow(first.command, async () => object(await first.command("native-record")));
+  const lost = await issue(first.command, "lost-reservation");
+  await first.command("fault", { fault: "hold-write-complete" });
+  const reserving = keep(first.command("update", lost)); await waitBarrier(first.page);
+  const reserved = object(await first.command("native-record"));
+  assertRecentCompaction(window.native, reserved, lost, "reserved");
+  assert.equal(object((await observe(first.page))["prepared"])[lost.generation], undefined);
+  await environment.closePage(first.page); await assert.rejects(reserving);
+
+  const second = await reopen(reserved);
+  assert.deepEqual(await second.command("original", { attempt: window.first.attempt }), { status: "unknown" });
+  await assertRecentNoReplay(second.command, window.first); await assertRecentNoReplay(second.command, lost);
+  const published = await issue(second.command, "lost-publication");
+  await second.command("hold-prepare", { generation: published.generation });
+  const publishing = keep(second.command("update", published)); await waitCounter(second.page, "prepared", published.generation);
+  await second.command("fault", { fault: "hold-read-complete" });
+  await second.command("release-prepare", { generation: published.generation }); await waitBarrier(second.page);
+  const committedNative = object(await second.command("native-record"));
+  assertRecentCompaction(second.native, committedNative, published, "completed");
+  await environment.closePage(second.page); await assert.rejects(publishing);
+
+  const third = await reopen(committedNative);
+  await assertRecentNoReplay(third.command, published);
+  const fresh = await issue(third.command, "after-crash");
+  committed(object(await third.command("update", fresh)));
+  await third.command("completion", { attempt: fresh.attempt }); await useful(third.page, fresh.generation);
+  assertRecentCompaction(third.native, object(await third.command("native-record")), fresh, "completed");
+  await closed(third.page); await environment.closePage(third.page);
+  return row("recent-history-crash-after-create-compaction-and-publication-preserves-original-installation",
+    { created, reservation: reserved, interrupted: second.native, publication: committedNative, recovered: third.native, fresh });
+}
+
 export const browserHostExpectedCases = Object.freeze([
+      "recent-history-crash-after-create-compaction-and-publication-preserves-original-installation",
       "recent-history-bounds-durable-and-live-indices-and-refuses-old-intents",
       "required-persistence-refuses-and-best-effort-is-explicit",
       "held-A-overlaps-useful-B-and-exact-native-listener-release",

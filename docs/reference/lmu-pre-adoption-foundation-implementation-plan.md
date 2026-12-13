@@ -1936,3 +1936,70 @@ installation; no reset or schema downgrade. Existing schema-1 domains and
 runtime ownership are unchanged. The existing recent-history/reopen campaign
 qualifies same-schema restart, not backward-compatible downgrade. The adoption
 owner must qualify its own recovery artifact before production opt-in.
+
+## 17. Native compact-history recovery at deployment and commit boundaries
+
+Owner follow-up: finish the highest-risk remaining LMU acceptance in one
+bounded increment, without changing the already reviewed #76 candidate.
+The 101-admission case and clean reopen, held browser work, schema-1 native
+faults and ordinary observer lifecycle already have their own evidence.
+The remaining discriminator is their intersection with schema-2 eviction
+and a killed owner. This successor is based on the exact #76 head
+`eb7423e244f1f3d9e96d24cf609df2fa2304cab2`; final delivery must use the actual
+merged base and requalify the resulting head. Do not merge into the still
+open #76 branch or modify its history.
+
+### 17.1 Scope and implementation
+
+Use only the installed browser/PostgreSQL Host contracts, original worker
+commands, native fault hooks and independent native row readers. Do not
+add a runtime, storage adapter, retry service, migration or production
+dependency. No product, EF/GM implementation, Runtime/Custody Keeper,
+multi-tab execution, release or permission changes. A production defect
+revealed by these tests is fixed only at its owning seam.
+
+1. Create a fresh recent-history domain; destroy its actual page or SIGKILL
+   its process after committed creation and before attachment. Reopen the
+   same installation, compare schema, namespace, incarnation, descriptor,
+   history, epoch and revision, and reconstruct exactly the canonical A.
+2. Fill a three-original journal with real useful publications. Admit a
+   fourth original while the native reservation completion is withheld
+   (IDB) or its commit acknowledgement is lost (PostgreSQL). Verify the
+   oldest completed original was reclaimed atomically, the next one is
+   reserved, its preparation did not run and the head did not change.
+   Destroy the original owner without reconciling. Reopen; require the
+   reserved row to become interrupted without a fabricated receipt, and
+   retain the exact other receipts and current generation.
+3. Publish the next intent while the actual native publication readback is
+   held (IDB) or commit acknowledgement is lost (PostgreSQL). Verify a
+   committed canonical receipt with the original intent, atomic eviction
+   and exact new head independently of the owner. Destroy the owner before
+   recovery; reopen the same domain and reconstruct only the committed
+   generation. Reject stale/evicted intent replay. A fresh useful successor
+   must still commit and remain within the same count and reserved-byte
+   limits. Retain original native row evidence, not only result booleans.
+
+Reuse one test-only set of semantic oracles across native adapters and the
+existing native fault drivers. This tests same-schema recovery, not
+downgrade, disk-loss recovery or arbitrary business-effect idempotency.
+Browser engine coverage is Chromium, Firefox and WebKit via the existing
+installed campaigns; do not infer that this particular added case executes
+in Electron merely from the separate Electron lifecycle workflow.
+
+### 17.2 Review and gates
+
+Review A: transaction/ack ordering, exact old/new identity and independent
+canonical row observations. Review B: native process/page teardown,
+interruption versus commit, bounded receipt retention and exact stale
+refusal. Review C: installed-package paths, full expected-case census,
+types, scope and maintainability. Require both exact Node native runs,
+all selected browser/client workflows, packed fixture, identity, admission
+and applicable existing checks, then ordinary protected merge and resulting
+main qualification. No queued/skipped result qualifies a new head. A human
+first-use trial (#46) and actual product adoption remain distinct.
+
+Estimate: 0 production LOC if the invariant holds, 180–270 test LOC and
+35–70 documentation LOC; complexity 5/10, design confidence 8/10,
+reliability target 9/10 after native execution. Do not add production code
+or extra packages just to increase LOC. The npm 0.5.0 release and the
+remaining Central managed admission have separate owner/gate requirements.

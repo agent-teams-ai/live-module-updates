@@ -5,7 +5,8 @@ import { openSqlSession, sql, type PostgresCluster } from "../qualification/post
 import { nativeDescriptors, startOwner, type OwnedProcess } from "../qualification/postgres-authority/process-fixture.ts";
 import { eventually, processState } from "../qualification/postgres-authority/scenario-support.ts";
 import { object } from "./pack-operation.ts";
-import { exerciseRecentHistory, exerciseRecentReopen, recentLimits } from "./recent-history-cases.ts";
+import { exerciseRecentHistory, exerciseRecentReopen, issue, recentLimits } from "./recent-history-cases.ts";
+import { assertRecentCompaction, assertRecentCrashReopen, assertRecentNoReplay, assertRecentRecovered, fillRecentRecoveryWindow } from "./recent-history-recovery-cases.ts";
 import type { PostgresHostFixture } from "./postgres-host-fixture.ts";
 import { startPostgresHostProxy, type PostgresFault } from "./postgres-host-proxy.ts";
 
@@ -262,6 +263,74 @@ async function explicitAndRecentCases({ launch, restart, state, proxy, cluster, 
   rows.push({ name: "recent-history-bounds-durable-and-live-indices-and-refuses-old-intents", outcome: "passed", evidence: { checkpoint, successor } });
 }
 
+async function recentCrashRecovery({ launch, restart, state, proxy, rows }: AuthorityContext): Promise<void> {
+  const first = await launch("recent-crash-recovery", recentLimits);
+  await first.channel.ask("create");
+  const created = await state(first.name);
+  assert.deepEqual(object(await first.channel.ask("inspect"))["prepared"], {});
+  const crash = async (worker: AuthorityWorker) => {
+    worker.owner.signal("SIGKILL");
+    assert.deepEqual(await observed(worker.owner.exited), { code: null, signal: "SIGKILL" });
+    assert.equal(await processState(worker.owner.pid), "gone");
+  };
+  const reopen = async (previous: AuthorityWorker, before: Record<string, unknown>) => {
+    await crash(previous);
+    const worker = await restart(previous);
+    await worker.channel.ask("existing");
+    const native = await state(worker.name);
+    assertRecentCrashReopen(before, native);
+    await worker.channel.ask("attach");
+    assert.equal((await worker.channel.event())["generation"], object(native["head"])["generationId"]);
+    await assertRecentRecovered(worker.channel.ask, native, "native-text:");
+    const command: typeof worker.channel.ask = async (name, fields) => {
+      const result = await worker.channel.ask(name, fields);
+      if (name === "update" && object(result)["status"] === "started" && object(object(result)["first"])["status"] === "committed") {
+        assert.equal((await worker.channel.event())["generation"], fields?.["generation"]);
+      }
+      return result;
+    };
+    return { worker, native, command };
+  };
+  const initial = await reopen(first, created);
+  const window = await fillRecentRecoveryWindow(initial.command, () => state(first.name));
+  const lost = await issue(initial.command, "lost-reservation");
+  const reservationLoss = proxy.arm("reserve-commit");
+  const result = object(await initial.worker.channel.ask("update", lost));
+  assert.equal(object(result["first"])["status"], "not-requested");
+  assert.deepEqual(await observed(reservationLoss), { fault: "reserve-commit", commitObserved: true, commitReplyForwarded: false });
+  const reserved = await state(first.name);
+  assertRecentCompaction(window.native, reserved, lost, "reserved");
+  assert.equal(object(object(await initial.worker.channel.ask("inspect"))["prepared"])[lost.generation], undefined);
+
+  const second = await reopen(initial.worker, reserved);
+  assert.deepEqual(await second.command("original", { attempt: window.first.attempt }), { status: "unknown" });
+  await assertRecentNoReplay(second.command, window.first); await assertRecentNoReplay(second.command, lost);
+  const published = await issue(second.command, "lost-publication");
+  await second.worker.channel.ask("hold", { generation: published.generation });
+  const publishing = second.worker.channel.ask("update", published);
+  void publishing.catch(() => undefined);
+  assert.equal((await second.worker.channel.event())["generation"], published.generation);
+  const publicationLoss = proxy.arm("publish-commit");
+  await second.worker.channel.ask("release", { generation: published.generation });
+  assert.equal(object(object(await publishing)["first"])["status"], "unknown");
+  assert.deepEqual(await observed(publicationLoss), { fault: "publish-commit", commitObserved: true, commitReplyForwarded: false });
+  const committedNative = await state(first.name);
+  assertRecentCompaction(second.native, committedNative, published, "completed");
+
+  const third = await reopen(second.worker, committedNative);
+  await assertRecentNoReplay(third.command, published);
+  const fresh = await issue(third.command, "after-crash");
+  assert.equal(object(object(await third.command("update", fresh))["first"])["status"], "committed");
+  await third.command("completion", { attempt: fresh.attempt });
+  assert.deepEqual(await third.command("invoke", { text: "fresh" }), {
+    status: "returned", generationId: fresh.generation, value: fresh.generation + ":native-text:fresh",
+  });
+  assertRecentCompaction(third.native, await state(first.name), fresh, "completed");
+  await closeWorker(third.worker);
+  rows.push({ name: "recent-history-crash-after-create-compaction-and-publication-preserves-original-installation", outcome: "passed",
+    evidence: { created, reservation: reserved, interrupted: second.native, publication: committedNative, recovered: third.native, fresh } });
+}
+
 export async function runPostgresHostAuthorityCases(input: { readonly fixture: PostgresHostFixture; readonly cluster: PostgresCluster }): Promise<readonly AuthorityCase[]> {
   const { fixture, cluster } = input;
   const proxy = await startPostgresHostProxy(cluster.connection.socket);
@@ -315,6 +384,7 @@ export async function runPostgresHostAuthorityCases(input: { readonly fixture: P
     rows.push({ name: "lost-acquisition-keeps-original-owner-and-closed-startup", outcome: "passed", evidence: { epoch: retried["ownerEpoch"], preparedReceiver: true } });
 
     await explicitAndRecentCases({ launch, restart, state, proxy, cluster, rows });
+    await recentCrashRecovery({ launch, restart, state, proxy, cluster, rows });
 
     await publicationCases({ launch, restart, state, proxy, cluster, rows });
     await outOfOrderReadbackCase({ launch, state, proxy, rows });
