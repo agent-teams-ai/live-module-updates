@@ -3,7 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium, firefox, webkit, type Page } from "playwright";
 import { composedBrowserPin } from "./composed-browser.ts";
-import { exerciseRecentHistory, exerciseRecentReopen, recentLimits } from "./recent-history-cases.ts";
+import { exerciseRecentHistory, exerciseRecentReopen, issue, recentLimits } from "./recent-history-cases.ts";
 import { browserHostOrigin, connectBrowserHost, type BrowserHostEnvironment, type BrowserHostFixture } from "./browser-host-fixture.ts";
 import { digest, object } from "./pack-operation.ts";
 import {
@@ -354,7 +354,27 @@ async function afterNativeRestart(environment: BrowserHostEnvironment, rows: Row
   rows.push(await recentHistory(environment));
 }
 
+async function recentHeldWork(environment: BrowserHostEnvironment): Promise<void> {
+  const page = await environment.page(); await open(page, "recent-held-work", "document", false, recentLimits); await attach(page);
+  const command = (name: string, fields?: Readonly<Record<string, unknown>>) => call(page, { command: name, ...fields });
+  await call(page, { command: "hold-invoke", generation: "A" });
+  const held = keep(useful(page, "A", "held")); await waitCounter(page, "entered", "A");
+  try {
+    const first = await issue(command, "first"); committed(object(await command("update", first)));
+    await useful(page, first.generation);
+    const next = await issue(command, "next");
+    const before = await call(page, { command: "native-record" });
+    assert.deepEqual(await command("update", next), { status: "refused", reason: "update-in-progress" });
+    assert.deepEqual(await call(page, { command: "native-record" }), before, "refused compaction must not mutate durable history");
+    await call(page, { command: "release-invoke", generation: "A" }); await held;
+    await command("completion", { attempt: first.attempt });
+    committed(object(await command("update", next))); await command("completion", { attempt: next.attempt });
+    await useful(page, next.generation); await closed(page);
+  } finally { await environment.closePage(page); }
+}
+
 async function recentHistory(environment: BrowserHostEnvironment): Promise<Row> {
+  await recentHeldWork(environment);
   const first = await environment.page(); await open(first, "recent-history", "document", false, recentLimits); await attach(first);
   const checkpoint = await exerciseRecentHistory((command, fields) => call(first, { command, ...fields }),
     () => call(first, { command: "native-record" }), "");

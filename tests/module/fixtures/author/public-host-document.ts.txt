@@ -25,7 +25,7 @@ function candidate(generationId: keyof typeof references): CandidateDescription 
 const environment: ArtifactEnvironment = { ...input.config, stagingRoot: input.stagingRoot, loader: createFiniteArtifactLoader() };
 const paths = new Map<string, string>();
 const document = { revision: 7, text: "independent document" };
-const preparation: PreparationPort<[( ) => Promise<void>], string> = {
+const preparation: PreparationPort<[() => Promise<void>], string> = {
   open(context) {
     const generation = context.request.candidate.generationId;
     assert.ok(generation === "A" || generation === "B" || generation === "bad");

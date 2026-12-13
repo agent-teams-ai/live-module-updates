@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import type { ChildProcess } from "node:child_process";
+import { spawnSync, type ChildProcess } from "node:child_process";
 import { cp, mkdir, readFile, realpath, writeFile } from "node:fs/promises";
 import { isAbsolute, join, relative } from "node:path";
 import { _electron, type ElectronApplication } from "playwright";
@@ -51,6 +51,23 @@ async function prepareElectron(fixture: BrowserHostFixture) {
   await cp(output, join(fixture.destination, "electron"), { recursive: true });
   return { native, script: join(output, "browser-host-electron-main.js"), preload,
     evidence: { maintained, emitted, configuration, inputs: inputs.map(path => relative(fixture.consumer, path)) } };
+}
+
+/** Distinguish the Windows native executable from the Playwright launch path. */
+async function probeWindowsLaunch(fixture: BrowserHostFixture, executablePath: string): Promise<void> {
+  if (process.platform !== "win32") { return; }
+  const script = join(fixture.consumer, "native-launch-probe.cjs");
+  const witness = join(fixture.directory, "native-launch-probe.json");
+  await writeFile(script, 'const {app}=require("electron");const fs=require("node:fs");'
+    + 'app.whenReady().then(()=>{fs.writeFileSync(process.argv[2],JSON.stringify({electron:process.versions.electron,platform:process.platform,pid:process.pid}));app.exit(0);},error=>{console.error(error);app.exit(1);});');
+  const result = spawnSync(executablePath, [script, witness], { cwd: fixture.consumer, shell: false,
+    timeout: 30_000, encoding: "utf8", maxBuffer: 65_536,
+    env: Object.fromEntries(Object.entries(process.env).filter(([key, value]) => key.toUpperCase() !== "ELECTRON_RUN_AS_NODE" && value !== undefined)) });
+  const diagnostic = { status: result.status, signal: result.signal, error: result.error?.message, stdout: result.stdout, stderr: result.stderr };
+  await writeFile(join(fixture.destination, "windows-native-launch.json"), JSON.stringify(diagnostic, null, 2) + "\n");
+  assert.equal(result.status, 0, JSON.stringify(diagnostic));
+  const observed = object(JSON.parse(await readFile(witness, "utf8")));
+  assert.equal(observed["platform"], "win32"); assert.equal(typeof observed["electron"], "string");
 }
 
 function own(application: ElectronApplication): OwnedElectron {
@@ -123,6 +140,7 @@ export async function runBrowserHostElectronCases(fixture: BrowserHostFixture): 
   await writeFile(join(fixture.destination, "electron-identities.json"), JSON.stringify({ ...prepared.evidence, native: prepared.native.evidence }, null, 2) + "\n");
   let result: unknown;
   try {
+    await probeWindowsLaunch(fixture, prepared.native.executablePath);
     const first = await launch(fixture, prepared, owners, true);
     const rows = [...await usefulOverlap(first.environment), ...await contentionAndDebt(first.environment)];
     const checkpoint = await realmLoss(first.environment); rows.push(...checkpoint.rows);

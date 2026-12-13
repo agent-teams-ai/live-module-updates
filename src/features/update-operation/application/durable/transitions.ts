@@ -21,13 +21,13 @@ export function lookupOriginal(state: DomainState, attemptId: string): OriginalL
 function compactForReservation(state: DomainState, request: PublicationRequest, allocation: number): void {
   if (state.schemaVersion !== 2) { return; }
   if (intentRevision(state, request) !== state.revision) { throw new Error("The original update intent is stale or invalid"); }
-    if (state.originals.some(value => value.disposition === "reserved")) { throw new Error("Reconcile the previous original before admitting another update"); }
-    // Keep the newest receipts within the same count/byte budget. Revision
-    // equality still refuses an old token after its terminal row is reclaimed.
-    if (allocation <= state.history.maxBytes) {
-      while (state.originals.length > 0 && (state.originals.length >= state.history.maxAttempts
-        || reservedBytes(state) + allocation > state.history.maxBytes)) { state.originals.shift(); }
-    }
+  if (state.originals.some(value => value.disposition === "reserved")) { throw new Error("Reconcile the previous original before admitting another update"); }
+  // Keep the newest receipts within the same count/byte budget. Revision
+  // equality still refuses an old token after its terminal row is reclaimed.
+  if (allocation <= state.history.maxBytes) {
+    while (state.originals.length > 0 && (state.originals.length >= state.history.maxAttempts
+      || reservedBytes(state) + allocation > state.history.maxBytes)) { state.originals.shift(); }
+  }
 }
 
 /** Apply only inside the native owner's atomic transaction, before any candidate preparation. */
