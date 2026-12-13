@@ -26,9 +26,10 @@ export async function openPostgresAuthorityStore(options: PostgresAuthorityConne
   const opening = new Map<string, { readonly binding: string; readonly claim: ReturnType<typeof claimProcessLock>;
     readonly acquire: ReturnType<AuthorityDatabase["acquisition"]>; flight?: Promise<PostgresHostSession> }>();
   let closed = false; let closing = false; let installing = false; let closeFlight: Promise<void> | undefined;
+  const unavailable = () => closed || closing || installing;
   const open = async (mode: "create" | "existing", input: PostgresDomainOptions): Promise<PostgresHostSession> => {
     const domainId = identifier(input.domainId, "Domain");
-    if (closed || closing || installing || active.has(domainId)) { throw new Error("The store cannot open another owner for this domain"); }
+    if (unavailable() || active.has(domainId)) { throw new Error("The store cannot open another owner for this domain"); }
     const captured: PostgresDomainOptions = { domainId, incarnation: identifier(input.incarnation, "Incarnation"), initial: candidate(input.initial),
       history: historyLimits(input.history), lock: { path: input.lock.path, fd: input.lock.fd } };
     const binding = JSON.stringify([mode, captured]);
@@ -56,14 +57,14 @@ export async function openPostgresAuthorityStore(options: PostgresAuthorityConne
   };
   return Object.freeze({
     install: async () => {
-      if (closed || closing || installing || active.size > 0 || opening.size > 0) { throw new Error("Schema installation requires an idle open store"); }
+      if (unavailable() || active.size > 0 || opening.size > 0) { throw new Error("Schema installation requires an idle open store"); }
       installing = true;
       try { await database.install(); } finally { installing = false; }
     },
     readStatus: async (domainId: string) => {
-      if (closed || closing || installing) { throw new Error("The PostgreSQL store cannot read status"); }
+      if (unavailable()) { throw new Error("The PostgreSQL store cannot read status"); }
       const state = await database.read(identifier(domainId, "Domain"));
-      if (closed || closing || installing) { throw new Error("The PostgreSQL store closed during status observation"); }
+      if (unavailable()) { throw new Error("The PostgreSQL store closed during status observation"); }
       return state === undefined ? undefined : durableStatus(state);
     },
     create: (input: PostgresDomainOptions) => open("create", input),

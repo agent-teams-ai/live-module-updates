@@ -126,7 +126,18 @@ export class HostSession implements HostSessionContract {
           }
         } : undefined);
       this.#runtime = runtime; this.#bootstrap = undefined;
-      const exposed: UpdateRuntime<Args, Result> = Object.freeze({ ...runtime, startUpdate: (input: UpdateRequest): StartUpdateResult => {
+      const exposed = this.#exposeRuntime(runtime, compact, recent);
+      return { status: "attached", runtime: exposed };
+    } catch (cause) {
+      this.#authority.seal(); this.#closing = true;
+      await this.#closeBootstrap(false);
+      throw new Error("Committed generation reconstruction or attachment failed", { cause });
+    }
+  }
+
+  #exposeRuntime<Args extends readonly unknown[], Result>(runtime: UpdateRuntime<Args, Result>,
+    compact: (current: string) => readonly string[] | undefined, recent: boolean): UpdateRuntime<Args, Result> {
+    return Object.freeze({ ...runtime, startUpdate: (input: UpdateRequest): StartUpdateResult => {
         let request = input;
         if (recent) {
           try {
@@ -151,13 +162,7 @@ export class HostSession implements HostSessionContract {
         const result = runtime.startUpdate(request);
         if (result.status !== "refused") { this.#handles.set(result.handle.attemptId, result.handle); }
         return result;
-      } });
-      return { status: "attached", runtime: exposed };
-    } catch (cause) {
-      this.#authority.seal(); this.#closing = true;
-      await this.#closeBootstrap(false);
-      throw new Error("Committed generation reconstruction or attachment failed", { cause });
-    }
+    } });
   }
 
   async #closeBootstrap(retry: boolean): Promise<boolean> {

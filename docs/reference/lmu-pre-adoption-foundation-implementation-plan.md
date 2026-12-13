@@ -1796,3 +1796,11 @@ second serving owner. Observers use a distinct read-only store and never
 own a generation. The upstream state-sync fixes remain separately qualified
 in [PR #1](https://github.com/777genius/state-sync/pull/1). This candidate
 does not qualify SharedWorker, new IPC protocols or multi-owner execution.
+
+### 16.10 Public Host adoption: one installed signed document journey
+
+Scope: compose the existing EF verified artifact generation and GM/Resources fixture with the **published PostgreSQL entry**, not the older private authority fixture. Reuse the exact packed author, registry, verification, composition and native-process support from the existing campaign; add the two unpatched pinned ORM peers to an isolated consumer. No application change, new authority, registry or loader. The child obtains the original real flock, creates A, refuses the signed artifact with an unknown required contribution, publishes B while an A invocation is held, serves the exact A and B outputs, releases A's real asset, closes, and exits. A new process opens the existing domain, reconstructs B and observes the exact previous receipt. Assert actual exits, asset and staging cleanup, lock and package integrity; retain the source and lock digest. The isolated journey adds only fixture composition, not production dependencies.
+
+### 16.11 Review and gate disposition
+
+The explicit-create/reopen and bounded-history changes passed the current strict compiler configurations and repository admission. The native library gate at c2d0485 stopped at Foundation typed lint (nine source diagnostics), before E2E. Refactor the affected state validation, receipt compaction and Host composition without changing their invariants. Print stock typed lint details after an unsuccessful gate for diagnosis. Do not relax a required check. Windows still needs actual Electron launch qualification; Firefox and macOS evidence must be tied to each exact candidate. The state-sync upstream changes retain their own native/CI acceptance; published core 1.1.0 is the independent consumer input until an upstream release is authorized. The previous implementation estimates remain estimates, not assertions of completed qualification. No merge is authorized by passing a subset of these checks.

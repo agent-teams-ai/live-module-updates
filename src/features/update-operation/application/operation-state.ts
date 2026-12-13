@@ -115,6 +115,12 @@ export interface OperationOwner<Args extends readonly unknown[], Result> {
   retryFlight: Promise<RuntimeSnapshot> | undefined;
 }
 
+function canCompactAttempt<Args extends readonly unknown[], Result>(attempt: Attempt<Args, Result>, current: string): boolean {
+  if (!attempt.settled || attempt.pendingPreparation || attempt.pendingPublication || authorityInFlight(attempt)
+    || attempt.publication.status === "unknown" || attempt.candidateSlot || attempt.reservedPredecessor !== undefined) { return false; }
+  return attempt.generationId === current || (attempt.custody === undefined && attempt.control?.snapshot().retained !== true);
+}
+
 /** Compact only between fully settled updates in the revision-bound durable profile.
  * The active owner and its admitted work are never closed or rebuilt here.
  */
@@ -122,12 +128,10 @@ export function compactSettled<Args extends readonly unknown[], Result>(
   coordinator: OperationOwner<Args, Result>, current: string,
 ): readonly string[] | undefined {
   if (coordinator.closed || coordinator.retryFlight !== undefined
-    || coordinator.initialOwner.generationId !== current && coordinator.initialOwner.control?.snapshot().retained === true) { return undefined; }
+    || (coordinator.initialOwner.generationId !== current && coordinator.initialOwner.control?.snapshot().retained === true)) { return undefined; }
   const { attempts, invocation } = coordinator;
   for (const attempt of attempts.values()) {
-    if (!attempt.settled || attempt.pendingPreparation || attempt.pendingPublication || authorityInFlight(attempt)
-      || attempt.publication.status === "unknown" || attempt.candidateSlot || attempt.reservedPredecessor !== undefined
-      || (attempt.generationId !== current && (attempt.custody !== undefined || attempt.control?.snapshot().retained === true))) {
+    if (!canCompactAttempt(attempt, current)) {
       return undefined;
     }
   }

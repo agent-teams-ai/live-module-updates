@@ -1,0 +1,89 @@
+import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import type { CandidateDescription, PreparationPort } from "live-module-updates";
+import { openPostgresAuthorityStore, type PostgresAuthorityConnection } from "live-module-updates/postgres";
+import { openArtifactGeneration, type ArtifactEnvironment, type ArtifactReference } from "./artifact-generation.ts";
+import { createFiniteArtifactLoader } from "./artifact-loader.ts";
+
+interface Input {
+  readonly mode: "create" | "existing";
+  readonly connection: PostgresAuthorityConnection;
+  readonly lockFile: string;
+  readonly directory: string;
+  readonly stagingRoot: string;
+  readonly config: Pick<ArtifactEnvironment, "tools" | "trustedPublisher" | "registryConfig">;
+  readonly artifacts: { readonly plain: ArtifactReference; readonly marked: ArtifactReference; readonly requiredUnknown: ArtifactReference };
+  readonly notes: { readonly plain: string; readonly marked: string };
+}
+// The parent constructs this finite test input from the existing signed registry.
+const input = JSON.parse(process.argv[2] ?? "null") as Input;
+const references = { A: input.artifacts.plain, B: input.artifacts.marked, bad: input.artifacts.requiredUnknown };
+function candidate(generationId: keyof typeof references): CandidateDescription {
+  return { generationId, closureId: references[generationId].digest, contract: { id: "document-view", revision: "1" }, profile: "cooperative-operation-v1" };
+}
+const environment: ArtifactEnvironment = { ...input.config, stagingRoot: input.stagingRoot, loader: createFiniteArtifactLoader() };
+const paths = new Map<string, string>();
+const document = { revision: 7, text: "independent document" };
+const preparation: PreparationPort<[( ) => Promise<void>], string> = {
+  open(context) {
+    const generation = context.request.candidate.generationId;
+    assert.ok(generation === "A" || generation === "B" || generation === "bad");
+    const reference = references[generation];
+    assert.equal(reference.digest, context.request.candidate.closureId);
+    const assetPath = join(input.directory, generation + "-" + String(process.pid) + ".asset");
+    paths.set(generation, assetPath);
+    const owner = openArtifactGeneration({ environment, reference, assetPath, authorize: () => true });
+    return {
+      async prepare() {
+        await owner.prepare({ read: () => ({ ...document }) });
+        return { invoke: (_context, wait) => owner.invoke(wait) };
+      },
+      close: () => owner.close(),
+    };
+  },
+};
+const store = await openPostgresAuthorityStore(input.connection);
+const options = { domainId: "public-host-document", incarnation: "document/1", initial: candidate("A"),
+  history: { maxAttempts: 8, maxBytes: 65536 }, lock: { path: input.lockFile, fd: 3 } };
+if (input.mode === "create") { await store.install(); }
+const session = input.mode === "create" ? await store.create(options) : await store.openExisting(options);
+let receipt: unknown;
+try {
+  const attached = await session.attach({ preparation, compatibility: { check: () => ({ status: "compatible" }) },
+    limits: { maxAttempts: 8, maxCandidates: 2, maxRetainedPredecessors: 2, maxActiveWork: 4 } });
+  assert.equal(attached.status, "attached");
+  const runtime = attached.runtime;
+  const immediate = () => Promise.resolve();
+  const plain = input.notes.plain + "\nDocument r7\n" + document.text;
+  const marked = input.notes.marked + "\n[Document r7]\n> " + document.text;
+  if (input.mode === "create") {
+    assert.deepEqual(await runtime.invoke(immediate), { status: "returned", generationId: "A", value: plain });
+    const invalid = runtime.startUpdate({ attemptId: "invalid", candidate: candidate("bad") });
+    assert.equal(invalid.status, "started"); await invalid.handle.completion;
+    assert.equal((await store.readStatus(options.domainId))?.head.generationId, "A");
+    await session.reconcile();
+    const entered = Promise.withResolvers<void>(); const release = Promise.withResolvers<void>();
+    const held = runtime.invoke(() => { entered.resolve(); return release.promise; });
+    await entered.promise;
+    try {
+      const update = runtime.startUpdate({ attemptId: "publish-B", candidate: candidate("B") });
+      assert.equal(update.status, "started"); assert.equal((await update.handle.firstPublication).status, "committed");
+      assert.deepEqual(await runtime.invoke(immediate), { status: "returned", generationId: "B", value: marked });
+      assert.ok(existsSync(paths.get("A") ?? ""));
+      release.resolve(); assert.deepEqual(await held, { status: "returned", generationId: "A", value: plain });
+      await update.handle.completion;
+      assert.ok(!existsSync(paths.get("A") ?? ""));
+    } finally { release.resolve(); await held; }
+  } else {
+    assert.deepEqual(await runtime.invoke(immediate), { status: "returned", generationId: "B", value: marked });
+    assert.equal(paths.has("A"), false, "bootstrap must prepare the canonical B, not initial A");
+  }
+  receipt = await session.original("publish-B");
+  assert.equal((await store.readStatus(options.domainId))?.head.generationId, "B");
+} finally {
+  assert.equal((await session.close()).complete, true);
+  await store.close();
+}
+for (const path of paths.values()) { assert.ok(!existsSync(path), "asset survived owner cleanup"); }
+console.log(JSON.stringify({ outcome: "passed", pid: process.pid, mode: input.mode, receipt }));

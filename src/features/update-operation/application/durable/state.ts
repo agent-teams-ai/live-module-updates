@@ -73,7 +73,8 @@ export function request(value: unknown): PublicationRequest {
 }
 
 export function historyLimits(value: HistoryLimits): HistoryLimits {
-  const { maxAttempts, maxBytes, retention } = value;
+  const { maxAttempts, maxBytes } = value;
+  const retention: unknown = value.retention;
   if (!Number.isSafeInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > 4096
     || !Number.isSafeInteger(maxBytes) || maxBytes < 1024 || maxBytes > 16_777_216
     || (retention !== undefined && retention !== "recent")) {
@@ -101,7 +102,7 @@ export function intentRevision(state: DomainState, value: UpdateRequest): string
   const prefix = "intent/" + state.intentNamespace + "/";
   if (!value.attemptId.startsWith(prefix)) { return undefined; }
   const revision = value.attemptId.slice(prefix.length);
-  try { counter(revision); } catch { return undefined; }
+  if (!validCounter(revision)) { return undefined; }
   return value.candidate.generationId === "generation/" + state.intentNamespace + "/" + revision ? revision : undefined;
 }
 
@@ -164,6 +165,29 @@ function readOriginal(value: unknown): Original {
   return { request: original, epoch, charge: allocation, disposition, receipt };
 }
 
+function validateRecentState(state: DomainState): void {
+  if (state.schemaVersion === 2) {
+    let previous = 0n;
+    for (const original of state.originals) {
+      const revision = intentRevision(state, original.request);
+      if (revision === undefined || BigInt(revision) <= previous || BigInt(revision) >= BigInt(state.revision)) {
+        throw new Error("Invalid revision-bound original history");
+      }
+      previous = BigInt(revision);
+    }
+    if (state.candidate.generationId !== state.initial.generationId) {
+      const prefix = "generation/" + identifier(state.intentNamespace, "Intent namespace") + "/";
+      const revision = state.candidate.generationId.slice(prefix.length);
+      if (!state.candidate.generationId.startsWith(prefix) || !validCounter(revision)
+        || BigInt(revision) >= BigInt(state.revision)) { throw new Error("Invalid current revision-bound generation"); }
+    }
+  }
+}
+
+function validCounter(value: string): boolean {
+  try { counter(value); return true; } catch { return false; }
+}
+
 export function readState(value: unknown): DomainState {
   const row = record(value);
   const limits = record(row["history"]);
@@ -195,22 +219,7 @@ export function readState(value: unknown): DomainState {
     || state.candidate.generationId !== state.head.generationId || reservedBytes(state) > history.maxBytes
     || state.originals.some(original => original.request.domainId !== state.domainId)
     || utf8ByteLength(JSON.stringify(value)) > history.maxBytes + 8192) { throw new Error("Durable authority invariants do not hold"); }
-  if (schema === 2) {
-    let previous = 0n;
-    for (const original of state.originals) {
-      const revision = intentRevision(state, original.request);
-      if (revision === undefined || BigInt(revision) <= previous || BigInt(revision) >= BigInt(state.revision)) {
-        throw new Error("Invalid revision-bound original history");
-      }
-      previous = BigInt(revision);
-    }
-    if (state.candidate.generationId !== state.initial.generationId) {
-      const prefix = "generation/" + state.intentNamespace + "/";
-      const revision = state.candidate.generationId.slice(prefix.length);
-      if (!state.candidate.generationId.startsWith(prefix) || counter(revision) !== revision
-        || BigInt(revision) >= BigInt(state.revision)) { throw new Error("Invalid current revision-bound generation"); }
-    }
-  }
+  validateRecentState(state);
   return state;
 }
 

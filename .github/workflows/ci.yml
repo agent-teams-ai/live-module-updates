@@ -151,6 +151,10 @@ jobs:
           test "$(sudo systemctl show "$LMU_DISPLAY_UNIT" --value -p MainPID)" -gt 0
       - name: Execute every native library gate
         run: pnpm check
+      - name: Explain typed lint diagnostics after a failed library gate
+        if: failure()
+        shell: bash
+        run: pnpm exec oxlint --type-aware --no-ignore --disable-nested-config --config .oxlintrc.json src
       - name: Stop the original native display and retain its journal
         if: always() && steps.desktop_display.outcome != 'skipped'
         shell: bash
