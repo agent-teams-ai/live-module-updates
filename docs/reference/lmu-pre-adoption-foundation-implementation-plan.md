@@ -1372,3 +1372,216 @@ policy remains unchanged. Unpatched 7.2.14 still reports the same two strict
 `CleanTypeConfig` declaration errors. Retain the byte-identical development-only
 type correction under the new exact version instead of changing compiler
 strictness or shipping patched runtime peers to the installed consumer.
+
+## 16. Long-running history, cross-platform qualification and adoption audit (2026-12-13)
+
+Owner scope: design a practical bounded-history successor, record (do not implement)
+multi-tab serving, execute additional real browser/desktop profiles, and audit
+integration ergonomics before touching any product. This is a new LMU-only
+increment. No Runtime/Custody Keeper, EF, GM or product implementation,
+deployment, release permission, database migration or second resolver is
+authorized here. Keep one npm package and its optional native entries.
+
+### 16.1 Bounded history without silently resetting identities
+
+The current production adapters share `application/durable`; their v1 aggregate
+retains all originals, including failed/interrupted attempts, within 4,096
+attempts / 16 MiB. Moreover the ordinary runtime attempt map, its generation
+lookup and the Host's reconciliation-handle map also have lifetime ownership
+semantics. Merely deleting SQL/IDB records, increasing the caps, changing a
+domain name, or resetting a counter does not solve long-running operation.
+
+Reuse the **HIST-2** reference and its already executed quiescent same-head
+renewal, not its private SQL owner. Select a staged, explicitly bounded era
+protocol for both native adapters. Initial implementation target is safe
+same-head rotation with a declared update maintenance boundary. The reference
+proves a full drain/reconstruct, which can briefly pause invocation admission;
+do not claim uninterrupted service from that proof. Prefer an update-only seal
+with the existing serving owner retained **only** if the following stronger
+invariant can be proved before adopting that optimization: no unresolved
+publication/preparation, no retained predecessor or cleanup debt crossing the
+cutoff, exact current owner kept alive, current-generation invocations and
+their descendants continue, and late old-epoch messages cannot admit work or
+mutate the head. If the invariant cannot be achieved simply, retain the explicit
+quiescent fallback and document its interruption before implementation.
+
+* Stable domain and installation/incarnation, monotonically increasing history
+  era and owner epoch, current head/descriptor, basis and enabled flag are the
+  durable checkpoint. Rotation never changes the selected code or grants and
+  never refreshes the installation identity. No time-based takeover.
+* Bind each **original update intent and candidate generation identity** to a
+  non-reusable era when issued. Audit the ordinary runtime's public request
+  contract first: an old attempt id wrapped in a newly read basis is not a new
+  authorization. Use a narrow era-scoped identity contract or an explicit
+  pre-adoption breaking change; never infer era from a retry time or use a
+  bounded probabilistic tombstone set. Keep logical artifact identity distinct
+  from physical acquisition and effect idempotency key.
+* Seal fresh updates, join actual admitted publication/preparation and cleanup
+  obligations, then atomically write the unchanged head, closed-era boundary
+  and next era under the existing native owner/transaction. Retrying a lost
+  rotation acknowledgement reads/reconciles the exact original operation.
+  No second concurrent rotation or deletion while its result is uncertain.
+* Retain exact terminal receipts for a configurable minimum window measured
+  after terminal era closure. Expired history becomes explicitly unavailable
+  (not rejected, and never permission to replay an effect). Reject stale-era
+  starts even after physical deletion. Charge retained bytes/rows/closed eras
+  until confirmed deletion. Reserve control/checkpoint capacity before accepting
+  new work; bound active and retired views, apply backpressure instead of
+  shortening a promised window. Report count/byte/era pressure and next expiry
+  through existing inspect/diagnostics; warn before limits. Select retention
+  values from product workload rather than hard-code a production TTL.
+* Plan a deterministic v1-to-era schema transition before release; a v1 record
+  cannot be reinterpreted as fresh history. Preserve sealed historical bytes.
+  Support rolling forward under one owner, reject incompatible older writers,
+  and test interrupted migration. If migration is not needed in the first
+  selected deployment, still refuse silent resetting of existing v1 records.
+* Explicitly bound the **in-memory** attempt/handle indices as well as persisted
+  history. Separate live owner/custody from eligible historical observations.
+  Retire only settled records whose original authority/cleanup and dependent
+  generation ownership have ended. Keep the currently serving owner even when
+  its birth-era receipt expires. A retained caller handle preserves its original
+  observation; callers own references they choose to retain. A compacted handle
+  cannot trigger new preparation. Check finite runtime limits alongside durable
+  quotas and do not retain a parallel unbounded generation tombstone map.
+* Use the common durable transitions and Host coordinator; native PostgreSQL
+  transaction and IndexedDB transaction implementations only provide atomic
+  persistence/exclusion. A new generic ORM, timer/queue service, or audit-log
+  product is outside scope. Backup rollback, surviving remote effects and
+  multi-host fencing remain separately owned.
+
+Acceptance: accelerated 20+ rotations with useful calls and bounded real
+record/memory counts; held old work, stale-era input/reused generation and exact
+original retry before/after cutoff; lost reserve/publication/rotation/delete
+acknowledgement; close/rotation race, capacity/control reserve, cleanup debt,
+same-head recovery before/after crash and schema transition; unchanged independent
+domain. Test PostgreSQL and native browser via shared semantic cases plus actual
+engine transactions. If a hot rotation is selected, assert new ordinary calls
+are useful before/during/after the rotation and that a held original call returns
+exactly once without rebuilding the current module. If quiescent, measure the
+actual interruption and verify admission is explicit. Retain failure evidence.
+Estimated production 900–1,600 LOC plus 900–1,500 test/fixture LOC and
+150–300 documentation LOC; complexity 7/10, target reliability 9/10, design
+confidence 8/10, size confidence 6/10. An uninterrupted variant may require a
+further 500–1,000 production and 400–800 test LOC after a discriminating spike.
+Do not implement a speculative unlimited retention service.
+
+### 16.2 Deferred idea — one logical runtime, multiple tabs
+
+The existing exclusive Web Lock safely refuses a second same-domain owner.
+Keep that behavior as the default. A later **opt-in** headless shared runtime
+can use one owner (prefer a supported SharedWorker for headless capabilities,
+or a leader tab with Web Lock and explicit readiness), with typed request/reply
+messages and followers. Followers must not independently execute a cached old
+head. Per-tab DOM and UI resources remain tab-local. Worker availability and
+storage partition boundaries must be checked; no promise of service-worker
+lifetime or cross-origin synchronization.
+
+A leader change recovers the committed head before serving. Fence old owners,
+correlate responses to owner epoch and request identity, classify an interrupted
+RPC with unknown effect rather than auto-retry a non-idempotent command, and
+support close/cancellation/backpressure. Frozen tabs, tab close/crash, stale
+responses and same-origin independent domains require real native tests. Reuse
+the existing browser adapter, LMU coordinator and application transport where
+appropriate; do not create a distributed consensus layer or duplicate EF grants.
+Record as deferred; not a requirement for the first integration.
+
+Estimate: bounded leader-tab/headless profile 600–1,000 production LOC,
+500–900 tests; robust worker/leader failover across supported engines
+900–1,600 production LOC, 800–1,300 tests. Complexity 7/10, target reliability
+8/10 until qualified, confidence 7/10. UI-multirealm shared state or automatic
+exactly-once remote effects are separate questions, not included.
+
+### 16.3 Actual native portability qualification
+
+Baseline: main `3bba8e666ad8b4a04a9e3a78b700de22df60699c` from PR #75,
+[native run 49113146780](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49113146780)
+passed 163/163 on each Node 24.22.3 and 26.12.1 (22 Chromium, seven Linux
+Electron, 19 PostgreSQL). Maintain these exact qualification and release gates.
+
+Use an additional installed-package campaign, **not** a new storage adapter:
+Firefox on Linux, Playwright WebKit on macOS arm64 (engine evidence, not branded
+Safari), Electron 45.5.0 Windows x64/macOS arm64, then macOS Intel if selected.
+[Playwright browser support](https://playwright.dev/docs/browsers) explains its
+patched engine builds; actual Safari/Firefox distribution claims remain
+separate. Native permission behavior varies by engine
+([Storage Manager](https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/persist),
+[storage quotas and eviction](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)).
+Exercise explicitly selected best-effort mode where a real persistent grant
+is absent, observe that default-required refuses, and never fabricate a grant.
+The existing Chromium native-grant/restart and Electron persistent-policy
+assertions must not be weakened. For each selected engine retain actual profile,
+version, installed bytes, receipt and restart evidence. Reuse existing useful
+A/B overlap, refused C, same-domain contention, debt, real realm/process
+restart and retained receipt/generation identity cases. Add native transaction
+fault schedules where supported; report unexecuted cases separately.
+Keep Windows/macOS Electron renderer sandbox, context isolation, no Node
+exposure, persistent partition, exact application exit and real restart.
+Use official pinned distribution checksums and platform path handling; do not
+disable sandbox, gatekeeper or use a different engine as evidence. Existing
+Linux proof remains unchanged. Product packaging/code signing, native
+main-process DB, mobile Safari and every browser version remain separate.
+Estimate 0–150 production LOC (only concrete portability defects),
+200–500 test/runner LOC, 80–150 workflow/docs LOC. Complexity 5/10,
+confidence 8/10 in plan, 6/10 in native fixture portability until executed.
+
+### 16.4 First-use and integration boundary audit (no product change)
+
+Source audit: both `/browser` and `/postgres` alias one HostSessionContract,
+HostAttachOptions, HostAttachment and common durable state/transition/preparation
+and recovery code. The ordinary root has no native DB/EF/GM dependency.
+Use the same application `PreparationPort`, `CompatibilityPort`,
+`UpdateRuntime`, original handles and Resources adapter across platforms.
+There is no reason to add a second runtime wrapper, resolver, manifest registry,
+grant store or ORM facade. The Host must retain its native owner, stable
+installation descriptor, artifact catalogue and original handle until cleanup
+is complete.
+
+Before wide adoption close these concrete ergonomics gaps:
+
+* PostgreSQL `store.open` currently combines first creation and reopening;
+  browser explicitly distinguishes `create` / `openExisting`. Audit lost or
+  restored PostgreSQL state and align explicit initialization semantics before
+  assuming they are equivalent. Never recreate missing committed history.
+  If a breaking API change is needed, do it before first adopters, preserve
+  record compatibility and qualify lost acquisition acknowledgement.
+* The server public connection has host/port/database/user/password/poolSize
+  and its own pool; it is not an existing MikroORM-instance injection or generic
+  TLS/schema/URI config. Validate actual deployment needs before adding only
+  necessary parameters. Exact PostgreSQL 19.0 and paired MikroORM 7.2.14 peers
+  are the tested cohort, not a claim for every database configuration.
+* README first-use still leads to immutable 0.3 while native entries require
+  newer providing versions. Provide one current installed example and a
+  concise lifecycle checklist (install, explicit first creation/reopen,
+  preparation/compatibility, stable facade, update/unknown/close/debt/restart).
+  Keep earlier archives historical. Publish status and source support are
+  separate; do not point a 0.4 consumer at an unavailable browser export.
+* Existing signed EF + GM closure qualification uses a separately wired
+  authority, and the new durable native tests use their own worker. Compose
+  a small **isolated installed-package reference** using the public native
+  store, existing verified EF handoff (Node profile), GM and Resources,
+  one authoritative catalog, useful A/B work, refusal, original cleanup and
+  reconstruction of B. Browser/renderer use the same LMU public seam with
+  browser-appropriate artifact loading, not a claim that Node EF tools execute
+  in browsers. Reuse existing examples and independent oracles; no product
+  repository integration. Check actual package lock, no cross-platform imports
+  or duplicate owners. Include a fresh-reader onboarding task; the independent
+  human A.1 trial is not claimed by agent self-review.
+* Keep adopted contracts, business state, permissions, external effect recovery,
+  artifact storage and inter-device synchronization with their existing owners.
+  The intended use is trusted cooperative finite work; it does not isolate
+  untrusted plugins or resume a dead JavaScript stack.
+
+Estimate for bounded integration improvements 150–450 production LOC only for
+confirmed contract gaps, 250–650 test/reference LOC, 100–250 docs LOC; complexity
+4–6/10, confidence 8/10. Actual product adoption remains separately owned.
+
+### 16.5 Delivery and review record
+
+The source review above found real lifecycle/capacity and portability-evidence
+gaps, rather than a reason to replace IndexedDB with PGlite. Work is separated:
+rotation design must pass independent identity/custody review before production
+implementation; multi-tab is deferred; cross-platform acceptance requires actual
+native results; integration audit/reference must not change a real product.
+Update this ledger with exact commits, runs and any remaining unsupported
+profiles. Pending, skipped or failed native execution is not support evidence.
+
