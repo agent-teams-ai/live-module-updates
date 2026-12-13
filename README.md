@@ -26,9 +26,21 @@ the central trusted publishing route recorded in
 
 Start with the [current durable Host examples](docs/architecture/cooperative-operation-usage.md#selected-single-host-postgresql-authority)
 for PostgreSQL or [browser](docs/architecture/cooperative-operation-usage.md#browser-local-durable-authority).
-Use an exact providing version or its verified installed qualification archive;
-0.4.0 has the earlier PostgreSQL `open` API, while the 0.5.0 candidate uses
-explicit `create` / `openExisting` on both durable entries. Select first
+The published 0.4.0 has the earlier PostgreSQL `open` API. The examples below
+require the 0.5.0 candidate, with explicit `create` / `openExisting` on both
+durable entries. Until that version is published, obtain its installed archive
+from the [Native library checks workflow](https://github.com/agent-teams-ai/live-module-updates/actions/workflows/ci.yml):
+choose a successful run for the exact candidate commit and download its
+`native-library-evidence` artifact. Extract the ZIP; in `postgres-authority/`,
+check `archive-provenance.json` for the expected `sourceCommit`, archive name
+and SHA-256, and verify the archive digest before installation in your consumer:
+
+```sh
+npm install /path/to/postgres-authority/live-module-updates-0.5.0.tgz
+```
+
+This is a qualified candidate archive, not an npm publication. The published
+0.4.0 can instead be installed with `npm install live-module-updates@0.4.0`. Select first
 creation only during explicit installation; never fall back to creation
 after a missing or failed reopen. Attach the stored candidate before serving;
 keep the original update handle through unknown publication and cleanup.

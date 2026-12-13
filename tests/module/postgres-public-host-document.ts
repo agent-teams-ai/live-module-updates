@@ -9,6 +9,18 @@ import { compiler, digest, object, root, run } from "./pack-operation.ts";
 
 type Fixture = Awaited<ReturnType<typeof preparePostgresFixture>>;
 
+function committedOriginal(value: unknown): Record<string, unknown> {
+  const lookup = object(value);
+  assert.equal(lookup["status"], "known");
+  assert.equal(lookup["disposition"], "completed");
+  assert.equal(object(lookup["request"])["attemptId"], "publish-B");
+  const receipt = object(lookup["receipt"]);
+  assert.equal(receipt["status"], "committed");
+  assert.equal(object(receipt["request"])["attemptId"], "publish-B");
+  assert.equal(object(receipt["head"])["generationId"], "B");
+  return lookup;
+}
+
 /** Borrow the existing verified author, artifact loader and GM composition. Only the public Host binding is new. */
 export async function runPublicHostDocument(fixture: Fixture, cluster: PostgresCluster, input: InstalledCaseInputs): Promise<void> {
   const directory = join(fixture.temporary, "public-host-document"); await mkdir(directory);
@@ -53,7 +65,8 @@ export async function runPublicHostDocument(fixture: Fixture, cluster: PostgresC
   const first = object(report[0]); const reopened = object(report[1]);
   assert.equal(first["outcome"], "passed"); assert.equal(reopened["outcome"], "passed");
   assert.notEqual(first["pid"], reopened["pid"]);
-  assert.deepEqual(first["receipt"], reopened["receipt"], "exact committed receipt must survive process restart");
+  assert.deepEqual(committedOriginal(first["receipt"]), committedOriginal(reopened["receipt"]),
+    "exact committed receipt must survive process restart");
   assert.deepEqual(await readdir(stagingRoot), [], "artifact staging must release native custody");
   const destination = join(fixture.destination, "public-host-document"); await mkdir(destination);
   await cp(join(consumer, "package-lock.json"), join(destination, "consumer-lock.json"));

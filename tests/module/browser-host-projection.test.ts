@@ -15,6 +15,20 @@ async function project(page: Page, command: string, fields: Readonly<Record<stri
   }, { command, ...fields });
 }
 
+async function assertReadRecovery(page: Page, initial: Record<string, unknown>) {
+  await project(page, "fail-next-read");
+  await assert.rejects(project(page, "refresh"), /injected projection read failure/u);
+  const failed = object(await project(page, "status"));
+  assert.equal(failed["unavailable"], true);
+  assert.equal(failed["applied"], initial["applied"]);
+  assert.deepEqual(failed["status"], initial["status"]);
+  const recovered = object(await project(page, "refresh"));
+  assert.equal(recovered["unavailable"], false);
+  assert.equal(recovered["applied"], initial["applied"]);
+  assert.deepEqual(recovered["status"], initial["status"]);
+  return { failed, recovered };
+}
+
 await test("installed state-sync observes native LMU state in another tab without acquiring a runtime", { timeout: 180_000 }, async () => {
   const fixture = await prepareBrowserHostFixture("browser-host-projection");
   try {
@@ -28,6 +42,8 @@ await test("installed state-sync observes native LMU state in another tab withou
         const initial = object(await project(observer, "start", { database: "projection", domain: "document", incarnation: "incarnation/1", topic }));
         assert.equal(object(object(initial["status"])["head"])["generationId"], "A");
         assert.equal(initial["applied"], 1);
+        assert.equal(initial["unavailable"], false);
+        const readRecovery = await assertReadRecovery(observer, initial);
         await call(observer, { command: "store", database: "projection", persistence: "best-effort" });
         await refused(observer, { command: "existing", ...domain("document") }, "domain-busy");
         await call(observer, { command: "close-store" });
@@ -55,7 +71,7 @@ await test("installed state-sync observes native LMU state in another tab withou
         const modules = await environment.report();
         await closed(owner);
         await writeFile(join(fixture.destination, "native-results.json"), JSON.stringify({ ...fixture.identities, complete: true,
-          initial, current, disabled, refreshed, modules, stateSyncVersion: "1.1.0" }, null, 2) + "\n");
+          initial, readRecovery, current, disabled, refreshed, modules, stateSyncVersion: "1.1.0" }, null, 2) + "\n");
       } finally { await environment.close(); }
     } finally { await browser.close(); }
   } finally { await fixture.close(); }

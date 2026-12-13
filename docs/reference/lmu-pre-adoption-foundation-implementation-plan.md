@@ -1832,3 +1832,33 @@ fixture, not the previous Playwright response-body observer.
 State-sync upstream now also joins the actual coalesced refresh flight and its
 trailing cycle (b2691a5), with a regression test. It remains separate from the
 LMU installed published-core consumer until the upstream candidate qualifies.
+
+### 16.13 Final-review correction packet (2026-12-13)
+
+The exact 7b9fcd29 source completed all four qualification workflows. The
+subsequent review identified four concrete issues in the maintained consumer
+example, its native projection test, the public PostgreSQL receipt oracle,
+and the candidate installation route. Earlier successful evidence is retained
+but does not qualify changed archive bytes.
+
+1. Keep the published state-sync 1.1.0 consumer and narrow read-only seam.
+   Separate successful read health from snapshot application: an equal revision
+   recovers availability without duplicate application; a newer revision must
+   apply successfully; stopping the observer suppresses late health updates.
+   Exercise a one-shot provider read failure, recovery at the same revision,
+   and unchanged apply count/state in the existing two-tab Chromium case.
+2. Require both process reports to contain known, completed original publish-B
+   lookups with committed receipts and generation B before testing exact
+   equality. Identical unknown results must fail, not qualify persistence.
+3. Document the actual candidate archive, matching source and SHA-256, and the
+   distinction from published 0.4.0. No publication is implied.
+4. Re-run all applicable exact-head gates, inspect native evidence and review
+   disposition, then use the ordinary protected merge route only. State-sync
+   upstream PR #1 has separate transaction and refresh-flight qualification.
+
+Scope excludes production LMU runtime/storage/protocol changes, dependency
+upgrades, multi-owner execution, products, releases and gate relaxation.
+Estimated 0 production LOC, 35–75 example/test LOC, 30–65 documentation LOC;
+complexity 3/10, reliability target 9/10, implementation confidence 8/10 before
+native qualification. Review source/lifecycle, adverse-test discrimination,
+and installed artifact provenance separately; do not count queued jobs as pass.

@@ -605,14 +605,17 @@ against an actual separately installed state-sync consumer in native CI:
 import { createRevisionSync, isCanonicalRevision } from "@statesync/core";
 import type { BrowserAuthorityStore, DurableStatus } from "live-module-updates/browser";
 
-export function observeDomain(store: BrowserAuthorityStore, options: {
+export function observeDomain(store: Pick<BrowserAuthorityStore, "readStatus">, options: {
   readonly domainId: string;
   readonly incarnation: string;
   readonly topic: string;
   readonly apply: (status: DurableStatus) => void;
+  readonly available: () => void;
   readonly unavailable: (cause: unknown) => void;
 }) {
-  return createRevisionSync<DurableStatus>({
+  let appliedRevision: string | undefined;
+  let stopped = false;
+  const sync = createRevisionSync<DurableStatus>({
     topic: options.topic,
     subscriber: {
       async subscribe(handler) {
@@ -634,12 +637,20 @@ export function observeDomain(store: BrowserAuthorityStore, options: {
           || !isCanonicalRevision(status.revision)) {
           throw new Error("The original LMU installation is unavailable");
         }
+        // Equal revisions are not applied again by state-sync. A validated read
+        // of the already displayed revision nevertheless restores read health.
+        if (!stopped && status.revision === appliedRevision) { options.available(); }
         return { revision: status.revision, data: status };
       },
     },
-    applier: { apply: envelope => options.apply(envelope.data) },
-    onError: context => options.unavailable(context.error),
+    applier: { apply: envelope => {
+      options.apply(envelope.data);
+      appliedRevision = envelope.revision;
+      options.available();
+    } },
+    onError: context => { if (!stopped) { options.unavailable(context.error); } },
   });
+  return { ...sync, stop() { stopped = true; sync.stop(); } };
 }
 ```
 <!-- lmu-state-sync-example:end -->
@@ -650,7 +661,9 @@ partition. Open an observer store, call `observeDomain`, and await its
 path sends a revision hint through BroadcastChannel only after it knows
 the native outcome and canonical status. No snapshot from a peer is trusted
 as a write. On wake/reconnect, refresh explicitly; mark displayed state
-unavailable if the provider cannot read the original installation.
+unavailable if the provider cannot read the original installation. A successful
+read of the already displayed revision restores availability without applying
+the snapshot again; newer revisions restore it only after successful application.
 Stop the handle before closing the observer store. The caller owns mount
 and unmount sequencing. Same-origin windows remain within the same trust
 boundary. This is a read-only UI projection, not concurrent execution,
