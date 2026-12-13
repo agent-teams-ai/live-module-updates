@@ -1890,3 +1890,29 @@ same installed two-tab test to reject asynchronously at a newer revision,
 retain the previous projection, and retry the unchanged canonical revision.
 No runtime or dependency changes; approximately 25–45 example/test LOC,
 complexity 2/10, confidence 8/10 pending exact-head native execution.
+
+### 16.15 Observer custody and replacement closure
+
+All four qualification workflows completed successfully on 1d806b94. The
+remaining review finding concerns a callback already in flight when stop is
+called. Use an awaitable stop in the maintained example, not another runtime
+or cancellation protocol. Stop disconnects the actual BroadcastChannel even
+if core has not yet published its unsubscribe, prevents new adapter work,
+and drains the single admitted read/application through settlement. An older
+async applier may finish while stop is pending; starting a replacement that
+writes the same projection is allowed only after stop settles. Health callbacks
+are synchronous; an apply Promise owns all its writes, without detached work
+or reentrant awaiting of its own stop. A nonsettling callback retains custody.
+
+The installed two-tab case holds an older asynchronous application, advances
+the canonical revision, proves stop remains pending, releases it, then starts
+a replacement and verifies the latest projection. A second held-read case
+rejects after stop; drain must still complete, health remains unchanged, and
+replacement observes the latest committed revision. Preserve the previous
+read/apply failure, same-revision recovery, exclusive runtime and notification
+oracles. Review callback settlement, start/stop ownership, native fixture
+ordering and scope together. No production LMU API/storage changes or new
+runtime dependency; 25–50 example LOC and 50–90 test LOC, complexity 4/10,
+confidence 8/10 pending exact-head gates. The separately qualified upstream
+state-sync PR #1 is merged as 135f794b; LMU continues using published core 1.1.0.
+No release or branch protection change is included.

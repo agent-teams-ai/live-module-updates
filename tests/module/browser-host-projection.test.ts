@@ -44,6 +44,41 @@ async function assertApplyRecovery(page: Page, previous: Record<string, unknown>
   return { failed, recovered };
 }
 
+async function assertStopDrain(owner: Page, observer: Page, topic: string, phase: "read" | "apply") {
+  const previous = object(await project(observer, "status"));
+  await call(owner, "disable");
+  await project(observer, "hold-next", { phase });
+  const refreshing = project(observer, "refresh").then(
+    value => ({ status: "returned", value }), (cause: unknown) => ({ status: "failed", cause: String(cause) }));
+  let stopping: Promise<unknown> | undefined;
+  try {
+    await eventually(() => project(observer, "lifecycle"), value => object(value)["entered"] === true);
+    stopping = project(observer, "stop");
+    const closing = object(await eventually(() => project(observer, "lifecycle"), value => object(value)["stopping"] === true));
+    assert.equal(closing["stopped"], false, "stop acknowledged while old callback still owns its work");
+    await call(owner, "enable");
+    const latest = await host(owner);
+    if (phase === "read") { await project(observer, "fail-next-read"); }
+    await project(observer, "release");
+    const outcome = await refreshing;
+    assert.equal(outcome.status, phase === "read" ? "failed" : "returned");
+    await stopping;
+    assert.equal(object(await project(observer, "lifecycle"))["stopped"], true);
+    const settled = object(await project(observer, "status"));
+    assert.equal(settled["applied"], Number(previous["applied"]) + (phase === "apply" ? 1 : 0));
+    assert.equal(settled["unavailable"], false, "stopped read errors must not change projection health");
+    const replacement = object(await project(observer, "start", { database: "projection", domain: "document", incarnation: "incarnation/1", topic }));
+    assert.equal(object(replacement["status"])["revision"], latest["revision"]);
+    assert.equal(object(replacement["status"])["enabled"], true);
+    assert.deepEqual(await project(observer, "refresh"), replacement);
+    return { phase, closing, settled, replacement };
+  } finally {
+    await project(observer, "release");
+    await refreshing;
+    await stopping;
+  }
+}
+
 await test("installed state-sync observes native LMU state in another tab without acquiring a runtime", { timeout: 180_000 }, async () => {
   const fixture = await prepareBrowserHostFixture("browser-host-projection");
   try {
@@ -81,11 +116,13 @@ await test("installed state-sync observes native LMU state in another tab withou
         // A missed notification is repaired by refresh, even if asynchronous application first rejects.
         const applyRecovery = await assertApplyRecovery(observer, disabled, await host(owner));
         const refreshed = applyRecovery.recovered;
+        const applyDrain = await assertStopDrain(owner, observer, topic, "apply");
+        const readDrain = await assertStopDrain(owner, observer, topic, "read");
         await project(observer, "stop");
         const modules = await environment.report();
         await closed(owner);
         await writeFile(join(fixture.destination, "native-results.json"), JSON.stringify({ ...fixture.identities, complete: true,
-          initial, readRecovery, current, disabled, applyRecovery, refreshed, modules, stateSyncVersion: "1.1.0" }, null, 2) + "\n");
+          initial, readRecovery, current, disabled, applyRecovery, refreshed, applyDrain, readDrain, modules, stateSyncVersion: "1.1.0" }, null, 2) + "\n");
       } finally { await environment.close(); }
     } finally { await browser.close(); }
   } finally { await fixture.close(); }

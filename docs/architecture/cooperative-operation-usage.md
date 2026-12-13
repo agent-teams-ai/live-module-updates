@@ -610,15 +610,29 @@ export function observeDomain(store: Pick<BrowserAuthorityStore, "readStatus">, 
   readonly incarnation: string;
   readonly topic: string;
   readonly apply: (status: DurableStatus) => void | Promise<void>;
-  readonly available: () => void;
-  readonly unavailable: (cause: unknown) => void;
+  readonly available: () => undefined;
+  readonly unavailable: (cause: unknown) => undefined;
 }) {
   let appliedRevision: string | undefined;
   let stopped = false;
+  let disconnect: (() => void) | undefined;
+  let pending: Promise<unknown> | undefined;
+
+  // The installed core serializes reads and applications. Publish the actual
+  // operation before calling application code, so stop can drain either phase.
+  function track<T>(operation: () => Promise<T>): Promise<T> {
+    const flight = Promise.resolve().then(operation);
+    pending = flight;
+    return flight.finally(() => {
+      if (pending === flight) { pending = undefined; }
+    });
+  }
+
   const sync = createRevisionSync<DurableStatus>({
     topic: options.topic,
     subscriber: {
       async subscribe(handler) {
+        if (stopped) { return () => {}; }
         const channel = new BroadcastChannel(options.topic);
         channel.onmessage = (event: MessageEvent<unknown>) => {
           const value = event.data;
@@ -627,11 +641,17 @@ export function observeDomain(store: Pick<BrowserAuthorityStore, "readStatus">, 
             handler({ topic: options.topic, revision: value.revision });
           }
         };
-        return () => channel.close();
+        // Own the exact channel even before core finishes awaiting subscribe.
+        const close = () => {
+          if (disconnect === close) { disconnect = undefined; channel.close(); }
+        };
+        disconnect = close;
+        return close;
       },
     },
     provider: {
-      async getSnapshot() {
+      getSnapshot: () => track(async () => {
+        if (stopped) { throw new Error("Observer stopped"); }
         const status = await store.readStatus(options.domainId);
         if (status === undefined || status.incarnation !== options.incarnation
           || !isCanonicalRevision(status.revision)) {
@@ -641,18 +661,26 @@ export function observeDomain(store: Pick<BrowserAuthorityStore, "readStatus">, 
         // of the already displayed revision nevertheless restores read health.
         if (!stopped && status.revision === appliedRevision) { options.available(); }
         return { revision: status.revision, data: status };
-      },
+      }),
     },
-    applier: { async apply(envelope) {
+    applier: { apply: envelope => track(async () => {
+      if (stopped) { return; }
       await options.apply(envelope.data);
       if (!stopped) {
         appliedRevision = envelope.revision;
         options.available();
       }
-    } },
+    }) },
     onError: context => { if (!stopped) { options.unavailable(context.error); } },
   });
-  return { ...sync, stop() { stopped = true; sync.stop(); } };
+  return {
+    ...sync,
+    async stop() {
+      if (!stopped) { stopped = true; disconnect?.(); sync.stop(); }
+      // Settlement, not success, ends custody of the old callback.
+      await pending?.then(() => undefined, () => undefined);
+    },
+  };
 }
 ```
 <!-- lmu-state-sync-example:end -->
@@ -668,9 +696,15 @@ read of the already displayed revision restores availability without applying
 the snapshot again; newer revisions restore it only after successful application,
 including completion of an asynchronous applier. Rejecting that application
 leaves the previous revision intact so a later refresh can retry.
-Stop the handle before closing the observer store. The caller owns mount
-and unmount sequencing. Same-origin windows remain within the same trust
-boundary. This is a read-only UI projection, not concurrent execution,
+Await `observer.stop()` before closing its store or starting a replacement
+observer that writes the same projection. It disconnects immediately, refuses
+new callback work and waits for an already admitted read or application to
+settle; repeated stops join that drain. An application callback must include
+all of its writes in the returned Promise (no detached work), and must not
+await its own observer's stop. Availability callbacks are synchronous and
+nonthrowing. There is no forced cancellation of a nonsettling callback.
+The caller owns mount/unmount sequencing. Same-origin windows remain within
+the same trust boundary. This is a read-only UI projection, not concurrent execution,
 remote RPC, a security isolation mechanism, or replacement of the Web Lock.
 
 ### Shutdown, connection loss and Desktop placement
