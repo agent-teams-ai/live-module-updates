@@ -216,6 +216,52 @@ async function publicationCases({ launch, restart, state, proxy, cluster, rows }
 
 }
  
+async function explicitAndRecentCases({ launch, restart, state, proxy, cluster, rows }: AuthorityContext): Promise<void> {
+  const explicit = await launch("explicit-domain-identity");
+  await assert.rejects(explicit.channel.ask("existing"), /requires the original durable domain/u);
+  assert.equal(await sql(cluster.connection, "SELECT count(*) FROM lmu_authority_domains_v1 WHERE domain_id = 'explicit-domain-identity';"), "0");
+  await explicit.channel.ask("create"); await explicit.channel.ask("attach");
+  assert.deepEqual(await explicit.channel.ask("invoke", { text: "created" }), { status: "returned", generationId: "A", value: "A:native-text:created" });
+  const published = object(await explicit.channel.ask("update", { attempt: "explicit-B", generation: "B" }));
+  assert.equal(object(published["first"])["status"], "committed");
+  const receipt = await explicit.channel.ask("original", { attempt: "explicit-B" });
+  await closeWorker(explicit);
+  const reopened = await restart(explicit);
+  const beforeDuplicate = await state(explicit.name);
+  await assert.rejects(reopened.channel.ask("create"), /cannot replace an existing durable domain/u);
+  assert.deepEqual(await state(explicit.name), beforeDuplicate);
+  const existingFault = proxy.arm("acquire-commit");
+  await assert.rejects(reopened.channel.ask("existing"));
+  assert.deepEqual(await observed(existingFault), { fault: "acquire-commit", commitObserved: true, commitReplyForwarded: false });
+  const acquiredExisting = await state(explicit.name);
+  await assert.rejects(reopened.channel.ask("create"), /exact unresolved acquisition/u);
+  const existing = object(await reopened.channel.ask("existing"));
+  assert.equal(existing["ownerEpoch"], acquiredExisting["epoch"]);
+  assert.deepEqual(await reopened.channel.ask("original", { attempt: "explicit-B" }), receipt);
+  await reopened.channel.ask("attach");
+  assert.deepEqual(await reopened.channel.ask("invoke", { text: "reopened" }), { status: "returned", generationId: "B", value: "B:native-text:reopened" });
+  await closeWorker(reopened);
+  rows.push({ name: "explicit-create-reopen-never-reinitializes-and-recovers-original-acquisition", outcome: "passed",
+    evidence: { missingRefused: true, duplicateRefused: true, originalReceipt: receipt, reopenedEpoch: existing["ownerEpoch"] } });
+
+  const recent = await launch("recent-history", recentLimits);
+  await recent.channel.ask("open"); await recent.channel.ask("attach");
+  assert.equal((await recent.channel.event())["generation"], "A");
+  const recentCommand: typeof recent.channel.ask = async (name, fields) => {
+    const result = await recent.channel.ask(name, fields);
+    if (name === "update" && object(result)["status"] === "started" && object(object(result)["first"])["status"] === "committed") {
+      assert.equal((await recent.channel.event())["generation"], fields?.["generation"]);
+    }
+    return result;
+  };
+  const checkpoint = await exerciseRecentHistory(recentCommand, () => state(recent.name), "native-text:");
+  await closeWorker(recent);
+  const recentSuccessor = await restart(recent); await recentSuccessor.channel.ask("open"); await recentSuccessor.channel.ask("attach");
+  const successor = await exerciseRecentReopen(recentSuccessor.channel.ask, checkpoint, "native-text:");
+  await closeWorker(recentSuccessor);
+  rows.push({ name: "recent-history-bounds-durable-and-live-indices-and-refuses-old-intents", outcome: "passed", evidence: { checkpoint, successor } });
+}
+
 export async function runPostgresHostAuthorityCases(input: { readonly fixture: PostgresHostFixture; readonly cluster: PostgresCluster }): Promise<readonly AuthorityCase[]> {
   const { fixture, cluster } = input;
   const proxy = await startPostgresHostProxy(cluster.connection.socket);
@@ -268,49 +314,7 @@ export async function runPostgresHostAuthorityCases(input: { readonly fixture: P
     await closeWorker(uncertainOpen);
     rows.push({ name: "lost-acquisition-keeps-original-owner-and-closed-startup", outcome: "passed", evidence: { epoch: retried["ownerEpoch"], preparedReceiver: true } });
 
-    const explicit = await launch("explicit-domain-identity");
-    await assert.rejects(explicit.channel.ask("existing"), /requires the original durable domain/u);
-    assert.equal(await sql(cluster.connection, "SELECT count(*) FROM lmu_authority_domains_v1 WHERE domain_id = 'explicit-domain-identity';"), "0");
-    await explicit.channel.ask("create"); await explicit.channel.ask("attach");
-    assert.deepEqual(await explicit.channel.ask("invoke", { text: "created" }), { status: "returned", generationId: "A", value: "A:native-text:created" });
-    const result = object(await explicit.channel.ask("update", { attempt: "explicit-B", generation: "B" }));
-    assert.equal(object(result["first"])["status"], "committed");
-    const receipt = await explicit.channel.ask("original", { attempt: "explicit-B" });
-    await closeWorker(explicit);
-    const reopened = await restart(explicit);
-    const beforeDuplicate = await state(explicit.name);
-    await assert.rejects(reopened.channel.ask("create"), /cannot replace an existing durable domain/u);
-    assert.deepEqual(await state(explicit.name), beforeDuplicate);
-    const existingFault = proxy.arm("acquire-commit");
-    await assert.rejects(reopened.channel.ask("existing"));
-    assert.deepEqual(await observed(existingFault), { fault: "acquire-commit", commitObserved: true, commitReplyForwarded: false });
-    const acquiredExisting = await state(explicit.name);
-    await assert.rejects(reopened.channel.ask("create"), /exact unresolved acquisition/u);
-    const existing = object(await reopened.channel.ask("existing"));
-    assert.equal(existing["ownerEpoch"], acquiredExisting["epoch"]);
-    assert.deepEqual(await reopened.channel.ask("original", { attempt: "explicit-B" }), receipt);
-    await reopened.channel.ask("attach");
-    assert.deepEqual(await reopened.channel.ask("invoke", { text: "reopened" }), { status: "returned", generationId: "B", value: "B:native-text:reopened" });
-    await closeWorker(reopened);
-    rows.push({ name: "explicit-create-reopen-never-reinitializes-and-recovers-original-acquisition", outcome: "passed",
-      evidence: { missingRefused: true, duplicateRefused: true, originalReceipt: receipt, reopenedEpoch: existing["ownerEpoch"] } });
-
-    const recent = await launch("recent-history", recentLimits);
-    await recent.channel.ask("open"); await recent.channel.ask("attach");
-    assert.equal((await recent.channel.event())["generation"], "A");
-    const recentCommand: typeof recent.channel.ask = async (name, fields) => {
-      const result = await recent.channel.ask(name, fields);
-      if (name === "update" && object(result)["status"] === "started" && object(object(result)["first"])["status"] === "committed") {
-        assert.equal((await recent.channel.event())["generation"], fields?.["generation"]);
-      }
-      return result;
-    };
-    const checkpoint = await exerciseRecentHistory(recentCommand, () => state(recent.name), "native-text:");
-    await closeWorker(recent);
-    const recentSuccessor = await restart(recent); await recentSuccessor.channel.ask("open"); await recentSuccessor.channel.ask("attach");
-    const successor = await exerciseRecentReopen(recentSuccessor.channel.ask, checkpoint, "native-text:");
-    await closeWorker(recentSuccessor);
-    rows.push({ name: "recent-history-bounds-durable-and-live-indices-and-refuses-old-intents", outcome: "passed", evidence: { checkpoint, successor } });
+    await explicitAndRecentCases({ launch, restart, state, proxy, cluster, rows });
 
     await publicationCases({ launch, restart, state, proxy, cluster, rows });
     await outOfOrderReadbackCase({ launch, state, proxy, rows });
