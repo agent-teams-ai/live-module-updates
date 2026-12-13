@@ -1382,123 +1382,232 @@ increment. No Runtime/Custody Keeper, EF, GM or product implementation,
 deployment, release permission, database migration or second resolver is
 authorized here. Keep one npm package and its optional native entries.
 
-### 16.1 Bounded history without silently resetting identities
+### 16.1 Selected direction — reuse revision compaction, not a new epoch service
 
-The current production adapters share `application/durable`; their v1 aggregate
-retains all originals, including failed/interrupted attempts, within 4,096
-attempts / 16 MiB. Moreover the ordinary runtime attempt map, its generation
-lookup and the Host's reconciliation-handle map also have lifetime ownership
-semantics. Merely deleting SQL/IDB records, increasing the caps, changing a
-domain name, or resetting a counter does not solve long-running operation.
+The 2026-12-13 follow-up asks for concrete reusable implementations rather
+than another home-grown history framework. This supersedes the initial
+production-era proposal in section 16.1 (retained in commit
+`3ab0aaea06edddf2fe4ea2385c56106bb7671039` and the HIST-2 reference).
+HIST-2 remains a qualified TEST fallback, not the chosen production feature.
+Keep the existing ownership epoch for native fencing: that is a different
+mechanism and is not replaced by history compaction.
 
-Reuse the **HIST-2** reference and its already executed quiescent same-head
-renewal, not its private SQL owner. Select a staged, explicitly bounded era
-protocol for both native adapters. Initial implementation target is safe
-same-head rotation with a declared update maintenance boundary. The reference
-proves a full drain/reconstruct, which can briefly pause invocation admission;
-do not claim uninterrupted service from that proof. Prefer an update-only seal
-with the existing serving owner retained **only** if the following stronger
-invariant can be proved before adopting that optimization: no unresolved
-publication/preparation, no retained predecessor or cleanup debt crossing the
-cutoff, exact current owner kept alive, current-generation invocations and
-their descendants continue, and late old-epoch messages cannot admit work or
-mutate the head. If the invariant cannot be achieved simply, retain the explicit
-quiescent fallback and document its interruption before implementation.
+**Evidence from the current source.** The shared `DomainState` already owns
+a transactionally incremented `revision`, a separate `basisRevision`, head,
+owner epoch, and original receipts. `reserveOriginal` increments the revision
+even for an attempt that never becomes the committed head. The ordinary
+`UpdateRequest` currently contains only caller-supplied attemptId/candidate;
+`startUpdate` obtains a fresh baseline internally. The in-memory attempt map
+and invocation usedIdentities set are lifetime-bounded, and the Host retains
+its reconciliation-handle map. A failed read/planning/preparation-open can
+create an in-memory attempt before a durable reservation. Merely trimming
+originals, or comparing only the head revision, does not solve these facts.
 
-* Stable domain and installation/incarnation, monotonically increasing history
-  era and owner epoch, current head/descriptor, basis and enabled flag are the
-  durable checkpoint. Rotation never changes the selected code or grants and
-  never refreshes the installation identity. No time-based takeover.
-* Bind each **original update intent and candidate generation identity** to a
-  non-reusable era when issued. Audit the ordinary runtime's public request
-  contract first: an old attempt id wrapped in a newly read basis is not a new
-  authorization. Use a narrow era-scoped identity contract or an explicit
-  pre-adoption breaking change; never infer era from a retry time or use a
-  bounded probabilistic tombstone set. Keep logical artifact identity distinct
-  from physical acquisition and effect idempotency key.
-* Seal fresh updates, join actual admitted publication/preparation and cleanup
-  obligations, then atomically write the unchanged head, closed-era boundary
-  and next era under the existing native owner/transaction. Retrying a lost
-  rotation acknowledgement reads/reconciles the exact original operation.
-  No second concurrent rotation or deletion while its result is uncertain.
-* Retain exact terminal receipts for a configurable minimum window measured
-  after terminal era closure. Expired history becomes explicitly unavailable
-  (not rejected, and never permission to replay an effect). Reject stale-era
-  starts even after physical deletion. Charge retained bytes/rows/closed eras
-  until confirmed deletion. Reserve control/checkpoint capacity before accepting
-  new work; bound active and retired views, apply backpressure instead of
-  shortening a promised window. Report count/byte/era pressure and next expiry
-  through existing inspect/diagnostics; warn before limits. Select retention
-  values from product workload rather than hard-code a production TTL.
-* Plan a deterministic v1-to-era schema transition before release; a v1 record
-  cannot be reinterpreted as fresh history. Preserve sealed historical bytes.
-  Support rolling forward under one owner, reject incompatible older writers,
-  and test interrupted migration. If migration is not needed in the first
-  selected deployment, still refuse silent resetting of existing v1 records.
-* Explicitly bound the **in-memory** attempt/handle indices as well as persisted
-  history. Separate live owner/custody from eligible historical observations.
-  Retire only settled records whose original authority/cleanup and dependent
-  generation ownership have ended. Keep the currently serving owner even when
-  its birth-era receipt expires. A retained caller handle preserves its original
-  observation; callers own references they choose to retain. A compacted handle
-  cannot trigger new preparation. Check finite runtime limits alongside durable
-  quotas and do not retain a parallel unbounded generation tombstone map.
-* Keep the first production implementation operationally simple: use a
-  configurable count/byte high-water mark to request a rotation and a bounded
-  number of closed eras. A guaranteed time-based minimum replay window cannot
-  rely on a browser's adjustable wall clock across restarts; choose an explicit
-  owner-controlled cutoff or a trusted clock policy, and refuse fresh updates
-  instead of expiring early. There is no autonomous timer or silent deletion.
-  A healthy ordinary call must not stop merely because the update journal is
-  approaching its budget. Measure a maintenance boundary if the initial
-  implementation needs a quiescent drain.
-* Use the common durable transitions and Host coordinator; native PostgreSQL
-  transaction and IndexedDB transaction implementations only provide atomic
-  persistence/exclusion. A new generic ORM, timer/queue service, or audit-log
-  product is outside scope. Backup rollback, surviving remote effects and
-  multi-host fencing remain separately owned.
+#### Ready-to-use implementations considered
 
-Acceptance: accelerated 20+ rotations with useful calls and bounded real
-record/memory counts; held old work, stale-era input/reused generation and exact
-original retry before/after cutoff; lost reserve/publication/rotation/delete
-acknowledgement; close/rotation race, capacity/control reserve, cleanup debt,
-same-head recovery before/after crash and schema transition; unchanged independent
-domain. Test PostgreSQL and native browser via shared semantic cases plus actual
-engine transactions. If a hot rotation is selected, assert new ordinary calls
-are useful before/during/after the rotation and that a held original call returns
-exactly once without rebuilding the current module. If quiescent, measure the
-actual interruption and verify admission is explicit. Retain failure evidence.
-Estimated production 900–1,600 LOC plus 900–1,500 test/fixture LOC and
-150–300 documentation LOC; complexity 7/10, target reliability 9/10, design
-confidence 8/10, size confidence 6/10. An uninterrupted variant may require a
-further 500–1,000 production and 400–800 test LOC after a discriminating spike.
-Do not implement a speculative unlimited retention service.
+| Existing implementation / source | What actually exists | Decision for LMU |
+| --- | --- | --- |
+| [etcd revision compaction](https://etcd.io/docs/v3.5/op-guide/maintenance/) | Count/time history compaction with an explicit compacted-revision error; transactional KV primitives | Best direct semantic reference; not an embeddable TypeScript browser/PG adapter. Running another server duplicates our storage/authority. Compaction alone does not deduplicate arbitrary new commands. |
+| [Redis Streams XADD](https://redis.io/docs/latest/commands/xadd/) / [XTRIM](https://redis.io/docs/latest/commands/xtrim/) | Ordered IDs, reject non-increasing explicit IDs, trim by count/ID; recent producer-id deduplication is bounded | Ready log implementation, not portable to existing IndexedDB or atomic with the current PG head. Do not add Redis, a stream mirror, or a separate broker. |
+| [DBOS workflow runtime](https://docs.dbos.dev/typescript/tutorials/workflow-tutorial) / [retention](https://docs.dbos.dev/production/retention/) | Workflow identities, step checkpointing, completed-history GC | A different durable execution model. Workflow retention is not the lifetime of live module/resource custody. Do not import a workflow runtime for a small journal. |
+| [Temporal Continue-As-New](https://docs.temporal.io/develop/typescript/workflows/continue-as-new) | Actual history rotation with a new workflow run | Replaces execution model and needs Temporal infrastructure; not appropriate for one live realm or browser. |
+| [PostgreSQL sequence](https://www.postgresql.org/docs/current/functions-sequence.html) | Atomic allocation, non-rollback sequence advance | Native sequence is available, but not portable and does not atomically bind intent to current JSON state. Reuse the counter already present inside each adapter transaction. |
+| [idb transaction completion](https://github.com/jakearchibald/idb#txdone) | Promise wrapper for actual IndexedDB transaction completion | Useful for a new IDB consumer, not a new retention implementation. LMU already implements and qualifies this primitive; no replacement dependency. |
 
-### 16.2 Deferred idea — one logical runtime, multiple tabs
+The narrower application protocol still needs a proof: deleting the only
+record of an arbitrary opaque ID makes it impossible to distinguish a replay
+from a fresh ID. No LRU/TTL cache, SQL DELETE, queue, CRDT, or transaction
+wrapper can restore that information. The selected solution is a monotone
+compare-and-reserve admission contract and bounded receipt reclamation using
+the existing native transactions. Do not implement distributed consensus,
+a second journal, timestamp-based leadership, or an unbounded tombstone
+table.
 
-The existing exclusive Web Lock safely refuses a second same-domain owner.
-Keep that behavior as the default. A later **opt-in** headless shared runtime
-can use one owner (prefer a supported SharedWorker for headless capabilities,
-or a leader tab with Web Lock and explicit readiness), with typed request/reply
-messages and followers. Followers must not independently execute a cached old
-head. Per-tab DOM and UI resources remain tab-local. Worker availability and
-storage partition boundaries must be checked; no promise of service-worker
-lifetime or cross-origin synchronization.
+#### Smallest implementation candidate and discriminating spike
 
-A leader change recovers the committed head before serving. Fence old owners,
-correlate responses to owner epoch and request identity, classify an interrupted
-RPC with unknown effect rather than auto-retry a non-idempotent command, and
-support close/cancellation/backpressure. Frozen tabs, tab close/crash, stale
-responses and same-origin independent domains require real native tests. Reuse
-the existing browser adapter, LMU coordinator and application transport where
-appropriate; do not create a distributed consensus layer or duplicate EF grants.
-Record as deferred; not a requirement for the first integration.
+1. Use one stable installation/incarnation and the **existing durable
+   mutation revision** as the new-intent precondition. Capture the immutable
+   intent once (candidate closure and contract, original token, scoped
+   attempt and physical generation identities). Reuse the existing decimal
+   revision validation/increment and binding functions. No new sequence
+   service or history-epoch clock. An explicitly replanned request after a
+   conflict is a NEW operation; a retry never reads a fresh revision and
+   silently rebinds its old token. Keep artifact/version identity separate
+   from physical generation and business-effect idempotency.
+2. For the first durable profile, serialize **admission of new updates** per
+   domain (not user invocations). Atomically consume the expected revision
+   and reserve the exact original plus terminal capacity BEFORE external
+   preparation. A retained matching receipt wins over the stale-revision
+   check; a different payload is refused. A non-retained old token cannot
+   be admitted. A future/unissued or malformed token is not accepted as a
+   fresh command. The selected narrow API may have an async durable submission
+   seam, with the same underlying ordinary update runtime. Do not add a
+   second updater or force every product to implement a two-phase protocol.
+3. Prove the pre-reservation failure boundary in a small source spike:
+   current ordinary startUpdate can retain failed attempts before durable
+   preparation reserves them. Decide whether to consume the durable revision
+   before ordinary registration, or keep a bounded exact current-token
+   refusal until that token is durably invalidated. Explicitly settle a
+   reserved-but-never-prepared original without fabricating a publication
+   receipt. If the spike cannot keep this narrow, stop and compare the
+   existing explicit HIST-2 maintenance path instead of silently weakening
+   replay semantics. Preserve ordinary root finite/arbitrary-ID consumers;
+   a durable-profile breaking change is acceptable if narrowly documented.
+4. Use bounded **recent terminal receipts** as the first retention policy:
+   keep the configured count/byte window, reclaim only eligible oldest
+   originals and preserve unresolved receipts, the active generation
+   descriptor, native custody and all cleanup/authority obligations.
+   A high-water cutoff is monotonic and durable. After compaction an old
+   lookup reports outside-retention/unknown, never a fabricated rejection
+   or evidence that a never-admitted gap once executed. Do not promise a
+   wall-clock retention interval or an eternal receipt; do not let adjustable
+   browser time authorize replay. Backpressure new updates if the protected
+   window/debt prevents freeing enough capacity. No periodic worker is
+   required: compact at existing safe update/management boundaries.
+5. Reclaim ordinary attempt/handle and used-generation indices only after
+   the applicable original authority and actual resource flights end.
+   Keep the current generation owner even if its receipt is eligible.
+   Preserve the existing handle's immutable observations and make a
+   detached old handle incapable of triggering preparation or new effects.
+   Avoid replacing the removed map with a second unbounded identity set.
+   If the underlying retained-attempt predicate is insufficient, refine
+   that predicate once, in the common coordinator. Use the existing
+   generation close/forget mechanism; never reset the invocation runtime
+   simply to reclaim records.
+6. Persist compaction and its cutoff with the canonical aggregate in the
+   same PG/IDB mutation transaction. On unknown commit acknowledgement,
+   reuse the existing reconciliation/readback path and compare monotonic
+   revisions; do not repeat an effect or trust an older projection. A real
+   successful compaction should not rebuild the currently selected module.
+   Current AuthoritySession closes *new* admission during uncertain native
+   calls; do not claim literally zero interruption during commit/readback.
+   Existing admitted invocations must remain valid. Measure admission pause
+   and avoid changing it merely to prove a stronger availability claim.
+7. Deliberately handle legacy v1 state and caller IDs. New-format IDs must
+   have a disjoint, validated namespace scoped to the installation; old
+   caller-chosen IDs must never become valid fresh IDs after migration.
+   An explicit idle conversion or explicit incompatibility refusal is
+   preferable to silently reinterpreting records. Preserve existing head,
+   enabled state, legacy originals and limits until authorized retention
+   permits removal. Ensure old writers cannot consume new-format state.
+   No migration of any deployed product is authorized in this plan.
 
-Estimate: bounded leader-tab/headless profile 600–1,000 production LOC,
-500–900 tests; robust worker/leader failover across supported engines
-900–1,600 production LOC, 800–1,300 tests. Complexity 7/10, target reliability
-8/10 until qualified, confidence 7/10. UI-multirealm shared state or automatic
-exactly-once remote effects are separate questions, not included.
+**Acceptance discriminator:** use a tiny bounded journal for at least 100
+attempts, many times its configured capacity, including failed/incompatible
+and interrupted attempts; observe bounded persisted bytes, ordinary attempt
+map, generation identities and Host handle map, with the exact current
+native owner still useful. Include exact duplicate/mismatched/stale/future
+intent, retry after cutoff/restart, current-generation receipt expiry, a
+failed pre-reservation step, held A work, cleanup debt, lost commit/readback,
+compaction versus close/control, legacy rejection/conversion, and an
+independent domain. Run the same semantic cases against both actual native
+adapters and existing portable tests. Count owned records separately from
+references deliberately retained by external callers. Retain exact native
+results and review the public request boundary before choosing a schema/API.
+
+Estimated **new** production LOC for the compact durable profile: 300–700
+target, 700–1,000 contingency if the live handle/ownership separation proves
+larger; 500–1,000 test LOC and 80–150 documentation LOC. Start with a
+60–120 LOC discriminating spike (not an additional shipping framework).
+No new storage/runtime dependency. Complexity 5–6/10; design confidence
+8/10, estimate confidence 6/10, target reliability 9/10 after native E2E.
+The previous 900–1,600 LOC era estimate is not the selected path. If actual
+work exceeds the contingency, re-review scope and maintenance fallback,
+rather than implement general epochs automatically.
+
+### 16.2 Reuse state-sync; shared execution remains optional
+
+Source audited: [777genius/state-sync at 0e0b11d7](https://github.com/777genius/state-sync/tree/0e0b11d7366a34c9b2532784fe701cc4e4c086a2).
+The source manifests name core 1.1.0, persistence 2.0.0 and electron 1.0.0.
+These are source observations, not a statement that those exact versions
+are published and qualified with LMU. Confirm installed artifacts before use.
+
+**Selected first increment: status/observation only.** Reuse
+`@statesync/core.createRevisionSync` to subscribe, fetch a canonical read-only
+snapshot, and apply newer state. Use its existing revision comparator and
+coalescing; no second sync loop. Browser messages use the existing
+`createCrossTabSync` only as invalidation hints (a minimal envelope with
+revision, not a peer's canonical state), or the platform BroadcastChannel
+subscriber if that is smaller. If repeated application glue needs a shared
+invalidations-only adapter, add that thin adapter to state-sync rather than
+to LMU. Do not ship both implementations. Electron can use existing
+`@statesync/electron` broadcaster/provider/handler for snapshots through a
+narrow app-owned IPC bridge; Zustand can use the existing applier. Browser
+and Electron renderer with a shared persistent partition can use the same
+BroadcastChannel route. Do not require IPC or Electron main placement.
+
+A follower cannot acquire/initialize the authority merely to see state. Add
+only a read-only snapshot projection using the existing store, or use the
+application's existing read endpoint. Scope identity to installation/domain
+and storage partition; use the canonical durable `revision` (not only head
+revision, which misses disable/control changes). The current HostSnapshot
+does not expose this durable counter, so expose only the needed observation
+and no receipt payloads. Ephemeral serving/debt/pending-call status may
+change without a durable revision; keep it owner-local or use an explicitly
+separate ephemeral observation, not a fabricated durable revision. Broadcast
+only after known committed state/readback; always re-fetch on wake, reconnect
+or uncertain outcome. A missed notification must not grant admission.
+Changing the installation or restoring stale backup needs an explicit
+owner decision, not revision reset. Keep the existing Web Lock as the only
+authority fence. No state-sync dependency in the ordinary LMU root, no
+second persistence layer, no generic RPC or grants store.
+
+**Confirmed source gaps and bounded upstream work.**
+
+* State-sync's `indexed-db.ts` save, clear, and paired metadata writes resolve
+  on successful individual requests rather than native transaction completion.
+  This is a concrete acknowledgement defect, independently worth fixing.
+  [State-sync PR #1](https://github.com/777genius/state-sync/pull/1) proposes
+  one shared transaction terminal helper and abort-after-success regression
+  cases. It is not yet qualified or released. LMU does not consume this
+  persistence backend even after the fix.
+* The generic persistence applier's incoming peer snapshot path directly
+  calls the inner applier, bypassing the core revision ordering. The core
+  is the correct reusable path for canonical projections. Do not use
+  peer snapshots as authoritative updates. If generic persistence is
+  subsequently selected, qualify monotonic asynchronous apply and error
+  handling separately rather than assume a CRDT merge or durability.
+* Inspect the core's start/stop and refresh coalescing boundaries: start can
+  finish subscribing after stop, concurrent refresh returns before the
+  queued refresh is applied, and an invalidation can be followed by a
+  provider returning an older (but locally newer) revision. These require
+  explicit lifecycle/freshness tests for the selected use, not a wholesale
+  state-sync rewrite. For first LMU use, use one canonical snapshot provider,
+  explicit mount/unmount ownership, stale UI indication and focus/reconnect
+  refresh. Fix any reproducible shared engine bug upstream with focused
+  tests. State-sync's inspected cross-tab tests use mocked BroadcastChannel
+  and Electron tests use mocked IPC; they do not qualify native LMU.
+* Electron preload's generic bridge accepts arbitrary channels. Narrow the
+  exposed app bridge to the exact snapshot/invalidation channels and validate
+  IPC sender/partition in the Host. No privileged general invoke proxy.
+  No claim that a same-origin hostile script can be isolated by state sync.
+
+**Deferred true multi-tab execution:** if a product needs headless operations
+from multiple tabs, use one native SharedWorker owner plus existing LMU
+Web Locks and [Comlink](https://github.com/GoogleChromeLabs/comlink#sharedworker)
+over MessagePort for a narrow command API. SharedWorker is broadly available
+in recent engines, but actual supported contexts and lifetime must be tested.
+Comlink solves transport, not authority, exactly-once business effects,
+recovery or queue capacity. Reconstruct the committed head before useful
+serving after worker exit; do not transparently replay an interrupted
+non-idempotent RPC. UI/DOM remains tab-local. Evaluate
+[broadcast-channel](https://github.com/pubkey/broadcast-channel) only if
+a fallback transport is necessary: its message-based leader fallback and
+documented duplicate-leader possibility cannot replace native Web Locks.
+Dexie/RxDB and CRDTs add storage/replication or merge models we do not need;
+no replacement for the existing single writer. For Electron main-process
+shared execution, qualify a separate native owner profile first. Keep
+current refusal of a competing serving tab as default.
+
+Estimates: state-sync projection integration 100–200 production LOC,
+150–350 native test LOC; optional reusable state-sync transport/lifecycle
+fixes 40–120 production LOC plus 100–250 tests, only on demonstrated need
+(the separate IndexedDB fix is smaller). Complexity 3–4/10, confidence
+8/10. Deferred SharedWorker + Comlink glue adds approximately 250–550
+production and 350–700 native tests; complexity 5–6/10, confidence 7/10 until
+spike. No custom generic leader election, RPC, cache or synchronization
+library. No commitment to implement the deferred feature before a consumer
+actually needs it.
 
 ### 16.3 Actual native portability qualification
 
@@ -1588,9 +1697,31 @@ confirmed contract gaps, 250–650 test/reference LOC, 100–250 docs LOC; compl
 
 The source review above found real lifecycle/capacity and portability-evidence
 gaps, rather than a reason to replace IndexedDB with PGlite. Work is separated:
-rotation design must pass independent identity/custody review before production
-implementation; multi-tab is deferred; cross-platform acceptance requires actual
+the smaller revision-compaction design must pass its identity/custody spike
+before production implementation; state-sync projections are selected and
+shared execution is deferred; cross-platform acceptance requires actual
 native results; integration audit/reference must not change a real product.
 Update this ledger with exact commits, runs and any remaining unsupported
 profiles. Pending, skipped or failed native execution is not support evidence.
 
+### 16.6 Reuse review checkpoint and work order (2026-12-13)
+
+Owner follow-up replaces the original era design by the narrower candidate
+above. The original section is preserved in its exact predecessor and the
+[reuse audit](https://github.com/agent-teams-ai/live-module-updates/pull/76#issuecomment-7675016038).
+Independent review must challenge stale intent rebinding, a failed
+pre-reservation attempt, receipt compaction while the serving owner remains
+live, and safe native restart before implementation. A second reviewer must
+challenge state-sync freshness, stop/subscribe ordering, lost notifications
+and ownership separation. Fix proven shared defects at their existing owner.
+
+Work order: (A) complete the three already authorized integration corrections
+in section 16.4 and the existing native Windows diagnosis independently of
+the research; (B) implement the revision-admission discriminator, then
+the smallest common compaction that passes it; (C) integrate optional
+read-only status projections with an exact installed state-sync cohort and
+native two-context tests; (D) defer shared execution until product demand.
+No actual product changes, no production history implementation or new
+LMU dependency is implied by this plan update. The upstream state-sync
+transaction patch is a separate Draft PR and its tests/release remain
+separate. Keep the existing full qualification, admission and review rules.
