@@ -22,14 +22,14 @@ export async function preparePostgresHostFixture(workers: readonly string[]): Pr
     const artifact = await pack(root, directory);
     const consumer = join(directory, "consumer"); await mkdir(consumer);
     await writeFile(join(consumer, "package.json"), JSON.stringify({ name: "installed-postgres-host", private: true, type: "module",
-      dependencies: { "live-module-updates": "file:" + artifact.path, "@mikro-orm/core": "7.2.13", "@mikro-orm/postgresql": "7.2.13" } }));
+      dependencies: { "live-module-updates": "file:" + artifact.path, "@mikro-orm/core": "7.2.14", "@mikro-orm/postgresql": "7.2.14" } }));
     run("npm", ["install", "--engine-strict", "--ignore-scripts", "--no-audit", "--no-fund"], consumer);
     const lock = await readFile(join(consumer, "package-lock.json"));
     const packages = object(object(JSON.parse(lock.toString("utf8")))["packages"]);
     assert.equal(object(packages["node_modules/live-module-updates"])["integrity"], artifact.integrity);
     for (const peer of ["core", "postgresql"]) {
       const entry = object(packages["node_modules/@mikro-orm/" + peer]);
-      assert.equal(entry["version"], "7.2.13");
+      assert.equal(entry["version"], "7.2.14");
       assert.match(String(entry["resolved"]), /^https:\/\/registry\.npmjs\.org\//u);
     }
     for (const path of artifact.files) {
@@ -58,7 +58,7 @@ export async function preparePostgresHostFixture(workers: readonly string[]): Pr
     const emitted: Record<string, string> = {};
     for (const name of workers) { emitted[name] = digest(await readFile(join(consumer, "out", name.replace(/\.ts$/u, ".js")))); }
     await writeFile(join(destination, "identities.json"), JSON.stringify({ source: process.env["QUALIFICATION_SOURCE_SHA"] ?? "local-unpublished",
-      node: process.version, compiler: selectedCompiler, orm: "7.2.13", archive: artifact.sha256, integrity: artifact.integrity,
+      node: process.version, compiler: selectedCompiler, orm: "7.2.14", archive: artifact.sha256, integrity: artifact.integrity,
       rootLockSha256: digest(await readFile(join(root, "pnpm-lock.yaml"))), consumerLockSha256: digest(lock), emitted,
     }, null, 2) + "\n");
     return { directory, consumer, destination, worker: name => {

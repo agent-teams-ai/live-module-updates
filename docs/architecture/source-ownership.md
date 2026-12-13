@@ -128,9 +128,12 @@ The complete compiler also covers the optional Resources, PostgreSQL and browser
 adapters and their native declaration requirements. The dedicated browser project
 uses ES and DOM declarations with no Node types; its installed consumer must
 also compile without the ORM peers. The PostgreSQL dependency
-cohort is MikroORM core/PostgreSQL 7.2.13 with the central declaration-only
+cohort is MikroORM core/PostgreSQL 7.2.14 with the retained declaration-only
 CleanTypeConfig patch, `@types/pg` 8.23.1 and `ESNext.Temporal` declarations.
 Those development-time compiler inputs do not enter the portable public closure.
+The installed PostgreSQL consumer uses the actual unpatched public peers;
+[the current patch qualification](../reference/lmu-pre-adoption-foundation-implementation-plan.md#1514-current-stable-mikroorm-patch-cohort)
+retains the providing version and native evidence separately from older receipts.
 
 ## Complete native route
 

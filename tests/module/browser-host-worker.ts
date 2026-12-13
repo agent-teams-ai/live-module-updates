@@ -27,6 +27,8 @@ let databaseName = "";
 let store: Awaited<ReturnType<typeof openBrowserAuthorityStore>> | undefined;
 let session: BrowserHostSession | undefined;
 let runtime: UpdateRuntime<[string], string> | undefined;
+let siblingSession: BrowserHostSession | undefined;
+let siblingRuntime: UpdateRuntime<[string], string> | undefined;
 let options: BrowserDomainOptions | undefined;
 let savedOriginal: unknown;
 let compatible = true;
@@ -42,6 +44,7 @@ document.addEventListener("lmu-native-resource", () => { sentinel += 1; });
 function requiredStore() { check(store !== undefined, "open the store first"); return store; }
 function requiredSession(): BrowserHostSession { check(session !== undefined, "open the domain first"); return session; }
 function requiredRuntime(): UpdateRuntime<[string], string> { check(runtime !== undefined, "attach the runtime first"); return runtime; }
+function requiredSibling(): BrowserHostSession { check(siblingSession !== undefined, "create the sibling first"); return siblingSession; }
 
 const preparation: PreparationPort<[string], string> = {
   open(context) {
@@ -75,19 +78,32 @@ const preparation: PreparationPort<[string], string> = {
   },
 };
 
-async function openDomain(message: Record<string, unknown>, existing: boolean) {
+function domainOptions(message: Record<string, unknown>): BrowserDomainOptions {
   const history = record(message["history"]);
-  const input: BrowserDomainOptions = { domainId: string(message["domain"]), incarnation: string(message["incarnation"] ?? "incarnation/1"),
+  return { domainId: string(message["domain"]), incarnation: string(message["incarnation"] ?? "incarnation/1"),
     initial: candidate(string(message["initial"] ?? "A")), history: { maxAttempts: number(history["maxAttempts"]), maxBytes: number(history["maxBytes"]) } };
+}
+async function openDomain(message: Record<string, unknown>, existing: boolean) {
+  const input = domainOptions(message);
   const opened = existing ? await requiredStore().openExisting(input) : await requiredStore().create(input);
   options = input; session = opened; runtime = undefined; return opened.inspect();
 }
-async function attach() {
-  const attached = await requiredSession().attach({ preparation, compatibility: { check: () => compatible
+function attachHost(target: BrowserHostSession) {
+  return target.attach({ preparation, compatibility: { check: () => compatible
     ? { status: "compatible" } : { status: "refused", reason: "schema-changed" } },
   limits: { maxAttempts: 32, maxCandidates: 8, maxRetainedPredecessors: 8, maxActiveWork: 32 } });
+}
+async function attach() {
+  const attached = await attachHost(requiredSession());
   if (attached.status === "attached") { runtime = attached.runtime; }
   return { status: attached.status, host: requiredSession().inspect() };
+}
+async function createSibling(message: Record<string, unknown>) {
+  check(siblingSession === undefined, "the original sibling is already owned");
+  siblingSession = await requiredStore().create(domainOptions(message));
+  const attached = await attachHost(siblingSession);
+  if (attached.status === "attached") { siblingRuntime = attached.runtime; }
+  return { status: attached.status, host: siblingSession.inspect() };
 }
 async function update(message: Record<string, unknown>) {
   const result = requiredRuntime().startUpdate({ attemptId: string(message["attempt"]), candidate: candidate(string(message["generation"])) });
@@ -96,7 +112,8 @@ async function update(message: Record<string, unknown>) {
   return { status: result.status, first: await result.handle.firstPublication, snapshot: result.handle.inspect() };
 }
 function inspect() {
-  return { host: session?.inspect(), runtime: runtime?.inspect(), captures: { ...captures }, prepared: { ...prepared },
+  return { host: session?.inspect(), runtime: runtime?.inspect(), siblingHost: siblingSession?.inspect(),
+    siblingRuntime: siblingRuntime?.inspect(), captures: { ...captures }, prepared: { ...prepared },
     released: { ...released }, entered: { ...entered }, faults: inspectBrowserFault(), sentinel };
 }
 function ping() {
@@ -105,8 +122,9 @@ function ping() {
 }
 
 /** Independent native connection observes durable bytes, rather than the adapter projection. */
-async function nativeRecord(): Promise<unknown> {
-  check(options !== undefined, "domain identity is required"); const domain = options.domainId;
+async function nativeRecord(message: Record<string, unknown>): Promise<unknown> {
+  const domain = message["domain"] === undefined ? options?.domainId : string(message["domain"]);
+  check(domain !== undefined, "domain identity is required");
   return await new Promise((resolve, reject) => {
     const opened = indexedDB.open(databaseName);
     opened.addEventListener("upgradeneeded", () => { opened.transaction?.abort(); });
@@ -157,6 +175,9 @@ const actions: Readonly<Record<string, (message: Record<string, unknown>) => unk
     return { persistence: store.persistence, nativePersistent: await navigator.storage.persisted() };
   },
   create: message => openDomain(message, false), existing: message => openDomain(message, true), attach,
+  "create-sibling": createSibling,
+  "invoke-sibling": message => { check(siblingRuntime !== undefined, "attach the sibling first"); return siblingRuntime.invoke(string(message["text"])); },
+  "close-sibling": () => requiredSibling().close(),
   update, invoke: message => requiredRuntime().invoke(string(message["text"])), inspect, ping,
   "first-publication": message => {
     const original = handles.get(string(message["attempt"])); check(original !== undefined, "original update handle is absent");

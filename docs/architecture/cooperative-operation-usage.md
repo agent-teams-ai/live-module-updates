@@ -268,9 +268,12 @@ B → C does not release B until B's own original publication is resolved.
 `openPostgresAuthorityStore` supplies reusable persistence and boot/close
 composition for the existing update operation. The selected profile is trusted
 cooperative work in one Linux Node process, PostgreSQL 19.0, and matched
-`@mikro-orm/core`/`@mikro-orm/postgresql` 7.2.13 peers. The
+`@mikro-orm/core`/`@mikro-orm/postgresql` peers. The 0.5.0 candidate selects
+7.2.14; the immutable 0.4.0 release uses 7.2.13. The
 [active delivery ledger](../reference/lmu-pre-adoption-foundation-implementation-plan.md#14-active-successor--reusable-host-and-coherent-graph-2026-12-12)
-records the exact implemented and verified checkpoint. Native fixture results
+records the earlier implemented and verified checkpoint, and the
+[current ORM patch qualification](../reference/lmu-pre-adoption-foundation-implementation-plan.md#1514-current-stable-mikroorm-patch-cohort)
+owns the new source and its exact native receipt. Native fixture results
 qualify this profile; each product still owns its resource and effect contract.
 PostgreSQL 19.0 remains the dated, validated server version; the browser
 successor neither changes that version policy nor migrates a deployed database.
