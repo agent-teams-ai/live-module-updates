@@ -31,7 +31,16 @@ product integration remain outside this qualification. The narrow
 [late-lifecycle acceptance completion](reference/lmu-pre-adoption-foundation-implementation-plan.md#1513-late-lifecycle-acceptance-completion)
 adds three native Browser schedules for connection loss during acquisition or
 initial attachment and for multiple sessions of one store. Its source review
-found no production defect; the new schedules require their own execution receipt.
+found no production defect; source `0c88e1e20c5ce2495101d1fa395403a77d814a5a`
+passed all **22 Browser** cases on both runtimes in
+[native run 49110793563](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49110793563),
+with the unchanged seven Electron and 19 PostgreSQL cases also passed.
+The same continuation selects the
+[stable MikroORM 7.2.14 patch cohort](reference/lmu-pre-adoption-foundation-implementation-plan.md#1514-current-stable-mikroorm-patch-cohort)
+for the 0.5.0 candidate with new installed-package qualification. The retained
+0.4.0 release and earlier 0.5.0 source receipts still refer to 7.2.13.
+[PR #75](https://github.com/agent-teams-ai/live-module-updates/pull/75) owns the
+combined final-source and resulting-main receipts for that update.
 
 **Publication boundary.** Source qualification, merge and npm publication have
 separate receipts. Registry availability and published-byte verification are

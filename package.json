@@ -78,8 +78,8 @@
     "@get-modular/conformance": "0.5.2",
     "@get-modular/core": "0.8.0",
     "@get-modular/resources": "0.2.2",
-    "@mikro-orm/core": "7.2.13",
-    "@mikro-orm/postgresql": "7.2.13",
+    "@mikro-orm/core": "7.2.14",
+    "@mikro-orm/postgresql": "7.2.14",
     "@private/c6a-resolver-spike": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/private-c6a-resolver-spike-0.0.0.tgz",
     "@types/node": "24.19.1",
     "@types/pg": "8.23.1",
@@ -93,8 +93,8 @@
   },
   "peerDependencies": {
     "@get-modular/resources": "^0.2.2",
-    "@mikro-orm/core": "7.2.13",
-    "@mikro-orm/postgresql": "7.2.13"
+    "@mikro-orm/core": "7.2.14",
+    "@mikro-orm/postgresql": "7.2.14"
   },
   "peerDependenciesMeta": {
     "@get-modular/resources": {

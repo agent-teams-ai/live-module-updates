@@ -1323,3 +1323,52 @@ Docs/admission and identity gates. Exact-head merge and resulting-main execution
 remain required. A failed schedule requires causal diagnosis, not weaker
 assertions or an unchanged rerun. Final execution receipts belong to the same
 delivery PR; publication remains independent.
+
+The late-lifecycle stage `0c88e1e20c5ce2495101d1fa395403a77d814a5a` completed
+[native run 49110793563](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49110793563)
+successfully: Node24 job `151069939479`, Node26 job `151069939526` and aggregate
+`151071639282`. Each runtime passed **163/163**, including **22 Browser / seven
+Electron / 19 PostgreSQL** cases, with zero failed, cancelled or skipped tests
+and all post-test Foundation gates passed. Both downloaded artifacts were read
+independently; the three new rows retain actual terminal/claim, bootstrap-debt
+and per-domain release evidence. Artifact `16674534817` has ZIP SHA-256
+`3ed3a0fec0e1c94d0b4c767f9ef84ba32f25ebba9c27a9e67214db439ab1e81c`;
+artifact `16674913298` has ZIP SHA-256
+`3f423cb2c60af4dd46283e13a853471dad594bb8ec860528d7f833953f2f6ef2`.
+The package bytes are unchanged from section 15.12. This stage closes the three
+native schedules on the earlier ORM cohort; the patch update below still needs
+its own exact-source qualification. [PR #75](https://github.com/agent-teams-ai/live-module-updates/pull/75)
+owns the combined final-head, merge and resulting-main receipts.
+
+### 15.14 Current stable MikroORM patch cohort
+
+The owner's freshness check on 2026-12-13 found stable
+[MikroORM 7.2.14](https://github.com/mikro-orm/mikro-orm/releases/tag/v7.2.14),
+published at 2026-12-12 21:45:47 UTC. PostgreSQL still lists **19.0** as its current
+stable server minor. Keep that server profile and qualify the matched ORM patch
+in PR #75. The late-lifecycle stage at `0c88e1e20c5ce2495101d1fa395403a77d814a5a`
+uses 7.2.13; its results are not evidence for the new dependency cohort.
+
+Published registry metadata for `@mikro-orm/postgresql@7.2.14` requires core
+7.2.14 and depends on SQL 7.2.14. Its distribution integrity is
+`sha512-8CspgMS3VBJyzwesnux2Mn1dxY+ANgvGhroP2EIktAnd4jFuG2QX6JiFD87PQFXBiJN7hdnXCda+itB+V9q3oQ==`.
+Use actual published packages and a package-manager-generated lock, not the
+source tag's stale peer field. Upstream describes bug fixes and type-performance
+changes without a declared public breaking change; compatibility still needs
+LMU's exact-source native execution.
+
+The bounded update owns matching development/optional-peer pins, the root lock,
+the existing development declaration patch only if still needed, installed
+PostgreSQL fixture version assertions/identity and maintained usage/ownership
+navigation. Keep installed consumer peers unpatched and all strict peer,
+compiler and native PostgreSQL checks. Published 0.4.0 and sealed historical
+inputs retain 7.2.13. No schema, public API, stored record, server or deployed
+database migration is involved. Changed package metadata requires a new archive
+digest and native receipts before the existing authorized merge.
+
+The package manager records release-age exceptions for only the three exact
+7.2.14 ORM packages selected by this explicit freshness request; global release-age
+policy remains unchanged. Unpatched 7.2.14 still reports the same two strict
+`CleanTypeConfig` declaration errors. Retain the byte-identical development-only
+type correction under the new exact version instead of changing compiler
+strictness or shipping patched runtime peers to the installed consumer.
