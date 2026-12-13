@@ -162,7 +162,7 @@ export async function runPostgresHostProcessCases({ fixture, cluster }: { readon
     await progress("postgres-host-stopped-owner-excludes-contender", { pid: first.native.pid, contender: contender.pid, heldDescriptors, ownerEpoch: snapshot(held)["ownerEpoch"] });
     await killed(first);
 
-    const second = await open(config); assert.equal(second.ready["attachment"], "attached"); await useful(second, "B");
+    const second = await open({ ...config, existing: true }); assert.equal(second.ready["attachment"], "attached"); await useful(second, "B");
     const sameInode = await stat(join(config.directory, "host.lock"), { bigint: true });
     assert.equal(sameInode.dev, inode.dev); assert.equal(sameInode.ino, inode.ino);
     const restarted = second.ready["witness"];
@@ -202,7 +202,7 @@ export async function runPostgresHostProcessCases({ fixture, cluster }: { readon
     assert.equal(snapshot(await call(second, "witness"))["serving"], false);
     await killed(second);
 
-    const third = await open(config); assert.equal(third.ready["attachment"], "disabled");
+    const third = await open({ ...config, existing: true }); assert.equal(third.ready["attachment"], "disabled");
     const disabled = third.ready["witness"];
     assert.equal(snapshot(disabled)["enabled"], false); assert.equal(snapshot(disabled)["serving"], false);
     assert.deepEqual(record(disabled)["captures"], {}); assert.deepEqual(record(disabled)["acquisitions"], {});

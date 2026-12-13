@@ -74,7 +74,8 @@ const preparation: PreparationPort<readonly [string], string> = {
   },
 };
 const store = await openPostgresAuthorityStore(connection); await store.install();
-const session = await store.open({ domainId, incarnation: "process-qualification-v1", initial: candidate("A"),
+const openDomain = input["existing"] === true ? store.openExisting : store.create;
+const session = await openDomain({ domainId, incarnation: "process-qualification-v1", initial: candidate("A"),
   history: { maxAttempts: 3, maxBytes: 65_536 }, lock: { path: lockPath, fd: lockFd } });
 let runtime: UpdateRuntime<readonly [string], string> | undefined;
 async function attach(): Promise<string> {

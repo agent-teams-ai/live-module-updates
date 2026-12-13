@@ -78,7 +78,7 @@ export class AuthorityDatabase implements AuthorityPersistence {
     }, { isolationLevel: IsolationLevel.READ_COMMITTED });
   }
 
-  acquisition(input: PostgresDomainOptions, claim: ProcessLockClaim): () => Promise<DomainState> {
+  acquisition(input: PostgresDomainOptions, claim: ProcessLockClaim, mode: "create" | "existing"): () => Promise<DomainState> {
     const domainId = identifier(input.domainId, "Domain"); const incarnation = identifier(input.incarnation, "Incarnation");
     const initial = candidate(input.initial); const history = historyLimits(input.history);
     const owner = randomUUID();
@@ -90,7 +90,7 @@ export class AuthorityDatabase implements AuthorityPersistence {
       await em.execute("SET LOCAL synchronous_commit = on");
       const row = await em.findOne(DomainRow, { domainId }, { lockMode: LockMode.PESSIMISTIC_WRITE });
       if (!row) {
-        if (observed) { throw new AuthorityOpenRefused("The durable domain disappeared"); }
+        if (mode === "existing" || observed) { throw new AuthorityOpenRefused("Reopening requires the original durable domain"); }
         const state: DomainState = { schemaVersion: 1, domainId, incarnation, initial, history, lock: claim.identity,
           epoch: "1", owner, processIdentity: claim.processIdentity, released: false, revision: "1", basisRevision: "0",
           candidate: initial, head: { generationId: initial.generationId, revision: "0" }, enabled: true, originals: [] };
@@ -98,6 +98,7 @@ export class AuthorityDatabase implements AuthorityPersistence {
       }
       const state = readState(row.document);
       if (state.owner === owner && state.processIdentity === claim.processIdentity && !state.released) { return state; }
+      if (mode === "create") { throw new AuthorityOpenRefused("Creation cannot replace an existing durable domain"); }
       if (!observed || state.epoch !== observed.epoch || state.owner !== observed.owner) {
         throw new AuthorityOpenRefused("Acquisition observation changed; retry after this definite refusal");
       }

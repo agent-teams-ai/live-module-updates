@@ -299,7 +299,7 @@ synchronous commit. A failed or unresolved database mutation keeps admission
 closed until reconciliation. Pure invocations use the exclusive local canonical
 projection; this profile does not continuously monitor database connectivity.
 
-Before `store.open`, the process supervisor must acquire an exclusive Linux
+Before `store.create` or `store.openExisting`, the process supervisor must acquire an exclusive Linux
 `flock` on the domain's stable regular file and exec the actual serving process
 without an intermediate lock-owning parent. Supply its inherited descriptor
 and absolute canonical path as `lock`. The adapter verifies the descriptor,
@@ -317,13 +317,14 @@ import { openPostgresAuthorityStore } from "live-module-updates/postgres";
 
 const store = await openPostgresAuthorityStore(connection);
 await store.install(); // explicit deployment step, before opening sessions
-const session = await store.open({
+const domain = {
   domainId: "document-analysis",
   incarnation: "document-analysis-v1",
   initial: originalInitialDescriptor,
   history: { maxAttempts: 512, maxBytes: 4 * 1024 * 1024 },
   lock: inheritedExclusiveProcessLock,
-});
+};
+const session = firstCreation ? await store.create(domain) : await store.openExisting(domain);
 const attached = await session.attach({ preparation, compatibility, limits });
 if (attached.status === "attached") {
   const result = await attached.runtime.invoke(input);
@@ -331,6 +332,9 @@ if (attached.status === "attached") {
 }
 ```
 
+`firstCreation` is an explicit application installation decision, never inferred from a failed reopen.
+`create` refuses an existing record; `openExisting` refuses a missing record without
+resetting history. This replaces the 0.4.0 combined `open` API in the 0.5.0 candidate.
 `connection`, descriptors, ports, limits and lock in this fragment are the
 Host's typed inputs, not defaults to copy into a product. The executable
 installed consumer is the acceptance source. `initial` must remain the
@@ -339,8 +343,8 @@ validates that baseline, incarnation, lock identity and lifetime limits. It
 reconstructs the stored current descriptor, never the caller's replacement for
 it. Changing these inputs is not an implicit migration or capacity reset.
 
-If `store.open` loses the acquisition result, keep that same store and retry
-`open` with the exact original inputs. It retains the original owner token and
+If a domain acquisition loses its result, keep that same store and retry
+the same method with the exact original inputs. It retains the original owner token and
 native claim and resolves that acquisition idempotently; changing its payload
 or closing the store cannot discard uncertain ownership. A definite profile
 refusal releases the local claim. Repeated acquisition is not permission to

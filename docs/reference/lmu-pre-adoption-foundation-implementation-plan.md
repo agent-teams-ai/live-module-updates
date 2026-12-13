@@ -1725,3 +1725,20 @@ No actual product changes, no production history implementation or new
 LMU dependency is implied by this plan update. The upstream state-sync
 transaction patch is a separate Draft PR and its tests/release remain
 separate. Keep the existing full qualification, admission and review rules.
+
+### 16.7 Approved implementation: explicit durable domain initialization
+
+The owner approved the compact history/state-sync plan and earlier integration
+corrections. First fix the concrete PostgreSQL lifecycle asymmetry, without
+changing the stored v1 record or the common runtime. Replace the candidate
+PostgreSQL combined open with explicit create/openExisting. Bind acquisition
+mode and exact inputs to the original pending owner token, keep same-owner
+retry before duplicate-create refusal, and refuse missing existing state before
+any write. Preserve the existing Linux claim and native commit/readback proof.
+A separate native installed case exercises missing existing, duplicate creation,
+lost creation/reopen acknowledgement and original receipt after reopen. Update
+all maintained candidate consumers and the first-use guide; 0.4.0 remains
+historical and unchanged. No production database migration or product changes.
+Estimated 20–60 production lines and 50–100 tests/docs; verify exact-head CI.
+The history compaction and state-sync projection remain separate increments;
+this slice does not establish either one's native result.

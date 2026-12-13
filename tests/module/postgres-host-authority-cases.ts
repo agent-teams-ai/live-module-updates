@@ -255,6 +255,7 @@ export async function runPostgresHostAuthorityCases(input: { readonly fixture: P
     const acquired = await state("lost-open"); assert.equal(acquired["epoch"], "1");
     await assert.rejects(uncertainOpen.channel.ask("close-store"), /still owns/u);
     await assert.rejects(uncertainOpen.channel.ask("open-different"), /exact unresolved acquisition/u);
+    await assert.rejects(uncertainOpen.channel.ask("existing"), /exact unresolved acquisition/u);
     const retried = object(await uncertainOpen.channel.ask("open"));
     assert.equal(retried["ownerEpoch"], "1"); assert.equal(retried["serving"], false);
     assert.equal(object(await uncertainOpen.channel.ask("attach"))["status"], "attached");
@@ -265,6 +266,33 @@ export async function runPostgresHostAuthorityCases(input: { readonly fixture: P
     assert.deepEqual(await uncertainOpen.channel.ask("invoke", { text: "still-owned" }), { status: "returned", generationId: "A", value: "A:native-text:still-owned" });
     await closeWorker(uncertainOpen);
     rows.push({ name: "lost-acquisition-keeps-original-owner-and-closed-startup", outcome: "passed", evidence: { epoch: retried["ownerEpoch"], preparedReceiver: true } });
+
+    const explicit = await launch("explicit-domain-identity");
+    await assert.rejects(explicit.channel.ask("existing"), /requires the original durable domain/u);
+    assert.equal(await sql(cluster.connection, "SELECT count(*) FROM lmu_authority_domains_v1 WHERE domain_id = 'explicit-domain-identity';"), "0");
+    await explicit.channel.ask("create"); await explicit.channel.ask("attach");
+    assert.deepEqual(await explicit.channel.ask("invoke", { text: "created" }), { status: "returned", generationId: "A", value: "A:native-text:created" });
+    const result = object(await explicit.channel.ask("update", { attempt: "explicit-B", generation: "B" }));
+    assert.equal(object(result["first"])["status"], "committed");
+    const receipt = await explicit.channel.ask("original", { attempt: "explicit-B" });
+    await closeWorker(explicit);
+    const reopened = await restart(explicit);
+    const before = await state(explicit.name);
+    await assert.rejects(reopened.channel.ask("create"), /cannot replace an existing durable domain/u);
+    assert.deepEqual(await state(explicit.name), before);
+    const existingFault = proxy.arm("acquire-commit");
+    await assert.rejects(reopened.channel.ask("existing"));
+    assert.deepEqual(await observed(existingFault), { fault: "acquire-commit", commitObserved: true, commitReplyForwarded: false });
+    const acquiredExisting = await state(explicit.name);
+    await assert.rejects(reopened.channel.ask("create"), /exact unresolved acquisition/u);
+    const existing = object(await reopened.channel.ask("existing"));
+    assert.equal(existing["ownerEpoch"], acquiredExisting["epoch"]);
+    assert.deepEqual(await reopened.channel.ask("original", { attempt: "explicit-B" }), receipt);
+    await reopened.channel.ask("attach");
+    assert.deepEqual(await reopened.channel.ask("invoke", { text: "reopened" }), { status: "returned", generationId: "B", value: "B:native-text:reopened" });
+    await closeWorker(reopened);
+    rows.push({ name: "explicit-create-reopen-never-reinitializes-and-recovers-original-acquisition", outcome: "passed",
+      evidence: { missingRefused: true, duplicateRefused: true, originalReceipt: receipt, reopenedEpoch: existing["ownerEpoch"] } });
 
     await publicationCases({ launch, restart, state, proxy, cluster, rows });
     await outOfOrderReadbackCase({ launch, state, proxy, rows });
