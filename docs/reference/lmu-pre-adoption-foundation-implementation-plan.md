@@ -1243,3 +1243,83 @@ documentation, exact-head requirements, maintainer exception verification and
 merge. Its resulting-main push and the manual npm release are separate delivery
 receipts. Version 0.4.0's completed public release remains recorded in
 [status](../status.md); this source qualification does not itself publish 0.5.0.
+
+### 15.12 Merged delivery and actual-main qualification
+
+PR #74 merged as
+[`99fd3611476a6a07a5c7cde29b25e45e7a92b3d1`](https://github.com/agent-teams-ai/live-module-updates/commit/99fd3611476a6a07a5c7cde29b25e45e7a92b3d1).
+Its tree `e8c4d6d3dcd0a3a94a34e14181c64e82b9dc5700` is identical to the reviewed
+PR head `f05dc0947f586bc30c327cd511498fbda07dc0cd`. The actual-main **push**
+[native run 49043654351](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49043654351)
+succeeded on both exact Node runtimes; this is a separate executed receipt from
+the earlier candidate and PR-head runs.
+
+| Actual-main receipt | Node 24.22.3 | Node 26.12.1 |
+| --- | --- | --- |
+| Native job | `150855813661` | `150855813648` |
+| Complete test census | 163/163; zero failed, cancelled or skipped | 163/163; zero failed, cancelled or skipped |
+| Installed Browser / Electron / PostgreSQL cases | 19 / 7 / 19, all passed | 19 / 7 / 19, all passed |
+| Native artifact | `16646064280` | `16646640741` |
+| Downloaded ZIP SHA-256 | `65ffd2cb6813b4998b7d1a7d5ead35568cc5777eb5053388159bf80cdf218a95` | `f493d939b054bcca93749426b596874cc1fad628dbc0cb9fec87144ecc09ed15` |
+
+Aggregate job `150858160108`, both complete Foundation checks,
+[packed qualification 49043654306](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49043654306)
+and [admission 49043654641](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49043654641)
+also succeeded. Downloaded Browser/Electron/PostgreSQL inputs bind this source,
+their selected runtime and root lock; all six installed archives have SHA-256
+`9f1b4db3885e74779d0b534903d770c271024576055ff74797fba33f1fba4465`.
+The README changed after the earlier checkpoint, so this final package digest
+intentionally differs from section 15.11. The existing PR records the checked
+maintainer review exception, exact-head gates and complete resulting-main receipt.
+
+On the 2026-12-13 continuation, main still named this commit, PR #74 had no new
+inline review findings and no release dispatch was present on this source.
+Source delivery is complete; publication still uses its separate manual route.
+The owner's instruction is to finish any remaining code/E2E without waiting for
+interactive GitHub authentication. No release-trigger or protection change is
+part of that instruction.
+
+### 15.13 Late lifecycle acceptance completion
+
+Two independent source audits found no material runtime defect, but identified
+one bounded evidence gap against sections 15.3 and 15.5: the native campaign
+exercised already-attached owners in separate stores, without directly executing
+loss during acquisition/initial attachment or two owners of one store. Retain
+the earlier passed 19-row census; it does not by itself prove these schedules.
+
+Reuse the installed Browser worker, native transaction terminal hold, actual
+aborted schema upgrade and original preparation/cleanup controls. Add exactly
+three Browser cases:
+
+1. Hold a committed creation's original terminal delivery, trigger native
+   versionchange, then release it. Creation must refuse `storage-unavailable`,
+   return no session, perform no preparation and release the real Web Lock.
+   A fresh store must reopen the existing immutable record without resetting it.
+2. Hold original initial preparation through native versionchange. Late attach
+   and reattach must refuse; cleanup debt retains the original bootstrap owner,
+   listener and Web Lock until explicit retry completes. Fresh-store reopen must
+   remain useful afterward.
+3. Put two domains on one store/connection. Versionchange must seal both, refuse
+   new sessions and preserve each native claim until that domain's original
+   cleanup finishes. Releasing one must not release the other.
+
+The integration owner changes only the existing `tests/module/browser-host-*`
+worker/campaign, two focused test modules and this plan/status navigation. The
+existing command helpers move to `browser-host-commands.ts`; the three new
+schedules live in `browser-host-versionchange-cases.ts` to preserve the stock
+500-line limit without weakening it. One extra sibling handle is enough; no
+generic fixture registry, public API,
+storage engine, runtime dependency, release workflow or product changes are
+needed. Existing Chromium 19, Electron seven and PostgreSQL 19 cases remain.
+The native Browser census becomes 22 only after all three new schedules pass.
+
+Estimate: **0 production LOC**, **100–180 new test/fixture LOC**, plus moving
+existing test helpers and a bounded documentation update; complexity **4/10**, expected reliability for this selected
+scope **9/10**, confidence **9/10**. The main uncertainty is native event ordering;
+the discriminating tests wait for actual transaction/owner observations, never
+accept elapsed time as release. Strict compilation, stock typed quality and
+independent oracle review precede the existing two-runtime native, packed,
+Docs/admission and identity gates. Exact-head merge and resulting-main execution
+remain required. A failed schedule requires causal diagnosis, not weaker
+assertions or an unchanged rerun. Final execution receipts belong to the same
+delivery PR; publication remains independent.

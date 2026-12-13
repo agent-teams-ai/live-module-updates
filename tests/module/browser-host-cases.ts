@@ -1,67 +1,15 @@
 import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { setTimeout } from "node:timers/promises";
-import { chromium, type Page } from "playwright";
+import { chromium } from "playwright";
 import { composedBrowserPin } from "./composed-browser.ts";
 import { browserHostOrigin, connectBrowserHost, type BrowserHostEnvironment, type BrowserHostFixture } from "./browser-host-fixture.ts";
 import { digest, object } from "./pack-operation.ts";
-
-type Message = Readonly<Record<string, unknown>>;
-interface Row { readonly name: string; readonly outcome: "passed"; readonly evidence: unknown }
-const history = { maxAttempts: 8, maxBytes: 65_536 };
-
-async function reply(page: Page, message: Message): Promise<Record<string, unknown>> {
-  return object(await page.evaluate(async input => {
-    const exposed: unknown = Reflect.get(globalThis, "lmuBrowserHostCommand");
-    if (typeof exposed !== "function") {
-      throw new Error("The installed browser worker did not export its command");
-    }
-    const command = exposed as (message: Message) => Promise<unknown>;
-    return await command(input);
-  }, message));
-}
-async function call(page: Page, message: Message): Promise<unknown> {
-  const result = await reply(page, message); assert.equal(result["ok"], true, JSON.stringify(result)); return result["value"];
-}
-async function refused(page: Page, message: Message, code?: string): Promise<unknown> {
-  const result = await reply(page, message); assert.equal(result["ok"], false, JSON.stringify(result));
-  if (code !== undefined) { assert.equal(object(result["error"])["code"], code, JSON.stringify(result)); }
-  return result["error"];
-}
-function keep<T>(flight: Promise<T>): Promise<T> { void flight.catch(() => null); return flight; }
-async function eventually(read: () => Promise<unknown>, accept: (value: unknown) => boolean): Promise<unknown> {
-  const deadline = Date.now() + 10_000; let value: unknown;
-  do { value = await read(); if (accept(value)) { return value; } await setTimeout(10); } while (Date.now() < deadline);
-  assert.fail("Native browser observation did not arrive: " + JSON.stringify(value));
-}
-async function observe(page: Page) { return object(await call(page, { command: "inspect" })); }
-async function host(page: Page) { return object((await observe(page))["host"]); }
-async function waitCounter(page: Page, field: string, generation: string, count = 1) {
-  return await eventually(() => observe(page), value => object(object(value)[field])[generation] === count);
-}
-async function waitBarrier(page: Page) {
-  return await eventually(() => observe(page), value => object(object(value)["faults"])["held"] === true);
-}
-function domain(domainId: string, limits = history): Message { return { domain: domainId, history: limits }; }
-async function open(page: Page, database: string, domainId: string, existing = false, limits = history) {
-  await call(page, { command: "store", database, persistence: "best-effort" });
-  return object(await call(page, { command: existing ? "existing" : "create", ...domain(domainId, limits) }));
-}
-async function attach(page: Page) { assert.equal(object(await call(page, { command: "attach" }))["status"], "attached"); }
-async function update(page: Page, attempt: string, generation: string) {
-  return object(await call(page, { command: "update", attempt, generation }));
-}
-function committed(value: Record<string, unknown>): void { assert.equal(object(value["first"])["status"], "committed", JSON.stringify(value)); }
-async function useful(page: Page, generation: string, text = "useful") {
-  const result = object(await call(page, { command: "invoke", text }));
-  assert.equal(result["status"], "returned"); assert.equal(result["value"], generation + ":" + text); return result;
-}
-async function closed(page: Page): Promise<void> {
-  assert.equal(object(await call(page, { command: "close" }))["complete"], true);
-  await call(page, { command: "close-store" });
-}
-function row(name: string, evidence: unknown): Row { return { name, outcome: "passed", evidence }; }
+import {
+  attach, call, closed, committed, domain, eventually, heldLocks, history, host, keep, observe, open, refused, reply, row,
+  update, useful, waitBarrier, waitCounter, type Row,
+} from "./browser-host-commands.ts";
+import { lateAcquisitionVersionChange, lateAttachmentVersionChange, sharedStoreVersionChange } from "./browser-host-versionchange-cases.ts";
 
 async function persistencePolicy(environment: BrowserHostEnvironment): Promise<Row> {
   const page = await environment.page();
@@ -302,11 +250,6 @@ async function olderReadback(environment: BrowserHostEnvironment): Promise<Row> 
   return row("older-native-readback-cannot-undo-newer-disable-basis-or-mutation-token", { committedNative, newer, after, first, original });
 }
 
-function heldLocks(value: unknown): string[] {
-  const held = object(value)["held"]; assert.ok(Array.isArray(held));
-  return held.map((entry: unknown) => { const name = object(entry)["name"]; assert.ok(typeof name === "string"); return name; }).toSorted();
-}
-
 async function recoverableVersionChange(environment: BrowserHostEnvironment): Promise<Row> {
   const page = await environment.page(); const contender = await environment.page();
   await open(page, "rollback-upgrade", "document"); await attach(page); committed(await update(page, "to-B", "B"));
@@ -416,6 +359,7 @@ export async function runBrowserHostCases(fixture: BrowserHostFixture) {
     rows.push(await afterBrowserRestart(environment, checkpoint), await missingAndExisting(environment), ...await capacity(environment));
     rows.push(await reservationCompletion(environment), await publicationAbort(environment), await olderReadback(environment));
     rows.push(await recoverableVersionChange(environment), await incompatibleVersionChange(environment));
+    rows.push(await lateAcquisitionVersionChange(environment), await lateAttachmentVersionChange(environment), await sharedStoreVersionChange(environment));
     modules.push(await environment.report());
     return { complete: true, pin, permission, versions, modules, rows };
   } finally { await environment.close(); }

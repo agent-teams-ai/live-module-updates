@@ -11,14 +11,15 @@ It contains the optional PostgreSQL Host. The released artifact remains immutabl
 and shares durable validation, transitions, preparation, recovery and boot/close
 with PostgreSQL. Its selected profile uses native IndexedDB and a held Web Lock,
 with explicit creation/reopen and storage policy. Source
-[`c14149f3c01b09ef7e3c8d317d44a8284bc1b550`](https://github.com/agent-teams-ai/live-module-updates/commit/c14149f3c01b09ef7e3c8d317d44a8284bc1b550)
-passed [native run 49041708442](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49041708442):
+[`99fd3611476a6a07a5c7cde29b25e45e7a92b3d1`](https://github.com/agent-teams-ai/live-module-updates/commit/99fd3611476a6a07a5c7cde29b25e45e7a92b3d1)
+is merged through [PR #74](https://github.com/agent-teams-ai/live-module-updates/pull/74)
+and passed actual-main push [native run 49043654351](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49043654351):
 **163/163 tests on each exact Node 24.22.3 and Node 26.12.1**, including all
 **19 installed Chromium, 7 Linux Electron renderer and 19 PostgreSQL Host cases**.
 Both jobs passed the complete Foundation, development-only and registry gates.
 The independently read artifacts confirm complete native receipts, actual
 original Electron process exits and retained partition/history across restart.
-[Plan section 15.11](reference/lmu-pre-adoption-foundation-implementation-plan.md#1511-complete-browser-electron-and-postgresql-source-qualification)
+[Plan section 15.12](reference/lmu-pre-adoption-foundation-implementation-plan.md#1512-merged-delivery-and-actual-main-qualification)
 records exact inputs, artifact identities and earlier failed executions under
 [ADR-0010](decisions/0010-browser-durable-authority-and-shared-recovery.md).
 
@@ -26,8 +27,11 @@ The executed browser profiles are Chromium 159.0.8154.6 and sandboxed Electron
 45.5.0 on Linux x64. Electron embeds Node 24.22.3 and Chromium 156.0.8078.109;
 the outer Node26 runner does not change those embedded versions. Other browser
 engines, Desktop operating systems, native main-process authority and actual
-product integration remain outside this qualification. The final documentation
-commit, merge and resulting-main checks retain their own exact-source receipts.
+product integration remain outside this qualification. The narrow
+[late-lifecycle acceptance completion](reference/lmu-pre-adoption-foundation-implementation-plan.md#1513-late-lifecycle-acceptance-completion)
+adds three native Browser schedules for connection loss during acquisition or
+initial attachment and for multiple sessions of one store. Its source review
+found no production defect; the new schedules require their own execution receipt.
 
 **Publication boundary.** Source qualification, merge and npm publication have
 separate receipts. Registry availability and published-byte verification are

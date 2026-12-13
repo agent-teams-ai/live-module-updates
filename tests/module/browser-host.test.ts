@@ -29,6 +29,9 @@ await test("installed Browser Host preserves native IDB commits, Web Locks and p
       "older-native-readback-cannot-undo-newer-disable-basis-or-mutation-token",
       "aborted-native-schema-upgrade-reconnects-existing-bytes-without-readmission",
       "committed-versionchange-seals-every-owner-and-retains-real-cleanup-claims",
+      "versionchange-refuses-late-acquisition-without-losing-created-history",
+      "versionchange-refuses-late-attachment-and-retains-bootstrap-custody",
+      "versionchange-seals-all-sessions-sharing-one-store",
       "required-persistence-observes-real-browser-storage-grant",
     ].toSorted());
     await writeFile(join(fixture.destination, "native-results.json"), JSON.stringify({ ...fixture.identities, ...result }, null, 2) + "\n");
