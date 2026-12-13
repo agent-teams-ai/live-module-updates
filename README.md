@@ -30,10 +30,14 @@ The published 0.4.0 has the earlier PostgreSQL `open` API. The examples below
 require the 0.5.0 candidate, with explicit `create` / `openExisting` on both
 durable entries. Until that version is published, obtain its installed archive
 from the [Native library checks workflow](https://github.com/agent-teams-ai/live-module-updates/actions/workflows/ci.yml):
-choose a successful run for the exact candidate commit and download its
-`native-library-evidence` artifact. Extract the ZIP; in `postgres-authority/`,
-check `archive-provenance.json` for the expected `sourceCommit`, archive name
-and SHA-256, and verify the archive digest before installation in your consumer:
+choose the latest complete successful run for the exact candidate commit and
+its successful attempt N. Download `native-library-evidence-attempt-N`
+(for Node 24) or `native-library-evidence-node26-attempt-N` (for Node 26).
+Extract the ZIP; in `postgres-authority/`, check `archive-provenance.json`
+for the expected `sourceCommit`, archive name, SHA-256 and SHA-512 integrity.
+Verify the archive digest before installation in your consumer. For an earlier
+candidate qualified before attempt-bound artifact naming, use its recorded
+historical receipt, not an artifact from a different source or attempt:
 
 ```sh
 npm install /path/to/postgres-authority/live-module-updates-0.5.0.tgz

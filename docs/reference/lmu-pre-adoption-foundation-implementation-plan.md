@@ -2106,3 +2106,37 @@ qualification, or change the central publisher. Review the first-attempt and
 retry branches, refusal of missing/mismatched evidence, and unchanged
 registry/promotion boundaries. Estimated ~45 workflow LOC, ~12 tooling/test
 LOC and ~35 documentation LOC; complexity 3/10, confidence 8/10 before CI.
+
+### 18.4 Exact-head review evidence and consumer installation handoff
+
+The attempt-bound and immutable-byte recovery successor `23b62cda` passed
+[Native library checks](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49171402935),
+[Native client platform qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49171402983)
+and [Repository admission](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49171403173).
+Both native Node cohorts passed 169/169 (jobs 151262888722 and 151262888752),
+with zero failures, cancellations or skips; the client identity aggregate
+151264396230 passed. Independently downloaded the seven attempt-1 evidence ZIPs
+(16700910229, 16700905441, 16700700424, 16700123132, 16700053922,
+16699809481, 16699649655), verified their advertised ZIP digests, and checked
+all eleven installed package archives against the actual source, SHA-256,
+SHA-512 integrity and lock hash. All eleven have identical archive SHA-256
+`7afcddf4756ab31d3e86c6b7f772d778cf6196527ddb526172254d66038de01d`
+and root lock SHA-256
+`e63f8cfe05ef11f085ac069aed8041ec14f3a02457c9278e594a73f77e1c3cdb`.
+The new crash case passes in Chromium, Firefox, WebKit and the native
+PostgreSQL authority suite. Chromium 24 rows per runtime, Firefox and WebKit
+23 each, Electron seven per selected platform/runtime, PostgreSQL authority
+16 and process six per runtime. These are nested observations, not extra
+root test counts. Both local release-helper Git blobs matched their source;
+5/5 local regressions on Node 22.16.0 independently passed again.
+
+The final first-use audit found one active navigation error: README still
+instructed users to download the removed stable artifact name. Correct it to
+select the actual successful attempt-bound names and check the retained
+provenance. The prior native ZIP really contains
+`postgres-authority/archive-provenance.json` and its exact named 0.5.0 archive.
+No new helper or public API is needed. This README correction changes packed
+bytes, so it requires new exact-head qualification; do not transfer the above
+success to the new head. Keep historical evidence immutable, and do not claim
+release, merge or product adoption. PR #76 must first pass its existing approval
+rule; #77 remains a stacked draft until it can be retargeted to actual main.
