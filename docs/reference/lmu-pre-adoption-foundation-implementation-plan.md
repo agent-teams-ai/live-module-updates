@@ -1742,3 +1742,39 @@ historical and unchanged. No production database migration or product changes.
 Estimated 20–60 production lines and 50–100 tests/docs; verify exact-head CI.
 The history compaction and state-sync projection remain separate increments;
 this slice does not establish either one's native result.
+
+### 16.8 Compact revision-bound implementation candidate
+
+Review rounds before implementation: (1) opaque-ID replay after deletion is
+information loss, so use a permanent installation namespace plus the existing
+mutation revision as an immutable one-use token; (2) reserve before ordinary
+compatibility/planning, not after it, so a refused preparation cannot be
+forgotten and later rebound; (3) current-generation ownership and original
+caller handles are distinct from retired history; break only fully released
+predecessor links, prune the ordinary coordinator and Host handle indices,
+and remove the generation tombstone only under revision-bound admission.
+A separate namespace and schema 2 prevent older schema-1 writers from
+interpreting compacted records. Default lifetime behavior remains unchanged;
+existing domains refuse retention mismatch. No automatic schema migration.
+
+The selected candidate adds an explicit `retention: "recent"` history
+policy and `session.createIntent`. Both native stores persist the same
+record semantics and use their existing transaction. The ordinary updater
+and invocation boundary are still the sole implementation. The compact
+profile serializes updates through settled predecessor cleanup, not ordinary
+work. It preserves the exact current owner and uses the existing reconcile
+path for interrupted reservations. It has count/byte retention rather than a
+wall-clock or era-rotation service. It does not promise uninterrupted new
+admission during a native transaction. A retained original receipt remains
+observable even when the local released handle has been reclaimed. Old
+requests cannot be replanned by silently changing their token.
+
+The installed browser and PostgreSQL campaign shares a new semantic case:
+101 admissions against a three-row journal, including compatibility refusal
+and native reconcile, exact replay/mismatch, useful outputs, bounded record
+and runtime census, stale refusal, original completion stability and reopening
+with a fresh intent. No mocks substitute for actual native persistence.
+The earlier v1 fault/ownership gates stay intact. This initial source is a
+candidate; additional adverse schedules and exact native execution are
+required before the implementation is described as delivered. No products,
+new runtime dependencies or separate storage frameworks are added.

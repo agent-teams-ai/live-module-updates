@@ -5,6 +5,7 @@ import { openSqlSession, sql, type PostgresCluster } from "../qualification/post
 import { nativeDescriptors, startOwner, type OwnedProcess } from "../qualification/postgres-authority/process-fixture.ts";
 import { eventually, processState } from "../qualification/postgres-authority/scenario-support.ts";
 import { object } from "./pack-operation.ts";
+import { exerciseRecentHistory, exerciseRecentReopen, recentLimits } from "./recent-history-cases.ts";
 import type { PostgresHostFixture } from "./postgres-host-fixture.ts";
 import { startPostgresHostProxy, type PostgresFault } from "./postgres-host-proxy.ts";
 
@@ -293,6 +294,23 @@ export async function runPostgresHostAuthorityCases(input: { readonly fixture: P
     await closeWorker(reopened);
     rows.push({ name: "explicit-create-reopen-never-reinitializes-and-recovers-original-acquisition", outcome: "passed",
       evidence: { missingRefused: true, duplicateRefused: true, originalReceipt: receipt, reopenedEpoch: existing["ownerEpoch"] } });
+
+    const recent = await launch("recent-history", recentLimits);
+    await recent.channel.ask("open"); await recent.channel.ask("attach");
+    assert.equal((await recent.channel.event())["generation"], "A");
+    const recentCommand: typeof recent.channel.ask = async (name, fields) => {
+      const result = await recent.channel.ask(name, fields);
+      if (name === "update" && object(result)["status"] === "started" && object(object(result)["first"])["status"] === "committed") {
+        assert.equal((await recent.channel.event())["generation"], fields?.["generation"]);
+      }
+      return result;
+    };
+    const checkpoint = await exerciseRecentHistory(recentCommand, () => state(recent.name), "native-text:");
+    await closeWorker(recent);
+    const recentSuccessor = await restart(recent); await recentSuccessor.channel.ask("open"); await recentSuccessor.channel.ask("attach");
+    const successor = await exerciseRecentReopen(recentSuccessor.channel.ask, checkpoint, "native-text:");
+    await closeWorker(recentSuccessor);
+    rows.push({ name: "recent-history-bounds-durable-and-live-indices-and-refuses-old-intents", outcome: "passed", evidence: { checkpoint, successor } });
 
     await publicationCases({ launch, restart, state, proxy, cluster, rows });
     await outOfOrderReadbackCase({ launch, state, proxy, rows });

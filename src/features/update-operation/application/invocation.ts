@@ -83,6 +83,12 @@ export function createInvocationBoundary<Args extends readonly unknown[], Result
     generationControl: (generationId: string) => entries.get(generationId)?.control,
     generations: (): readonly GenerationControl<Args, Result>[] => Object.freeze([...entries.values()].map((entry) => entry.control)),
     hasGenerationIdentity: (generationId: string) => usedIdentities.has(generationId),
+    // Private durable revision profile only: a forgotten identity cannot
+    // be reissued because durable admission requires the current revision.
+    forgetReleasedIdentity: (generationId: string) => {
+      if (entries.has(generationId)) { throw new Error("Cannot forget a retained generation identity"); }
+      usedIdentities.delete(generationId);
+    },
     pending: () => sharedWork.size,
   });
 }

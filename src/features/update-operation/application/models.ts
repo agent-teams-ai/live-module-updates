@@ -130,6 +130,9 @@ export type StartRefusal =
   | "candidate-capacity"
   | "retention-capacity"
   | "generation-reused"
+  | "stale-intent"
+  | "update-in-progress"
+  | "authority-unavailable"
   | "closed";
 
 export type StartUpdateResult =

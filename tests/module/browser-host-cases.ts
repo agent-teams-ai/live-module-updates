@@ -3,6 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium, firefox, webkit, type Page } from "playwright";
 import { composedBrowserPin } from "./composed-browser.ts";
+import { exerciseRecentHistory, exerciseRecentReopen, recentLimits } from "./recent-history-cases.ts";
 import { browserHostOrigin, connectBrowserHost, type BrowserHostEnvironment, type BrowserHostFixture } from "./browser-host-fixture.ts";
 import { digest, object } from "./pack-operation.ts";
 import {
@@ -350,9 +351,22 @@ async function afterNativeRestart(environment: BrowserHostEnvironment, rows: Row
   rows.push(await reservationCompletion(environment), await publicationAbort(environment), await olderReadback(environment));
   rows.push(await recoverableVersionChange(environment), await incompatibleVersionChange(environment));
   rows.push(await lateAcquisitionVersionChange(environment), await lateAttachmentVersionChange(environment), await sharedStoreVersionChange(environment));
+  rows.push(await recentHistory(environment));
+}
+
+async function recentHistory(environment: BrowserHostEnvironment): Promise<Row> {
+  const first = await environment.page(); await open(first, "recent-history", "document", false, recentLimits); await attach(first);
+  const checkpoint = await exerciseRecentHistory((command, fields) => call(first, { command, ...fields }),
+    () => call(first, { command: "native-record" }), "");
+  await closed(first); await environment.closePage(first);
+  const next = await environment.page(); await open(next, "recent-history", "document", true, recentLimits); await attach(next);
+  const successor = await exerciseRecentReopen((command, fields) => call(next, { command, ...fields }), checkpoint, "");
+  await closed(next); await environment.closePage(next);
+  return row("recent-history-bounds-durable-and-live-indices-and-refuses-old-intents", { checkpoint, successor });
 }
 
 export const browserHostExpectedCases = Object.freeze([
+      "recent-history-bounds-durable-and-live-indices-and-refuses-old-intents",
       "required-persistence-refuses-and-best-effort-is-explicit",
       "held-A-overlaps-useful-B-and-exact-native-listener-release",
       "failed-C-cleans-original-owner-and-preserves-B-receipt",

@@ -6,7 +6,7 @@ import type {
 import type { InvocationBoundary } from "./invocation.ts";
 import type { UpdateAuthority } from "./ports/authority.ts";
 import type { CleanupReport, GenerationControl, GenerationSnapshot } from "./ports/lifetime.ts";
-import type { CompatibilityPort, PreparationCustody, PreparationPort } from "./ports/preparation.ts";
+import type { CompatibilityPort, PreparationContext, PreparationCustody, PreparationPort } from "./ports/preparation.ts";
 import type { AdoptionProbe } from "./ports/adoption.ts";
 
 export interface Owner<Args extends readonly unknown[], Result> {
@@ -29,6 +29,7 @@ export interface Attempt<Args extends readonly unknown[], Result> extends Owner<
   handle: UpdateHandle;
   baseline: AuthoritySnapshot | undefined;
   predecessor: Owner<Args, Result> | undefined;
+  predecessorSnapshot?: GenerationSnapshot;
   planning: PlanningState;
   preparation: PreparationState;
   publication: PublicationState;
@@ -71,7 +72,7 @@ function holdsFor<Args extends readonly unknown[], Result>(
 
 export function snapshot<Args extends readonly unknown[], Result>(attempt: Attempt<Args, Result>): UpdateSnapshot {
   const candidateLifetime = attempt.control?.snapshot();
-  const predecessorLifetime = attempt.predecessor?.control?.snapshot();
+  const predecessorLifetime = attempt.predecessor?.control?.snapshot() ?? attempt.predecessorSnapshot;
   return Object.freeze({
     attemptId: attempt.request.attemptId,
     candidate: attempt.request.candidate,
@@ -106,6 +107,7 @@ export interface OperationOwner<Args extends readonly unknown[], Result> {
   readonly checkCompatibility: CompatibilityPort["check"];
   readonly open: PreparationPort<Args, Result>["open"];
   readonly adoptionProbe: AdoptionProbe<Args, Result> | undefined;
+  readonly beforePlan: ((context: PreparationContext) => Promise<void>) | undefined;
   readonly attempts: Map<string, Attempt<Args, Result>>;
   readonly initialOwner: Owner<Args, Result>;
   closed: boolean;
@@ -113,3 +115,36 @@ export interface OperationOwner<Args extends readonly unknown[], Result> {
   retryFlight: Promise<RuntimeSnapshot> | undefined;
 }
 
+/** Compact only between fully settled updates in the revision-bound durable profile.
+ * The active owner and its admitted work are never closed or rebuilt here.
+ */
+export function compactSettled<Args extends readonly unknown[], Result>(
+  coordinator: OperationOwner<Args, Result>, current: string,
+): readonly string[] | undefined {
+  if (coordinator.closed || coordinator.retryFlight !== undefined
+    || coordinator.initialOwner.generationId !== current && coordinator.initialOwner.control?.snapshot().retained === true) { return undefined; }
+  const { attempts, invocation } = coordinator;
+  for (const attempt of attempts.values()) {
+    if (!attempt.settled || attempt.pendingPreparation || attempt.pendingPublication || authorityInFlight(attempt)
+      || attempt.publication.status === "unknown" || attempt.candidateSlot || attempt.reservedPredecessor !== undefined
+      || (attempt.generationId !== current && (attempt.custody !== undefined || attempt.control?.snapshot().retained === true))) {
+      return undefined;
+    }
+  }
+  // Break the predecessor chain only after the exact owner is released;
+  // retained external handles keep their final observation, not live custody.
+  for (const attempt of attempts.values()) {
+    const predecessor = attempt.predecessor?.control?.snapshot();
+    if (predecessor?.retained === false) {
+      attempt.predecessorSnapshot = predecessor;
+      attempt.predecessor = undefined;
+    }
+  }
+  const removed: string[] = [];
+  for (const [id, attempt] of attempts) {
+    if (attempt.generationId === current) { continue; }
+    invocation.forgetReleasedIdentity(attempt.generationId);
+    attempts.delete(id); removed.push(id);
+  }
+  return removed;
+}

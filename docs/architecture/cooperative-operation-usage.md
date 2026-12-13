@@ -367,7 +367,7 @@ checks the current epoch, basis, head and enabled state under the same domain
 row lock; the exact receipt and new head commit together. Neither candidate
 evaluation nor physical resource cleanup runs in that transaction.
 
-The lifetime envelope is explicit: 1–4,096 original attempts and 1,024–16,777,216
+The default lifetime envelope is explicit: 1–4,096 original attempts and 1,024–16,777,216
 reserved UTF-8 bytes. Failed or interrupted preparations consume their original
 reservation. These bytes bound reserved history payload; the canonical record
 also permits 8 KiB of fixed metadata. They do not bound PostgreSQL disk, WAL or
@@ -394,6 +394,68 @@ invalidates earlier uncommitted preparation reservations. Merely observing an
 old receipt through `original` or an individual handle is not equivalent to
 restoring current Host admission. `inspect()` separates serving, pending calls,
 uncertain mutations, current head and retained history.
+
+### Optional recent history for long-lived domains
+
+For a newly created durable domain, both native stores accept
+`history: { maxAttempts: 64, maxBytes: 1_048_576, retention: "recent" }`.
+This selects record schema 2. Existing schema-1 domains retain their original
+lifetime contract; they cannot be reopened under a different retention policy.
+There is no implicit migration, history reset, new history epoch, or separate
+database. A deployment that needs conversion must explicitly select and
+qualify a migration while preserving the installed domain identity.
+
+After successful attachment, capture the original update intent once:
+
+```ts
+const intent = session.createIntent({
+  closureId: approvedArtifactIdentity,
+  contract: { id: "document-analysis", revision: "1" },
+  profile: "cooperative-operation-v1",
+});
+const started = attached.runtime.startUpdate(intent);
+if (started.status !== "refused") {
+  const first = await started.handle.firstPublication;
+  // Keep the original intent and handle. Never issue a fresh intent for a retry.
+  const final = await started.handle.completion;
+}
+```
+
+The authority's existing monotonically increasing revision and permanent
+installation namespace bind the attempt and physical generation. Only the
+current revision can admit a previously unseen intent; a fresh plan is a
+different operation, not a retry of the old one. Keep the closure identity
+independent of this generated generation identity. Compatibility/preparation
+must resolve the approved closure, not assume that the generation string is
+an artifact version.
+
+The new profile serializes updates per domain through original predecessor
+release, without resetting the active runtime. In-flight invocations keep
+their existing generation. New ordinary admission can pause during native
+commit/reconciliation, just as with the lifetime profile. Runtime limits
+need at least two attempt slots. If an update is pending or old cleanup
+remains, do not reissue: wait for its original observation and complete the
+eligible cleanup. After an incompatible/failed attempt that reserved but
+never published, `session.reconcile()` fences the interrupted reservation
+before the next new update. Unknown publication must likewise be reconciled.
+An admitted intent reserves its durable receipt capacity before preparation.
+
+The journal keeps the newest terminal originals within its count and
+reserved-byte bounds; unfinished originals cannot be discarded. New
+reservation atomically reclaims the oldest eligible rows when needed.
+The current descriptor survives even if its original receipt expires.
+Old exact original lookup can return `unknown` after compaction; this
+is not evidence of rejection, absence of a business effect or permission to
+run the old update again. A retained local handle preserves its first and
+completion observations; once the runtime has reclaimed a released local
+record, use `session.original` for retained durable history. A stale intent
+refuses before preparation, including after restart. Only released local
+owners and their settled history are removed from the runtime indices.
+A caller retaining its own handles owns those references. No minimum
+wall-clock retention or arbitrary external effect recovery is claimed.
+
+Native installed acceptance is recorded in the exact-source qualification
+ledger; source availability alone does not establish a passed profile.
 
 ### Closing and the supported restart boundary
 
@@ -510,9 +572,7 @@ Use the returned ordinary `runtime.invoke`, `startUpdate` and handles. Initial
 and candidate preparation retain their original owners, and a disabled session
 returns `{ status: "disabled" }` from `attach` without opening preparation.
 `setEnabled`, `invalidateBasis`, `original`, `reconcile`, `close` and
-`retryCleanup` have the shared Host meanings. The persisted lifetime count/byte
-[envelope and original-request rules](#original-requests-bounds-and-recovery)
-also apply here: reload does not refresh capacity or permit a used generation ID.
+`retryCleanup` have the shared Host meanings. The same default lifetime or explicitly selected [recent-history profile](#optional-recent-history-for-long-lived-domains) applies here. Reload does not reset history, revision or installation identity.
 
 The adapter reserves an original before candidate preparation and commits head
 and receipt in one IndexedDB readwrite transaction. It waits for transaction

@@ -42,7 +42,7 @@ export class AuthoritySession implements UpdateAuthority {
 
   inspect(): HostSnapshot {
     const state = this.#state;
-    return Object.freeze({ domainId: this.#domain, incarnation: state.incarnation, ownerEpoch: state.epoch,
+    return Object.freeze({ domainId: this.#domain, incarnation: state.incarnation, ownerEpoch: state.epoch, revision: state.revision,
       candidate: candidate(state.candidate), head: { ...state.head }, basis: basis(state), enabled: state.enabled,
       serving: this.#admitted && !this.#sealed && !this.#recovering && this.#mutations.size === 0 && state.enabled && !state.released,
       sealed: this.#sealed, pendingCalls: this.#calls.size, uncertainMutations: this.#mutations.size,

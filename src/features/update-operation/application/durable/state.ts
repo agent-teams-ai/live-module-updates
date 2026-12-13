@@ -1,6 +1,6 @@
 import {
   copyPublicationRequest, copyPublicationResult, copyUpdateRequest, publicationBinding,
-  type CandidateDescription, type Head, type PublicationReceipt, type PublicationRequest,
+  type CandidateDescription, type Head, type PublicationReceipt, type PublicationRequest, type UpdateRequest,
 } from "../models.ts";
 import type { HistoryLimits } from "./contract.ts";
 
@@ -13,7 +13,9 @@ export interface Original {
 }
 
 export interface DomainState {
-  readonly schemaVersion: 1;
+  readonly schemaVersion: 1 | 2;
+  /** Permanent namespace for revision-bound intents in schema 2. Never rotates. */
+  readonly intentNamespace?: string;
   readonly domainId: string;
   readonly incarnation: string;
   readonly initial: CandidateDescription;
@@ -71,12 +73,13 @@ export function request(value: unknown): PublicationRequest {
 }
 
 export function historyLimits(value: HistoryLimits): HistoryLimits {
-  const { maxAttempts, maxBytes } = value;
+  const { maxAttempts, maxBytes, retention } = value;
   if (!Number.isSafeInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > 4096
-    || !Number.isSafeInteger(maxBytes) || maxBytes < 1024 || maxBytes > 16_777_216) {
+    || !Number.isSafeInteger(maxBytes) || maxBytes < 1024 || maxBytes > 16_777_216
+    || (retention !== undefined && retention !== "recent")) {
     throw new TypeError("Explicit history limits require 1..4096 originals and 1024..16777216 reserved bytes");
   }
-  return Object.freeze({ maxAttempts, maxBytes });
+  return Object.freeze({ maxAttempts, maxBytes, ...(retention === undefined ? {} : { retention }) });
 }
 
 export function increment(value: string): string {
@@ -84,6 +87,22 @@ export function increment(value: string): string {
     throw new Error("Authority revision space exhausted or invalid");
   }
   return String(BigInt(value) + 1n);
+}
+
+/** Existing durable revision doubles as the one-use admission token. No new counter. */
+export function intentFor(state: DomainState, description: Omit<CandidateDescription, "generationId">): UpdateRequest {
+  if (state.schemaVersion !== 2 || state.intentNamespace === undefined) { throw new Error("Recent history is not selected"); }
+  const suffix = state.intentNamespace + "/" + state.revision;
+  return Object.freeze({ attemptId: "intent/" + suffix, candidate: candidate({ ...description, generationId: "generation/" + suffix }) });
+}
+
+export function intentRevision(state: DomainState, value: UpdateRequest): string | undefined {
+  if (state.schemaVersion !== 2 || state.intentNamespace === undefined) { return undefined; }
+  const prefix = "intent/" + state.intentNamespace + "/";
+  if (!value.attemptId.startsWith(prefix)) { return undefined; }
+  const revision = value.attemptId.slice(prefix.length);
+  try { counter(revision); } catch { return undefined; }
+  return value.candidate.generationId === "generation/" + state.intentNamespace + "/" + revision ? revision : undefined;
 }
 
 export function basis(state: DomainState): string {
@@ -145,11 +164,20 @@ export function readState(value: unknown): DomainState {
   const limits = record(row["history"]);
   const maxAttempts = limits["maxAttempts"]; const maxBytes = limits["maxBytes"];
   if (typeof maxAttempts !== "number" || typeof maxBytes !== "number") { throw new Error("Invalid durable history profile"); }
-  const history = historyLimits({ maxAttempts, maxBytes });
+  const retention = limits["retention"];
+  if (retention !== undefined && retention !== "recent") { throw new Error("Invalid durable retention policy"); }
+  const history = historyLimits({ maxAttempts, maxBytes, ...(retention === undefined ? {} : { retention }) });
+  const schema = row["schemaVersion"];
+  if ((schema !== 1 && schema !== 2) || (schema === 2) !== (retention === "recent")) {
+    throw new Error("Unsupported durable authority schema");
+  }
+  const namespace = row["intentNamespace"];
+  if (schema === 2 && (typeof namespace !== "string" || !/^[a-f0-9-]{36}$/u.test(namespace))) { throw new Error("Invalid durable intent namespace"); }
   const head = record(row["head"]); const values = row["originals"];
-  if (row["schemaVersion"] !== 1 || typeof row["enabled"] !== "boolean" || typeof row["released"] !== "boolean" || !Array.isArray(values) || values.length > history.maxAttempts) { throw new Error("Unsupported durable authority schema"); }
+  if (typeof row["enabled"] !== "boolean" || typeof row["released"] !== "boolean" || !Array.isArray(values) || values.length > history.maxAttempts) { throw new Error("Unsupported durable authority schema"); }
   const state: DomainState = {
-    schemaVersion: 1, domainId: identifier(row["domainId"], "Domain"), incarnation: identifier(row["incarnation"], "Incarnation"),
+    schemaVersion: schema, ...(schema === 2 ? { intentNamespace: identifier(namespace, "Intent namespace") } : {}),
+    domainId: identifier(row["domainId"], "Domain"), incarnation: identifier(row["incarnation"], "Incarnation"),
     initial: candidate(row["initial"]), history,
     epoch: counter(row["epoch"]), owner: identifier(row["owner"], "Owner"), revision: counter(row["revision"]), basisRevision: counter(row["basisRevision"]),
     released: row["released"],
@@ -162,6 +190,22 @@ export function readState(value: unknown): DomainState {
     || state.candidate.generationId !== state.head.generationId || reservedBytes(state) > history.maxBytes
     || state.originals.some(original => original.request.domainId !== state.domainId)
     || utf8ByteLength(JSON.stringify(value)) > history.maxBytes + 8192) { throw new Error("Durable authority invariants do not hold"); }
+  if (schema === 2) {
+    let previous = 0n;
+    for (const original of state.originals) {
+      const revision = intentRevision(state, original.request);
+      if (revision === undefined || BigInt(revision) <= previous || BigInt(revision) >= BigInt(state.revision)) {
+        throw new Error("Invalid revision-bound original history");
+      }
+      previous = BigInt(revision);
+    }
+    if (state.candidate.generationId !== state.initial.generationId) {
+      const prefix = "generation/" + state.intentNamespace + "/";
+      const revision = state.candidate.generationId.slice(prefix.length);
+      if (!state.candidate.generationId.startsWith(prefix) || counter(revision) !== revision
+        || BigInt(revision) >= BigInt(state.revision)) { throw new Error("Invalid current revision-bound generation"); }
+    }
+  }
   return state;
 }
 

@@ -2,14 +2,14 @@ import type { AdoptionProbe } from "../application/ports/adoption.ts";
 import type { CompatibilityPort, PreparationPort } from "../application/ports/preparation.ts";
 import type { CleanupReport } from "../application/ports/lifetime.ts";
 import { captureCleanupReport, InvalidCleanupReportError } from "../application/update-operation.ts";
-import type { CloseSnapshot, RuntimeSnapshot, UpdateHandle, UpdateLimits, UpdateRequest } from "../application/models.ts";
+import { copyUpdateRequest, type CandidateDescription, type CloseSnapshot, type RuntimeSnapshot, type UpdateHandle, type UpdateLimits, type UpdateRequest, type StartUpdateResult } from "../application/models.ts";
 import type { AuthoritySession } from "../application/durable/session.ts";
 import { captureCustody, durablePreparation } from "../application/durable/preparation.ts";
-import { basis } from "../application/durable/state.ts";
+import { basis, intentFor, intentRevision } from "../application/durable/state.ts";
 import type {
   HostCloseResult, HostSnapshot, OriginalLookup,
 } from "../application/durable/contract.ts";
-import { createUpdateRuntime, type UpdateRuntime } from "./create-update-runtime.ts";
+import { createRuntimeParts, type UpdateRuntime } from "./create-update-runtime.ts";
 
 export interface HostAttachOptions<Args extends readonly unknown[], Result> {
   readonly preparation: PreparationPort<Args, Result>;
@@ -24,6 +24,8 @@ export type HostAttachment<Args extends readonly unknown[], Result> =
 
 export interface HostSessionContract {
   readonly inspect: () => HostSnapshot;
+  /** Capture one immutable new update intent for the explicit recent-history profile. */
+  readonly createIntent: (candidate: Omit<CandidateDescription, "generationId">) => UpdateRequest;
   readonly attach: <Args extends readonly unknown[], Result>(options: HostAttachOptions<Args, Result>) => Promise<HostAttachment<Args, Result>>;
   readonly original: (attemptId: string) => Promise<OriginalLookup>;
   /** Joins actual authority calls, reconciles original publications and fences delayed old writes. */
@@ -64,6 +66,10 @@ export class HostSession implements HostSessionContract {
     const state = this.#authority.inspect();
     return { ...state, serving: state.serving && this.#runtime !== undefined && !this.#runtime.inspect().closed };
   };
+  createIntent = (description: Omit<CandidateDescription, "generationId">): UpdateRequest => {
+    this.#authority.read();
+    return intentFor(this.#authority.current(), description);
+  };
   original = (attemptId: string): Promise<OriginalLookup> => {
     if (this.#closing) { return Promise.reject(new Error("This Host no longer admits history observers")); }
     return this.#authority.original(attemptId);
@@ -85,8 +91,10 @@ export class HostSession implements HostSessionContract {
     const compatibility = { check: options.compatibility.check.bind(options.compatibility) };
     const limits = { ...options.limits }; const adoption = options.adoption;
     const state = this.#authority.current();
+    const recent = state.schemaVersion === 2;
     const baseline = { domainId: state.domainId, head: { ...state.head }, basis: basis(state) };
     try {
+      if (recent && limits.maxAttempts < 2) { throw new Error("Recent history requires at least two runtime attempt slots"); }
       if (compatibility.check({ candidate: state.candidate, current: baseline }).status !== "compatible") {
         throw new Error("The committed initial candidate is not compatible with the current Host");
       }
@@ -105,13 +113,42 @@ export class HostSession implements HostSessionContract {
         throw new Error("The committed candidate became incompatible during reconstruction");
       }
       this.#authority.admit();
-      const runtime = createUpdateRuntime({ domainId: state.domainId, authority: this.#authority,
+      const { runtime, compact } = createRuntimeParts({ domainId: state.domainId, authority: this.#authority,
         initial: { candidate: state.candidate, invoke: invoke.bind(prepared), release: owner.close },
-        preparation: durablePreparation(this.#authority, preparation), compatibility, limits,
-        ...(adoption === undefined ? {} : { adoption }) });
+        preparation: durablePreparation(this.#authority, preparation, !recent), compatibility, limits,
+        ...(adoption === undefined ? {} : { adoption }) }, recent ? async context => {
+          // Reserve even a later incompatible or failed planning attempt.
+          await this.#authority.reserve({ domainId: context.domainId, ...context.request,
+            expectedHead: context.baseline.head, basis: context.baseline.basis });
+          const current = this.#authority.read();
+          if (current.basis !== context.baseline.basis || JSON.stringify(current.head) !== JSON.stringify(context.baseline.head)) {
+            throw new Error("The original intent basis changed before preparation");
+          }
+        } : undefined);
       this.#runtime = runtime; this.#bootstrap = undefined;
-      const exposed: UpdateRuntime<Args, Result> = Object.freeze({ ...runtime, startUpdate: (input: UpdateRequest) => {
-        const result = runtime.startUpdate(input);
+      const exposed: UpdateRuntime<Args, Result> = Object.freeze({ ...runtime, startUpdate: (input: UpdateRequest): StartUpdateResult => {
+        let request = input;
+        if (recent) {
+          try {
+            const captured = copyUpdateRequest(input);
+            if (!captured) { return { status: "refused", reason: "invalid-request" }; }
+            request = captured;
+          } catch { return { status: "refused", reason: "invalid-request" }; }
+          // Let the original ordinary handle enforce exact same-payload replay.
+          if (!this.#handles.has(request.attemptId)) {
+            try { this.#authority.read(); }
+            catch { return { status: "refused", reason: "authority-unavailable" }; }
+            const current = this.#authority.current();
+            if (intentRevision(current, request) !== current.revision) { return { status: "refused", reason: "stale-intent" }; }
+            if (current.originals.some(original => original.disposition === "reserved")) {
+              return { status: "refused", reason: "update-in-progress" };
+            }
+            const removed = compact(current.head.generationId);
+            if (removed === undefined) { return { status: "refused", reason: "update-in-progress" }; }
+            for (const id of removed) { this.#handles.delete(id); }
+          }
+        }
+        const result = runtime.startUpdate(request);
         if (result.status !== "refused") { this.#handles.set(result.handle.attemptId, result.handle); }
         return result;
       } });

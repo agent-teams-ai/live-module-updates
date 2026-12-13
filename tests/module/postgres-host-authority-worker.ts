@@ -22,7 +22,8 @@ const connection: PostgresAuthorityConnection = { host: string(connectionInput["
 const lock = string(input["lock"]); const resource = string(input["resource"]); const domainId = string(input["domain"]);
 const history = object(input["history"]);
 const options: PostgresDomainOptions = { domainId, incarnation: "incarnation/1", initial: candidate("A"),
-  history: { maxAttempts: number(history["maxAttempts"]), maxBytes: number(history["maxBytes"]) }, lock: { path: lock, fd: 3 } };
+  history: { maxAttempts: number(history["maxAttempts"]), maxBytes: number(history["maxBytes"]),
+    ...(history["retention"] === "recent" ? { retention: "recent" as const } : {}) }, lock: { path: lock, fd: 3 } };
 const store = await openPostgresAuthorityStore(connection);
 if (input["install"] !== false) { await store.install(); }
 const selectedOpen = input["install"] === false ? store.openExisting : store.create;
@@ -76,11 +77,16 @@ async function command(message: Record<string, unknown>): Promise<unknown> {
       return { status: attached.status, inspect: requiredSession().inspect() };
     }
     case "update": {
-      const result = requiredRuntime().startUpdate({ attemptId: string(message["attempt"]), candidate: candidate(string(message["generation"])) });
+      const description = candidate(string(message["generation"]));
+      const result = requiredRuntime().startUpdate({ attemptId: string(message["attempt"]), candidate: message["closure"] === undefined
+        ? description : { ...description, closureId: string(message["closure"]) } });
       if (result.status === "refused") { return result; }
       handles.set(result.handle.attemptId, result.handle);
       return { status: result.status, first: await result.handle.firstPublication, snapshot: result.handle.inspect() };
     }
+    case "create-intent": return requiredSession().createIntent({ closureId: string(message["closure"]), contract: { id: "text", revision: "1" }, profile: "cooperative-operation-v1" });
+    case "completion": { const handle = handles.get(string(message["attempt"])); assert.ok(handle); return await handle.completion; }
+    case "forget-handle": return handles.delete(string(message["attempt"]));
     case "invoke": return await requiredRuntime().invoke(string(message["text"]));
     case "inspect": return { host: requiredSession().inspect(), runtime: runtime?.inspect(), captures, prepared, released };
     case "original": return await requiredSession().original(string(message["attempt"]));

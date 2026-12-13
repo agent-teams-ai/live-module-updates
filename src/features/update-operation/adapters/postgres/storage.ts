@@ -91,7 +91,8 @@ export class AuthorityDatabase implements AuthorityPersistence {
       const row = await em.findOne(DomainRow, { domainId }, { lockMode: LockMode.PESSIMISTIC_WRITE });
       if (!row) {
         if (mode === "existing" || observed) { throw new AuthorityOpenRefused("Reopening requires the original durable domain"); }
-        const state: DomainState = { schemaVersion: 1, domainId, incarnation, initial, history, lock: claim.identity,
+        const state: DomainState = { schemaVersion: history.retention === "recent" ? 2 : 1,
+          ...(history.retention === "recent" ? { intentNamespace: owner } : {}), domainId, incarnation, initial, history, lock: claim.identity,
           epoch: "1", owner, processIdentity: claim.processIdentity, released: false, revision: "1", basisRevision: "0",
           candidate: initial, head: { generationId: initial.generationId, revision: "0" }, enabled: true, originals: [] };
         em.persist(em.create(DomainRow, { domainId, document: readState(state) })); await em.flush(); return state;
