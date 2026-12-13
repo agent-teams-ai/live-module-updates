@@ -13,7 +13,7 @@ function text(value: unknown): string {
 }
 export async function projectionCommand(input: Record<string, unknown>): Promise<unknown> {
   switch (input["command"]) {
-    case "start":
+    case "start": {
       const observerStore = await openBrowserAuthorityStore({ databaseName: text(input["database"]), persistence: "best-effort" });
       store = observerStore;
       sync = observeDomain({ async readStatus(domainId) {
@@ -24,6 +24,7 @@ export async function projectionCommand(input: Record<string, unknown>): Promise
         available: () => { unavailable = false; }, unavailable: () => { unavailable = true; } });
       await sync.start();
       return { status, applied, unavailable };
+    }
     case "status": return { status, applied, unavailable };
     case "fail-next-read": failNextRead = true; return true;
     case "refresh": await sync?.refresh(); return { status, applied, unavailable };

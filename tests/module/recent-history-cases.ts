@@ -57,6 +57,13 @@ export async function exerciseRecentHistory(command: Command, readNative: () => 
       await command("completion", { attempt: next.attempt });
       await useful(command, next.generation, prefix); last = next;
     }
+    if (index === 2) {
+      assert.equal(object(firstOriginal)["status"], "known");
+      assert.equal(object(firstOriginal)["disposition"], "completed");
+      assert.deepEqual(await command("original", { attempt: first.attempt }), firstOriginal);
+      assert.deepEqual(await command("update", first), { status: "refused", reason: "stale-intent" });
+      await useful(command, next.generation, prefix);
+    }
     await assertBounded(command, readNative);
     await command("forget-handle", { attempt: next.attempt });
   }
@@ -71,6 +78,8 @@ export async function exerciseRecentHistory(command: Command, readNative: () => 
 export async function exerciseRecentReopen(command: Command, checkpoint: Awaited<ReturnType<typeof exerciseRecentHistory>>, prefix: string) {
   await useful(command, checkpoint.last.generation, prefix);
   assert.deepEqual(await command("original", { attempt: checkpoint.last.attempt }), checkpoint.recent);
+  assert.deepEqual(await command("update", checkpoint.last), { status: "refused", reason: "stale-intent" });
+  await useful(command, checkpoint.last.generation, prefix);
   assert.deepEqual(await command("original", { attempt: checkpoint.first.attempt }), { status: "unknown" });
   assert.deepEqual(await command("update", checkpoint.first), { status: "refused", reason: "stale-intent" });
   const next = await issue(command, "after-reopen");

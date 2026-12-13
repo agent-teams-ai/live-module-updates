@@ -1437,8 +1437,13 @@ table.
 2. For the first durable profile, serialize **admission of new updates** per
    domain (not user invocations). Atomically consume the expected revision
    and reserve the exact original plus terminal capacity BEFORE external
-   preparation. A retained matching receipt wins over the stale-revision
-   check; a different payload is refused. A non-retained old token cannot
+   preparation. At the persistence boundary, a retained matching original
+   wins over the stale-revision check; a different payload is refused.
+   The selected public Host keeps `startUpdate` synchronous: exact replay
+   joins a still-indexed local handle only. After local custody is reclaimed
+   or the process restarts, use `session.original(attemptId)` to observe the
+   retained durable result; a stale submission refuses before preparation,
+   even while its durable receipt remains known. An evicted old token cannot
    be admitted. A future/unissued or malformed token is not accepted as a
    fresh command. The selected narrow API may have an async durable submission
    seam, with the same underlying ordinary update runtime. Do not add a
@@ -1862,3 +1867,10 @@ Estimated 0 production LOC, 35–75 example/test LOC, 30–65 documentation LOC;
 complexity 3/10, reliability target 9/10, implementation confidence 8/10 before
 native qualification. Review source/lifecycle, adverse-test discrimination,
 and installed artifact provenance separately; do not count queued jobs as pass.
+
+Architecture review: distinguish the durable reservation replay rule from
+public synchronous `startUpdate` replay. Test the interval after a released
+local handle is reclaimed but its completed original is still retained, and
+reopening while the latest receipt remains retained. Receipt observation is
+`session.original`, not another update admission. No reconstructed handle or
+extra persistence is needed.

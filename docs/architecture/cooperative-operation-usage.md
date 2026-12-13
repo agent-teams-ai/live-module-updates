@@ -646,7 +646,7 @@ export function observeDomain(store: Pick<BrowserAuthorityStore, "readStatus">, 
     applier: { apply: envelope => {
       options.apply(envelope.data);
       appliedRevision = envelope.revision;
-      options.available();
+      if (!stopped) { options.available(); }
     } },
     onError: context => { if (!stopped) { options.unavailable(context.error); } },
   });
