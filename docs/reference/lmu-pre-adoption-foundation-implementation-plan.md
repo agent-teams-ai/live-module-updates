@@ -2003,3 +2003,18 @@ Estimate: 0 production LOC if the invariant holds, 180–270 test LOC and
 reliability target 9/10 after native execution. Do not add production code
 or extra packages just to increase LOC. The npm 0.5.0 release and the
 remaining Central managed admission have separate owner/gate requirements.
+
+### 17.3 Native review correction
+
+The stacked source 4fb1f77e passed the five native client jobs, including the
+new Firefox/WebKit crash-recovery case, and repository admission. Both
+Node cohorts executed 163/164 tests: the installed PostgreSQL Host recovery
+campaign passed, as did the installed Browser Host campaign, but the signed
+PostgreSQL/Desktop fixture stopped at its existing strict typed-lint census.
+The emitted diagnostic is `unicorn/no-useless-undefined` at the early
+rejection observer in postgres-host-authority-cases.ts. Keep the original
+publication promise and its assertion, use a null-returning rejection observer,
+and explicitly include the new shared recovery-oracle source in that census.
+No rule, timeout, fixture oracle or gate is relaxed. Requalify the exact new
+head. The stacked PR identity status is separately refused because the base
+is not the live default branch; retarget only after the predecessor merges.

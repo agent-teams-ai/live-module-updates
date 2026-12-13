@@ -308,7 +308,7 @@ async function recentCrashRecovery({ launch, restart, state, proxy, rows }: Auth
   const published = await issue(second.command, "lost-publication");
   await second.worker.channel.ask("hold", { generation: published.generation });
   const publishing = second.worker.channel.ask("update", published);
-  void publishing.catch(() => undefined);
+  void publishing.catch(() => null);
   assert.equal((await second.worker.channel.event())["generation"], published.generation);
   const publicationLoss = proxy.arm("publish-commit");
   await second.worker.channel.ask("release", { generation: published.generation });
