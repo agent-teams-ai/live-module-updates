@@ -76,9 +76,8 @@ export async function prepareBrowserHostFixture(destinationName: "browser-host" 
 
 export type BrowserHostFixture = Awaited<ReturnType<typeof prepareBrowserHostFixture>>;
 
-/** Same secure origin and native storage partition survive page and browser replacement. */
-export async function connectBrowserHost(context: BrowserContext, fixture: BrowserHostFixture,
-  createPage: () => Promise<Page> = () => context.newPage()) {
+/** One exact installed inventory and entry document for Playwright and native Electron. */
+export async function browserHostInputs(fixture: BrowserHostFixture) {
   const assets = new Map<string, { readonly file: string; readonly sha256: string }>();
   for (const [directory, prefix] of [[join(fixture.consumer, "out"), "/out"],
     [join(fixture.consumer, "node_modules/live-module-updates/dist"), "/packages/live-module-updates"],
@@ -88,6 +87,20 @@ export async function connectBrowserHost(context: BrowserContext, fixture: Brows
       assets.set(prefix + "/" + name.replaceAll("\\", "/"), { file: join(directory, name), sha256 });
     }
   }
+  const imports = { "live-module-updates": "/packages/live-module-updates/index.js",
+    "live-module-updates/browser": "/packages/live-module-updates/browser.js",
+    ...(fixture.projection ? { "@statesync/core": "/packages/@statesync/core/index.js" } : {}) };
+  const html = '<!doctype html><meta charset="utf-8"><title>Durable Browser Host</title><script type="importmap">'
+    + JSON.stringify({ imports }) + '</script><script type="module">import { command } from "/out/browser-host-worker.js"; '
+    + (fixture.projection ? 'import { projectionCommand } from "/out/projection-worker.js"; globalThis.lmuProjectionCommand=projectionCommand; ' : '')
+    + 'globalThis.lmuBrowserHostCommand=command; document.documentElement.dataset.ready="yes";</script>';
+  return { assets, html };
+}
+
+/** Same secure origin and native storage partition survive page and browser replacement. */
+export async function connectBrowserHost(context: BrowserContext, fixture: BrowserHostFixture,
+  createPage: () => Promise<Page> = () => context.newPage()) {
+  const { assets, html } = await browserHostInputs(fixture);
   const received = new Map<string, string>(); const served = new Map<string, string>();
   const flights: Promise<void>[] = []; const errors: unknown[] = [];
   context.on("response", response => {
@@ -104,13 +117,7 @@ export async function connectBrowserHost(context: BrowserContext, fixture: Brows
   await context.route(browserHostOrigin + "/**", async route => {
     const path = new URL(route.request().url()).pathname;
     if (path === "/") {
-      const imports = { "live-module-updates": "/packages/live-module-updates/index.js",
-        "live-module-updates/browser": "/packages/live-module-updates/browser.js",
-        ...(fixture.projection ? { "@statesync/core": "/packages/@statesync/core/index.js" } : {}) };
-      await route.fulfill({ contentType: "text/html", body: '<!doctype html><meta charset="utf-8"><title>Durable Browser Host</title><script type="importmap">'
-        + JSON.stringify({ imports }) + '</script><script type="module">import { command } from "/out/browser-host-worker.js"; '
-        + (fixture.projection ? 'import { projectionCommand } from "/out/projection-worker.js"; globalThis.lmuProjectionCommand=projectionCommand; ' : '')
-        + 'globalThis.lmuBrowserHostCommand=command; document.documentElement.dataset.ready="yes";</script>' });
+      await route.fulfill({ contentType: "text/html", body: html });
       return;
     }
     const asset = assets.get(path);

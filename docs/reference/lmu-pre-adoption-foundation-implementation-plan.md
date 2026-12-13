@@ -1804,3 +1804,31 @@ Scope: compose the existing EF verified artifact generation and GM/Resources fix
 ### 16.11 Review and gate disposition
 
 The explicit-create/reopen and bounded-history changes passed the current strict compiler configurations and repository admission. The native library gate at c2d0485 stopped at Foundation typed lint (nine source diagnostics), before E2E. Refactor the affected state validation, receipt compaction and Host composition without changing their invariants. Print stock typed lint details after an unsuccessful gate for diagnosis. Do not relax a required check. Windows still needs actual Electron launch qualification; Firefox and macOS evidence must be tied to each exact candidate. The state-sync upstream changes retain their own native/CI acceptance; published core 1.1.0 is the independent consumer input until an upstream release is authorized. The previous implementation estimates remain estimates, not assertions of completed qualification. No merge is authorized by passing a subset of these checks.
+
+### 16.12 Native driver and final fixture review checkpoint
+
+On d64542b4, both native Node cohorts executed 163 of 164 tests successfully,
+including the installed browser recent-history campaign, native two-context
+state-sync observer, Linux Electron renderer and actual PostgreSQL Host. The
+single failed test stopped at its existing strict native fixture typed-lint
+census, before the signed public Host journey. Extracted the explicit-open
+and recent-history cases to satisfy the same lint limits without suppression.
+
+Windows proved the exact Electron distribution can start directly, while the
+Playwright 1.65.1 Windows shell-wrapper/inspector path repeatedly failed before
+renderer execution. Use a narrow native test-only driver on Windows: launch the
+verified executable directly (no shell and no debug listener), use the existing
+shared origin/installed byte inventory, Electron's partition protocol handler,
+actual sandboxed BrowserWindows, and the same seven lifecycle/restart oracles.
+The other native drivers reuse the extracted shared cases and profile setup.
+Observe destruction of the actual renderer before settling its outstanding
+command, verify both real application exit codes and exact process identities,
+reopen the original persistent partition, and retain the actual served module
+hashes. No production APIs, dependencies, sandbox flags or gate requirements
+change. Native execution on the new exact head is required before declaring
+Windows supported. The direct protocol evidence records bytes served to the
+fixture, not the previous Playwright response-body observer.
+
+State-sync upstream now also joins the actual coalesced refresh flight and its
+trailing cycle (b2691a5), with a regression test. It remains separate from the
+LMU installed published-core consumer until the upstream candidate qualifies.

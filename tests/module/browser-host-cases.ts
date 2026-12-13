@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { chromium, firefox, webkit, type Page } from "playwright";
+import { chromium, firefox, webkit } from "playwright";
 import { composedBrowserPin } from "./composed-browser.ts";
 import { exerciseRecentHistory, exerciseRecentReopen, issue, recentLimits } from "./recent-history-cases.ts";
 import { browserHostOrigin, connectBrowserHost, type BrowserHostEnvironment, type BrowserHostFixture } from "./browser-host-fixture.ts";
@@ -11,6 +11,8 @@ import {
   update, useful, waitBarrier, waitCounter, type Row,
 } from "./browser-host-commands.ts";
 import { lateAcquisitionVersionChange, lateAttachmentVersionChange, sharedStoreVersionChange } from "./browser-host-versionchange-cases.ts";
+import { afterBrowserRestart, contentionAndDebt, realmLoss, usefulOverlap } from "./browser-host-lifecycle-cases.ts";
+export { afterBrowserRestart, contentionAndDebt, realmLoss, usefulOverlap } from "./browser-host-lifecycle-cases.ts";
 
 async function persistencePolicy(environment: BrowserHostEnvironment): Promise<Row> {
   const page = await environment.page();
@@ -20,50 +22,6 @@ async function persistencePolicy(environment: BrowserHostEnvironment): Promise<R
   assert.deepEqual(explicit, { persistence: "best-effort", nativePersistent: false });
   await call(page, { command: "close-store" }); await environment.closePage(page);
   return row("required-persistence-refuses-and-best-effort-is-explicit", { rejection, explicit });
-}
-
-export async function usefulOverlap(environment: BrowserHostEnvironment): Promise<Row[]> {
-  const page = await environment.page(); await open(page, "overlap", "document"); await attach(page);
-  await call(page, { command: "hold-invoke", generation: "A" });
-  const held = keep(useful(page, "A", "held")); await waitCounter(page, "entered", "A");
-  committed(await update(page, "to-B", "B")); await useful(page, "B");
-  const both = object(await call(page, { command: "ping" })); assert.deepEqual(both["delivered"], ["A", "B"]);
-  const original = await call(page, { command: "remember", attempt: "to-B" });
-  await call(page, { command: "fail-prepare", generation: "C", value: true });
-  const failed = await update(page, "failed-C", "C"); assert.equal(object(failed["first"])["status"], "not-requested");
-  await waitCounter(page, "released", "C"); assert.deepEqual(object(await call(page, { command: "ping" }))["delivered"], ["A", "B"]);
-  const native = object(await call(page, { command: "native-record" })); assert.equal(object(native["head"])["generationId"], "B");
-  assert.deepEqual(await call(page, { command: "remembered" }), original);
-  await call(page, { command: "release-invoke", generation: "A" }); await held; await waitCounter(page, "released", "A");
-  assert.deepEqual(object(await call(page, { command: "ping" }))["delivered"], ["B"]);
-  await closed(page);
-  assert.deepEqual((await observe(page))["released"], { A: 1, B: 1, C: 1 });
-  const after = object(await call(page, { command: "ping" })); assert.deepEqual(after["delivered"], []);
-  assert.ok(typeof after["sentinel"] === "number" && typeof both["sentinel"] === "number" && after["sentinel"] > both["sentinel"]);
-  await environment.closePage(page);
-  return [row("held-A-overlaps-useful-B-and-exact-native-listener-release", { both, after }),
-    row("failed-C-cleans-original-owner-and-preserves-B-receipt", { failed, original, native })];
-}
-
-export async function contentionAndDebt(environment: BrowserHostEnvironment): Promise<Row[]> {
-  const owner = await environment.page(); const contender = await environment.page(); const sibling = await environment.page();
-  await open(owner, "contention", "left"); await attach(owner);
-  await call(contender, { command: "store", database: "contention", persistence: "best-effort" });
-  await refused(contender, { command: "existing", ...domain("left") }, "domain-busy");
-  await open(sibling, "contention", "right"); await attach(sibling); await useful(sibling, "A");
-  await call(owner, { command: "cleanup-debt", generation: "A", value: true });
-  const debt = object(await call(owner, { command: "close" })); assert.equal(debt["complete"], false);
-  assert.deepEqual(object(await call(owner, { command: "ping" }))["delivered"], ["A"]);
-  await refused(contender, { command: "existing", ...domain("left") }, "domain-busy");
-  await useful(sibling, "A", "independent");
-  await call(owner, { command: "cleanup-debt", generation: "A", value: false });
-  const released = object(await call(owner, { command: "retry" })); assert.equal(released["complete"], true);
-  assert.deepEqual(object(await call(owner, { command: "ping" }))["delivered"], []);
-  await call(contender, { command: "existing", ...domain("left") }); await attach(contender); await useful(contender, "A");
-  await call(owner, { command: "close-store" }); await closed(contender); await closed(sibling);
-  for (const page of [owner, contender, sibling]) { await environment.closePage(page); }
-  return [row("same-domain-contender-refused-independent-domain-remains-useful", { independent: true }),
-    row("cleanup-debt-retains-native-Web-Lock-until-original-retry", { debt, released })];
 }
 
 async function failedAndClosingBoot(environment: BrowserHostEnvironment): Promise<Row[]> {
@@ -96,63 +54,6 @@ async function failedAndClosingBoot(environment: BrowserHostEnvironment): Promis
   await call(closing, { command: "close-store" }); await environment.closePage(closing); await environment.closePage(observer);
   return [row("failed-initial-readiness-retains-bootstrap-custody-and-lock", debt),
     row("close-during-boot-joins-original-preparation-and-refuses-reattach", { settled, complete: true })];
-}
-
-async function openRestartStore(page: Page, policy: "required" | "best-effort"): Promise<void> {
-  const nativePersistent = await page.evaluate(() => navigator.storage.persisted());
-  if (policy === "required") { assert.equal(nativePersistent, true); }
-  const opened = await call(page, { command: "store", database: "restart",
-    ...(policy === "best-effort" ? { persistence: policy } : {}) });
-  assert.deepEqual(opened, { persistence: nativePersistent ? "persistent" : "best-effort", nativePersistent });
-}
-
-export async function realmLoss(environment: BrowserHostEnvironment, policy: "required" | "best-effort" = "required") {
-  const page = await environment.page();
-  await openRestartStore(page, policy);
-  const initial = object(await call(page, { command: "create", ...domain("document") })); await attach(page);
-  committed(await update(page, "to-B", "B")); const original = await call(page, { command: "original", attempt: "to-B" });
-  await call(page, { command: "hold-prepare", generation: "C" }); const held = keep(update(page, "interrupted-C", "C"));
-  await waitCounter(page, "prepared", "C"); const before = await host(page);
-  const native = object(await call(page, { command: "native-record" })); assert.equal(object(native["head"])["generationId"], "B");
-  await environment.closePage(page); await assert.rejects(held);
-  const restarted = await environment.page(); const after = await open(restarted, "restart", "document", true);
-  assert.equal(object(after["head"])["generationId"], "B"); assert.notEqual(after["ownerEpoch"], initial["ownerEpoch"]);
-  assert.deepEqual(after["history"], before["history"]); await attach(restarted); await useful(restarted, "B");
-  assert.deepEqual(object((await observe(restarted))["prepared"]), { B: 1 });
-  const interrupted = object(await call(restarted, { command: "original", attempt: "interrupted-C" }));
-  assert.equal(interrupted["disposition"], "interrupted"); assert.equal(interrupted["receipt"], undefined);
-  assert.deepEqual(await call(restarted, { command: "original", attempt: "to-B" }), original);
-  const retainedNative = object(await call(restarted, { command: "native-record" }));
-  const generationReuse = await update(restarted, "fresh-C", "C");
-  assert.deepEqual((await host(restarted))["history"], after["history"]);
-  assert.deepEqual(object(await call(restarted, { command: "native-record" }))["originals"], retainedNative["originals"]);
-  await call(restarted, { command: "reconcile" });
-  const attemptReuse = await update(restarted, "to-B", "D");
-  assert.deepEqual((await host(restarted))["history"], after["history"]);
-  assert.deepEqual(object(await call(restarted, { command: "native-record" }))["originals"], retainedNative["originals"]);
-  assert.match(JSON.stringify(generationReuse), /generation identity was already used/u);
-  assert.match(JSON.stringify(attemptReuse), /original attempt cannot prepare again/u);
-  assert.deepEqual(object((await observe(restarted))["prepared"]), { B: 1 });
-  assert.equal(object(after["history"])["attempts"], 2); assert.equal(object(after["history"])["maxAttempts"], 8);
-  await call(restarted, { command: "reconcile" });
-  assert.equal(await call(restarted, { command: "disable" }), "applied");
-  const disabled = await host(restarted);
-  return { original, disabled, rows: [row("realm-destruction-reconstructs-B-without-replaying-interrupted-C", { before, after, interrupted, native }),
-    row("durable-attempt-and-generation-identities-refuse-reuse-with-spare-capacity", { generationReuse, attemptReuse })] };
-}
-
-export async function afterBrowserRestart(environment: BrowserHostEnvironment, checkpoint: Awaited<ReturnType<typeof realmLoss>>, policy: "required" | "best-effort" = "required"): Promise<Row> {
-  const page = await environment.page();
-  await openRestartStore(page, policy);
-  const reopened = object(await call(page, { command: "existing", ...domain("document") }));
-  assert.equal(reopened["enabled"], false); assert.equal(object(reopened["head"])["generationId"], "B");
-  assert.deepEqual(reopened["history"], checkpoint.disabled["history"]);
-  const attachment = object(await call(page, { command: "attach" })); assert.equal(attachment["status"], "disabled");
-  assert.deepEqual(object((await observe(page))["captures"]), {});
-  assert.deepEqual(await call(page, { command: "original", attempt: "to-B" }), checkpoint.original);
-  assert.equal(await call(page, { command: "enable" }), "applied"); await attach(page); await useful(page, "B");
-  await closed(page); await environment.closePage(page);
-  return row("persistent-profile-browser-restart-preserves-B-disable-and-lifetime-bytes", { reopened, attachment });
 }
 
 async function missingAndExisting(environment: BrowserHostEnvironment): Promise<Row> {
