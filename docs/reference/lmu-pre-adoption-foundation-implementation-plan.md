@@ -1443,6 +1443,15 @@ quiescent fallback and document its interruption before implementation.
   observation; callers own references they choose to retain. A compacted handle
   cannot trigger new preparation. Check finite runtime limits alongside durable
   quotas and do not retain a parallel unbounded generation tombstone map.
+* Keep the first production implementation operationally simple: use a
+  configurable count/byte high-water mark to request a rotation and a bounded
+  number of closed eras. A guaranteed time-based minimum replay window cannot
+  rely on a browser's adjustable wall clock across restarts; choose an explicit
+  owner-controlled cutoff or a trusted clock policy, and refuse fresh updates
+  instead of expiring early. There is no autonomous timer or silent deletion.
+  A healthy ordinary call must not stop merely because the update journal is
+  approaching its budget. Measure a maintenance boundary if the initial
+  implementation needs a quiescent drain.
 * Use the common durable transitions and Host coordinator; native PostgreSQL
   transaction and IndexedDB transaction implementations only provide atomic
   persistence/exclusion. A new generic ORM, timer/queue service, or audit-log

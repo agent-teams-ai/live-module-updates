@@ -75,8 +75,8 @@ async function launch(fixture: BrowserHostFixture, prepared: Awaited<ReturnType<
   assert.equal(digest(await readFile(prepared.script)), prepared.evidence.emitted["browser-host-electron-main.js"]);
   assert.equal(digest(await readFile(prepared.preload)), prepared.evidence.emitted["browser-host-electron-preload.cjs"]);
   const application = await _electron.launch({ executablePath: prepared.native.executablePath, chromiumSandbox: true,
-    args: [prepared.script, profile, partition, browserHostOrigin], timeout: 30_000,
-    env: Object.fromEntries(Object.entries(process.env).filter((entry): entry is [string, string] => entry[0] !== "ELECTRON_RUN_AS_NODE" && entry[1] !== undefined)) });
+    args: [prepared.script, profile, partition, browserHostOrigin], cwd: fixture.consumer, timeout: 30_000,
+    env: Object.fromEntries(Object.entries(process.env).filter((entry): entry is [string, string] => entry[0].toUpperCase() !== "ELECTRON_RUN_AS_NODE" && entry[1] !== undefined)) });
   const owner = own(application); owners.push(owner);
   const actual = await application.evaluate(async ({ app, session }, selectedPartition) => {
     await app.whenReady(); const selected = session.fromPartition(selectedPartition);

@@ -67,6 +67,9 @@ jobs:
           echo "LMU_ELECTRON_DIR=$RUNNER_TEMP/lmu-electron" >> "$GITHUB_ENV"
       - name: Exercise installed renderer and app restart
         if: matrix.engine == 'electron'
+        env:
+          DEBUG: pw:browser
+          ELECTRON_ENABLE_LOGGING: "1"
         run: node --test tests/module/browser-host-electron.test.ts
       - name: Retain exact native observations
         if: always()
