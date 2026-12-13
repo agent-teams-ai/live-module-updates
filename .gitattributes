@@ -1,0 +1,4 @@
+/LICENSE text eol=lf
+/README.md text eol=lf
+/package.json text eol=lf
+/pnpm-lock.yaml text eol=lf

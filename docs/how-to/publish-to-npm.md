@@ -20,12 +20,17 @@ line for that version, as recorded in
 
 - `package.json` holds the stable `major.minor.patch` you intend to release and
   `main` is at the commit you want. The workflow refuses any other commit.
-- That commit has a successful push run of **Native library checks** and of
-  **Repository admission**: `native-library`, `native-library-node26`,
-  `native-qualification-gate` and `admission / repository-admission`.
-- The successful native run retains both `native-library-evidence` and
-  `native-library-evidence-node26`, including the Browser, Electron and PostgreSQL
-  Host identities and installed archives. Missing evidence prevents publication.
+- The latest exact-main push attempts of **Native library checks**,
+  **Repository admission**, and **Native client platform qualification** must
+  all succeed. Required jobs must actually succeed within each selected attempt,
+  including all five additional clients and `client-archive-identity`.
+  A newer failed, queued or partial attempt cannot borrow earlier success.
+  If needed, rerun all jobs of the applicable exact-main workflow.
+- The native run retains both `native-library-evidence` and
+  `native-library-evidence-node26`. The client run retains all five `client-*`
+  archives and completed native observations. Missing or mismatched evidence
+  prevents publication. Root package inputs use Git LF checkout bytes across
+  platforms, including Windows.
 - The GitHub environment `npm` exists in this repository and admits only `main`.
 - The npm trusted publisher is configured for the package. The package settings
   must show **GitHub Actions** with repository `agent-teams-ai/live-module-updates`,
@@ -44,11 +49,14 @@ line for that version, as recorded in
 ## Steps
 
 1. Open **Actions**, choose **npm release** and run it on `main`.
-2. `prepare` selects the successful exact-main native run and downloads its two
-   evidence artifacts. It builds and packs once, then requires the release bytes,
-   source, Node version, root lock hash, SHA-256 and SHA-512 integrity to match all
-   six installed Browser, Electron and PostgreSQL Host archives. It writes
-   `release.json` only after those comparisons succeed.
+2. `prepare` selects the latest complete exact-main native, admission and client
+   runs, verifies their required jobs, and downloads their native evidence. It
+   builds and packs once, then compares source, Node/compiler identities where
+   applicable, root lock hash, SHA-256, SHA-512 integrity and actual archive bytes
+   with the six installed Browser/Electron/PostgreSQL Host archives and all five
+   additional native client archives. Each client report must be complete and
+   identify its actual platform. It writes `release.json` only after those
+   comparisons succeed.
 3. `publish` calls the central workflow, which uploads the absent version under a
    candidate tag and reads the archive back from the registry.
 4. `installed-consumer` runs on Node 24.22.3 and 26.12.1. It installs the registry

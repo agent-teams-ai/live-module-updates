@@ -2018,3 +2018,67 @@ and explicitly include the new shared recovery-oracle source in that census.
 No rule, timeout, fixture oracle or gate is relaxed. Requalify the exact new
 head. The stacked PR identity status is separately refused because the base
 is not the live default branch; retarget only after the predecessor merges.
+
+## 18. Release-readiness successor: exact portable archive and current native runs
+
+The owner approved the next critical release/adoption increment. Keep the
+current stacked PR #77 and its scope; do not modify #76 or its governance.
+The existing ADR-0008 trusted publication mechanism, manual dispatch,
+candidate-tag readback and installed-consumer promotion remain unchanged.
+
+### 18.1 Verified gaps and decision
+
+Downloaded all five client artifacts and both native evidence artifacts from
+source 4fb1f77e (runs 49160960066 and 49160960089). Both native PostgreSQL
+authority results include the new recovery case (16 authority rows); Firefox
+and WebKit each contain 23 passed cases. The signed lifecycle fixture was
+blocked only by the separately corrected typed-lint diagnostic.
+
+Linux and macOS tested archive SHA-256
+`7afcddf4756ab31d3e86c6b7f772d778cf6196527ddb526172254d66038de01d`.
+The Windows installed archive SHA-256 was
+`863de2e49d04be57fe5bbff9d0c2751c974510d50404cd39a6213e1878f698f1`.
+Independent tar member comparison found the same 75 paths and identical
+compiled JS/declarations; only LICENSE, README.md and package.json differed
+by CRLF. The Windows root lock digest differed too. Do not claim Windows
+executed the exact public archive or normalize evidence after the fact.
+Use narrowly scoped Git LF attributes on these four tracked root inputs.
+Retain the existing actual native client tests.
+
+The old release prepare selected the newest successful native run rather than
+requiring the newest run itself to succeed. It also did not require the new
+additional native client workflow. An ordinary source-qualified candidate
+could consequently lack the actual selected platform proof.
+
+### 18.2 Implementation and acceptance
+
+Use one small release-evidence helper, shared by the additional client CI
+aggregate and the existing release prepare. It is tooling, not a public LMU
+API or new publication authority. No npm credentials or dependency changes.
+
+1. Normalize exact tracked bytes at checkout. Require actual client artifact
+   source, runtime, compiler, root lock, archive SHA-256, integrity, complete
+   native results and the selected platform/architecture. Compare all five
+   physical package files byte for byte in the existing client workflow.
+2. Select the latest push run of each exact-main workflow (native, admission,
+   clients), and require all named jobs to pass in the exact run attempt.
+   Refuse historical success substitution, skipped/duplicate/missing jobs,
+   and wrong-source/attempt evidence. A partial retry must not be treated as
+   a complete attempt. Keep existing trusted check-run verification.
+3. Download the selected native and client evidence in release prepare.
+   Reuse the same client archive checker against the actual newly packed
+   release candidate. Preserve the original six native archive comparisons
+   and all registry/promotion checks. Do not publish, retag, or change
+   protection as part of source CI.
+4. Local regression tests use actual filesystem bytes and mocked metadata
+   only for the negative selector controls. Native CI must run the same
+   tooling on its real five-platform artifacts; confirm all applicable gates
+   on the eventual retargeted head and main before release dispatch.
+
+Review rounds: provenance and checkout; attempt/required-job selection;
+actual artifact bytes and existing publication ownership. Scope excludes
+Runtime/Custody Keeper, products, EF/GM implementation, Central policy,
+extra registry services and release-workflow permission expansion.
+Estimated ~120 tooling LOC, ~100 test LOC, ~45 workflow LOC and ~50 docs LOC;
+complexity 4/10, design confidence 8/10, reliability target 9/10 after native
+cross-platform evidence. No change to production source or dependencies.
