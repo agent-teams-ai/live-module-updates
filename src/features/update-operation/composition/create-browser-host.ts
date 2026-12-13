@@ -1,5 +1,6 @@
 import { AuthoritySession } from "../application/durable/session.ts";
-import { candidate, historyLimits, identifier } from "../application/durable/state.ts";
+import type { DurableStatus } from "../application/durable/contract.ts";
+import { candidate, durableStatus, historyLimits, identifier } from "../application/durable/state.ts";
 import { BrowserAuthorityRefused, type BrowserAuthorityOptions, type BrowserDomainOptions } from "../adapters/browser/contract.ts";
 import { claimBrowserLock } from "../adapters/browser/lock.ts";
 import { BrowserAuthorityDatabase } from "../adapters/browser/storage.ts";
@@ -12,6 +13,8 @@ export type BrowserHostSession = HostSessionContract;
 export interface BrowserAuthorityStore {
   /** Actual navigator.storage.persisted() observation when this store opened; never a promise against user deletion. */
   readonly persistence: "persistent" | "best-effort";
+  /** Read-only canonical projection; no native domain claim or preparation. */
+  readonly readStatus: (domainId: string) => Promise<DurableStatus | undefined>;
   readonly create: (options: BrowserDomainOptions) => Promise<BrowserHostSession>;
   readonly openExisting: (options: BrowserDomainOptions) => Promise<BrowserHostSession>;
   readonly close: () => Promise<void>;
@@ -64,6 +67,12 @@ export async function openBrowserAuthorityStore(options: BrowserAuthorityOptions
   };
   return Object.freeze({
     persistence: persistent ? "persistent" : "best-effort",
+    readStatus: async (domainId: string) => {
+      assertAvailable();
+      const state = await database.read(identifier(domainId, "Domain"));
+      assertAvailable();
+      return state === undefined ? undefined : durableStatus(state);
+    },
     create: (input: BrowserDomainOptions) => open("create", input),
     openExisting: (input: BrowserDomainOptions) => open("existing", input),
     close: async () => {

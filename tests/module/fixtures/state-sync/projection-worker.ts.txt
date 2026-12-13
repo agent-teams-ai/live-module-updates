@@ -1,0 +1,33 @@
+import { openBrowserAuthorityStore, type DurableStatus } from "live-module-updates/browser";
+import { observeDomain } from "./domain-observer.ts";
+
+let store: Awaited<ReturnType<typeof openBrowserAuthorityStore>> | undefined;
+let sync: ReturnType<typeof observeDomain> | undefined;
+let status: DurableStatus | undefined;
+let applied = 0;
+let unavailable = false;
+function text(value: unknown): string {
+  if (typeof value !== "string") { throw new Error("Expected text"); }
+  return value;
+}
+export async function projectionCommand(input: Record<string, unknown>): Promise<unknown> {
+  switch (input["command"]) {
+    case "start":
+      store = await openBrowserAuthorityStore({ databaseName: text(input["database"]), persistence: "best-effort" });
+      sync = observeDomain(store, { domainId: text(input["domain"]), incarnation: text(input["incarnation"]),
+        topic: text(input["topic"]), apply: next => { status = next; applied += 1; unavailable = false; },
+        unavailable: () => { unavailable = true; } });
+      await sync.start();
+      return { status, applied, unavailable };
+    case "status": return { status, applied, unavailable };
+    case "refresh": await sync?.refresh(); return { status, applied, unavailable };
+    case "broadcast": {
+      const channel = new BroadcastChannel(text(input["topic"]));
+      try { channel.postMessage({ revision: input["revision"], data: input["data"] }); }
+      finally { channel.close(); }
+      return true;
+    }
+    case "stop": sync?.stop(); await store?.close(); return true;
+    default: throw new Error("Unknown projection command");
+  }
+}

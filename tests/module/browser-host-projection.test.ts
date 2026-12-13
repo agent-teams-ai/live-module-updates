@@ -1,0 +1,62 @@
+import assert from "node:assert/strict";
+import { writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import test from "node:test";
+import { chromium, type Page } from "playwright";
+import { connectBrowserHost, prepareBrowserHostFixture } from "./browser-host-fixture.ts";
+import { attach, call, closed, committed, domain, eventually, host, open, refused, update } from "./browser-host-commands.ts";
+import { object } from "./pack-operation.ts";
+
+async function project(page: Page, command: string, fields: Readonly<Record<string, unknown>> = {}) {
+  return await page.evaluate(async input => {
+    const exposed: unknown = Reflect.get(globalThis, "lmuProjectionCommand");
+    if (typeof exposed !== "function") { throw new Error("Installed state-sync observer is absent"); }
+    return await (exposed as (input: Readonly<Record<string, unknown>>) => Promise<unknown>)(input);
+  }, { command, ...fields });
+}
+
+await test("installed state-sync observes native LMU state in another tab without acquiring a runtime", { timeout: 180_000 }, async () => {
+  const fixture = await prepareBrowserHostFixture("browser-host-projection");
+  try {
+    const browser = await chromium.launch({ headless: true, channel: "chromium" });
+    try {
+      const environment = await connectBrowserHost(await browser.newContext(), fixture);
+      const topic = "lmu/projection/incarnation/1/document";
+      const owner = await environment.page(); const observer = await environment.page();
+      try {
+        await open(owner, "projection", "document"); await attach(owner);
+        const initial = object(await project(observer, "start", { database: "projection", domain: "document", incarnation: "incarnation/1", topic }));
+        assert.equal(object(object(initial["status"])["head"])["generationId"], "A");
+        assert.equal(initial["applied"], 1);
+        await call(observer, { command: "store", database: "projection", persistence: "best-effort" });
+        await refused(observer, { command: "existing", ...domain("document") }, "domain-busy");
+        await call(observer, { command: "close-store" });
+        const updated = await update(owner, "to-B", "B"); committed(updated);
+        await call(owner, { command: "completion", attempt: "to-B" });
+        const committedStatus = await host(owner);
+        await project(owner, "broadcast", { topic, revision: committedStatus["revision"], data: { bogus: true } });
+        const current = object(await eventually(() => project(observer, "status"), value =>
+          object(object(object(value)["status"])["head"])["generationId"] === "B"));
+        assert.equal(object(current["status"])["revision"], committedStatus["revision"]);
+        assert.equal(current["applied"], 2);
+        await project(owner, "broadcast", { topic, revision: committedStatus["revision"] });
+        await call(owner, { command: "disable" });
+        const disabledStatus = await host(owner);
+        await project(owner, "broadcast", { topic, revision: disabledStatus["revision"] });
+        const disabled = object(await eventually(() => project(observer, "status"), value => object(object(value)["status"])["enabled"] === false));
+        assert.equal(object(disabled["status"])["revision"], disabledStatus["revision"]);
+        assert.equal(disabled["applied"], 3);
+        await call(owner, { command: "enable" });
+        // A missed notification is repaired by the ordinary state-sync refresh.
+        const refreshed = object(await project(observer, "refresh"));
+        assert.equal(object(refreshed["status"])["enabled"], true);
+        assert.equal(refreshed["applied"], 4);
+        await project(observer, "stop");
+        const modules = await environment.report();
+        await closed(owner);
+        await writeFile(join(fixture.destination, "native-results.json"), JSON.stringify({ ...fixture.identities, complete: true,
+          initial, current, disabled, refreshed, modules, stateSyncVersion: "1.1.0" }, null, 2) + "\n");
+      } finally { await environment.close(); }
+    } finally { await browser.close(); }
+  } finally { await fixture.close(); }
+});

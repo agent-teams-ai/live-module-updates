@@ -585,6 +585,77 @@ eviction boundaries. Native receipts qualify the exact providing artifact and
 selected browser; changed inputs or a stronger profile require their own
 execution evidence.
 
+### Observe a durable domain from another tab
+
+`store.readStatus(domainId)` reads only the canonical committed projection.
+It does not acquire a domain claim, construct a runtime, publish a candidate,
+or expose its original receipt payloads. `revision` includes durable changes
+such as disabling a domain; head revision alone is insufficient. An absent
+record returns undefined. A newly created installation must use its own
+incarnation; do not silently reset a reader after restoring stale data.
+This observation is also available on the PostgreSQL store.
+
+Applications may opt into the existing [state-sync core](https://github.com/777genius/state-sync)
+for browser or Electron-renderer UI projections. It is not a dependency of
+the ordinary LMU package. The following maintained example is compiled
+against an actual separately installed state-sync consumer in native CI:
+
+<!-- lmu-state-sync-example:start -->
+```ts
+import { createRevisionSync, isCanonicalRevision } from "@statesync/core";
+import type { BrowserAuthorityStore, DurableStatus } from "live-module-updates/browser";
+
+export function observeDomain(store: BrowserAuthorityStore, options: {
+  readonly domainId: string;
+  readonly incarnation: string;
+  readonly topic: string;
+  readonly apply: (status: DurableStatus) => void;
+  readonly unavailable: (cause: unknown) => void;
+}) {
+  return createRevisionSync<DurableStatus>({
+    topic: options.topic,
+    subscriber: {
+      async subscribe(handler) {
+        const channel = new BroadcastChannel(options.topic);
+        channel.onmessage = (event: MessageEvent<unknown>) => {
+          const value = event.data;
+          if (typeof value === "object" && value !== null && "revision" in value
+            && isCanonicalRevision(value.revision)) {
+            handler({ topic: options.topic, revision: value.revision });
+          }
+        };
+        return () => channel.close();
+      },
+    },
+    provider: {
+      async getSnapshot() {
+        const status = await store.readStatus(options.domainId);
+        if (status === undefined || status.incarnation !== options.incarnation
+          || !isCanonicalRevision(status.revision)) {
+          throw new Error("The original LMU installation is unavailable");
+        }
+        return { revision: status.revision, data: status };
+      },
+    },
+    applier: { apply: envelope => options.apply(envelope.data) },
+    onError: context => options.unavailable(context.error),
+  });
+}
+```
+<!-- lmu-state-sync-example:end -->
+
+Use a topic scoped to the stable installation/domain and shared storage
+partition. Open an observer store, call `observeDomain`, and await its
+`start()`. The serving application's existing update/control completion
+path sends a revision hint through BroadcastChannel only after it knows
+the native outcome and canonical status. No snapshot from a peer is trusted
+as a write. On wake/reconnect, refresh explicitly; mark displayed state
+unavailable if the provider cannot read the original installation.
+Stop the handle before closing the observer store. The caller owns mount
+and unmount sequencing. Same-origin windows remain within the same trust
+boundary. This is a read-only UI projection, not concurrent execution,
+remote RPC, a security isolation mechanism, or replacement of the Web Lock.
+
 ### Shutdown, connection loss and Desktop placement
 
 Close every session through `session.close()`. A held call or incomplete native

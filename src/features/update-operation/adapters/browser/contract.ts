@@ -30,3 +30,5 @@ export class BrowserAuthorityRefused extends Error {
     super(message, options); this.name = "BrowserAuthorityRefused"; this.code = code;
   }
 }
+
+export type { DurableStatus } from "../../application/durable/contract.ts";

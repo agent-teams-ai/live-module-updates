@@ -1778,3 +1778,21 @@ The earlier v1 fault/ownership gates stay intact. This initial source is a
 candidate; additional adverse schedules and exact native execution are
 required before the implementation is described as delivered. No products,
 new runtime dependencies or separate storage frameworks are added.
+
+### 16.9 Optional state-sync projection candidate
+
+Reuse the actual published core API, not a second sync engine. The existing
+stores gain only `readStatus` and a shared detached canonical projection.
+This returns no receipt payload, never acquires native domain custody and
+does not authorize execution. Owner-completed mutations publish revision
+hints through the existing BroadcastChannel transport. The installed example
+is the same code snippet maintained in the usage guide, compiled outside
+the checkout with exact LMU bytes and pinned `@statesync/core@1.1.0`
+(candidate registry input, verified at install). No state-sync dependency
+enters the root manifest or ordinary browser consumer. The additional
+native test exercises two actual same-origin pages, A→B, duplicate/stale
+hint, unchanged-head disable, missed-notification refresh and refusal of a
+second serving owner. Observers use a distinct read-only store and never
+own a generation. The upstream state-sync fixes remain separately qualified
+in [PR #1](https://github.com/777genius/state-sync/pull/1). This candidate
+does not qualify SharedWorker, new IPC protocols or multi-owner execution.

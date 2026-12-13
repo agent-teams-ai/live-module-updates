@@ -8,3 +8,4 @@ export type {
   BrowserAuthorityOptions, BrowserAuthorityRefusalCode, BrowserDomainOptions, BrowserHistoryLimits,
   BrowserHostCloseResult, BrowserHostSnapshot, BrowserOriginalLookup,
 } from "./features/update-operation/adapters/browser/contract.ts";
+export type { DurableStatus } from "./features/update-operation/adapters/browser/contract.ts";

@@ -2,7 +2,7 @@ import {
   copyPublicationRequest, copyPublicationResult, copyUpdateRequest, publicationBinding,
   type CandidateDescription, type Head, type PublicationReceipt, type PublicationRequest, type UpdateRequest,
 } from "../models.ts";
-import type { HistoryLimits } from "./contract.ts";
+import type { DurableStatus, HistoryLimits } from "./contract.ts";
 
 export interface Original {
   readonly request: PublicationRequest;
@@ -103,6 +103,11 @@ export function intentRevision(state: DomainState, value: UpdateRequest): string
   const revision = value.attemptId.slice(prefix.length);
   try { counter(revision); } catch { return undefined; }
   return value.candidate.generationId === "generation/" + state.intentNamespace + "/" + revision ? revision : undefined;
+}
+
+export function durableStatus(state: DomainState): DurableStatus {
+  return Object.freeze({ domainId: state.domainId, incarnation: state.incarnation, revision: state.revision,
+    candidate: candidate(state.candidate), head: Object.freeze({ ...state.head }), enabled: state.enabled });
 }
 
 export function basis(state: DomainState): string {

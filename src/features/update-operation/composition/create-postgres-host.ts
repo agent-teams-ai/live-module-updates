@@ -2,7 +2,8 @@ import { AuthorityDatabase, AuthorityOpenRefused } from "../adapters/postgres/st
 import { claimProcessLock } from "../adapters/postgres/lock.ts";
 import type { PostgresAuthorityConnection, PostgresDomainOptions } from "../adapters/postgres/contract.ts";
 import { AuthoritySession } from "../application/durable/session.ts";
-import { candidate, historyLimits, identifier } from "../application/durable/state.ts";
+import type { DurableStatus } from "../application/durable/contract.ts";
+import { candidate, durableStatus, historyLimits, identifier } from "../application/durable/state.ts";
 import { HostSession, type HostSessionContract as PostgresHostSession } from "./create-durable-host.ts";
 export type {
   HostAttachOptions as PostgresHostAttachOptions, HostAttachment as PostgresHostAttachment,
@@ -11,6 +12,8 @@ export type {
 
 export interface PostgresAuthorityStore {
   readonly install: () => Promise<void>;
+  /** Read-only canonical projection; no native domain claim or preparation. */
+  readonly readStatus: (domainId: string) => Promise<DurableStatus | undefined>;
   readonly create: (options: PostgresDomainOptions) => Promise<PostgresHostSession>;
   readonly openExisting: (options: PostgresDomainOptions) => Promise<PostgresHostSession>;
   readonly close: () => Promise<void>;
@@ -56,6 +59,12 @@ export async function openPostgresAuthorityStore(options: PostgresAuthorityConne
       if (closed || closing || installing || active.size > 0 || opening.size > 0) { throw new Error("Schema installation requires an idle open store"); }
       installing = true;
       try { await database.install(); } finally { installing = false; }
+    },
+    readStatus: async (domainId: string) => {
+      if (closed || closing || installing) { throw new Error("The PostgreSQL store cannot read status"); }
+      const state = await database.read(identifier(domainId, "Domain"));
+      if (closed || closing || installing) { throw new Error("The PostgreSQL store closed during status observation"); }
+      return state === undefined ? undefined : durableStatus(state);
     },
     create: (input: PostgresDomainOptions) => open("create", input),
     openExisting: (input: PostgresDomainOptions) => open("existing", input),

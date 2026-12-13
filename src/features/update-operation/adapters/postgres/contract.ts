@@ -30,3 +30,5 @@ export interface PostgresDomainOptions {
   readonly history: PostgresHistoryLimits;
   readonly lock: ExclusiveProcessLock;
 }
+
+export type { DurableStatus } from "../../application/durable/contract.ts";

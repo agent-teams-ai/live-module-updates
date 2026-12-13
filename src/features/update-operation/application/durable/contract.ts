@@ -10,6 +10,16 @@ export interface HistoryLimits {
   readonly maxBytes: number;
 }
 
+/** Canonical committed metadata only. Reading it never acquires a serving owner. */
+export interface DurableStatus {
+  readonly domainId: string;
+  readonly incarnation: string;
+  readonly revision: string;
+  readonly candidate: CandidateDescription;
+  readonly head: Head;
+  readonly enabled: boolean;
+}
+
 export interface HostSnapshot {
   readonly domainId: string;
   readonly incarnation: string;
