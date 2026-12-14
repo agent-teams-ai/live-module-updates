@@ -7,6 +7,19 @@ starter package, or claim that every target profile is qualified.
 
 ## Start with the smallest applicable route
 
+**Contract-first continuation (2026-12-14).** Read the [current six-lane
+programme and contract gates](../plans/competitive-extension-implementation-plan.md#14-contract-first-live-evolution-foundation--2026-12-14)
+before designing a new independently replaceable component. Use the published
+LMU 0.5.0 and adopted GM contracts for the qualified profile; select explicit
+capability, activation-domain and state/effect owners before implementation.
+The shared identity/lifecycle matrix and G0/U0/A0 design packets let an agent
+prepare compatible seams now. A proposed browser install, renderer, product
+Host SPI or autonomous agent path is not a providing API. Keep stable parent
+and unaffected siblings outside the replacement unit when their actual
+contracts allow it; otherwise retain the coherent closure. No per-helper
+lifecycle or second generic updater.
+
+
 For a first installed A → B, follow
 [your first live update](../tutorials/first-live-update.md). It uses the ordinary
 public package, a useful invocation, a held A call, new B admission, exact owner

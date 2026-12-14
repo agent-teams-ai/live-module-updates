@@ -3870,3 +3870,578 @@ recommendation as accepted implementation admission. A.1 still needs the blind
 independent human trial. Already-selected D7/ADR-0121 profiles do not need a
 repeated generic permission request. Queued checks remain work in progress;
 no outstanding part may be relabeled PASS or replaced by unrelated TEST evidence.
+
+## 14. Contract-first live evolution foundation — 2026-12-14
+
+### 14.1 Owner instruction, baseline and scope
+
+The owner now explicitly requests the six missing foundation directions from
+the 2026-12-14 review, with **contracts before implementation**, detailed
+steps, multiple substantive reviews, practical author and operator UX, and
+actual E2E/merge. Agents should already be able to design and start eligible
+consumers against the reviewed contracts without waiting for every stronger
+execution profile. This is a new coordinated assignment, not a claim that the
+older LMU-only work is incomplete. The earlier LMU-only boundary still applies
+to its historical receipts; the six lanes below may coordinate their actual
+owners. Runtime/Custody Keeper implementation and new integration remain
+paused until explicit owner “ГО”; H1/H2 production transfer is not silently
+selected. No legacy application retrofit.
+
+Verified baseline on 2026-12-14:
+
+| Owner | Exact evidence | Consequence |
+| --- | --- | --- |
+| LMU | Published 0.5.0 from [52f3f7f3](https://github.com/agent-teams-ai/live-module-updates/commit/52f3f7f323575d3974137f156b23b34e5d63bfde), [main receipt](https://github.com/agent-teams-ai/live-module-updates/pull/80#issuecomment-7685403044), [npm release](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49307751613) | Reuse root, Resources and selected native PostgreSQL/browser adapters. 387 runner tests, 13 checks, actual 0.4 -> 0.5 upgrade, registry readback and promotion passed. No new LMU API needed merely to start. |
+| GM | [f2810bde](https://github.com/agent-teams-ai/get-modular/commit/f2810bdea9f98e6896313cfe105f8a5653654067), public Core/Assembly 0.8.0 and optional Resources, [CMS](https://github.com/agent-teams-ai/get-modular/blob/main/docs/architecture/common-assembly.md#consumer-module-standard) | Consume actual selected plans and typed factories. Static composition is already useful; no generic hot loader implied. Active #289–292 remain with their owners. |
+| EF | [c581208a](https://github.com/agent-teams-ai/extension-foundation/commit/c581208a70f3983e15621591784f5ad637648ab0), [plugin delivery plan](https://github.com/agent-teams-ai/extension-foundation/blob/main/docs/architecture/plugin-delivery-plan.md), [#97 release](https://github.com/agent-teams-ai/extension-foundation/pull/97), [#108 portable browser join](https://github.com/agent-teams-ai/extension-foundation/issues/108), [#57 product lifecycle](https://github.com/agent-teams-ai/extension-foundation/issues/57) | Five qualified provisional libraries; public release, selected browser join and product Host remain distinct. |
+| Orchestrator | [f57a851a](https://github.com/agent-teams-ai/agent-teams-orchestrator/commit/f57a851a59c4a0459401e0abbd5537963a687b8b), [#172 proposal](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/172), [#174 summary contract](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/174) | Use existing owning decisions and local receipts. No product production admission by this programme. |
+| UI / product authority | [UI Foundation](https://github.com/agent-teams-ai/ui-foundation/blob/b33fc9ce6f3fb1b6702119235e8dbd22a300683f/README.md), [Frontend](https://github.com/agent-teams-ai/agent-teams-frontend/blob/f23dab7b0a7c08d19ba19afb3fe67c885c522e80/README.md), [Management](https://github.com/agent-teams-ai/agent-teams-management/blob/7781a3f75d1443be6612153c1204c529a7af6c41/README.md) | Neutral UI and product-specific authority/client-state ownership are distinct. Private UI experiments exist; production renderer and authority APIs are not yet admitted. |
+
+The target is one reusable **trusted, cooperative, finite-work live application
+foundation** that supports useful independently replaceable frontend and backend
+capabilities, an explicit installation lifecycle, and agent-assisted delivery.
+The later hostile-code, unbounded stream, multi-node, coordinated distributed
+cutover, arbitrary schema migration and bootstrap-replacement profiles retain
+their owner gates. Browser and Desktop are confirmed architectural targets;
+actual unsupported profiles must refuse or declare their bounded fallback.
+
+Use the existing [organization evolution-readiness guide](https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/evolution-readiness.md),
+[agent module reference](../architecture/agent-module-reference.md),
+[headless/UI proposal](../architecture/headless-plugins-and-ui.md), the owning
+ADRs and existing source. This section is the current cross-owner handoff, not
+a second normative standard, independent status database, global service,
+universal renderer, public SDK or accepted product SPI. Preserve each accepted
+decision and package pin. An unresolved owner choice blocks only the dependent
+contract or production claim. Test-only bounded implementations are permitted
+where the existing owner profile permits them.
+
+### 14.2 Contract-first gates and early consumption
+
+| Gate | Deliverable before dependent work | Acceptance / what an agent may rely on |
+| --- | --- | --- |
+| C0: owner and profile | One compact declaration of capability, replacement unit, owners, public entries, permitted work/state/effects, exact cohort and failure boundary in the existing plan | Accepted current behavior may be designed against now; planned profiles are visibly not enabled. No extra manifest on a pure helper. |
+| C1: semantic contract | Typed input/output/error and owned-value/lifetime semantics; one source owner and compatibility matrix | Ordinary static and live consumer use the same feature port. Compile actual public declarations and positive/negative consumer examples. |
+| C2: identity and authority | Define immutable candidate facts, current head/basis, effect receiver, scope, authority, replay/retention and review binding | Existing LMU/GM/EF public primitives remain authoritative. Reject foreign, stale, mismatched and missing inputs before their prohibited effects. |
+| C3: lifecycle and recovery | Original attempt facts, explicit install/open/activate, drain, cleanup debt, rollback and removal meaning; durable schema/retention profile | Original failure/unknown stays original; native reopen and actual release witnessed; no fake committed state from a status label. |
+| C4: interaction and delivery | Stable author/user entry, preview/apply and diagnostics, UI state owner, build/verified artifact boundary | Agent can implement a compatible component without needing the eventual product UX. Actual preview, stale review, useful apply and retained user intent have tests. |
+| C5: contract release | Owner-reviewed declaration/evidence, exact installed bytes, support profile and documented unsupported mode | Separate source merge, package publication, independent consumer qualification and product adoption. Only an owner-accepted revision and providing release may be called a stable supported SPI. |
+
+A contract can reach C1–C4 before the implementation of the strongest target.
+For the current trusted profile, consumers may already use the providing
+LMU 0.5.0 and selected GM public contracts, pinning real versions and passing
+their own acceptance. Public API and durable record changes require an
+owning successor decision, actual independent compatibility evidence and
+migration/refusal path; do not silently rewrite accepted contracts. A proposed
+new inter-owner seam is a reviewable contract packet, not a fabricated stable
+package. Compile an executable private consumer before extracting a common API.
+
+Every lane maintains its owner contract first, then a useful reference,
+negative controls, independent review, exact-head checks, normal merge and
+resulting-main evidence. Do not start two agents on the same files or create
+a PR for each individual test. Reuse current PRs and existing issue IDs. A
+source or artifact review cites exact commits and actual observations;
+unexecuted cases remain planned.
+
+### 14.3 Shared semantic contracts: identities and boundaries
+
+Do not force these into one envelope or put all fields on every call. Map
+them at the boundary that actually consumes them.
+
+| Fact | Sole semantic owner | Required rule |
+| --- | --- | --- |
+| Capability and contract revision | Feature / contract owner | Same meaning, input/output/failure/ownership, not merely structurally equal types. Consumers depend on the narrow port. |
+| Module, implementation, bindings, plan digest | GM and the consumer's adopted composition profile | Inert, deterministic exact plan; plan digest is not executable identity. |
+| Artifact, publisher, digest, release, target and signature | EF artifact/trust owner | Verify complete executable closure before evaluation; a manifest or signature never grants authority. |
+| Effective configuration and state compatibility | Host / feature state owner | Immutable normalized config and declared state compatibility bind the exact candidate; config revision is not a data schema. |
+| Installation, namespace and retained data | Product installation/state owner | One durable installation identity; create only on explicit installation, never when reopen fails. |
+| Activation domain and generation | Host authority / LMU operation | One serving authority per domain; immutable candidate identity; old admitted work retains the exact owned closure. |
+| Attempt and original result | Existing LMU operation plus canonical Host receipt owner | Exact original request and receipt; same payload replay only within selected retention. Unknown is not failure, and expiry is not permission to replay. |
+| Head, basis, authorization and effect receipt | Canonical product/state owner and actual receiver | Compare expected head and current policy immediately before authoritative effect; stale callbacks do not recover old grants. |
+| Scope, resource and original cleanup | Actual native owner / GM Resources | Acquire only after custody exists; release the exact owner after registered work settles; borrow without taking ownership. |
+| Draft, interaction and observed view | UI / feature client-state owner | Preserve valid input and interaction state independently of replaceable presentation; stale result cannot overwrite current user intent. |
+| Change request, review and consent | Existing product policy/approval owner | Review binds exact target, artifact, config, affected scope and observed basis; no agent self-grant, no second approval ledger. |
+
+Use the [three existing LMU Host ports](../architecture/cooperative-operation-usage.md#the-three-host-ports)
+and current root API: compatibility, preparation, authority; stable
+invocation facade; original update handle, publication, adoption, cleanup.
+No common feature base class, blanket registry lookup, global mutable
+service bag, transport on every call or second update state machine.
+Ordinary synchronous helpers remain direct calls. Wire/RPC contracts are
+needed only at an actual independently executed boundary. A finite operation
+can retain one exact generation, while an independent later operation may
+observe the new one. If a business operation needs two dependent calls to
+agree on a version, make them one coherent retained operation; do not infer a
+multi-domain snapshot from two ordinary calls.
+
+#### Lifecycle facts and failure policy
+
+An installation exists independently of its serving generation. Retain
+separate facts for admitted artifact, approved installation, current grants,
+active head, preparation, publication, adoption, original operation and
+retirement. A view can derive a clear status without hiding uncertainty.
+
+| Operation | Required input and output | Rejecting / recovery case |
+| --- | --- | --- |
+| Inspect / discover | Inert manifest, exact target and claimed capabilities; report candidate and unmet requirements | No evaluation, native acquisition, grant or state mutation for discovery or preview. |
+| Install / explicit create | Verified bytes, selected compatible profile, authority and unique installation | Tamper, unsupported revision, denied grant or duplicate installation refuses; partial acquired owner cleans up. |
+| Enable / activate | Existing exact installation and current authorized candidate; prepare then publish; report useful adoption separately | Stale authorization, current schema conflict or readiness failure retains previous usable head where valid. |
+| Update | Original request bound to expected head, basis, candidate and authorized target; return original operation handle | Exact retry joins original only; changed payload refuses; lost acknowledgement reconciles canonical receipt, never repeats effects. |
+| Disable | Revoke fresh admission at actual receiver, retain allowed admitted work and separate cleanup | A Promise finishing, tab disappearing or signal request is not physical termination. |
+| Rollback | Fresh authorized candidate from retained verified bytes, current schema/grants and fresh generation | Cannot resurrect old authority, old grant, attempt or undo settled business effects; incompatible data refuses. |
+| Remove | Disable, settle applicable ownership and remove only selected installation; independent retain/export/delete policy | Unresolved native debt prevents claiming removed; borrowed/other product data survives. |
+| Restart / recovery | Explicit openExisting with original installation descriptor, lock/profile and verified recovery artifact | Missing/incompatible record refuses, exact originals and current head reconstructed; no automatic reinitialization or fake success. |
+
+Every operation has one owner of acceptance and one canonical state change.
+UI displays “preparing”, “active but draining”, “unknown, reconcile” and
+“cleanup debt” when those are the facts; no infinite spinner or automatic
+retry of an unknown operation. Diagnostic contains stable reason, relevant
+owner, field/identity when safe, whether prior generation still serves, and
+one concrete remediation. No raw secrets, native command arguments or arbitrary
+exception payloads in public UI. The existing LMU handle/outcome distinctions
+are reused; these rows do not introduce a second public union.
+
+### 14.4 Lane E — EF and portable browser integration (P0)
+
+Owner: EF [#97](https://github.com/agent-teams-ai/extension-foundation/pull/97)
+and [#108](https://github.com/agent-teams-ai/extension-foundation/issues/108).
+Use the existing contribution core, exact catalog/artifact planner, Node
+verified artifact path, portable GM assembly and LMU browser authority. Recheck
+the old EF private cohort against the published LMU 0.5.0 before selecting
+the test pins; source-level availability alone is insufficient.
+
+E0 contract: supported target, semantic capability revision and exact artifact
+identity are separate; portable metadata remains inert; required contributions
+must match, optional unsupported contributions are reported, not executed.
+Use current native ESM/Wasm contracts as their own profiles. Browser first
+supports trusted preloaded artifacts; this does not qualify a browser OCI
+installer, arbitrary URL evaluation or third-party code sandbox.
+
+E1 verify actual EF release PR, producer inputs, exact exports, strict declared
+peer/consumer installation and normal release owner. Do not rebuild the old
+qualified artifact or invent a new publisher. Merge/publish only through the
+owning release route. Use exact pins, not latest, for all joined tests.
+
+E2 adapt the existing portable document and EF contribution selector to one
+actual GM provider. Compatibility is checked before native DOM/resource
+acquisition. Use existing assembly/Resources and LMU browser create/openExisting;
+no copied IDB authority, graph resolver, grants or loader.
+
+E3 native browser A → B: capture exact selected artifact and config, hold
+admitted A, fresh B serves, old receiver rejects disallowed effects, correct
+original listener/resources release once. A competing page cannot serve the
+same domain. A separate observer sees committed B without taking writer
+authority. Close/reopen preserves receipt, head and selected policy; disabled
+reopen does not prepare/evaluate. Native persistence grant is real or explicit
+best-effort mode with truthful limits. Reuse actual IndexedDB/Web Locks.
+
+E4 negative controls: wrong contribution revision, malformed payload, missing
+provider, artifact mismatch, denied grant, stale basis, failed preparation,
+unknown native commit, duplicate acquisition, cleanup debt, old-reader
+incompatibility. Assert useful A and unrelated borrowed data remain intact
+where applicable. Existing #108 acceptance remains authoritative; do not
+duplicate it in another PR. Native target jobs, independent installed lock
+and actual package evidence required.
+
+E5 record precise supported browser/runtime targets and public API boundaries.
+Deliver complete selected profile; additional installation transport or security
+profile gets its own decision, not an implicit browser guarantee.
+
+Estimated 800–2,000 production/integration, 900–1,800 TEST LOC after reuse,
+complexity 5/10, reliability target 9/10, confidence 7/10.
+
+### 14.5 Lane H — complete Host component lifecycle (P0)
+
+Owners: existing EF [#57](https://github.com/agent-teams-ai/extension-foundation/issues/57),
+product owner and applicable Management/Orchestrator/Frontend decisions.
+Use the existing signed lifecycle and PostgreSQL/native Desktop reference,
+not a new package called PluginManager. The foundation fixture owns its
+disposable test authority. Actual production installation/grants remain with
+the product's accepted owner; the Management repository is still architecture
+definition. Do not migrate authorization or schema ahead of that decision.
+
+H0 contracts: installation identity, actual target and scope, grant receipt
+and current receiver authority, requested operation and idempotency,
+installed artifact/config and generation, visible lifecycle facts. Keep
+technical trust, admission, business authorization, data custody and physical
+execution separate. Reuse LMU native record for activation facts; one Host
+receipt links original installation action to original update, not a second
+copy of LMU history. Choose a bounded single-host, one-tenant TEST first.
+For external installed contributions distinguish reusable artifact versus a
+particular installation and separately owned canonical state.
+
+H1 use current signed test author and inspected artifact to exercise inert
+inspection → explicit consent → install → enable → useful invocation. Exercise
+required/optional contributions independently: tool and skill (ordinary
+typed request), UI (selected presentation), finite worker (registered work),
+private state (owner-declared namespace), plus one unrelated consumer-defined
+capability with no neutral-core edit. Reuse signed path and one semantic
+reference application; no taxonomy engine.
+
+H2 update A → B, old invocation/worker custody, current receiver denial,
+fresh useful B and exact original receipt. Separate the installation's
+artifact selection from native readiness. A denied update must not close A.
+
+H3 same-operation retry after unknown ACK, exact original lookup, crash between
+durable intent/commit/readback, restore exact installation on explicit reopen.
+No hidden fallback to create. Keep process termination and effect receipts
+independent.
+
+H4 disable, drain, useful rollback as fresh generation, then remove; preserve
+separately authorized retained/exported private state and borrowed canonical
+state. Demonstrate real native cleanup failure and explicit recovery, not
+only a returned complete flag.
+
+H5 connect the management surface to real owner ports (no production API
+claim in the TEST). UI and agent can both see preview, actionable diagnostics,
+current/old generations, unknown, debt and exact last useful state. Use
+existing owner-specific decisions including Orchestrator OD-043 and Frontend
+#8 for later adoption. Do not gate unrelated fixture work on product delivery.
+
+Acceptance: one real signed artifact journey and independently authored
+contract through actual installed libraries, all selected lifecycle operations,
+current authorization/tenant negative controls, native restart/cleanup and
+useful behavior. Later production durable grant/catalog owner, keys,
+isolation and multi-tenant admission remain explicit gates.
+
+Estimated 1,200–2,800 production/integration, 1,400–3,000 TEST LOC,
+complexity 6/10, reliability target 9/10, confidence 6/10 pending owning
+installation contract selections.
+
+### 14.6 Lane G — granular component replacement (P0)
+
+Owners: GM for composition semantics; LMU for one domain operation; consumer
+Host for grouping, actual resource owners and apply authorization. Reuse
+[cohort-preview.ts](../../tests/qualification/composed-document/hosts/cohort-preview.ts)
+and [runtime-host.ts](../../tests/qualification/composed-document/hosts/runtime-host.ts)
+as the existing TEST impact oracle. It already includes old/new plan bindings,
+scoped occurrences, artifact/state changes, reverse dependencies, owner units,
+retained generations, complete borrower census and cross-domain refusal.
+Do not write another graph compiler, promote this private fixture as public
+API or require incremental compiler internals. Existing 256-processor
+connected graph and independent domain results are different evidence.
+
+G0 contract: define a replacement unit by a cohesive capability and its
+native/canonical owners, not by folder, class, file or a mandatory one-to-one
+module/runtime mapping. A stable parent/transport/presentation facade depends
+on an explicit child port; the child can be a small independently selected
+unit. Mark construction-bound references versus stable compatible invocation
+facades in the actual owner design. Only a documented compatible stable facade
+permits a consumer instance to survive a provider change. Do not split an
+operation that requires one coherent closure.
+
+G1 compute the impact conservatively over actual old/new public GM plans,
+changed bindings/contract/implementation/bytes/config, root changes,
+reverse dependencies and unsplittable owner units. Require complete current
+borrower census including retained work and other domains. Incomplete facts,
+cross-domain atomic requirement, incompatible state or unknown custody refuse
+or explicitly select an existing coherent whole-domain replacement. A
+proposal must name changed, affected, retained, reused/borrowed and excluded
+units and explain why each is safe; never equate unchanged plan digest with
+unchanged executable.
+
+G2 first executable increment in the existing composed-document campaign:
+construct a stable outer GM parent once, inject one independently replaceable
+child through the existing narrow invocation facade, retain a distinct stable
+sibling/draft owner. Use actual independently wired Node and Chromium
+environments, existing LMU and real native resource probes. Hold old child
+work, update child A → B via existing reviewed Configure/preview/apply, new
+calls through the same parent use B, the held call finishes through A.
+Assert the actual parent and sibling object identities and construction
+counts stay unchanged, user draft/revision unchanged and old child native
+resource closes exactly once after settlement. A rejected/stale proposal
+preserves parent, sibling, state and current child. Close child without
+destroying the unrelated owner until its own parent closes. No new production
+entry, per-file reload or in-process module cache promise. The actual plan
+scope is one existing child activation domain inside a stable parent, not
+arbitrary incremental replacement inside an already unsplittable domain.
+
+G3 add a second independently constructed capability that truly depends on
+the first and requires cohort consistency. Use the existing impact oracle
+to distinguish safe stable-facade consumer from a captured generation
+dependency. If changing a provider forces rebuilding two children, admit
+one coherent owner group; do not coordinate independent commits and call
+them atomic. Reject incomplete borrower/retained census and stale reviewed
+plan; useful siblings survive. Test actual nontrivial graph only after G2
+proves the smaller seam. Extract a common impact helper only if two actual
+independent consumers require identical semantics and owner approves the
+surface.
+
+G4 qualify capacity and repeated update: bounded retained owners, work,
+preparation and evaluation count/bytes, 100/500 independent domains vs
+connected graph, no arbitrary Node ESM unloading. Measure actual acquisition,
+cutover, useful B and cleanup latency, unchanged instance counts, memory
+and resource plateau against same workload before/after. Use explicit budget
+and controlled realm rollover when necessary. Do not claim p99 or limitless
+operation without measured target profile.
+
+Acceptance: one parent with two meaningful independent components, exact
+affected set, stable parent/sibling state/identity, held A and useful B,
+refusals and exact native teardown, same behavior in Node/Chromium, no
+unintended re-evaluation. Later shared owner/cross-domain work requires
+additional owner evidence. Initial G2 estimate 0 production and 100–250
+TEST LOC. Full lane 700–1,800 production/integration only if actual missing
+seams emerge, 800–1,800 TEST LOC, complexity 6/10, reliability target 9/10,
+confidence 7/10.
+
+### 14.7 Lane U — live UI with retained interaction state (P0)
+
+Owners: UI Foundation owns neutral reusable interaction primitives, Frontend
+owns renderer/product UX and client state; Host owns update permission; LMU
+owns selected live operation. See [Frontend #8](https://github.com/agent-teams-ai/agent-teams-frontend/issues/8)
+and [headless/UI](../architecture/headless-plugins-and-ui.md). Do not choose
+React, a universal DSL, state library or native renderer merely because a
+fixture or old product uses it. Current renderer decision remains owner-owned.
+
+U0 contract first: semantic view/interaction identity and revision, required
+actions and inputs, useful outcomes and denied states; Host-owned state
+(draft, selection, scroll, focus, pending intent) with an explicit policy for
+retained/converted/discardable fields. UI-local ephemeral state may be
+reset only if the contract permits it. Stable shell and state owner outlive
+presentation generation. Use a native action identity with current receiver
+authorization; never let a DOM handle or plugin visibility act as a grant.
+Separate display revision from business/schema revision.
+
+U1 extend the existing actual DOM reference: keep a text draft, selection and
+stable shell; update one compatible presented child, rebind its supported
+actions, preserve another active region and user edits. Use an actual
+keyboard/input/selection/focus sequence and owned listener/resource witness.
+Demonstrate old result is ignored or explicitly surfaced according to the
+current intent policy; do not silently submit a different action.
+
+U2 select the first renderer-specific TEST adapter under Frontend/UI
+owner choice. Reuse existing library primitives and actual renderer
+composition; only replace the affected subtree, not the app root. Keep
+draft outside remounted generation through an explicit typed store/port,
+preserve focus/selection if supported and explain otherwise. Test actual
+unmount/finalization, pending async action, stale event, wrong capability
+revision, failed preparation, unknown result, disable and rollback.
+A full-page reload is not a passing live-UI result.
+
+U3 qualify supported presentation variants separately: Host-rendered
+semantic control first; optional custom trusted view when needed. Independently
+wired browser and Desktop hosts consume same supported behavior and target
+appropriate presentation. No arbitrary HTML/JS evaluation, universal schema,
+custom renderer or arbitrary DOM access for untrusted code. Accessibility:
+named controls, keyboard navigation, focus restoration, errors and announced
+status; record unsupported controls and preserve previous usable view.
+Test interaction, not screenshot equality alone.
+
+U4 actual user UX: “preview changes”, useful before/after sample, exact
+affected regions and state policy, approval/decline, progress with real
+facts, rollback/actionable failure, no loss of draft. Default safe path is
+single compatible component, do not force user to understand every native
+state. Advanced details show immutable revision/receipt and unsupported
+profile. Preserve no dependency from neutral UI into product backend.
+
+Estimated 900–2,000 integration, 1,000–2,200 TEST LOC after selected renderer
+reuse, complexity 6/10, reliability target 9/10, confidence 6/10. Actual
+product renderer adoption and hostile UI profiles separately owned.
+
+### 14.8 Lane A — agent-assisted change delivery (P0)
+
+Owner: existing product authoring/approval/execution contracts; EF artifact,
+GM composition, Host authority and LMU remain mechanism owners. Use the
+existing [Configure authoring reference](../../tests/qualification/composed-document/README.md#configure-authoring-in-an-already-running-host),
+its checked draft/preview/apply and source identity, then extend through
+actual built artifacts rather than create a parallel authoring engine.
+No new Agent Runtime or Keeper implementation while paused. First TEST uses
+one real finite build/verification adapter, not a fake LLM or unreviewed
+autonomous production execution. Ordinary source edits do not change serving
+code by themselves.
+
+A0 contract: immutable requested target and intent, source/draft revision,
+selected profile and owning boundary, exact base code and artifact identities,
+candidate/normalized config and proposed impact, validation evidence,
+current permission/basis, review/consent identity and original operation
+handle. Each is a separate owner fact; do not invent a universal JSON
+workflow envelope. Reuse exact plan/manifest/operation contracts. Bind review
+to the actual bytes and target; any material change requires recheck.
+An agent may prepare a draft but cannot grant itself execution permission.
+
+A1 choose bounded author task: “change document formatting and displayed
+toolbar label while the document is open.” First implement useful backend
+change and one separate presentation change through their existing ports.
+Use the existing agent-facing entry route, branch/patch and real strict
+typecheck/test/build in isolated workspace. Keep allowed files and commands,
+finite time/size limits, no production secrets/credentials in author
+environment. Build outputs are immutable; no unverified source import on
+production request path. Reuse node-or-bun for new finite commands where
+applicable, existing native exceptions at their owner.
+
+A2 verify captured artifact with EF, resolve actual GM plan and impact,
+check candidate against current contracts/schema and state owner, and
+produce an actionable preview with useful sample, affected scope,
+preserved state and fallback. Failure or declined approval leaves A
+available and retains editable draft. Review exact bytes/basis; no
+stale approval after concurrent edit/grant/head change.
+
+A3 authorized apply invokes actual Host lifecycle and original LMU operation.
+Observe fresh B while admitted A completes, unaffected components keep
+serving, client draft remains. Retain status/receipt for later reconciliation
+rather than blind retries. If agent requests replacement of itself, return
+accepted intent and let the existing separate executor own retirement;
+never await own teardown. Actual Runtime handoff needs explicit future
+owner authorization, not this TEST.
+
+A4 rollback with fresh authorized generation against current state; refuse
+wrong artifact/target, tamper, incompatible contract, unauthorized grant,
+stale preview and unknown publication. Retain original draft and failed
+result, show repair instructions. Restart reconstructs installed verified
+candidate and receipt with existing native owner.
+
+A5 prove full loop using real isolated source edit → compiler/build →
+verified installed artifact → authorized live activation → actual user
+behavior → restore/close. First agent automation can be a deterministic
+author action; do not label it autonomous model quality or human usability.
+Later actual agent entry uses these contracts with explicit authorization and
+retains audit. Two independent author-context runs; actual human trial
+[#46](https://github.com/agent-teams-ai/live-module-updates/issues/46) stays
+separate.
+
+Estimated 1,200–2,800 integration, 1,200–2,500 TEST LOC; complexity 7/10,
+reliability target 9/10, confidence 6/10. No new generic coding agent,
+workflow engine, IDE, approval service or source build platform.
+
+### 14.9 Lane Q — independent consumers and integration qualification (P0)
+
+Owner: shared foundation coordination at the existing LMU/EF references,
+with each actual consumer retaining its own profile. Qualify the foundation
+before real products. At least two independently wired Host implementations
+with different actual native authority/state/resource paths; not two
+configurations of one adapter. Reuse existing independent Node/Chromium
+environments, durable PostgreSQL and browser/Electron references where their
+claimed native profile applies. Additional renderer and actual product
+admission have separate gates.
+
+Q0 pin exact releases and package lock for the actual cohort, compile public
+declaration closure on selected TS7.0.2+ and supported Node, no producer
+source alias, mandatory optional-peer leakage or private fixture import.
+Capture immutable source, artifact digest/SRI, actual compiler/runtime,
+lock, platform and actual run. Test a fresh author route with useful
+outcome and actionable refusal.
+
+Q1 establish independent baseline: useful A, one held operation, unrelated
+sibling and native owner, state/draft/selection, current grants.
+Apply selected changed child; verify real useful B while A held, exact old
+and new output, unaffected sibling/state/native identity and exact release.
+Negative controls are handwritten independently of algorithm under test.
+
+Q2 joined lifecycle: invalid artifact/revision/target before acquisition,
+rejected grant/basis, failed readiness, lost ACK, old receiver denied, disable,
+rollback, remove and restart; actual native debt recovery and borrowed data
+survival. Observe physical resource/DOM/SQL state separately from API report.
+Each stronger profile needs its actual native experiment, not a copied row.
+
+Q3 performance and practicality: record cold installation/build time
+separately from ready-to-publish and publication-to-useful B, p50/p95 of
+a declared repeat workload, unaffected construction count, retained
+generations/resources and cleanup time. Compare same workload static,
+whole-domain and selected component replacement. No hard universal latency
+promise; establish candidate budget from observed real baseline and agree
+before broadening profile. Fail the specific bounded workload if its declared
+budget or useful invariant fails; do not inflate timeout to hide defect.
+
+Q4 independent reuse: one author supplies a new narrow capability contract
+without editing neutral cores; ordinary static consumer and live consumer
+compile/use the same semantics. Change only consumer A's exact pin and
+prove B's lock and behavior unchanged. No product migration or additional
+shared SDK until genuine repeated friction is measured. Human author
+time-to-first-plugin and broad scale qualification remain measured separately.
+
+Q5 source review, public API/contract compatibility, architecture and
+quality gates, exact installed artifact E2E, original native evidence,
+normal merge and resulting-main qualification. Publication only through
+existing trusted owner route; readback and installed consumers separate.
+Never add counts of nested reports to runner totals, turn skipped/queued
+into PASS, borrow old-head evidence after changed input or bypass gate.
+
+Estimated 400–1,200 integration, 800–1,800 TEST LOC, complexity 5/10,
+reliability target 9/10, confidence 7/10. Reuse existing campaigns, not
+another testing or reporting framework.
+
+### 14.10 Execution order, dependencies and ownership handoffs
+
+| Packet | Entry / concrete exit | Can progress independently |
+| --- | --- | --- |
+| K0 | This contract-first packet, owner/identity/failure matrix and author navigation; existing C0–C5 support evidence separated from proposals | Existing EF release and browser work, G2 reference, UI contract discussion |
+| K1 | EF E0–E5 / #97 and #108: published verified cohort and selected native portable join | G2 and U0/U1; no dependency on broad product Host |
+| K2 | G0–G2 stable-parent child update, actual native identity preservation and refusal | E1, H0, U0 |
+| K3 | H0–H4 finite trusted installed lifecycle with current actual owner; explicit recovery | U1/U2 within selected private profile, A0/A1 |
+| K4 | G3/G4 and U1–U3: affected cohort, actual view continuity and independent resource/state owners | A0/A1 and Q0/Q1 |
+| K5 | A1–A5 real artifact-backed agent-assisted apply, using K1–K4 as applicable | Q2–Q4 |
+| K6 | Q0–Q5 independent exact-artifact joined behavior, review, merge, main and public support record | Later real product owners select qualified subset |
+
+Use one existing owner PR per cohesive increment; no cross-owner branch
+fan-out merely to record a plan. Before beginning a lane, fetch current
+main/PR/issue, compare actual edited paths and check ongoing automation/agent
+ownership. Do not change the same source as another writer. A handoff
+records source, exact changed paths, contract authority, known defects,
+dependencies, remaining acceptance and one next action. Waiting on CI,
+publication or approval never blocks independent authorized work. Do not
+poll or rerun repeatedly.
+
+The six estimates above are residual engineering estimates, not LOC quotas:
+about 5,200–12,600 production/integration and 6,100–13,100 TEST LOC before
+deduplicating shared fixtures; uncertainty about product/SPI and renderer
+decisions is material. The earlier 6,500–14,000 estimate was before finding
+the existing private impact oracle and Configure/native reference. Count shared
+Host/fixture work once, revise from actual measured gaps after K2, no code
+solely to reach an estimate. Prefer 0 production LOC where the providing API
+already expresses the behavior. Overall complexity 7/10, target reliability
+9/10 within the selected envelope, estimate confidence 6/10. No claim of
+universal production readiness follows from the estimate.
+
+### 14.11 Review checklist and stop conditions
+
+Perform separate review passes, preserving concrete findings and corrections
+in the owning PR/plan, not ceremonial votes.
+
+1. Contract and ownership: compare actual public APIs, accepted ADRs and
+   immutable identities. Remove duplicate authority, graph, grant or lifecycle
+   responsibility; do not turn proposed SPI into accepted.
+2. Compatibility and granularity: distinguish stable facade vs captured
+   dependency, state schema vs code revision, changed artifacts with same
+   plan, exact borrower census and cross-domain refusal. Whole-domain
+   fallback is honest; do not implement arbitrary fine-grained reload.
+3. Lifecycle and recovery: old work, real receiver fences, unknown/receipt,
+   actual owner disposal, restart, rollback/retained state, finite limits.
+   A new call, publication and useful adoption are separate facts.
+4. UX and agent authoring: clear contract selection and small example, exact
+   before/after preview, user draft, accessible interaction, no dangerous
+   automatic retry or hidden permission. Remove needless configuration and
+   package ceremony.
+5. Architecture and quality: Clean Architecture, SOLID, DRY, actual FMS/CMS,
+   strict public declarations and owner-qualified peers, no new runtime
+   dependency, no unused generic interface, preserve normal checks.
+6. E2E truth: real installed bytes, exact inputs and independent negative
+   controls; no fake human result, source-only native proof or publication
+   inferred from a merged plan. Review final SHA and resulting main.
+
+A lane ends at useful positive and rejecting acceptance for its selected
+contract with reviewed implementation and delivery; do not add a new profile
+or more test variants just to make the programme look bigger. The full
+foundation checkpoint ends only when the six selected lanes have a usable
+contract, actual implementation and independent joined evidence or an
+explicitly owner-resolved unsupported mode. Broader “everything updates”
+requires separate selected profiles for incompatible substrate replacement,
+distributed coordination, hostile code, long-lived provider handoff and
+migration. Do not promise these under the finite trusted profile.
+
+### 14.12 Initial source review and implementation start
+
+Contract pass found an existing inert impact oracle, Configure checked
+preview/apply, whole-closure and independent-domain tests, actual native
+durable recovery and signed Node lifecycle. Reuse them; no replacement graph
+compiler, public generic SPI, duplicate registry, or new application runtime.
+Ownership pass separates product grant/state policy, GM plans, EF artifacts,
+LMU operation, UI interaction state and agent delivery; preserves paused
+Runtime/Keeper and pending renderer/product decisions. DX pass establishes
+early adoption of qualified public contracts and one agent entry route
+instead of mandatory new SDK. Review exposes the specific first missing
+G2 discriminator: an unchanged stable parent with an independently replaceable
+child and retained sibling ownership, not another test of two isolated
+whole-document domains. The next implementation commit must exercise that
+seam through installed libraries and both existing native environments.
+
+This records initial source/plan review and its scope corrections, not
+executed new E2E. Remaining reviews use actual implementation and receipts.
