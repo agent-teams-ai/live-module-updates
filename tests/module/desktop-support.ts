@@ -49,7 +49,7 @@ async function install(owner: HostClient, selection: InstallationSelection): Pro
     expectedHead: state.head, basis: state.basis, action: "install", installation: selection };
   const receipt = record(await owner.call("manage", { request })); assert.equal(receipt["status"], "applied");
 }
-export async function seedDesktop(campaign: Campaign, native: DesktopCampaign, input: InstalledCaseInputs, domain: string): Promise<DesktopSetup> {
+export async function seedDesktop(campaign: Campaign, native: DesktopCampaign, input: InstalledCaseInputs, domain: string, installSuccessor = true): Promise<DesktopSetup> {
   const directory = join(campaign.directory, domain); await mkdir(directory, { recursive: true, mode: 0o700 });
   const stagingRoot = join(directory, "verified"); await mkdir(stagingRoot, { mode: 0o700 });
   const documentPath = join(directory, "document.json"); const documentBytes = Buffer.from(JSON.stringify(document) + "\n");
@@ -57,16 +57,24 @@ export async function seedDesktop(campaign: Campaign, native: DesktopCampaign, i
   const installed = { ...input.config, document: documentPath, stagingRoot };
   const cold = await launch(campaign, domain, { installed }); assert.equal((await cold.ready()).enabled, false);
   await install(cold, { artifactId: "artifact/A", sourceId: "source/A", generation: "A", reference: input.artifacts.plain });
-  await install(cold, { artifactId: "artifact/B", sourceId: "source/B", generation: "B", reference: input.artifacts.marked });
+  if (installSuccessor) {
+    await install(cold, { artifactId: "artifact/B", sourceId: "source/B", generation: "B", reference: input.artifacts.marked });
+  }
   const state = parseState(record(await cold.call("inspect"))["state"]);
   assert.equal(record(await cold.call("manage", { request: { domainId: domain, attemptId: "enable/A", expectedHead: state.head,
     basis: state.basis, action: "enable", sourceId: "source/A" } }))["status"], "applied");
   assert.equal(record(await cold.call("installed"))["evaluations"], 0); await cold.finish();
-  const endpoint = { path: join(native.directory, domain + ".sock"), credential: randomBytes(32).toString("hex") };
+  return configureDesktop(campaign, native, { domain, installed, documentBytes });
+}
+/** The native UI observes an existing installed owner; it never creates another authority. */
+export async function configureDesktop(campaign: Campaign, native: DesktopCampaign,
+  existing: Pick<DesktopSetup, "domain" | "installed" | "documentBytes">): Promise<DesktopSetup> {
+  const directory = join(campaign.directory, existing.domain);
+  const endpoint = { path: join(native.directory, existing.domain + ".sock"), credential: randomBytes(32).toString("hex") };
   assert.ok(Buffer.byteLength(endpoint.path) <= 100);
   const configPath = join(directory, "desktop.json");
-  await writeFile(configPath, JSON.stringify({ version: 1, domainId: domain, endpoint, userData: join(directory, "view-state") }), { mode: 0o600 });
-  return { domain, installed, documentBytes, endpoint, configPath };
+  await writeFile(configPath, JSON.stringify({ version: 1, domainId: existing.domain, endpoint, userData: join(directory, "view-state") }), { mode: 0o600 });
+  return { ...existing, endpoint, configPath };
 }
 export async function bootDesktopHost(campaign: Campaign, setup: DesktopSetup, incompleteInitialRelease = false): Promise<HostClient> {
   const owner = await launch(campaign, setup.domain, { installed: setup.installed, management: setup.endpoint, incompleteInitialRelease });
@@ -148,4 +156,10 @@ export async function reviewed(page: Page, generation: string) {
 export async function unchangedData(setup: DesktopSetup, page?: Page): Promise<void> {
   assert.deepEqual(await readFile(setup.installed.document), setup.documentBytes);
   if (page !== undefined) { assert.equal(await page.getByLabel("Draft notes", { exact: true }).inputValue(), personalDraft); }
+}
+
+export async function originalReceipt(page: Page, attempt: string) {
+  await page.locator("#operations li").filter({ hasText: attempt }).getByRole("button", { name: "Original receipt", exact: true }).click();
+  await page.locator("#status").filter({ hasText: /^known$/u }).waitFor();
+  const observed = record(JSON.parse(string(await page.locator("#receipt").textContent()))); assert.equal(observed["attemptId"], attempt); return observed;
 }

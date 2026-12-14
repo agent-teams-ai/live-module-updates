@@ -284,6 +284,62 @@ the preview stale. Unrelated domains continue useful work, and the original A
 resource remains until A's real work settles. No preview grants permission or
 instructs another owner to dispose a resource.
 
+## Live UI: retained interaction (U1, private browser reference)
+
+The browser-only `live-ui-retained-interaction` case uses the same installed
+archive/compiler inventory and actual Chromium route, not a separate renderer.
+Playwright enters an ordinary draft with keyboard input, selects five
+characters and holds the original summary action while the user approves a
+reviewed Configure change. The stable shell and sibling owner retain their
+DOM identity, input value, selected range and focus. Only the action
+presentation is replaced; its exact old listener is removed. A useful
+successor action reaches the current native receiver while A is held. The
+original denied completion cannot overwrite the successor's visible status.
+Both original and successor listeners and native resources are separately
+checked for exact teardown, and the sibling is used before and after cutover.
+
+The owner-held interaction revision is distinct from the artifact generation
+and the business revision. This narrow TEST proves no product renderer,
+general UI schema, remote/untrusted component loader, durable draft recovery
+or renderer-specific remount guarantee. The actual `live-ui-chromium.json`
+report and exact-head native gates, not the source itself, are acceptance.
+
+### Reviewed live interaction (U4 partial)
+
+The same browser witness now exercises native labeled controls rather than a
+synthetic approval event. An oversized title prefix produces the real Configure
+remediation and leaves the previous generation available. The user previews the
+actual current output and a separately labeled candidate sample, sees the
+affected summary region and retained draft policy, declines without publication
+or acquisition, then reviews again. Editing a reviewed title invalidates the
+presentation pointer, so a stale keyboard action cannot apply or change the
+retained draft. Control+Enter on the focused draft is an
+accessible explicit approval shortcut; the ordinary Apply button represents
+the same one-use presentation pointer. Neither DOM event confers authority:
+only the existing Host applies the exact reviewed preview. Invalid/declined
+reviews never activate, and only actual publication changes the announced
+status. Draft and selection survive the same U1 child cutover. The prior
+generation's late response cannot overwrite the successor status.
+
+The panel is a private reference for the existing trusted semantic profile,
+not a generic renderer, public UI contract, approval service or autonomous
+agent. It does not establish a user-facing rollback UI or a renderer-specific
+adapter; those remain separate acceptance. No new platform dependency.
+
+### Bounded component comparison (G4/Q3)
+
+The native `component-replacement-comparison` case measures the same useful
+document summary and outer draft graph with five samples each: static direct
+GM assembly, full quiescent root close/rebuild with explicit draft restore,
+and selected child replacement through the real LMU Host. It records raw
+timings and nearest-rank p50/p95, actual construction and native acquisition
+counts, publication and drain observations, and physical cleanup. The same
+fixture reports in Node and Chromium; the workload and values are fixed,
+not a benchmark SLA. The whole-root case is an in-process rebuild, not a
+durable process restart. The static path uses a narrow TEST adapter over the
+real GM summary root, no LMU runtime or publication receipt. Existing held
+work G3 and large-coherent/domain scale proofs remain distinct.
+
 ## Isolated build and execution
 
 From the repository root, with the frozen root dependency cohort installed:

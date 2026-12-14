@@ -4495,3 +4495,164 @@ The implementation review also preserves the original scenario failure if
 joining a held invocation itself rejects. It keeps the held work joined
 without replacing the primary cause. Source-review correction only; the
 fresh native installed campaigns are the execution gate.
+
+
+### 14.15 G3 — actual dependent closure and stable outer owner (successor candidate)
+
+The G2 native receipt is tied to #81 at `97aeba15`. Do not rewrite that
+green head merely to strengthen the witness. This successor extends the
+same maintained case after its normal acceptance; no new coordinator,
+graph compiler, public impact API, or per-file reload.
+
+- **C0/C1 boundary:** reuse the actual composed child closure and its
+  independently declared Format → Export → Summary dependencies. The
+  parent consumes the stable Invocation capability and owns its separate
+  draft. The parent is not a borrower of an inner generation. The actual
+  captured dependent capability belongs to the same coherent child owner.
+- **C2 impact:** combine the actual admitted and candidate GM plans with
+  the actual outer GM plan. The borrowed canonical document and stable
+  outer invocation facade have distinct owner units and an explicit
+  census. Omitting the known outer borrower must refuse; a complete
+  supplied census is not proof of undiscovered global borrowers.
+  Change exactly Format; reverse dependencies are Format, Export and
+  Summary; expand to the generation-owned Document and Delivery. Exclude
+  the borrowed canonical state and stable shell/draft/facade. Compare
+  the reviewed Host affected set to this combined TEST oracle.
+- **C3/C4 useful behavior:** hold an A view and an A nested Summary through
+  the same stable parent. The fresh B returns the new configured text
+  while both A roots remain owned. Resume both: original view returns its
+  original result; the nested Summary actually invokes the captured A
+  formatter/export chain, then the stale effect is refused by the receiver.
+  Require handwritten exact A output, exact A/B evaluation counts, two
+  actual publication deliveries, retained draft/parent/sibling identities,
+  and the same exact native release and parent shutdown guarantees as G2.
+  Join both original promises even on error; retain primary cause.
+- **C5 acceptance:** actual installed Node24/26 and Chromium reports with
+  the existing exact case census and all negative controls. Retain the
+  combined plan, expected scope, omission refusal, captured trace and
+  physical retirement. Do not equate source review with native execution
+  or claim a product-level cross-domain atomic protocol.
+
+G4 reuse: the existing domain-scale workload already measures 100/500
+independent authorities and native descriptors, and coherent graph
+qualification separately measures 259 entries/513 edges. Do not recreate
+either workload or use these results to promise unrestricted replacement.
+The remaining measurement gap is a like-for-like static vs whole-domain vs
+selected-component benchmark for a declared practical profile; select and
+measure a concrete comparison before inventing universal latency budgets.
+
+Estimate for this G3 increment: 0 production LOC, about 100 fixture lines
+and 40 plan lines. Complexity 5/10, target reliability 9/10 for the
+selected trusted finite profile, confidence 7/10 before native evidence.
+Source passes: exact providing APIs and graph/owner facts; then original
+work and cleanup, census completeness, fixture limits and no repeated G2
+implementation. No product renderer, Runtime/Keeper, package or policy change.
+
+
+### 14.16 G4/Q3 — comparable bounded graph workload (integration candidate)
+
+Use the same installed three-selection outer GM parent/draft and authored
+Document → Format → Export → Summary closure with actual native state and
+resources. Compare three distinct, explicitly named profiles:
+
+- Static: direct GM construction with the final marked provider, without LMU
+  runtime, then the same useful summary workload and original resource close.
+- Whole-root: ordinary plain static graph; close its original entire child and
+  parent/draft owners, reconstruct the marked graph in a new finite native
+  domain and explicitly restore the captured draft. This is same-process
+  quiescent reconstruction, not an atomic live replacement or restart-safe
+  storage migration. Construction counts include both real roots.
+- Selected-child: ordinary actual LMU Host, same outer GM parent and draft;
+  original preview and apply to marked B. Observe first publication, useful B,
+  actual A drain and one original release; parent/draft remain the same.
+
+Five fresh samples per profile, rotate order, 16 actual useful summaries per
+sample. Report raw durations and nearest-rank p50/p95, separate construction,
+review, apply-to-publication, publication-to-useful, post-useful wait for
+original drain, and physical cleanup. The
+whole-root interruption includes close/rebuild/restore/first useful output.
+The post-useful wait is not total predecessor retirement latency: a quiescent
+predecessor may already have drained. The static profile has no update or
+publication latency. The actual `fixture-timing.json` records producer build
+and staging (including producer intermediate installs), the isolated cold
+consumer install, and installed compile/quality time separately. Do not
+confuse those setup costs with the already-installed runtime operations.
+Every summary must deliver the handwritten exact bytes through its actual
+receiver, the draft must remain correct, native acquisitions and owner counts
+must match the selected profile, and final physical resources close exactly.
+The existing timeout is unchanged, no universal SLA inferred from five
+samples or a synthetic graph. Retain separate actual Node and Chromium
+measurements; do not merge their distributions or count them as independent
+product integrations.
+
+No new production API, registry, graph resolver, benchmark framework or
+runtime option. Static comparison's narrow test adapter supplies only the
+summary call to the existing outer slot, never a fake LMU receipt. Existing
+G2/G3 overlapping in-flight and Q scale workloads remain separate proofs.
+After one integrated exact-head run, use the observed distribution to select
+any later performance target; no speculative latency threshold.
+
+
+### 14.17 Integration checkpoint — one follow-through PR
+
+The normal #81 squash merge was accepted as `d9c9253c` after exact
+`97aeba15` checks and source review. GitHub's live ruleset returned effective
+owner approval exception `always` for the authenticated owner; identity and
+native-quality rulesets remained non-bypassable. Read back the exact merge
+and tree equality; resulting-main native qualification remains separate.
+
+Consolidate the existing #82/#83/#84 follow-ups into the G3 successor #85,
+retarget it onto actual main, and preserve the original source-bound
+receipts. Source overlaps in composed census/README and PostgreSQL runner
+were disjoint; preserve both author/rollback census and actual UI byte
+check. No second implementation, new production dependency or relaxed gate.
+The older separate native reports are useful diagnostic witnesses, not
+qualification of the combined source. Close the superseded PRs only after
+actual integrated acceptance and resulting-main evidence.
+
+Existing exact independent witnesses: [U4 on #82](https://github.com/agent-teams-ai/live-module-updates/pull/82),
+[A5 on #83](https://github.com/agent-teams-ai/live-module-updates/pull/83),
+[H4/A4 on #84](https://github.com/agent-teams-ai/live-module-updates/pull/84),
+[G3 on #85](https://github.com/agent-teams-ai/live-module-updates/pull/85).
+EF [#109](https://github.com/agent-teams-ai/extension-foundation/pull/109)
+and [#108](https://github.com/agent-teams-ai/extension-foundation/issues/108)
+retain their separate contract/release/browser ownership; current frontend
+renderer decision and product adoption remain outside this TEST integration.
+
+
+### 14.18 Q4 — independent ordinary archive selections
+
+Use the original and changed author packages from the joined A5 journey.
+Two clean ordinary consumers install the original package independently,
+with closed lock graphs and strict installed declaration compilation. Only
+consumer A is repinned to the edited immutable archive; B is compiled and
+executed again without reinstall or lock mutation. Assert B's manifest,
+lock bytes, source, installed declarations/implementation and actual output
+are unchanged. A must retain the same public declaration and unchanged
+consumer source, receive the exact new compiled implementation and useful
+uppercase result. Match A's emit to the signed executable prefix used by
+the real Desktop Host. These are ordinary file-archive TEST selections;
+no global dependency update, package publication or supported product
+migration is implied. Retain actual before/after locks and package/source
+identities in the existing author evidence packet. Require native TS7.0.2
+and Node24/26; a local older-toolchain preflight is not that acceptance.
+
+
+### 14.19 H4/U4 — reviewed rollback using the native management view
+
+Reuse the existing durable PostgreSQL rollback row and its actual sandboxed
+Desktop management consumer. No new authority, renderer framework, runtime
+or rollback API. The separate installation owner prepares C from verified
+A bytes; the existing UI can review an installed selection, not invent an
+installation. In the reopened B Host, selecting spent A must refuse without
+intent or acquisition and show actionable fresh-selection guidance. C's
+review shows the actual matching digest as a display fact; a fresh current
+review/authority, not the prior grant or bytes, permits activation. Keep the
+same real useful C result, held B outcome and exact native retirement, then
+read the canonical original receipt through the UI. Reopen the Host and
+actual Desktop, verify the same receipt, retained local draft and canonical
+user bytes. The UI receipt hash is computed from the original SQL record,
+not a separately serialized response projection. Retain the existing
+backend disabled, stale basis and exact replay oracles. This is the
+selected private native reference; the real product renderer and installation
+management remain their owners' decisions.

@@ -23,7 +23,7 @@ const expectedCases = [
   "external-parent-held-shutdown", "external-parent-cleanup-debt", "captured-original-native-owner",
   "failed-root-retains-recovery", "initial-schema-before-acquisition", "initial-schema-during-preparation",
   "unknown-original-factory", "bounded-work", "bounded-candidates", "bounded-retention",
-  "finite-session-history", "independent-domains", "stable-parent-child-replacement",
+  "finite-session-history", "independent-domains", "stable-parent-child-replacement", "component-replacement-comparison",
   "preview-plan-facts", "preview-same-plan", "preview-current-census",
   "configure-invalid-repair-useful", "configure-immutable-config-equal-plan", "configure-monotonic-edit-and-owner-preview",
   "configure-late-preview-cannot-revive", "configure-used-generation-needs-fresh-edit", "configure-original-failure-and-manual-repair",
@@ -195,6 +195,16 @@ await test("one installed composed module closure qualifies in Node and Chromium
       await writeFile(join(fixture.destination, "browser-version.json"), JSON.stringify({ ...pin, actualVersion: browser.version() }, null, 2) + "\n");
       await campaign(fixture, "chromium", (consumer, options) => runComposedChromium({ browser, consumer,
         artifactInputs: fixture.artifactInputs, packageNames: expectedPackages, ...(options === undefined ? {} : { run: options }) }));
+      const original = await composedInventory(fixture.consumer);
+      const ui = await runComposedChromium({ browser, consumer: fixture.consumer, artifactInputs: fixture.artifactInputs,
+        packageNames: expectedPackages, run: { caseName: "live-ui-retained-interaction" } });
+      await writeFile(join(fixture.destination, "live-ui-chromium.json"), JSON.stringify({ ...fixture.identities,
+        target: "chromium", report: ui, installedInputInventorySha256: digest(JSON.stringify(original)) }, null, 2) + "\n");
+      requirePassed(ui, ["live-ui-retained-interaction"]);
+      assert.ok(typeof object(ui["received"])["/out/live-ui-case.js"] === "string", "actual browser must execute the installed-input UI case");
+      assert.ok(typeof object(ui["received"])["/out/live-ui-review.js"] === "string", "actual browser must execute the reviewed interaction panel");
+      assert.deepEqual(await composedInventory(fixture.consumer), original);
+      await verifyArchives(fixture);
     } finally { await browser.close(); }
   });
 });

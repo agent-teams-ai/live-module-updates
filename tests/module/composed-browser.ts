@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
-import type { Browser } from "playwright";
+import type { Browser, Page } from "playwright";
 import type { prepareComposedFixture } from "./composed-fixture.ts";
 import type { ComposedRunOptions } from "./composed-mutants.ts";
 import { javascriptInventory } from "./operation-fixture.ts";
@@ -81,6 +81,71 @@ export async function composedBrowserPin() {
     launch: Object.freeze({ browser: "chromium", headless: true, selection: "Playwright pinned default" }) });
 }
 
+async function waitForLiveUiStage(page: Page, stage: string): Promise<void> {
+  await page.waitForFunction(expected => document.querySelector("#live-ui-shell")?.getAttribute("data-stage") === expected
+    || document.documentElement.dataset["complete"] === "yes", stage);
+  if (await page.evaluate(() => document.documentElement.dataset["complete"] === "yes")) {
+    throw new Error("Live UI completed before stage " + stage);
+  }
+}
+
+async function waitForReviewState(page: Page, state: string): Promise<void> {
+  await page.waitForFunction(expected => document.querySelector("#live-ui-review")?.getAttribute("data-state") === expected
+    || document.documentElement.dataset["complete"] === "yes", state);
+  if (await page.evaluate(() => document.documentElement.dataset["complete"] === "yes")) {
+    throw new Error("Live UI completed before review state " + state);
+  }
+}
+
+async function driveReview(page: Page): Promise<void> {
+  const title = page.getByRole("textbox", { name: "Summary title prefix", exact: true });
+  const preview = page.getByRole("button", { name: "Preview changes", exact: true });
+  const confirm = page.getByRole("button", { name: "Apply reviewed changes", exact: true });
+  await title.fill("x".repeat(129)); await preview.click();
+  await waitForReviewState(page, "invalid");
+  assert.match(await page.locator("#live-ui-review-status").innerText(), /Shorten this prefix to at most 128 UTF-8 bytes/u);
+  assert.equal(await confirm.isDisabled(), true);
+  assert.equal(await title.inputValue(), "x".repeat(129));
+  await title.fill("Memo r"); await preview.click(); await waitForReviewState(page, "ready");
+  assert.equal(await page.locator("#live-ui-review-sample").innerText(), "Current output:\nDocument r0\nseed\nCandidate sample:\nMemo r0\n→ Preview text");
+  assert.equal(await page.locator("#live-ui-review-scope").innerText(), "Changes: summary action. Keep: document draft, selection and unrelated action.");
+  await page.getByRole("button", { name: "Decline changes", exact: true }).click();
+  await waitForReviewState(page, "declined");
+  assert.equal(await confirm.isDisabled(), true);
+  assert.equal(await page.locator("#live-ui-action").innerText(), "Summarize A");
+  assert.equal(await title.inputValue(), "Memo r");
+  await preview.click(); await waitForReviewState(page, "ready");
+  await title.fill("Unreviewed r"); await waitForReviewState(page, "edited");
+  assert.equal(await confirm.isDisabled(), true);
+  // A stale keyboard action cannot apply a previous review or edit the draft.
+  await page.locator("#live-ui-draft").press("Control+Enter");
+  assert.equal(await page.locator("#live-ui-action").innerText(), "Summarize A");
+  assert.equal(await page.locator("#live-ui-draft").inputValue(), "draft from keyboard");
+  await title.fill("Memo r"); await preview.click(); await waitForReviewState(page, "ready");
+  assert.equal(await confirm.isEnabled(), true);
+}
+
+/** Drive real native review, input, keyboard approval, focus and selection. */
+async function driveLiveUi(page: Page): Promise<void> {
+  await waitForLiveUiStage(page, "ready");
+  await page.locator("#live-ui-action").click();
+  await waitForLiveUiStage(page, "held");
+  const draft = page.locator("#live-ui-draft");
+  await draft.click(); await draft.pressSequentially("draft from keyboard");
+  await driveReview(page);
+  assert.equal(await draft.inputValue(), "draft from keyboard");
+  await page.locator("#live-ui-sibling").click();
+  await draft.click(); await draft.press("Home");
+  for (let index = 0; index < 5; index += 1) { await draft.press("Shift+ArrowRight"); }
+  await draft.press("Control+Enter");
+  await waitForLiveUiStage(page, "updated");
+  assert.equal(await draft.evaluate(element => document.activeElement === element), true);
+  assert.equal(await page.locator("#live-ui-review-status").innerText(), "Reviewed changes applied");
+  await page.locator("#live-ui-action").click();
+  await waitForLiveUiStage(page, "fresh");
+  await page.locator("#live-ui-sibling").click();
+}
+
 export async function runComposedChromium(options: {
   readonly browser: Browser;
   readonly consumer: string;
@@ -136,6 +201,15 @@ export async function runComposedChromium(options: {
       responseFlights.push(flight);
     });
     await page.goto(origin);
+    if (runOptions.caseName === "live-ui-retained-interaction") {
+      try { await driveLiveUi(page); }
+      catch (cause) {
+        // Preserve the exact browser-case failure, but never accept a failed driver on a passed case.
+        if (!await page.evaluate(() => document.documentElement.dataset["complete"] === "yes")) { throw cause; }
+        const original = object(JSON.parse(await page.locator("#result").innerText()));
+        if (original["status"] !== "rejected") { throw cause; }
+      }
+    }
     await page.waitForFunction(() => document.documentElement.dataset["complete"] === "yes", undefined, { timeout: 30_000 });
     await Promise.all(responseFlights);
     assert.deepEqual(pageErrors, [], "browser import/setup failed before a case oracle");

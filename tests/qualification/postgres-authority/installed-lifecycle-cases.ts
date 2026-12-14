@@ -14,7 +14,7 @@ import { parseState, record, string, type HostConfig, type InstalledHostConfig }
 import { eventually, launch, number, originalIntent, processState, state, useful, type Campaign, type HostClient } from "./scenario-support.ts";
 import type { EvidenceRow } from "./scenarios.ts";
 
-export type { InstalledCaseInputs } from "./installed-plugin-assertions.ts";
+export { liveAsset, releasedAsset, type InstalledCaseInputs, type Inventory } from "./installed-plugin-assertions.ts";
 interface Document { readonly revision: number; readonly text: string }
 interface Setup { readonly domain: string; readonly installed: InstalledHostConfig; readonly bytes: Buffer }
 type Action = { readonly action: "install"; readonly installation: InstallationSelection }
@@ -65,7 +65,7 @@ async function paths(campaign: Campaign, input: InstalledCaseInputs, domain: str
   await writeFile(path, bytes, { flag: "wx", mode: 0o600 });
   return { domain, installed: { ...input.config, stagingRoot, document: path }, bytes };
 }
-async function boot(campaign: Campaign, setup: Setup, options: Partial<Pick<HostConfig, "incompleteInitialRelease" | "failInstalledPreparation" | "processCohort" | "maxAttempts" | "history">> = {}) {
+async function boot(campaign: Campaign, setup: Setup, options: Partial<Pick<HostConfig, "incompleteInitialRelease" | "failInstalledPreparation" | "processCohort" | "maxAttempts" | "history" | "management">> = {}) {
   const owner = await launch(campaign, setup.domain, { installed: setup.installed, ...options });
   const initial = await owner.ready(); assert.equal(initial.profile, "signed-document"); return { owner, initial };
 }
