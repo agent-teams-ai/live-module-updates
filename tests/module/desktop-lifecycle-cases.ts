@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { access, readdir, stat } from "node:fs/promises";
 import { join } from "node:path";
 import type { Page } from "playwright";
-import type { InstalledCaseInputs } from "../qualification/postgres-authority/installed-lifecycle-cases.ts";
+import { installedCaseSupport, type InstalledCaseInputs } from "../qualification/postgres-authority/installed-lifecycle-cases.ts";
+import type { DesktopAuthorCandidate } from "./desktop-author-edit.ts";
 import { parseUpdatePreview } from "../qualification/postgres-authority/management.ts";
 import { nativeDescriptors } from "../qualification/postgres-authority/process-fixture.ts";
 import { record, string } from "../qualification/postgres-authority/protocol.ts";
@@ -29,7 +30,7 @@ async function releasedAsset(owner: HostClient, identity: { readonly dev: bigint
   }));
   assert.equal(matches.some(Boolean), false); await assert.rejects(access(path), { code: "ENOENT" });
 }
-async function quiescentRemoval(campaign: Campaign, native: DesktopCampaign, input: InstalledCaseInputs,
+async function quiescentRemoval(campaign: Campaign, native: DesktopCampaign, expected: string,
   setup: Awaited<ReturnType<typeof seedDesktop>>) {
   const owner = await bootDesktopHost(campaign, setup); const { session, page } = await startDesktop(native, setup);
   await unchangedData(setup, page);
@@ -41,21 +42,50 @@ async function quiescentRemoval(campaign: Campaign, native: DesktopCampaign, inp
   assert.equal(invocation["status"], "refused"); await unchangedData(setup, page);
   const receipt = record(JSON.parse(string(await page.locator("#receipt").textContent())));
   const exit = await closeDesktop(session); await owner.finish();
-  return { receipt, exit, usefulBeforeRemoval: formatted(input, "marked"), userBytesUnchanged: true };
+  return { receipt, exit, usefulBeforeRemoval: expected, userBytesUnchanged: true };
 }
 
-export async function desktopJourney(campaign: Campaign, native: DesktopCampaign, input: InstalledCaseInputs): Promise<unknown> {
-  const setup = await seedDesktop(campaign, native, input, "desktop-journey"); const owner = await bootDesktopHost(campaign, setup);
+/** Authoring is a separate finite build while the actual Desktop and original Host are open. */
+async function installAuthoredSuccessor(owner: HostClient, page: Page, input: InstalledCaseInputs,
+  prepare: () => Promise<DesktopAuthorCandidate>) {
+  const before = await installedCaseSupport.inventory(owner);
+  assert.equal(before.installations.length, 1);
+  const authored = await prepare();
+  await readUseful(page, formatted(input, "plain"));
+  const selected = installedCaseSupport.selection(authored.reference, "B");
+  const request = await installedCaseSupport.request(owner, "install/B", { action: "install", installation: selected });
+  const receipt = await installedCaseSupport.management(owner, request);
+  const after = await installedCaseSupport.inventory(owner);
+  assert.equal(after.evaluations, before.evaluations, "cold signed author installation must not evaluate the new code");
+  const installed = after.installations.find(row => row["generation"] === "B");
+  assert.ok(installed); assert.deepEqual(installed["reference"], authored.reference);
+  const cold = after.acquisitions.find(row => row["purpose"] === "install" && row["generation"] === "B");
+  assert.ok(cold); assert.equal(cold["disposition"], "disposed");
+  assert.deepEqual(cold["currentCleanup"], { complete: true, settled: true, assetReleased: true, stagingCleared: true });
+  await assert.rejects(access(string(cold["path"])), { code: "ENOENT" });
+  await refresh(page);
+  return { ...authored, receipt, cold };
+}
+
+export async function desktopJourney(campaign: Campaign, native: DesktopCampaign, input: InstalledCaseInputs,
+  prepare: () => Promise<DesktopAuthorCandidate>): Promise<unknown> {
+  const setup = await seedDesktop(campaign, native, input, "desktop-journey", false); const owner = await bootDesktopHost(campaign, setup);
   const sibling = await launch(campaign, "desktop-independent"); await sibling.ready();
   const { session, page } = await startDesktop(native, setup); await readUseful(page, formatted(input, "plain"));
   await page.getByLabel("Draft notes", { exact: true }).fill(personalDraft);
   const asset = await bootstrapAsset(owner); const path = string(asset["path"]);
+  const authored = await installAuthoredSuccessor(owner, page, input, prepare);
+  await unchangedData(setup, page);
+  assert.ok((await nativeDescriptors(owner.native.pid, path)).length > 0, "authoring must preserve the original physical owner");
+  // Keep the existing finite observation budget: build and cold verification
+  // happen while A serves; only the live activation overlaps held A work.
   const held = owner.call("invoke", { text: "retained signed document", hold: "desktop-old-A" }); await owner.event("invoke-held", { name: "desktop-old-A" });
   const preview = parseUpdatePreview((await reviewed(page, "B"))["preview"]); assert.equal(preview.binding?.sourceId, "source/B");
+  assert.deepEqual(preview.artifact, { artifactId: "artifact/B", digest: authored.reference.digest });
   await page.getByRole("button", { name: "Apply reviewed update", exact: true }).click();
   await eventually("Desktop selected B is actually visible", () => view(owner), value =>
     record(record(value["canonical"])["head"])["generationId"] === "B" && record(value["visibility"])["current"] === true);
-  await refresh(page); await readUseful(page, formatted(input, "marked")); await unchangedData(setup, page); await useful(sibling, "A");
+  await refresh(page); await readUseful(page, authored.expected); await unchangedData(setup, page); await useful(sibling, "A");
   assert.ok((await nativeDescriptors(owner.native.pid, path)).length > 0, "actual held A asset was prematurely released");
   assert.match(string(await page.locator("#runtime-facts").textContent()), /A · retained · pending work 1/u);
   await page.screenshot({ path: join(native.destination, "signed-update-held-old.png"), fullPage: true });
@@ -75,8 +105,9 @@ export async function desktopJourney(campaign: Campaign, native: DesktopCampaign
   assert.deepEqual(record(close["management"]), { phase: "closed", owned: false, connections: 0, calls: 0,
     lanes: { read: 0, update: 0, safety: 0 }, failed: false });
   await assert.rejects(access(setup.endpoint.path), { code: "ENOENT" });
-  const removed = await quiescentRemoval(campaign, native, input, setup); await useful(sibling, "A"); await sibling.finish();
-  return { preview, receipt, removed, actualHeldAssetRetained: true, siblingPid: sibling.native.pid, independentUserDraft: true };
+  const removed = await quiescentRemoval(campaign, native, authored.expected, setup); await useful(sibling, "A"); await sibling.finish();
+  return { preview, receipt, removed, authored: authored.evidence, coldInstallation: authored.receipt, coldCleanup: authored.cold,
+    actualHeldAssetRetained: true, siblingPid: sibling.native.pid, independentUserDraft: true };
 }
 
 async function reopenWindow(session: DesktopSession, page: Page): Promise<Page> {

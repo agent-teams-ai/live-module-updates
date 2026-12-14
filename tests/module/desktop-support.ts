@@ -49,7 +49,7 @@ async function install(owner: HostClient, selection: InstallationSelection): Pro
     expectedHead: state.head, basis: state.basis, action: "install", installation: selection };
   const receipt = record(await owner.call("manage", { request })); assert.equal(receipt["status"], "applied");
 }
-export async function seedDesktop(campaign: Campaign, native: DesktopCampaign, input: InstalledCaseInputs, domain: string): Promise<DesktopSetup> {
+export async function seedDesktop(campaign: Campaign, native: DesktopCampaign, input: InstalledCaseInputs, domain: string, installSuccessor = true): Promise<DesktopSetup> {
   const directory = join(campaign.directory, domain); await mkdir(directory, { recursive: true, mode: 0o700 });
   const stagingRoot = join(directory, "verified"); await mkdir(stagingRoot, { mode: 0o700 });
   const documentPath = join(directory, "document.json"); const documentBytes = Buffer.from(JSON.stringify(document) + "\n");
@@ -57,7 +57,9 @@ export async function seedDesktop(campaign: Campaign, native: DesktopCampaign, i
   const installed = { ...input.config, document: documentPath, stagingRoot };
   const cold = await launch(campaign, domain, { installed }); assert.equal((await cold.ready()).enabled, false);
   await install(cold, { artifactId: "artifact/A", sourceId: "source/A", generation: "A", reference: input.artifacts.plain });
-  await install(cold, { artifactId: "artifact/B", sourceId: "source/B", generation: "B", reference: input.artifacts.marked });
+  if (installSuccessor) {
+    await install(cold, { artifactId: "artifact/B", sourceId: "source/B", generation: "B", reference: input.artifacts.marked });
+  }
   const state = parseState(record(await cold.call("inspect"))["state"]);
   assert.equal(record(await cold.call("manage", { request: { domainId: domain, attemptId: "enable/A", expectedHead: state.head,
     basis: state.basis, action: "enable", sourceId: "source/A" } }))["status"], "applied");
