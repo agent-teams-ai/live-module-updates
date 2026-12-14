@@ -4618,3 +4618,21 @@ EF [#109](https://github.com/agent-teams-ai/extension-foundation/pull/109)
 and [#108](https://github.com/agent-teams-ai/extension-foundation/issues/108)
 retain their separate contract/release/browser ownership; current frontend
 renderer decision and product adoption remain outside this TEST integration.
+
+
+### 14.18 Q4 — independent ordinary archive selections
+
+Use the original and changed author packages from the joined A5 journey.
+Two clean ordinary consumers install the original package independently,
+with closed lock graphs and strict installed declaration compilation. Only
+consumer A is repinned to the edited immutable archive; B is compiled and
+executed again without reinstall or lock mutation. Assert B's manifest,
+lock bytes, source, installed declarations/implementation and actual output
+are unchanged. A must retain the same public declaration and unchanged
+consumer source, receive the exact new compiled implementation and useful
+uppercase result. Match A's emit to the signed executable prefix used by
+the real Desktop Host. These are ordinary file-archive TEST selections;
+no global dependency update, package publication or supported product
+migration is implied. Retain actual before/after locks and package/source
+identities in the existing author evidence packet. Require native TS7.0.2
+and Node24/26; a local older-toolchain preflight is not that acceptance.

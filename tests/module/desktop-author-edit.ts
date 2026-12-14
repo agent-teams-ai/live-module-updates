@@ -6,6 +6,7 @@ import { prepareDocumentAuthorPackage } from "./ef-package-fixture.ts";
 import { runNative, type createEfRegistry } from "./ef-registry.ts";
 import { compilerVersion, digest, object, root } from "./pack-operation.ts";
 import { installedArtifactReference } from "./postgres-plugin-inputs.ts";
+import { qualifyIndependentAuthorPins } from "./desktop-independent-consumers.ts";
 import type { preparePostgresFixture } from "./postgres-package-fixture.ts";
 
 type Fixture = Awaited<ReturnType<typeof preparePostgresFixture>>;
@@ -54,7 +55,18 @@ export async function buildDesktopAuthorCandidate(fixture: Fixture, registry: Re
   await writeFile(join(output, "preview.mjs"), previewProgram);
   await copyFile(authored.archive.path, join(output, "author-document.tgz"));
   await writeFile(join(output, "identity.json"), JSON.stringify(evidence, null, 2) + "\n");
-  return { reference, expected, evidence };
+  const originalPin = fixture.identities.archives["@fixture/author-document"];
+  assert.ok(originalPin);
+  const independent = await qualifyIndependentAuthorPins(workspace, {
+    path: join(fixture.destination, "@fixture-author-document.tgz"),
+    sha256: originalPin.sha256, integrity: originalPin.integrity,
+  }, authored.archive);
+  assert.equal(independent.beforeA.implementationSha256, fixture.identities.author.implementationSha256);
+  assert.equal(independent.afterA.implementationSha256, authored.implementationSha256);
+  const independentReport = JSON.stringify({ source: fixture.identities.source, node: process.version,
+    compiler: compilerVersion(), ...independent }, null, 2) + "\n";
+  await writeFile(join(output, "independent-consumers.json"), independentReport);
+  return { reference, expected, evidence, independentConsumersSha256: digest(independentReport) };
 }
 
 export type DesktopAuthorCandidate = Awaited<ReturnType<typeof buildDesktopAuthorCandidate>>;

@@ -106,7 +106,8 @@ export async function desktopJourney(campaign: Campaign, native: DesktopCampaign
     lanes: { read: 0, update: 0, safety: 0 }, failed: false });
   await assert.rejects(access(setup.endpoint.path), { code: "ENOENT" });
   const removed = await quiescentRemoval(campaign, native, authored.expected, setup); await useful(sibling, "A"); await sibling.finish();
-  return { preview, receipt, removed, authored: authored.evidence, coldInstallation: authored.receipt, coldCleanup: authored.cold,
+  return { preview, receipt, removed, authored: authored.evidence, independentConsumersSha256: authored.independentConsumersSha256,
+    coldInstallation: authored.receipt, coldCleanup: authored.cold,
     actualHeldAssetRetained: true, siblingPid: sibling.native.pid, independentUserDraft: true };
 }
 
