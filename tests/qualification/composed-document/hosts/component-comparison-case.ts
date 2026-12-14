@@ -189,6 +189,10 @@ function quantiles(values: readonly number[]) {
   return { count: sorted.length, p50: at(0.5), p95: at(0.95) };
 }
 
+function phaseQuantiles(values: readonly number[]) {
+  return values.length === 0 ? null : quantiles(values);
+}
+
 /** Finite comparison on one real installed graph; no hardware-independent latency SLA. */
 export async function qualifyComponentComparison(create: EnvironmentFactory, artifacts: ArtifactInputs) {
   const samples: Awaited<ReturnType<typeof measure>>[] = [];
@@ -202,7 +206,17 @@ export async function qualifyComponentComparison(create: EnvironmentFactory, art
   const profiles = modes.map(mode => {
     const rows = samples.filter(sample => sample.mode === mode);
     requireFact(rows.length === repetitions, "c.comparison-repeat-count");
+    const selected = rows.flatMap(row => row.selected === null ? [] : [row.selected]);
+    const whole = rows.flatMap(row => row.whole === null ? [] : [row.whole]);
+    requireFact(selected.length === (mode === "selected-child" ? repetitions : 0)
+      && whole.length === (mode === "whole-root" ? repetitions : 0), "c.comparison-phase-census");
     return { mode, constructionMs: quantiles(rows.map(row => row.constructionMs)),
+      reviewMs: phaseQuantiles(selected.map(row => row.reviewMs)),
+      publicationMs: phaseQuantiles(selected.map(row => row.publicationMs)),
+      publicationToUsefulMs: phaseQuantiles(selected.map(row => row.publicationToUsefulMs)),
+      postUsefulDrainWaitMs: phaseQuantiles(selected.map(row => row.postUsefulDrainWaitMs)),
+      oldCleanupMs: phaseQuantiles(whole.map(row => row.oldCleanupMs)),
+      rebuildMs: phaseQuantiles(whole.map(row => row.rebuildMs)),
       steadyReadMs: quantiles(rows.flatMap(row => row.steadyReadMs)), cleanupMs: quantiles(rows.map(row => row.cleanupMs)),
       transitionToUsefulMs: mode === "static" ? null : quantiles(rows.map(row => {
         const transition = row.selected ?? row.whole;
