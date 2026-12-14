@@ -2353,3 +2353,23 @@ No changes to shipped API, dependencies, package inputs, required checks,
 timeouts, product data, other owner lanes or existing manual trusted release.
 Do not merge while any current npm release is active. The actual registry
 release and independent human acceptance remain separately verified.
+
+### 21.3 Independent source and artifact review
+
+Downloaded the real 0.4.0 release registry ZIP, verified the advertised ZIP
+hash, both package hashes and all 57 regular archive members. Its manifest
+declares the four old public exports and exact 7.2.13 ORM peers. The prior
+source-native receipt 16638546528 from run 49024557746 is available but its
+PostgreSQL result rows do not retain the complete canonical SQL document;
+they cannot substitute for this new cross-version discriminator.
+
+Reviewed the old/new persisted state readers and acquisition contract:
+the default schema-1 fields, original charge, lock identity and epoch rules
+are retained; the old reader explicitly rejects schemaVersion != 1. Source
+review strengthened the new fixture to require the exact old archive census,
+useful invocation through the actual old package, committed old receipt and
+completed cleanup of the refused replay before the fresh current update.
+The old reader's refused open may retain local claim custody; its actual
+test process is joined before the new reader opens, without any schema reset.
+This is source review and original release-byte verification, not yet
+execution of either new native case. No production or dependency changes.

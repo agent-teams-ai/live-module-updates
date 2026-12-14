@@ -101,6 +101,7 @@ export async function prepareReleasedPostgresWorker(fixture: PostgresHostFixture
     assert.equal(entry["version"], "7.2.13"); assert.match(String(entry["resolved"]), /^https:\/\/registry\.npmjs\.org\//u);
   }
   const members = run("tar", ["-tzf", archive], consumer).trimEnd().split(/\r?\n/u);
+  assert.equal(members.length, 57); assert.equal(new Set(members).size, members.length);
   const unpacked = join(consumer, "verified-archive"); await mkdir(unpacked);
   run("tar", ["-xzf", archive, "-C", unpacked], consumer);
   for (const member of members) {

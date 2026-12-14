@@ -358,8 +358,9 @@ async function releasedHostHandoff({ launch, restart, state, rows }: AuthorityCo
   assert.equal((await old.channel.event())["generation"], "A");
   assert.equal(object(object(await old.channel.ask("update", { attempt: "released-B", generation: "B" }))["first"])["status"], "committed");
   assert.equal((await old.channel.event())["generation"], "B");
+  assert.deepEqual(await old.channel.ask("invoke", { text: "released" }), { status: "returned", generationId: "B", value: "B:native-text:released" });
   const receipt = await old.channel.ask("original", { attempt: "released-B" });
-  assert.equal(object(receipt)["disposition"], "completed");
+  assert.equal(object(receipt)["disposition"], "completed"); assert.equal(object(object(receipt)["receipt"])["status"], "committed");
   assert.equal(await old.channel.ask("disable"), "applied");
   await closeWorker(old);
   assert.equal(await processState(old.owner.pid), "gone");
@@ -383,6 +384,7 @@ async function releasedHostHandoff({ launch, restart, state, rows }: AuthorityCo
   const stable = await state(next.name);
   const refused = object(await next.channel.ask("update", { attempt: "released-B", generation: "refused-reuse" }));
   assert.equal(object(refused["first"])["status"], "not-requested");
+  await next.channel.ask("completion", { attempt: "released-B" });
   assert.equal(object(object(await next.channel.ask("inspect"))["prepared"])["refused-reuse"], undefined);
   assert.deepEqual(await state(next.name), stable);
   await next.channel.ask("reconcile");
