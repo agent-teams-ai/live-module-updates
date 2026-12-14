@@ -44,14 +44,14 @@ export async function runHostCases(create: EnvironmentFactory, artifacts: Artifa
     throwFailures(failures, "construction refusal and native disposal failed");
   }
   rows.push(...await runLiveCases(create, artifacts, options));
-  if (options.caseName === undefined || options.caseName === "independent-domains") {
-    rows.push({ name: "independent-domains", outcome: "passed", result: await qualifyIndependentDomains(create, artifacts) });
-  }
-  if (options.caseName === undefined || options.caseName === "stable-parent-child-replacement") {
-    rows.push({ name: "stable-parent-child-replacement", outcome: "passed", result: await qualifyComponentParent(create, artifacts) });
-  }
-  if (options.caseName === undefined || options.caseName === "component-replacement-comparison") {
-    rows.push({ name: "component-replacement-comparison", outcome: "passed", result: await qualifyComponentComparison(create, artifacts) });
+  for (const [name, qualify] of [
+    ["independent-domains", qualifyIndependentDomains],
+    ["stable-parent-child-replacement", qualifyComponentParent],
+    ["component-replacement-comparison", qualifyComponentComparison],
+  ] as const) {
+    if (options.caseName === undefined || options.caseName === name) {
+      rows.push({ name, outcome: "passed", result: await qualify(create, artifacts) });
+    }
   }
   for (const law of nativeAuthorityCases(create)) {
     if (options.caseName !== undefined && options.caseName !== "authority-" + law.name) { continue; }

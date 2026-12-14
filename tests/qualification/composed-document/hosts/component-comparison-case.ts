@@ -89,7 +89,7 @@ async function openGraph(create: EnvironmentFactory, artifacts: ArtifactInputs,
     return { parent, child, sibling, host, close, constructionMs: elapsed(start) };
   } catch (cause) {
     try { await close(); } catch (cleanup) {
-      throw new AggregateError([cause, cleanup], "comparison construction and cleanup failed", { cause });
+      throw new AggregateError([cause, cleanup], "comparison construction and cleanup failed", { cause: cleanup });
     }
     throw cause;
   }
