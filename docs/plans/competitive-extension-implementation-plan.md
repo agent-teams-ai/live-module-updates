@@ -4656,3 +4656,35 @@ not a separately serialized response projection. Retain the existing
 backend disabled, stale basis and exact replay oracles. This is the
 selected private native reference; the real product renderer and installation
 management remain their owners' decisions.
+
+### 14.20 Q5 — exact native case census at the archive boundary
+
+The original native client producers check their handwritten case names, but
+the downloaded-archive verifier at the accepted `b0aa949b` baseline accepts
+one arbitrary passing row with `complete: true`. The published test fixture
+even uses an unnamed singleton row. A success marker is not an independent
+census of executed cases. Correct this existing qualification boundary before
+claiming final client readiness.
+
+- **Contract:** the five selected clients continue to supply the same exact
+  source, runtime, compiler, root lock, archive bytes and single run attempt.
+  Each portable browser profile must contain exactly the existing 24 named
+  scenarios; each Electron profile exactly its existing eight. Ordering is
+  not semantic. No absent, duplicate, foreign, failed or unnamed case can
+  satisfy a complete report.
+- **Implementation:** move the existing handwritten native producer censuses
+  to one dependency-free TEST tooling module. The actual browser/Electron
+  producers and existing archive verifier read those names; the execution
+  paths do not generate the expected list. Keep the precise existing
+  development dependency edge, native runners, release selection and original
+  archived bytes. No package, production API, CI retry rule or release bypass.
+- **Review and qualification:** reproduce the previous false acceptance; add
+  positive exact reports and negative truncation, same-length substitution,
+  duplicate, extra and cross-profile rows. Recheck exact-head installed native
+  campaigns and resulting-main; the previous successful platform artifacts
+  remain historical observations, not qualification of the new head.
+  A cancelled ARM64 runner still requires a real complete native campaign.
+
+Estimated zero production LOC, approximately 35 moved census lines and
+30–50 changed tooling/test LOC. Complexity 3/10, reliability target 9/10,
+confidence 8/10 pending supported hosted qualification.
