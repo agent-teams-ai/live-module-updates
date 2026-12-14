@@ -3,7 +3,7 @@ import { spawnSync, type ChildProcess } from "node:child_process";
 import { cp, mkdir, readFile, realpath, writeFile } from "node:fs/promises";
 import { isAbsolute, join, relative } from "node:path";
 import { _electron, type ElectronApplication } from "playwright";
-import { afterBrowserRestart, contentionAndDebt, realmLoss, usefulOverlap } from "./browser-host-cases.ts";
+import { afterBrowserRestart, afterRecentCrashRestart, beforeRecentCrashRestart, contentionAndDebt, realmLoss, usefulOverlap } from "./browser-host-lifecycle-cases.ts";
 import { browserHostInputs, browserHostOrigin, connectBrowserHost, type BrowserHostFixture } from "./browser-host-fixture.ts";
 import { selectedBrowserElectron } from "./desktop-inputs.ts";
 import { javascriptInventory } from "./operation-fixture.ts";
@@ -11,7 +11,8 @@ import { compiler, digest, object, root, run } from "./pack-operation.ts";
 
 const partition = "persist:lmu-browser-host";
 const names = ["browser-host-electron-main.ts", "browser-host-electron-preload.ts", "browser-host-electron-profile.ts",
-  ...(process.platform === "win32" ? ["browser-host-electron-native.ts", "browser-host-lifecycle-cases.ts", "browser-host-commands.ts", "pack-operation.ts"] : [])];
+  ...(process.platform === "win32" ? ["browser-host-electron-native.ts", "browser-host-lifecycle-cases.ts", "browser-host-commands.ts",
+    "recent-history-cases.ts", "recent-history-recovery-cases.ts", "pack-operation.ts"] : [])];
 interface Exit { readonly code: number | null; readonly signal: NodeJS.Signals | null }
 interface OwnedElectron {
   readonly application: ElectronApplication;
@@ -174,10 +175,11 @@ export async function runBrowserHostElectronCases(fixture: BrowserHostFixture): 
     const first = await launch(fixture, prepared, owners, true);
     const rows = [...await usefulOverlap(first.environment), ...await contentionAndDebt(first.environment)];
     const checkpoint = await realmLoss(first.environment); rows.push(...checkpoint.rows);
+    const recentCheckpoint = await beforeRecentCrashRestart(first.environment);
     const before = await first.environment.report(); await closeNative(first.owner);
     const second = await launch(fixture, prepared, owners, false);
     assert.notEqual(second.owner.pid, first.owner.pid); assert.equal(second.storagePath, first.storagePath);
-    rows.push(await afterBrowserRestart(second.environment, checkpoint));
+    rows.push(await afterBrowserRestart(second.environment, checkpoint), await afterRecentCrashRestart(second.environment, recentCheckpoint));
     const after = await second.environment.report(); await closeNative(second.owner);
     result = { complete: true, origin: browserHostOrigin, partition, native: prepared.native.evidence,
       bootstrap: prepared.evidence, modules: [before, after], rows };

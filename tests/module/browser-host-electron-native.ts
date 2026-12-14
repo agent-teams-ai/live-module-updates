@@ -3,11 +3,14 @@ import { readFileSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { app, BrowserWindow } from "electron";
 import { configureBrowserHostProfile } from "./browser-host-electron-profile.ts";
-import { afterBrowserRestart, contentionAndDebt, realmLoss, usefulOverlap } from "./browser-host-lifecycle-cases.ts";
+import { afterBrowserRestart, afterRecentCrashRestart, beforeRecentCrashRestart, contentionAndDebt, realmLoss, usefulOverlap } from "./browser-host-lifecycle-cases.ts";
 import { eventually, type DirectCasePage } from "./browser-host-commands.ts";
 import { digest, object } from "./pack-operation.ts";
 
-type Checkpoint = Awaited<ReturnType<typeof realmLoss>>;
+interface Checkpoint {
+  readonly lifetime: Awaited<ReturnType<typeof realmLoss>>;
+  readonly recent: Awaited<ReturnType<typeof beforeRecentCrashRestart>>;
+}
 interface DirectInput {
   readonly profile: string;
   readonly partition: string;
@@ -92,10 +95,11 @@ async function qualify(input: DirectInput): Promise<void> {
   try {
     if (input.phase === "first") {
       rows = [...await usefulOverlap(environment), ...await contentionAndDebt(environment)];
-      checkpoint = await realmLoss(environment); rows.push(...checkpoint.rows);
+      const lifetime = await realmLoss(environment); rows.push(...lifetime.rows);
+      checkpoint = { lifetime, recent: await beforeRecentCrashRestart(environment) };
     } else {
       assert.equal(input.phase, "second"); assert.ok(input.checkpoint);
-      rows = [await afterBrowserRestart(environment, input.checkpoint)];
+      rows = [await afterBrowserRestart(environment, input.checkpoint.lifetime), await afterRecentCrashRestart(environment, input.checkpoint.recent)];
     }
   } finally {
     for (const page of [...live]) { await environment.closePage(page); }
