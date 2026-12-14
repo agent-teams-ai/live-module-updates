@@ -17,6 +17,7 @@ await test("installed Browser Host runs in Electron's sandboxed renderer and sur
       "same-domain-contender-refused-independent-domain-remains-useful", "cleanup-debt-retains-native-Web-Lock-until-original-retry",
       "realm-destruction-reconstructs-B-without-replaying-interrupted-C", "durable-attempt-and-generation-identities-refuse-reuse-with-spare-capacity",
       "persistent-profile-browser-restart-preserves-B-disable-and-lifetime-bytes",
+      "recent-history-crash-after-create-compaction-and-publication-preserves-original-installation",
     ].toSorted());
     await writeFile(join(fixture.destination, "native-results.json"), JSON.stringify({ ...fixture.identities, ...result }, null, 2) + "\n");
     context.diagnostic("Installed ./browser: actual selected Electron 45.5.0 renderer, sandboxed DOM custody, same persistent partition and complete app restart passed.");

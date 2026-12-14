@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { object } from "./pack-operation.ts";
+import { issue, recentLimits } from "./recent-history-cases.ts";
+import { assertRecentCompaction, assertRecentCrashReopen, assertRecentNoReplay, assertRecentRecovered, fillRecentRecoveryWindow } from "./recent-history-recovery-cases.ts";
 import {
   attach, call, closed, committed, domain, host, keep, observe, open, refused, row,
-  storagePersisted, update, useful, waitCounter, type CaseEnvironment, type CasePage, type Row,
+  storagePersisted, update, useful, waitBarrier, waitCounter, type CaseEnvironment, type CasePage, type Row,
 } from "./browser-host-commands.ts";
 
 /** The same native ownership and restart oracles run under both test drivers. */
@@ -107,3 +109,61 @@ export async function afterBrowserRestart<P extends CasePage>(environment: CaseE
   return row("persistent-profile-browser-restart-preserves-B-disable-and-lifetime-bytes", { reopened, attachment });
 }
 
+const recentCrashDatabase = "recent-crash-recovery";
+
+async function reopenRecentCrashDomain<P extends CasePage>(environment: CaseEnvironment<P>, before: Record<string, unknown>) {
+  const next = await environment.page();
+  await open(next, recentCrashDatabase, "document", true, recentLimits);
+  const native = object(await call(next, { command: "native-record" }));
+  assertRecentCrashReopen(before, native);
+  await attach(next);
+  const command = (name: string, fields?: Readonly<Record<string, unknown>>) => call(next, { command: name, ...fields });
+  await assertRecentRecovered(command, native, "");
+  return { page: next, native, command };
+}
+
+/** Destroy the original renderers at the three durable boundaries; retain only native receipts for reopen. */
+export async function beforeRecentCrashRestart<P extends CasePage>(environment: CaseEnvironment<P>) {
+  const page = await environment.page();
+  await open(page, recentCrashDatabase, "document", false, recentLimits);
+  const created = object(await call(page, { command: "native-record" }));
+  assert.deepEqual(object((await observe(page))["prepared"]), {});
+  await environment.closePage(page); // Crash after durable creation, before attachment.
+  const first = await reopenRecentCrashDomain(environment, created);
+  const window = await fillRecentRecoveryWindow(first.command, async () => object(await first.command("native-record")));
+  const lost = await issue(first.command, "lost-reservation");
+  await first.command("fault", { fault: "hold-write-complete" });
+  const reserving = keep(first.command("update", lost)); await waitBarrier(first.page);
+  const reserved = object(await first.command("native-record"));
+  assertRecentCompaction(window.native, reserved, lost, "reserved");
+  assert.equal(object((await observe(first.page))["prepared"])[lost.generation], undefined);
+  await environment.closePage(first.page); await assert.rejects(reserving);
+
+  const second = await reopenRecentCrashDomain(environment, reserved);
+  assert.deepEqual(await second.command("original", { attempt: window.first.attempt }), { status: "unknown" });
+  await assertRecentNoReplay(second.command, window.first); await assertRecentNoReplay(second.command, lost);
+  const published = await issue(second.command, "lost-publication");
+  await second.command("hold-prepare", { generation: published.generation });
+  const publishing = keep(second.command("update", published)); await waitCounter(second.page, "prepared", published.generation);
+  await second.command("fault", { fault: "hold-read-complete" });
+  await second.command("release-prepare", { generation: published.generation }); await waitBarrier(second.page);
+  const committedNative = object(await second.command("native-record"));
+  assertRecentCompaction(second.native, committedNative, published, "completed");
+  await environment.closePage(second.page); await assert.rejects(publishing);
+  return { created, reservation: reserved, interrupted: second.native, publication: committedNative, published };
+}
+
+/** The successor may be in a new native app process; it must reconstruct the same persisted installation. */
+export async function afterRecentCrashRestart<P extends CasePage>(environment: CaseEnvironment<P>,
+  checkpoint: Awaited<ReturnType<typeof beforeRecentCrashRestart>>): Promise<Row> {
+  const third = await reopenRecentCrashDomain(environment, checkpoint.publication);
+  await assertRecentNoReplay(third.command, checkpoint.published);
+  const fresh = await issue(third.command, "after-crash");
+  committed(object(await third.command("update", fresh)));
+  await third.command("completion", { attempt: fresh.attempt }); await useful(third.page, fresh.generation);
+  assertRecentCompaction(third.native, object(await third.command("native-record")), fresh, "completed");
+  await closed(third.page); await environment.closePage(third.page);
+  return row("recent-history-crash-after-create-compaction-and-publication-preserves-original-installation",
+    { created: checkpoint.created, reservation: checkpoint.reservation, interrupted: checkpoint.interrupted,
+      publication: checkpoint.publication, recovered: third.native, fresh });
+}
