@@ -4445,3 +4445,29 @@ seam through installed libraries and both existing native environments.
 
 This records initial source/plan review and its scope corrections, not
 executed new E2E. Remaining reviews use actual implementation and receipts.
+
+### 14.13 G2 first implementation and exact contract review
+
+The first implementation uses the actual providing 0.5.0/GM 0.8.0 public
+declarations, not a new common SDK. The installed composed fixture gains
+one stable parent with a native draft sibling and borrowed child invocation.
+The three-selection/two-binding GM plan is constructed once. Both child and
+draft remain owner-defined capabilities; the parent's input is keyed by
+the provided semantic contract identity, not by the child module ID.
+A local declaration probe on the actual extracted published/qualified
+archives identified and corrected that distinction. TypeScript 5.8.3
+compiled the outer composition probe, but local Node 22.16.0 lacks
+`Promise.try` required by the selected Resources package, so no local
+native runtime success is claimed. The supported Node24/26 hosted native
+matrix and installed actual Chromium remain mandatory.
+
+The scenario uses existing Configure check/preview/apply, not a second
+authoring or lifecycle implementation. Stale approval, held old call,
+fresh useful child, unchanged parent and draft construction counts,
+distinct actual native owner, child-only close and final parent release
+are independently checked. Source plan and implementation are separate
+commits in the same Draft PR. The exact new case is added to the existing
+native census; all previous cases and quality gates remain. The new
+fixture is not a proof of arbitrary splitting of an already coherent
+generation, multi-domain atomic replacement, actual UI remount, or a
+stable public SDK. Stronger work remains in G3/G4 and U/H/A/E/Q.

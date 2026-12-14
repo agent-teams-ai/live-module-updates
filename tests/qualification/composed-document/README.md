@@ -104,6 +104,23 @@ campaign identities to archive, ordinary lock and emitted/installed bytes.
 The [active delivery ledger](../../../docs/reference/lmu-pre-adoption-foundation-implementation-plan.md#148-graph-checkpoint--isolated-installed-node24-qualification)
 records completed local and hosted checks without changing historical evidence.
 
+## Stable parent and independent child replacement
+
+The contract-first [G2 packet](../../../docs/plans/competitive-extension-implementation-plan.md#146-lane-g--granular-component-replacement-p0)
+adds the installed `stable-parent-child-replacement` scenario in
+[component-parent-case.ts](hosts/component-parent-case.ts). It uses actual GM
+assembly with a three-selection, two-binding outer parent and a distinct
+draft capability with its own native scope. The dynamic document child is
+borrowed through its existing `DocumentInvocation` facade, not a captured
+generation. The same parent and draft owners survive a reviewed Configure
+child replacement while held A and fresh B overlap. The stale review has
+no native acquisition or publication. The child is closed independently,
+the sibling remains useful, and the parent's own close releases the sibling
+exactly once. Actual Node FD and Chromium DOM/Storage witnesses are required
+through the existing installed campaign. No new library API, generic partial
+graph engine, renderer or product adoption claim. Pending native execution
+is not a supported profile.
+
 ## Constructing and owning the runtime
 
 The Host exists before acquisition and coalesces its original construction
