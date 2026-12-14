@@ -75,6 +75,37 @@ async function useful(parent: Parent["roots"]["parent"], host: ComposedRuntime, 
   requireFact(actual?.content === content && actual.revision === 0, "c.component-parent-native-output");
 }
 
+async function applyChild(host: ComposedRuntime) {
+  const oldPreview = await reviewed(host, "Old r", "old ");
+  const selected = await reviewed(host, "Memo r", "→ ");
+  const previous = host.environment.acquired().join();
+  const calls = host.environment.authority.publicationCalls();
+  const denied = host.configure.apply(oldPreview);
+  requireFact(denied.status === "refused" && denied.reason === "stale-configure-preview"
+    && host.environment.acquired().join() === previous && host.environment.authority.publicationCalls() === calls,
+  "c.component-stale-review-inert");
+  requireFact(selected.impact.domains.length === 1 && selected.impact.domains[0] === host.environment.authority.read().domainId,
+    "c.component-only-child-domain");
+  const update = host.configure.apply(selected);
+  requireFact(update.status === "started", "c.component-child-update");
+  requireFact((await update.handle.firstPublication).status === "committed", "c.component-child-published");
+  return { update: update.handle, generation: selected.checked.candidate.generationId, staleReview: denied.reason };
+}
+
+async function verifyRetainedOwners(built: Parent, host: ComposedRuntime, sibling: NativeEnvironment,
+  originalRuntime: ComposedRuntime["runtime"], before: ReturnType<DocumentPort["read"]>) {
+  const { parent, draft } = built.roots;
+  requireFact(await host.environment.probeAlive("A") && host.environment.releases("A") === 0, "c.component-retained-child");
+  requireFact(draft === parent.draft && parent.child === host.document
+    && host.runtime === originalRuntime && built.counts.parent === 1 && built.counts.draft === 1
+    && sibling.acquired().join() === "A" && sibling.releases("A") === 0 && await sibling.probeAlive("A"),
+  "c.component-unaffected-owner");
+  const during = draft.read();
+  requireFact(during.revision === before.revision && during.text === before.text
+    && during.text === "unsaved user draft", "c.component-retained-draft");
+  return during;
+}
+
 async function exerciseParent(built: Parent, host: ComposedRuntime, sibling: NativeEnvironment) {
   const parent = built.roots.parent;
   const draft = built.roots.draft;
@@ -90,34 +121,16 @@ async function exerciseParent(built: Parent, host: ComposedRuntime, sibling: Nat
     await Promise.race([host.environment.entered("component-parent-held"), held.then(result => {
       throw new Error("c.component-old-work-not-held", { cause: result });
     })]);
-    const oldPreview = await reviewed(host, "Old r", "old ");
-    const selected = await reviewed(host, "Memo r", "→ ");
-    const previous = host.environment.acquired().join();
-    const calls = host.environment.authority.publicationCalls();
-    const denied = host.configure.apply(oldPreview);
-    requireFact(denied.status === "refused" && denied.reason === "stale-configure-preview"
-      && host.environment.acquired().join() === previous && host.environment.authority.publicationCalls() === calls,
-    "c.component-stale-review-inert");
-    requireFact(selected.impact.domains.length === 1 && selected.impact.domains[0] === host.environment.authority.read().domainId,
-      "c.component-only-child-domain");
-    const update = host.configure.apply(selected);
-    requireFact(update.status === "started", "c.component-child-update");
-    requireFact((await update.handle.firstPublication).status === "committed", "c.component-child-published");
-    const generation = selected.checked.candidate.generationId;
+    const { update, generation, staleReview } = await applyChild(host);
     await useful(parent, host, generation, "Memo r0\n→ seed");
-    requireFact(await host.environment.probeAlive("A") && host.environment.releases("A") === 0, "c.component-retained-child");
-    requireFact(parent === built.roots.parent && draft === parent.draft && parent.child === host.document
-      && host.runtime === originalRuntime && built.counts.parent === 1 && built.counts.draft === 1
-      && sibling.acquired().join() === "A" && sibling.releases("A") === 0 && await sibling.probeAlive("A"),
-    "c.component-unaffected-owner");
-    const during = draft.read();
-    requireFact(during.revision === before.revision && during.text === before.text
-      && during.text === "unsaved user draft", "c.component-retained-draft");
+    requireFact(parent === built.roots.parent && draft === built.roots.draft && originalChild === host.document,
+      "c.component-parent-original-identities");
+    const during = await verifyRetainedOwners(built, host, sibling, originalRuntime, before);
     host.environment.resume("component-parent-held");
     const original = await held;
     requireFact(original.status === "returned" && original.generationId === "A" && original.value.kind === "document"
       && original.value.snapshot.text === "seed", "c.component-original-child-result");
-    requireFact((await update.handle.completion).publication.status === "committed"
+    requireFact((await update.completion).publication.status === "committed"
       && !await host.environment.probeAlive("A") && host.environment.releases("A") === 1,
     "c.component-original-child-retired");
     requireFact((await host.closeParent()).complete && await sibling.probeAlive("A"), "c.component-child-close-preserves-sibling");
@@ -126,14 +139,13 @@ async function exerciseParent(built: Parent, host: ComposedRuntime, sibling: Nat
     requireFact(after.status === "saved" && after.snapshot.revision === 2 && after.snapshot.text === "still editable",
       "c.component-sibling-useful-after-child-close");
     return { parentPlan: built.plan, parentDigest: built.digest, counts: { ...built.counts }, originalGeneration: "A",
-      successor: generation, original, staleReview: denied.reason, before, during, after: after.snapshot,
-      update: update.handle.attemptId, siblingAcquisitions: sibling.acquired(), childReleases: host.environment.releases("A") };
+      successor: generation, original, staleReview, before, during, after: after.snapshot,
+      update: update.attemptId, siblingAcquisitions: sibling.acquired(), childReleases: host.environment.releases("A") };
   } catch (cause) {
     host.environment.resume("component-parent-held");
-    const joined = await Promise.allSettled([held]);
-    const original = joined[0];
-    if (original?.status === "rejected" && original.reason !== cause) {
-      throw new AggregateError([cause, original.reason], "component scenario and original invocation failed");
+    const [original] = await Promise.allSettled([held]);
+    if (original.status === "rejected" && original.reason !== cause) {
+      throw new AggregateError([cause, original.reason], "component scenario and original invocation failed", { cause });
     }
     throw cause;
   }
