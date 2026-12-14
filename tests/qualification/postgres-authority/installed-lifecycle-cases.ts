@@ -14,7 +14,7 @@ import { parseState, record, string, type HostConfig, type InstalledHostConfig }
 import { eventually, launch, number, originalIntent, processState, state, useful, type Campaign, type HostClient } from "./scenario-support.ts";
 import type { EvidenceRow } from "./scenarios.ts";
 
-export type { InstalledCaseInputs } from "./installed-plugin-assertions.ts";
+export { liveAsset, releasedAsset, type InstalledCaseInputs, type Inventory } from "./installed-plugin-assertions.ts";
 interface Document { readonly revision: number; readonly text: string }
 interface Setup { readonly domain: string; readonly installed: InstalledHostConfig; readonly bytes: Buffer }
 type Action = { readonly action: "install"; readonly installation: InstallationSelection }

@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { lstat, writeFile } from "node:fs/promises";
-import { installedCaseSupport, type InstalledCaseInputs } from "../qualification/postgres-authority/installed-lifecycle-cases.ts";
-import { liveAsset, releasedAsset, type Inventory } from "../qualification/postgres-authority/installed-plugin-assertions.ts";
+import { installedCaseSupport, liveAsset, releasedAsset, type InstalledCaseInputs, type Inventory } from "../qualification/postgres-authority/installed-lifecycle-cases.ts";
 import { parseUpdatePreview, type UpdatePreview } from "../qualification/postgres-authority/management.ts";
 import { record, string } from "../qualification/postgres-authority/protocol.ts";
 import { eventually, originalIntent, processState, state, type Campaign, type HostClient } from "../qualification/postgres-authority/scenario-support.ts";
