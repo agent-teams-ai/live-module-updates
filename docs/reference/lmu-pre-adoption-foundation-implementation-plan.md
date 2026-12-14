@@ -2280,3 +2280,76 @@ successor against the exact #78 tree without moving its active head. Once
 #78 is normally merged, transplant only this successor diff onto actual
 main and open its one delivery PR; do not run competing stacked PR CI merely
 to consume the queue. Do not modify main during an active npm release.
+
+## 21. Released PostgreSQL Host: actual 0.4.0 to 0.5.0 installation handoff
+
+### 21.1 Critical compatibility discriminator
+
+The public 0.4.0 Host uses the combined `open` method and optional MikroORM
+7.2.13 peers; the candidate 0.5.0 uses explicit `create` / `openExisting`,
+MikroORM 7.2.14, shared durable state and a separate opt-in schema 2. The
+accepted contract preserves schema-1 records and explicitly refuses older
+readers on schema 2. Existing installed tests exercise both formats using
+the current package; the ordinary frozen caller proof uses earlier
+root-only archives. Neither is evidence of an actual previously published
+PostgreSQL Host producing the installation and a different installed
+version reopening it. This is a material pre-publication compatibility
+gap, not a reproduced production defect or authorization to migrate products.
+
+Use the actual public 0.4.0 registry package, verified independently against
+the successful immutable [release run 49031265815](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49031265815).
+Its original registry readback ZIP 16641610092 has SHA-256
+`750dc7d7493ac11683da027c567ac4f63f45ac5512c65853c7001f921472e1a6`.
+The 0.4.0 tgz SHA-256 is
+`4c9b29448d1ebeb76c2c48b4a8008c06e8348b8afbe768e42121adb0c49aadb8`,
+SRI `sha512-n4tviCqFsPwKVGVKY2Zzddo8qwxousIxhbNH2UUyCE3oh4CFht4VgkAZYr5Lgx0nANmbhc7Pr1So7Ihg8s8Vdw==`.
+Reuse the actual maintained 0.4.0 public worker at release source
+`1bdad4636500efd4adad0270d6f1aa18494dfab2`, Git blob
+`d651affe1617055d9b2b0765576b4eec7530c201`, relinking only its two
+deliberate public imports, with the existing strict consumer compiler.
+No recompilation of the 0.4.0 library, mutable tag, fallback version,
+fake old record, declaration shim or new production migration mechanism.
+
+### 21.2 Implementation and acceptance
+
+1. Extend the installed PostgreSQL fixture with an isolated previous-release
+   consumer: fetch the exact public registry archive, verify real SHA-256
+   and SRI before install, use the matching ordinary unpatched peers,
+   verify lock identity and installed archive members. Fetch the pinned old
+   worker by exact commit and verify its Git blob identity. Compile against
+   actual old declarations using the current strict fixture configuration.
+   Keep its source/archive/lock/emitted evidence separate from 0.5.0.
+2. Use the existing native PostgreSQL process/lock fixture. Old worker
+   creates schema 1, attaches A, publishes B, retains the exact receipt,
+   disables and explicitly closes its session and store. After that process
+   is gone, the current worker uses `openExisting` on the same SQL row,
+   incarnation, initial descriptor and lock. Prove the original history,
+   head, enabled flag and format remain exact; only owner/epoch/revision
+   and release fields change during acquisition. Disabled attach does not
+   prepare; enable then reconstructs B, retains the original receipt,
+   refuses an old attempt without preparing and succeeds with a fresh C.
+3. Create an independent opt-in schema-2 installation with the current
+   worker, publish one actual intent and close. Attempt reopening it
+   with the installed 0.4.0 worker. Require the specific incompatible
+   schema refusal and unchanged entire native SQL record. Join/terminate
+   that test child and reopen with the current package, reconstruct useful
+   work and the exact original receipt. Do not claim rollback to 0.4.0
+   supports schema 2; do not reset or convert a domain.
+4. Preserve all existing native cases, compiler, test timeout and release
+   checks. Add named exact rows to the existing PostgreSQL inventory.
+   Record actual package, peer, compiler and process identities, raw SQL
+   before/after observations, positive and rejecting public facts.
+   Run native Node24 and Node26, five additional clients and archive
+   identity, packed/admission/identity; review and normal merge only
+   after #79 resulting-main and this exact head pass. Verify resulting main.
+5. Independently review version/artifact provenance, old/current process
+   handoff and ownership, persisted receipt comparison and refusal
+   specificity, then actual native evidence and source/package boundary.
+
+Estimate: 0 production LOC, 55–80 installed fixture LOC, 70–110 native case
+LOC, 55–80 plan/navigation LOC. Complexity 5/10, confidence 8/10 before
+native execution, reliability target 9/10 after both runtime cohorts pass.
+No changes to shipped API, dependencies, package inputs, required checks,
+timeouts, product data, other owner lanes or existing manual trusted release.
+Do not merge while any current npm release is active. The actual registry
+release and independent human acceptance remain separately verified.
