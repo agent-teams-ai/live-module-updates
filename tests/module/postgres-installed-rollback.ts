@@ -116,7 +116,8 @@ async function observedRollbackReceipt(page: Page, preview: UpdatePreview, recei
 }
 
 async function activateRollback(campaign: Campaign, setup: Setup, owner: HostClient, input: InstalledCaseInputs,
-  native: DesktopCampaign, desktop: DesktopSetup) {
+  view: { readonly native: DesktopCampaign; readonly desktop: DesktopSetup }) {
+  const { native, desktop } = view;
   const document = { revision: 8, text: "Current user-owned document survives rollback — β🌿" };
   const bytes = Buffer.from(JSON.stringify(document) + "\n"); await writeFile(setup.installed.document, bytes);
   await signed(owner, "B", input, "marked", document);
@@ -170,7 +171,7 @@ export async function runInstalledRollback(campaign: Campaign, input: InstalledC
   const cold = await prepareRollback(owner, input); await signed(owner, "B", input, "marked");
   const desktop = await configureDesktop(campaign, native, { domain: setup.domain, installed: setup.installed, documentBytes: setup.bytes });
   const renewed = await renewCurrentPermission(campaign, setup, owner, desktop);
-  const rollback = await activateRollback(campaign, setup, renewed.owner, input, native, desktop);
+  const rollback = await activateRollback(campaign, setup, renewed.owner, input, { native, desktop });
 
   const final = await boot(campaign, setup, { management: desktop.endpoint }); assert.equal(final.initial.enabled, true);
   const current = await state(campaign.connection, setup.domain);
