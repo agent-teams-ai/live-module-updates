@@ -115,6 +115,16 @@ bind("invoke", async () => {
   const result = object(await bridge.request({ action: "invoke" }));
   show("useful", result["status"] === "returned" ? text(result["value"]) : status(result)); show("status", status(result));
 });
+/** A matching verified artifact is a display fact, not permission or a reusable generation. */
+function matchingArtifact(view: Record<string, unknown> | undefined, preview: Record<string, unknown>): string {
+  if (view === undefined || preview["artifact"] === null) { return ""; }
+  const artifact = object(preview["artifact"]); const request = object(preview["request"]);
+  const target = text(object(request["candidate"])["generationId"]);
+  const matching = rows(view["installations"]).filter(row => row["generation"] !== target
+    && row["removed"] !== true && row["digest"] === artifact["digest"]).map(row => text(row["generation"])).toSorted();
+  return matching.length === 0 ? "" : " Same verified bytes as installed revision " + matching.join(", ")
+    + ". Activation requires a fresh generation, not previous authority.";
+}
 bind("preview", async () => {
   reviewed = undefined; apply.disabled = true; show("status", "Reviewing update…");
   const result = object(await bridge.request({ action: "preview", attempt: attempt(), generation: candidate.value }));
@@ -123,7 +133,7 @@ bind("preview", async () => {
     const request = object(object(reviewed)["request"]);
     show("review-summary", text(object(request["expectedHead"])["generationId"]) + " → " + text(object(request["candidate"])["generationId"])
       + " in " + text(request["domainId"]) + ". Permission stays read-document. Existing calls keep their original revision until they finish."
-      + " Apply uses this reviewed baseline; intervening changes require a new review.");
+      + " Apply uses this reviewed baseline; intervening changes require a new review." + matchingArtifact(current, object(reviewed)));
   } else { show("review-summary", status(result)); }
   show("review", printable(result)); show("status", status(result));
 });
@@ -131,6 +141,9 @@ bind("apply", async () => {
   if (reviewed === undefined) { return; }
   const original = reviewed; const result = await bridge.request({ action: "apply", preview: original });
   await refresh(); show("status", status(result));
+  if (status(result) === "refused: generation-reused") {
+    show("review-summary", "This generation has already been used. Choose a freshly installed revision and review its current authority.");
+  }
 });
 bind("reconcile", async () => {
   const runtime = current?.["runtime"];

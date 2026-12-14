@@ -9,15 +9,10 @@ import { nativeDescriptors } from "../qualification/postgres-authority/process-f
 import { record, string } from "../qualification/postgres-authority/protocol.ts";
 import { eventually, launch, number, originalIntent, state, useful, type Campaign, type HostClient } from "../qualification/postgres-authority/scenario-support.ts";
 import { digest } from "./pack-operation.ts";
-import { bootDesktopHost, closeDesktop, formatted, personalDraft, readUseful, records, refresh, reviewed, seedDesktop,
+import { bootDesktopHost, closeDesktop, formatted, originalReceipt, personalDraft, readUseful, records, refresh, reviewed, seedDesktop,
   startDesktop, unchangedData, type DesktopCampaign, type DesktopSession } from "./desktop-support.ts";
 
 async function view(owner: HostClient) { return record(await owner.call("management-view")); }
-async function originalReceipt(page: Page, attempt: string) {
-  await page.locator("#operations li").filter({ hasText: attempt }).getByRole("button", { name: "Original receipt", exact: true }).click();
-  await page.locator("#status").filter({ hasText: /^known$/u }).waitFor();
-  const observed = record(JSON.parse(string(await page.locator("#receipt").textContent()))); assert.equal(observed["attemptId"], attempt); return observed;
-}
 async function bootstrapAsset(owner: HostClient) {
   const installed = record(record(await owner.call("installed"))["state"]);
   const selected = records(installed["acquisitions"]).find(row => row["purpose"] === "bootstrap" && row["generation"] === "A"); assert.ok(selected);

@@ -138,3 +138,20 @@ full renderer adoption. The ordinary preview sample is not the authority to
 activate. The `desktop-author-edit/identity.json` packet and native Desktop
 scenario bind the actual source, emit, archive, signed layer and visible output.
 The durable rollback witness belongs to the existing H4/A4 Host campaign.
+
+## Native reviewed rollback (H4/U4)
+
+The existing durable rollback row additionally drives the existing sandboxed
+Desktop management view, not a second Host or a new rollback command. After
+explicit reenable/reopen of B, the view rejects a spent A through the actual
+receiver and provides actionable selection guidance. A fresh C with the same
+verified artifact digest as A is separately installed and reviewed. The UI
+explains the matching immutable bytes and fresh authority; it does not infer
+permission from the digest. A native click applies the exact current review
+while original B is held. The same view reads the useful restored behavior,
+unchanged local draft and original publication receipt. Reopening the actual
+Host and Desktop confirms C, the persisted draft, unchanged document and
+same original receipt. Existing wrong authority, disabled/stale basis,
+original replay and physical retirement oracles remain in force. This is a
+private native reference, not product installation, renderer selection or
+a public rollback service.

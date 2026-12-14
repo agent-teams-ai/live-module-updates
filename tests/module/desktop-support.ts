@@ -64,11 +64,17 @@ export async function seedDesktop(campaign: Campaign, native: DesktopCampaign, i
   assert.equal(record(await cold.call("manage", { request: { domainId: domain, attemptId: "enable/A", expectedHead: state.head,
     basis: state.basis, action: "enable", sourceId: "source/A" } }))["status"], "applied");
   assert.equal(record(await cold.call("installed"))["evaluations"], 0); await cold.finish();
-  const endpoint = { path: join(native.directory, domain + ".sock"), credential: randomBytes(32).toString("hex") };
+  return configureDesktop(campaign, native, { domain, installed, documentBytes });
+}
+/** The native UI observes an existing installed owner; it never creates another authority. */
+export async function configureDesktop(campaign: Campaign, native: DesktopCampaign,
+  existing: Pick<DesktopSetup, "domain" | "installed" | "documentBytes">): Promise<DesktopSetup> {
+  const directory = join(campaign.directory, existing.domain);
+  const endpoint = { path: join(native.directory, existing.domain + ".sock"), credential: randomBytes(32).toString("hex") };
   assert.ok(Buffer.byteLength(endpoint.path) <= 100);
   const configPath = join(directory, "desktop.json");
-  await writeFile(configPath, JSON.stringify({ version: 1, domainId: domain, endpoint, userData: join(directory, "view-state") }), { mode: 0o600 });
-  return { domain, installed, documentBytes, endpoint, configPath };
+  await writeFile(configPath, JSON.stringify({ version: 1, domainId: existing.domain, endpoint, userData: join(directory, "view-state") }), { mode: 0o600 });
+  return { ...existing, endpoint, configPath };
 }
 export async function bootDesktopHost(campaign: Campaign, setup: DesktopSetup, incompleteInitialRelease = false): Promise<HostClient> {
   const owner = await launch(campaign, setup.domain, { installed: setup.installed, management: setup.endpoint, incompleteInitialRelease });
@@ -150,4 +156,10 @@ export async function reviewed(page: Page, generation: string) {
 export async function unchangedData(setup: DesktopSetup, page?: Page): Promise<void> {
   assert.deepEqual(await readFile(setup.installed.document), setup.documentBytes);
   if (page !== undefined) { assert.equal(await page.getByLabel("Draft notes", { exact: true }).inputValue(), personalDraft); }
+}
+
+export async function originalReceipt(page: Page, attempt: string) {
+  await page.locator("#operations li").filter({ hasText: attempt }).getByRole("button", { name: "Original receipt", exact: true }).click();
+  await page.locator("#status").filter({ hasText: /^known$/u }).waitFor();
+  const observed = record(JSON.parse(string(await page.locator("#receipt").textContent()))); assert.equal(observed["attemptId"], attempt); return observed;
 }

@@ -232,7 +232,7 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
       await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows: [...ordinaryRows, ...progress] }, null, 2) + "\n");
     });
     rows = [...ordinaryRows, ...installedBaseline];
-    const rollback = await runInstalledRollback(campaign, input);
+    const rollback = await runInstalledRollback(campaign, input, desktop);
     const installedRows = [...installedBaseline, rollback];
     context.diagnostic(rollback.name);
     await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows: [...ordinaryRows, ...installedRows] }, null, 2) + "\n");

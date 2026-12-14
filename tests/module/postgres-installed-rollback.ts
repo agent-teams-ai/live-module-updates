@@ -5,6 +5,10 @@ import { parseUpdatePreview, type UpdatePreview } from "../qualification/postgre
 import { record, string } from "../qualification/postgres-authority/protocol.ts";
 import { eventually, originalIntent, processState, state, type Campaign, type HostClient } from "../qualification/postgres-authority/scenario-support.ts";
 import type { EvidenceRow } from "../qualification/postgres-authority/scenarios.ts";
+import { closeDesktop, configureDesktop, originalReceipt, personalDraft, readUseful, refresh, reviewed, startDesktop,
+  type DesktopCampaign, type DesktopSetup } from "./desktop-support.ts";
+import { digest } from "./pack-operation.ts";
+import type { Page } from "playwright";
 
 const { seed, boot, request, management, inventory, selection, signed, userBytes, formatted } = installedCaseSupport;
 type Setup = Awaited<ReturnType<typeof seed>>["setup"];
@@ -62,7 +66,7 @@ async function prepareRollback(owner: HostClient, input: InstalledCaseInputs) {
   return { oldEnable, refusedEnable, oldGeneration, refusedGeneration, install, installedReceipt, original, fresh, verification };
 }
 
-async function renewCurrentPermission(campaign: Campaign, setup: Setup, owner: HostClient) {
+async function renewCurrentPermission(campaign: Campaign, setup: Setup, owner: HostClient, desktop: DesktopSetup) {
   const stale = await review(owner, "rollback/old-review-C", "C");
   const disable = await request(owner, "rollback/disable", { action: "disable" });
   const disabledReceipt = await management(owner, disable);
@@ -79,7 +83,7 @@ async function renewCurrentPermission(campaign: Campaign, setup: Setup, owner: H
   const enableReceipt = await management(disabled.owner, enable);
   assert.equal((await inventory(disabled.owner)).evaluations, 0, "permission alone must not construct a generation");
   await disabled.owner.finish(); assert.equal(await processState(disabled.owner.native.pid), "gone");
-  const reopened = await boot(campaign, setup);
+  const reopened = await boot(campaign, setup, { management: desktop.endpoint });
   assert.equal(reopened.initial.enabled, true);
   const before = await inventory(reopened.owner);
   const refusedStale = await reopened.owner.call("apply-preview", { preview: stale });
@@ -90,24 +94,55 @@ async function renewCurrentPermission(campaign: Campaign, setup: Setup, owner: H
     disabledPid: disabled.owner.native.pid, enabledPid: reopened.owner.native.pid } };
 }
 
-async function activateRollback(campaign: Campaign, setup: Setup, owner: HostClient, input: InstalledCaseInputs) {
+/** Refuse a spent generation through the actual view, then review a fresh verified selection. */
+async function reviewRollbackView(campaign: Campaign, setup: Setup, owner: HostClient, page: Page) {
+  const before = await inventory(owner);
+  const spent = parseUpdatePreview((await reviewed(page, "A"))["preview"]);
+  await page.getByRole("button", { name: "Apply reviewed update", exact: true }).click();
+  await page.locator("#status").filter({ hasText: /^refused: generation-reused$/u }).waitFor();
+  assert.match(string(await page.locator("#review-summary").textContent()), /Choose a freshly installed revision/u);
+  assert.equal(await originalIntent(campaign.connection, setup.domain, spent.request.attemptId), null);
+  assert.deepEqual(await inventory(owner), before);
+  await refresh(page);
+  return spent;
+}
+
+async function observedRollbackReceipt(page: Page, preview: UpdatePreview, receiptSha256: string) {
+  await refresh(page);
+  const observed = await originalReceipt(page, preview.request.attemptId);
+  assert.equal(record(observed["receipt"])["sha256"], receiptSha256);
+  assert.equal(await page.getByLabel("Draft notes", { exact: true }).inputValue(), personalDraft);
+  return observed;
+}
+
+async function activateRollback(campaign: Campaign, setup: Setup, owner: HostClient, input: InstalledCaseInputs,
+  native: DesktopCampaign, desktop: DesktopSetup) {
   const document = { revision: 8, text: "Current user-owned document survives rollback — β🌿" };
   const bytes = Buffer.from(JSON.stringify(document) + "\n"); await writeFile(setup.installed.document, bytes);
   await signed(owner, "B", input, "marked", document);
+  const { session, page } = await startDesktop(native, desktop);
+  await readUseful(page, formatted(input, "marked", document));
+  await page.getByLabel("Draft notes", { exact: true }).fill(personalDraft);
+  const spentReview = await reviewRollbackView(campaign, setup, owner, page);
+  await readUseful(page, formatted(input, "marked", document));
   const active = (await inventory(owner)).acquisitions.find(value => value["disposition"] === "active");
   assert.ok(active); assert.equal(active["generation"], "B");
   const asset = await liveAsset(owner, active);
   const held = owner.call("invoke", { text: "original B work", hold: "rollback-held-B" });
   await owner.event("invoke-held", { name: "rollback-held-B" });
-  const preview = await review(owner, "rollback/fresh-C", "C");
+  const preview = parseUpdatePreview((await reviewed(page, "C"))["preview"]);
   assert.deepEqual(preview.artifact, { artifactId: "artifact/C", digest: input.artifacts.plain.digest });
   assert.equal(preview.binding?.sourceId, "source/C");
-  await apply(owner, preview);
+  const reviewSummary = string(await page.locator("#review-summary").textContent());
+  assert.match(reviewSummary, /Same verified bytes as installed revision A/u);
+  assert.match(reviewSummary, /fresh generation, not previous authority/u);
+  await page.getByRole("button", { name: "Apply reviewed update", exact: true }).click();
   await eventually("fresh C is canonically selected", () => state(campaign.connection, setup.domain),
     value => value.head.generationId === "C");
   await eventually("fresh C actually serves", () => owner.call("invoke", { text: "rollback readback" }),
     value => record(value)["status"] === "returned" && record(value)["generationId"] === "C");
   await signed(owner, "C", input, "plain", document);
+  await refresh(page); await readUseful(page, formatted(input, "plain", document));
   await liveAsset(owner, active); await userBytes(setup, bytes);
   await owner.call("release", { name: "rollback-held-B" });
   const original = await held;
@@ -115,22 +150,29 @@ async function activateRollback(campaign: Campaign, setup: Setup, owner: HostCli
   const publication = await committed(owner, preview); await releasedAsset(owner, asset);
   const retired = (await inventory(owner)).acquisitions.find(value => value["acquisitionId"] === active["acquisitionId"]);
   assert.ok(retired); assert.equal(retired["disposition"], "disposed");
+  const canonical = await originalIntent(campaign.connection, setup.domain, preview.request.attemptId);
+  assert.ok(canonical); assert.deepEqual(canonical["receipt"], publication);
+  const receiptSha256 = digest(JSON.stringify(canonical["receipt"]));
+  const viewReceipt = await observedRollbackReceipt(page, preview, receiptSha256);
+  const desktopExit = await closeDesktop(session);
   await owner.finish(); assert.equal(await processState(owner.native.pid), "gone");
-  return { document, bytes, preview, publication, original, retired, nativeAsset: asset, oldPid: owner.native.pid };
+  return { document, bytes, preview, publication, original, retired, nativeAsset: asset, oldPid: owner.native.pid,
+    desktop: { spentReview, reviewSummary, viewReceipt, receiptSha256, desktopExit } };
 }
 
 /** One actual signed Host lifecycle; do not introduce a rollback command or a second authority. */
-export async function runInstalledRollback(campaign: Campaign, input: InstalledCaseInputs): Promise<EvidenceRow> {
+export async function runInstalledRollback(campaign: Campaign, input: InstalledCaseInputs, native: DesktopCampaign): Promise<EvidenceRow> {
   const prepared = await seed(campaign, input, "installed-fresh-rollback");
   const { setup } = prepared; const { owner } = await boot(campaign, setup);
   await signed(owner, "A", input, "plain");
   const update = await review(owner, "rollback/publish-B", "B"); await apply(owner, update);
   const bReceipt = await committed(owner, update); await signed(owner, "B", input, "marked");
   const cold = await prepareRollback(owner, input); await signed(owner, "B", input, "marked");
-  const renewed = await renewCurrentPermission(campaign, setup, owner);
-  const rollback = await activateRollback(campaign, setup, renewed.owner, input);
+  const desktop = await configureDesktop(campaign, native, { domain: setup.domain, installed: setup.installed, documentBytes: setup.bytes });
+  const renewed = await renewCurrentPermission(campaign, setup, owner, desktop);
+  const rollback = await activateRollback(campaign, setup, renewed.owner, input, native, desktop);
 
-  const final = await boot(campaign, setup); assert.equal(final.initial.enabled, true);
+  const final = await boot(campaign, setup, { management: desktop.endpoint }); assert.equal(final.initial.enabled, true);
   const current = await state(campaign.connection, setup.domain);
   assert.equal(current.head.generationId, "C"); assert.equal(current.currentSource, "source/C");
   await signed(final.owner, "C", input, "plain", rollback.document);
@@ -147,10 +189,15 @@ export async function runInstalledRollback(campaign: Campaign, input: InstalledC
   assert.equal(replay["status"], "replayed"); assert.deepEqual(replay["receipt"], rollback.publication);
   assert.deepEqual(await inventory(final.owner), before);
   assert.deepEqual(await state(campaign.connection, setup.domain), beforeReplay);
+  const reopenedView = await startDesktop(native, desktop);
+  await readUseful(reopenedView.page, formatted(input, "plain", rollback.document));
+  const reopenedReceipt = await observedRollbackReceipt(reopenedView.page, rollback.preview, rollback.desktop.receiptSha256);
+  assert.deepEqual(reopenedReceipt, rollback.desktop.viewReceipt);
+  const reopenedExit = await closeDesktop(reopenedView.session);
   await final.owner.finish(); assert.equal(await processState(final.owner.native.pid), "gone"); await userBytes(setup, rollback.bytes);
   return { name: "installed-rollback-reuses-verified-bytes-with-fresh-current-authority", outcome: "passed",
     evidence: { update, bReceipt, cold, renewed: renewed.evidence, rollback: {
       preview: rollback.preview, publication: rollback.publication, original: rollback.original, retired: rollback.retired,
-      nativeAsset: rollback.nativeAsset, oldPid: rollback.oldPid,
-    }, current, restartPid: final.owner.native.pid, replay, userBytesPreserved: true } };
+      nativeAsset: rollback.nativeAsset, oldPid: rollback.oldPid, desktop: rollback.desktop,
+    }, current, restartPid: final.owner.native.pid, reopenedReceipt, reopenedExit, replay, userBytesPreserved: true } };
 }

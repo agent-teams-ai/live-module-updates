@@ -4636,3 +4636,23 @@ no global dependency update, package publication or supported product
 migration is implied. Retain actual before/after locks and package/source
 identities in the existing author evidence packet. Require native TS7.0.2
 and Node24/26; a local older-toolchain preflight is not that acceptance.
+
+
+### 14.19 H4/U4 — reviewed rollback using the native management view
+
+Reuse the existing durable PostgreSQL rollback row and its actual sandboxed
+Desktop management consumer. No new authority, renderer framework, runtime
+or rollback API. The separate installation owner prepares C from verified
+A bytes; the existing UI can review an installed selection, not invent an
+installation. In the reopened B Host, selecting spent A must refuse without
+intent or acquisition and show actionable fresh-selection guidance. C's
+review shows the actual matching digest as a display fact; a fresh current
+review/authority, not the prior grant or bytes, permits activation. Keep the
+same real useful C result, held B outcome and exact native retirement, then
+read the canonical original receipt through the UI. Reopen the Host and
+actual Desktop, verify the same receipt, retained local draft and canonical
+user bytes. The UI receipt hash is computed from the original SQL record,
+not a separately serialized response projection. Retain the existing
+backend disabled, stale basis and exact replay oracles. This is the
+selected private native reference; the real product renderer and installation
+management remain their owners' decisions.

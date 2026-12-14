@@ -65,7 +65,7 @@ async function paths(campaign: Campaign, input: InstalledCaseInputs, domain: str
   await writeFile(path, bytes, { flag: "wx", mode: 0o600 });
   return { domain, installed: { ...input.config, stagingRoot, document: path }, bytes };
 }
-async function boot(campaign: Campaign, setup: Setup, options: Partial<Pick<HostConfig, "incompleteInitialRelease" | "failInstalledPreparation" | "processCohort" | "maxAttempts" | "history">> = {}) {
+async function boot(campaign: Campaign, setup: Setup, options: Partial<Pick<HostConfig, "incompleteInitialRelease" | "failInstalledPreparation" | "processCohort" | "maxAttempts" | "history" | "management">> = {}) {
   const owner = await launch(campaign, setup.domain, { installed: setup.installed, ...options });
   const initial = await owner.ready(); assert.equal(initial.profile, "signed-document"); return { owner, initial };
 }
