@@ -114,3 +114,27 @@ SPI, production renderer, human author-usability or module-cache unload claim.
 The existing independent Node/Chromium ordinary-package campaign remains a
 separate result. The nine real product Host gates remain **0/9**; OD042/OD043 and
 the nominated read-only sandbox-manifest production contribution are unchanged.
+
+## Joined Desktop author journey (A5 bounded candidate)
+
+The existing signed PostgreSQL + native Electron lifecycle witness now begins
+with only A installed. While its original desktop and Host remain open, the
+fixed author task edits one TypeScript expression in a separate author
+workspace, uses the existing strict compiler/packer, executes a useful sample
+of its actual emitted factory and signs those same emitted bytes. A still
+returns its original document before B is cold installed. Cold installation
+verifies B without evaluating it, retains its exact receipt and releases its
+verification custody. The native Review update screen selects that exact
+artifact digest and ordinary current Host basis; the actual user click applies
+it while A has an admitted held operation. The existing receiver, independent
+sibling, draft, exact old result, original receipt, disabled/remove refusal,
+quiescent removal, restart and physical cleanup checks remain in force.
+
+The build and cold verification are intentionally before the held-operation
+observation to preserve the existing 15-second transport budget rather than
+raise timeouts. This is a second real deterministic author context, not an
+actual autonomous model, production approval UI, hostile execution sandbox or
+full renderer adoption. The ordinary preview sample is not the authority to
+activate. The `desktop-author-edit/identity.json` packet and native Desktop
+scenario bind the actual source, emit, archive, signed layer and visible output.
+The durable rollback witness belongs to the existing H4/A4 Host campaign.

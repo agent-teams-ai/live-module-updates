@@ -12,6 +12,7 @@ import { runCampaign, type EvidenceRow } from "../qualification/postgres-authori
 import { eventually, processState, type Campaign } from "../qualification/postgres-authority/scenario-support.ts";
 import type { RegistryTools } from "./ef-contract.ts";
 import { desktopCases, runDesktopCases } from "./desktop-cases.ts";
+import { buildDesktopAuthorCandidate } from "./desktop-author-edit.ts";
 import { prepareDesktopFixture } from "./desktop-package-fixture.ts";
 import { joinDesktop, type DesktopCampaign } from "./desktop-support.ts";
 import { createEfRegistry, nativeReleases, selectedRegistryTools } from "./ef-registry.ts";
@@ -162,7 +163,7 @@ async function nativeSourceHashes(schema: string): Promise<Record<string, string
     "tests/qualification/postgres-authority/management-wire.ts", "tests/qualification/postgres-authority/management-ingress.ts",
     "tests/qualification/desktop-document/main.ts", "tests/qualification/desktop-document/preload.ts",
     "tests/qualification/desktop-document/renderer.ts", "tests/qualification/desktop-document/management-client.ts",
-    "tests/module/desktop-cases.ts", "tests/module/desktop-lifecycle-cases.ts", "tests/module/desktop-receiver-cases.ts",
+    "tests/module/desktop-cases.ts", "tests/module/desktop-author-edit.ts", "tests/module/desktop-lifecycle-cases.ts", "tests/module/desktop-receiver-cases.ts",
     "tests/module/desktop-support.ts", "tests/module/desktop-package-fixture.ts", "tests/module/desktop-inputs.ts",
     "tests/module/desktop-custom-view-case.ts", "tests/qualification/desktop-guest/delivery.ts",
     "tests/qualification/postgres-authority/artifact-generation.ts", "tests/qualification/postgres-authority/artifact-loader.ts",
@@ -273,9 +274,13 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
     assert.deepEqual(historyNativeRows.map(row => row.name), historyNativeNames); assert.ok(historyNativeRows.every(row => row.outcome === "passed"));
     rows = [...beforeHistoryNative, ...historyNativeRows];
     const lifecycleRows = rows;
-    const desktopRows = await runDesktopCases(campaign, desktop, input, async progress => {
-      context.diagnostic(progress.at(-1)?.name ?? "native Desktop campaign");
-      await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows: [...lifecycleRows, ...progress] }, null, 2) + "\n");
+    const desktopRegistry = registry;
+    const desktopRows = await runDesktopCases(campaign, desktop, input, {
+      prepareAuthor: () => buildDesktopAuthorCandidate(fixture, desktopRegistry, input),
+      report: async progress => {
+        context.diagnostic(progress.at(-1)?.name ?? "native Desktop campaign");
+        await writeFile(join(fixture.destination, "results.json"), JSON.stringify({ complete: false, rows: [...lifecycleRows, ...progress] }, null, 2) + "\n");
+      },
     });
     assert.deepEqual(desktopRows.filter(row => row.outcome === "passed").map(row => row.name), desktopCases.map(([name]) => name));
     assert.deepEqual(desktopRows.filter(row => row.outcome === "rejected").map(row => row.name), ["desktop-unapproved-native-sender-defect-rejected"]);
