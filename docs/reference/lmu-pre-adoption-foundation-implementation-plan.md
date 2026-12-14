@@ -1936,3 +1936,207 @@ installation; no reset or schema downgrade. Existing schema-1 domains and
 runtime ownership are unchanged. The existing recent-history/reopen campaign
 qualifies same-schema restart, not backward-compatible downgrade. The adoption
 owner must qualify its own recovery artifact before production opt-in.
+
+## 17. Native compact-history recovery at deployment and commit boundaries
+
+Owner follow-up: finish the highest-risk remaining LMU acceptance in one
+bounded increment, without changing the already reviewed #76 candidate.
+The 101-admission case and clean reopen, held browser work, schema-1 native
+faults and ordinary observer lifecycle already have their own evidence.
+The remaining discriminator is their intersection with schema-2 eviction
+and a killed owner. This successor is based on the exact #76 head
+`eb7423e244f1f3d9e96d24cf609df2fa2304cab2`; final delivery must use the actual
+merged base and requalify the resulting head. Do not merge into the still
+open #76 branch or modify its history.
+
+### 17.1 Scope and implementation
+
+Use only the installed browser/PostgreSQL Host contracts, original worker
+commands, native fault hooks and independent native row readers. Do not
+add a runtime, storage adapter, retry service, migration or production
+dependency. No product, EF/GM implementation, Runtime/Custody Keeper,
+multi-tab execution, release or permission changes. A production defect
+revealed by these tests is fixed only at its owning seam.
+
+1. Create a fresh recent-history domain; destroy its actual page or SIGKILL
+   its process after committed creation and before attachment. Reopen the
+   same installation, compare schema, namespace, incarnation, descriptor,
+   history, epoch and revision, and reconstruct exactly the canonical A.
+2. Fill a three-original journal with real useful publications. Admit a
+   fourth original while the native reservation completion is withheld
+   (IDB) or its commit acknowledgement is lost (PostgreSQL). Verify the
+   oldest completed original was reclaimed atomically, the next one is
+   reserved, its preparation did not run and the head did not change.
+   Destroy the original owner without reconciling. Reopen; require the
+   reserved row to become interrupted without a fabricated receipt, and
+   retain the exact other receipts and current generation.
+3. Publish the next intent while the actual native publication readback is
+   held (IDB) or commit acknowledgement is lost (PostgreSQL). Verify a
+   committed canonical receipt with the original intent, atomic eviction
+   and exact new head independently of the owner. Destroy the owner before
+   recovery; reopen the same domain and reconstruct only the committed
+   generation. Reject stale/evicted intent replay. A fresh useful successor
+   must still commit and remain within the same count and reserved-byte
+   limits. Retain original native row evidence, not only result booleans.
+
+Reuse one test-only set of semantic oracles across native adapters and the
+existing native fault drivers. This tests same-schema recovery, not
+downgrade, disk-loss recovery or arbitrary business-effect idempotency.
+Browser engine coverage is Chromium, Firefox and WebKit via the existing
+installed campaigns; do not infer that this particular added case executes
+in Electron merely from the separate Electron lifecycle workflow.
+
+### 17.2 Review and gates
+
+Review A: transaction/ack ordering, exact old/new identity and independent
+canonical row observations. Review B: native process/page teardown,
+interruption versus commit, bounded receipt retention and exact stale
+refusal. Review C: installed-package paths, full expected-case census,
+types, scope and maintainability. Require both exact Node native runs,
+all selected browser/client workflows, packed fixture, identity, admission
+and applicable existing checks, then ordinary protected merge and resulting
+main qualification. No queued/skipped result qualifies a new head. A human
+first-use trial (#46) and actual product adoption remain distinct.
+
+Estimate: 0 production LOC if the invariant holds, 180–270 test LOC and
+35–70 documentation LOC; complexity 5/10, design confidence 8/10,
+reliability target 9/10 after native execution. Do not add production code
+or extra packages just to increase LOC. The npm 0.5.0 release and the
+remaining Central managed admission have separate owner/gate requirements.
+
+### 17.3 Native review correction
+
+The stacked source 4fb1f77e passed the five native client jobs, including the
+new Firefox/WebKit crash-recovery case, and repository admission. Both
+Node cohorts executed 163/164 tests: the installed PostgreSQL Host recovery
+campaign passed, as did the installed Browser Host campaign, but the signed
+PostgreSQL/Desktop fixture stopped at its existing strict typed-lint census.
+The emitted diagnostic is `unicorn/no-useless-undefined` at the early
+rejection observer in postgres-host-authority-cases.ts. Keep the original
+publication promise and its assertion, use a null-returning rejection observer,
+and explicitly include the new shared recovery-oracle source in that census.
+No rule, timeout, fixture oracle or gate is relaxed. Requalify the exact new
+head. The stacked PR identity status is separately refused because the base
+is not the live default branch; retarget only after the predecessor merges.
+
+## 18. Release-readiness successor: exact portable archive and current native runs
+
+The owner approved the next critical release/adoption increment. Keep the
+current stacked PR #77 and its scope; do not modify #76 or its governance.
+The existing ADR-0008 trusted publication mechanism, manual dispatch,
+candidate-tag readback and installed-consumer promotion remain unchanged.
+
+### 18.1 Verified gaps and decision
+
+Downloaded all five client artifacts and both native evidence artifacts from
+source 4fb1f77e (runs 49160960066 and 49160960089). Both native PostgreSQL
+authority results include the new recovery case (16 authority rows); Firefox
+and WebKit each contain 23 passed cases. The signed lifecycle fixture was
+blocked only by the separately corrected typed-lint diagnostic.
+
+Linux and macOS tested archive SHA-256
+`7afcddf4756ab31d3e86c6b7f772d778cf6196527ddb526172254d66038de01d`.
+The Windows installed archive SHA-256 was
+`863de2e49d04be57fe5bbff9d0c2751c974510d50404cd39a6213e1878f698f1`.
+Independent tar member comparison found the same 75 paths and identical
+compiled JS/declarations; only LICENSE, README.md and package.json differed
+by CRLF. The Windows root lock digest differed too. Do not claim Windows
+executed the exact public archive or normalize evidence after the fact.
+Use narrowly scoped Git LF attributes on these four tracked root inputs.
+Retain the existing actual native client tests.
+
+The old release prepare selected the newest successful native run rather than
+requiring the newest run itself to succeed. It also did not require the new
+additional native client workflow. An ordinary source-qualified candidate
+could consequently lack the actual selected platform proof.
+
+### 18.2 Implementation and acceptance
+
+Use one small release-evidence helper, shared by the additional client CI
+aggregate and the existing release prepare. It is tooling, not a public LMU
+API or new publication authority. No npm credentials or dependency changes.
+
+1. Normalize exact tracked bytes at checkout. Require actual client artifact
+   source, runtime, compiler, root lock, archive SHA-256, integrity, complete
+   native results and the selected platform/architecture. Compare all five
+   physical package files byte for byte in the existing client workflow.
+2. Select the latest push run of each exact-main workflow (native, admission,
+   clients), and require all named jobs to pass in the exact run attempt.
+   Refuse historical success substitution, skipped/duplicate/missing jobs,
+   and wrong-source/attempt evidence. A partial retry must not be treated as
+   a complete attempt. Keep existing trusted check-run verification.
+3. Download the selected native and client evidence in release prepare.
+   Reuse the same client archive checker against the actual newly packed
+   release candidate. Preserve the original six native archive comparisons
+   and all registry/promotion checks. Do not publish, retag, or change
+   protection as part of source CI.
+4. Local regression tests use actual filesystem bytes and mocked metadata
+   only for the negative selector controls. Native CI must run the same
+   tooling on its real five-platform artifacts; confirm all applicable gates
+   on the eventual retargeted head and main before release dispatch.
+
+Review rounds: provenance and checkout; attempt/required-job selection;
+actual artifact bytes and existing publication ownership. Scope excludes
+Runtime/Custody Keeper, products, EF/GM implementation, Central policy,
+extra registry services and release-workflow permission expansion.
+Estimated ~120 tooling LOC, ~100 test LOC, ~45 workflow LOC and ~50 docs LOC;
+complexity 4/10, design confidence 8/10, reliability target 9/10 after native
+cross-platform evidence. No change to production source or dependencies.
+
+
+### 18.3 Review successor: attempt-bound evidence and original-byte recovery
+
+The five real client archives and both native campaigns passed on `0808366d`
+(runs 49166836861 and 49166836682). CodeRabbit identified that the old stable
+artifact names did not distinguish two attempts of the same workflow run.
+Keep the current release policy and fix the evidence handoff: append the
+GitHub attempt to native, selector and client artifact names, select that exact
+attempt in the release download, and make the client aggregate and verifier
+require those directories. The negative control refuses an otherwise identical
+archive available only from the wrong attempt. No overwrite or fallback.
+
+For release recovery retain the original attempt-1 preparation archive and
+manifest. Revalidate against the latest complete exact-main qualification,
+then hand the same bytes and manifest to the existing central reconciliation
+under the new release-attempt artifact name. No rebuild or pack on a retry.
+Expired source evidence requires a complete rerun of the applicable original
+push workflow; unavailable original release bytes require owner reconciliation.
+Do not admit historical success instead of the latest required attempt, relax
+qualification, or change the central publisher. Review the first-attempt and
+retry branches, refusal of missing/mismatched evidence, and unchanged
+registry/promotion boundaries. Estimated ~45 workflow LOC, ~12 tooling/test
+LOC and ~35 documentation LOC; complexity 3/10, confidence 8/10 before CI.
+
+### 18.4 Exact-head review evidence and consumer installation handoff
+
+The attempt-bound and immutable-byte recovery successor `23b62cda` passed
+[Native library checks](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49171402935),
+[Native client platform qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49171402983)
+and [Repository admission](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49171403173).
+Both native Node cohorts passed 169/169 (jobs 151262888722 and 151262888752),
+with zero failures, cancellations or skips; the client identity aggregate
+151264396230 passed. Independently downloaded the seven attempt-1 evidence ZIPs
+(16700910229, 16700905441, 16700700424, 16700123132, 16700053922,
+16699809481, 16699649655), verified their advertised ZIP digests, and checked
+all eleven installed package archives against the actual source, SHA-256,
+SHA-512 integrity and lock hash. All eleven have identical archive SHA-256
+`7afcddf4756ab31d3e86c6b7f772d778cf6196527ddb526172254d66038de01d`
+and root lock SHA-256
+`e63f8cfe05ef11f085ac069aed8041ec14f3a02457c9278e594a73f77e1c3cdb`.
+The new crash case passes in Chromium, Firefox, WebKit and the native
+PostgreSQL authority suite. Chromium 24 rows per runtime, Firefox and WebKit
+23 each, Electron seven per selected platform/runtime, PostgreSQL authority
+16 and process six per runtime. These are nested observations, not extra
+root test counts. Both local release-helper Git blobs matched their source;
+5/5 local regressions on Node 22.16.0 independently passed again.
+
+The final first-use audit found one active navigation error: README still
+instructed users to download the removed stable artifact name. Correct it to
+select the actual successful attempt-bound names and check the retained
+provenance. The prior native ZIP really contains
+`postgres-authority/archive-provenance.json` and its exact named 0.5.0 archive.
+No new helper or public API is needed. This README correction changes packed
+bytes, so it requires new exact-head qualification; do not transfer the above
+success to the new head. Keep historical evidence immutable, and do not claim
+release, merge or product adoption. PR #76 must first pass its existing approval
+rule; #77 remains a stacked draft until it can be retargeted to actual main.

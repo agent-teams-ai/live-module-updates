@@ -30,7 +30,8 @@ async function checkPostgresSource() {
     qualified.push(...entries.filter(entry => entry.isFile() && entry.name.endsWith(".ts")).map(entry => join(entry.parentPath, entry.name)));
   }
   const modules = (await readdir(join(root, "tests/module"), { withFileTypes: true }))
-    .filter(entry => entry.isFile() && /^(?:postgres|desktop)-.*\.ts$/.test(entry.name)).map(entry => join(entry.parentPath, entry.name));
+    .filter(entry => entry.isFile() && (/^(?:postgres|desktop)-.*\.ts$/.test(entry.name)
+      || entry.name === "recent-history-recovery-cases.ts")).map(entry => join(entry.parentPath, entry.name));
   assert.ok(qualified.length > 0 && modules.length >= 3, "native quality source census is incomplete");
   const files = [...qualified, ...modules, ...Object.values(sharedSources).map(path => join(root, path))].toSorted();
   const args = ["--type-aware", "--no-ignore", "--disable-nested-config", "--format=json", "--threads", "1",
