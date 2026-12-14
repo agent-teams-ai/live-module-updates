@@ -10,6 +10,7 @@ import { observationCases } from "./observation-cases.js";
 import { nativeAuthorityCases } from "./authority-laws.js";
 import { qualifyConstructionRefusal, refusalNames } from "./construction-refusals.js";
 import { qualifyIndependentDomains } from "./independent-domains.js";
+import { qualifyComponentParent } from "./component-parent-case.js";
 
 export interface CampaignOptions {
   readonly caseName?: string;
@@ -44,6 +45,9 @@ export async function runHostCases(create: EnvironmentFactory, artifacts: Artifa
   rows.push(...await runLiveCases(create, artifacts, options));
   if (options.caseName === undefined || options.caseName === "independent-domains") {
     rows.push({ name: "independent-domains", outcome: "passed", result: await qualifyIndependentDomains(create, artifacts) });
+  }
+  if (options.caseName === undefined || options.caseName === "stable-parent-child-replacement") {
+    rows.push({ name: "stable-parent-child-replacement", outcome: "passed", result: await qualifyComponentParent(create, artifacts) });
   }
   for (const law of nativeAuthorityCases(create)) {
     if (options.caseName !== undefined && options.caseName !== "authority-" + law.name) { continue; }
