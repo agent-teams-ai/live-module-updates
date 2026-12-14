@@ -2140,3 +2140,77 @@ bytes, so it requires new exact-head qualification; do not transfer the above
 success to the new head. Keep historical evidence immutable, and do not claim
 release, merge or product adoption. PR #76 must first pass its existing approval
 rule; #77 remains a stacked draft until it can be retargeted to actual main.
+
+## 19. Native Electron recent history across actual application restart
+
+### 19.1 Critical gap and exact baseline
+
+Owner continuation on 2026-12-14 covers the remaining LMU-owned critical
+work, not just #76/#77. Both PRs are merged. The actual main
+`7deb8df11a77667f8dc6dd052c6028c5aa461949` passed
+[Native 49182770945](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49182770945)
+(169/169 on each Node 24.22.3 and 26.12.1, no failures or skips),
+[client matrix 49182770959](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49182770959)
+(all five and archive identity),
+[packed 49182770924](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49182770924)
+(49/49), and [admission 49182771174](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49182771174).
+Independently verified original ZIP SHA-256 for seven native/client archives
+(16705690565, 16704868475, 16705156044, 16705004062, 16704978305,
+16704877779, 16704434044) and the packed archive 16705390291. All 25 physical
+copies of the 0.5.0 package, including the eleven required for release,
+match SHA-256 `d871f414d3ea140a7066a918b9e7f0cae469362ffde96a7a672ad624dda024ad`.
+Each available corresponding identity matches the exact source, actual Node,
+compiler 7.0.2, lockfile and SHA-512 integrity. This is native source and
+package qualification, not a completed npm publication.
+
+The current recent-history crash witness executes in Chromium, Firefox,
+WebKit and PostgreSQL; the installed sandboxed Electron renderer campaign
+still has seven lifetime-history rows. Its actual persistent-partition
+restart has no schema-2 compaction/publication witness. This is a material
+coverage gap for a long-lived desktop Host, not evidence of a production bug.
+Reuse the existing native IndexedDB fault barriers and shared recovery oracles
+rather than introducing another authority or Electron-specific update engine.
+
+### 19.2 Bounded implementation and review plan
+
+1. Extract the existing Browser recent crash sequence into the maintained
+   driver-neutral lifecycle cases. Split only at the already proven final
+   renderer destruction after committed publication, preserving all original
+   assertions. The first segment returns the actual installation and receipt
+   checkpoint; the second opens only the existing domain and checks original
+   history, stale intent refusal and useful fresh successor. Standalone browser
+   drivers run both segments in order as before.
+2. Execute the first segment in the original Electron application and the
+   second in its successor process using the same persistent partition and
+   origin. Keep all seven original lifecycle rows. Verify distinct native
+   PIDs, original terminal exit and identical storage path with the existing
+   drivers. Renderer destruction, then actual application exit/relaunch is
+   the claimed observation; do not label an orderly app exit as SIGKILL.
+3. Wire the same functions into the direct native Windows driver, with its
+   existing two-phase JSON handoff and exact isolated compiler input census.
+   Carry the typed lifetime and recent checkpoints, stage only the existing
+   shared oracle sources. No extra remote debugger, dependency, or source
+   alias. Retain the actual native Windows process and sandbox checks.
+4. Add the eighth named Electron result to the existing exact census. The
+   original browser and PostgreSQL case inventories and assertions must
+   remain unchanged. The new row must prove create-before-attach recovery,
+   count-bounded compaction with unacknowledged reservation, interrupted
+   original without a receipt, committed original before lost readback,
+   immutable installation identity, exact revision/epoch transitions,
+   eviction and no replay, reconstruction and a fresh useful publication.
+5. Review rounds: source equivalence and ownership; Windows staged source
+   closure and handoff; process exit/restart and failure cleanup; exact native
+   artifacts and all existing gates. Require fresh exact-head native Node24/26
+   and five-client matrix, eight Electron rows on each selected platform,
+   all prior browser/PostgreSQL rows, admission/identity and no unresolved
+   material findings, followed by normal merge and exact-main checks.
+
+Estimate: 0 production LOC, roughly 50 moved test lines plus 30–65 net test
+lines and 45–80 documentation lines; complexity 4/10, implementation confidence
+8/10, reliability target 9/10 after actual native qualification. No new public
+API, dependency, timeout relaxation, product integration, Runtime/Custody
+Keeper development, GM/EF implementation or Central policy change. Package
+inputs stay byte-identical. Preserve the current manual trusted npm release:
+if an existing publication is in flight, do not merge another commit into
+main before its promotion; otherwise qualify the eventual new main before
+publication. Source completion and public release remain separate facts.
