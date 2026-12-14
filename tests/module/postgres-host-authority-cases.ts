@@ -7,8 +7,9 @@ import { eventually, processState } from "../qualification/postgres-authority/sc
 import { object } from "./pack-operation.ts";
 import { exerciseRecentHistory, exerciseRecentReopen, issue, recentLimits } from "./recent-history-cases.ts";
 import { assertRecentCompaction, assertRecentCrashReopen, assertRecentNoReplay, assertRecentRecovered, exerciseRecentBytePressure, exerciseRecentByteReopen, fillRecentRecoveryWindow, recentByteLimits } from "./recent-history-recovery-cases.ts";
-import type { PostgresHostFixture } from "./postgres-host-fixture.ts";
+import { prepareReleasedPostgresWorker, type PostgresHostFixture } from "./postgres-host-fixture.ts";
 import { startPostgresHostProxy, type PostgresFault } from "./postgres-host-proxy.ts";
+import { runReleasedVersionCases } from "./postgres-host-version-cases.ts";
 
 interface WorkerClient {
   readonly ask: (command: string, fields?: Readonly<Record<string, unknown>>) => Promise<unknown>;
@@ -63,13 +64,13 @@ async function closeWorker(worker: { readonly channel: WorkerClient; readonly ow
   await worker.channel.ask("close-store"); await worker.owner.close();
 }
 
-interface AuthorityWorker {
+export interface AuthorityWorker {
   readonly owner: OwnedProcess; readonly channel: WorkerClient; readonly lock: string; readonly resource: string; readonly name: string;
   readonly configuration: Readonly<Record<string, unknown>>;
 }
-interface AuthorityContext {
-  readonly launch: (name: string, limits?: { maxAttempts: number; maxBytes: number }) => Promise<AuthorityWorker>;
-  readonly restart: (previous: AuthorityWorker) => Promise<AuthorityWorker>;
+export interface AuthorityContext {
+  readonly launch: (name: string, limits?: { maxAttempts: number; maxBytes: number }, script?: string) => Promise<AuthorityWorker>;
+  readonly restart: (previous: AuthorityWorker, script?: string) => Promise<AuthorityWorker>;
   readonly state: (domain: string) => Promise<Record<string, unknown>>;
   readonly proxy: Awaited<ReturnType<typeof startPostgresHostProxy>>;
   readonly cluster: PostgresCluster;
@@ -357,7 +358,8 @@ export async function runPostgresHostAuthorityCases(input: { readonly fixture: P
   const proxy = await startPostgresHostProxy(cluster.connection.socket);
   const owners: OwnedProcess[] = []; const rows: AuthorityCase[] = []; const failures: unknown[] = []; let sequence = 0;
   const directory = join(fixture.directory, "authority-cases"); await mkdir(directory);
-  const launch = async (name: string, limits = { maxAttempts: 4, maxBytes: 64_000 }): Promise<AuthorityWorker> => {
+  const launch = async (name: string, limits = { maxAttempts: 4, maxBytes: 64_000 },
+    script = fixture.worker("postgres-host-authority-worker.ts")): Promise<AuthorityWorker> => {
     sequence += 1; const prefix = join(directory, String(sequence));
     const lock = prefix + ".lock"; const resource = prefix + ".resource";
     await writeFile(resource, "native-text");
@@ -365,13 +367,13 @@ export async function runPostgresHostAuthorityCases(input: { readonly fixture: P
       connection: { host: proxy.host, port: proxy.port, database: cluster.connection.database, user: cluster.connection.user },
       domain: name, lock, resource, history: limits,
     };
-    const owner = await startOwner({ lockFile: lock, script: fixture.worker("postgres-host-authority-worker.ts"), args: [JSON.stringify(configuration)] });
+    const owner = await startOwner({ lockFile: lock, script, args: [JSON.stringify(configuration)] });
     owners.push(owner); const channel = client(owner);
     assert.deepEqual(await channel.event(), { ready: true, pid: owner.pid });
     return { owner, channel, lock, resource, name, configuration };
   };
-  const restart = async (previous: AuthorityWorker): Promise<AuthorityWorker> => {
-    const owner = await startOwner({ lockFile: previous.lock, script: fixture.worker("postgres-host-authority-worker.ts"), args: [JSON.stringify({ ...previous.configuration, install: false })] });
+  const restart = async (previous: AuthorityWorker, script = fixture.worker("postgres-host-authority-worker.ts")): Promise<AuthorityWorker> => {
+    const owner = await startOwner({ lockFile: previous.lock, script, args: [JSON.stringify({ ...previous.configuration, install: false })] });
     owners.push(owner); const channel = client(owner); assert.deepEqual(await channel.event(), { ready: true, pid: owner.pid });
     return { ...previous, owner, channel };
   };
@@ -407,6 +409,8 @@ export async function runPostgresHostAuthorityCases(input: { readonly fixture: P
     await explicitAndRecentCases({ launch, restart, state, proxy, cluster, rows });
     await recentCrashRecovery({ launch, restart, state, proxy, cluster, rows });
     await recentBytePressure({ launch, restart, state, proxy, cluster, rows });
+    const previousScript = await prepareReleasedPostgresWorker(fixture);
+    await runReleasedVersionCases({ launch, restart, state, rows }, previousScript, closeWorker);
 
     await publicationCases({ launch, restart, state, proxy, cluster, rows });
     await outOfOrderReadbackCase({ launch, state, proxy, rows });

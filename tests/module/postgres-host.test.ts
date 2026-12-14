@@ -32,6 +32,8 @@ await test("installed PostgreSQL Host preserves durable originals, runtime custo
         "recent-history-bounds-durable-and-live-indices-and-refuses-old-intents",
         "recent-history-crash-after-create-compaction-and-publication-preserves-original-installation",
         "recent-history-byte-pressure-evicts-with-free-slots-and-oversized-admission-is-atomic",
+        "released-0.4-postgres-installation-upgrades-with-original-schema1-history",
+        "released-0.4-reader-refuses-schema2-without-mutation-and-current-host-recovers",
         "lost-commit-ack-exact-replay-at-full-capacity",
         "lost-canonical-readback-close-recovers-before-runtime-join",
         "older-canonical-readback-cannot-undo-newer-disable-or-basis",
