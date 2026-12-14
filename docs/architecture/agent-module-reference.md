@@ -62,6 +62,50 @@ internals or Host implementations from one reference into another product.**
 Follow the target repository's exact accepted FMS/CMS, ADR, dependency and
 quality profile.
 
+## Contract-first author checklist
+
+Use the published [LMU 0.5.0](https://www.npmjs.com/package/live-module-updates/v/0.5.0)
+and the consumer's exact qualified GM cohort for the ordinary trusted
+profile. The [release receipt](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49307751613)
+and [resulting-main qualification](https://github.com/agent-teams-ai/live-module-updates/pull/80#issuecomment-7685403044)
+establish those specific providing bytes. They do not admit a new product.
+
+For a new semantic feature, expose the smallest useful port owned by that
+feature. Static callers can invoke its implementation directly. At an actual
+live boundary the Host can provide a narrow existing LMU invocation facade,
+for example the maintained typed shape:
+
+```ts
+import type { InvocationFacade } from "live-module-updates";
+
+type FormatInput = { readonly text: string };
+type FormatOutput = { readonly text: string };
+type LiveFormat = InvocationFacade<readonly [FormatInput], FormatOutput>;
+```
+
+
+This is an illustrative consumer type, not a new exported common SDK.
+A feature whose operation is synchronous and statically assembled does not
+need LMU in its portable core. The owner fixes business validation and
+result/error meaning; the existing LMU facade separately reports admission
+and generation. Do not expose a raw replaceable implementation instance
+to a stable parent if the parent must survive replacement.
+
+| Need | Existing route and design obligation |
+| --- | --- |
+| Construct a capability | Adopt the actual GM declaration and typed factory only at the composition seam; keep domain/application behavior independent. |
+| Activate a compatible implementation | Existing LMU preparation/compatibility/authority and original update handle; name the exact candidate, domain, head/basis and current state/effect owner. |
+| Install an independent artifact | Existing EF verified artifact/contribution owner; match actual version/target and grant separately. Its pending public SPI is not a providing API. |
+| Keep a stable sibling | Separate a compatible stable invocation facade from a captured generation dependency. Reuse the actual native owner; no implicit cross-domain atomicity. |
+| Preserve user state during UI replacement | Put durable draft/selection and pending action meaning at the client/state owner; select the actual presentation profile before claiming live remount support. |
+| Apply an agent-authored change | Existing Configure reference teaches checked draft/preview/apply; it is private TEST, not permission for arbitrary source evaluation. Actual build, verification and authorized activation need the selected Host contract. |
+
+Record these facts in the existing nine-field consumer profile below,
+select the smallest applicable replacement unit and qualify a useful A/B
+transition and rejecting control. A stronger profile can be planned against
+these semantic boundaries now, but no implementation may import an
+unpublished or proposed surface as though it were a qualified dependency.
+
 ## What a product module should look like
 
 - Make the replaceable unit a **cohesive capability or feature closure**, not

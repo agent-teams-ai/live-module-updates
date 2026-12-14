@@ -128,9 +128,14 @@ async function exerciseParent(built: Parent, host: ComposedRuntime, sibling: Nat
     return { parentPlan: built.plan, parentDigest: built.digest, counts: { ...built.counts }, originalGeneration: "A",
       successor: generation, original, staleReview: denied.reason, before, during, after: after.snapshot,
       update: update.handle.attemptId, siblingAcquisitions: sibling.acquired(), childReleases: host.environment.releases("A") };
-  } finally {
+  } catch (cause) {
     host.environment.resume("component-parent-held");
-    await held;
+    const joined = await Promise.allSettled([held]);
+    const original = joined[0];
+    if (original?.status === "rejected" && original.reason !== cause) {
+      throw new AggregateError([cause, original.reason], "component scenario and original invocation failed");
+    }
+    throw cause;
   }
 }
 

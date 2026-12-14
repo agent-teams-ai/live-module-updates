@@ -18,6 +18,11 @@ contracts, applicable qualification gates and source evidence authoritative.
 This plan selects the recommended order and bounded implementation experiments,
 not another lifecycle engine or a duplicate owner decision.
 
+**Current assignment (2026-12-14):** the [contract-first six-lane
+continuation](#14-contract-first-live-evolution-foundation--2026-12-14) extends
+the completed LMU-only delivery. Use its current contract gates and owners;
+the historical receipts below are unchanged. Runtime/Keeper remain paused.
+
 ## LMU-only continuation — 2026-12-11
 
 The owner's current assignment is to complete **LMU-owned** work end to end.
@@ -4115,8 +4120,11 @@ Host for grouping, actual resource owners and apply authorization. Reuse
 and [runtime-host.ts](../../tests/qualification/composed-document/hosts/runtime-host.ts)
 as the existing TEST impact oracle. It already includes old/new plan bindings,
 scoped occurrences, artifact/state changes, reverse dependencies, owner units,
-retained generations, complete borrower census and cross-domain refusal.
-Do not write another graph compiler, promote this private fixture as public
+retained generations and refusal of a promised atomic change across independent
+domains. Borrower completeness covers only the supplied active and retained
+owners: the oracle cannot discover a borrower omitted from both plans and census.
+Cross-domain replacement requires the actual external owner census and its
+corresponding plans; an absent census must refuse. Do not write another graph compiler, promote this private fixture as public
 API or require incremental compiler internals. Existing 256-processor
 connected graph and independent domain results are different evidence.
 
@@ -4471,3 +4479,19 @@ native census; all previous cases and quality gates remain. The new
 fixture is not a proof of arbitrary splitting of an already coherent
 generation, multi-domain atomic replacement, actual UI remount, or a
 stable public SDK. Stronger work remains in G3/G4 and U/H/A/E/Q.
+
+### 14.14 Independent review correction
+
+CodeRabbit's material observation on the initial contract packet is valid:
+the bounded preview oracle compares supplied plans and supplied borrower
+facts, not the whole application's hidden inventory. The contract above
+now requires the real external census and refuses incomplete authority
+facts. G2 uses a stable borrowed invocation facade, not a captured
+generation dependency; no global borrower completeness is claimed.
+Agent navigation now identifies the current plan, exact providing release
+and a small typed consumer port rather than suggesting a new public SDK.
+
+The implementation review also preserves the original scenario failure if
+joining a held invocation itself rejects. It keeps the held work joined
+without replacing the primary cause. Source-review correction only; the
+fresh native installed campaigns are the execution gate.
