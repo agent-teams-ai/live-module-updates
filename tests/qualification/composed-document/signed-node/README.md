@@ -59,8 +59,8 @@ library implementation participates in the installed consumer.
 | Signed factory byte control | A useful baseline succeeds; wrong signed body behavior fails the handwritten output oracle |
 | Emitted Host byte control | A useful baseline succeeds; omitted artifact identity fails the closure discriminator |
 
-The outer test asserts the exact fourteen-case census and both independent
-rejecting controls. `.qualification/evidence/signed-composed-document/` retains
+The outer test asserts the exact named case census, including the signed
+plugin cases and author-edit witness, and both independent rejecting controls. `.qualification/evidence/signed-composed-document/` retains
 actual compiler inputs, source hashes, installed lock, package archives, producer
 receipt inputs and native observations. Each scenario uses a fresh native
 process and restores any deliberately changed bytes before completing.
@@ -71,6 +71,35 @@ installation:
 ```sh
 EF_ARTIFACT_TOOLS_DIR=/absolute/verified/tools node --test tests/module/ef-composed-e2e.test.ts
 ```
+
+## Deterministic author edit (A1–A3, backend witness)
+
+The `signed-authored-source-update` case exercises a real source edit, not
+another Configure value or a simulated compiler. The isolated consumer workspace
+edits exactly one expression in the already maintained typed formatter. A
+number-valued implementation is rejected by the actual compiler with TS2322
+and no executable output. The compatible uppercase implementation is compiled
+against the installed public Format port using the exact compiler. A finite
+child process runs the emitted factory and checks the useful result independently.
+
+The test publishes the emitted bytes plus the existing evaluation witness
+through the existing ORAS/Cosign registry. It checks the registry layer bytes
+against that exact signed executable. Host preview stays inert, identifies
+the actual candidate and affected activation domain, and does not grant
+permission. New admitted work invalidates an older reviewed preview. The
+fresh preview alone is applied and cannot be used again; new B returns different useful output
+while A retains its original behavior and owned native resources. The
+late A effect is refused at the receiver, canonical document state is
+preserved and the original resource is released exactly once.
+
+The author build sample and Host impact preview are different evidence:
+the existing static Configure sample is **not** an interpreter for arbitrary
+changed executable code. The scenario is one controlled deterministic edit
+and TEST approval, not a production agent, human approval, general build
+sandbox, live UI integration, durable rollback or all of A5. The
+`author-edit.json` report retains compiler input, source/emit and signed layer
+identities, the actual sample and native operation result. The existing signed
+campaign and all negative controls remain required.
 
 ## Review boundaries
 
