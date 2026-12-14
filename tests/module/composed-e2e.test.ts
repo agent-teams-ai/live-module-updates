@@ -195,6 +195,15 @@ await test("one installed composed module closure qualifies in Node and Chromium
       await writeFile(join(fixture.destination, "browser-version.json"), JSON.stringify({ ...pin, actualVersion: browser.version() }, null, 2) + "\n");
       await campaign(fixture, "chromium", (consumer, options) => runComposedChromium({ browser, consumer,
         artifactInputs: fixture.artifactInputs, packageNames: expectedPackages, ...(options === undefined ? {} : { run: options }) }));
+      const original = await composedInventory(fixture.consumer);
+      const ui = await runComposedChromium({ browser, consumer: fixture.consumer, artifactInputs: fixture.artifactInputs,
+        packageNames: expectedPackages, run: { caseName: "live-ui-retained-interaction" } });
+      await writeFile(join(fixture.destination, "live-ui-chromium.json"), JSON.stringify({ ...fixture.identities,
+        target: "chromium", report: ui, installedInputInventorySha256: digest(JSON.stringify(original)) }, null, 2) + "\n");
+      requirePassed(ui, ["live-ui-retained-interaction"]);
+      assert.ok(typeof object(ui["received"])["/out/live-ui-case.js"] === "string", "actual browser must execute the installed-input UI case");
+      assert.deepEqual(await composedInventory(fixture.consumer), original);
+      await verifyArchives(fixture);
     } finally { await browser.close(); }
   });
 });

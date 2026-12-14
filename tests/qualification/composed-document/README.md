@@ -267,6 +267,26 @@ the preview stale. Unrelated domains continue useful work, and the original A
 resource remains until A's real work settles. No preview grants permission or
 instructs another owner to dispose a resource.
 
+## Live UI: retained interaction (U1, private browser reference)
+
+The browser-only `live-ui-retained-interaction` case uses the same installed
+archive/compiler inventory and actual Chromium route, not a separate renderer.
+Playwright enters an ordinary draft with keyboard input, selects five
+characters and holds the original summary action while a reviewed Configure
+change is applied externally. The stable shell and sibling owner retain their
+DOM identity, input value, selected range and focus. Only the action
+presentation is replaced; its exact old listener is removed. A useful
+successor action reaches the current native receiver while A is held. The
+original denied completion cannot overwrite the successor's visible status.
+Both original and successor listeners and native resources are separately
+checked for exact teardown, and the sibling is used before and after cutover.
+
+The owner-held interaction revision is distinct from the artifact generation
+and the business revision. This narrow TEST proves no product renderer,
+general UI schema, remote/untrusted component loader, durable draft recovery
+or renderer-specific remount guarantee. The actual `live-ui-chromium.json`
+report and exact-head native gates, not the source itself, are acceptance.
+
 ## Isolated build and execution
 
 From the repository root, with the frozen root dependency cohort installed:
