@@ -1,5 +1,5 @@
 import { assemblyFor, declareModule, defineContract, group, implement, input, type CapabilitiesOf } from "@get-modular/assembly";
-import { required } from "@get-modular/core";
+import { required, type CompositionPlan, type PlanDigest } from "@get-modular/core";
 import { createScope, scoped, type Scope } from "@get-modular/resources";
 import { Invocation, type DocumentCommand, type DocumentInvocation } from "@fixture/composed-document";
 import type { DocumentPort } from "@fixture/portable-document";
@@ -25,8 +25,16 @@ const parentDeclaration = declareModule({
   slots: [Invocation.slot("document", required()), Draft.slot("draft", required())],
 });
 
+interface Parent {
+  readonly roots: { readonly parent: { readonly child: DocumentInvocation; readonly draft: DocumentPort;
+    readonly invoke: DocumentInvocation["invoke"] }; readonly draft: DocumentPort };
+  readonly counts: { readonly parent: number; readonly draft: number };
+  readonly plan: CompositionPlan;
+  readonly digest: PlanDigest;
+}
+
 /** The child is borrowed through its existing stable public facade, not a captured generation. */
-async function buildParent(child: DocumentInvocation, sibling: NativeEnvironment, scope: Scope) {
+export async function buildParent(child: DocumentInvocation, sibling: NativeEnvironment, scope: Scope): Promise<Parent> {
   const counts = { parent: 0, draft: 0 };
   const draft = implement<ParentCapabilities>()(draftDeclaration, async (_dependencies, { resources }) => {
     counts.draft += 1;
@@ -56,7 +64,6 @@ async function buildParent(child: DocumentInvocation, sibling: NativeEnvironment
   requireFact(built.status === "succeeded", "c.component-parent-build");
   return { roots: built.roots, counts, plan, digest: selected.composition.digest };
 }
-type Parent = Awaited<ReturnType<typeof buildParent>>;
 
 async function reviewed(host: ComposedRuntime, titlePrefix: string, bodyPrefix: string) {
   const edit = host.configure.edit({ source: JSON.stringify({ version: 1, titlePrefix, bodyPrefix }),

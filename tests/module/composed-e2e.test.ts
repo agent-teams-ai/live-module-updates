@@ -23,7 +23,7 @@ const expectedCases = [
   "external-parent-held-shutdown", "external-parent-cleanup-debt", "captured-original-native-owner",
   "failed-root-retains-recovery", "initial-schema-before-acquisition", "initial-schema-during-preparation",
   "unknown-original-factory", "bounded-work", "bounded-candidates", "bounded-retention",
-  "finite-session-history", "independent-domains", "stable-parent-child-replacement",
+  "finite-session-history", "independent-domains", "stable-parent-child-replacement", "component-replacement-comparison",
   "preview-plan-facts", "preview-same-plan", "preview-current-census",
   "configure-invalid-repair-useful", "configure-immutable-config-equal-plan", "configure-monotonic-edit-and-owner-preview",
   "configure-late-preview-cannot-revive", "configure-used-generation-needs-fresh-edit", "configure-original-failure-and-manual-repair",

@@ -4547,3 +4547,74 @@ selected trusted finite profile, confidence 7/10 before native evidence.
 Source passes: exact providing APIs and graph/owner facts; then original
 work and cleanup, census completeness, fixture limits and no repeated G2
 implementation. No product renderer, Runtime/Keeper, package or policy change.
+
+
+### 14.16 G4/Q3 — comparable bounded graph workload (integration candidate)
+
+Use the same installed three-selection outer GM parent/draft and authored
+Document → Format → Export → Summary closure with actual native state and
+resources. Compare three distinct, explicitly named profiles:
+
+- Static: direct GM construction with the final marked provider, without LMU
+  runtime, then the same useful summary workload and original resource close.
+- Whole-root: ordinary plain static graph; close its original entire child and
+  parent/draft owners, reconstruct the marked graph in a new finite native
+  domain and explicitly restore the captured draft. This is same-process
+  quiescent reconstruction, not an atomic live replacement or restart-safe
+  storage migration. Construction counts include both real roots.
+- Selected-child: ordinary actual LMU Host, same outer GM parent and draft;
+  original preview and apply to marked B. Observe first publication, useful B,
+  actual A drain and one original release; parent/draft remain the same.
+
+Five fresh samples per profile, rotate order, 16 actual useful summaries per
+sample. Report raw durations and nearest-rank p50/p95, separate construction,
+review, apply-to-publication, publication-to-useful, post-useful wait for
+original drain, and physical cleanup. The
+whole-root interruption includes close/rebuild/restore/first useful output.
+The post-useful wait is not total predecessor retirement latency: a quiescent
+predecessor may already have drained. The static profile has no update or
+publication latency. The actual `fixture-timing.json` records producer build
+and staging (including producer intermediate installs), the isolated cold
+consumer install, and installed compile/quality time separately. Do not
+confuse those setup costs with the already-installed runtime operations.
+Every summary must deliver the handwritten exact bytes through its actual
+receiver, the draft must remain correct, native acquisitions and owner counts
+must match the selected profile, and final physical resources close exactly.
+The existing timeout is unchanged, no universal SLA inferred from five
+samples or a synthetic graph. Retain separate actual Node and Chromium
+measurements; do not merge their distributions or count them as independent
+product integrations.
+
+No new production API, registry, graph resolver, benchmark framework or
+runtime option. Static comparison's narrow test adapter supplies only the
+summary call to the existing outer slot, never a fake LMU receipt. Existing
+G2/G3 overlapping in-flight and Q scale workloads remain separate proofs.
+After one integrated exact-head run, use the observed distribution to select
+any later performance target; no speculative latency threshold.
+
+
+### 14.17 Integration checkpoint — one follow-through PR
+
+The normal #81 squash merge was accepted as `d9c9253c` after exact
+`97aeba15` checks and source review. GitHub's live ruleset returned effective
+owner approval exception `always` for the authenticated owner; identity and
+native-quality rulesets remained non-bypassable. Read back the exact merge
+and tree equality; resulting-main native qualification remains separate.
+
+Consolidate the existing #82/#83/#84 follow-ups into the G3 successor #85,
+retarget it onto actual main, and preserve the original source-bound
+receipts. Source overlaps in composed census/README and PostgreSQL runner
+were disjoint; preserve both author/rollback census and actual UI byte
+check. No second implementation, new production dependency or relaxed gate.
+The older separate native reports are useful diagnostic witnesses, not
+qualification of the combined source. Close the superseded PRs only after
+actual integrated acceptance and resulting-main evidence.
+
+Existing exact independent witnesses: [U4 on #82](https://github.com/agent-teams-ai/live-module-updates/pull/82),
+[A5 on #83](https://github.com/agent-teams-ai/live-module-updates/pull/83),
+[H4/A4 on #84](https://github.com/agent-teams-ai/live-module-updates/pull/84),
+[G3 on #85](https://github.com/agent-teams-ai/live-module-updates/pull/85).
+EF [#109](https://github.com/agent-teams-ai/extension-foundation/pull/109)
+and [#108](https://github.com/agent-teams-ai/extension-foundation/issues/108)
+retain their separate contract/release/browser ownership; current frontend
+renderer decision and product adoption remain outside this TEST integration.

@@ -11,6 +11,7 @@ import { nativeAuthorityCases } from "./authority-laws.js";
 import { qualifyConstructionRefusal, refusalNames } from "./construction-refusals.js";
 import { qualifyIndependentDomains } from "./independent-domains.js";
 import { qualifyComponentParent } from "./component-parent-case.js";
+import { qualifyComponentComparison } from "./component-comparison-case.js";
 
 export interface CampaignOptions {
   readonly caseName?: string;
@@ -48,6 +49,9 @@ export async function runHostCases(create: EnvironmentFactory, artifacts: Artifa
   }
   if (options.caseName === undefined || options.caseName === "stable-parent-child-replacement") {
     rows.push({ name: "stable-parent-child-replacement", outcome: "passed", result: await qualifyComponentParent(create, artifacts) });
+  }
+  if (options.caseName === undefined || options.caseName === "component-replacement-comparison") {
+    rows.push({ name: "component-replacement-comparison", outcome: "passed", result: await qualifyComponentComparison(create, artifacts) });
   }
   for (const law of nativeAuthorityCases(create)) {
     if (options.caseName !== undefined && options.caseName !== "authority-" + law.name) { continue; }

@@ -171,6 +171,7 @@ export async function prepareComposedFixture(evidenceName: "composed-document" |
   const destination = join(evidence, evidenceName);
   await mkdir(destination, { recursive: true });
   try {
+    const setupStarted = performance.now();
     const actualCompiler = compilerVersion();
     const library = join(temporary, "lmu"); await mkdir(library);
     for (const filename of ["package.json", "README.md", "LICENSE"]) { await cp(join(root, filename), join(library, filename)); }
@@ -208,13 +209,18 @@ export async function prepareComposedFixture(evidenceName: "composed-document" |
     const referenceApplicationInputs = await compileReferenceApplication(composed, [...reused, ...owned]);
     const sourceProfile = await checkComposedSource(composed, [...reused, ...owned].map(item => item.staged), run, owned.map(item => item.staged));
     archives.push(await archive(composed, archivesDirectory)); builds.set("@fixture/composed-document", composed);
+    const producerBuildAndStagingMs = performance.now() - setupStarted;
     const consumer = join(temporary, "consumer");
+    const installStarted = performance.now();
     const consumerLockSha256 = await install(consumer, archives);
+    const coldConsumerInstallMs = performance.now() - installStarted;
+    const qualificationStarted = performance.now();
     assert.equal((await readdir(consumer)).includes("src"), false, "second consumer must contain no build source");
     await verifyInstalled(consumer, archives, builds);
     const consumers = await compileConsumers(consumer);
     const contractControl = await readonlyContract(consumer);
     const consumerQuality = await checkComposedConsumers(consumer, consumers.owned, run);
+    const installedCompileAndQualificationMs = performance.now() - qualificationStarted;
     const observedArchive = (name: string): string => {
       const entry = archives.find(item => item.name === name); assert.ok(entry); return entry.sha256;
     };
@@ -234,6 +240,10 @@ export async function prepareComposedFixture(evidenceName: "composed-document" |
       compilerInputs: { lmu: libraryInputs, core: coreInputs, adapter: adapterInputs, reference: referenceInputs,
         referenceApplication: referenceApplicationInputs, consumers: consumers.inputs } };
     await writeFile(join(destination, "identities.json"), JSON.stringify(identities, null, 2) + "\n");
+    const timing = { producerBuildAndStagingMs, coldConsumerInstallMs, installedCompileAndQualificationMs };
+    assert.ok(Object.values(timing).every(value => Number.isFinite(value) && value >= 0));
+    await writeFile(join(destination, "fixture-timing.json"), JSON.stringify({ source: identities.source, node: identities.node,
+      compiler: identities.compiler, consumerLockSha256, ...timing }, null, 2) + "\n");
     return { temporary, consumer, destination, identities, archives, artifactInputs, build,
       dispose: () => rm(temporary, { recursive: true, force: true }) };
   } catch (cause) { await rm(temporary, { recursive: true, force: true }); throw cause; }

@@ -326,6 +326,20 @@ not a generic renderer, public UI contract, approval service or autonomous
 agent. It does not establish a user-facing rollback UI or a renderer-specific
 adapter; those remain separate acceptance. No new platform dependency.
 
+### Bounded component comparison (G4/Q3)
+
+The native `component-replacement-comparison` case measures the same useful
+document summary and outer draft graph with five samples each: static direct
+GM assembly, full quiescent root close/rebuild with explicit draft restore,
+and selected child replacement through the real LMU Host. It records raw
+timings and nearest-rank p50/p95, actual construction and native acquisition
+counts, publication and drain observations, and physical cleanup. The same
+fixture reports in Node and Chromium; the workload and values are fixed,
+not a benchmark SLA. The whole-root case is an in-process rebuild, not a
+durable process restart. The static path uses a narrow TEST adapter over the
+real GM summary root, no LMU runtime or publication receipt. Existing held
+work G3 and large-coherent/domain scale proofs remain distinct.
+
 ## Isolated build and execution
 
 From the repository root, with the frozen root dependency cohort installed:
