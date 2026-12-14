@@ -2373,3 +2373,29 @@ The old reader's refused open may retain local claim custody; its actual
 test process is joined before the new reader opens, without any schema reset.
 This is source review and original release-byte verification, not yet
 execution of either new native case. No production or dependency changes.
+
+### 21.4 Native first execution and review correction
+
+Exact head `b0dbaf85`, native run 49190723478, jobs 151325068016
+(Node 24.22.3) and 151325068012 (Node 26.12.1), each reported 168/169.
+The actual installed PostgreSQL Host test passed on both runtimes. Independently
+downloaded original ZIPs 16708303256 and 16708171856, verified their published
+SHA-256, the genuine 0.4.0 package SHA-256/SRI, old worker Git blob and lock with
+7.2.13 peers, current 0.5.0 package identity, and all 19 native authority rows
+per runtime. Both new cases pass: schema-1 before epoch 2/revision 6, acquisition
+increments each exactly once, original receipt retained, useful C; schema-2
+old reader refuses and current reader restores the same namespace, head,
+candidate and originals. Distinct actual process IDs are retained. The immediate
+post-refusal SQL equality assertion passed but its raw observation was discarded.
+
+The separate signed/desktop E2E failed before execution in existing strict
+native typed lint: `unicorn(consistent-function-scoping)` on the nested
+download helper and `eslint(max-lines)` (533 > 500) on the authority case
+file. Keep the rules: move the noncapturing helper to module scope and extract
+the two cohesive version-handoff cases into one test file with the existing
+typed launch/restart/close infrastructure. CodeRabbit additionally found the
+wrong npm strict peer option and missing raw post-refusal evidence. Use
+`--strict-peer-deps` for npm and retain the exact immediate SQL observation
+in the evidence row, still asserting equality. No new abstraction, runtime
+dependency, timeout or gate relaxation. The original failed signed run remains
+failed; require complete new exact-head CI before merge.

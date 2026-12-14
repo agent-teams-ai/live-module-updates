@@ -68,6 +68,12 @@ export async function preparePostgresHostFixture(workers: readonly string[]): Pr
   } catch (cause) { await rm(directory, { recursive: true, force: true }); throw cause; }
 }
 
+async function downloadReleasedInput(url: string): Promise<Buffer> {
+  const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+  assert.ok(response.ok, "Exact released input unavailable: " + response.status);
+  return Buffer.from(await response.arrayBuffer());
+}
+
 /** The released 0.4.0 bytes and their original public caller, not a rebuilt old library. */
 export async function prepareReleasedPostgresWorker(fixture: PostgresHostFixture): Promise<string> {
   const source = "1bdad4636500efd4adad0270d6f1aa18494dfab2";
@@ -79,19 +85,14 @@ export async function prepareReleasedPostgresWorker(fixture: PostgresHostFixture
   const consumer = join(fixture.directory, "released-postgres-consumer");
   const destination = join(fixture.destination, "released-0.4");
   await mkdir(consumer); await mkdir(destination);
-  const download = async (url: string): Promise<Buffer> => {
-    const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
-    assert.ok(response.ok, "Exact released input unavailable: " + response.status);
-    return Buffer.from(await response.arrayBuffer());
-  };
   const archive = join(consumer, "live-module-updates-0.4.0.tgz");
-  const bytes = await download("https://registry.npmjs.org/live-module-updates/-/live-module-updates-0.4.0.tgz");
+  const bytes = await downloadReleasedInput("https://registry.npmjs.org/live-module-updates/-/live-module-updates-0.4.0.tgz");
   assert.equal(digest(bytes), archiveSha256, "previous registry archive differs from its original release receipt");
   assert.equal("sha512-" + createHash("sha512").update(bytes).digest("base64"), integrity);
   await writeFile(archive, bytes);
   await writeFile(join(consumer, "package.json"), JSON.stringify({ name: "released-postgres-host", private: true, type: "module",
     dependencies: { "live-module-updates": "file:" + archive, "@mikro-orm/core": "7.2.13", "@mikro-orm/postgresql": "7.2.13" } }));
-  run("npm", ["install", "--engine-strict", "--strict-peer-dependencies", "--ignore-scripts", "--no-audit", "--no-fund"], consumer);
+  run("npm", ["install", "--engine-strict", "--strict-peer-deps", "--ignore-scripts", "--no-audit", "--no-fund"], consumer);
   const lock = await readFile(join(consumer, "package-lock.json"));
   const packages = object(object(JSON.parse(lock.toString("utf8")))["packages"]);
   const installed = object(packages["node_modules/live-module-updates"]);
@@ -109,7 +110,7 @@ export async function prepareReleasedPostgresWorker(fixture: PostgresHostFixture
     assert.deepEqual(await readFile(join(consumer, "node_modules/live-module-updates", member.slice("package/".length))),
       await readFile(join(unpacked, member)), "previous installed byte mismatch: " + member);
   }
-  const original = await download("https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/" + source + "/tests/module/" + worker);
+  const original = await downloadReleasedInput("https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/" + source + "/tests/module/" + worker);
   assert.equal(createHash("sha1").update("blob " + original.length + "\0").update(original).digest("hex"), workerBlob);
   const relinked = original.toString("utf8").replaceAll("../../src/index.ts", "live-module-updates")
     .replaceAll("../../src/postgres.ts", "live-module-updates/postgres");
