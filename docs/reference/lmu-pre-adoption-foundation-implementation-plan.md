@@ -2214,3 +2214,65 @@ inputs stay byte-identical. Preserve the current manual trusted npm release:
 if an existing publication is in flight, do not merge another commit into
 main before its promotion; otherwise qualify the eventual new main before
 publication. Source completion and public release remain separate facts.
+
+## 20. Recent history byte pressure: native eviction and atomic refusal
+
+### 20.1 Evidence and scope
+
+Section 19 qualifies the missing Desktop restart. The remaining independent
+bounded-history discriminator is byte pressure while count slots are free.
+The original schema-2 history tests use a 3-attempt/32768-byte policy. Actual
+native crash receipts on source `76354a1d` (ZIPs 16705409850, 16706500754,
+16706436325 and 16706561345) occupy 9879 reserved bytes after compaction; the
+count bound, not the byte bound, triggers eviction. The older 1024-byte
+capacity refusal cases use lifetime retention with an empty journal.
+
+An isolated discriminator executed the actual emitted private state and
+transition modules extracted from the qualified main npm archive (SHA-256
+`d871f414d3ea140a7066a918b9e7f0cae469362ffde96a7a672ad624dda024ad`)
+under local Node 22.16.0. With eight count slots and 3800 bytes, it observed
+ordinary reservation charges 3140 and 3284, and a valid 256-character
+quote-only closure identifier charged 4811 bytes after JSON escaping. The
+second ordinary publication evicted the first solely for byte pressure;
+the oversized reservation threw without altering the retained row. After
+fencing/reconciliation, a fresh ordinary publication succeeded. This is a
+private transition discriminator, NOT installed native E2E or a newly found
+production defect. Actual byte totals depend on the native request identity.
+
+### 20.2 Bounded acceptance and review
+
+1. Reuse the existing recent-history shared command driver and installed
+   browser and PostgreSQL Hosts. Choose eight slots and 3800 bytes; publish
+   two short valid intents. Read actual native records; prove both individual
+   charges fit, their sum does not, and count slots were free. The newest
+   committed original remains and the older original is unknown; the old
+   intent cannot prepare again. Observe useful work from the new generation.
+2. Issue a valid revision-bound intent with 256 literal quote characters in
+   its closure identifier. Prove reservation fails before preparation,
+   no native original/receipt is created, and the complete canonical record
+   (including revision, head, and retained original) is unchanged. Reconcile
+   through the existing Host path, verify original receipt and useful work,
+   and confirm the rejected token cannot be replayed.
+3. Admit a fresh small intent after reconciliation. Verify new publication
+   and bounded byte eviction again with the count slots still free. Close
+   and explicitly reopen the same installation, compare the latest original
+   and useful recovered generation, and reject old intents.
+4. Keep one shared semantic oracle with existing driver wiring; retain all
+   old cases. Execute in installed Chromium/Firefox/WebKit and native
+   PostgreSQL, not an in-memory substitute. The Electron-specific section 19
+   remains separate (same durable implementation, no claim of a new Electron
+   byte-pressure row). Compare raw IDB and SQL records and exact scenario
+   inventories; preserve strict lint/TS7, runtime and all release gates.
+5. Review source/transaction semantics, valid oversized input and refusal
+   specificity, independent record observations, and real native receipts.
+   Qualify exact head on Node24/26, five client profiles, admission/identity
+   and applicable packed fixtures, then normal merge and resulting-main CI.
+
+Estimate 0 production LOC, 65–105 shared test LOC plus 25–50 driver/assertion
+LOC and 45–60 plan LOC. Complexity 4/10, design confidence 8/10, reliability
+target 9/10 after native evidence. No public API, dependency, new store, new
+runtime, timeout increase, or additional release authority. Prepare this
+successor against the exact #78 tree without moving its active head. Once
+#78 is normally merged, transplant only this successor diff onto actual
+main and open its one delivery PR; do not run competing stacked PR CI merely
+to consume the queue. Do not modify main during an active npm release.
