@@ -89,21 +89,58 @@ async function waitForLiveUiStage(page: Page, stage: string): Promise<void> {
   }
 }
 
-/** Drive real native input/focus/selection before the external reviewed update. */
+async function waitForReviewState(page: Page, state: string): Promise<void> {
+  await page.waitForFunction(expected => document.querySelector("#live-ui-review")?.getAttribute("data-state") === expected
+    || document.documentElement.dataset["complete"] === "yes", state);
+  if (await page.evaluate(() => document.documentElement.dataset["complete"] === "yes")) {
+    throw new Error("Live UI completed before review state " + state);
+  }
+}
+
+async function driveReview(page: Page): Promise<void> {
+  const title = page.getByRole("textbox", { name: "Summary title prefix", exact: true });
+  const preview = page.getByRole("button", { name: "Preview changes", exact: true });
+  const confirm = page.getByRole("button", { name: "Apply reviewed changes", exact: true });
+  await title.fill("x".repeat(129)); await preview.click();
+  await waitForReviewState(page, "invalid");
+  assert.match(await page.locator("#live-ui-review-status").innerText(), /Shorten this prefix to at most 128 UTF-8 bytes/u);
+  assert.equal(await confirm.isDisabled(), true);
+  assert.equal(await title.inputValue(), "x".repeat(129));
+  await title.fill("Memo r"); await preview.click(); await waitForReviewState(page, "ready");
+  assert.equal(await page.locator("#live-ui-review-sample").innerText(), "Current output:\nDocument r0\nseed\nCandidate sample:\nMemo r0\n→ Preview text");
+  assert.equal(await page.locator("#live-ui-review-scope").innerText(), "Changes: summary action. Keep: document draft, selection and unrelated action.");
+  await page.getByRole("button", { name: "Decline changes", exact: true }).click();
+  await waitForReviewState(page, "declined");
+  assert.equal(await confirm.isDisabled(), true);
+  assert.equal(await page.locator("#live-ui-action").innerText(), "Summarize A");
+  assert.equal(await title.inputValue(), "Memo r");
+  await preview.click(); await waitForReviewState(page, "ready");
+  await title.fill("Unreviewed r"); await waitForReviewState(page, "edited");
+  assert.equal(await confirm.isDisabled(), true);
+  // A stale keyboard action cannot apply a previous review or edit the draft.
+  await page.locator("#live-ui-draft").press("Control+Enter");
+  assert.equal(await page.locator("#live-ui-action").innerText(), "Summarize A");
+  assert.equal(await page.locator("#live-ui-draft").inputValue(), "draft from keyboard");
+  await title.fill("Memo r"); await preview.click(); await waitForReviewState(page, "ready");
+  assert.equal(await confirm.isEnabled(), true);
+}
+
+/** Drive real native review, input, keyboard approval, focus and selection. */
 async function driveLiveUi(page: Page): Promise<void> {
-  const shell = page.locator("#live-ui-shell");
   await waitForLiveUiStage(page, "ready");
   await page.locator("#live-ui-action").click();
   await waitForLiveUiStage(page, "held");
-  await page.locator("#live-ui-sibling").click();
   const draft = page.locator("#live-ui-draft");
-  await draft.click();
-  await draft.pressSequentially("draft from keyboard");
-  await draft.press("Home");
+  await draft.click(); await draft.pressSequentially("draft from keyboard");
+  await driveReview(page);
+  assert.equal(await draft.inputValue(), "draft from keyboard");
+  await page.locator("#live-ui-sibling").click();
+  await draft.click(); await draft.press("Home");
   for (let index = 0; index < 5; index += 1) { await draft.press("Shift+ArrowRight"); }
-  await shell.dispatchEvent("live-ui-apply");
+  await draft.press("Control+Enter");
   await waitForLiveUiStage(page, "updated");
   assert.equal(await draft.evaluate(element => document.activeElement === element), true);
+  assert.equal(await page.locator("#live-ui-review-status").innerText(), "Reviewed changes applied");
   await page.locator("#live-ui-action").click();
   await waitForLiveUiStage(page, "fresh");
   await page.locator("#live-ui-sibling").click();

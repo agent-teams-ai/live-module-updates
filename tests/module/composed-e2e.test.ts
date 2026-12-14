@@ -202,6 +202,7 @@ await test("one installed composed module closure qualifies in Node and Chromium
         target: "chromium", report: ui, installedInputInventorySha256: digest(JSON.stringify(original)) }, null, 2) + "\n");
       requirePassed(ui, ["live-ui-retained-interaction"]);
       assert.ok(typeof object(ui["received"])["/out/live-ui-case.js"] === "string", "actual browser must execute the installed-input UI case");
+      assert.ok(typeof object(ui["received"])["/out/live-ui-review.js"] === "string", "actual browser must execute the reviewed interaction panel");
       assert.deepEqual(await composedInventory(fixture.consumer), original);
       await verifyArchives(fixture);
     } finally { await browser.close(); }

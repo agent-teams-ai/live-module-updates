@@ -4,6 +4,8 @@ import { createBrowserEnvironment } from "./browser-environment.js";
 import { requireFact, throwFailures, type ArtifactInputs } from "./environment.js";
 import { baseline, summary } from "./live-cases.js";
 import { createComposedRuntime, type ComposedRuntime } from "./runtime-host.js";
+import { createLiveReview } from "./live-ui-review.js";
+import type { ConfigurePreview } from "./configure-authoring.js";
 
 const barrier = "live-ui-original-summary";
 
@@ -18,18 +20,16 @@ function createSurface(host: ComposedRuntime) {
   const region = document.createElement("div");
   const status = document.createElement("output");
   status.setAttribute("aria-live", "polite");
-  shell.append(draft, sibling, region, status);
+  const review = createLiveReview(host, draft);
+  shell.append(draft, sibling, region, status, review.panel);
   document.body.append(shell);
 
   let draftValue = ""; let inputEvents = 0; let siblingCalls = 0; let revision = 0;
-  const apply = Promise.withResolvers<void>();
   const siblingSecond = Promise.withResolvers<void>();
   const onInput = () => { draftValue = draft.value; inputEvents += 1; };
   const onSibling = () => { siblingCalls += 1; if (siblingCalls === 2) { siblingSecond.resolve(); } };
-  const onApply = () => { apply.resolve(); };
   draft.addEventListener("input", onInput);
   sibling.addEventListener("click", onSibling);
-  shell.addEventListener("live-ui-apply", onApply);
 
   function createView(label: string, viewRevision: number) {
     const button = document.createElement("button");
@@ -64,28 +64,22 @@ function createSurface(host: ComposedRuntime) {
     revision += 1; current?.detach(); current = undefined;
     draft.removeEventListener("input", onInput);
     sibling.removeEventListener("click", onSibling);
-    shell.removeEventListener("live-ui-apply", onApply);
+    review.dispose();
     shell.remove();
   }
-  return { shell, draft, sibling, region, status, mount, dispose, apply: apply.promise,
+  return { shell, draft, sibling, region, status, mount, dispose, review,
     siblingSecond: siblingSecond.promise, siblingCalls: () => siblingCalls,
     readDraft: () => ({ value: draft.value, ownedValue: draftValue, inputEvents, focused: document.activeElement === draft,
       start: draft.selectionStart, end: draft.selectionEnd, direction: draft.selectionDirection }) };
 }
 type Surface = ReturnType<typeof createSurface>;
 
-async function replacePresentation(host: ComposedRuntime) {
-  const edit = host.configure.edit({ source: JSON.stringify({ version: 1, titlePrefix: "Memo r", bodyPrefix: "→ " }),
-    intent: "Change only the reviewed summary presentation" });
-  requireFact(!("status" in edit), "c.ui-edit");
-  const checked = host.configure.check();
-  requireFact(checked.status === "checked", "c.ui-check");
-  const preview = await host.configure.preview(checked);
-  requireFact(preview.status === "ready" && preview.sample.title === "Memo r0", "c.ui-reviewed-preview");
+async function replacePresentation(host: ComposedRuntime, preview: ConfigurePreview) {
+  requireFact(preview.sample.title === "Memo r0" && preview.sample.body === "→ Preview text", "c.ui-reviewed-preview");
   const applied = host.configure.apply(preview);
   requireFact(applied.status === "started", "c.ui-apply");
   requireFact((await applied.handle.firstPublication).status === "committed", "c.ui-publication");
-  return { generation: checked.candidate.generationId, update: applied.handle };
+  return { generation: preview.checked.candidate.generationId, update: applied.handle };
 }
 
 function checkRetainedInteraction(surface: Surface, before: ReturnType<Surface["readDraft"]>): void {
@@ -124,12 +118,17 @@ async function exercise(host: ComposedRuntime, surface: Surface) {
   await Promise.race([host.environment.entered(barrier), original.result.then(reply => {
     throw new Error("c.ui-original-not-held", { cause: reply });
   })]);
+  surface.review.begin();
   surface.shell.dataset["stage"] = "held";
-  await surface.apply;
+  const approved = await surface.review.approval;
   const before = surface.readDraft();
+  const review = surface.review.inspect();
+  requireFact(review.invalid === 1 && review.reviewed === 3 && review.declined === 1 && review.invalidated === 1 && review.approved === 1
+    && review.refusedReasons.join() === "configure-prefix-over-limit", "c.ui-real-review-and-decline");
   checkRetainedInteraction(surface, before);
-  const { generation, update } = await replacePresentation(host);
+  const { generation, update } = await replacePresentation(host, approved);
   const successor = surface.mount("B");
+  surface.review.published();
   checkRetainedInteraction(surface, before);
   original.button.click();
   requireFact(!original.button.isConnected && original.calls() === 1 && successor.button.isConnected
@@ -145,9 +144,11 @@ async function exercise(host: ComposedRuntime, surface: Surface) {
     && !await host.environment.probeAlive("A") && host.environment.releases("A") === 1
     && await host.environment.probeAlive(generation), "c.ui-original-native-retirement");
   const after = surface.readDraft();
+  const finalReview = surface.review.inspect();
+  requireFact(finalReview.status === "Reviewed changes applied", "c.ui-actual-review-publication-status");
   surface.dispose(); successor.button.click();
   requireFact(successor.calls() === 1 && !surface.shell.isConnected && !successor.button.isConnected, "c.ui-final-listener-teardown");
-  return { before, after, generation, original: old, successor: fresh, delivery, siblingCalls: surface.siblingCalls(),
+  return { before, after, generation, original: old, successor: fresh, delivery, review, finalReview, siblingCalls: surface.siblingCalls(),
     originalReleases: host.environment.releases("A"), currentStatus: surface.status.textContent };
 }
 
