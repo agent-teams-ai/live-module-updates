@@ -4495,3 +4495,55 @@ The implementation review also preserves the original scenario failure if
 joining a held invocation itself rejects. It keeps the held work joined
 without replacing the primary cause. Source-review correction only; the
 fresh native installed campaigns are the execution gate.
+
+
+### 14.15 G3 — actual dependent closure and stable outer owner (successor candidate)
+
+The G2 native receipt is tied to #81 at `97aeba15`. Do not rewrite that
+green head merely to strengthen the witness. This successor extends the
+same maintained case after its normal acceptance; no new coordinator,
+graph compiler, public impact API, or per-file reload.
+
+- **C0/C1 boundary:** reuse the actual composed child closure and its
+  independently declared Format → Export → Summary dependencies. The
+  parent consumes the stable Invocation capability and owns its separate
+  draft. The parent is not a borrower of an inner generation. The actual
+  captured dependent capability belongs to the same coherent child owner.
+- **C2 impact:** combine the actual admitted and candidate GM plans with
+  the actual outer GM plan. The borrowed canonical document and stable
+  outer invocation facade have distinct owner units and an explicit
+  census. Omitting the known outer borrower must refuse; a complete
+  supplied census is not proof of undiscovered global borrowers.
+  Change exactly Format; reverse dependencies are Format, Export and
+  Summary; expand to the generation-owned Document and Delivery. Exclude
+  the borrowed canonical state and stable shell/draft/facade. Compare
+  the reviewed Host affected set to this combined TEST oracle.
+- **C3/C4 useful behavior:** hold an A view and an A nested Summary through
+  the same stable parent. The fresh B returns the new configured text
+  while both A roots remain owned. Resume both: original view returns its
+  original result; the nested Summary actually invokes the captured A
+  formatter/export chain, then the stale effect is refused by the receiver.
+  Require handwritten exact A output, exact A/B evaluation counts, two
+  actual publication deliveries, retained draft/parent/sibling identities,
+  and the same exact native release and parent shutdown guarantees as G2.
+  Join both original promises even on error; retain primary cause.
+- **C5 acceptance:** actual installed Node24/26 and Chromium reports with
+  the existing exact case census and all negative controls. Retain the
+  combined plan, expected scope, omission refusal, captured trace and
+  physical retirement. Do not equate source review with native execution
+  or claim a product-level cross-domain atomic protocol.
+
+G4 reuse: the existing domain-scale workload already measures 100/500
+independent authorities and native descriptors, and coherent graph
+qualification separately measures 259 entries/513 edges. Do not recreate
+either workload or use these results to promise unrestricted replacement.
+The remaining measurement gap is a like-for-like static vs whole-domain vs
+selected-component benchmark for a declared practical profile; select and
+measure a concrete comparison before inventing universal latency budgets.
+
+Estimate for this G3 increment: 0 production LOC, about 100 fixture lines
+and 40 plan lines. Complexity 5/10, target reliability 9/10 for the
+selected trusted finite profile, confidence 7/10 before native evidence.
+Source passes: exact providing APIs and graph/owner facts; then original
+work and cleanup, census completeness, fixture limits and no repeated G2
+implementation. No product renderer, Runtime/Keeper, package or policy change.
