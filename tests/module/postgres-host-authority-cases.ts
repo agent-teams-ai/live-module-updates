@@ -6,7 +6,7 @@ import { nativeDescriptors, startOwner, type OwnedProcess } from "../qualificati
 import { eventually, processState } from "../qualification/postgres-authority/scenario-support.ts";
 import { object } from "./pack-operation.ts";
 import { exerciseRecentHistory, exerciseRecentReopen, issue, recentLimits } from "./recent-history-cases.ts";
-import { assertRecentCompaction, assertRecentCrashReopen, assertRecentNoReplay, assertRecentRecovered, fillRecentRecoveryWindow } from "./recent-history-recovery-cases.ts";
+import { assertRecentCompaction, assertRecentCrashReopen, assertRecentNoReplay, assertRecentRecovered, exerciseRecentBytePressure, exerciseRecentByteReopen, fillRecentRecoveryWindow, recentByteLimits } from "./recent-history-recovery-cases.ts";
 import type { PostgresHostFixture } from "./postgres-host-fixture.ts";
 import { startPostgresHostProxy, type PostgresFault } from "./postgres-host-proxy.ts";
 
@@ -263,6 +263,27 @@ async function explicitAndRecentCases({ launch, restart, state, proxy, cluster, 
   rows.push({ name: "recent-history-bounds-durable-and-live-indices-and-refuses-old-intents", outcome: "passed", evidence: { checkpoint, successor } });
 }
 
+async function recentBytePressure({ launch, restart, state, rows }: AuthorityContext): Promise<void> {
+  const first = await launch("recent-byte-pressure", recentByteLimits);
+  await first.channel.ask("create"); await first.channel.ask("attach");
+  assert.equal((await first.channel.event())["generation"], "A");
+  const command: typeof first.channel.ask = async (name, fields) => {
+    const result = await first.channel.ask(name, fields);
+    if (name === "update" && object(result)["status"] === "started" && object(object(result)["first"])["status"] === "committed") {
+      assert.equal((await first.channel.event())["generation"], fields?.["generation"]);
+    }
+    return result;
+  };
+  const checkpoint = await exerciseRecentBytePressure(command, () => state(first.name), "native-text:");
+  await closeWorker(first);
+  const next = await restart(first); await next.channel.ask("existing"); await next.channel.ask("attach");
+  assert.equal((await next.channel.event())["generation"], checkpoint.fresh.intent.generation);
+  const reopened = await exerciseRecentByteReopen(next.channel.ask, () => state(next.name), checkpoint, "native-text:");
+  await closeWorker(next);
+  rows.push({ name: "recent-history-byte-pressure-evicts-with-free-slots-and-oversized-admission-is-atomic",
+    outcome: "passed", evidence: { checkpoint, reopened } });
+}
+
 async function recentCrashRecovery({ launch, restart, state, proxy, rows }: AuthorityContext): Promise<void> {
   const first = await launch("recent-crash-recovery", recentLimits);
   await first.channel.ask("create");
@@ -385,6 +406,7 @@ export async function runPostgresHostAuthorityCases(input: { readonly fixture: P
 
     await explicitAndRecentCases({ launch, restart, state, proxy, cluster, rows });
     await recentCrashRecovery({ launch, restart, state, proxy, cluster, rows });
+    await recentBytePressure({ launch, restart, state, proxy, cluster, rows });
 
     await publicationCases({ launch, restart, state, proxy, cluster, rows });
     await outOfOrderReadbackCase({ launch, state, proxy, rows });

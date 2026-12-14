@@ -2245,14 +2245,18 @@ production defect. Actual byte totals depend on the native request identity.
    browser and PostgreSQL Hosts. Choose eight slots and 3800 bytes; publish
    two short valid intents. Read actual native records; prove both individual
    charges fit, their sum does not, and count slots were free. The newest
-   committed original remains and the older original is unknown; the old
-   intent cannot prepare again. Observe useful work from the new generation.
+   committed original remains and the older original is unknown; a retained
+   local handle may replay its exact observation without native mutation.
+   After that handle is reclaimed, refuse the old intent. Observe useful
+   work from the new generation.
 2. Issue a valid revision-bound intent with 256 literal quote characters in
    its closure identifier. Prove reservation fails before preparation,
    no native original/receipt is created, and the complete canonical record
    (including revision, head, and retained original) is unchanged. Reconcile
    through the existing Host path, verify original receipt and useful work,
-   and confirm the rejected token cannot be replayed.
+   and after the original local handle is reclaimed, confirm the rejected
+   token cannot be admitted again. Observe that the recovery epoch/revision
+   advance while all prior durable originals remain unchanged.
 3. Admit a fresh small intent after reconciliation. Verify new publication
    and bounded byte eviction again with the count slots still free. Close
    and explicitly reopen the same installation, compare the latest original

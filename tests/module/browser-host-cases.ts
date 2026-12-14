@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { chromium, firefox, webkit } from "playwright";
 import { composedBrowserPin } from "./composed-browser.ts";
 import { exerciseRecentHistory, exerciseRecentReopen, issue, recentLimits } from "./recent-history-cases.ts";
+import { exerciseRecentBytePressure, exerciseRecentByteReopen, recentByteLimits } from "./recent-history-recovery-cases.ts";
 import { browserHostOrigin, connectBrowserHost, type BrowserHostEnvironment, type BrowserHostFixture } from "./browser-host-fixture.ts";
 import { digest, object } from "./pack-operation.ts";
 import {
@@ -252,7 +253,8 @@ async function afterNativeRestart(environment: BrowserHostEnvironment, rows: Row
   rows.push(await reservationCompletion(environment), await publicationAbort(environment), await olderReadback(environment));
   rows.push(await recoverableVersionChange(environment), await incompatibleVersionChange(environment));
   rows.push(await lateAcquisitionVersionChange(environment), await lateAttachmentVersionChange(environment), await sharedStoreVersionChange(environment));
-  rows.push(await recentHistory(environment), await afterRecentCrashRestart(environment, await beforeRecentCrashRestart(environment)));
+  rows.push(await recentHistory(environment), await afterRecentCrashRestart(environment, await beforeRecentCrashRestart(environment)),
+    await recentBytePressure(environment));
 }
 
 async function recentHeldWork(environment: BrowserHostEnvironment): Promise<void> {
@@ -286,7 +288,22 @@ async function recentHistory(environment: BrowserHostEnvironment): Promise<Row> 
   return row("recent-history-bounds-durable-and-live-indices-and-refuses-old-intents", { checkpoint, successor });
 }
 
+async function recentBytePressure(environment: BrowserHostEnvironment): Promise<Row> {
+  const first = await environment.page();
+  await open(first, "recent-byte-pressure", "recent-byte-pressure", false, recentByteLimits); await attach(first);
+  const checkpoint = await exerciseRecentBytePressure((command, fields) => call(first, { command, ...fields }),
+    async () => object(await call(first, { command: "native-record" })), "");
+  await closed(first); await environment.closePage(first);
+  const next = await environment.page();
+  await open(next, "recent-byte-pressure", "recent-byte-pressure", true, recentByteLimits); await attach(next);
+  const reopened = await exerciseRecentByteReopen((command, fields) => call(next, { command, ...fields }),
+    async () => object(await call(next, { command: "native-record" })), checkpoint, "");
+  await closed(next); await environment.closePage(next);
+  return row("recent-history-byte-pressure-evicts-with-free-slots-and-oversized-admission-is-atomic", { checkpoint, reopened });
+}
+
 export const browserHostExpectedCases = Object.freeze([
+      "recent-history-byte-pressure-evicts-with-free-slots-and-oversized-admission-is-atomic",
       "recent-history-crash-after-create-compaction-and-publication-preserves-original-installation",
       "recent-history-bounds-durable-and-live-indices-and-refuses-old-intents",
       "required-persistence-refuses-and-best-effort-is-explicit",

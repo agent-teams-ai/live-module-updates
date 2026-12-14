@@ -122,3 +122,108 @@ export async function assertRecentRecovered(command: Command, native: State, pre
 export async function assertRecentNoReplay(command: Command, intent: Intent): Promise<void> {
   assert.deepEqual(await command("update", intent), { status: "refused", reason: "stale-intent" });
 }
+
+export const recentByteLimits = { maxAttempts: 8, maxBytes: 3800, retention: "recent" as const };
+
+function byteOriginal(native: State) {
+  assert.equal(native["schemaVersion"], 2);
+  assert.deepEqual(native["history"], recentByteLimits);
+  const rows = originals(native);
+  assert.equal(rows.length, 1);
+  const row = object(rows[0]);
+  const charge = row["charge"];
+  assert.ok(typeof charge === "number" && charge > 0 && charge <= recentByteLimits.maxBytes);
+  assert.equal(row["disposition"], "completed");
+  assert.equal(object(row["receipt"])["status"], "committed");
+  return { row, charge };
+}
+
+async function publishSmallByteIntent(command: Command, readNative: () => Promise<State>, closure: string, prefix: string) {
+  const intent = await issue(command, closure);
+  assert.equal(object(object(await command("update", intent))["first"])["status"], "committed");
+  await command("completion", { attempt: intent.attempt });
+  await command("forget-handle", { attempt: intent.attempt });
+  assert.deepEqual(await command("invoke", { text: "bytes" }), {
+    status: "returned", generationId: intent.generation, value: intent.generation + ":" + prefix + "bytes",
+  });
+  const native = await readNative(); const { row, charge } = byteOriginal(native);
+  assert.equal(object(row["request"])["attemptId"], intent.attempt);
+  assert.equal(object(native["head"])["generationId"], intent.generation);
+  return { intent, native, charge };
+}
+
+/** Count slots remain free; native reserved bytes alone force eviction. */
+export async function exerciseRecentBytePressure(command: Command, readNative: () => Promise<State>, prefix: string) {
+  const first = await publishSmallByteIntent(command, readNative, "one", prefix);
+  const second = await publishSmallByteIntent(command, readNative, "two", prefix);
+  const slots = object(second.native["history"])["maxAttempts"];
+  assert.ok(typeof slots === "number" && slots > 2);
+  assert.ok(first.charge + second.charge > recentByteLimits.maxBytes);
+  assert.deepEqual(await command("original", { attempt: first.intent.attempt }), { status: "unknown" });
+  const retained = object(await command("original", { attempt: second.intent.attempt }));
+  assert.equal(retained["status"], "known");
+  assert.deepEqual(retained["receipt"], byteOriginal(second.native).row["receipt"]);
+  // Local handle replay is not a new admission even after durable eviction.
+  const preparations = object(await command("inspect"))["prepared"];
+  assert.equal(object(await command("update", first.intent))["status"], "replayed");
+  await command("forget-handle", { attempt: first.intent.attempt });
+  assert.deepEqual(object(await command("inspect"))["prepared"], preparations);
+  assert.deepEqual(await readNative(), second.native);
+
+  const closure = '"'.repeat(256);
+  const rawIntent = object(await command("create-intent", { closure }));
+  const candidate = object(rawIntent["candidate"]);
+  assert.equal(candidate["closureId"], closure);
+  const attempt = rawIntent["attemptId"]; const generation = candidate["generationId"];
+  assert.ok(typeof attempt === "string" && typeof generation === "string");
+  const oversized = { attempt, generation, closure };
+  const host = object(object(await command("inspect"))["host"]);
+  const requested = { domainId: second.native["domainId"], attemptId: attempt, candidate,
+    expectedHead: second.native["head"], basis: host["basis"] };
+  const allocation = Buffer.byteLength(JSON.stringify(requested), "utf8") * 3 + 2048;
+  assert.ok(allocation > recentByteLimits.maxBytes, "the individual valid request must exceed the entire byte budget");
+  const refused = object(await command("update", oversized));
+  assert.equal(object(refused["first"])["status"], "not-requested");
+  assert.equal(object(object(refused["snapshot"])["planning"])["status"], "failed");
+  await command("completion", { attempt });
+  await command("forget-handle", { attempt });
+  const witness = object(await command("inspect"));
+  assert.equal(object(witness["captures"])[generation], undefined);
+  assert.equal(object(witness["prepared"])[generation], undefined);
+  assert.equal(object(witness["host"])["uncertainMutations"], 1);
+  assert.deepEqual(await readNative(), second.native, "oversized reservation must not evict or mutate any durable original");
+  assert.deepEqual(await command("original", { attempt }), { status: "unknown" });
+  assert.deepEqual(await command("original", { attempt: second.intent.attempt }), retained);
+
+  await command("reconcile");
+  const recovered = await readNative();
+  assert.deepEqual(recovered, { ...second.native, epoch: nextCounter(second.native["epoch"]), revision: nextCounter(second.native["revision"]) });
+  assert.deepEqual(await command("original", { attempt: second.intent.attempt }), retained);
+  assert.deepEqual(await command("invoke", { text: "after-refusal" }), {
+    status: "returned", generationId: second.intent.generation, value: second.intent.generation + ":" + prefix + "after-refusal",
+  });
+  const fresh = await publishSmallByteIntent(command, readNative, "fresh", prefix);
+  assert.ok(second.charge + fresh.charge > recentByteLimits.maxBytes);
+  assert.deepEqual(await command("original", { attempt: second.intent.attempt }), { status: "unknown" });
+  await assertRecentNoReplay(command, first.intent);
+  await assertRecentNoReplay(command, oversized);
+  assert.deepEqual(await readNative(), fresh.native);
+  return { first, second, oversized, allocation, recovered, fresh };
+}
+
+export async function exerciseRecentByteReopen(command: Command, readNative: () => Promise<State>,
+  checkpoint: Awaited<ReturnType<typeof exerciseRecentBytePressure>>, prefix: string): Promise<State> {
+  const native = await readNative();
+  byteOriginal(native);
+  for (const key of ["domainId", "incarnation", "intentNamespace", "initial", "history", "candidate", "head", "originals"]) {
+    assert.deepEqual(native[key], checkpoint.fresh.native[key], key);
+  }
+  assert.notEqual(native["owner"], checkpoint.fresh.native["owner"]);
+  await assertRecentRecovered(command, native, prefix);
+  for (const intent of [checkpoint.first.intent, checkpoint.second.intent, checkpoint.oversized, checkpoint.fresh.intent]) {
+    await assertRecentNoReplay(command, intent);
+  }
+  assert.deepEqual(await readNative(), native);
+  return native;
+}
+
