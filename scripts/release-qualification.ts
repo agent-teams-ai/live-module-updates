@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { basename, join } from "node:path";
+import { electronBrowserHostExpectedCases, portableBrowserHostExpectedCases } from "./client-qualification-census.ts";
 
 const clients = [
   { name: "client-firefox-linux-x64", engine: "firefox", platform: "linux", architecture: "x64" },
@@ -87,7 +88,9 @@ export function verifyClientArchives(directory: string, source: string, archiveP
     assert.ok(readFileSync(join(folder, filename)).equals(bytes), client.name + " archive bytes");
     assert.equal(result["complete"], true, client.name + " incomplete");
     const rows = records(result["rows"]);
-    assert.ok(rows.length > 0 && rows.every(row => row["outcome"] === "passed"), client.name + " missing or failed native cases");
+    assert.ok(rows.every(row => typeof row["name"] === "string" && row["outcome"] === "passed"), client.name + " invalid or failed native cases");
+    const expectedCases = client.engine === "electron" ? electronBrowserHostExpectedCases : portableBrowserHostExpectedCases;
+    assert.deepEqual(rows.map(row => row["name"]).toSorted(), expectedCases.toSorted(), client.name + " native case census");
     const native = client.engine === "electron" ? record(result["native"]) : result;
     assert.equal(native["platform"], client.platform, client.name + " platform");
     assert.equal(native["architecture"], client.architecture, client.name + " architecture");

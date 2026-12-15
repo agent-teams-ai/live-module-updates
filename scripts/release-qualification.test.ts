@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { selectQualifiedRun, verifyQualifiedJobs, verifyClientArchives } from "./release-qualification.ts";
+import { electronBrowserHostExpectedCases, portableBrowserHostExpectedCases } from "./client-qualification-census.ts";
 
 const source = "a".repeat(40);
 const older = { id: 1, run_attempt: 1, path: ".github/workflows/ci.yml", head_sha: source,
@@ -59,15 +60,17 @@ function archiveFixture(exercise: (input: { root: string; archive: string; lock:
     const lock = "c".repeat(64);
     const identity = { source, node: "v24.22.3", compiler: "7.0.2", archive: createHash("sha256").update(bytes).digest("hex"),
       integrity: "sha512-" + createHash("sha512").update(bytes).digest("base64"), rootLockSha256: lock };
-    const common = { ...identity, complete: true, rows: [{ outcome: "passed" }] };
-    const result = { ...common, native: { platform: "win32", architecture: "x64" } };
+    const common = { ...identity, complete: true };
+    const rows = (names: readonly string[]) => names.map(name => ({ name, outcome: "passed" }));
+    const result = { ...common, rows: rows(electronBrowserHostExpectedCases), native: { platform: "win32", architecture: "x64" } };
     writeFileSync(archive, bytes);
     for (const [name, folder, engine, platform, architecture] of profileInputs) {
       const directory = join(root, name + "-attempt-" + run.attempt, folder); mkdirSync(directory, { recursive: true });
       writeFileSync(join(directory, filename), bytes);
       writeFileSync(join(directory, "identities.json"), JSON.stringify(identity));
       writeFileSync(join(directory, "native-results.json"), JSON.stringify(engine === "electron"
-        ? { ...common, native: { platform, architecture } } : { ...common, engine, platform, architecture }));
+        ? { ...common, rows: rows(electronBrowserHostExpectedCases), native: { platform, architecture } }
+        : { ...common, rows: rows(portableBrowserHostExpectedCases), engine, platform, architecture }));
     }
     exercise({ root, archive, lock, windows: join(root, "client-electron-windows-x64-attempt-" + run.attempt, "browser-host-electron"), identity, result });
   } finally { rmSync(root, { recursive: true, force: true }); }
@@ -93,5 +96,28 @@ await test("all platform evidence must match the real candidate bytes and source
     assert.throws(() => verifyClientArchives(root, source, archive, lock, run.attempt), /archive bytes/u);
     rmSync(join(windows, "live-module-updates-0.5.0.tgz"));
     assert.throws(() => verifyClientArchives(root, source, archive, lock, run.attempt), /ENOENT/u);
+  });
+});
+
+await test("native case evidence refuses truncated, duplicate and foreign scenarios even with complete true", () => {
+  assert.equal(portableBrowserHostExpectedCases.length, 24);
+  assert.equal(electronBrowserHostExpectedCases.length, 8);
+  assert.equal(new Set(portableBrowserHostExpectedCases).size, 24);
+  assert.equal(new Set(electronBrowserHostExpectedCases).size, 8);
+  archiveFixture(({ root, archive, lock, windows, result }) => {
+    const path = join(windows, "native-results.json");
+    const rows = electronBrowserHostExpectedCases.map(name => ({ name, outcome: "passed" }));
+    const [first, second, ...rest] = rows;
+    assert.ok(first && second);
+    for (const invalid of [
+      [first], [second, ...rest], [second, second, ...rest],
+      [second, ...rest, { name: "unrecognized-case", outcome: "passed" }],
+      [...rows, first], portableBrowserHostExpectedCases.map(name => ({ name, outcome: "passed" })),
+    ]) {
+      writeFileSync(path, JSON.stringify({ ...result, rows: invalid }));
+      assert.throws(() => verifyClientArchives(root, source, archive, lock, run.attempt), /windows-x64 native case census/u);
+    }
+    writeFileSync(path, JSON.stringify({ ...result, rows: rows.toReversed() }));
+    verifyClientArchives(root, source, archive, lock, run.attempt);
   });
 });
