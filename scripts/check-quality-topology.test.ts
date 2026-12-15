@@ -93,8 +93,10 @@ async function consumer(run: (root: string) => Promise<void>): Promise<void> {
       await mkdir(dirname(join(root, path)), { recursive: true });
       await cp(join(repositoryRoot, path), join(root, path), { recursive: true });
     }
+    // Keep this disposable install from changing shared-store inode ctimes
+    // while another test validates its installed SDK's stable schema files.
     const install = spawnSync("pnpm", ["install", "--offline", "--frozen-lockfile", "--ignore-scripts",
-      "--engine-strict", "--strict-peer-dependencies"],
+      "--engine-strict", "--strict-peer-dependencies", "--package-import-method=copy"],
     { cwd: root, encoding: "utf8", timeout: 120_000, maxBuffer: 8 * 1024 * 1024 });
     assert.equal(install.error, undefined);
     assert.equal(install.signal, null);

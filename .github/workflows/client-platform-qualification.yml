@@ -2,28 +2,34 @@ name: Native client platform qualification
 run-name: ${{ github.event_name == 'pull_request' && format('Clients PR={0} HEAD={1} BASE={2} CANDIDATE={3} TARGET={4}', github.event.pull_request.number, github.event.pull_request.head.sha, github.event.pull_request.base.sha, github.sha, github.base_ref) || github.workflow }}
 on:
   pull_request:
-    types: [opened, synchronize, reopened, labeled, edited]
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - labeled
+      - edited
   push:
-    branches: [main]
+    branches: [ main ]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: ${{ (github.event_name == 'pull_request' && ((github.event.action == 'labeled' && !(github.event.label.name == 'ci:full' || startsWith(github.event.label.name, 'ci:full:'))) || (github.event.action == 'edited' && github.event.changes.base == null && (github.event.changes.title != null || github.event.changes.body != null)))) && format('ci-unrequested-{0}-{1}', github.workflow, github.event.pull_request.number) || format('ci-{0}-{1}-{2}', github.workflow, github.event_name, github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id) }}
+  group: ${{ ((github.event_name == 'pull_request' && ((github.event.action == 'labeled' && !(github.event.label.name == 'ci:full' || startsWith(github.event.label.name, 'ci:full:'))) || (github.event.action == 'edited' && (github.event.changes.base == null && (github.event.changes.title != null || github.event.changes.body != null))))) || (github.event_name == 'pull_request' && (github.event.action == 'opened' || github.event.action == 'reopened') && !(github.event_name != 'pull_request' || (github.event.action == 'labeled' && (github.event.label.name == 'ci:full' || startsWith(github.event.label.name, 'ci:full:'))) || (github.event.action == 'edited' && !(github.event.changes.base == null && (github.event.changes.title != null || github.event.changes.body != null))) || github.event.pull_request.draft == false))) && format('ci-unrequested-{0}-{1}', github.workflow, github.event.pull_request.number) || format('ci-{0}-{1}-{2}', github.workflow, github.event_name, github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' && (github.event.action == 'synchronize' || (github.event.action == 'edited' && !(github.event.changes.base == null && (github.event.changes.title != null || github.event.changes.body != null)))) }}
 jobs:
   cadence:
     name: client-qualification-request
-    if: ${{ !(github.event_name == 'pull_request' && ((github.event.action == 'labeled' && !(github.event.label.name == 'ci:full' || startsWith(github.event.label.name, 'ci:full:'))) || (github.event.action == 'edited' && github.event.changes.base == null && (github.event.changes.title != null || github.event.changes.body != null)))) }}
+    if: ${{ !(github.event_name == 'pull_request' && ((github.event.action == 'labeled' && !(github.event.label.name == 'ci:full' || startsWith(github.event.label.name, 'ci:full:'))) || (github.event.action == 'edited' && (github.event.changes.base == null && (github.event.changes.title != null || github.event.changes.body != null))))) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
-      requested: ${{ github.event_name != 'pull_request' || github.event.action == 'labeled' || github.event.action == 'edited' || github.event.pull_request.draft == false }}
+      requested: ${{ github.event_name != 'pull_request' || (github.event.action == 'labeled' && (github.event.label.name == 'ci:full' || startsWith(github.event.label.name, 'ci:full:'))) || (github.event.action == 'edited' && !(github.event.changes.base == null && (github.event.changes.title != null || github.event.changes.body != null))) || github.event.pull_request.draft == false }}
     steps:
       - run: printf '%s\n' 'Qualification request is bound by the server-evaluated head/base/candidate run name.'
   client:
     name: ${{ (needs.cadence.result != 'skipped' && (needs.cadence.result != 'success' || needs.cadence.outputs.requested != 'false')) && format('client-{0}', matrix.profile) || format('deferred-client-{0}', matrix.profile) }}
-    needs: cadence
+    needs:
+      - cadence
     if: ${{ always() && (needs.cadence.result != 'skipped' && (needs.cadence.result != 'success' || needs.cadence.outputs.requested != 'false')) }}
     strategy:
       fail-fast: false
@@ -49,15 +55,15 @@ jobs:
     env:
       QUALIFICATION_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
-      - name: Reject deferred or unclassified client execution
+      - name: Validate CI qualification request
         shell: bash
         env:
-          CADENCE_RESULT: ${{ needs.cadence.result }}
-          QUALIFICATION_REQUESTED: ${{ needs.cadence.outputs.requested }}
+          FOUNDATION_REQUEST_RESULT: ${{ needs.cadence.result }}
+          FOUNDATION_REQUESTED: ${{ needs.cadence.outputs.requested }}
         run: |
           set -euo pipefail
-          test "$CADENCE_RESULT" = success
-          test "$QUALIFICATION_REQUESTED" = true
+          test "$FOUNDATION_REQUEST_RESULT" = success
+          test "$FOUNDATION_REQUESTED" = true
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -106,24 +112,26 @@ jobs:
 
   client-archive-identity:
     name: ${{ (needs.cadence.result != 'skipped' && (needs.cadence.result != 'success' || needs.cadence.outputs.requested != 'false')) && 'client-archive-identity' || 'deferred-client-archive-identity' }}
-    needs: [cadence, client]
+    needs:
+      - cadence
+      - client
     if: ${{ always() && (needs.cadence.result != 'skipped' && (needs.cadence.result != 'success' || needs.cadence.outputs.requested != 'false')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
       QUALIFICATION_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
-      - name: Reject incomplete native client evidence
+      - name: Validate CI qualification request
         shell: bash
         env:
-          CADENCE_RESULT: ${{ needs.cadence.result }}
-          QUALIFICATION_REQUESTED: ${{ needs.cadence.outputs.requested }}
-          CLIENT_RESULT: ${{ needs.client.result }}
+          FOUNDATION_REQUEST_RESULT: ${{ needs.cadence.result }}
+          FOUNDATION_REQUESTED: ${{ needs.cadence.outputs.requested }}
+          FOUNDATION_RESULT_0: ${{ needs.client.result }}
         run: |
           set -euo pipefail
-          test "$CADENCE_RESULT" = success
-          test "$QUALIFICATION_REQUESTED" = true
-          test "$CLIENT_RESULT" = success
+          test "$FOUNDATION_REQUEST_RESULT" = success
+          test "$FOUNDATION_REQUESTED" = true
+          test "$FOUNDATION_RESULT_0" = success
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}

@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { parse } from "yaml";
+import { parseCiWorkflowPolicy, validateCiWorkflow } from "@agent-teams/engineering-foundation/ci-workflow";
 
 type Row = Record<string, unknown>;
 function record(value: unknown): Row {
@@ -17,6 +18,8 @@ async function workflow(path: string): Promise<Row> {
 }
 const native = await workflow("ci.yml");
 const clients = await workflow("client-platform-qualification.yml");
+const feedbackPolicy: unknown = parse(await readFile(new URL("../architecture/foundation/quality-gates.yaml", import.meta.url), "utf8"));
+const packageData: unknown = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
 const nativeJobs = record(native["jobs"]);
 const clientJobs = record(clients["jobs"]);
 const job = (jobs: Row, name: string) => record(jobs[name]);
@@ -25,13 +28,6 @@ function step(value: Row, name: string): Row {
   const found = steps(value).filter(item => item["name"] === name);
   assert.equal(found.length, 1, name); return record(found[0]);
 }
-// Independent protected-name contract; hosted qualification owns expression evaluation.
-const predicate = (owner: string) => `needs.${owner}.result != 'skipped' && (needs.${owner}.result != 'success' || needs.${owner}.outputs.requested != 'false')`;
-const eligibility = (owner: string) => "${{ always() && (" + predicate(owner) + ") }}";
-const named = (owner: string, selected: string, deferred: string) => "${{ (" + predicate(owner) + ") && " + selected + " || " + deferred + " }}";
-const requested = "${{ github.event_name != 'pull_request' || github.event.action == 'labeled' || github.event.action == 'edited' || github.event.pull_request.draft == false }}";
-const relevant = "${{ !(github.event_name == 'pull_request' && ((github.event.action == 'labeled' && !(github.event.label.name == 'ci:full' || startsWith(github.event.label.name, 'ci:full:'))) || (github.event.action == 'edited' && github.event.changes.base == null && (github.event.changes.title != null || github.event.changes.body != null)))) }}";
-
 function guard(value: Row, expectedEnv: Row): string {
   assert.deepEqual(value["env"], expectedEnv);
   assert.equal(value["if"], undefined);
@@ -50,73 +46,81 @@ function execute(payload: string, fixture: Fixture): number {
   assert.notEqual(result.status, null);
   return result.status as number;
 }
-function admitsOnlyLiteralEvidence(payload: string, valid: Fixture, node26 = false): void {
+function admitsOnlyLiteralEvidence(payload: string, valid: Fixture): void {
   assert.equal(execute(payload, valid), 0);
-  if (node26) { assert.equal(execute(payload, { ...valid, NODE26_SELECTED: "false" }), 0); }
   for (const key of Object.keys(valid)) {
     for (const invalid of [undefined, "", "failure", "cancelled", "skipped", "abandoned", "unknown", "TRUE", "1", "success\n", "true", "false", "success"]) {
-      if (invalid === valid[key] || (node26 && key === "NODE26_SELECTED" && invalid === "false")) { continue; }
+      if (invalid === valid[key]) { continue; }
       assert.notEqual(execute(payload, { ...valid, [key]: invalid }), 0, `${key}=${String(invalid)}`);
     }
   }
 }
 
-await test("deferred client jobs cannot publish canonical qualification names", () => {
-  for (const [value, owner, expectedName, needs] of [
-    [job(clientJobs, "client"), "cadence", named("cadence", "format('client-{0}', matrix.profile)", "format('deferred-client-{0}', matrix.profile)"), "cadence"],
-    [job(clientJobs, "client-archive-identity"), "cadence", named("cadence", "'client-archive-identity'", "'deferred-client-archive-identity'"), ["cadence", "client"]],
-  ] as const) {
-    assert.equal(value["name"], expectedName);
-    assert.equal(value["if"], eligibility(owner));
-    assert.deepEqual(value["needs"], needs);
-  }
-  for (const [value, owner] of [[clients, "cadence"]] as const) {
-    const jobs = record(value["jobs"]), request = job(jobs, owner);
-    assert.equal(request["if"], relevant);
-    assert.equal(record(request["outputs"])["requested"], requested);
-    assert.deepEqual(record(record(value["on"])["pull_request"])["types"], ["opened", "synchronize", "reopened", "labeled", "edited"]);
-    assert.deepEqual(record(record(value["on"])["push"])["branches"], ["main"]);
-    assert.ok(Object.hasOwn(record(value["on"]), "workflow_dispatch"));
-  }
+const policyInput: unknown = parse(await readFile(new URL("../architecture/foundation/ci-workflows.yaml", import.meta.url), "utf8"));
+const policy = parseCiWorkflowPolicy(policyInput);
+function declared(id: string) {
+  const result = policy.workflows.find(item => item.id === id);
+  assert.ok(result, id);
+  return result;
+}
+
+await test("installed Foundation owns cadence and rejects qualification drift", () => {
+  assert.deepEqual(validateCiWorkflow(declared("native"), native), []);
+  assert.deepEqual(validateCiWorkflow(declared("clients"), clients), []);
+  const forgedClient = structuredClone(clients);
+  job(record(forgedClient["jobs"]), "client")["name"] = "client-webkit-macos-arm64";
+  assert.ok(validateCiWorkflow(declared("clients"), forgedClient).length > 0, "deferred jobs cannot publish an unconditional canonical name");
+  const omittedGuard = structuredClone(clients);
+  steps(job(record(omittedGuard["jobs"]), "client"))[0]!["if"] = "false";
+  assert.ok(validateCiWorkflow(declared("clients"), omittedGuard).length > 0, "shared guard cannot be skipped");
+  const conditionalNative = structuredClone(native);
+  job(record(conditionalNative["jobs"]), "selection")["if"] = "false";
+  assert.ok(validateCiWorkflow(declared("native"), conditionalNative).length > 0, "admission's native ancestor closure stays unconditional");
 });
 
-await test("admitted native workflow remains unconditional with contract feedback required", () => {
+await test("native execution stays unconditional and shared guards reject incomplete evidence", () => {
+  assert.deepEqual(feedbackPolicy, {
+    schemaVersion: 1,
+    packageManager: "pnpm",
+    profiles: [{ id: "ci-feedback", concurrency: 2, tasks: [{ id: "check:fast" }, { id: "test:ci-contracts" }] }],
+  }, "feedback retains both existing pre-native checks");
+  const scripts = record(record(packageData)["scripts"]);
+  assert.equal(scripts["ci:feedback"], "agent-teams-foundation gate run ci-feedback");
+  assert.equal(scripts["test:ci-contracts"], "node --test scripts/select-node26.test.ts scripts/ci-cadence.test.ts");
   assert.equal(record(native["on"])["pull_request"], null);
-  assert.deepEqual(record(record(native["on"])["push"])["branches"], ["main"]);
-  assert.ok(Object.hasOwn(record(native["on"]), "workflow_dispatch"));
-  assert.equal(job(nativeJobs, "selection")["if"], undefined);
-  assert.equal(record(job(nativeJobs, "selection")["outputs"])["requested"], undefined);
+  for (const id of ["selection", "cadence-tests", "check"]) {
+    assert.equal(job(nativeJobs, id)["if"], undefined);
+  }
   const check = job(nativeJobs, "check"), feedback = job(nativeJobs, "cadence-tests");
   assert.equal(check["name"], "${{ matrix.name }}");
-  assert.equal(check["if"], undefined);
   assert.deepEqual(check["needs"], ["selection", "cadence-tests"]);
-  assert.equal(feedback["if"], undefined);
-  const feedbackPayload = text(step(feedback, "Check existing fast gates and cadence contracts before native preparation")["run"]);
-  assert.ok(feedbackPayload.includes("pnpm check:fast"));
-  assert.ok(feedbackPayload.includes("node --test scripts/select-node26.test.ts scripts/ci-cadence.test.ts"));
+  assert.equal(step(feedback, "Check existing fast gates and cadence contracts before native preparation")["run"], "pnpm ci:feedback");
   const aggregate = job(nativeJobs, "qualification");
   assert.equal(aggregate["name"], "native-qualification-gate");
-  assert.equal(aggregate["if"], "always()");
-  assert.deepEqual(aggregate["needs"], ["selection", "cadence-tests", "check"]);
-  const common = {
-    SELECTION_RESULT: "${{ needs.selection.result }}",
-    CONTRACT_RESULT: "${{ needs.cadence-tests.result }}",
-  };
-  assert.equal(aggregate["runs-on"], "ubuntu-24.04");
-  assert.equal(steps(aggregate).length, 1);
-  admitsOnlyLiteralEvidence(guard(record(steps(aggregate)[0]), {
-    ...common, NATIVE_RESULT: "${{ needs.check.result }}", NODE26_SELECTED: "${{ needs.selection.outputs.node26 }}",
-  }), { SELECTION_RESULT: "success", CONTRACT_RESULT: "success", NATIVE_RESULT: "success", NODE26_SELECTED: "true" }, true);
+  assert.ok(aggregate["if"] === "always()" || aggregate["if"] === "${{ always() }}");
+  admitsOnlyLiteralEvidence(guard(step(aggregate, "Validate CI qualification request"), {
+    FOUNDATION_RESULT_0: "${{ needs.selection.result }}",
+    FOUNDATION_RESULT_1: "${{ needs.cadence-tests.result }}",
+    FOUNDATION_RESULT_2: "${{ needs.check.result }}",
+  }), { FOUNDATION_RESULT_0: "success", FOUNDATION_RESULT_1: "success", FOUNDATION_RESULT_2: "success" });
+  const selected = guard(step(aggregate, "Require classification and every selected runtime"), {
+    NODE26_SELECTED: "${{ needs.selection.outputs.node26 }}",
+  });
+  for (const value of ["true", "false"]) assert.equal(execute(selected, { NODE26_SELECTED: value }), 0);
+  for (const value of [undefined, "", "unknown", "TRUE", "success"]) assert.notEqual(execute(selected, { NODE26_SELECTED: value }), 0);
 });
 
-await test("actual client and archive guards reject deferred requests and incomplete native clients", () => {
-  const common = { CADENCE_RESULT: "${{ needs.cadence.result }}", QUALIFICATION_REQUESTED: "${{ needs.cadence.outputs.requested }}" };
-  admitsOnlyLiteralEvidence(guard(record(steps(job(clientJobs, "client"))[0]), common), {
-    CADENCE_RESULT: "success", QUALIFICATION_REQUESTED: "true",
+await test("client execution and archive identity reject deferred or incomplete qualification", () => {
+  const common = {
+    FOUNDATION_REQUEST_RESULT: "${{ needs.cadence.result }}",
+    FOUNDATION_REQUESTED: "${{ needs.cadence.outputs.requested }}",
+  };
+  admitsOnlyLiteralEvidence(guard(step(job(clientJobs, "client"), "Validate CI qualification request"), common), {
+    FOUNDATION_REQUEST_RESULT: "success", FOUNDATION_REQUESTED: "true",
   });
-  admitsOnlyLiteralEvidence(guard(record(steps(job(clientJobs, "client-archive-identity"))[0]), {
-    ...common, CLIENT_RESULT: "${{ needs.client.result }}",
-  }), { CADENCE_RESULT: "success", QUALIFICATION_REQUESTED: "true", CLIENT_RESULT: "success" });
+  admitsOnlyLiteralEvidence(guard(step(job(clientJobs, "client-archive-identity"), "Validate CI qualification request"), {
+    ...common, FOUNDATION_RESULT_0: "${{ needs.client.result }}",
+  }), { FOUNDATION_REQUEST_RESULT: "success", FOUNDATION_REQUESTED: "true", FOUNDATION_RESULT_0: "success" });
 });
 
 await test("cadence preserves exact native profiles, original execution and attempt-bound archive joins", () => {

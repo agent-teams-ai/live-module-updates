@@ -1,6 +1,6 @@
 packages: []
 minimumReleaseAgeExclude:
-  - '@agent-teams/engineering-foundation@4.0.3'
+  - '@agent-teams/engineering-foundation@4.4.0'
   - '@agent-teams/feature-module-standard@0.4.4'
   - stack-toolchain@0.4.0
   - '@mikro-orm/core@7.2.14'

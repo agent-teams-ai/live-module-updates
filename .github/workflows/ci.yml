@@ -2,7 +2,7 @@ name: Native library checks
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [ main ]
   workflow_dispatch:
 permissions:
   contents: read
@@ -64,12 +64,12 @@ jobs:
           run_install: false
       - run: pnpm install --frozen-lockfile --ignore-scripts --engine-strict --strict-peer-dependencies
       - name: Check existing fast gates and cadence contracts before native preparation
-        run: |
-          pnpm check:fast
-          node --test scripts/select-node26.test.ts scripts/ci-cadence.test.ts
+        run: pnpm ci:feedback
   check:
     name: ${{ matrix.name }}
-    needs: [selection, cadence-tests]
+    needs:
+      - selection
+      - cadence-tests
     strategy:
       fail-fast: false
       matrix:
@@ -214,21 +214,29 @@ jobs:
           if-no-files-found: ignore
   qualification:
     name: native-qualification-gate
-    needs: [selection, cadence-tests, check]
-    if: always()
+    needs:
+      - selection
+      - cadence-tests
+      - check
+    if: ${{ always() }}
     runs-on: ubuntu-24.04
     steps:
+      - name: Validate CI qualification request
+        shell: bash
+        env:
+          FOUNDATION_RESULT_0: ${{ needs.selection.result }}
+          FOUNDATION_RESULT_1: ${{ needs.cadence-tests.result }}
+          FOUNDATION_RESULT_2: ${{ needs.check.result }}
+        run: |
+          set -euo pipefail
+          test "$FOUNDATION_RESULT_0" = success
+          test "$FOUNDATION_RESULT_1" = success
+          test "$FOUNDATION_RESULT_2" = success
       - name: Require classification and every selected runtime
         env:
-          SELECTION_RESULT: ${{ needs.selection.result }}
-          CONTRACT_RESULT: ${{ needs.cadence-tests.result }}
-          NATIVE_RESULT: ${{ needs.check.result }}
           NODE26_SELECTED: ${{ needs.selection.outputs.node26 }}
         run: |
           set -euo pipefail
-          test "$SELECTION_RESULT" = success
-          test "$CONTRACT_RESULT" = success
-          test "$NATIVE_RESULT" = success
           case "$NODE26_SELECTED" in
             true) printf '%s\n' 'Both selected native runtime campaigns completed successfully.' ;;
             false) printf '%s\n' 'Node24 completed; Node26 was not affected, as recorded in the selection receipt.' ;;

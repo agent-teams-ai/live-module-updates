@@ -1,7 +1,11 @@
-schemaVersion: 3
+schemaVersion: 4
 project:
   id: live-module-updates
 capabilities:
+  repository.ci-workflow:
+    configPath: architecture/foundation/ci-workflows.yaml
+  quality.gate-runner:
+    configPath: architecture/foundation/quality-gates.yaml
   architecture.source-dependencies:
     configPath: architecture/foundation/source-dependencies.yaml
   quality.source-coverage:

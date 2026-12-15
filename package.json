@@ -45,6 +45,8 @@
     "access": "public"
   },
   "scripts": {
+    "ci:feedback": "agent-teams-foundation gate run ci-feedback",
+    "test:ci-contracts": "node --test scripts/select-node26.test.ts scripts/ci-cadence.test.ts",
     "docs:init": "agent-teams-docs init",
     "docs:info": "agent-teams-docs info",
     "docs:find": "agent-teams-docs find",
@@ -68,7 +70,7 @@
   },
   "devDependencies": {
     "@agent-teams/docs-protocol": "0.6.2",
-    "@agent-teams/engineering-foundation": "4.0.3",
+    "@agent-teams/engineering-foundation": "4.4.0",
     "@agent-teams/feature-module-standard": "0.4.4",
     "@ef-qualification/candidate-admission": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-candidate-admission-0.0.0.tgz",
     "@ef-qualification/document-review-contract": "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-document-review-contract-0.0.0.tgz",
