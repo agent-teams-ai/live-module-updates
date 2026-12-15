@@ -132,6 +132,22 @@ Commit useful findings and immediately push each commit through the authorized
 repository route. Do not create unpushable local history while the destination
 is unavailable; preserve reviewable checkpoints in the existing research branch.
 
+## CI cadence
+
+Native library checks keep their unconditional PR qualification and existing
+trusted-base runtime selection, as required by repository admission. The existing
+fast gates and cadence contracts run before native preparation.
+
+The five-platform client workflow defers ordinary Draft opened/synchronize/reopened
+runs. Its deferred job names do not satisfy canonical qualification. When the
+candidate is ready, add `ci:full` (or a `ci:full:*` label) once and verify the
+client run's exact head/base/candidate. Ready alone does not start another client
+campaign. Non-Draft updates, main pushes and manual qualification keep the full
+client roster. Known title/body-only edits and unrelated labels are isolated from
+active qualification; retargets and unclassified edits require full qualification.
+Do not infer client success from a deferred run or publish without the existing
+exact-main native/client/archive release checks. No evidence reuse is enabled.
+
 ## Maintainer review exception
 
 Owner instruction, 2026-12-02: for authorized repository work, the authenticated
