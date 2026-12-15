@@ -1,0 +1,42 @@
+schemaVersion: 1
+workflows:
+  - id: native
+    path: .github/workflows/ci.yml
+    mode: unconditional
+    jobs:
+      - id: selection
+        role: native
+        name: node26-input-selection
+        needs: []
+      - id: cadence-tests
+        role: native
+        name: CI cadence contract tests
+        needs: []
+      - id: check
+        role: native
+        name: { matrixKey: name, prefix: '' }
+        needs: [selection, cadence-tests]
+      - id: qualification
+        role: aggregate
+        name: native-qualification-gate
+        needs: [selection, cadence-tests, check]
+        guard:
+          results: [selection, cadence-tests, check]
+  - id: clients
+    path: .github/workflows/client-platform-qualification.yml
+    mode: deferred
+    runName: Clients
+    request: { job: cadence }
+    jobs:
+      - id: client
+        role: native
+        name: { matrixKey: profile, prefix: 'client-' }
+        deferredPrefix: deferred-
+        needs: [cadence]
+        guard: { results: [] }
+      - id: client-archive-identity
+        role: aggregate
+        name: client-archive-identity
+        deferredPrefix: deferred-
+        needs: [cadence, client]
+        guard: { results: [client] }

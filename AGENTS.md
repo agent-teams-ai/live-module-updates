@@ -134,19 +134,25 @@ is unavailable; preserve reviewable checkpoints in the existing research branch.
 
 ## CI cadence
 
-Native library checks keep their unconditional PR qualification and existing
-trusted-base runtime selection, as required by repository admission. The existing
-fast gates and cadence contracts run before native preparation.
+Shared cadence and qualification guards are declared in
+`architecture/foundation/ci-workflows.yaml`. The exact installed Foundation owns
+rendering and validation; `foundation:check` rejects managed-field drift.
+`pnpm exec agent-teams-foundation ci render clients --consumer .` emits reviewable client
+workflow YAML; the `native` declaration covers the native workflow. Apply and
+review that output through the normal Git route instead of editing conditions
+independently. Existing `quality.gate-runner` composes the `ci-feedback` profile
+from the repository's fast gates and cadence/selector tests.
 
-The five-platform client workflow defers ordinary Draft opened/synchronize/reopened
-runs. Its deferred job names do not satisfy canonical qualification. When the
-candidate is ready, add `ci:full` (or a `ci:full:*` label) once and verify the
-client run's exact head/base/candidate. Ready alone does not start another client
-campaign. Non-Draft updates, main pushes and manual qualification keep the full
-client roster. Known title/body-only edits and unrelated labels are isolated from
-active qualification; retargets and unclassified edits require full qualification.
-Do not infer client success from a deferred run or publish without the existing
-exact-main native/client/archive release checks. No evidence reuse is enabled.
+Native library checks keep unconditional PR qualification and their trusted-base
+runtime selector, as required by admission. The five-client campaign defers
+ordinary Draft updates. Request it once with `ci:full` or a fresh
+`ci:full:<request-id>` only after inspecting exact head/base and current runs.
+Labels request on addition; Ready alone starts no new client campaign. Known
+metadata edits and deferred Draft reopen events cannot replace pending full
+qualification. Synchronize and retarget retain cancellation of obsolete work.
+Deferred or unknown results do not qualify a candidate. Keep all native profiles,
+attempt-bound archives and the existing exact-main release checks; reuse remains
+disabled.
 
 ## Maintainer review exception
 
