@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
-import { lstat, readFile, realpath } from "node:fs/promises";
+import { createHash, randomUUID } from "node:crypto";
+import { lstat, mkdir, readFile, realpath, rename } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join } from "node:path";
 import { stageRegistryPackage, type readEfRetainedInputs } from "./ef-package-fixture.ts";
 import { digest, object, run } from "./pack-operation.ts";
@@ -66,4 +66,16 @@ export async function selectEfPointInputs(temporary: string, historical: readonl
   }
   const core = await stageRegistryPackage("@extension-foundation/core", "0.1.0", temporary);
   return { profile: "published-point-core-current-test-v1", archives: [...historical.filter(value => value.name !== core.name && value.name !== "@ef-qualification/candidate-admission" && value.name !== "@ef-qualification/document-review-contract"), core], candidate: undefined };
+}
+
+/** Keep each current evidence tree free of prior candidate bytes; preserve every earlier run verbatim. */
+export async function isolateEfPointEvidence(root: string, name: "postgres-authority" | "signed-composed-document") {
+  await mkdir(root, { recursive: true });
+  const directory = join(root, name);
+  try { await rename(directory, join(root, name + "-previous-" + randomUUID())); }
+  catch (cause) {
+    if (!(cause instanceof Error && "code" in cause && cause.code === "ENOENT")) { throw cause; }
+  }
+  await mkdir(directory);
+  return directory;
 }

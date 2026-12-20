@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { basename, join, relative } from "node:path";
 import { javascriptInventory } from "./operation-fixture.ts";
 import { prepareDocumentAuthorPackage, readEfRetainedInputs, stageRegistryPackage } from "./ef-package-fixture.ts";
-import { selectEfPointInputs } from "./ef-point-cohort.ts";
+import { isolateEfPointEvidence, selectEfPointInputs } from "./ef-point-cohort.ts";
 import { readCandidateInputs } from "./ef-candidate-inputs.ts";
 import { compiler, compilerVersion, digest, evidence, object, pack, root, run } from "./pack-operation.ts";
 
@@ -203,7 +203,7 @@ console.log(JSON.stringify({ profile: "unqualified-ef-point-installed-tuple", de
         "actual installed public declarations missing: " + name);
     }
     if (pointInputs.candidate) { run(process.execPath, [join(consumer, "out/ef-point-candidate-probe.js")], consumer); }
-    const destination = join(evidence, "postgres-authority"); await mkdir(destination, { recursive: true });
+    const destination = await isolateEfPointEvidence(evidence, "postgres-authority");
     await writeFile(join(destination, "source-quality.json"), JSON.stringify(quality, null, 2) + "\n");
     await cp(archive, join(destination, filename));
     await writeFile(join(destination, "archive-provenance.json"), JSON.stringify(provenance, null, 2) + "\n");

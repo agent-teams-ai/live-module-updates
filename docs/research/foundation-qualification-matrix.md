@@ -563,6 +563,10 @@ fall back to the historical installation or ordinary cohort. The installed
 adapter parity probe uses those real installed declarations and runtime bytes.
 This flag is a disposable candidate trial, not a permanent dependency pin,
 release proof, accepted source-only HEAD or package-admission route.
+Each current evidence directory starts fresh while prior runs are retained under
+separate previous-run names. Candidate manifests are emitted only after the
+joined installation and compilation succeed. Omission revisions preserve Core's
+positive safe-integer range through both the TypeScript and SQL validators.
 
 
 

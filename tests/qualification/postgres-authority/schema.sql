@@ -331,8 +331,8 @@ BEGIN
     FOR coordinate IN SELECT item->'extensionPoint' UNION ALL SELECT item->'contract' LOOP
       IF jsonb_typeof(coordinate) IS DISTINCT FROM 'object' OR NOT coordinate ?& ARRAY['id','revision']
         OR coordinate-ARRAY['id','revision'] <> '{}'::jsonb OR test_lmu_authority.valid_id(coordinate->'id') IS NOT TRUE
-        OR jsonb_typeof(coordinate->'revision') IS DISTINCT FROM 'number' OR (coordinate->>'revision') !~ '^[1-9][0-9]{0,9}$' THEN RETURN false; END IF;
-      IF (coordinate->>'revision')::numeric > 2147483647 THEN RETURN false; END IF;
+        OR jsonb_typeof(coordinate->'revision') IS DISTINCT FROM 'number' OR (coordinate->>'revision') !~ '^[1-9][0-9]{0,15}$' THEN RETURN false; END IF;
+      IF (coordinate->>'revision')::numeric > 9007199254740991 THEN RETURN false; END IF;
     END LOOP;
   END LOOP;
   RETURN jsonb_typeof(a)='object' AND a ?& ARRAY['path','digest','size'] AND a-ARRAY['path','digest','size']='{}'::jsonb

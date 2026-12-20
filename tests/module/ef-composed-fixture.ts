@@ -4,22 +4,22 @@ import { basename, join, resolve } from "node:path";
 import { checkComposedConsumers } from "../../scripts/check-composed-source.ts";
 import { prepareComposedFixture, reference } from "./composed-fixture.ts";
 import { readEfRetainedInputs } from "./ef-package-fixture.ts";
-import { selectEfPointInputs } from "./ef-point-cohort.ts";
+import { isolateEfPointEvidence, selectEfPointInputs } from "./ef-point-cohort.ts";
 import { readCandidateInputs } from "./ef-candidate-inputs.ts";
-import { compiler, digest, object, root, run } from "./pack-operation.ts";
+import { compiler, digest, evidence, object, root, run } from "./pack-operation.ts";
 
 const maintained = ["cases.ts", "format-source.ts", "runner.ts", "plugin-admission.ts", "plugin-cases.ts"] as const;
 const shared = ["plugin-contract.ts", "plugin-points.ts", "plugin-planning.ts", "plugin-author.ts"] as const;
 
 /** Reuses both existing archive installers; the joined consumer imports public roots only. */
 export async function prepareSignedComposedFixture() {
+  await isolateEfPointEvidence(evidence, "signed-composed-document");
   const fixture = await prepareComposedFixture("signed-composed-document");
   try {
     const retained = await readEfRetainedInputs();
     const candidate = await readCandidateInputs();
     const pointInputs = await selectEfPointInputs(fixture.temporary, [...retained.archives, ...candidate.archives]);
     const archives = [...fixture.archives, ...pointInputs.archives];
-    if (pointInputs.candidate) { await writeFile(join(fixture.destination, "ef-point-test-cohort.json"), pointInputs.candidate.bytes); }
     const { consumer, destination, temporary } = fixture;
     const manifest = object(JSON.parse(await readFile(join(consumer, "package.json"), "utf8")));
     await writeFile(join(consumer, "package.json"), JSON.stringify({ ...manifest,
@@ -99,6 +99,7 @@ export async function prepareSignedComposedFixture() {
     await writeFile(join(destination, "producer-inputs.json"), retained.bytes);
     await writeFile(join(destination, "joined-identities.json"), JSON.stringify(identities, null, 2) + "\n");
     await writeFile(join(destination, "candidate-inputs.json"), candidate.bytes);
+    if (pointInputs.candidate) { await writeFile(join(destination, "ef-point-test-cohort.json"), pointInputs.candidate.bytes); }
     return { ...fixture, identities, packageCohort, compiledFactory, compiledPlugin, archives };
   } catch (cause) { await fixture.dispose(); throw cause; }
 }
