@@ -4,6 +4,7 @@ import { basename, join, resolve } from "node:path";
 import { checkComposedConsumers } from "../../scripts/check-composed-source.ts";
 import { prepareComposedFixture, reference } from "./composed-fixture.ts";
 import { readEfRetainedInputs } from "./ef-package-fixture.ts";
+import { selectEfPointInputs } from "./ef-point-cohort.ts";
 import { readCandidateInputs } from "./ef-candidate-inputs.ts";
 import { compiler, digest, object, root, run } from "./pack-operation.ts";
 
@@ -16,7 +17,9 @@ export async function prepareSignedComposedFixture() {
   try {
     const retained = await readEfRetainedInputs();
     const candidate = await readCandidateInputs();
-    const archives = [...fixture.archives, ...retained.archives, ...candidate.archives];
+    const pointInputs = await selectEfPointInputs(fixture.temporary, [...retained.archives, ...candidate.archives]);
+    const archives = [...fixture.archives, ...pointInputs.archives];
+    if (pointInputs.candidate) { await writeFile(join(fixture.destination, "ef-point-test-cohort.json"), pointInputs.candidate.bytes); }
     const { consumer, destination, temporary } = fixture;
     const manifest = object(JSON.parse(await readFile(join(consumer, "package.json"), "utf8")));
     await writeFile(join(consumer, "package.json"), JSON.stringify({ ...manifest,
@@ -81,15 +84,17 @@ export async function prepareSignedComposedFixture() {
     const compiledPlugin = await readFile(join(consumer, "out/joined/signed-node/plugin-author.js"), "utf8");
     assert.equal(compiledFactory, await readFile(join(consumer, "out/node/configured-format.js"), "utf8"),
       "ordinary preview and signed bundle use the same actual strict compiler emit");
-    const cohortInputs = { archives: archives.map(({ name, version, sha256 }) => ({ name, version, sha256 })),
+    const cohortInputs = { profile: pointInputs.profile, archives: archives.map(({ name, version, sha256 }) => ({ name, version, sha256 })),
       recipeSources: sources.map(({ source, sha256, stagedSha256 }) => ({ source, sha256, stagedSha256 })),
       factorySha256: digest(compiledFactory), pluginSha256: digest(compiledPlugin) };
     const packageCohort = "sha256:" + digest(JSON.stringify(cohortInputs));
     const identities = { ...fixture.identities, profile: "private-signed-linux-node-format-join", producerInputs: retained.record,
+      historicalProducerProofDoesNotQualifyCurrentCore: true,
+      efPointTestCohort: pointInputs.candidate === undefined ? null : { sha256: digest(pointInputs.candidate.bytes), source: pointInputs.candidate.record["source"] },
       candidateInputs: candidate.record, candidateInputsSha256: digest(candidate.bytes),
       joinedConsumerLockSha256: digest(lock), packageCohort, cohortInputs, joinedCompilerInputs: compilerInputs, joinedQuality: quality,
       joinedSources: sources.map(value => ({ ...value, staged: value.staged.slice(temporary.length + 1) })) };
-    for (const archive of [...retained.archives, ...candidate.archives]) { await cp(archive.path, join(destination, basename(archive.path))); }
+    for (const archive of pointInputs.archives) { await cp(archive.path, join(destination, basename(archive.path))); }
     await writeFile(join(destination, "joined-consumer-lock.json"), lock);
     await writeFile(join(destination, "producer-inputs.json"), retained.bytes);
     await writeFile(join(destination, "joined-identities.json"), JSON.stringify(identities, null, 2) + "\n");

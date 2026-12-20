@@ -533,6 +533,53 @@ public release and product adoption keep their own owner routes.
 
 ## 3f. PostgreSQL authority and crashed-Host ingress recovery
 
+The maintained installed-document intake now declares schema-2 metadata for
+`lmu/document-views@1`, operation `add`, payload contract
+`lmu/document-view@1`. The ordinary development dependency is published EF Core
+`0.1.0`; it already supplies `matchPointContributions`. The current TEST cohort
+`published-point-core-current-test-v1` stages that installed registry package
+through the existing exact packer. Unused private adapter and carrier-alias packages are not selected. Authored
+carriers use public Core `PointContribution` directly.
+Earlier EF producer proofs remain attached to their unchanged historical inputs;
+they do not qualify the newly selected Core or this current mixed TEST cohort. Cold admission and the
+independent cohort receiver use that same public matcher and reject the complete
+candidate before evaluation. Optional omissions retain their point, contract,
+operation and reason in the private TEST receipt and SQL validator. The artifact
+binding remains `lmu-document-view-v1`; no loader ABI changes.
+
+The private SQL fixture uses freshly created test state with these receipt
+coordinates. This is not a migration of retained databases or historical archive
+bytes. Earlier native receipts below remain evidence of their exact earlier
+source. Qualification against a newer EF candidate archive is a separate
+installed-artifact check; source changes alone do not qualify that candidate.
+
+An explicit absolute `LMU_EF_TEST_COHORT` JSON path selects only the complete
+`unqualified-ef-point-test-cohort-v1` tuple: Core, Node Artifact, private adapter
+and private contract. The TEST reader verifies exact names/versions, all archive
+SHA-256/SRI values, runtime dependencies and adapter peers. The source capture
+records the Git HEAD separately from the exact working patch, untracked archive
+and snapshot manifest hashes. An invalid or partial tuple refuses; it cannot
+fall back to the historical installation or ordinary cohort. The installed
+adapter parity probe uses those real installed declarations and runtime bytes.
+This flag is a disposable candidate trial, not a permanent dependency pin,
+release proof, accepted source-only HEAD or package-admission route.
+
+
+
+CMS review for this intake is retained in the
+[exact pin/delta packet](evidence/ef-point-cms-review-20261220.tar.gz), SHA-256
+`e0923b5815b354222dfe59a2cd5234476a4bdc25ad8b7e0065d550b7559f0c65`.
+The composed pin `27dfb4ddf67cead198fee6e781ab355c37782928` and portable pin
+`a5f41853200aed26d692e89d768185013d629a12` have identical complete-document
+SHA-256 `ef5044eef1da7a01f3ca40323cd17d9f2597fc22b5abb905c7c77e5318b408d7`.
+Reviewed upstream `276c5d68330c85a8217bea8ed3b2565c5915d5cc`, document SHA-256
+`c54d74ee921f892c0982c7551402e4dcc9b17b5ec10e0d8e5ea191b8756df7e3`, changes only
+optional lifecycle-kernel public-release/G1 and product-adoption wording. This
+fixed TEST Host glue changes no GM graph, capability port or lifetime owner;
+the reviewed delta does not apply. Existing accepted pins remain intentional.
+The genuine composition/source gates and discovered rejecting intake tests
+remain active; this review grants neither cohort qualification nor product adoption.
+
 The private PostgreSQL authority reference reuses one disposable PostgreSQL
 19.0 database and one cooperating serving Node process per domain on one Linux
 host. The accepted E2 campaign qualifies quiescent same-head renewal and its

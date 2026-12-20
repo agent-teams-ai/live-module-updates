@@ -485,9 +485,9 @@ async function mutated(input: InstalledCaseInputs, filename: string, before: str
 
 async function controls(campaign: Campaign, input: InstalledCaseInputs, rows: EvidenceRow[],
   report: (rows: readonly EvidenceRow[]) => Promise<void>): Promise<void> {
-  const coldSite = "matchContributions(metadata, [";
+  const coldSite = "matchPointContributions(metadata, [";
   const cold = await mutated(input, "artifact-generation.js", coldSite,
-    "matchContributions(Array.isArray(metadata) ? metadata.filter(row => !(row.required === true && row.contract !== installedDocumentContract.contract)) : metadata, [",
+    "matchPointContributions(Array.isArray(metadata) ? metadata.filter(row => !(row.required === true && row.contract.id !== installedDocumentContract.contract)) : metadata, [",
     () => coldOracle(campaign, input));
   rows.push({ name: "installed-drop-required-cold-contribution-rejected", outcome: "rejected", evidence: {
     primary: rejectedAt(cold.result.primary, "installed.cold-rejection"), native: cold.result.evidence,

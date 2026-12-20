@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { closeSync, fstatSync, lstatSync, openSync, readSync, unlinkSync, writeFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
-import { matchContributions } from "@extension-foundation/core";
+import { matchPointContributions } from "@extension-foundation/core";
 import { createScope } from "@get-modular/resources";
 import type { CohortLaunchContent } from "./cohort-content.ts";
 import { composeSignedDocument } from "./signed-document-composition.ts";
@@ -41,10 +41,11 @@ function checkedContent(operation: Launch): { readonly entry: Uint8Array; readon
   assert.ok(expected.files.some(file => file.kind === "asset" && file.path === "contributions.json"));
   assert.ok(expected.files.some(file => file.kind === "asset" && file.path === "note.txt"));
   const metadata: unknown = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(metadataBytes));
-  const matches = matchContributions(metadata, [{ id: expected.contract, revision: expected.revision,
+  const matches = matchPointContributions(metadata, [{ id: "lmu/document-views", revision: 1, contracts: [{
+    id: expected.contract, revision: expected.revision, operation: "add",
     validate: (value: unknown): value is { readonly capability: "read-document"; readonly asset: "note.txt" } =>
       record(value) && Object.keys(value).toSorted().join(",") === "asset,capability"
-        && value["capability"] === "read-document" && value["asset"] === "note.txt" }]);
+        && value["capability"] === "read-document" && value["asset"] === "note.txt" }] }]);
   assert.ok(matches.ok && matches.selected.length === 1 && matches.selected[0]?.required === true, "cohort.document-contribution");
   return { entry, note };
 }
