@@ -4,7 +4,7 @@ import { basename, join, resolve } from "node:path";
 import { checkComposedConsumers } from "../../scripts/check-composed-source.ts";
 import { prepareComposedFixture, reference } from "./composed-fixture.ts";
 import { readEfRetainedInputs } from "./ef-package-fixture.ts";
-import { isolateEfPointEvidence, selectEfPointInputs } from "./ef-point-cohort.ts";
+import { isolateEfPointEvidence, retainEfPointTestCohort, selectEfPointInputs } from "./ef-point-cohort.ts";
 import { readCandidateInputs } from "./ef-candidate-inputs.ts";
 import { compiler, digest, evidence, object, root, run } from "./pack-operation.ts";
 
@@ -99,7 +99,7 @@ export async function prepareSignedComposedFixture() {
     await writeFile(join(destination, "producer-inputs.json"), retained.bytes);
     await writeFile(join(destination, "joined-identities.json"), JSON.stringify(identities, null, 2) + "\n");
     await writeFile(join(destination, "candidate-inputs.json"), candidate.bytes);
-    if (pointInputs.candidate) { await writeFile(join(destination, "ef-point-test-cohort.json"), pointInputs.candidate.bytes); }
+    if (pointInputs.candidate) { await retainEfPointTestCohort(destination, pointInputs.candidate); }
     return { ...fixture, identities, packageCohort, compiledFactory, compiledPlugin, archives };
   } catch (cause) { await fixture.dispose(); throw cause; }
 }

@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { basename, join, relative } from "node:path";
 import { javascriptInventory } from "./operation-fixture.ts";
 import { prepareDocumentAuthorPackage, readEfRetainedInputs, stageRegistryPackage } from "./ef-package-fixture.ts";
-import { isolateEfPointEvidence, selectEfPointInputs } from "./ef-point-cohort.ts";
+import { isolateEfPointEvidence, retainEfPointTestCohort, selectEfPointInputs } from "./ef-point-cohort.ts";
 import { readCandidateInputs } from "./ef-candidate-inputs.ts";
 import { compiler, compilerVersion, digest, evidence, object, pack, root, run } from "./pack-operation.ts";
 
@@ -210,7 +210,7 @@ console.log(JSON.stringify({ profile: "unqualified-ef-point-installed-tuple", de
     await cp(join(consumer, "package-lock.json"), join(destination, "consumer-lock.json"));
     await writeFile(join(destination, "ef-producer-inputs.json"), ef.bytes);
     await writeFile(join(destination, "candidate-inputs.json"), candidate.bytes);
-    if (pointInputs.candidate) { await writeFile(join(destination, "ef-point-test-cohort.json"), pointInputs.candidate.bytes); }
+    if (pointInputs.candidate) { await retainEfPointTestCohort(destination, pointInputs.candidate); }
     for (const input of inputs) {
       assert.equal(digest(await readFile(input.path)), input.sha256, "qualified package input changed during staging");
       await cp(input.path, join(destination, input.name.replaceAll("/", "-") + ".tgz"));

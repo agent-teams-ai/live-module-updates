@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash, randomUUID } from "node:crypto";
-import { lstat, mkdir, readFile, realpath, rename } from "node:fs/promises";
+import { lstat, mkdir, readFile, realpath, rename, writeFile } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join } from "node:path";
 import { stageRegistryPackage, type readEfRetainedInputs } from "./ef-package-fixture.ts";
 import { digest, object, run } from "./pack-operation.ts";
@@ -22,11 +22,12 @@ export async function readEfPointTestCohort(path: string) {
   const source = object(record["source"]); exact(source, ["head", "snapshot", "patch", "untracked"]);
   assert.match(text(source["head"]), /^[a-f0-9]{40}$/u);
   const directory = dirname(path);
+  const captures: { file: string; bytes: Buffer }[] = [];
   async function captured(value: unknown): Promise<Buffer> {
     const descriptor = object(value); exact(descriptor, ["file", "sha256"]);
     const file = text(descriptor["file"]); assert.equal(file, basename(file));
     const target = join(directory, file); assert.equal(await realpath(target), target); assert.ok((await lstat(target)).isFile());
-    const content = await readFile(target); assert.equal(digest(content), descriptor["sha256"]); return content;
+    const content = await readFile(target); assert.equal(digest(content), descriptor["sha256"]); captures.push({ file, bytes: content }); return content;
   }
   const snapshot = object(JSON.parse((await captured(source["snapshot"])).toString("utf8")));
   assert.equal(snapshot["head"], source["head"]);
@@ -54,7 +55,7 @@ export async function readEfPointTestCohort(path: string) {
     archives.push({ name, version, path: archivePath, sha256: digest(content), integrity });
   }
   assert.deepEqual(archives.map(value => value.name).toSorted(), Object.keys(versions).toSorted());
-  return { record, bytes, archives };
+  return { record, bytes, archives, captures };
 }
 
 /** Two bounded input choices: published point Core, or the complete explicit four-archive TEST tuple. */
@@ -78,4 +79,19 @@ export async function isolateEfPointEvidence(root: string, name: "postgres-autho
   }
   await mkdir(directory);
   return directory;
+}
+
+/** Retain a self-contained verified tuple without allowing its filenames to overwrite Host evidence. */
+export async function retainEfPointTestCohort(destination: string, candidate: Awaited<ReturnType<typeof readEfPointTestCohort>>) {
+  const directory = join(destination, "ef-point-test-cohort"); await mkdir(directory);
+  const files = [...candidate.captures];
+  for (const archive of candidate.archives) {
+    const bytes = await readFile(archive.path); assert.equal(digest(bytes), archive.sha256);
+    files.push({ file: basename(archive.path), bytes });
+  }
+  assert.equal(new Set(files.map(value => value.file)).size, files.length);
+  assert.equal(files.some(value => value.file === "inputs.json"), false);
+  for (const file of files) { await writeFile(join(directory, file.file), file.bytes, { flag: "wx" }); }
+  await writeFile(join(directory, "inputs.json"), candidate.bytes, { flag: "wx" });
+  return join(directory, "inputs.json");
 }

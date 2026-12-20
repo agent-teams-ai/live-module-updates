@@ -5,7 +5,7 @@ import { mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from "node:
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { isolateEfPointEvidence, readEfPointTestCohort, selectEfPointInputs } from "./ef-point-cohort.ts";
+import { isolateEfPointEvidence, readEfPointTestCohort, retainEfPointTestCohort, selectEfPointInputs } from "./ef-point-cohort.ts";
 
 const sha256 = (value: string) => createHash("sha256").update(value).digest("hex");
 async function validCohort(directory: string) {
@@ -99,5 +99,18 @@ void test("candidate then default evidence uses a fresh current tree and preserv
       assert.equal(await readFile(join(root, previous, "ef-point-test-cohort.json"), "utf8"), "candidate evidence");
       assert.equal(await readFile(join(root, previous, "candidate-only.tgz"), "utf8"), "candidate archive");
     }
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+void test("retained TEST tuple revalidates independently after its original source disappears", async () => {
+  const root = await mkdtemp(join(tmpdir(), "lmu-point-retained-"));
+  try {
+    const source = join(root, "source"); const evidence = join(root, "evidence");
+    await mkdir(source); await mkdir(evidence);
+    const { path } = await validCohort(source); const candidate = await readEfPointTestCohort(path);
+    const retained = await retainEfPointTestCohort(evidence, candidate);
+    await rm(source, { recursive: true });
+    assert.deepEqual((await readEfPointTestCohort(retained)).record, candidate.record);
+    assert.equal((await readdir(join(evidence, "ef-point-test-cohort"))).length, 8);
   } finally { await rm(root, { recursive: true, force: true }); }
 });

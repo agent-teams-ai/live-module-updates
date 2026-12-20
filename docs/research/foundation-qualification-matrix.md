@@ -539,7 +539,9 @@ The maintained installed-document intake now declares schema-2 metadata for
 `0.1.0`; it already supplies `matchPointContributions`. The current TEST cohort
 `published-point-core-current-test-v1` stages that installed registry package
 through the existing exact packer. Unused private adapter and carrier-alias packages are not selected. Authored
-carriers use public Core `PointContribution` directly.
+carriers use public Core `PointContribution` directly. The retained
+`@private/c6a-resolver-spike` and `es-module-lexer` archives remain selected
+alongside published Core and the retained Node Artifact archive.
 Earlier EF producer proofs remain attached to their unchanged historical inputs;
 they do not qualify the newly selected Core or this current mixed TEST cohort. Cold admission and the
 independent cohort receiver use that same public matcher and reject the complete
@@ -553,9 +555,10 @@ bytes. Earlier native receipts below remain evidence of their exact earlier
 source. Qualification against a newer EF candidate archive is a separate
 installed-artifact check; source changes alone do not qualify that candidate.
 
-An explicit absolute `LMU_EF_TEST_COHORT` JSON path selects only the complete
+An explicit absolute `LMU_EF_TEST_COHORT` JSON path replaces those four package inputs with the complete
 `unqualified-ef-point-test-cohort-v1` tuple: Core, Node Artifact, private adapter
-and private contract. The TEST reader verifies exact names/versions, all archive
+and private contract, retaining the resolver and lexer archives (six archives
+in the selected EF closure). The TEST reader verifies exact names/versions, all archive
 SHA-256/SRI values, runtime dependencies and adapter peers. The source capture
 records the Git HEAD separately from the exact working patch, untracked archive
 and snapshot manifest hashes. An invalid or partial tuple refuses; it cannot
@@ -565,7 +568,10 @@ This flag is a disposable candidate trial, not a permanent dependency pin,
 release proof, accepted source-only HEAD or package-admission route.
 Each current evidence directory starts fresh while prior runs are retained under
 separate previous-run names. Candidate manifests are emitted only after the
-joined installation and compilation succeed. Omission revisions preserve Core's
+joined installation and compilation succeed. The dedicated `ef-point-test-cohort/`
+evidence directory retains `inputs.json`, all four tuple archives and all three
+verified source capture files with their original names; it revalidates without
+the original input directory. Omission revisions preserve Core's
 positive safe-integer range through both the TypeScript and SQL validators.
 
 
