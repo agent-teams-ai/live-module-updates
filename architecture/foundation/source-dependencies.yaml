@@ -147,7 +147,7 @@ boundaries:
     entrypoints: []
     allow:
       boundaries: [module-public, module-resources, module-testing, module-postgres, module-browser, quality-tooling, postgres-authority-reference, desktop-document-reference, desktop-guest-http]
-      packages: ["@get-modular/resources", "@get-modular/core", "@get-modular/assembly", "@get-modular/conformance", "@extension-foundation/node-artifact", "playwright", "electron"]
+      packages: ["@get-modular/resources", "@get-modular/core", "@get-modular/assembly", "@get-modular/conformance", "@extension-foundation/core", "@extension-foundation/node-artifact", "playwright", "electron"]
       builtins: ["node:assert/strict", "node:child_process", "node:crypto", "node:fs", "node:fs/promises", "node:module", "node:net", "node:os", "node:path", "node:readline", "node:test", "node:timers/promises", "node:url", "node:util", "node:worker_threads"]
       runtimeReferences: []
   - id: postgres-authority-reference
@@ -277,7 +277,7 @@ boundaries:
       - tests/qualification/plugin-contract/plugin-planning.ts
     allow:
       boundaries: []
-      packages: ["@ef-qualification/document-review-contract", "@ef-qualification/candidate-admission", "@private/c6a-resolver-spike", "@extension-foundation/node-artifact"]
+      packages: ["@extension-foundation/core", "@private/c6a-resolver-spike", "@extension-foundation/node-artifact"]
       builtins: ["node:fs/promises"]
       runtimeReferences: []
   - id: desktop-document-reference
