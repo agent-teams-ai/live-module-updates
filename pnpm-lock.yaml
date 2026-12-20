@@ -23,15 +23,9 @@ importers:
       '@agent-teams/feature-module-standard':
         specifier: 0.4.4
         version: 0.4.4(@agent-teams/engineering-foundation@4.4.0)
-      '@ef-qualification/candidate-admission':
-        specifier: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-candidate-admission-0.0.0.tgz
-        version: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-candidate-admission-0.0.0.tgz(@ef-qualification/document-review-contract@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-document-review-contract-0.0.0.tgz)(@extension-foundation/core@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz)
-      '@ef-qualification/document-review-contract':
-        specifier: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-document-review-contract-0.0.0.tgz
-        version: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-document-review-contract-0.0.0.tgz
       '@extension-foundation/core':
-        specifier: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz
-        version: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz
+        specifier: 0.1.0
+        version: 0.1.0
       '@extension-foundation/node-artifact':
         specifier: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/2d1c54c0cbcb9624e6c294598a6b0104c746e735/tests/module/fixtures/ef/d1a711d8772c2c7498c1710d7837552ef3fc0975/extension-foundation-node-artifact-0.0.0.tgz
         version: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/2d1c54c0cbcb9624e6c294598a6b0104c746e735/tests/module/fixtures/ef/d1a711d8772c2c7498c1710d7837552ef3fc0975/extension-foundation-node-artifact-0.0.0.tgz
@@ -121,17 +115,6 @@ packages:
     resolution: {integrity: sha512-eK/HsE/1qt+TXzrrbggXykZJXloFZfZD0ZlwdGbm2Jc9O6lAlhu7+w9BdSeryX/vCyMYWeRLv38S/7V717RPMg==}
     engines: {node: ^24.18.0 || ^26.0.0, pnpm: '>=11.17.0 <12'}
 
-  '@ef-qualification/candidate-admission@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-candidate-admission-0.0.0.tgz':
-    resolution: {integrity: sha512-nZhTZ8nkUGf61tN4rCaCwgwPG7+knCPhWeuk3k4IijYhL0sk3Q6R8LzBs3Im7kyrZUFYbvcvEmJXRAth21f2mA==, tarball: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-candidate-admission-0.0.0.tgz}
-    version: 0.0.0
-    peerDependencies:
-      '@ef-qualification/document-review-contract': 0.0.0
-      '@extension-foundation/core': 0.0.0
-
-  '@ef-qualification/document-review-contract@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-document-review-contract-0.0.0.tgz':
-    resolution: {integrity: sha512-rir2rgXWUauOc6oQk4/QEhBH7qfPAwF01bgC/1UvJSeOa/VnvXaQ+MIkG2rr6wxI4CMUDmhZfJRavPr7S4c/ww==, tarball: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-document-review-contract-0.0.0.tgz}
-    version: 0.0.0
-
   '@electron-internal/extract-zip@1.0.10':
     resolution: {integrity: sha512-3ZpfrVbqRKZ1/K0BjUfziapy3aZQzDeJX70SbsO8tc+gGlzJYnFAgZGE8LtxMV19RsoF8+Uwvd04FtIiMD4KyA==}
     engines: {node: '>=22.12.0'}
@@ -179,9 +162,9 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@extension-foundation/core@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz':
-    resolution: {integrity: sha512-eBkOdLYWdxTHLUZVq+dIgXuhffnD8maMQkx+U/xX6D12Vv+4lpKyULt+PnedwnZgg39T5ZUyB0wsJ23DOtlX9g==, tarball: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz}
-    version: 0.0.0
+  '@extension-foundation/core@0.1.0':
+    resolution: {integrity: sha512-C/pfr3mmXdWwAsTRSwkwZdRXwD+rBh3Am4sjSXG8LwhJNgn+aCARb8DJT7TpDiNDJ7eErRBITH+3djXLgB7g8g==}
+    engines: {node: '>=24.22.3 <25 || >=26.12.1 <27'}
 
   '@extension-foundation/node-artifact@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/2d1c54c0cbcb9624e6c294598a6b0104c746e735/tests/module/fixtures/ef/d1a711d8772c2c7498c1710d7837552ef3fc0975/extension-foundation-node-artifact-0.0.0.tgz':
     resolution: {integrity: sha512-k2d5/3Fn8fj2IVM80JlXWHM0sCgjZm/nJQjbBr/JdLT85dCHkcN3xZjNsAcY/WtReosxU0I2GPE/9EFSvYW9HA==, tarball: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/2d1c54c0cbcb9624e6c294598a6b0104c746e735/tests/module/fixtures/ef/d1a711d8772c2c7498c1710d7837552ef3fc0975/extension-foundation-node-artifact-0.0.0.tgz}
@@ -1634,13 +1617,6 @@ snapshots:
 
   '@agent-teams/repository-mutation@0.5.2': {}
 
-  '@ef-qualification/candidate-admission@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-candidate-admission-0.0.0.tgz(@ef-qualification/document-review-contract@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-document-review-contract-0.0.0.tgz)(@extension-foundation/core@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz)':
-    dependencies:
-      '@ef-qualification/document-review-contract': https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-document-review-contract-0.0.0.tgz
-      '@extension-foundation/core': https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz
-
-  '@ef-qualification/document-review-contract@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/ef-qualification-document-review-contract-0.0.0.tgz': {}
-
   '@electron-internal/extract-zip@1.0.10': {}
 
   '@electron/get@5.1.0':
@@ -1702,7 +1678,7 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@extension-foundation/core@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/736f6aa2124f824e411f5a412bef214ce579eff9/tests/module/fixtures/ef/c0a8f2733b54323e2f85322b86167491a169af1d/extension-foundation-core-0.0.0.tgz': {}
+  '@extension-foundation/core@0.1.0': {}
 
   '@extension-foundation/node-artifact@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/2d1c54c0cbcb9624e6c294598a6b0104c746e735/tests/module/fixtures/ef/d1a711d8772c2c7498c1710d7837552ef3fc0975/extension-foundation-node-artifact-0.0.0.tgz':
     dependencies:

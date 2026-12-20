@@ -161,9 +161,15 @@ export function parseDescription(value: unknown): ArtifactDescription {
   return { facts: captured, ...(retained === undefined ? {} : { planning: { canonical: retained.canonical } }), contributionId: identifier(r["contributionId"]), capability: "read-document",
     asset: { path: "note.txt", digest: digest(asset["digest"]), size: count(asset["size"], 1048576) },
     omitted: list(r["omitted"], 64).map(item => {
-      const omitted = fields(item, ["id", "contract", "revision", "reason"]); const reason = omitted["reason"];
-      assert.ok(reason === "unknown-contract" || reason === "unsupported-revision");
-      return { id: identifier(omitted["id"]), contract: identifier(omitted["contract"]), revision: count(omitted["revision"], 2147483647), reason };
+      const omitted = fields(item, ["id", "extensionPoint", "contract", "operation", "reason"]); const reason = omitted["reason"];
+      assert.ok(reason === "unknown-contract" || reason === "unsupported-revision" || reason === "unknown-point" || reason === "unsupported-point-revision");
+      const coordinate = (coordinateInput: unknown) => {
+        const ref = fields(coordinateInput, ["id", "revision"]); const revision = count(ref["revision"], Number.MAX_SAFE_INTEGER); assert.ok(revision > 0);
+        return { id: identifier(ref["id"]), revision };
+      };
+      const operation = omitted["operation"]; assert.ok(operation === "add" || operation === "observe" || operation === "decorate" || operation === "replace");
+      return { id: identifier(omitted["id"]), extensionPoint: coordinate(omitted["extensionPoint"]),
+        contract: coordinate(omitted["contract"]), operation, reason };
     }) };
 }
 export function parseManagement(value: unknown): ManagementRequest {

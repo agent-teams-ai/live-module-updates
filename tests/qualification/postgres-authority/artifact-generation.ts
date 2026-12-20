@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { closeSync, fstatSync, lstatSync, openSync, readSync, unlinkSync, writeFileSync } from "node:fs";
-import { matchContributions, type OmittedContribution } from "@extension-foundation/core";
+import { matchPointContributions, type OmittedPointContribution } from "@extension-foundation/core";
 import { ArtifactCleanupError, createNodeArtifactVerifier, type ArtifactRequest, type CapturedArtifactContent, type NodeArtifactTools,
   type Sha256, type VerifiedArtifactFacts, type VerifiedNodeArtifact } from "@extension-foundation/node-artifact";
 import { createScope } from "@get-modular/resources";
@@ -26,7 +26,7 @@ export interface DocumentReadPort { readonly read: () => { readonly revision: nu
 export interface ArtifactDescription {
   readonly facts: VerifiedArtifactFacts; readonly contributionId: string; readonly capability: "read-document";
   readonly asset: { readonly path: "note.txt"; readonly digest: Sha256; readonly size: number };
-  readonly omitted: readonly OmittedContribution[];
+  readonly omitted: readonly OmittedPointContribution[];
   readonly planning?: PluginPlanReceipt;
 }
 interface DocumentView { readonly render: () => string }
@@ -37,6 +37,8 @@ type PluginSettings = ReturnType<PluginPlanner["restore"]>["settings"];
 
 export const installedDocumentContract = Object.freeze({ target: "node/linux/x64", scope: "lmu/installed-document",
   contract: "lmu/document-view", revision: 1, loader: "lmu-document-view-v1" });
+/** Owner-scoped metadata point; independent of the unchanged artifact loader binding. */
+export const installedDocumentPoint = Object.freeze({ id: "lmu/document-views", revision: 1 });
 const witnessKey = "__lmuInstalledDocumentEvaluation";
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 
@@ -102,7 +104,8 @@ function describe(verified: VerifiedNodeArtifact, loader: ArtifactEnvironment["l
   let metadata: unknown;
   try { metadata = JSON.parse(Buffer.from(loader.readAsset(verified, "contributions.json")).toString("utf8")); }
   catch (cause) { throw new Error("installed.cold.metadata", { cause }); }
-  const matched = matchContributions(metadata, [{ id: installedDocumentContract.contract, revision: 1, validate: isPayload }]);
+  const matched = matchPointContributions(metadata, [{ ...installedDocumentPoint, contracts: [{
+    id: installedDocumentContract.contract, revision: 1, operation: "add", validate: isPayload }] }]);
   if (!matched.ok) { throw new Error("installed.cold." + matched.reason); }
   const contribution = matched.selected[0];
   if (matched.selected.length !== 1 || contribution === undefined || !contribution.required) { throw new Error("installed.cold.document-contribution"); }

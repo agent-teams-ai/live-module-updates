@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { basename, join, relative } from "node:path";
 import { javascriptInventory } from "./operation-fixture.ts";
 import { prepareDocumentAuthorPackage, readEfRetainedInputs, stageRegistryPackage } from "./ef-package-fixture.ts";
+import { isolateEfPointEvidence, retainEfPointTestCohort, selectEfPointInputs } from "./ef-point-cohort.ts";
 import { readCandidateInputs } from "./ef-candidate-inputs.ts";
 import { compiler, compilerVersion, digest, evidence, object, pack, root, run } from "./pack-operation.ts";
 
@@ -31,7 +32,8 @@ async function checkPostgresSource() {
   }
   const modules = (await readdir(join(root, "tests/module"), { withFileTypes: true }))
     .filter(entry => entry.isFile() && (/^(?:postgres|desktop)-.*\.ts$/.test(entry.name)
-      || entry.name === "recent-history-recovery-cases.ts")).map(entry => join(entry.parentPath, entry.name));
+      || entry.name === "recent-history-recovery-cases.ts" || entry.name === "ef-point-cohort.ts"
+      || entry.name === "ef-point-cohort.test.ts" || entry.name === "ef-point-metadata.test.ts")).map(entry => join(entry.parentPath, entry.name));
   assert.ok(qualified.length > 0 && modules.length >= 3, "native quality source census is incomplete");
   const files = [...qualified, ...modules, ...Object.values(sharedSources).map(path => join(root, path))].toSorted();
   const args = ["--type-aware", "--no-ignore", "--disable-nested-config", "--format=json", "--threads", "1",
@@ -121,7 +123,8 @@ export async function preparePostgresFixture() {
     const resources = await stageRegistryPackage("@get-modular/resources", "0.2.2", temporary);
     const core = await stageRegistryPackage("@get-modular/core", "0.8.0", temporary);
     const assembly = await stageRegistryPackage("@get-modular/assembly", "0.8.0", temporary);
-    const inputs = [...ef.archives, ...candidate.archives, author.archive, resources, core, assembly];
+    const pointInputs = await selectEfPointInputs(temporary, [...ef.archives, ...candidate.archives]);
+    const inputs = [...pointInputs.archives, author.archive, resources, core, assembly];
     const consumer = join(temporary, "consumer"); await mkdir(consumer);
     await writeFile(join(consumer, "package.json"), JSON.stringify({ name: "postgres-authority-reference", private: true, type: "module",
       dependencies: { "live-module-updates": "file:" + archive,
@@ -174,21 +177,40 @@ export async function preparePostgresFixture() {
       exactOptionalPropertyTypes: true, verbatimModuleSyntax: true, erasableSyntaxOnly: true,
       rewriteRelativeImportExtensions: true, skipLibCheck: false, outDir: "out", declaration: true,
     }, include: ["*.ts"] }));
+    if (pointInputs.candidate) { await writeFile(join(consumer, "ef-point-candidate-probe.ts"), `
+import assert from "node:assert/strict";
+import { qualifyCandidate } from "@ef-qualification/candidate-admission";
+import { matchPointContributions } from "@extension-foundation/core";
+interface Payload { readonly asset: string }
+const point = { id: "lmu/document-views", revision: 1, contracts: [{ id: "lmu/document-view", revision: 1,
+  operation: "add" as const, validate: (value: unknown): value is Payload => typeof value === "object" && value !== null && "asset" in value && value.asset === "note.txt" }] };
+const entry = { schemaVersion: 2, id: "document.view", extensionPoint: { id: point.id, revision: 1 },
+  contract: { id: "lmu/document-view", revision: 1 }, operation: "add", required: true, payload: { asset: "note.txt" } };
+for (const metadata of [[entry], [{ ...entry, contract: { ...entry.contract, revision: 2 } }],
+  [{ id: entry.id, contract: entry.contract.id, revision: 1, required: true, payload: entry.payload }]]) {
+  const encoded = JSON.stringify(metadata);
+  assert.deepEqual(qualifyCandidate(encoded, [point]), matchPointContributions(JSON.parse(encoded), [point]));
+}
+console.log(JSON.stringify({ profile: "unqualified-ef-point-installed-tuple", decisions: 3, admitted: false }));
+`); }
     const compilerInputs = run(compiler, ["-p", "tsconfig.json", "--listFiles"], consumer).trim().split(/\r?\n/u);
-    const staged = new Set([...sources, ...Object.keys(sharedSources), "ordinary-author-probe.ts"].map(source => join(consumer, source)));
+    const staged = new Set([...sources, ...Object.keys(sharedSources), "ordinary-author-probe.ts",
+      ...(pointInputs.candidate ? ["ef-point-candidate-probe.ts"] : [])].map(source => join(consumer, source)));
     assert.ok(compilerInputs.every(path => /\.d\.[cm]?ts$/u.test(path) || staged.has(path)),
       "PG compiler implementation inputs escaped the deliberately staged consumer");
     for (const name of ["live-module-updates", "@extension-foundation/core", "@extension-foundation/node-artifact", "@get-modular/resources", "@get-modular/core", "@get-modular/assembly", "@fixture/author-document"]) {
       assert.ok(compilerInputs.some(path => path.startsWith(join(consumer, "node_modules", name)) && path.endsWith(".d.ts")),
         "actual installed public declarations missing: " + name);
     }
-    const destination = join(evidence, "postgres-authority"); await mkdir(destination, { recursive: true });
+    if (pointInputs.candidate) { run(process.execPath, [join(consumer, "out/ef-point-candidate-probe.js")], consumer); }
+    const destination = await isolateEfPointEvidence(evidence, "postgres-authority");
     await writeFile(join(destination, "source-quality.json"), JSON.stringify(quality, null, 2) + "\n");
     await cp(archive, join(destination, filename));
     await writeFile(join(destination, "archive-provenance.json"), JSON.stringify(provenance, null, 2) + "\n");
     await cp(join(consumer, "package-lock.json"), join(destination, "consumer-lock.json"));
     await writeFile(join(destination, "ef-producer-inputs.json"), ef.bytes);
     await writeFile(join(destination, "candidate-inputs.json"), candidate.bytes);
+    if (pointInputs.candidate) { await retainEfPointTestCohort(destination, pointInputs.candidate); }
     for (const input of inputs) {
       assert.equal(digest(await readFile(input.path)), input.sha256, "qualified package input changed during staging");
       await cp(input.path, join(destination, input.name.replaceAll("/", "-") + ".tgz"));
@@ -200,6 +222,8 @@ export async function preparePostgresFixture() {
       lockSha256: digest(lock), rootLockSha256: digest(await readFile(join(root, "pnpm-lock.yaml"))),
       library: Object.fromEntries(await javascriptInventory(installed)), consumer: Object.fromEntries(await javascriptInventory(join(consumer, "out"))),
       archives: Object.fromEntries(inputs.map(input => [input.name, { version: input.version, sha256: input.sha256, integrity: input.integrity }])),
+      efPointCohort: { profile: pointInputs.profile, historicalProducerProofDoesNotQualifyCurrentCore: true },
+      efPointTestCohort: pointInputs.candidate === undefined ? null : { sha256: digest(pointInputs.candidate.bytes), source: pointInputs.candidate.record["source"] },
       efProducerInputsSha256: digest(ef.bytes), candidateInputsSha256: digest(candidate.bytes), author: { sourceSha256: author.sourceSha256, implementationSha256: author.implementationSha256 } };
     await writeFile(join(destination, "identities.json"), JSON.stringify(identities, null, 2) + "\n");
     const externalAuthor = await reproduceExternalAuthor(temporary, consumer, destination);

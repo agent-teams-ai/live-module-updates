@@ -1,10 +1,10 @@
-import type { CandidateEnvelope } from "@ef-qualification/document-review-contract";
+import type { PointContribution } from "@extension-foundation/core";
 
 /** These finite application ports belong to this private Document Host. */
 export interface FormatDeclaration { readonly profile: "configured" }
 export interface OutputDeclaration { readonly maxText: number }
 export interface AuditDeclaration { readonly tag: string }
-export type PluginDeclaration = CandidateEnvelope<FormatDeclaration | OutputDeclaration | AuditDeclaration>;
+export type PluginDeclaration = PointContribution<FormatDeclaration | OutputDeclaration | AuditDeclaration>;
 export interface Observation {
   readonly occurrence: number;
   readonly sourceGeneration: string;

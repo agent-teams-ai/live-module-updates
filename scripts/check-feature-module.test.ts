@@ -176,6 +176,8 @@ await test("Foundation enforces the ordinary runtime, optional testing and exter
     await mkdir(join(root, "tests/module"));
     await put(root, "tests/module/testing-consumer.ts",
       'import { cases } from "../../src/testing.js";\n'
+      + 'import type { PointContribution } from "@extension-foundation/core";\n'
+      + 'export const metadata: readonly PointContribution[] = [];\n'
       + 'export { serveDesktopGuestDocuments } from "../qualification/desktop-guest/delivery.js";\n'
       + 'export const observed = cases({ revision: 1 });\n');
     const cli = fileURLToPath(new URL("./dist/cli.js", import.meta.resolve("@agent-teams/engineering-foundation/package.json")));
@@ -186,6 +188,9 @@ await test("Foundation enforces the ordinary runtime, optional testing and exter
     assert.equal(before.error, undefined);
     assert.equal(before.status, 0, before.stdout + before.stderr);
     const changes = [
+      { path: "tests/qualification/plugin-contract/plugin-contract.ts", content: 'import "@ef-qualification/document-review-contract";\n', rule: "forbidden-package-dependency" },
+      { path: "tests/qualification/plugin-contract/plugin-points.ts", content: 'import "@ef-qualification/candidate-admission";\n', rule: "forbidden-package-dependency" },
+      { path: "src/features/update-operation/application/invocation.ts", content: 'import "@extension-foundation/core";\n', rule: "forbidden-package-dependency" },
       { path: "tests/module/testing-consumer.ts", content: 'import "node:http";\n', rule: "forbidden-builtin-dependency" },
       { path: "tests/qualification/postgres-authority/signed-document-composition.ts", content: 'import "node:fs";\n', rule: "forbidden-builtin-dependency" },
       { path: "tests/qualification/composed-document/hosts/observation/policy.ts", content: 'import "node:fs";\n', rule: "forbidden-builtin-dependency" },

@@ -7,7 +7,7 @@ import { isAbsolute, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { promisify } from "node:util";
 import type { Sha256 } from "@extension-foundation/node-artifact";
-import { installedDocumentContract } from "../qualification/postgres-authority/artifact-generation.ts";
+import { installedDocumentContract, installedDocumentPoint } from "../qualification/postgres-authority/artifact-generation.ts";
 import { artifactContract, composedFormatContract, type RegistryTools, type SignedArtifact } from "./ef-contract.ts";
 
 export const runNative = promisify(execFile);
@@ -157,9 +157,11 @@ export async function createEfRegistry(directory: string, tools: RegistryTools) 
         + 'if (witness !== undefined) { witness.evaluations += 1; }\nexport const createDocumentView = '
         + (options.variant === "plain" ? "createPlainDocumentView" : "createMarkedDocumentView") + ";\n";
       const contributions = options.contributions ?? [
-        { id: "document.view", contract: installedDocumentContract.contract, revision: 1, required: true,
+        { schemaVersion: 2, id: "document.view", extensionPoint: installedDocumentPoint,
+          contract: { id: installedDocumentContract.contract, revision: 1 }, operation: "add", required: true,
           payload: { capability: "read-document", asset: "note.txt" } },
-        { id: "document.optional-theme", contract: "author/optional-theme", revision: 1, required: false, payload: { theme: "quiet" } },
+        { schemaVersion: 2, id: "document.optional-theme", extensionPoint: installedDocumentPoint,
+          contract: { id: "author/optional-theme", revision: 1 }, operation: "add", required: false, payload: { theme: "quiet" } },
       ];
       return push(name, source, installedDocumentContract, options.note,
         { contributions, ...(options.release === undefined ? {} : { release: options.release }) });

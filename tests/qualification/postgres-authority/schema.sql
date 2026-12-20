@@ -297,7 +297,7 @@ BEGIN
 END $$;
 
 CREATE FUNCTION test_lmu_authority.valid_description(r jsonb, reference jsonb) RETURNS boolean LANGUAGE plpgsql IMMUTABLE AS $$
-DECLARE f jsonb; item jsonb; a jsonb;
+DECLARE f jsonb; item jsonb; a jsonb; coordinate jsonb;
 BEGIN
   IF octet_length(r::text)>(CASE WHEN r ? 'planning' THEN 6144 ELSE 2048 END) OR jsonb_typeof(r) IS DISTINCT FROM 'object' OR NOT r ?& ARRAY['facts','contributionId','capability','asset','omitted']
     OR r-ARRAY['facts','contributionId','capability','asset','omitted','planning'] <> '{}'::jsonb
@@ -322,11 +322,18 @@ BEGIN
     IF (item->>'size')::numeric > 1048576 THEN RETURN false; END IF;
   END LOOP;
   FOR item IN SELECT value FROM jsonb_array_elements(r->'omitted') LOOP
-    IF jsonb_typeof(item) IS DISTINCT FROM 'object' OR NOT item ?& ARRAY['id','contract','revision','reason'] OR item-ARRAY['id','contract','revision','reason'] <> '{}'::jsonb
-      OR test_lmu_authority.valid_id(item->'id') IS NOT TRUE OR test_lmu_authority.valid_id(item->'contract') IS NOT TRUE
-      OR item->>'reason' NOT IN ('unknown-contract','unsupported-revision') OR jsonb_typeof(item->'reason') IS DISTINCT FROM 'string'
-      OR jsonb_typeof(item->'revision') IS DISTINCT FROM 'number' OR (item->>'revision') !~ '^[0-9]{1,10}$' THEN RETURN false; END IF;
-    IF (item->>'revision')::numeric > 2147483647 THEN RETURN false; END IF;
+    IF jsonb_typeof(item) IS DISTINCT FROM 'object' OR NOT item ?& ARRAY['id','extensionPoint','contract','operation','reason']
+      OR item-ARRAY['id','extensionPoint','contract','operation','reason'] <> '{}'::jsonb
+      OR test_lmu_authority.valid_id(item->'id') IS NOT TRUE
+      OR item->>'operation' NOT IN ('add','observe','decorate','replace') OR jsonb_typeof(item->'operation') IS DISTINCT FROM 'string'
+      OR item->>'reason' NOT IN ('unknown-contract','unsupported-revision','unknown-point','unsupported-point-revision')
+      OR jsonb_typeof(item->'reason') IS DISTINCT FROM 'string' THEN RETURN false; END IF;
+    FOR coordinate IN SELECT item->'extensionPoint' UNION ALL SELECT item->'contract' LOOP
+      IF jsonb_typeof(coordinate) IS DISTINCT FROM 'object' OR NOT coordinate ?& ARRAY['id','revision']
+        OR coordinate-ARRAY['id','revision'] <> '{}'::jsonb OR test_lmu_authority.valid_id(coordinate->'id') IS NOT TRUE
+        OR jsonb_typeof(coordinate->'revision') IS DISTINCT FROM 'number' OR (coordinate->>'revision') !~ '^[1-9][0-9]{0,15}$' THEN RETURN false; END IF;
+      IF (coordinate->>'revision')::numeric > 9007199254740991 THEN RETURN false; END IF;
+    END LOOP;
   END LOOP;
   RETURN jsonb_typeof(a)='object' AND a ?& ARRAY['path','digest','size'] AND a-ARRAY['path','digest','size']='{}'::jsonb
     AND a->'path'='"note.txt"'::jsonb AND (f->'files') @> jsonb_build_array(a||'{"kind":"asset"}'::jsonb)

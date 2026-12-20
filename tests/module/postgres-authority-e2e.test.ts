@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
-import { installedDocumentContract } from "../qualification/postgres-authority/artifact-generation.ts";
+import { installedDocumentContract, installedDocumentPoint } from "../qualification/postgres-authority/artifact-generation.ts";
 import { startPostgres, sql, type PostgresCluster } from "../qualification/postgres-authority/infrastructure.ts";
 import { installedCaseSupport, runInstalledCases, runPluginCases, type InstalledCaseInputs } from "../qualification/postgres-authority/installed-lifecycle-cases.ts";
 import { cohortControls, cohortNames, runCohortCases } from "../qualification/postgres-authority/cohort-scenarios.ts";
@@ -48,21 +48,48 @@ const installedNames = [
 ] as const;
 const installedControls = ["installed-drop-required-cold-contribution-rejected", "installed-premature-held-native-asset-release-rejected"] as const;
 
+async function verifyOmissionRevisionRange(connection: PostgresCluster["connection"]) {
+  const digestValue = "sha256:" + "a".repeat(64);
+  const facts = { repository: "registry.example/document", digest: digestValue, publisher: "publisher/test", publisherKeyDigest: digestValue,
+    ...installedDocumentContract, entry: "entry.mjs", files: [{ path: "entry.mjs", digest: digestValue, size: 1, kind: "module" },
+      { path: "note.txt", digest: digestValue, size: 1, kind: "asset" }], signatureProfile: "cosign-direct-key", executableProfile: "self-contained-esm-v1" };
+  const expectedReference = { repository: facts.repository, digest: digestValue, publisherId: facts.publisher, publisherKeyDigest: digestValue,
+    transport: "https", signatureBytes: [], expected: installedDocumentContract };
+  let positive = 0; let negative = 0;
+  for (const coordinate of ["extensionPoint", "contract"]) {
+    for (const revision of [2147483648, Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER + 1]) {
+      const omitted = { id: "document.optional-high", extensionPoint: installedDocumentPoint,
+        contract: { id: "author/optional-theme", revision: 1 }, operation: "add", reason: "unsupported-revision",
+        [coordinate]: { id: coordinate === "extensionPoint" ? installedDocumentPoint.id : "author/optional-theme", revision } };
+      const description = { facts, contributionId: "document.view", capability: "read-document",
+        asset: { path: "note.txt", digest: digestValue, size: 1 }, omitted: [omitted] };
+      const accepted = revision <= Number.MAX_SAFE_INTEGER;
+      assert.equal(await sql(connection, "SELECT test_lmu_authority.valid_description(:'description'::jsonb, :'reference'::jsonb);",
+        { description: JSON.stringify(description), reference: JSON.stringify(expectedReference) }), accepted ? "t" : "f");
+      if (accepted) { positive += 1; } else { negative += 1; }
+    }
+  }
+  return { maximum: Number.MAX_SAFE_INTEGER, positive, negative };
+}
+
 async function installedInputs(fixture: Fixture, registry: NativeRegistry, tools: RegistryTools, external = false): Promise<InstalledCaseInputs> {
   const prefix = external ? "external-author-" : "installed-";
   const author = external ? fixture.externalAuthor : { source: fixture.authorSource, consumer: fixture.consumer, identity: fixture.identities.author };
   const ordinaryArchives = external ? { "@fixture/author-document": fixture.externalAuthor.archive } : fixture.identities.archives;
   const notes = { plain: "Plain author note — α🌿", marked: "Marked author note — β🌿" };
-  const required = { id: "document.view", contract: installedDocumentContract.contract, revision: 1, required: true,
+  const required = { schemaVersion: 2, id: "document.view", extensionPoint: installedDocumentPoint,
+    contract: { id: installedDocumentContract.contract, revision: 1 }, operation: "add", required: true,
     payload: { capability: "read-document", asset: "note.txt" } };
-  const optional = { id: "document.optional-theme", contract: "author/optional-theme", revision: 1, required: false, payload: { theme: "quiet" } };
+  const optional = { schemaVersion: 2, id: "document.optional-theme", extensionPoint: installedDocumentPoint,
+    contract: { id: "author/optional-theme", revision: 1 }, operation: "add", required: false, payload: { theme: "quiet" } };
   const source = author.source;
   const plain = await registry.publishDocument(prefix + "plain", source, { variant: "plain", note: notes.plain });
   const marked = await registry.publishDocument(prefix + "marked", source, { variant: "marked", note: notes.marked });
   const requiredUnknown = await registry.publishDocument(prefix + "required-unknown", source, { variant: "plain", note: notes.plain,
-    contributions: [required, optional, { id: "document.required-extra", contract: "author/required-extra", revision: 1, required: true, payload: {} }] });
+    contributions: [required, optional, { schemaVersion: 2, id: "document.required-extra", extensionPoint: installedDocumentPoint,
+      contract: { id: "author/required-extra", revision: 1 }, operation: "add", required: true, payload: {} }] });
   const revisionMismatch = await registry.publishDocument(prefix + "revision-mismatch", source, { variant: "plain", note: notes.plain,
-    contributions: [{ ...required, revision: 2 }, optional] });
+    contributions: [{ ...required, contract: { ...required.contract, revision: 2 } }, optional] });
   const grantExpansion = await registry.publishDocument(prefix + "grant-expansion", source, { variant: "plain", note: notes.plain,
     contributions: [{ ...required, payload: { capability: "write-document", asset: "note.txt" } }, optional] });
   const signed = { plain, marked, requiredUnknown, revisionMismatch, grantExpansion };
@@ -200,6 +227,8 @@ await test("installed LMU with PostgreSQL authority, signed lifecycle and native
     cluster = await startPostgres();
     const schema = await readFile(join(root, "tests/qualification/postgres-authority/schema.sql"), "utf8");
     await sql(cluster.connection, schema);
+    await writeFile(join(fixture.destination, "omission-revision-controls.json"),
+      JSON.stringify(await verifyOmissionRevisionRange(cluster.connection), null, 2) + "\n");
     const sources = await nativeSourceHashes(schema);
     await writeFile(join(fixture.destination, "native-identities.json"), JSON.stringify({ ...fixture.identities,
       postgres: cluster.versions, flock: execFileSync("flock", ["--version"], { encoding: "utf8" }).trim(), sources,

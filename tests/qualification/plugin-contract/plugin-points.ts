@@ -1,6 +1,5 @@
 import { ArtifactError } from "@extension-foundation/node-artifact";
-import { qualifyCandidate, type FixturePoint } from "@ef-qualification/candidate-admission";
-import { validateCandidateEnvelope } from "@ef-qualification/candidate-admission/schema";
+import { matchPointContributions, type OwnerExtensionPoint } from "@extension-foundation/core";
 import type { AuditDeclaration, FormatDeclaration, OutputDeclaration, PluginHooks } from "./plugin-contract.js";
 
 const record = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
@@ -11,20 +10,22 @@ const output = (value: unknown): value is OutputDeclaration => single(value, "ma
 const audit = (value: unknown): value is AuditDeclaration => single(value, "tag")
   && typeof value["tag"] === "string" && /^[A-Z]{1,8}$/u.test(value["tag"]);
 
-const points: readonly FixturePoint<unknown>[] = [
-  { id: "document/format", revision: 1, operations: ["replace"],
-    contracts: [{ id: "document/format-settings", revision: 1, validate: format }] },
-  { id: "document/output-validation", revision: 1, operations: ["add"],
-    contracts: [{ id: "document/output-settings", revision: 1, validate: output }] },
-  { id: "document/invocation", revision: 1, operations: ["decorate"],
-    contracts: [{ id: "document/audit-settings", revision: 1, validate: audit }] },
-  { id: "document/outcome", revision: 1, operations: ["observe"],
-    contracts: [{ id: "document/audit-settings", revision: 1, validate: audit }] },
+const points: readonly OwnerExtensionPoint<unknown>[] = [
+  { id: "document/format", revision: 1, contracts: [{ operation: "replace", id: "document/format-settings", revision: 1, validate: format }] },
+  { id: "document/output-validation", revision: 1, contracts: [{ operation: "add", id: "document/output-settings", revision: 1, validate: output }] },
+  { id: "document/invocation", revision: 1, contracts: [{ operation: "decorate", id: "document/audit-settings", revision: 1, validate: audit }] },
+  { id: "document/outcome", revision: 1, contracts: [{ operation: "observe", id: "document/audit-settings", revision: 1, validate: audit }] },
 ];
 
 /** Whole-set metadata admission is complete before any authored module evaluates. */
 export function admitPluginPoints(encoded: string) {
-  const decision = qualifyCandidate(encoded, validateCandidateEnvelope, points);
+  if (encoded.length > 65_536 || Buffer.byteLength(encoded, "utf8") > 65_536) {
+    throw new ArtifactError("artifact.binding", "c6a.metadata:encoded-byte-limit");
+  }
+  let metadata: unknown;
+  try { metadata = JSON.parse(encoded); }
+  catch { throw new ArtifactError("artifact.binding", "c6a.metadata:invalid-json"); }
+  const decision = matchPointContributions(metadata, points);
   if (!decision.ok) { throw new ArtifactError("artifact.binding", "c6a.metadata:" + decision.reason); }
   const selections = points.map(point => decision.selected.filter(value => value.extensionPoint.id === point.id));
   if (selections.some(selected => selected.length !== 1) || decision.selected.length !== 4) {
@@ -47,4 +48,4 @@ export function knownPluginHooks<Reply>(value: unknown): value is PluginHooks<Re
 }
 
 export const pluginPoints = Object.freeze(points.map(point => Object.freeze({ id: point.id,
-  revision: point.revision, operations: Object.freeze([...point.operations]) })));
+  revision: point.revision, operations: Object.freeze(point.contracts.map(binding => binding.operation)) })));
