@@ -24,8 +24,9 @@ inside Electron. The exact pins refused those installations.
    enforcement and runs the maintained replacement and authority consumers on
    Ubuntu, macOS and Windows, on the floor and newest release of both lines, and
    in the Electron 45.5.0 main process on all three. The release gate requires it.
-3. This covers the root, `/resources` and `/testing` entries. `/postgres` stays
-   Linux only, and `/browser` keeps the profile of
+3. This covers the root and `/testing` scenarios and loading `/resources`.
+   `/postgres` stays Linux only and qualified on the two floor versions, and
+   `/browser` keeps the profile of
    [ADR-0010](0010-browser-durable-authority-and-shared-recovery.md).
 
 Node 25, Node 27, other Electron majors and product adoption are not covered.

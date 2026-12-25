@@ -113,7 +113,8 @@ export async function selectedBrowserElectron(directory: string) {
   if (process.platform === "darwin") {
     execFileSync("ditto", ["-x", "-k", path, distribution], { timeout: 120_000 });
   } else {
-    execFileSync("tar.exe", ["-xf", path, "-C", distribution], { timeout: 120_000 });
+    // Windows' own bsdtar: a Git shell puts GNU tar first, which reads "D:" as a remote host.
+    execFileSync(join(process.env["SystemRoot"] ?? "C:\\Windows", "System32", "tar.exe"), ["-xf", path, "-C", distribution], { timeout: 120_000 });
   }
   const executablePath = await realpath(join(distribution, process.platform === "darwin" ? "Electron.app/Contents/MacOS/Electron" : "electron.exe"));
   const packagePath = createRequire(import.meta.url).resolve("electron/package.json");

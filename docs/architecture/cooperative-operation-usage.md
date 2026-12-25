@@ -1236,10 +1236,11 @@ published availability is established by the corresponding
 preserve immutable historical install inputs, and the
 [qualification matrix](../research/foundation-qualification-matrix.md) records
 source-bound behavior. The package version alone does not identify its
-bytes. The current accepted Node inputs are exactly **24.22.3** and **26.12.1**
-under [ADR-0007](../decisions/0007-dual-node-private-qualification.md); Electron
-keeps its own embedded runtime. A wider engine range or newer toolchain alone
-does not qualify another profile.
+bytes. The supported Node ranges are `>=24.22.3 <25 || >=26.12.1 <27` under
+[ADR-0011](../decisions/0011-supported-node-ranges.md). The full native campaign,
+including `/postgres`, runs on exactly **24.22.3** and **26.12.1**; Electron
+keeps its own embedded runtime. A newer toolchain alone does not qualify another
+profile.
 
 The [legacy 0.1 archive](../../tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/README.md)
 and its original receipts stay unchanged for independent consumer compatibility.
