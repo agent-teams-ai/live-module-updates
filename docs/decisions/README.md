@@ -22,6 +22,7 @@ MADR-compatible decision records capture durable architectural choices, their co
 - [ADR-0008: public npm release through the central trusted workflow](0008-public-npm-trusted-publication.md)
 - [ADR-0009: Single-host durable authority and coherent closure qualification](0009-single-host-durable-authority-and-coherent-closure-qualification.md)
 - [ADR-0010: Browser durable authority and shared recovery](0010-browser-durable-authority-and-shared-recovery.md)
+- [ADR-0011: supported Node ranges and platforms](0011-supported-node-ranges.md)
 
 Each record owns its bounded decision. Acceptance does not imply a public
 release, product adoption or qualification beyond its recorded evidence.

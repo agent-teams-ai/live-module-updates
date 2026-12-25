@@ -88,7 +88,7 @@ await test("native execution stays unconditional and shared guards reject incomp
   assert.equal(scripts["ci:feedback"], "agent-teams-foundation gate run ci-feedback");
   assert.equal(scripts["test:ci-contracts"], "node --test scripts/select-node26.test.ts scripts/ci-cadence.test.ts");
   assert.equal(record(native["on"])["pull_request"], null);
-  for (const id of ["selection", "cadence-tests", "check"]) {
+  for (const id of ["selection", "cadence-tests", "check", "root-runtime"]) {
     assert.equal(job(nativeJobs, id)["if"], undefined);
   }
   const check = job(nativeJobs, "check"), feedback = job(nativeJobs, "cadence-tests");
@@ -102,7 +102,8 @@ await test("native execution stays unconditional and shared guards reject incomp
     FOUNDATION_RESULT_0: "${{ needs.selection.result }}",
     FOUNDATION_RESULT_1: "${{ needs.cadence-tests.result }}",
     FOUNDATION_RESULT_2: "${{ needs.check.result }}",
-  }), { FOUNDATION_RESULT_0: "success", FOUNDATION_RESULT_1: "success", FOUNDATION_RESULT_2: "success" });
+    FOUNDATION_RESULT_3: "${{ needs.root-runtime.result }}",
+  }), { FOUNDATION_RESULT_0: "success", FOUNDATION_RESULT_1: "success", FOUNDATION_RESULT_2: "success", FOUNDATION_RESULT_3: "success" });
   const selected = guard(step(aggregate, "Require classification and every selected runtime"), {
     NODE26_SELECTED: "${{ needs.selection.outputs.node26 }}",
   });
