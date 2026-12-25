@@ -16,12 +16,16 @@ workflows:
         role: native
         name: { matrixKey: name, prefix: '' }
         needs: [selection, cadence-tests]
+      - id: root-runtime
+        role: native
+        name: root-runtime
+        needs: [cadence-tests]
       - id: qualification
         role: aggregate
         name: native-qualification-gate
-        needs: [selection, cadence-tests, check]
+        needs: [selection, cadence-tests, check, root-runtime]
         guard:
-          results: [selection, cadence-tests, check]
+          results: [selection, cadence-tests, check, root-runtime]
   - id: clients
     path: .github/workflows/client-platform-qualification.yml
     mode: deferred

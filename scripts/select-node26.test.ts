@@ -80,5 +80,5 @@ await test("push and explicit qualification select both exact runtimes without a
   assert.ok(typeof parsed === "object" && parsed !== null && "engines" in parsed);
   const engines = parsed.engines;
   assert.ok(typeof engines === "object" && engines !== null && "node" in engines);
-  assert.equal(engines.node, "24.22.3 || 26.12.1");
+  assert.equal(engines.node, ">=24.22.3 <25 || >=26.12.1 <27");
 });

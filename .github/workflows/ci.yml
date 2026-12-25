@@ -212,12 +212,77 @@ jobs:
           name: ${{ matrix.artifact }}-attempt-${{ github.run_attempt }}
           path: .qualification/evidence
           if-no-files-found: ignore
+  root-runtime:
+    name: root-runtime
+    needs:
+      - cadence-tests
+    strategy:
+      fail-fast: false
+      matrix:
+        # The floor and the newest release of each declared Node range.
+        os: [ubuntu-24.04, macos-15, windows-2025]
+        node: ['24.22.3', '24', '26.12.1', '26']
+        # Electron 45.5.0 embeds Node 24.22.3; once per operating system.
+        include:
+          - os: ubuntu-24.04
+            node: '24.22.3'
+            electron: true
+          - os: macos-15
+            node: '24.22.3'
+            electron: true
+          - os: windows-2025
+            node: '24.22.3'
+            electron: true
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: ${{ matrix.node }}
+          check-latest: true
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+        with:
+          version: 11.28.10
+          run_install: false
+      - name: Build and pack the package
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts --engine-strict --strict-peer-dependencies
+          pnpm build
+          mkdir -p "$RUNNER_TEMP/archive"
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/archive"
+      - name: Download and prepare the exact official Electron distribution
+        if: matrix.electron
+        run: |
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            node tests/module/desktop-inputs.ts install "$RUNNER_TEMP/lmu-electron"
+            sudo chown root:root "$RUNNER_TEMP/lmu-electron/distribution/chrome-sandbox"
+            sudo chmod 4755 "$RUNNER_TEMP/lmu-electron/distribution/chrome-sandbox"
+            echo "LMU_ELECTRON_DIR=$RUNNER_TEMP/lmu-electron/distribution" >> "$GITHUB_ENV"
+          else
+            node tests/module/desktop-inputs.ts install-portable "$RUNNER_TEMP/lmu-electron"
+            echo "LMU_ELECTRON_DIR=$RUNNER_TEMP/lmu-electron" >> "$GITHUB_ENV"
+          fi
+      - name: Run the installed consumer
+        run: |
+          if [[ "$RUNNER_OS" == Linux && -n "${LMU_ELECTRON_DIR:-}" ]]; then
+            xvfb-run --auto-servernum node tests/module/installed-consumer.ts "$RUNNER_TEMP"/archive/*.tgz
+          else
+            node tests/module/installed-consumer.ts "$RUNNER_TEMP"/archive/*.tgz
+          fi
   qualification:
     name: native-qualification-gate
     needs:
       - selection
       - cadence-tests
       - check
+      - root-runtime
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     steps:
@@ -227,11 +292,13 @@ jobs:
           FOUNDATION_RESULT_0: ${{ needs.selection.result }}
           FOUNDATION_RESULT_1: ${{ needs.cadence-tests.result }}
           FOUNDATION_RESULT_2: ${{ needs.check.result }}
+          FOUNDATION_RESULT_3: ${{ needs.root-runtime.result }}
         run: |
           set -euo pipefail
           test "$FOUNDATION_RESULT_0" = success
           test "$FOUNDATION_RESULT_1" = success
           test "$FOUNDATION_RESULT_2" = success
+          test "$FOUNDATION_RESULT_3" = success
       - name: Require classification and every selected runtime
         env:
           NODE26_SELECTED: ${{ needs.selection.outputs.node26 }}

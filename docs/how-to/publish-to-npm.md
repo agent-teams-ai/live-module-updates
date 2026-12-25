@@ -118,5 +118,6 @@ Then confirm that the trusted publisher is no longer **Pending validation** with
 
 ## What this does not do
 
-It does not change the supported runtime matrix (Node 24.22.3 and 26.12.1), and
-it does not qualify any product consumer. Those stay with their own evidence.
+It does not change the supported runtimes
+([ADR-0011](../decisions/0011-supported-node-ranges.md)), and it does not qualify
+any product consumer. Those stay with their own evidence.

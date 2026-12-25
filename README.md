@@ -15,8 +15,12 @@ composition systems, resource scopes and executors retain their responsibilities
 npm install live-module-updates
 ```
 
-Node installation and execution use 24.22.3 or 26.12.1 exactly. The browser entry
-has its own native profile described below. The package is published to npm only
+Node: `>=24.22.3 <25 || >=26.12.1 <27`. The root and `/testing` entries run their
+scenarios, and `/resources` is loaded, from the installed archive on Linux, macOS
+and Windows, on the lowest and newest release of both lines, and in the main
+process of Electron 45.5.0 on all three. `/postgres` supports Linux only and is
+qualified on Node 24.22.3 and 26.12.1. The browser entry has its own native
+profile described below. The package is published to npm only
 through the manual [npm release workflow](.github/workflows/npm-release.yml) and
 the central trusted publishing route recorded in
 [ADR-0008](docs/decisions/0008-public-npm-trusted-publication.md). Follow the

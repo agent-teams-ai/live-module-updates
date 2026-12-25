@@ -225,48 +225,7 @@ jobs:
           cmp "$original/$file" "$registry/$file"
           printf 'ARCHIVE=%s/%s\n' "$registry" "$file" >> "$GITHUB_ENV"
       - name: Install the registry archive in a clean consumer and run the maintained scenarios
-        shell: bash
-        run: |
-          set -euo pipefail
-          consumer="$RUNNER_TEMP/consumer-${{ matrix.node }}"
-          mkdir -p "$consumer"
-          # The maintained consumers from the first-live-update guide, relinked
-          # from repository sources to the installed public entries.
-          relink() { sed "s#$2#$3#" "tests/module/$1" > "$consumer/$1"; test "$(grep -c "$3" "$consumer/$1")" -ge 1; }
-          relink consumer-contract.ts '\.\./\.\./src/index\.ts' 'live-module-updates'
-          relink consumer-authority.ts '\.\./\.\./src/index\.ts' 'live-module-updates'
-          relink publication-contract.ts '\.\./\.\./src/index\.ts' 'live-module-updates'
-          relink consumer-testing.ts '\.\./\.\./src/testing\.ts' 'live-module-updates/testing'
-          cd "$consumer"
-          peer="$(node -p 'require(process.env.GITHUB_WORKSPACE + "/package.json").peerDependencies["@get-modular/resources"]')"
-          printf '{"name":"lmu-installed-consumer","private":true,"type":"module"}\n' > package.json
-          npm install --ignore-scripts --no-audit --no-fund --engine-strict "$ARCHIVE" "@get-modular/resources@$peer"
-          cat > run.mjs <<'EOF'
-          import assert from "node:assert/strict";
-          import { readFile } from "node:fs/promises";
-          import { runPublicationConsumer } from "./publication-contract.ts";
-          import { runTestingConsumer } from "./consumer-testing.ts";
-          const manifest = JSON.parse(await readFile(new URL("./node_modules/live-module-updates/package.json", import.meta.url), "utf8"));
-          assert.equal(manifest.name, "live-module-updates");
-          assert.equal(manifest.private, undefined);
-          assert.equal(manifest.engines.node, "24.22.3 || 26.12.1");
-          const resources = await import("live-module-updates/resources");
-          assert.equal(typeof resources.createResourcesPreparation, "function");
-          // Useful replacement A -> B -> C through the installed package.
-          const result = await runPublicationConsumer();
-          assert.deepEqual(result, {
-            value: 42, next: 63, retained: 42, nestedGeneration: "A", successor: 84,
-            exactOwnerBinding: true, incompatibleBeforeEvaluation: true, refusedAfterClose: true,
-            releases: 3, initialFailureReleases: 1, publicationRefusalRecovered: true,
-          });
-          // The eight authority laws through the installed testing entry.
-          const laws = await runTestingConsumer();
-          assert.equal(laws.passed, 8);
-          assert.equal(laws.disposed, 8);
-          assert.equal(laws.acquisitionFailurePreserved, true);
-          console.log("installed consumer ok", manifest.version, process.version);
-          EOF
-          node run.mjs
+        run: node tests/module/installed-consumer.ts "$ARCHIVE"
 
   promote:
     needs: [prepare, installed-consumer]
