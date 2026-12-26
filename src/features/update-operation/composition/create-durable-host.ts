@@ -81,8 +81,11 @@ export class HostSession implements HostSessionContract {
     }
     if (!this.#authority.current().enabled) { return Promise.resolve({ status: "disabled" }); }
     this.#attachmentStarted = true;
+    // Reserve settlement before a synchronous preparation callback can reenter close().
+    const settled = Promise.withResolvers<void>();
+    this.#attaching = settled.promise;
     const flight = this.#attach(options);
-    this.#attaching = flight.then(() => { return; }, () => { return; });
+    void flight.then(() => { settled.resolve(); return null; }, () => { settled.resolve(); return null; });
     return flight;
   };
 
@@ -98,13 +101,15 @@ export class HostSession implements HostSessionContract {
       if (compatibility.check({ candidate: state.candidate, current: baseline }).status !== "compatible") {
         throw new Error("The committed initial candidate is not compatible with the current Host");
       }
+      this.#assertAttachmentOpen();
       const owner = captureCustody(preparation, { domainId: state.domainId,
         request: { attemptId: "reconstruct/" + state.epoch, candidate: state.candidate }, baseline });
       this.#bootstrap = { close: owner.close, pending: false, retryable: true };
+      this.#assertAttachmentOpen();
       const prepared = await owner.prepare();
       const invoke = prepared.invoke;
       if (typeof invoke !== "function") { throw new TypeError("Reconstruction must return a callable prepared entry"); }
-      if (this.#closing) { throw new Error("The Host closed during reconstruction"); }
+      this.#assertAttachmentOpen();
       const current = this.#authority.current();
       const currentBaseline = { domainId: current.domainId, head: { ...current.head }, basis: basis(current) };
       if (JSON.stringify(current.candidate) !== JSON.stringify(state.candidate)
@@ -133,6 +138,11 @@ export class HostSession implements HostSessionContract {
       await this.#closeBootstrap(false);
       throw new Error("Committed generation reconstruction or attachment failed", { cause });
     }
+  }
+
+  #assertAttachmentOpen(): void {
+    // Callbacks and awaits can reenter close(); inspect the live value each time.
+    if (this.#closing) { throw new Error("The Host closed during reconstruction"); }
   }
 
   #exposeRuntime<Args extends readonly unknown[], Result>(runtime: UpdateRuntime<Args, Result>,
