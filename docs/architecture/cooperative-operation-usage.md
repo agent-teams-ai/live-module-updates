@@ -1036,6 +1036,13 @@ Initial compatibility is checked before preparation and again after asynchronous
 preparation against current Host facts. Initial custody transfers only after
 LMU construction succeeds. A failed or cancelled construction cannot leave its
 native owner reachable only through the root that failed to publish.
+The 0.5.2 source candidate reserves durable attachment settlement before
+invoking Host callbacks, so
+even synchronous shutdown reentry waits for the original preparation before
+native cleanup. Shutdown during inert `open()` captures and closes that owner
+without starting candidate evaluation.
+This is a patch correction with no public API or persisted-schema migration.
+Publication still requires the [existing exact-main release qualification](../how-to/publish-to-npm.md).
 
 The runtime owner itself is stable for the activation session. Replacing its
 selected capability closure does not replace the coordinator. Finite attempt
