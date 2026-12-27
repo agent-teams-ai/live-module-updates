@@ -27,8 +27,8 @@ importers:
         specifier: 0.1.0
         version: 0.1.0
       '@extension-foundation/node-artifact':
-        specifier: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/2d1c54c0cbcb9624e6c294598a6b0104c746e735/tests/module/fixtures/ef/d1a711d8772c2c7498c1710d7837552ef3fc0975/extension-foundation-node-artifact-0.0.0.tgz
-        version: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/2d1c54c0cbcb9624e6c294598a6b0104c746e735/tests/module/fixtures/ef/d1a711d8772c2c7498c1710d7837552ef3fc0975/extension-foundation-node-artifact-0.0.0.tgz
+        specifier: file:tests/module/fixtures/ef/d1a711d8772c2c7498c1710d7837552ef3fc0975/extension-foundation-node-artifact-0.0.0.tgz
+        version: file:tests/module/fixtures/ef/d1a711d8772c2c7498c1710d7837552ef3fc0975/extension-foundation-node-artifact-0.0.0.tgz
       '@get-modular/assembly':
         specifier: 0.8.0
         version: 0.8.0
@@ -48,8 +48,8 @@ importers:
         specifier: 7.2.14
         version: 7.2.14(@mikro-orm/core@7.2.14(patch_hash=8490c7095f473a77897f0b66c74de59a015136781045b3665a851a3ecb7db58e))
       '@private/c6a-resolver-spike':
-        specifier: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/private-c6a-resolver-spike-0.0.0.tgz
-        version: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/private-c6a-resolver-spike-0.0.0.tgz
+        specifier: file:tests/module/fixtures/c6a/private-c6a-resolver-spike-0.0.0.tgz
+        version: file:tests/module/fixtures/c6a/private-c6a-resolver-spike-0.0.0.tgz
       '@types/node':
         specifier: 24.19.1
         version: 24.19.1
@@ -166,8 +166,8 @@ packages:
     resolution: {integrity: sha512-C/pfr3mmXdWwAsTRSwkwZdRXwD+rBh3Am4sjSXG8LwhJNgn+aCARb8DJT7TpDiNDJ7eErRBITH+3djXLgB7g8g==}
     engines: {node: '>=24.22.3 <25 || >=26.12.1 <27'}
 
-  '@extension-foundation/node-artifact@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/2d1c54c0cbcb9624e6c294598a6b0104c746e735/tests/module/fixtures/ef/d1a711d8772c2c7498c1710d7837552ef3fc0975/extension-foundation-node-artifact-0.0.0.tgz':
-    resolution: {integrity: sha512-k2d5/3Fn8fj2IVM80JlXWHM0sCgjZm/nJQjbBr/JdLT85dCHkcN3xZjNsAcY/WtReosxU0I2GPE/9EFSvYW9HA==, tarball: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/2d1c54c0cbcb9624e6c294598a6b0104c746e735/tests/module/fixtures/ef/d1a711d8772c2c7498c1710d7837552ef3fc0975/extension-foundation-node-artifact-0.0.0.tgz}
+  '@extension-foundation/node-artifact@file:tests/module/fixtures/ef/d1a711d8772c2c7498c1710d7837552ef3fc0975/extension-foundation-node-artifact-0.0.0.tgz':
+    resolution: {integrity: sha512-k2d5/3Fn8fj2IVM80JlXWHM0sCgjZm/nJQjbBr/JdLT85dCHkcN3xZjNsAcY/WtReosxU0I2GPE/9EFSvYW9HA==, tarball: file:tests/module/fixtures/ef/d1a711d8772c2c7498c1710d7837552ef3fc0975/extension-foundation-node-artifact-0.0.0.tgz}
     version: 0.0.0
 
   '@get-modular/assembly@0.8.0':
@@ -846,8 +846,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@private/c6a-resolver-spike@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/private-c6a-resolver-spike-0.0.0.tgz':
-    resolution: {integrity: sha512-d0g95E+VxuzLHUH5SfcmL78xC2mPllVG7TqwLOpkmK8OleRr7x55T9lFcJo5C8ApDzWxBvQvGeAvb7yf+0A89A==, tarball: https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/private-c6a-resolver-spike-0.0.0.tgz}
+  '@private/c6a-resolver-spike@file:tests/module/fixtures/c6a/private-c6a-resolver-spike-0.0.0.tgz':
+    resolution: {integrity: sha512-d0g95E+VxuzLHUH5SfcmL78xC2mPllVG7TqwLOpkmK8OleRr7x55T9lFcJo5C8ApDzWxBvQvGeAvb7yf+0A89A==, tarball: file:tests/module/fixtures/c6a/private-c6a-resolver-spike-0.0.0.tgz}
     version: 0.0.0
 
   '@rushstack/node-core-library@5.23.3':
@@ -1680,7 +1680,7 @@ snapshots:
 
   '@extension-foundation/core@0.1.0': {}
 
-  '@extension-foundation/node-artifact@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/2d1c54c0cbcb9624e6c294598a6b0104c746e735/tests/module/fixtures/ef/d1a711d8772c2c7498c1710d7837552ef3fc0975/extension-foundation-node-artifact-0.0.0.tgz':
+  '@extension-foundation/node-artifact@file:tests/module/fixtures/ef/d1a711d8772c2c7498c1710d7837552ef3fc0975/extension-foundation-node-artifact-0.0.0.tgz':
     dependencies:
       es-module-lexer: 3.0.5
 
@@ -2056,7 +2056,7 @@ snapshots:
   '@oxlint/binding-win32-x64-msvc@1.83.0':
     optional: true
 
-  '@private/c6a-resolver-spike@https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/76b541828cdfbf40b352e7e1c8c665eb0ab9f31d/tests/module/fixtures/c6a/private-c6a-resolver-spike-0.0.0.tgz': {}
+  '@private/c6a-resolver-spike@file:tests/module/fixtures/c6a/private-c6a-resolver-spike-0.0.0.tgz': {}
 
   '@rushstack/node-core-library@5.23.3(@types/node@24.13.3)':
     dependencies:
