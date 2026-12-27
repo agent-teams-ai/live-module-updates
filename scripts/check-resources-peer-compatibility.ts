@@ -19,7 +19,27 @@ function object(value: unknown): Record<string, unknown> {
   assert.ok(value !== null && typeof value === "object" && !Array.isArray(value));
   return value as Record<string, unknown>;
 }
-async function run(command: string, args: readonly string[], cwd: string, log: string, expected = 0): Promise<string> {
+// npm 11 reports an array; npm 12 reports a map keyed by package name.
+function readPackResult(stdout: string, expected: { readonly name: string; readonly version: string; readonly filename: string }): Record<string, unknown> {
+  const inventory: unknown = JSON.parse(stdout);
+  let packed: unknown;
+  if (Array.isArray(inventory)) {
+    assert.equal(inventory.length, 1, "npm pack must report exactly one artifact");
+    packed = inventory[0];
+  } else {
+    const packages = object(inventory);
+    assert.deepEqual(Object.keys(packages), [expected.name], "npm pack must report only the expected package");
+    packed = packages[expected.name];
+  }
+  const artifact = object(packed);
+  assert.equal(artifact["name"], expected.name);
+  assert.equal(artifact["version"], expected.version);
+  assert.equal(artifact["id"], expected.name + "@" + expected.version);
+  assert.equal(artifact["filename"], expected.filename);
+  assert.ok(Array.isArray(artifact["files"]) && artifact["files"].length > 0);
+  return artifact;
+}
+async function run(command: string, args: readonly string[], cwd: string, log: string, expected = 0): Promise<{ readonly stdout: string; readonly text: string }> {
   const isWindowsNpm = process.platform === "win32" && command === "npm";
   const executable = isWindowsNpm ? node : command;
   const actualArgs = isWindowsNpm ? [join(dirname(node), "node_modules/npm/bin/npm-cli.js"), ...args] : args;
@@ -28,20 +48,22 @@ async function run(command: string, args: readonly string[], cwd: string, log: s
   const text = value.stdout + value.stderr;
   await writeFile(join(runDirectory, log), text);
   assert.equal(value.error, undefined); assert.equal(value.signal, null); assert.equal(value.status, expected, text);
-  return text;
+  return { stdout: value.stdout, text };
 }
 const manifestBytes = await readFile(join(source, "package.json"));
 const manifest = object(JSON.parse(manifestBytes.toString("utf8")));
+const name = manifest["name"];
+assert.ok(typeof name === "string");
+assert.equal(name, "live-module-updates");
 const version = manifest["version"];
-assert.equal(typeof version, "string");
+assert.ok(typeof version === "string");
 assert.match(version, /^\d+\.\d+\.\d+$/u);
-const archiveFilename = "live-module-updates-" + version + ".tgz";
+const archiveFilename = name + "-" + version + ".tgz";
 assert.equal(object(manifest["peerDependencies"])["@get-modular/resources"], "^0.2.2 || ^0.3.0");
 assert.equal(object(manifest["devDependencies"])["@get-modular/resources"], "0.2.2");
 const archives = join(runDirectory, "archives"); await mkdir(archives);
-const packed: unknown = JSON.parse(await run("npm", ["pack", "--ignore-scripts", "--json", "--pack-destination", archives], source, "producer-pack.log"));
-assert.ok(Array.isArray(packed) && packed.length === 1);
-const packedFile = object(packed[0]); assert.equal(packedFile["filename"], archiveFilename);
+const packResult = await run("npm", ["pack", "--ignore-scripts", "--json", "--pack-destination", archives], source, "producer-pack.log");
+const packedFile = readPackResult(packResult.stdout, { name, version, filename: archiveFilename });
 const archive = join(archives, archiveFilename);
 const archiveBytes = await readFile(archive);
 const archiveIntegrity = "sha512-" + createHash("sha512").update(archiveBytes).digest("base64");
@@ -58,7 +80,7 @@ for (const row of matrix) {
   const dependencies: Record<string, string> = { "live-module-updates": row.baseline ? "0.5.2" : "file:" + archive, "@get-modular/resources": row.resources };
   if (row.gm) { dependencies["@get-modular/core"] = "0.9.0"; dependencies["@get-modular/assembly"] = "0.9.0"; }
   await writeFile(join(host, "package.json"), JSON.stringify({ name: row.id, private: true, type: "module", dependencies }));
-  const install = await run("npm", ["install", "--registry=https://registry.npmjs.org", "--strict-peer-deps", "--engine-strict", "--ignore-scripts", "--no-audit", "--no-fund", "--cache", join(runDirectory, "npm-cache")], host, row.id + "-install.log", row.baseline ? 1 : 0);
+  const install = (await run("npm", ["install", "--registry=https://registry.npmjs.org", "--strict-peer-deps", "--engine-strict", "--ignore-scripts", "--no-audit", "--no-fund", "--cache", join(runDirectory, "npm-cache")], host, row.id + "-install.log", row.baseline ? 1 : 0)).text;
   if (row.baseline) {
     assert.match(install, /ERESOLVE/u); assert.match(install, /\^0\.2\.2/u);
     results.push({ id: row.id, status: "passed", expectedRefusal: "ERESOLVE" }); continue;
@@ -83,7 +105,7 @@ for (const row of matrix) {
   if (row.gm) await writeFile(join(host, "gm-preparation.test.ts"), gmPreparationSource);
   await writeFile(join(host, "tsconfig.json"), JSON.stringify({ compilerOptions: { target: "ES2024", module: "NodeNext", moduleResolution: "NodeNext", lib: ["ES2024", "ESNext.Disposable", "DOM"], types: ["node"], typeRoots: [join(source, "node_modules/@types")], strict: true, noUncheckedIndexedAccess: true, exactOptionalPropertyTypes: true, verbatimModuleSyntax: true, erasableSyntaxOnly: true, noEmit: true, allowImportingTsExtensions: true, skipLibCheck: false }, include: ["*.ts"] }));
   await run(node, [compiler, "-p", join(host, "tsconfig.json")], host, row.id + "-types.log");
-  const runtime = await run(node, ["--test", "--test-reporter=tap", ...files.filter(file => file.endsWith(".test.ts")), ...(row.gm ? ["gm-preparation.test.ts"] : [])], host, row.id + "-runtime.log");
+  const runtime = (await run(node, ["--test", "--test-reporter=tap", ...files.filter(file => file.endsWith(".test.ts")), ...(row.gm ? ["gm-preparation.test.ts"] : [])], host, row.id + "-runtime.log")).text;
   const tests = Number(/^# tests (\d+)$/mu.exec(runtime)?.[1]);
   assert.ok(tests >= (row.gm ? 43 : 42));
   for (const field of ["fail", "cancelled", "skipped", "todo"]) assert.match(runtime, new RegExp("^# " + field + " 0$", "mu"));
