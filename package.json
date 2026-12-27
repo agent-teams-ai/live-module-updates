@@ -1,6 +1,6 @@
 {
   "name": "live-module-updates",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "description": "Portable cooperative update operations with explicit Host authority and resource ownership.",
   "type": "module",
   "license": "Apache-2.0",
@@ -64,9 +64,10 @@
     "foundation:check": "agent-teams-foundation check",
     "foundation:assert-dev-only": "agent-teams-foundation assert-dev-only",
     "foundation:assert-registry": "agent-teams-foundation assert-registry",
-    "test": "node scripts/run-tests.ts",
+    "test": "pnpm run build && node scripts/run-tests.ts && node scripts/check-resources-peer-compatibility.ts",
+    "check:resources-peers": "pnpm run build && node scripts/check-resources-peer-compatibility.ts",
     "check:fast": "pnpm run quality:compiler-floor && pnpm run quality:fms && pnpm run quality:topology && pnpm run quality:scope && pnpm run typecheck",
-    "check": "pnpm run docs:check && pnpm run check:fast && pnpm run quality:typed && pnpm run build && pnpm run test && pnpm run foundation:check && pnpm run foundation:assert-dev-only && pnpm run foundation:assert-registry"
+    "check": "pnpm run docs:check && pnpm run check:fast && pnpm run quality:typed && pnpm run test && pnpm run foundation:check && pnpm run foundation:assert-dev-only && pnpm run foundation:assert-registry"
   },
   "devDependencies": {
     "@agent-teams/docs-protocol": "0.6.2",
@@ -92,7 +93,7 @@
     "yaml": "2.9.0"
   },
   "peerDependencies": {
-    "@get-modular/resources": "^0.2.2",
+    "@get-modular/resources": "^0.2.2 || ^0.3.0",
     "@mikro-orm/core": "7.2.14",
     "@mikro-orm/postgresql": "7.2.14"
   },

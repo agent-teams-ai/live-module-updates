@@ -1044,6 +1044,39 @@ without starting candidate evaluation.
 This is a patch correction with no public API or persisted-schema migration.
 Publication still requires the [existing exact-main release qualification](../how-to/publish-to-npm.md).
 
+The separate 0.6 source candidate admits the optional Resources peer
+`^0.2.2 || ^0.3.0`. The producer keeps its exact 0.2.2 development graph and
+accepted GM 0.8 reference; it does not silently migrate that profile. The
+installed compatibility gate uses exact public npm versions.
+
+```sh
+pnpm check:resources-peers /absolute/output
+```
+
+The command builds and packs the current producer. It refuses published LMU 0.5.2 with
+Resources 0.3.0. It installs the candidate with Resources 0.2.2 and separately
+with Core/Assembly 0.9.0 and Resources 0.3.0, retaining each registry lock and
+integrity. Each successful Host has one Resources copy. The gate compiles its
+installed declarations and executes the existing lifecycle cases. Only the new
+peer Host compiles and executes the GM 0.9 fixture: its actual Resources 0.3 run
+scope retains native custody through held work. The producer's GM 0.8 compiler
+project does not claim that new profile.
+
+`pnpm test` includes this gate, so missing public inputs or failed checks reject
+the existing native qualification route. Each test entry point builds the
+producer before packing. The standalone command accepts the optional output
+directory shown above and preserves each run's locks, logs and receipt. This
+compatibility check does not replace the complete native/client release gates.
+The old GM 0.8/Resources 0.2 and new GM 0.9/Resources 0.3 profiles remain distinct;
+arbitrary cross-pairs are not qualified by the dual peer range.
+
+This optional adapter continues to use one Promise preparation owner. It adds
+no constructor-stop channel, durable protocol or native Effect profile. Native
+Effect remains a separately qualified integration, with its own Layer/Scope and
+failure/finalization contract. The ordinary root remains independent of either
+executor. These TEST checks do not establish all-platform or production adoption
+of the new peer before its exact native qualification has completed.
+
 The runtime owner itself is stable for the activation session. Replacing its
 selected capability closure does not replace the coordinator. Finite attempt
 history is retained to its explicit limit; exhausting it refuses a new update.
