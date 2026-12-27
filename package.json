@@ -64,10 +64,10 @@
     "foundation:check": "agent-teams-foundation check",
     "foundation:assert-dev-only": "agent-teams-foundation assert-dev-only",
     "foundation:assert-registry": "agent-teams-foundation assert-registry",
-    "test": "node scripts/run-tests.ts && pnpm run check:resources-peers",
-    "check:resources-peers": "node scripts/check-resources-peer-compatibility.ts",
+    "test": "pnpm run build && node scripts/run-tests.ts && node scripts/check-resources-peer-compatibility.ts",
+    "check:resources-peers": "pnpm run build && node scripts/check-resources-peer-compatibility.ts",
     "check:fast": "pnpm run quality:compiler-floor && pnpm run quality:fms && pnpm run quality:topology && pnpm run quality:scope && pnpm run typecheck",
-    "check": "pnpm run docs:check && pnpm run check:fast && pnpm run quality:typed && pnpm run build && pnpm run test && pnpm run foundation:check && pnpm run foundation:assert-dev-only && pnpm run foundation:assert-registry"
+    "check": "pnpm run docs:check && pnpm run check:fast && pnpm run quality:typed && pnpm run test && pnpm run foundation:check && pnpm run foundation:assert-dev-only && pnpm run foundation:assert-registry"
   },
   "devDependencies": {
     "@agent-teams/docs-protocol": "0.6.2",

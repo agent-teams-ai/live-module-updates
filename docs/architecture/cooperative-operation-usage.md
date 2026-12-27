@@ -1047,14 +1047,13 @@ Publication still requires the [existing exact-main release qualification](../ho
 The separate 0.6 source candidate admits the optional Resources peer
 `^0.2.2 || ^0.3.0`. The producer keeps its exact 0.2.2 development graph and
 accepted GM 0.8 reference; it does not silently migrate that profile. The
-installed compatibility gate uses exact public npm versions:
+installed compatibility gate uses exact public npm versions.
 
 ```sh
-pnpm build
 pnpm check:resources-peers /absolute/output
 ```
 
-The command packs the current producer and refuses published LMU 0.5.2 with
+The command builds and packs the current producer. It refuses published LMU 0.5.2 with
 Resources 0.3.0. It installs the candidate with Resources 0.2.2 and separately
 with Core/Assembly 0.9.0 and Resources 0.3.0, retaining each registry lock and
 integrity. Each successful Host has one Resources copy. The gate compiles its
@@ -1064,7 +1063,8 @@ scope retains native custody through held work. The producer's GM 0.8 compiler
 project does not claim that new profile.
 
 `pnpm test` includes this gate, so missing public inputs or failed checks reject
-the existing native qualification route. It also accepts the optional output
+the existing native qualification route. Each test entry point builds the
+producer before packing. The standalone command accepts the optional output
 directory shown above and preserves each run's locks, logs and receipt. This
 compatibility check does not replace the complete native/client release gates.
 The old GM 0.8/Resources 0.2 and new GM 0.9/Resources 0.3 profiles remain distinct;
