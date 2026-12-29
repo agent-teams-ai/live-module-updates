@@ -160,6 +160,7 @@ export class HostSession implements HostSessionContract {
           } catch { return { status: "refused", reason: "invalid-request" }; }
           // Let the original ordinary handle enforce exact same-payload replay.
           if (!this.#handles.has(request.attemptId)) {
+            if (this.#closing || runtime.inspect().closed) { return { status: "refused", reason: "closed" }; }
             try { this.#authority.read(); }
             catch { return { status: "refused", reason: "authority-unavailable" }; }
             const current = this.#authority.current();
