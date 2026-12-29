@@ -125,6 +125,9 @@ export class HostSession implements HostSessionContract {
           // Reserve even a later incompatible or failed planning attempt.
           await this.#authority.reserve({ domainId: context.domainId, ...context.request,
             expectedHead: context.baseline.head, basis: context.baseline.basis });
+          // The reservation was already admitted and is drained by the Host;
+          // do not start a fresh admission read after either close has begun.
+          if (this.#closing || runtime.inspect().closed) { throw new Error("The Host closed during update reservation"); }
           const afterReserve = this.#authority.read();
           if (afterReserve.basis !== context.baseline.basis || JSON.stringify(afterReserve.head) !== JSON.stringify(context.baseline.head)) {
             throw new Error("The original intent basis changed before preparation");
