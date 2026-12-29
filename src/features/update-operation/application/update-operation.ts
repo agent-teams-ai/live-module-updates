@@ -266,6 +266,7 @@ async function prepare<Args extends readonly unknown[], Result>(coordinator: Ope
   const { domainId, invocation, checkCompatibility, open } = coordinator;
   try {
     if (coordinator.beforePlan) { await coordinator.beforePlan(Object.freeze({ domainId, request: attempt.request, baseline })); }
+    if (isClosed(coordinator)) { attempt.planning = Object.freeze({ status: "refused", reason: "runtime-closed" }); return; }
     const compatible = checkCompatibility(Object.freeze({ candidate: attempt.request.candidate, current: baseline }));
     if (compatible.status !== "compatible") {
       attempt.planning = Object.freeze({ status: "refused", reason: compatible.reason });
@@ -377,12 +378,10 @@ function retryRuntimeCleanup<Args extends readonly unknown[], Result>(coordinato
   return done.promise;
 }
 
-function startUpdate<Args extends readonly unknown[], Result>(coordinator: OperationOwner<Args, Result>, input: UpdateRequest): StartUpdateResult {
-  const { domainId, limits, read, attempts, initialOwner } = coordinator;
-  let request: UpdateRequest | undefined;
-  try { request = copyUpdateRequest(input); } catch { request = undefined; }
-  if (!request) {return Object.freeze({ status: "refused", reason: "invalid-request" });}
-  const binding = updateBinding(request);
+function admit<Args extends readonly unknown[], Result>(
+  coordinator: OperationOwner<Args, Result>, request: UpdateRequest, binding: string,
+): StartUpdateResult | undefined {
+  const { attempts, initialOwner, limits } = coordinator;
   const existing = attempts.get(request.attemptId);
   if (existing) {return existing.binding === binding
     ? Object.freeze({ status: "replayed", handle: existing.handle })
@@ -394,12 +393,27 @@ function startUpdate<Args extends readonly unknown[], Result>(coordinator: Opera
     || [...attempts.values()].some(value => value.generationId === request.candidate.generationId)) {
     return Object.freeze({ status: "refused", reason: "generation-reused" });
   }
+  return undefined;
+}
+
+function startUpdate<Args extends readonly unknown[], Result>(coordinator: OperationOwner<Args, Result>, input: UpdateRequest): StartUpdateResult {
+  const { domainId, limits, read, attempts } = coordinator;
+  let request: UpdateRequest | undefined;
+  try { request = copyUpdateRequest(input); } catch { request = undefined; }
+  if (!request) {return Object.freeze({ status: "refused", reason: "invalid-request" });}
+  const binding = updateBinding(request);
+  const refusal = admit(coordinator, request, binding);
+  if (refusal) {return refusal;}
   let baseline: AuthoritySnapshot | undefined;
   let readIssue: unknown;
   try {
     baseline = copyAuthoritySnapshot(read());
     if (!baseline || baseline.domainId !== domainId) {throw new Error("Invalid canonical authority snapshot");}
   } catch (cause) { readIssue = cause; baseline = undefined; }
+  // The authority is an external callback: it may synchronously reenter startUpdate
+  // or close the coordinator. Recheck before claiming an attempt or generation.
+  const afterRead = admit(coordinator, request, binding);
+  if (afterRead) {return afterRead;}
   if (baseline) {
     const budget = retirementBudget(coordinator);
     budget.add(baseline.head.generationId);
