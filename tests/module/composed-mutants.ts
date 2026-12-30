@@ -46,8 +46,7 @@ export const composedByteDefects = Object.freeze([
     file: "node_modules/@fixture/composed-document/dist/features/document-runtime/composition/document-runtime.module.js",
     browserPath: "/packages/@fixture/composed-document/features/document-runtime/composition/document-runtime.module.js",
     edits: [
-      { marker: "runtimeDeclaration,", replacement: 'runtimeDeclaration, scoped("document-runtime",' },
-      { marker: "}, scoped);", replacement: "}));" },
+      { marker: "}, scoped);", replacement: '}, Object.assign((_name, factory) => scoped("document-runtime", factory), { validateRunScope: scoped.validateRunScope }));' },
     ],
     caseName: "external-parent-cleanup-debt", oracle: "c.runtime-scope-identity", baselineCase: "whole-closure-transitions",
   }),

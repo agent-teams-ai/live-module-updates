@@ -1,6 +1,8 @@
-import { assemblyFor } from "@get-modular/assembly";
+import { assemblyFor, implement, wrapEntry } from "@get-modular/assembly";
 import { compileComposition } from "@get-modular/core";
-import type { AnalysisCapabilities } from "../features/document-analysis/composition/document-analysis.contracts.js";
+import { scoped } from "@get-modular/resources";
+import { NativeNormalization, type AnalysisCapabilities } from "../features/document-analysis/composition/document-analysis.contracts.js";
+import { normalizationModule } from "../features/document-analysis/composition/document-normalization.module.js";
 import { createAnalysisGroups } from "../features/document-analysis/composition/document-analysis.group.js";
 import { nativeNormalizationInput } from "../features/document-analysis/composition/document-analysis.inputs.js";
 
@@ -24,4 +26,27 @@ export async function prepareCoherentClosure(profileId: string) {
   if (!composition.ok) { throw new Error("coherent document graph was rejected by GM", { cause: composition }); }
   return assemblyFor<AnalysisCapabilities>().prepare({ composition, modules,
     roots: { analysis }, inputs: { native: nativeNormalizationInput } });
+}
+
+/** TEST-only probe: retain the real scoped module while counting selected factories. */
+export async function prepareScopePreflightProbe() {
+  const calls: string[] = [];
+  const native = implement<AnalysisCapabilities>()(nativeNormalizationInput.declaration, async () => {
+    calls.push("native factory");
+    const spec = { name: "preflight-native", setup: () => {
+      calls.push("setup"); return { normalize: (text: string) => text.toUpperCase() };
+    }, cleanup: () => { calls.push("cleanup"); } };
+    return { instance: spec, capabilities: { [NativeNormalization.id]: spec } };
+  });
+  const normalized = wrapEntry(normalizationModule, factory => (dependencies, context) => {
+    calls.push("normalization factory");
+    return factory(dependencies, context);
+  });
+  const prepared = await assemblyFor<AnalysisCapabilities>().prepare({ profileId: "test/scope-preflight",
+    modules: [native, normalized], roots: { normalized } });
+  const wrapped = scoped("incorrect-scope", async () => { calls.push("invalid binding factory"); });
+  let bindingFailure: unknown;
+  try { Reflect.apply(implement<AnalysisCapabilities>(), undefined, [nativeNormalizationInput.declaration, wrapped]); }
+  catch (error) { bindingFailure = error; }
+  return { prepared, calls, bindingFailure };
 }

@@ -1,4 +1,5 @@
 import { assemblyFor, type AssemblyPreparationResult } from "@get-modular/assembly";
+import type { Resources } from "@get-modular/resources";
 import { documentComposition, type FormatProvider } from "@fixture/portable-document-gm";
 import type { SummaryCapabilities } from "./features/export-summary/composition/export-summary.contracts.js";
 import { summaryGroup, summaryModule } from "./features/export-summary/composition/export-summary.group.js";
@@ -20,8 +21,6 @@ export function summaryComposition(provider: FormatProvider): SummaryComposition
   };
 }
 
-export function prepareSummaryComposition(provider: FormatProvider): Promise<AssemblyPreparationResult<
-  SummaryComposition["roots"], SummaryComposition["inputs"]
->> {
+export function prepareSummaryComposition(provider: FormatProvider): Promise<AssemblyPreparationResult<SummaryComposition["roots"], SummaryComposition["inputs"], Resources>> {
   return assemblyFor<SummaryCapabilities>().prepare(summaryComposition(provider));
 }

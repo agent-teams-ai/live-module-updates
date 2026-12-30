@@ -6,11 +6,11 @@ export const sourceAuthority = {
     id: "agent-teams.feature-module-standard", version: "v1.1",
     digest: "sha256:cfa088ef7396139554fe5e3bcc839271b23299c6b60c569a3a7f1cd7c9f0bc6c",
   },
-  cms: "https://github.com/agent-teams-ai/get-modular/blob/a5f41853200aed26d692e89d768185013d629a12/docs/architecture/common-assembly.md#consumer-module-standard",
+  cms: "https://github.com/agent-teams-ai/get-modular/blob/1f16208af765a163af63b6076f3e923ed4aae30e/docs/architecture/common-assembly.md#consumer-module-standard",
   tools: {
     "@agent-teams/engineering-foundation": "4.0.3",
     "@agent-teams/feature-module-standard": "0.4.4",
-    "@get-modular/conformance": "0.5.2",
+    "@get-modular/conformance": "0.7.0",
     typescript: "7.0.2",
   },
 } as const;

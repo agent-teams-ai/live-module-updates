@@ -42,10 +42,11 @@ entry is renamed mechanically to avoid replacing the new package's entry; its
 source bytes remain unchanged. This reference does not maintain another
 implementation of their use cases or a second graph resolver.
 
-The new GM source adopts FMS v1.1 and the consumer module standard at GM commit
-`27dfb4ddf67cead198fee6e781ab355c37782928`; the checker records the complete
-immutable identities and file scope. The old reference retains its own accepted
-profile. The entire staged composed-reference source receives strict compiler,
+The proposed TEST profile uses FMS v1.1 and the consumer module standard at GM commit
+`1f16208af765a163af63b6076f3e923ed4aae30e`; the checker records its complete
+immutable identity and file scope. Migration remains pending the Linux native-FD
+qualification, final review and the remaining root gates. The previous composed
+profile and its evidence retain GM commit `27dfb4ddf67cead198fee6e781ab355c37782928`. The entire staged composed-reference source receives strict compiler,
 graph, FMS, layout and dependency checks. Native typed lint and the new CMS limits
 cover every newly maintained reference source file. The unchanged portable core,
 adapter and Summary retain their existing owner profiles. All copied Host

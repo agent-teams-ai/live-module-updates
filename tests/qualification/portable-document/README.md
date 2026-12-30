@@ -5,6 +5,10 @@ keep state, authority and resource ownership explicit. This TEST reference has
 three features—Document, Format and Export—and two private packed artifacts:
 an ordinary core and an optional Get Modular adapter.
 
+The updated GM/CMS profile in this working candidate is pending the full Linux
+native-FD qualification, remaining root gates and independent review. Prior
+profile evidence remains historical; this TEST is not product adoption.
+
 The latest retained packed checkpoint at `75a59d33` passed **49/49 tests**,
 with zero failures, cancellations, skips or todo in the original
 [Node/Chromium run](https://github.com/agent-teams-ai/live-module-updates/actions/runs/46774335185).
@@ -47,7 +51,7 @@ graph construction; the Host supplies state and delivery inputs.
 
 ### Keep the feature contract complete
 
-Follow the pinned [CMS module-contract rule](https://github.com/agent-teams-ai/get-modular/blob/a5f41853200aed26d692e89d768185013d629a12/docs/architecture/common-assembly.md#module-packages-and-contracts)
+Follow the pinned [CMS module-contract rule](https://github.com/agent-teams-ai/get-modular/blob/1f16208af765a163af63b6076f3e923ed4aae30e/docs/architecture/common-assembly.md#module-packages-and-contracts)
 and [ADR-0041](https://github.com/agent-teams-ai/get-modular/blob/a5f41853200aed26d692e89d768185013d629a12/docs/decisions/0041-preserve-complete-feature-maps-with-descriptor-unions.md).
 Export a complete descriptor union from each feature's composition contracts:
 its own descriptors and each imported feature's complete contract union,
@@ -172,9 +176,9 @@ sets `types: ["node"]` and `typeRoots` to the fixture's absolute
 npm install --offline --ignore-scripts --no-audit --no-fund \
   "$fixture/.qualification/evidence/fixture-portable-document-0.0.0.tgz" \
   "$fixture/.qualification/evidence/fixture-portable-document-gm-0.0.0.tgz" \
-  "$fixture/.qualification/evidence/get-modular-core-0.8.0.tgz" \
-  "$fixture/.qualification/evidence/get-modular-assembly-0.8.0.tgz" \
-  "$fixture/.qualification/evidence/get-modular-resources-0.2.2.tgz"
+  "$fixture/.qualification/evidence/get-modular-core-0.9.0.tgz" \
+  "$fixture/.qualification/evidence/get-modular-assembly-0.9.0.tgz" \
+  "$fixture/.qualification/evidence/get-modular-resources-0.3.0.tgz"
 "$fixture/node_modules/.bin/tsc" -p tsconfig.json --typeRoots "$fixture/node_modules/@types"
 node dist/probe.js
 ```
@@ -350,9 +354,9 @@ rewriting an earlier incomplete close report.
 - `@fixture/portable-document` has no runtime or peer dependencies. Its ordinary
   consumer works with GM absent.
 - `@fixture/portable-document-gm` has the fixture core as its ordinary dependency.
-  It declares public GM peers: Core/Assembly **^0.8.0**, Resources **^0.2.2**,
-  with exact development pins. The consuming Host selects Core/Assembly **0.8.0**
-  and Resources **0.2.2**, so composition uses one physical runtime identity.
+  It declares public GM peers: Core/Assembly **^0.9.0**, Resources **^0.3.0**,
+  with exact development pins. The consuming Host selects Core/Assembly **0.9.0**
+  and Resources **0.3.0**, so composition uses one physical runtime identity.
 
 [pack-consumer.ts](pack-consumer.ts) builds the ES-only core, packs it and installs
 it outside the checkout. [pack-modular.ts](pack-modular.ts) builds and separately
@@ -375,8 +379,8 @@ Run from `tests/qualification/portable-document` with the exact frozen cohort:
 | Runtime / package manager | Node 24.22.3 / pnpm 11.28.10 |
 | Compiler / Node declarations | TypeScript 7.0.2 / `@types/node` 24.19.1 |
 | Browser tooling | Playwright 1.65.1; use its pinned Chromium build |
-| Host runtime selection | Core 0.8.0 / Assembly 0.8.0 / Resources 0.2.2 |
-| Development checks | Engineering Foundation 4.0.3 / FMS tooling 0.4.4 / GM Conformance 0.5.2 |
+| Host runtime selection | Core 0.9.0 / Assembly 0.9.0 / Resources 0.3.0 |
+| Development checks | Engineering Foundation 4.0.3 / FMS tooling 0.4.4 / GM Conformance 0.7.0 |
 
 The [local package metadata](package.json) owns the package-manager selection;
 the [dedicated workflow](../../../.github/workflows/portable-document-qualification.yml) verifies the actual toolchain inputs.

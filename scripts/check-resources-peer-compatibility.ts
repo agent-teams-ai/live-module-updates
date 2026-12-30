@@ -60,7 +60,8 @@ assert.ok(typeof version === "string");
 assert.match(version, /^\d+\.\d+\.\d+$/u);
 const archiveFilename = name + "-" + version + ".tgz";
 assert.equal(object(manifest["peerDependencies"])["@get-modular/resources"], "^0.2.2 || ^0.3.0");
-assert.equal(object(manifest["devDependencies"])["@get-modular/resources"], "0.2.2");
+const resourcesDevelopmentPin = "0.3.0";
+assert.equal(object(manifest["devDependencies"])["@get-modular/resources"], resourcesDevelopmentPin);
 const archives = join(runDirectory, "archives"); await mkdir(archives);
 const packResult = await run("npm", ["pack", "--ignore-scripts", "--json", "--pack-destination", archives], source, "producer-pack.log");
 const packedFile = readPackResult(packResult.stdout, { name, version, filename: archiveFilename });
@@ -112,5 +113,5 @@ for (const row of matrix) {
   results.push({ id: row.id, status: "passed", tests, resources: { version: row.resources, registry: resources["resolved"], integrity: resources["integrity"] }, lockSha256: hash(await readFile(join(host, "package-lock.json"))), gm: row.gm ? "0.9.0" : undefined });
   await writeFile(join(runDirectory, "results-progress.json"), JSON.stringify(results, null, 2) + "\n");
 }
-await writeFile(join(runDirectory, "results.json"), JSON.stringify({ status: "passed", classification: "installed Node/Resources compatibility TEST; no durable, native Effect or product adoption qualification", node: process.version, manifestSha256: hash(manifestBytes), producerLockSha256: hash(await readFile(join(source, "pnpm-lock.yaml"))), archiveSha256: hash(archiveBytes), archiveIntegrity, resourcesDevelopmentPin: "0.2.2", results }, null, 2) + "\n");
+await writeFile(join(runDirectory, "results.json"), JSON.stringify({ status: "passed", classification: "installed Node/Resources compatibility TEST; no durable, native Effect or product adoption qualification", node: process.version, manifestSha256: hash(manifestBytes), producerLockSha256: hash(await readFile(join(source, "pnpm-lock.yaml"))), archiveSha256: hash(archiveBytes), archiveIntegrity, resourcesDevelopmentPin, results }, null, 2) + "\n");
 console.log("Resources peer compatibility passed: " + runDirectory);

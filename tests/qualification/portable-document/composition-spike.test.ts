@@ -14,7 +14,7 @@ const root = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
 const names = ["core", "assembly", "resources"] as const;
 type PackageName = typeof names[number];
-const expectedVersions = { core: "0.8.0", assembly: "0.8.0", resources: "0.2.2" };
+const expectedVersions = { core: "0.9.0", assembly: "0.9.0", resources: "0.3.0" };
 const expected = { value: "public GM", close: { complete: true, settled: true, debts: [] },
   observations: ["acquired", "released"] };
 const hash = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
