@@ -259,9 +259,9 @@ compare request and receipt, count actual publications and writes, and prove
 useful service separately. Unknown stays unknown without authoritative proof;
 recovery never reruns a user command. Release a delayed old-owner write and
 verify actual fencing, unchanged head and data. A new context, process crash,
-OS failure and epoch increment are different claims. Use the existing
-PostgreSQL, browser or desktop qualification family for its own environment;
-one qualifies the others.
+OS failure and epoch increment are different claims. Qualify PostgreSQL, browser and desktop
+adapters separately. Each result applies only to the adapter and environment
+that ran the recovery scenario.
 
 A rollback to A's algorithm is a new candidate and attempt against current
 head, rights and data, not revival of an old reference. Check compatibility
