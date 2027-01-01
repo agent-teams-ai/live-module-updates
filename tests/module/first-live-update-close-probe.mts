@@ -6,6 +6,10 @@ type AuthorityOwner = { dispose: () => void; observeHead: () => { generationId: 
 type CloseOutcome = { status: "failed"; error: unknown } | { status: "incomplete"; result: CloseSnapshot }
   | { status: "inspection-failed"; result: CloseSnapshot; error: unknown };
 type RecoveryError = Error & { runtimeOwner: RuntimeOwner; authorityOwner: AuthorityOwner; closeOutcome: CloseOutcome };
+type CloseMode = "incomplete" | "reject" | "throw" | "inspect";
+type Loader = () => Promise<unknown>;
+type CloseCase = { readonly mode: CloseMode; readonly withOperation: boolean; readonly load: Loader };
+type CloseLoaders = { readonly cases: readonly CloseCase[]; readonly mutant: Loader; readonly combinedMutant: Loader };
 
 declare global {
   var __disposeCount: number;
@@ -23,7 +27,7 @@ declare global {
 function currentRuntime(): RuntimeOwner | undefined { return globalThis.__runtime; }
 function currentAuthority(): AuthorityOwner | undefined { return globalThis.__authority; }
 
-async function check(file: string, mode: string, withOperation: boolean, teardownFault?: Error): Promise<void> {
+async function check(load: Loader, mode: CloseMode, withOperation: boolean, teardownFault?: Error): Promise<void> {
   globalThis.__disposeCount = 0;
   globalThis.__runtime = undefined;
   globalThis.__authority = undefined;
@@ -37,7 +41,7 @@ async function check(file: string, mode: string, withOperation: boolean, teardow
   let primaryFailed = false;
   try {
     let caught: unknown;
-    try { await import(file); } catch (error) { caught = error; }
+    try { await load(); } catch (error) { caught = error; }
     assert.ok(caught instanceof Error);
     assert.match(caught.message, /runtime close incomplete/u);
     const error = caught as RecoveryError;
@@ -92,18 +96,21 @@ async function check(file: string, mode: string, withOperation: boolean, teardow
   if (teardownFailed) throw teardownError;
 }
 
-for (const mode of ["incomplete", "reject", "throw", "inspect"]) {
-  for (const withOperation of [false, true]) await check(`./close-${mode}-${Number(withOperation)}.ts`, mode, withOperation);
+export async function runCloseCustodyCases(loaders: CloseLoaders): Promise<void> {
+  const modes: readonly CloseMode[] = ["incomplete", "reject", "throw", "inspect"];
+  assert.deepEqual(loaders.cases.map(({ mode, withOperation }) => [mode, withOperation]),
+    modes.flatMap(mode => [[mode, false], [mode, true]]), "close custody requires the complete case matrix");
+  for (const { mode, withOperation, load } of loaders.cases) { await check(load, mode, withOperation); }
+  await assert.rejects(() => check(loaders.mutant, "inspect", false), /authority disposed prematurely/u);
+  assert.equal(globalThis.__disposeCount, 1, "mutant must not trigger a second disposal");
+  const teardownFault = new Error("injected teardown failure after cleanup");
+  await assert.rejects(() => check(loaders.combinedMutant, "inspect", false, teardownFault), error => {
+    assert.ok(error instanceof AggregateError);
+    assert.equal(error.errors.length, 2);
+    assert.match(String(error.errors[0]), /authority disposed prematurely/u);
+    assert.strictEqual(error.errors[1], teardownFault);
+    return true;
+  });
+  assert.equal(globalThis.__disposeCount, 1, "combined failure must not trigger a second disposal");
+  console.log("close custody: eight cases and disposal mutant passed; combined errors retained");
 }
-await assert.rejects(() => check("./close-mutant.ts", "inspect", false), /authority disposed prematurely/u);
-assert.equal(globalThis.__disposeCount, 1, "mutant must not trigger a second disposal");
-const teardownFault = new Error("injected teardown failure after cleanup");
-await assert.rejects(() => check("./close-mutant.ts?combined=1", "inspect", false, teardownFault), error => {
-  assert.ok(error instanceof AggregateError);
-  assert.equal(error.errors.length, 2);
-  assert.match(String(error.errors[0]), /authority disposed prematurely/u);
-  assert.strictEqual(error.errors[1], teardownFault);
-  return true;
-});
-assert.equal(globalThis.__disposeCount, 1, "combined failure must not trigger a second disposal");
-console.log("close custody: eight cases and disposal mutant passed; combined errors retained");

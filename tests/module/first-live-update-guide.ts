@@ -139,7 +139,8 @@ try {`);
   const inspect = "    ownershipReleased = runtime.inspect().ownershipReleased;";
   const cleanup = "close: async () => ({ complete: true, settled: true, debts: [] })";
   const useful = "  console.log(JSON.stringify({ A: before.value, incompatible: rejection.planning.status, B: after.value }));";
-  const files: string[] = ["authority.ts", "example.ts", "laws.ts", "close-custody-probe.mts"];
+  const files: string[] = ["authority.ts", "example.ts", "laws.ts", "close-custody-probe.mts", "close-custody-entry.mts"];
+  const caseLoaders: string[] = [];
   for (const mode of ["incomplete", "reject", "throw", "inspect"] as const) {
     for (const withOperation of [false, true]) {
       let source = replaceOnce(instrumented, "release: async () => ({ complete: true, settled: true, debts: [] })",
@@ -159,20 +160,28 @@ try {`);
       if (withOperation) source = replaceOnce(source, useful, "  throw globalThis.__operationFailure;");
       const name = `close-${mode}-${Number(withOperation)}.ts`;
       files.push(name);
+      caseLoaders.push(`{ mode: ${JSON.stringify(mode)}, withOperation: ${String(withOperation)}, load: () => import(${JSON.stringify("./" + name)}) }`);
       await writeFile(join(directory, name), source);
       if (mode === "inspect" && !withOperation) {
         const failure = "    throw new IncompleteCloseError(runtime, memory, { status: 'inspection-failed', result: closed, error }, operationError);";
-        files.push("close-mutant.ts");
-        await writeFile(join(directory, "close-mutant.ts"), replaceOnce(source, failure, "    memory.dispose();\n" + failure));
+        const mutant = replaceOnce(source, failure, "    memory.dispose();\n" + failure);
+        for (const mutantName of ["close-mutant.ts", "close-mutant-combined.ts"]) {
+          files.push(mutantName);
+          await writeFile(join(directory, mutantName), mutant);
+        }
       }
     }
   }
   const probe = await readFile(join(root, "tests/module/first-live-update-close-probe.mts"), "utf8");
   await writeFile(join(directory, "close-custody-probe.mts"), replaceOnce(probe, 'from "../../src/index.ts"', 'from "live-module-updates"'));
+  const entry = 'import { runCloseCustodyCases } from "./close-custody-probe.mts";\n'
+    + `await runCloseCustodyCases({ cases: [${caseLoaders.join(", ")}], `
+    + 'mutant: () => import("./close-mutant.ts"), combinedMutant: () => import("./close-mutant-combined.ts") });\n';
+  await writeFile(join(directory, "close-custody-entry.mts"), entry);
   run(options.compilerPath ?? compiler, ["--noEmit", "--strict", "--target", "es2024", "--module", "nodenext",
     "--moduleResolution", "nodenext", "--allowImportingTsExtensions", "--types", "node", "--typeRoots",
     options.typeRoots ?? join(root, "node_modules/@types"), ...files], directory);
-  assert.match(run(process.execPath, ["close-custody-probe.mts"], directory), /close custody: eight cases and disposal mutant passed/u);
+  assert.match(run(process.execPath, ["close-custody-entry.mts"], directory), /close custody: eight cases and disposal mutant passed/u);
 }
 
 // Execute exactly the documented source blocks against the retained public npm bytes.
