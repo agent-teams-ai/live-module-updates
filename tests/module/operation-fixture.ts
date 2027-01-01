@@ -3,11 +3,11 @@ import { cp, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from "
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { compiler, compilerVersion, digest, evidence, object, pack, root, run } from "./pack-operation.ts";
+import { composedCohort } from "./composed-inputs.ts";
 
 export const hostSources = ["host-contract.ts", "host-cases.ts", "native-node-authority.ts", "native-browser-authority.ts",
   "generation-composition.ts", "node-host.ts", "browser-host.ts"] as const;
-export const cohort = { "@get-modular/core": "0.8.0", "@get-modular/assembly": "0.8.0",
-  "@get-modular/resources": "0.2.2", "@get-modular/conformance": "0.5.2" } as const;
+export const cohort = composedCohort;
 export const expectedCases = ["actual-gm-conformance", "normal-update", "selection-race", "reentrant-close", "held-cohort", "receiver-fence",
   "self-requested-update", "revoked-grant", "lost-publication", "late-publication", "unknown-superseded", "failed-preparation", "late-preparation",
   "unsupported-contract", "state-basis-change", "schema-basis-change", "grant-basis-change", "attempt-replay", "racing-updates",

@@ -1,4 +1,5 @@
 import { assemblyFor, type Assembly, type AssemblyPreparationResult } from "@get-modular/assembly";
+import type { Resources } from "@get-modular/resources";
 import { documentComposition, type FormatProvider } from "@fixture/portable-document-gm";
 import type { SummaryCapabilities } from "../features/export-summary/composition/export-summary.contracts.js";
 import { summaryGroup, summaryModule } from "../features/export-summary/composition/export-summary.group.js";
@@ -25,8 +26,6 @@ export function closureComposition(provider: FormatProvider): ClosureComposition
   };
 }
 
-export function prepareClosure(provider: FormatProvider, api: Assembly<SummaryCapabilities> = assemblyFor<SummaryCapabilities>()): Promise<AssemblyPreparationResult<
-  ClosureComposition["roots"], ClosureComposition["inputs"]
->> {
+export function prepareClosure(provider: FormatProvider, api: Assembly<SummaryCapabilities> = assemblyFor<SummaryCapabilities>()): Promise<AssemblyPreparationResult<ClosureComposition["roots"], ClosureComposition["inputs"], Resources>> {
   return api.prepare(closureComposition(provider));
 }

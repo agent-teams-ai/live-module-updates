@@ -30,28 +30,23 @@ the central trusted publishing route recorded in
 
 Start with the [current durable Host examples](docs/architecture/cooperative-operation-usage.md#selected-single-host-postgresql-authority)
 for PostgreSQL or [browser](docs/architecture/cooperative-operation-usage.md#browser-local-durable-authority).
-The published 0.4.0 has the earlier PostgreSQL `open` API. The examples below
-require the 0.5.0 candidate, with explicit `create` / `openExisting` on both
-durable entries. Until that version is published, obtain its installed archive
-from the [Native library checks workflow](https://github.com/agent-teams-ai/live-module-updates/actions/workflows/ci.yml):
-choose the latest complete successful run for the exact candidate commit and
-its successful attempt N. Download `native-library-evidence-attempt-N`
-(for Node 24) or `native-library-evidence-node26-attempt-N` (for Node 26).
-Extract the ZIP; in `postgres-authority/`, check `archive-provenance.json`
-for the expected `sourceCommit`, archive name, SHA-256 and SHA-512 integrity.
-Verify the archive digest before installation in your consumer. For an earlier
-candidate qualified before attempt-bound artifact naming, use its recorded
-historical receipt, not an artifact from a different source or attempt:
+Published 0.6.0 provides the explicit `create` / `openExisting` API on both
+durable entries. Install the exact public package and follow the selected
+entry's prerequisites in the linked guide.
 
 ```sh
-npm install /path/to/postgres-authority/live-module-updates-0.5.0.tgz
+npm install live-module-updates@0.6.0
 ```
 
-This is a qualified candidate archive, not an npm publication. The published
-0.4.0 can instead be installed with `npm install live-module-updates@0.4.0`. Select first
-creation only during explicit installation; never fall back to creation
-after a missing or failed reopen. Attach the stored candidate before serving;
-keep the original update handle through unknown publication and cleanup.
+Published 0.4.0 used the earlier PostgreSQL `open` API. Retained candidate
+archives from [Native library checks](https://github.com/agent-teams-ai/live-module-updates/actions/workflows/ci.yml)
+remain historical evidence: verify their exact source, attempt and archive
+provenance before replaying them. The [retained candidate instructions](https://github.com/agent-teams-ai/live-module-updates/blob/241610974d43b5c093249b03b5ae98905398dedf/README.md#start-with-one-useful-update)
+describe selecting the matching run and attempt and verifying its archive
+digests. Select first creation only during explicit
+installation. A missing or failed reopen must fail without creating a
+replacement. Attach the stored candidate before serving and keep the original
+update handle through unknown publication and cleanup.
 Close sessions before closing the store. No product repository is needed for
 the maintained installed-package tests. The
 [0.3 example](docs/architecture/cooperative-operation-usage.md#install-and-exercise-the-retained-private-03-archive)
@@ -302,6 +297,16 @@ will not require Agent Teams catalog credentials, a particular database or
 mandatory Effect.
 
 ## Implementation discipline
+
+For a development checkout, use a Node version supported by `package.json`
+and pnpm 11.28.10. Install the locked graph with the same command as CI:
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts --engine-strict --strict-peer-dependencies
+```
+
+This intentionally skips dependency lifecycle scripts. A bare frozen install
+can fail on pnpm's unapproved-build check for an optional toolchain dependency.
 
 Production source adopts the complete immutable standard through the
 [single FMS profile](architecture/feature-module-profile.json),

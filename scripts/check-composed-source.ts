@@ -13,9 +13,9 @@ type Execute = QualityExecute;
 export const composedAuthority = {
   fms: { id: "agent-teams.feature-module-standard", version: "v1.1",
     digest: "sha256:cfa088ef7396139554fe5e3bcc839271b23299c6b60c569a3a7f1cd7c9f0bc6c" },
-  cms: { repository: "agent-teams-ai/get-modular", commit: "27dfb4ddf67cead198fee6e781ab355c37782928",
+  cms: { repository: "agent-teams-ai/get-modular", commit: "1f16208af765a163af63b6076f3e923ed4aae30e",
     path: "docs/architecture/common-assembly.md", anchor: "consumer-module-standard",
-    sha256: "ef5044eef1da7a01f3ca40323cd17d9f2597fc22b5abb905c7c77e5318b408d7" },
+    sha256: "71911b822e9de8ec3124bf53151429a84e48b39f999bcf390bbc75e898ae6f2f" },
   scope: "private composed-document reference, not the ordinary LMU library or a product adoption",
 } as const;
 

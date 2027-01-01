@@ -87,6 +87,24 @@ async function runNode(consumer: string, artifactInputs: Fixture["artifactInputs
     packageJavascript: await packageJavascript(consumer) };
 }
 
+async function scopePreflight(fixture: Fixture): Promise<void> {
+  await verifyArchives(fixture);
+  const original = await composedInventory(fixture.consumer);
+  const program = 'import { runScopePreflight, runScopePreflightCleanupControls } from "./out/node/node-host.js";\n'
+    + 'const finish = value => console.log(JSON.stringify(value));\n'
+    + composedReportProgram("(await runScopePreflightCleanupControls(), await runScopePreflight())");
+  await writeFile(join(fixture.consumer, "scope-preflight-entry.mjs"), program);
+  const report = object(JSON.parse(run(process.execPath, ["scope-preflight-entry.mjs"], fixture.consumer)));
+  await writeFile(join(fixture.destination, "scope-preflight-node.json"), JSON.stringify({ ...fixture.identities,
+    target: "node", node: process.version, driverSha256: digest(program), report,
+    installedInputInventorySha256: digest(JSON.stringify(original)) }, null, 2) + "\n");
+  assert.equal(report["entered"], true);
+  assert.equal(report["status"], "passed", JSON.stringify(report));
+  assert.deepEqual(report["rows"], { cases: ["binding", "missing", "forged", "foreign", "closing", "valid"], cleanup: "once" });
+  assert.deepEqual(await composedInventory(fixture.consumer), original);
+  await verifyArchives(fixture);
+}
+
 async function coherentGraph(fixture: Fixture): Promise<void> {
   await verifyArchives(fixture);
   const original = await composedInventory(fixture.consumer);
@@ -185,6 +203,7 @@ await test("one installed composed module closure qualifies in Node and Chromium
     await campaign(fixture, "node", (consumer, options) => runNode(consumer, fixture.artifactInputs, options));
   });
   await context.test("native Node replaces one connected 259-entry document graph with retained original work", { timeout: 60_000 }, async () => {
+    await scopePreflight(fixture);
     await coherentGraph(fixture);
   });
   await context.test("native Chromium loads the same archives and rejects all eleven controls", { timeout: 120_000 }, async () => {

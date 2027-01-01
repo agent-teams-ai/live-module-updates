@@ -42,10 +42,10 @@ export const summaryInputs = [
 ] as const;
 
 export const composedCohort = {
-  "@get-modular/core": "0.8.0",
-  "@get-modular/assembly": "0.8.0",
-  "@get-modular/resources": "0.2.2",
-  "@get-modular/conformance": "0.5.2",
+  "@get-modular/core": "0.9.0",
+  "@get-modular/assembly": "0.9.0",
+  "@get-modular/resources": "0.3.0",
+  "@get-modular/conformance": "0.7.0",
 } as const;
 
 export interface ComposedArchive {

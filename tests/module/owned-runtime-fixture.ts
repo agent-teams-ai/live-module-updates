@@ -205,10 +205,10 @@ async function constructCell(resources: Resources, cell: OwnerCell, native: Retu
 function composition(acquire: (resources: Resources) => Promise<DocumentInvocation>, dependentFailure: boolean) {
   const ownerDeclaration = declareModule({ moduleId: "qualification/owned-runtime", implementationId: "qualification/owned-runtime/default",
     owner: { authority: "qualification", path: ["owned-runtime"] }, provides: [Invocation.provide()], slots: [] });
-  const owner = implement<OwnerCapabilities>()(ownerDeclaration, scoped("owned-runtime", async (_dependencies, { resources }) => {
+  const owner = implement<OwnerCapabilities>()(ownerDeclaration, async (_dependencies, { resources }) => {
     const value = await acquire(resources);
     return { instance: value, capabilities: { "qualification/owned-runtime/invocation": value } };
-  }));
+  }, scoped);
   const consumerDeclaration = declareModule({ moduleId: "qualification/owned-consumer", implementationId: "qualification/owned-consumer/default",
     owner: { authority: "qualification", path: ["owned-consumer"] }, provides: [Consumer.provide()],
     slots: [Invocation.slot("document", required())] });

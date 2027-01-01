@@ -16,7 +16,7 @@ const declaration = declareModule({
 /** P1 public-package discriminator; no production or complete lifecycle claim. */
 export async function runCompositionSpike() {
   const observations: string[] = [];
-  const entry = implement<Capabilities>()(declaration, scoped("value", async (_deps, { resources }) => {
+  const entry = implement<Capabilities>()(declaration, async (_deps, { resources }) => {
     const value = await resources.setup({
       name: "owned-value",
       setup: () => { observations.push("acquired"); return "public GM"; },
@@ -24,7 +24,7 @@ export async function runCompositionSpike() {
     });
     const port: ValuePort = { read: () => value };
     return { instance: port, capabilities: { "fixture/value": port } };
-  }));
+  }, scoped);
   const composition = await compileComposition({ declarations: [declaration], profile: {
     kind: "get-modular.composition-profile", schemaVersion: 1, profileId: "fixture/public-spike",
     roots: [declaration.moduleId], selections: [{ moduleId: declaration.moduleId,

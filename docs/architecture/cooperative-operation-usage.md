@@ -24,7 +24,7 @@ corrects the complete invocation-refusal vocabulary; see the
 [migration and change log](#private-03-migration-and-change-log) and the
 [exact installed recipe](#install-and-exercise-the-retained-private-03-archive).
 The [retained private 0.2.0 archive and receipts](../../tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/README.md)
-and its [historical tutorial](../tutorials/first-live-update.md) remain unchanged.
+and its [historical tutorial](https://github.com/agent-teams-ai/live-module-updates/blob/afcb2273e6ab8bf9ae3b7ac716b7c65e9d85a252/docs/tutorials/first-live-update.md) remain unchanged.
 The retained 0.1.0 archive does not provide `firstPublication`; its historical
 installed recipe remains usable. The [foundation plan](../reference/lmu-pre-adoption-foundation-implementation-plan.md)
 owns the current source, review and delivery record; the
@@ -32,9 +32,10 @@ owns the current source, review and delivery record; the
 preserves its earlier results. Each delivery binds its source and merged
 retention commit separately; source version alone does not identify the archive.
 
-For the shortest current runnable path, follow the
-[private 0.3 installed example](#install-and-exercise-the-retained-private-03-archive).
-It uses the ordinary installed package and the existing consumer example. Return
+For a first ordinary installed TEST, follow the
+[0.6.0 tutorial](../tutorials/first-live-update.md). The
+[private 0.3 installed example](#install-and-exercise-the-retained-private-03-archive)
+is a separate historical reproduction. Return
 here for Host obligations, [incident actions](#diagnosing-and-recovering-an-operation)
 and [dependency upgrades](#support-and-independent-consumer-upgrades).
 

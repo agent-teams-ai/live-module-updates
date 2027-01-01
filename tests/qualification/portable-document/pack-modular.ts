@@ -8,7 +8,7 @@ import { adapterSources, packagePaths } from "./package-inventory.ts";
 import { instrumentConstructionHost } from "./construction-controls.ts";
 import { evidenceRoot, fixtureRoot, packArtifact, run, sha256, verifyPackageBytes, type packConsumer } from "./pack-consumer.ts";
 
-const publicVersions = { core: "0.8.0", assembly: "0.8.0", resources: "0.2.2", conformance: "0.5.2" } as const;
+const publicVersions = { core: "0.9.0", assembly: "0.9.0", resources: "0.3.0", conformance: "0.7.0" } as const;
 const runtimeNames = ["@fixture/portable-document", "@fixture/portable-document-gm",
   "@get-modular/core", "@get-modular/assembly", "@get-modular/resources"] as const;
 const inventory = [...runtimeNames, "@get-modular/conformance"].map(name => "node_modules/" + name).sort();

@@ -8,8 +8,10 @@ import test from "node:test";
 import { contractVarianceRejections } from "./contract-variance-cases.ts";
 import { replayEmittedConsumer } from "./emitted-consumer-baseline.ts";
 import { loadFrozenConsumerInput, type FrozenConsumerInput } from "./frozen-consumer-input.ts";
-import { qualifyFirstLiveUpdateGuide } from "./first-live-update-guide.ts";
+import { qualifyFirstLiveUpdateGuide, qualifyPublicFirstGuide } from "./first-live-update-guide.ts";
+import { assertInstalledCompilerPaths, classifyFrozenDeclarations } from "./installed-compiler-paths.ts";
 import { compiler, compilerVersion, digest, evidence, nativeNodeVersions, object, pack, root, run } from "./pack-operation.ts";
+import { selectPackedResourcesPeer } from "./packed-resources-peer.ts";
 
 function compilerDiagnostics(output: string) {
   const diagnostics = [...output.matchAll(/^([^\r\n]+\.ts)\((\d+),\d+\): error (TS\d+):/gmu)]
@@ -102,7 +104,7 @@ async function retainedArtifact(input: RetainedInput): Promise<Artifact> {
 }
 
 function install(consumer: string): void {
-  run("npm", ["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund"], consumer);
+  run("npm", ["install", "--offline", "--strict-peer-deps", "--engine-strict", "--ignore-scripts", "--no-audit", "--no-fund"], consumer);
 }
 async function verifyInstalled(consumer: string, artifact: Artifact): Promise<void> {
   const lock = object(JSON.parse(await readFile(join(consumer, "package-lock.json"), "utf8")));
@@ -130,9 +132,7 @@ async function copyConsumerSource(consumer: string, filename: string, imported: 
 
 function compileConsumer(consumer: string, configuration: string, sources: readonly string[], entry: string): readonly string[] {
   const listed = run(compiler, ["-p", configuration, "--listFiles"], consumer).split(/\r?\n/u).filter(path => path.length > 0);
-  assert.ok(listed.includes(join(consumer, "node_modules/live-module-updates/dist", entry)), "compiler did not consume the installed public declarations");
-  assert.deepEqual(listed.filter(path => !/\.d\.[cm]?ts$/u.test(path)).toSorted(), sources.map(path => join(consumer, path)).toSorted(),
-    "compiler consumed implementation source outside the isolated consumer");
+  assertInstalledCompilerPaths(listed, consumer, sources, entry);
   return listed;
 }
 
@@ -171,13 +171,7 @@ async function frozenDeclarations(consumer: string, listed: readonly string[]): 
   const requireCompiler = createRequire(await realpath(join(root, "node_modules/typescript/package.json")));
   const nativePackage = requireCompiler.resolve("@typescript/typescript-" + process.platform + "-" + process.arch + "/package.json");
   const compilerLib = join(dirname(nativePackage), "lib");
-  const installed = join(consumer, "node_modules/live-module-updates/dist") + sep;
-  return listed.filter(path => /\.d\.[cm]?ts$/u.test(path)).map(path => {
-    if (path.startsWith(installed)) { return "installed/" + path.slice(installed.length); }
-    assert.ok(dirname(path) === compilerLib && /^lib\.(?:es[\w.]*|decorators(?:\.legacy)?)\.d\.ts$/u.test(basename(path)),
-      "frozen consumer admitted an unexpected declaration: " + path);
-    return "compiler/" + basename(path);
-  });
+  return classifyFrozenDeclarations(consumer, listed, compilerLib);
 }
 
 async function qualifyFrozenConsumer(consumer: string, destination: string, artifact: Artifact,
@@ -350,8 +344,11 @@ await test("packed ordinary root and optional Resources entry work in separate a
     const peerStage = join(temporary, "registry-peer");
     // pnpm deduplicates identical bytes as hardlinks; stage ordinary files for npm pack/install.
     await cp(peerRoot, peerStage, { recursive: true });
-    const peer = await pack(peerStage, temporary);
+    const peer = { ...await pack(peerStage, temporary), version: "0.3.0" };
+    const currentPeerManifest = object(JSON.parse(await readFile(join(peerStage, "package.json"), "utf8")));
+    assert.equal(currentPeerManifest["version"], peer.version, "current Resources development cohort");
     for (const artifact of [fresh, retained, retainedCurrent]) {
+      const selectedPeer = await selectPackedResourcesPeer(artifact.kind, peer, root);
       const destination = artifact.kind === "current" ? evidence : join(evidence, artifact.kind + "-consumer");
       await mkdir(destination, { recursive: true });
       assert.ok(artifact.files.includes("dist/index.js") && artifact.files.includes("dist/index.d.ts"));
@@ -365,12 +362,17 @@ await test("packed ordinary root and optional Resources entry work in separate a
         const consumer = join(temporary, artifact.kind, kind);
         await mkdir(consumer, { recursive: true });
         const dependencies: Record<string, string> = { "live-module-updates": "file:" + artifact.path };
-        if (kind === "resources") { dependencies["@get-modular/resources"] = "file:" + peer.path; }
+        if (kind === "resources") { dependencies["@get-modular/resources"] = "file:" + selectedPeer.path; }
         await writeFile(join(consumer, "package.json"), JSON.stringify({ name: "lmu-installed-" + kind, private: true, type: "module", dependencies }));
         install(consumer);
         const lock = object(JSON.parse(await readFile(join(consumer, "package-lock.json"), "utf8")));
         const packages = object(lock["packages"]);
         assert.deepEqual(Object.keys(packages).toSorted(), ["", ...(kind === "resources" ? ["node_modules/@get-modular/resources"] : []), "node_modules/live-module-updates"]);
+        if (kind === "resources") {
+          const installedPeer = object(packages["node_modules/@get-modular/resources"]);
+          assert.equal(installedPeer["version"], selectedPeer.version);
+          assert.equal(installedPeer["integrity"], selectedPeer.integrity);
+        }
         await verifyInstalled(consumer, artifact);
         const filename = kind === "ordinary" ? "consumer-contract.ts" : "consumer-" + kind + ".ts";
         const imported = kind === "ordinary" ? "../../src/index.ts" : "../../src/" + kind + ".ts";
@@ -438,20 +440,26 @@ await test("packed ordinary root and optional Resources entry work in separate a
       });
       if (artifact.kind === "retained-current") {
         assert.ok(artifact.input.kind === "retained-archive");
-        observations["tutorial"] = qualifyFirstLiveUpdateGuide(await readFile(join(root, "docs/tutorials/first-live-update.md"), "utf8"), {
+        const historicGuide = await readFile(join(root, "tests/module/fixtures/lmu/67bea1f3b8a914e9fa10e649191bf61c4f86299a/first-live-update-afcb2273.md"), "utf8");
+        assert.equal(digest(historicGuide), "8b96ac5d0b16e8261178c3ec1ded15d73735e267766f8324f631b0cc52aa8db0", "historical guide bytes changed");
+        observations["tutorial"] = qualifyFirstLiveUpdateGuide(historicGuide, {
           sha256: artifact.sha256, integrity: artifact.integrity, archiveBytes: (await readFile(artifact.path)).length,
           publishedUrl: artifact.input.publishedUrl, archiveFilename: basename(artifact.path),
           exampleCommit: retainedCurrentInput.sourceCommit, nodeVersions: nativeNodeVersions,
           ordinary: observations["ordinary"], publication: observations["publication"], testing: observations["testing"],
         });
       }
+      if (artifact.kind === "current") {
+        observations["publicTutorial"] = await qualifyPublicFirstGuide(
+          await readFile(join(root, "docs/tutorials/first-live-update.md"), "utf8"));
+      }
       await cp(artifact.path, join(destination, basename(artifact.path)));
-      if (artifact.kind !== "retained-current") { await cp(peer.path, join(destination, basename(peer.path))); }
+      if (artifact.kind !== "retained-current") { await cp(selectedPeer.path, join(destination, basename(selectedPeer.path))); }
       await writeFile(join(destination, "packed-consumers.json"), JSON.stringify({
         source: process.env["QUALIFICATION_SOURCE_SHA"] ?? "local-unpublished", node: process.version, compiler: actualCompiler,
         input: artifact.input,
         artifact: { filename: basename(artifact.path), sha256: artifact.sha256, integrity: artifact.integrity, files: artifact.files },
-        ...(artifact.kind === "retained-current" ? {} : { peer: { package: "@get-modular/resources", version: "0.2.2", filename: basename(peer.path), sha256: peer.sha256 } }),
+        ...(artifact.kind === "retained-current" ? {} : { peer: { package: "@get-modular/resources", version: selectedPeer.version, filename: basename(selectedPeer.path), sha256: selectedPeer.sha256 } }),
         rootLockSha256: digest(await readFile(join(root, "pnpm-lock.yaml"))), observations,
       }, null, 2) + "\n");
     }
