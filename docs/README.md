@@ -12,6 +12,8 @@ a stable plugin SDK nor product admission.
 
 **Agent starting point:** use the [module authoring and live-replacement reference](architecture/agent-module-reference.md) to select ordinary, GM, signed or native ownership, then the [usage runbooks and maintenance policy](architecture/cooperative-operation-usage.md). The [adoption programme](reference/lmu-adoption-programme.md) retains completed W0–W8; the [scale and continuity ledger](reference/lmu-scale-and-continuity-plan.md#11-acceptance-and-review-ledger) owns the delivered scale increment and current private delivery evidence.
 
+**Modular live adoption:** use the [synthetic adoption plan](plans/modular-live-adoption.md) for the L1–L5 author route, generation continuity, recovery and the optional preparation-stop experiment. This plan complements the existing operation and foundation plans; it does not claim production adoption.
+
 **Current implementation:** section 15 of the
 [pre-adoption foundation plan](reference/lmu-pre-adoption-foundation-implementation-plan.md)
 owns the browser durable authority, shared recovery and exact delivery record. Its earlier
