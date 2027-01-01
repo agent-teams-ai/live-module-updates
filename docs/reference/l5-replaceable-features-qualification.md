@@ -74,7 +74,7 @@ physical owner per acquisition is retained (the LMU runtime owner after
 ## L5.4 — State, rights and lifetime continuity
 
 Observed in the Format-only case on the cohort above, in Node and in Chromium:
-an A call held inside the write path completes with its original A pair
+an A call held inside an admitted A invocation completes with its original A pair
 (`Document r7` / `seed`) after B is published, while a new call enters B
 (`[Document r7]` / `> seed`); a call split across publication returns the mixed
 pair and is rejected by the handwritten oracle; the completion snapshot reports
@@ -97,10 +97,29 @@ machine is introduced.
 
 ## L5.6 — Independent author route
 
-The installed tutorial carries the first-Host route (A returns 42, the
-incompatible candidate is refused, B returns 63). Independent first-author
-observations and any missing guide links are recorded with this work; the
-Projects three-mode route remains pending with its GM owner as in L5.2.
+The installed tutorial carries the first-Host route. An independent first-Host
+author received only the tutorial text and an empty directory, without
+repository source, a solution or reviewer answers. On Node v26.15.1 with the
+public `live-module-updates@0.6.0` package it observed
+`{"A":42,"incompatible":"refused","B":63}` for the example and
+`Passed 8 authority laws` for the kit, matching the guide.
+
+The obstacles it reported, in the order encountered:
+
+- the sibling architecture references linked from the tutorial are absent when
+  only the tutorial is provided;
+- the guide gives no route to add a new "C" implementation returning 84; it
+  mentions `candidate('C')` only as the successor in the authority kit;
+- the limit values are shown without explanation;
+- the runtime API (`startUpdate`, `completion`, `inspect`, `close`) is shown
+  but not documented;
+- unknown-publication reconciliation and `lookup` have no worked example;
+- the parameter alias in the compatibility check is the only protection against
+  shadowing the exported `candidate` helper.
+
+Not claimed: an independent feature author adding the second Format
+implementation, and the synthetic Projects client in static, off and live
+modes (GM-owned, as in L5.2).
 
 ## Limits
 

@@ -13,7 +13,7 @@ type Call = Readonly<{ kind: "render" | "title" | "body"; document: DocumentInpu
 type Reply = Readonly<{ kind: "render"; title: string; body: string }>
   | Readonly<{ kind: "title"; title: string }> | Readonly<{ kind: "body"; body: string }>;
 type InvokeContext = Parameters<ModuleEntry<readonly [Call], Reply>>[0];
-type Counters = { A: number; B: number; C: number };
+type Counters = { A: number; B: number };
 type Preparation = ReturnType<typeof createResourcesPreparation<readonly [Call], Reply>>;
 type Custody = ReturnType<Preparation["open"]>;
 type Requests = Readonly<Record<"A" | "B" | "C", UpdateRequest>>;
@@ -23,6 +23,7 @@ interface Session {
   readonly document: DocumentInput;
   readonly requests: Requests;
   readonly factoryCalls: Counters;
+  readonly invalidPreparations: { count: number };
   readonly builds: { neighbor: number };
   neighbor: { read: () => DocumentInput };
   runtime?: UpdateRuntime<readonly [Call], Reply> | undefined;
@@ -102,10 +103,11 @@ function formatInvoke(environment: NativeEnvironment, document: DocumentInput, i
   };
 }
 
-function createPreparation(environment: NativeEnvironment, document: DocumentInput, factoryCalls: Counters) {
+function createPreparation(environment: NativeEnvironment, document: DocumentInput, factoryCalls: Counters,
+  invalidPreparations: { count: number }) {
   return createResourcesPreparation<readonly [Call], Reply>(async (context, resources: Resources) => {
     const id = context.request.candidate.generationId;
-    if (id === "C") { factoryCalls.C++; }
+    if (id !== "A" && id !== "B") { invalidPreparations.count++; }
     requireFact(id === "A" || id === "B", "format-only.selected-provider");
     const plan = await prepareFormatGroup(id, factoryCalls);
     await resources.setup(environment.delivery(id));
@@ -125,7 +127,8 @@ function formatClient(active: UpdateRuntime<readonly [Call], Reply>) {
 }
 
 async function startRuntime(session: Session): Promise<UpdateRuntime<readonly [Call], Reply>> {
-  const preparation = createPreparation(session.environment, session.document, session.factoryCalls);
+  const preparation = createPreparation(session.environment, session.document, session.factoryCalls,
+    session.invalidPreparations);
   const owner = preparation.open({ domainId: session.environment.authority.read().domainId,
     request: session.requests.A, baseline: session.environment.authority.read() });
   session.owner = owner;
@@ -149,7 +152,7 @@ async function refuseInvalidCandidate(session: Session, active: UpdateRuntime<re
   const denied = await invalid.handle.completion;
   requireFact(denied.planning.status === "refused", "format-only.invalid-planning");
   requireFact(denied.preparation.status === "not-started", "format-only.invalid-not-started");
-  requireFact(session.factoryCalls.C === 0, "format-only.invalid-no-factory");
+  requireFact(session.invalidPreparations.count === 0, "format-only.invalid-not-prepared");
   requireFact(!session.environment.acquired().includes("C"), "format-only.invalid-no-acquisition");
   requireFact(session.environment.authority.publicationCalls() === 0, "format-only.invalid-no-publication");
 }
@@ -275,7 +278,8 @@ export async function qualifyFormatOnly(create: EnvironmentFactory) {
   const neighborScope = createScope({ name: "format-only-neighbor" });
   const document: DocumentInput = Object.freeze({ revision: 7, text: "seed" });
   const requests: Requests = { A: request("A"), B: request("B"), C: request("C", "2") };
-  const session: Session = { environment, document, requests, factoryCalls: { A: 0, B: 0, C: 0 },
+  const session: Session = { environment, document, requests, factoryCalls: { A: 0, B: 0 },
+    invalidPreparations: { count: 0 },
     builds: { neighbor: 0 }, neighbor: { read: () => document }, runtimeClosed: false, neighborClosed: false };
   const failures: unknown[] = [];
 
