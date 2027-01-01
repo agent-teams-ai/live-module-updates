@@ -4,10 +4,11 @@ import { cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/pr
 import { tmpdir } from "node:os";
 import { basename, join, relative } from "node:path";
 import { javascriptInventory } from "./operation-fixture.ts";
-import { prepareDocumentAuthorPackage, readEfRetainedInputs, stageRegistryPackage } from "./ef-package-fixture.ts";
+import { prepareDocumentAuthorPackage, readEfRetainedInputs } from "./ef-package-fixture.ts";
 import { isolateEfPointEvidence, retainEfPointTestCohort, selectEfPointInputs } from "./ef-point-cohort.ts";
 import { readCandidateInputs } from "./ef-candidate-inputs.ts";
 import { compiler, compilerVersion, digest, evidence, object, pack, root, run } from "./pack-operation.ts";
+import { postgresRetainedArchives } from "./postgres-retained-cohort.ts";
 
 const sources = ["authority.ts", "protocol.ts", "history.ts", "infrastructure.ts", "process-fixture.ts", "host.ts", "host-close.ts", "laws.ts", "exclusive-ingress.ts",
   "installed-contract.ts", "installed-owner.ts", "artifact-generation.ts", "artifact-loader.ts", "signed-document-composition.ts", "management.ts", "management-wire.ts", "management-ingress.ts", "cohort-owner.ts", "cohort-wire.ts", "cohort-proxy.ts",
@@ -120,11 +121,9 @@ export async function preparePostgresFixture() {
     const ef = await readEfRetainedInputs();
     const candidate = await readCandidateInputs();
     const author = await prepareDocumentAuthorPackage(temporary);
-    const resources = await stageRegistryPackage("@get-modular/resources", "0.2.2", temporary);
-    const core = await stageRegistryPackage("@get-modular/core", "0.8.0", temporary);
-    const assembly = await stageRegistryPackage("@get-modular/assembly", "0.8.0", temporary);
+    const retainedGm = await postgresRetainedArchives(root);
     const pointInputs = await selectEfPointInputs(temporary, [...ef.archives, ...candidate.archives]);
-    const inputs = [...pointInputs.archives, author.archive, resources, core, assembly];
+    const inputs = [...pointInputs.archives, author.archive, ...retainedGm];
     const consumer = join(temporary, "consumer"); await mkdir(consumer);
     await writeFile(join(consumer, "package.json"), JSON.stringify({ name: "postgres-authority-reference", private: true, type: "module",
       dependencies: { "live-module-updates": "file:" + archive,
