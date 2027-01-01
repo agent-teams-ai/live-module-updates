@@ -10,7 +10,7 @@ starter package, or claim that every target profile is qualified.
 **Contract-first continuation (2026-12-14).** Read the [current six-lane
 programme and contract gates](../plans/competitive-extension-implementation-plan.md#14-contract-first-live-evolution-foundation--2026-12-14)
 before designing a new independently replaceable component. Use the published
-LMU 0.5.0 and adopted GM contracts for the qualified profile; select explicit
+LMU 0.6.0 and adopted GM contracts for the qualified profile; select explicit
 capability, activation-domain and state/effect owners before implementation.
 The shared identity/lifecycle matrix and G0/U0/A0 design packets let an agent
 prepare compatible seams now. A proposed browser install, renderer, product
@@ -22,8 +22,8 @@ lifecycle or second generic updater.
 
 For a first installed A → B, follow
 [your first live update](../tutorials/first-live-update.md). It uses the ordinary
-public package, a useful invocation, a held A call, new B admission, exact owner
-cleanup and close. Its in-process owner teaches the contract; the native routes
+public package, useful A and B invocations, an incompatible candidate refusal
+and close. Its in-process owner teaches the contract; the native routes
 below supply their own resource, platform and recovery evidence.
 
 Choose the next reference for the boundary you actually need. These are
@@ -32,7 +32,7 @@ complementary routes with explicit owners and package pins:
 | Task | Owning route and prerequisites |
 | --- | --- |
 | Add a module to an existing qualified Host | [Module entry path](../tutorials/first-live-update.md#choose-the-work-you-actually-own), then the Host's accepted capability and retained-access contracts. Implement the typed entry/preparation seam and exact ownership; reuse its coordinator. [Portable Document](../../tests/qualification/portable-document/README.md) shows domain behavior, typed ports and ordinary GM composition under its own accepted profile. |
-| Build the first ordinary LMU Host | [First live update](../tutorials/first-live-update.md), then the [three Host ports](cooperative-operation-usage.md#the-three-host-ports) and [authority contract kit](cooperative-operation-usage.md#qualifying-an-actual-authority-integration). Use the pinned archive and supported Node/compiler; optional GM/EF/native infrastructure is not a prerequisite. |
+| Build the first ordinary LMU Host | [First live update](../tutorials/first-live-update.md), then the [three Host ports](cooperative-operation-usage.md#the-three-host-ports) and [authority contract kit](cooperative-operation-usage.md#qualifying-an-actual-authority-integration). Use the pinned package and supported Node/compiler; optional GM/EF/native infrastructure is not a prerequisite. |
 | Decide capability semantics, input/result ownership or business retry before authoring modules | [Installed author decisions](cooperative-operation-usage.md#author-decisions-exercised-by-the-installed-examples) and its single executable workload cover meaningful units, bound steps, detached DTOs, mixed domains, preparation basis and receiver-owned replay. |
 | Add an independent domain to an existing Host integration | [Domain entry path](../tutorials/first-live-update.md#choose-the-work-you-actually-own) and the [initial-owner/domain contract](cooperative-operation-usage.md#constructing-and-transferring-the-initial-owner). Reuse qualified construction with distinct authority/state and limits; qualify sibling work and exact teardown. Domain count, coherent closure size and history per coordinator are separate workloads. |
 | Replace a complete GM-built capability | [Composed Document](../../tests/qualification/composed-document/README.md): one Host-owned LMU runtime and Document/Format/Export/Summary closure; held work and actual resources in independent Node/Chromium Hosts. Use that reference's accepted GM/Resources cohort. |
@@ -64,11 +64,10 @@ quality profile.
 
 ## Contract-first author checklist
 
-Use the published [LMU 0.5.0](https://www.npmjs.com/package/live-module-updates/v/0.5.0)
+Use the published [LMU 0.6.0](https://www.npmjs.com/package/live-module-updates/v/0.6.0)
 and the consumer's exact qualified GM cohort for the ordinary trusted
-profile. The [release receipt](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49307751613)
-and [resulting-main qualification](https://github.com/agent-teams-ai/live-module-updates/pull/80#issuecomment-7685403044)
-establish those specific providing bytes. They do not admit a new product.
+profile. The linked tutorial pins the installed artifact; its TEST result does
+not qualify another Host or admit a new product.
 
 For a new semantic feature, expose the smallest useful port owned by that
 feature. Static callers can invoke its implementation directly. At an actual
