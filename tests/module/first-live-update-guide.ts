@@ -127,6 +127,54 @@ export function qualifyFirstLiveUpdateGuide(guide: string, input: FirstLiveUpdat
     controls, rowOrderAndWhitespace: "passed", publishedHttpsReplay: "not-performed-by-this-check" };
 }
 
+/** Exercise the tutorial handler; every rewrite must match once or the gate fails. */
+export async function qualifyTutorialCloseCustody(directory: string, example: string,
+  options: { readonly compilerPath?: string; readonly typeRoots?: string } = {}): Promise<void> {
+  const instrumented = replaceOnce(example, "let operationError: unknown;\ntry {", `let operationError: unknown;
+const savedDispose = memory.dispose;
+memory.dispose = () => { globalThis.__disposeCount++; savedDispose(); };
+globalThis.__runtime = runtime; globalThis.__authority = memory;
+try {`);
+  const close = "    closed = await runtime.close();";
+  const inspect = "    ownershipReleased = runtime.inspect().ownershipReleased;";
+  const cleanup = "close: async () => ({ complete: true, settled: true, debts: [] })";
+  const useful = "  console.log(JSON.stringify({ A: before.value, incompatible: rejection.planning.status, B: after.value }));";
+  const files: string[] = ["authority.ts", "example.ts", "laws.ts", "close-custody-probe.mts"];
+  for (const mode of ["incomplete", "reject", "throw", "inspect"] as const) {
+    for (const withOperation of [false, true]) {
+      let source = replaceOnce(instrumented, "release: async () => ({ complete: true, settled: true, debts: [] })",
+        "release: async () => { globalThis.__releaseA++; return { complete: true, settled: true, debts: [] }; }");
+      source = replaceOnce(source, cleanup,
+        "close: async () => { globalThis.__closeB++; return { complete: !globalThis.__failCleanup, settled: true, debts: [] }; }");
+      if (mode === "incomplete") {
+        source = replaceOnce(source, close, close + "\n    globalThis.__closeResult = closed;");
+      } else if (mode === "reject") {
+        source = replaceOnce(source, close, "    closed = await Promise.reject(globalThis.__closeFailure);");
+      } else if (mode === "throw") {
+        source = replaceOnce(source, close, "    closed = await (() => { throw globalThis.__closeFailure; })();");
+      } else {
+        source = replaceOnce(source, close, close + "\n    globalThis.__closeResult = closed;");
+        source = replaceOnce(source, inspect, "    throw globalThis.__inspectionFailure;");
+      }
+      if (withOperation) source = replaceOnce(source, useful, "  throw globalThis.__operationFailure;");
+      const name = `close-${mode}-${Number(withOperation)}.ts`;
+      files.push(name);
+      await writeFile(join(directory, name), source);
+      if (mode === "inspect" && !withOperation) {
+        const failure = "    throw new IncompleteCloseError(runtime, memory, { status: 'inspection-failed', result: closed, error }, operationError);";
+        files.push("close-mutant.ts");
+        await writeFile(join(directory, "close-mutant.ts"), replaceOnce(source, failure, "    memory.dispose();\n" + failure));
+      }
+    }
+  }
+  const probe = await readFile(join(root, "tests/module/first-live-update-close-probe.mts"), "utf8");
+  await writeFile(join(directory, "close-custody-probe.mts"), replaceOnce(probe, 'from "../../src/index.ts"', 'from "live-module-updates"'));
+  run(options.compilerPath ?? compiler, ["--noEmit", "--strict", "--target", "es2024", "--module", "nodenext",
+    "--moduleResolution", "nodenext", "--allowImportingTsExtensions", "--types", "node", "--typeRoots",
+    options.typeRoots ?? join(root, "node_modules/@types"), ...files], directory);
+  assert.match(run(process.execPath, ["close-custody-probe.mts"], directory), /close custody: eight cases and disposal mutant passed/u);
+}
+
 // Execute exactly the documented source blocks against the retained public npm bytes.
 export async function qualifyPublicFirstGuide(guide: string) {
   const text = guide.replaceAll("\r\n", "\n");
@@ -177,6 +225,7 @@ export async function qualifyPublicFirstGuide(guide: string) {
     const useful = JSON.parse(checkedRun(process.execPath, ["example.ts"])) as unknown;
     assert.deepEqual(useful, { A: 42, incompatible: "refused", B: 63 });
     assert.equal(checkedRun(process.execPath, ["laws.ts"]).trim(), "Passed 8 authority laws");
-    return { status: "passed", guideSha256: digest(guide), archiveSha256: digest(bytes), integrity, useful, authorityLaws: 8, commands };
+    await qualifyTutorialCloseCustody(directory, examples);
+    return { status: "passed", guideSha256: digest(guide), archiveSha256: digest(bytes), integrity, useful, authorityLaws: 8, closeCustody: "passed", commands };
   } finally { await rm(directory, { recursive: true, force: true }); }
 }
