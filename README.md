@@ -303,6 +303,16 @@ mandatory Effect.
 
 ## Implementation discipline
 
+For a development checkout, use a Node version supported by `package.json`
+and pnpm 11.28.10. Install the locked graph with the same command as CI:
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts --engine-strict --strict-peer-dependencies
+```
+
+This intentionally skips dependency lifecycle scripts. A bare frozen install
+can fail on pnpm's unapproved-build check for an optional toolchain dependency.
+
 Production source adopts the complete immutable standard through the
 [single FMS profile](architecture/feature-module-profile.json),
 [ADR-0002](docs/decisions/0002-production-source-adoption.md) and
