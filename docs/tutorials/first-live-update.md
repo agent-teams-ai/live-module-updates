@@ -137,6 +137,22 @@ const runtime = createUpdateRuntime<readonly [number], number>({
     close: async () => ({ complete: true, settled: true, debts: [] }) }) },
   limits: { maxAttempts: 4, maxCandidates: 1, maxRetainedPredecessors: 1, maxActiveWork: 4 },
 });
+class IncompleteCloseError extends Error {
+  readonly runtimeOwner: typeof runtime;
+  readonly authorityOwner: typeof memory;
+  readonly closeOutcome:
+    | { readonly status: 'failed'; readonly error: unknown }
+    | { readonly status: 'incomplete'; readonly result: Awaited<ReturnType<typeof runtime.close>> }
+    | { readonly status: 'inspection-failed'; readonly result: Awaited<ReturnType<typeof runtime.close>>; readonly error: unknown };
+  constructor(runtimeOwner: typeof runtime, authorityOwner: typeof memory,
+    closeOutcome: IncompleteCloseError['closeOutcome'], cause: unknown) {
+    super('runtime close incomplete; retain both owners for recovery', { cause });
+    this.runtimeOwner = runtimeOwner;
+    this.authorityOwner = authorityOwner;
+    this.closeOutcome = closeOutcome;
+  }
+}
+let operationError: unknown;
 try {
   const before = await runtime.invoke(21);
   if (before.status !== 'returned' || before.value !== 42) throw new Error('A did not return 42');
@@ -151,10 +167,26 @@ try {
   const after = await runtime.invoke(21);
   if (after.status !== 'returned' || after.value !== 63) throw new Error('B did not return 63');
   console.log(JSON.stringify({ A: before.value, incompatible: rejection.planning.status, B: after.value }));
+} catch (error) {
+  operationError = error;
+  throw error;
 } finally {
-  const closed = await runtime.close();
+  let closed: Awaited<ReturnType<typeof runtime.close>>;
+  try {
+    closed = await runtime.close();
+  } catch (error) {
+    throw new IncompleteCloseError(runtime, memory, { status: 'failed', error }, operationError);
+  }
+  let ownershipReleased: boolean;
+  try {
+    ownershipReleased = runtime.inspect().ownershipReleased;
+  } catch (error) {
+    throw new IncompleteCloseError(runtime, memory, { status: 'inspection-failed', result: closed, error }, operationError);
+  }
+  if (!closed.complete || !ownershipReleased) {
+    throw new IncompleteCloseError(runtime, memory, { status: 'incomplete', result: closed }, operationError);
+  }
   memory.dispose();
-  if (!closed.complete) throw new Error('runtime close incomplete');
 }
 ```
 
@@ -179,8 +211,16 @@ node laws.ts
 
 The useful example prints `{"A":42,"incompatible":"refused","B":63}`;
 the kit prints `Passed 8 authority laws`. An incompatible contract is refused
-before preparation. The `finally` block closes the runtime before disposing the
-memory authority. A complete close here proves only this TEST's cleanup.
+before preparation. The `finally` block disposes the memory authority only after
+the runtime reports complete closure and released ownership. An incomplete close
+throws an error that retains both owners, the close report or failure, an
+inspection failure if present, and the original operation error, if any; it
+does not retry cleanup. A real Host must
+catch that error in a long-lived owner, retain those references and decide how
+to inspect and recover them. This
+standalone process exits on an uncaught error and loses its in-memory state, so
+it is not a recovery implementation. Do not expose the retained owners to
+untrusted clients. A complete close here proves only this TEST's cleanup.
 
 For a real Host, distinguish a definite refusal from an unknown publication:
 reconcile the original attempt through its authority rather than retrying it as
