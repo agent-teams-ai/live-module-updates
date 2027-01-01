@@ -41,7 +41,9 @@ npm install live-module-updates@0.6.0
 Published 0.4.0 used the earlier PostgreSQL `open` API. Retained candidate
 archives from [Native library checks](https://github.com/agent-teams-ai/live-module-updates/actions/workflows/ci.yml)
 remain historical evidence: verify their exact source, attempt and archive
-provenance before replaying them. Select first creation only during explicit
+provenance before replaying them. The [retained candidate instructions](https://github.com/agent-teams-ai/live-module-updates/blob/241610974d43b5c093249b03b5ae98905398dedf/README.md#start-with-one-useful-update)
+describe selecting the matching run and attempt and verifying its archive
+digests. Select first creation only during explicit
 installation. A missing or failed reopen must fail without creating a
 replacement. Attach the stored candidate before serving and keep the original
 update handle through unknown publication and cleanup.
