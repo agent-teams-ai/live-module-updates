@@ -209,9 +209,6 @@ node example.ts
 node laws.ts
 ```
 
-The two later sections add `next.ts` and `unknown.ts`; add them to the same
-`tsc` command and run them with `node`.
-
 The useful example prints `{"A":42,"incompatible":"refused","B":63}`;
 the kit prints `Passed 8 authority laws`. An incompatible contract is refused
 before preparation. The `finally` block disposes the memory authority only after
@@ -282,10 +279,15 @@ try {
 }
 ```
 
-Run it with `node next.ts`. The useful result is `{"C":84}`: the new generation
-was admitted, published and served the next call with the same client code. A
-real candidate follows the same shape: its declaration binds the new
-implementation and `preparation.open` returns the complete prepared closure.
+Add `next.ts` to the same strict `tsc` command and run it with `node next.ts`.
+The useful result is `{"C":84}`: the new generation was admitted, published
+and served the next call with the same client code. A real candidate follows
+the same shape: the `preparation.open(context)` you supply prepares its invoke
+and you select it through the same `startUpdate` request; no client code
+changes. Both later examples keep close handling abbreviated: they dispose the
+memory authority only when the runtime reports a complete close and released
+ownership, without repeating the `IncompleteCloseError` handling of
+`example.ts`.
 
 ## Resolve an unknown publication
 
@@ -332,7 +334,7 @@ try {
 }
 ```
 
-Run `node unknown.ts`; it prints
+Add `unknown.ts` to the same `tsc` command and run `node unknown.ts`; it prints
 `{"first":"unknown","reconciled":"committed","B":63}`. `reconcile()` answered
 the original request from the authority, `completion` then reported the
 original publication as committed, and new calls entered B. The other traits

@@ -19,8 +19,8 @@ package, plugin admission or a second Host.
 
 The cohort is GM main `d3795123d463a28bc264f220b32aeda24dbb109a` (tree
 `53096f38bc1b9e20efbbfb302e9eadeb487e8fdb`) and LMU main
-`44ff77c30c918ab7fdf703230fbb209d921d0d1e`, extended by the Format-only
-composed case in this record's PR. Later merges did not change the qualified
+`44ff77c30c918ab7fdf703230fbb209d921d0d1e`, with the Format-only composed
+case added in #96. Later merges did not change the qualified
 bytes: GM main `5303c6b73c4807de64451d2e27e0809cf8340121` has no change under
 `packages/` since `d3795123`, and LMU main
 `e07fe83ac310231e123aa21acdac8a568cb30ecf` adds only this record, the
