@@ -17,11 +17,13 @@ earlier [L1, L2 and L4 record](l1-l2-l4-cohort-qualification.md) keeps L1.1,
 L2.2 and L4.3.
 
 Cohort: Get Modular main
-`f181eba30001234af5d662c9c72ce75e37b8be6a` (after #310) and LMU main
-`79aa84c3af1986b854a48eb3448deb9dfa414234` (after #100). GM `packages/` differs
-from `5303c6b7` only in `packages/effect/tests` (no shipped file), and LMU
-`src/`, `package.json` and `pnpm-lock.yaml` are identical between `58e03be4`
-and `79aa84c3`. The canonical TEST archives of
+`f181eba30001234af5d662c9c72ce75e37b8be6a` (after #310) at the start of this
+run, and LMU main `79aa84c3af1986b854a48eb3448deb9dfa414234` (after #100). GM
+`packages/` differs from the archive source `5303c6b7` only in
+`packages/effect/tests` (no shipped file), and later main commits `c4189fe0`
+(#317) and `7ca0c9fd` (#319) keep that same diff. LMU `src/`, `package.json`
+and `pnpm-lock.yaml` are identical between `58e03be4` and `79aa84c3`. The
+canonical TEST archives of
 `transfer-2027-01-01/evidence/gm/cohort-20270102-5303c6b7` therefore stay the
 source build of both mains:
 
@@ -57,8 +59,10 @@ with Node v26.12.1, TypeScript 7.0.2 and PostgreSQL 19.0
 ## L1.2 — One live root and stable facade
 
 The installed complete-operation campaign passed all 30 Host cases in Node and
-in Chromium, plus the six named library defects and six faulty Host profiles
-per target. The installed composed campaign passed 82 cases in Node and 82 in
+in Chromium, plus six negative cases per target: four packed library defects
+(`split-selection`, `early-release`, `lost-publication-rejected`,
+`discard-original-debt`) and two faulty Host profiles (`receiver-guard-bypass`,
+`stable-name-removal`). The installed composed campaign passed 82 cases in Node and 82 in
 Chromium with eleven independent controls, and its coherent 259-entry document
 graph passed eight rows on Node.
 
@@ -91,8 +95,8 @@ and `initial cleanup debt is explicitly recoverable without an update handle`.
 Installed: `failed-preparation`, `late-preparation`, `unsupported-contract`
 (compatibility refused before evaluation), and `state-basis-change`,
 `schema-basis-change`, `grant-basis-change` (conditional publication against
-the final basis) passed in both targets. The six packed defects and the six
-faulty Host profiles were rejected by their exact oracles. In the composed
+the final basis) passed in both targets. The four packed library defects and
+two faulty Host profiles above were rejected by their exact oracles. In the composed
 campaign `partial-native-preparation`, `parent-close-during-preparation`,
 `captured-original-native-owner` and `failed-root-retains-recovery` passed in
 both targets, with Node/Chromium probing the actual file descriptor or DOM
@@ -133,10 +137,10 @@ claimed.
   `postgres-host-explicit-cleanup-retry-releases-original-descriptor` and
   `postgres-host-failed-initial-attachment-retains-cleanup-custody`.
 - Platform limit: the same PostgreSQL Host suite did not complete on macOS
-  arm64. Its first authority case timed out waiting for the fault-proxy
-  observation, so the PostgreSQL recovery observation stays Linux-only. This
-  is a test-harness difference, not a product failure; it was not changed in
-  this record.
+  arm64. Its first authority case timed out inside the 15 s native-observation
+  window, so the PostgreSQL recovery observation stays Linux-only. This is a
+  test-harness difference, not a product failure; it was not changed in this
+  record.
 
 ## L4.1 — Stop-of-preparation baseline
 
@@ -147,22 +151,22 @@ and resources tests, including `shutdown retains a late preparation and
 cleans its actual owner without publishing it`,
 `reentrant shutdown during inert open still captures and closes the real empty
 native owner` and `the real native scope retains late acquisition and
-preserves its actual close flight`. Installed,
-`parent-close-during-preparation`, `external-parent-held-shutdown`,
-`external-parent-cleanup-debt`, `late-preparation`,
+preserves its actual close flight`. Installed, `late-preparation` in the
+complete-operation campaign and `parent-close-during-preparation`,
+`external-parent-held-shutdown`, `external-parent-cleanup-debt`,
 `captured-original-native-owner`, `failed-root-retains-recovery` and
-`stream-held-shutdown` passed in Node and Chromium, so the borrowed store stays
-usable, no late publication occurs and the original close waits for
-settlement.
+`stream-held-shutdown` in the composed campaign passed in Node and Chromium, so
+the borrowed store stays usable, no late publication occurs and the original
+close waits for settlement.
 
 ## L4.2 — Private stop experiment
 
 Not re-verifiable on this cohort. The repository at `79aa84c3` contains no
-stop request in `src/`, and no branch in its history contains one
-(`git log --all -S stopPreparation` is empty). The historical private numbers
-(a 84/84 and 12/12 private stop exercise) came from an unmerged experimental
-branch with no code or record in main and are not claimed here. The
-experimental status and the contract decision stay with L4.3 and the owner.
+stop request in `src/`, and no branch in the repository history predating this
+record contains one. The historical private numbers (a 84/84 and 12/12 private
+stop exercise) came from an unmerged experimental branch with no code or
+record in main and are not claimed here. The experimental status and the
+contract decision stay with L4.3 and the owner.
 
 ## Limits
 
