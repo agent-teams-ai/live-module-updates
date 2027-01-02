@@ -12,6 +12,7 @@ import { qualifyConstructionRefusal, refusalNames } from "./construction-refusal
 import { qualifyIndependentDomains } from "./independent-domains.js";
 import { qualifyComponentParent } from "./component-parent-case.js";
 import { qualifyComponentComparison } from "./component-comparison-case.js";
+import { qualifyFormatOnly } from "./format-only-case.js";
 
 export interface CampaignOptions {
   readonly caseName?: string;
@@ -52,6 +53,9 @@ export async function runHostCases(create: EnvironmentFactory, artifacts: Artifa
     if (options.caseName === undefined || options.caseName === name) {
       rows.push({ name, outcome: "passed", result: await qualify(create, artifacts) });
     }
+  }
+  if (options.caseName === undefined || options.caseName === "format-only-replacement") {
+    rows.push({ name: "format-only-replacement", outcome: "passed", result: await qualifyFormatOnly(create) });
   }
   for (const law of nativeAuthorityCases(create)) {
     if (options.caseName !== undefined && options.caseName !== "authority-" + law.name) { continue; }
