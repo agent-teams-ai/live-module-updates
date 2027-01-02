@@ -13,7 +13,9 @@ summary: Executed L1.1, L2.2 and L4.3 observations, limits and remaining owners 
 This record holds the executed
 [modular live adoption plan](../plans/modular-live-adoption.md) observations for
 L1.1, L2.2 and L4.3 on one exact merged cohort. A TEST result is not production
-adoption, a published package, a plugin admission or a second Host.
+adoption, a published package, a plugin admission or a second Host. The
+[current cohort recheck](lmu-l1-l4-current-cohort-recheck.md) records L1.2,
+L2.1, L3.1, L3.3, L4.1 and L4.2 on the same lineage.
 
 The cohort is GM main `5303c6b73c4807de64451d2e27e0809cf8340121` (after #309,
 #312, #314 and #311) and LMU main
