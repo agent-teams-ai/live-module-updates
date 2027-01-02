@@ -17,14 +17,16 @@ borrowed store and a selected implementation changed while accepted work keeps
 its original generation. A TEST result is not production adoption, a published
 package, plugin admission or a second Host.
 
-The cohort is GM main `d3795123d463a28bc264f220b32aeda24dbb109a` (tree
+The cohort was first GM main `d3795123d463a28bc264f220b32aeda24dbb109a` (tree
 `53096f38bc1b9e20efbbfb302e9eadeb487e8fdb`) and LMU main
-`44ff77c30c918ab7fdf703230fbb209d921d0d1e`, with the Format-only composed
-case added in #96. Later merges did not change the qualified
-bytes: GM main `5303c6b73c4807de64451d2e27e0809cf8340121` has no change under
-`packages/` since `d3795123`, and LMU main
-`e07fe83ac310231e123aa21acdac8a568cb30ecf` adds only this record, the
-Format-only case and its test hooks after `44ff77c`.
+`44ff77c30c918ab7fdf703230fbb209d921d0d1e`, extended by the Format-only
+composed case in this record's PR. It is now GM main
+`5303c6b73c4807de64451d2e27e0809cf8340121` and LMU main
+`e07fe83ac310231e123aa21acdac8a568cb30ecf`; GM `packages/` is unchanged
+between those commits and the LMU archive rebuilt from `e07fe83` matches
+`dbb47f08…` byte for byte. The
+[L1, L2 and L4 cohort qualification](l1-l2-l4-cohort-qualification.md) records
+the installed campaign rerun on that cohort.
 
 | Package | Version | Archive SHA-256 |
 | --- | --- | --- |
@@ -32,7 +34,7 @@ Format-only case and its test hooks after `44ff77c`.
 | `@get-modular/assembly` | 0.9.0 | `85f2833cd2e21b23ab9211806b7a878e83d9d9ff2d7a422a8d74054e8b6047d4` |
 | `@get-modular/resources` | 0.3.0 | `e53066c853502148f17f774389916eaeb1020a9300ad62b1410291c46cb2aab0` |
 | `@get-modular/conformance` | 0.7.0 | `4939c7dbf8ad9c27f18ec97499291527e9bf33f5f4562cb6e54d45b1ad100200` |
-| `live-module-updates` | 0.6.0 | built from the merged source; the archive digest is recorded with the run receipt |
+| `live-module-updates` | 0.6.0 | `dbb47f08b0af1f7a21c74b65edbe6de864bd297833bd21862e1f34f581faa057` |
 
 The LMU archive is built from the merged source (`pnpm run build`), because the
 public 0.6.0 archive was released before the merged admission fix and is a
@@ -60,13 +62,10 @@ matrix in `variants/live/tests/projects-modes.test.ts`, the static isolation in
 `tests/assembly/projects-static-isolation.test.ts` and the installed replay in
 `tests/assembly/projects-history-live.test.ts`.
 
-Observed in the GM installed replay on this cohort (macOS arm64, Node
-v26.15.1): the static graph works without LMU and the generated declarations
-do not reference it, the off mode returns `disabled` with zero B selections,
-admissions, loads, preparations, publication calls and business writes while A
-still works, and the live mode admits B while a held A call completes in A.
-The replay ran 127 installed tests, including 9 native Projects cases; its
-fixture pins point at archives built from this cohort.
+Closed by GM #314 (squash `38eb9371`): the fixture pins were moved to the
+archives built from merged source and the three-mode observation ran on macOS
+Node v26.15.1 (127 installed tests, strict TypeScript passed). The GM replay
+was repeated at GM `5303c6b7` with the same archives and passed again.
 
 ## L5.3 — Minimal GM–LMU integration decision
 
@@ -135,16 +134,9 @@ cleanup complete; each generation releases its own resource exactly once; the
 borrowed neighbor survives both replacement and the runtime close, and releases
 its own resource only on its own close.
 
-The receiver stale-effect, grant and schema cases of the composed reference
-were rerun on this cohort in Node (merged archives, one isolated environment
-per case). In each case a summary call is held at the A receiver, the owner
-condition changes while it waits, and the receiver re-checks before its native
-effect: an owner edit to revision 1 makes the held call reject with
-`conflict` and leaves the owner's `owner edit` document; `grant(false)`
-makes it reject with `denied`; an owner schema change to `schema/2` makes it
-reject with `conflict`. All three cases recorded zero native deliveries, so
-the rejection is decided by the receiver's own authorization check inside the
-same synchronous step as its effect, not by admission or cancellation alone.
+The receiver stale-effect, grant and schema cases were rerun on this cohort in
+the complete installed campaign: `receiver-edit`, `receiver-grant` and
+`receiver-schema` passed in Node and Chromium, 82/82 in each.
 
 ## L5.5 — Explaining failures without Host internals
 
@@ -212,8 +204,6 @@ L5.2).
 - The LMU package is a source build of the merged commit, not an npm release.
 - Private `@fixture/*` packages are qualification inputs built from the same
   source tree.
-- The selected `format-only-replacement` case ran in Node and Chromium; the
-  `receiver-edit`, `receiver-grant` and `receiver-schema` cases ran in Node
-  only. The complete composed campaign, hosted CI and other platforms were not
-  rerun.
+- The complete composed campaign (82 cases) passed in Node and Chromium on
+  Linux; hosted CI and other platforms were not rerun.
 - Platform, product adoption and plugin admission are separate decisions.
