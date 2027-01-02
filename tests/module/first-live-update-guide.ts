@@ -195,6 +195,16 @@ export async function qualifyPublicFirstGuide(guide: string) {
   const authority = capture(text, /## Create the authority[\s\S]*?```ts\n([\s\S]*?)```/gu, sections[0]!);
   const examples = capture(text, /## Run a useful update[\s\S]*?```ts\n([\s\S]*?)```/gu, sections[1]!);
   const laws = capture(text, /Create `laws\.ts`[\s\S]*?```ts\n([\s\S]*?)```/gu, "authority laws");
+  const next = capture(text, /## Add the next implementation C[\s\S]*?```ts\n([\s\S]*?)```/gu, "next implementation example");
+  const unknown = capture(text, /## Resolve an unknown publication[\s\S]*?```ts\n([\s\S]*?)```/gu, "unknown publication example");
+  const pathChecks = (currentNext: string, currentUnknown: string) => {
+    assert.match(currentNext, /generation === 'C' \? 4 \* n : 3 \* n/u, "public-guide: new implementation");
+    assert.match(currentUnknown, /memory\.loseAcknowledgement\(\)/u, "public-guide: lost acknowledgement");
+    assert.match(currentUnknown, /await update\.handle\.reconcile\(\)/u, "public-guide: original-attempt reconcile");
+  };
+  pathChecks(next, unknown);
+  assert.throws(() => pathChecks(next.replace("4 * n", "3 * n"), unknown), /public-guide: new implementation/u);
+  assert.throws(() => pathChecks(next, unknown.replace("await update.handle.reconcile()", "void update")), /public-guide: original-attempt reconcile/u);
   const staticChecks = (currentAuthority: string, currentExample: string, currentLaws: string) => {
   assert.match(currentAuthority, /from 'live-module-updates'/u, "public-guide: public authority entry");
   assert.match(currentExample, /from 'live-module-updates'/u, "public-guide: public runtime entry");
@@ -222,19 +232,24 @@ export async function qualifyPublicFirstGuide(guide: string) {
       return output;
     };
     await writeFile(join(directory, "package.json"), JSON.stringify({ private: true, type: "module", dependencies: { "live-module-updates": "file:" + archive } }));
-    for (const [name, source] of [["authority.ts", authority], ["example.ts", examples], ["laws.ts", laws]] as const) {
+    for (const [name, source] of [["authority.ts", authority], ["example.ts", examples], ["laws.ts", laws], ["next.ts", next], ["unknown.ts", unknown]] as const) {
       await writeFile(join(directory, name), source);
     }
     checkedRun("npm", ["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund"]);
     const lock = object(JSON.parse(await readFile(join(directory, "package-lock.json"), "utf8")));
     const entry = object(object(lock["packages"])["node_modules/live-module-updates"]);
     assert.equal(entry["version"], "0.6.0"); assert.equal(entry["integrity"], integrity);
-    const files = ["authority.ts", "example.ts", "laws.ts"];
+    const files = ["authority.ts", "example.ts", "laws.ts", "next.ts", "unknown.ts"];
     checkedRun(compiler, ["--noEmit", "--strict", "--target", "es2024", "--module", "nodenext", "--moduleResolution", "nodenext", "--allowImportingTsExtensions", "--lib", "es2024,dom", ...files]);
     const useful = JSON.parse(checkedRun(process.execPath, ["example.ts"])) as unknown;
     assert.deepEqual(useful, { A: 42, incompatible: "refused", B: 63 });
     assert.equal(checkedRun(process.execPath, ["laws.ts"]).trim(), "Passed 8 authority laws");
+    const nextResult = JSON.parse(checkedRun(process.execPath, ["next.ts"])) as unknown;
+    assert.deepEqual(nextResult, { C: 84 });
+    const unknownResult = JSON.parse(checkedRun(process.execPath, ["unknown.ts"])) as unknown;
+    assert.deepEqual(unknownResult, { first: "unknown", reconciled: "committed", B: 63 });
     await qualifyTutorialCloseCustody(directory, examples);
-    return { status: "passed", guideSha256: digest(guide), archiveSha256: digest(bytes), integrity, useful, authorityLaws: 8, closeCustody: "passed", commands };
+    return { status: "passed", guideSha256: digest(guide), archiveSha256: digest(bytes), integrity, useful, authorityLaws: 8,
+      nextImplementation: nextResult, unknownPublication: unknownResult, closeCustody: "passed", commands };
   } finally { await rm(directory, { recursive: true, force: true }); }
 }
