@@ -69,15 +69,58 @@ was repeated at GM `5303c6b7` with the same archives and passed again.
 
 ## L5.3 — Minimal GM–LMU integration decision
 
-Reuse `createResourcesPreparation` from `live-module-updates/resources` for the
-generation scope and its close, as the composed reference already does. No
-common narrow adapter is added: the Format and Projects routes repeat no
-invariant that an adapter would remove without introducing a second owner for
-the same acquisition. GM remains the graph owner, LMU retains one operation and
-authority protocol, and the Host owns admission, data, policy and borrowed
-dependencies. The Promise profile is selected explicitly for this TEST; one
+The two TESTs use different lifetime models on purpose. The Format-only case
+selects the Promise profile: one generation borrows one delivered native
+resource acquired through `createResourcesPreparation`, its preparation is a
+single flight with no interruption requirement, a refusal is an ordinary check
+and there is no typed failure channel. The GM Projects fixture selects the
+native Effect profile: each generation owns a `Scope` and a dependent
+`Layer` whose finalizer closes its native store or session, `Scope.close`
+completes a preparation flight, and preparation refusal is a typed
+`Effect.fail`.
+
+Compared on this cohort, the two routes repeat only the LMU preparation
+protocol (`open`/`prepare`/`close`), and `createResourcesPreparation`
+from `live-module-updates/resources`, which already owns that invariant
+including the single physical release on close, is reused by the Format route.
+The remaining differences are the executors the owners already provide, so a
+common GM–LMU narrow adapter would remove no repeated invariant and would add a
+second owner of the same acquisition and a second executor abstraction. No
+such wrapper is added: GM remains the graph owner, LMU retains one operation
+and authority protocol, and the Host owns admission, data, policy and borrowed
+dependencies.
+
+The Promise profile is selected explicitly for the Format-only TEST; one
 physical owner per acquisition is retained (the LMU runtime owner after
-`createUpdateRuntime`, the caller before it).
+`createUpdateRuntime`, the caller before it). The conclusion covers only
+these two tested profiles.
+
+## Native Effect check
+
+Evaluated separately from the L5 Format route. In the GM Projects fixture the
+native Effect variant (`variants/live/native-live.ts`) is the alternative
+executor kept where `Scope`/`Layer` lifetime, interruption and typed
+failures are actually used. The GM installed replay on this cohort ran its
+native Projects cases: disabled replacement preserves the shared client,
+premature B admission is detected, live replacement shares the same client and
+retains A, a disguised B is detected, a held A call survives with its native
+owner, close awaits preparation and held cleanup, finalizer debt is preserved
+and only an explicit retry may discharge it, installed LMU rejects an
+unsettled or inconsistent cleanup report, and reopened Projects preserve
+history in an Effect scope. All passed.
+
+Earlier, at GM `73893a843918675a1295382827fb2bdba9a79a89`, a standalone
+dual-parity TEST compared the Promise and native Effect Projects hosts against
+the same unchanged client and parity oracle: both honoured the disabled
+admission, matched the client parity and kept a held A call in its original
+owner while B served new calls; a mutant swapping B for A was rejected. That
+observation used archives built at that commit and is not a merged-cohort run.
+
+Conclusion for L5: the native Effect executor is justified in the Projects
+route because the loader needs Scope-owned acquisition, completion of a
+prepared flight and typed failures; the Format-only route needs none of them
+and keeps the Promise profile. EF owns the plugin-execution part of this
+boundary; no second Host, registry or permission table is added here.
 
 ## L5.4 — State, rights and lifetime continuity
 
@@ -104,6 +147,12 @@ factory calls, acquisitions and publications; `firstPublication` committed;
 settled original cleanup reported separately. No cloned enum or second state
 machine is introduced.
 
+The tutorial's unknown-publication section adds the lost-reply case with the
+same public facts: `firstPublication` stays `unknown`, `handle.reconcile()`
+answers the original attempt through its authority and reports the committed
+publication, `completion` then reports the original publication committed,
+and new calls enter B without a second attempt.
+
 ## L5.6 — Independent author route
 
 The installed tutorial carries the first-Host route. An independent first-Host
@@ -126,9 +175,29 @@ The obstacles it reported, in the order encountered:
 - the parameter alias in the compatibility check is the only protection against
   shadowing the exported `candidate` helper.
 
+After those findings the tutorial gained two worked sections: adding the next
+implementation C returning 84 through `open(context)` and a lost
+acknowledgement resolved by `handle.reconcile()`. The maintained public-guide
+gate (`tests/module/first-live-update-guide.ts`) executes both sections
+against the published 0.6.0 archive and checks `{"C":84}` and
+`{"first":"unknown","reconciled":"committed","B":63}`.
+
+A second independent feature author (separate subagent, only the updated
+tutorial text and an empty directory, without repository source, a solution or
+reviewer answers) then ran the complete route on Node v26.15.1 with the public
+`live-module-updates@0.6.0` package: the example printed
+`{"A":42,"incompatible":"refused","B":63}`, the kit printed
+`Passed 8 authority laws`, `next.ts` printed `{"C":84}` and
+`unknown.ts` printed
+`{"first":"unknown","reconciled":"committed","B":63}`; the strict typecheck
+passed for all five files. Its one remark was that the text did not say whether
+the two later files are typechecked together with the first three; that
+sentence now says to add them to the same `tsc` command.
+
 Not claimed: an independent feature author adding the second Format
-implementation, and the synthetic Projects client in static, off and live
-modes (GM-owned, as in L5.2).
+implementation (the Format-only case is LMU-owned TEST code), and the
+synthetic Projects client in static, off and live modes (GM-owned, as in
+L5.2).
 
 ## Limits
 

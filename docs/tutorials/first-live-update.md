@@ -201,7 +201,7 @@ for (const law of laws) await law.run();
 console.log(`Passed ${laws.length} authority laws`);
 ```
 
-Run both the strict typecheck and examples from `lmu-first-update`:
+Run the strict typecheck and examples from `lmu-first-update`:
 
 ```sh
 ./node_modules/.bin/tsc --noEmit --strict --target es2024 --module nodenext --moduleResolution nodenext --allowImportingTsExtensions --lib es2024,dom authority.ts example.ts laws.ts
@@ -231,3 +231,113 @@ and [browser](../architecture/cooperative-operation-usage.md#browser-local-durab
 entries have separate prerequisites and qualification limits. First creation and
 opening existing durable state are distinct operations; failed reopen must not
 silently create a replacement history.
+
+## Add the next implementation C
+
+The compatibility check in `example.ts` accepts any candidate whose contract is
+`multiply` revision `1`, so a new generation goes through the same path as B.
+`open(context)` receives the original request; its `candidate.generationId`
+selects the prepared invoke. The four limits are enforced per runtime:
+`maxAttempts` bounds the original attempt history, `maxCandidates` the accepted
+candidate slots, `maxRetainedPredecessors` the retiring generations and
+`maxActiveWork` the admitted invocations in flight. The prepared `invoke` stays
+inside the generation that created it: a call admitted by A keeps running in A
+until it settles.
+
+Create `next.ts` in the same directory for a third implementation C that
+returns 84 for the same input:
+
+```ts
+import { createUpdateRuntime } from 'live-module-updates';
+import { candidate, createMemoryAuthority } from './authority.ts';
+
+const memory = createMemoryAuthority('lesson-c');
+const runtime = createUpdateRuntime<readonly [number], number>({
+  domainId: 'lesson-c', authority: memory.authority,
+  initial: { candidate: candidate('A'), invoke: (_ctx, n) => 2 * n,
+    release: async () => ({ complete: true, settled: true, debts: [] }) },
+  compatibility: { check: ({ candidate: c }) => c.contract.id === 'multiply' && c.contract.revision === '1'
+    ? { status: 'compatible' } : { status: 'refused', reason: 'unsupported-contract' } },
+  preparation: { open: context => {
+    const generation = context.request.candidate.generationId;
+    return { prepare: () => ({ invoke: (_ctx: unknown, n: number) => generation === 'C' ? 4 * n : 3 * n }),
+      close: async () => ({ complete: true, settled: true, debts: [] }) };
+  } },
+  limits: { maxAttempts: 4, maxCandidates: 1, maxRetainedPredecessors: 1, maxActiveWork: 4 },
+});
+try {
+  const update = runtime.startUpdate({ attemptId: 'to-C', candidate: candidate('C') });
+  if (update.status === 'refused') throw new Error(`update refused: ${update.reason}`);
+  const outcome = await update.handle.completion;
+  if (outcome.publication.status !== 'committed') throw new Error('publication did not commit');
+  const result = await runtime.invoke(21);
+  if (result.status !== 'returned' || result.value !== 84) throw new Error('C did not return 84');
+  console.log(JSON.stringify({ C: result.value }));
+} finally {
+  const closed = await runtime.close();
+  if (closed.complete && runtime.inspect().ownershipReleased) memory.dispose();
+}
+```
+
+Add `next.ts` to the same strict `tsc` command and run it with `node next.ts`.
+The useful result is `{"C":84}`: the new generation was admitted, published
+and served the next call with the same client code. A real candidate follows
+the same shape: the `preparation.open(context)` you supply prepares its invoke
+and you select it through the same `startUpdate` request; no client code
+changes. Both later examples keep close handling abbreviated: they dispose the
+memory authority only when the runtime reports a complete close and released
+ownership, without repeating the `IncompleteCloseError` handling of
+`example.ts`.
+
+## Resolve an unknown publication
+
+A lost acknowledgement is not a refusal. The example authority simulates one:
+`memory.loseAcknowledgement()` commits the original request and then replies
+`unknown`. The handle keeps that first publication observation as `unknown`;
+`handle.inspect()` and `handle.reconcile()` report later facts, and
+`reconcile()` consults the authority for that same attempt without creating a
+new one. Do not start a second attempt while the first outcome is unknown.
+
+Create `unknown.ts`:
+
+```ts
+import { createUpdateRuntime } from 'live-module-updates';
+import { candidate, createMemoryAuthority } from './authority.ts';
+
+const memory = createMemoryAuthority('lesson-unknown');
+const runtime = createUpdateRuntime<readonly [number], number>({
+  domainId: 'lesson-unknown', authority: memory.authority,
+  initial: { candidate: candidate('A'), invoke: (_ctx, n) => 2 * n,
+    release: async () => ({ complete: true, settled: true, debts: [] }) },
+  compatibility: { check: ({ candidate: c }) => c.contract.id === 'multiply' && c.contract.revision === '1'
+    ? { status: 'compatible' } : { status: 'refused', reason: 'unsupported-contract' } },
+  preparation: { open: () => ({ prepare: () => ({ invoke: (_ctx, n) => 3 * n }),
+    close: async () => ({ complete: true, settled: true, debts: [] }) }) },
+  limits: { maxAttempts: 4, maxCandidates: 1, maxRetainedPredecessors: 1, maxActiveWork: 4 },
+});
+try {
+  memory.loseAcknowledgement();
+  const update = runtime.startUpdate({ attemptId: 'to-B', candidate: candidate('B') });
+  if (update.status === 'refused') throw new Error(`update refused: ${update.reason}`);
+  const first = await update.handle.firstPublication;
+  if (first.status !== 'unknown') throw new Error('expected an unknown publication');
+  const reconciled = await update.handle.reconcile();
+  if (reconciled.publication.status !== 'committed') throw new Error('the original request did not commit');
+  const completion = await update.handle.completion;
+  if (completion.publication.status !== 'committed') throw new Error('the original completion lost its receipt');
+  const result = await runtime.invoke(21);
+  if (result.status !== 'returned' || result.value !== 63) throw new Error('B did not return 63');
+  console.log(JSON.stringify({ first: first.status, reconciled: reconciled.publication.status, B: result.value }));
+} finally {
+  const closed = await runtime.close();
+  if (closed.complete && runtime.inspect().ownershipReleased) memory.dispose();
+}
+```
+
+Add `unknown.ts` to the same `tsc` command and run `node unknown.ts`; it prints
+`{"first":"unknown","reconciled":"committed","B":63}`. `reconcile()` answered
+the original request from the authority, `completion` then reported the
+original publication as committed, and new calls entered B. The other traits
+of the handle are `inspect()` (current facts), `firstPublication` (immutable
+first observation) and `retryCleanup()` after a settled incomplete cleanup; see
+[diagnosis and recovery](../architecture/cooperative-operation-usage.md#diagnosing-and-recovering-an-operation).
