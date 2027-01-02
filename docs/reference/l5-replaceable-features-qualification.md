@@ -183,9 +183,29 @@ The obstacles it reported, in the order encountered:
 - the parameter alias in the compatibility check is the only protection against
   shadowing the exported `candidate` helper.
 
+After those findings the tutorial gained two worked sections: adding the next
+implementation C returning 84 through `open(context)` and a lost
+acknowledgement resolved by `handle.reconcile()`. The maintained public-guide
+gate (`tests/module/first-live-update-guide.ts`) executes both sections
+against the published 0.6.0 archive and checks `{"C":84}` and
+`{"first":"unknown","reconciled":"committed","B":63}`.
+
+A second independent feature author (separate subagent, only the updated
+tutorial text and an empty directory, without repository source, a solution or
+reviewer answers) then ran the complete route on Node v26.15.1 with the public
+`live-module-updates@0.6.0` package: the example printed
+`{"A":42,"incompatible":"refused","B":63}`, the kit printed
+`Passed 8 authority laws`, `next.ts` printed `{"C":84}` and
+`unknown.ts` printed
+`{"first":"unknown","reconciled":"committed","B":63}`; the strict typecheck
+passed for all five files. Its one remark was that the text did not say whether
+the two later files are typechecked together with the first three; that
+sentence now says to add them to the same `tsc` command.
+
 Not claimed: an independent feature author adding the second Format
-implementation, and the synthetic Projects client in static, off and live
-modes (GM-owned, as in L5.2).
+implementation (the Format-only case is LMU-owned TEST code), and the
+synthetic Projects client in static, off and live modes (GM-owned, as in
+L5.2).
 
 ## Limits
 

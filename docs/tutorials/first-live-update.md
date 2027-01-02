@@ -209,8 +209,8 @@ node example.ts
 node laws.ts
 ```
 
-The two later sections add `next.ts` and `unknown.ts`; typecheck and run them
-the same way once created.
+The two later sections add `next.ts` and `unknown.ts`; add them to the same
+`tsc` command and run them with `node`.
 
 The useful example prints `{"A":42,"incompatible":"refused","B":63}`;
 the kit prints `Passed 8 authority laws`. An incompatible contract is refused
